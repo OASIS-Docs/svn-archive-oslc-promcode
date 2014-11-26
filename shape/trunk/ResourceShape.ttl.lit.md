@@ -20,82 +20,95 @@ In this section, Resource Shape is represented in RDF+Turtl format. The followin
     @base <http://docs.open-services.net/oslc-promcode/shape/> .
 
 ## ManagedItem
-`$ ResourceShape.ttl
 
-<ManagedItem> a oslc:ResourceShape ;
-dcterms:title "Creation shape of ManagedItem"^^rdf:XMLLiteral ;
-oslc:describes oslc_promcode:ManagedItem ;
-oslc:property
-<ManagedItem#dcterms-identifier> ,
-<ManagedItem#dcterms-title> ,
-<ManagedItem#dcterms-description> ,
-<ManagedItem#dcterms-type>.
-`
-<ManagedItem#dcterms-identifier> a oslc:Property ;
-oslc:propertyDefinition dcterms:identifier ;
-oslc:name "identifier" ;
-oslc:valueType xsd:string ;
-oslc:occurs oslc:Exactly-one .
+| Prefixed Name | Occurs | Read-only | Value-type | Rep. | Range | Description |
+| ------------- | ------ | --------- | ---------- | ---- | ----- | ----------- |
+| dcterms:identifier | Exactly-one | unspecified | xsd:string | unspecified | A unique identifier for a ManagedItem. |
+| dcterms:title | Exactly-one | unspecified | xsd:string | unspecified | A title string for a ManagedItem. |
+| dcterms:description | Zero-or-one | unspecified | xsd:string | unspecified | A description string for a ManagedItem. |
+| dcterms:type | Zero-or-one | unspecified | xsd:string | unspecified | A type definition for a ManagedItem. |
 
-<ManagedItem#dcterms-title> a oslc:Property ;
-oslc:propertyDefinition dcterms:title ;
-oslc:name "title" ;
-oslc:valueType xsd:string ;
-oslc:occurs oslc:Zero-or-one .
-
-<ManagedItem#dcterms-description> a oslc:Property ;
-oslc:propertyDefinition dcterms:description ;
-oslc:name "description" ;
-oslc:valueType xsd:string ;
-oslc:occurs oslc:Zero-or-one .
-
-<ManagedItem#dcterms-type> a oslc:Property ;
-oslc:propertyDefinition dcterms:type ;
-oslc:name "type" ;
-oslc:valueType xsd:string ;
-oslc:occurs oslc:Exactly-one .
-
-<ManagedItemCollection> a oslc:ResourceShape ;
-    dcterms:title "Creation shape of ManagedItemCollection"^^rdf:XMLLiteral ;
-    oslc:describes oslc_promcode:ManagedItemCollection ;
-    oslc:property
-<ManagedItem#dcterms-identifier> ,
-<ManagedItem#dcterms-title> ,
-<ManagedItemCollection#dcterms-date> ,
-<ManagedItemCollection#belongsTo> ,
-<ManagedItemCollection#collects>
-    .
-
-<ManagedItemCollection#dcterms-date> a oslc:Property ;
-    oslc:propertyDefinition dcterms:date ;
-    oslc:name "date" ;
-    oslc:valueType xsd:dateTime ;
+    $ ResourceShape.ttl (+)
+    
+    <ManagedItem> a oslc:ResourceShape ;
+      dcterms:title "Creation shape of ManagedItem"^^rdf:XMLLiteral ;
+      oslc:describes oslc_promcode:ManagedItem ;
+      oslc:property
+        <ManagedItem#dcterms-identifier> ,
+        <ManagedItem#dcterms-title> ,
+        <ManagedItem#dcterms-description> ,
+        <ManagedItem#dcterms-type>.
+    
+    <ManagedItem#dcterms-identifier> a oslc:Property ;
+    oslc:propertyDefinition dcterms:identifier ;
+    oslc:name "identifier" ;
+    oslc:valueType xsd:string ;
+    oslc:occurs oslc:Exactly-one .
+    
+    <ManagedItem#dcterms-title> a oslc:Property ;
+    oslc:propertyDefinition dcterms:title ;
+    oslc:name "title" ;
+    oslc:valueType xsd:string ;
+    oslc:occurs oslc:Zero-or-one .
+    
+    <ManagedItem#dcterms-description> a oslc:Property ;
+    oslc:propertyDefinition dcterms:description ;
+    oslc:name "description" ;
+    oslc:valueType xsd:string ;
+    oslc:occurs oslc:Zero-or-one .
+    
+    <ManagedItem#dcterms-type> a oslc:Property ;
+    oslc:propertyDefinition dcterms:type ;
+    oslc:name "type" ;
+    oslc:valueType xsd:string ;
     oslc:occurs oslc:Exactly-one .
 
-<ManagedItemCollection#belongsTo> a oslc:Property ;
-    oslc:propertyDefinition oslc_promcode:belongsTo ;
-    oslc:name "belongsTo" ;
-    oslc:occurs oslc:Zero-or-one .
+## ManagedItemCollection
 
-<ManagedItemCollection#collects> a oslc:Property ;
-    oslc:propertyDefinition oslc_promcode:collects;
-    oslc:name "collects" ;
-    oslc:occurs oslc:One-or-many ;
-    oslc:valueShape <ManagedItem>
-    .
-
+    $ ResourceShape.ttl (+)
+    <ManagedItemCollection> a oslc:ResourceShape ;
+        dcterms:title "Creation shape of ManagedItemCollection"^^rdf:XMLLiteral ;
+        oslc:describes oslc_promcode:ManagedItemCollection ;
+        oslc:property
+    <ManagedItem#dcterms-identifier> ,
+    <ManagedItem#dcterms-title> ,
+    <ManagedItemCollection#dcterms-date> ,
+    <ManagedItemCollection#belongsTo> ,
+    <ManagedItemCollection#collects>
+        .
+    
+    <ManagedItemCollection#dcterms-date> a oslc:Property ;
+        oslc:propertyDefinition dcterms:date ;
+        oslc:name "date" ;
+        oslc:valueType xsd:dateTime ;
+        oslc:occurs oslc:Exactly-one .
+    
+    <ManagedItemCollection#belongsTo> a oslc:Property ;
+        oslc:propertyDefinition oslc_promcode:belongsTo ;
+        oslc:name "belongsTo" ;
+        oslc:occurs oslc:Zero-or-one .
+    
+    <ManagedItemCollection#collects> a oslc:Property ;
+        oslc:propertyDefinition oslc_promcode:collects;
+        oslc:name "collects" ;
+        oslc:occurs oslc:One-or-many ;
+        oslc:valueShape <ManagedItem>
+        .
+## Plan
 <Plan> a oslc:ResourceShape ;
     dcterms:title "Creation shape of Plan"^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:Plan ;
     ext:extendsShape <ManagedItemCollection>
     .
 
+## Report
 <Report> a oslc:ResourceShape ;
     dcterms:title "Creation shape of Report"^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:Report ;
     ext:extendsShape <ManagedItemCollection>
     .
 
+## Issue
 <Issue> a oslc:ResourceShape ;
     dcterms:title "Creation shape of Issue"^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:Issue ;
@@ -110,7 +123,7 @@ oslc:occurs oslc:Exactly-one .
     oslc:occurs oslc:One-or-many ;
     oslc:valueShape oslc_promcode:ManagedItem
     .
-
+## ScopeItem
 <ScopeItem> a oslc:ResourceShape ;
     dcterms:title "Creation shape of ScopeItem"^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:ScopeItem ;
@@ -142,6 +155,7 @@ oslc:occurs oslc:Exactly-one .
     oslc:valueShape <ScopeItem>
     .
 
+## WorkItem
 <WorkItem> a oslc:ResourceShape ;
     dcterms:title "Creation shape of WorkItem"^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:WorkItem ;
@@ -200,6 +214,7 @@ oslc:occurs oslc:Exactly-one .
     oslc:name "representedBy" ;
     oslc:occurs oslc:Zero-or-one .
 
+## Artifact
 <Artifact> a oslc:ResourceShape ;
     dcterms:title "Creation shape of Artifact"^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:Artifact ;
@@ -224,6 +239,7 @@ oslc:occurs oslc:Exactly-one .
 <WorkItem> ;
     oslc:occurs oslc:Zeor-or-one    .
 
+## Measure
 <Measure> a oslc:ResourceShape ;
     dcterms:title "Creation shape of Measure"^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:Measure ;
@@ -253,7 +269,8 @@ oslc:occurs oslc:Exactly-one .
     oslc:name "unit" ;
     oslc:valueType xsd:string ;
     oslc:occurs oslc:Exactly-one .
-    
+
+## MeasurementCriteria
 <MeasurementCriteria> a oslc:ResourceShape ;
     dcterms:title "Creation shape of MeasurementCriteria"^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:MeasurementCriteria ;
@@ -274,6 +291,7 @@ oslc:occurs oslc:Exactly-one .
     oslc:valueShape <Measure>;
     oslc:occurs oslc:Zero-or-many.
 
+## Measurement
 <Measurement> a oslc:ResourceShape ;
     dcterms:title "Creation shape of Measurement"^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:Measurement ;
