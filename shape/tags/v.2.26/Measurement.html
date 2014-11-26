@@ -1,0 +1,79 @@
+<h2 id="conventions">Conventions</h2>
+<p>In this section, Resource Shape is represented in RDF+Turtl format. The following common URI prefixes are used throughout this section.</p>
+<pre><code>$ Measurement.ttl
+@prefix rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
+@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+@prefix oslc: &lt;http://open-services.net/ns/core#&gt; .
+@prefix ext: &lt;http://ww.w3.org/TODO:extendsShapeNameSpace&gt; .
+@prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+
+@base &lt;https://wiki.open-services.net/oslc-promcode/shape/&gt; .</code></pre>
+<h2 id="measurement">Measurement</h2>
+<p>A measurement measures some aspect of an artifact at some point in time. This class is related to similar classes in the OSLC EMS vocabulary which should be used instead.</p>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Prefixed Name</th>
+<th align="left">Occurs</th>
+<th align="left">Value-type</th>
+<th align="left">Range</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">dcterms:date</td>
+<td align="left">Exactly-one</td>
+<td align="left">xsd:dateTime</td>
+<td align="left">unspecified</td>
+<td align="left">date is either a property of Measurements or a property of ManagementItemCollection. It is the date on which the measurement was made when it is used in Measurements. It is the date on which the collection is held when it is used in ManagedItemCollection.</td>
+</tr>
+<tr class="even">
+<td align="left">promcode:measures</td>
+<td align="left">Exactly-one</td>
+<td align="left">oslc:Resource</td>
+<td align="left">promcode:Artifact</td>
+<td align="left">measures is a relation between measurements and artifacts. A measurement measures an artifact. Note that this property is related to similar properties in the OSLC EMS specification which should by used instead.</td>
+</tr>
+<tr class="odd">
+<td align="left">promcode:observes</td>
+<td align="left">Zero-or-many</td>
+<td align="left">oslc:Resource</td>
+<td align="left">promcode:Measure</td>
+<td align="left">observes is a relation between measurements and measures. A measurement observes a measure. Note that is property is related to similar properties in the OSLC EMS specification which should by used instead.</td>
+</tr>
+</tbody>
+</table>
+<pre><code>$ Measurement.ttl (+)
+&lt;Measurement&gt; a oslc:ResourceShape ;
+    dcterms:title &quot;Creation shape of Measurement&quot;^^rdf:XMLLiteral ;
+    oslc:describes promcode:Measurement ;
+    oslc:property
+        &lt;Measurement#dcterms-date&gt; ,
+        &lt;Measurement#measures&gt; ,
+        &lt;Measurement#observes&gt;
+    .
+&lt;Measurement#dcterms-date&gt; a oslc:Property ;
+    oslc:propertyDefinition promcode:date ;
+    oslc:name &quot;date&quot; ;
+    oslc:occurs oslc:Exactly-one ;
+    oslc:valueType xsd:dataTime 
+    .
+&lt;Measurement#measures&gt; a oslc:Property ;
+    oslc:propertyDefinition promcode:measures;
+    oslc:name &quot;measures&quot;;
+    oslc:occurs oslc:Exactly-one;
+    oslc:valueType oslc:Resource;
+    oslc:range promcode:Artifact;
+    oslc:valueShape &lt;Artifact&gt;
+    .
+
+&lt;Measurement#observes&gt; a oslc:Property ;
+    oslc:propertyDefinition promcode:observes;
+    oslc:name &quot;observes&quot;;
+    oslc:occurs oslc:Zero-or-many;
+    oslc:valueType oslc:Resource;
+    oslc:range promcode:Artifact;
+    oslc:valueShape &lt;Measure&gt;
+    .</code></pre>

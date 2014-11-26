@@ -1,0 +1,50 @@
+## Conventions
+In this section, Resource Shape is represented in RDF+Turtl format. The following common URI prefixes are used throughout this section.
+
+    $ Artifact.ttl
+    @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+    @prefix dcterms: <http://purl.org/dc/terms/> .
+    @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+    @prefix oslc: <http://open-services.net/ns/core#> .
+    @prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
+    @prefix promcode: <http://open-services.net/ns/promcode#> .
+
+    @base <https://wiki.open-services.net/oslc-promcode/shape/> .
+
+## Artifact
+An artifact is a work product that is produced in a project. An artifact may be physical or digital.
+
+| Prefixed Name | Occurs | Value-type | Range | Description |
+| ------------- | ------ | ---------- | ----- | ----------- |
+| promcode:isPartOf | Zero-or-one | oslc:Resource | promcode:Artifact | |
+| promcode:producedBy | Zero-or-many | oslc:Resource | promcode:ScopeItem, promcode:WorkItem | producedBy is a relation between artifacts and scope items or work items. Artifacts are produced in the course of implementing scope and work items. |
+
+    $ Artifact.ttl (+)
+    <Artifact> a oslc:ResourceShape ;
+        dcterms:title "Creation shape of Artifact"^^rdf:XMLLiteral ;
+        oslc:describes promcode:Artifact ;
+        ext:extendsShape <ManagedItem> ;
+        oslc:property
+            <Artifact#isPartOf>,
+            <Artifact#producedBy>
+        .
+    
+    <Artifact#isPartOf> a oslc:Property ;
+        oslc:propertyDefinition promcode:isPartOf;
+        oslc:name "isPartOf" ;
+        oslc:occurs oslc:Zero-or-one ;
+        oslc:valueType oslc:Resource ;
+        oslc:range promcode:Artifact ;
+        oslc:valueShape <Artifact> ;
+        .
+    
+    <Artifact#producedBy> a oslc:Property ;
+        oslc:propertyDefinition promcode:producedBy;
+        oslc:name "producedBy" ;
+        oslc:occurs oslc:Zeor-or-many ;
+        oslc:valueType oslc:Resource ;
+        oslc:range promcode:ScopeItem, promcode:WorkItem ;
+        oslc:valueShape
+            <ScopeItem> ,
+            <WorkItem>
+        .

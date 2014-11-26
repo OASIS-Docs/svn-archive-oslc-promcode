@@ -1,0 +1,103 @@
+<h2 id="conventions">Conventions</h2>
+<p>In this section, Resource Shape is represented in RDF+Turtl format. The following common URI prefixes are used throughout this section.</p>
+<pre><code>$ ManagedItemCollection.ttl
+@prefix rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
+@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+@prefix oslc: &lt;http://open-services.net/ns/core#&gt; .
+@prefix ext: &lt;http://ww.w3.org/TODO:extendsShapeNameSpace&gt; .
+@prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+
+@base &lt;https://wiki.open-services.net/oslc-promcode/shape/&gt; .</code></pre>
+<h2 id="manageditemcollection">ManagedItemCollection</h2>
+<p>A managed item collection is container of managed items. Any combination of subclass such as a scope item, work item, artifact or issue can be hold in a ManagedItemCollection as a snapshot. ManagedItemCollection has two concrete subclasses such as Plan and Report.</p>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Prefixed Name</th>
+<th align="left">Occurs</th>
+<th align="left">Value-type</th>
+<th align="left">Range</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">dcterms:identifier</td>
+<td align="left">Exactly-one</td>
+<td align="left">xsd:string</td>
+<td align="left">unspecified</td>
+<td align="left"></td>
+</tr>
+<tr class="even">
+<td align="left">dcterms:title</td>
+<td align="left">Zero-or-one</td>
+<td align="left">xsd:string</td>
+<td align="left">unspecified</td>
+<td align="left"></td>
+</tr>
+<tr class="odd">
+<td align="left">dcterms:date</td>
+<td align="left">Zero-or-one</td>
+<td align="left">xsd:dateTime</td>
+<td align="left">unspecified</td>
+<td align="left">date is either a property of Measurements or a property of ManagementItemCollection. It is the date on which the measurement was made when it is used in Measurements. It is the date on which the collection is held when it is used in ManagedItemCollection.</td>
+</tr>
+<tr class="even">
+<td align="left">promcode:belongsTo</td>
+<td align="left">Zero-or-one</td>
+<td align="left">oslc:AnyResource</td>
+<td align="left">promcode:Project</td>
+<td align="left">belongsTo is a relation between ManagedItemCollections and a project. A project has several snapshots until completion. Sometimes a supplier or an acquirer operates several projects in parallel. The supplier or the acquirer identifies which snapshot should belong to a project. This relation may be omitted when the project is obvious between a supplier and an acquirer.</td>
+</tr>
+<tr class="odd">
+<td align="left">promcode:collects</td>
+<td align="left">Zero-or-many</td>
+<td align="left">oslc:AnyResource</td>
+<td align="left">promcode:ManagedItem</td>
+<td align="left">collects is a relation between a ManagedItemCollection and ManagedItems. ManagedItemCollection collects any combination of subclass such as a scope item, work item, artifact or issue.</td>
+</tr>
+</tbody>
+</table>
+<pre><code>$ ManagedItemCollection.ttl (+)
+&lt;ManagedItemCollection&gt; a oslc:ResourceShape ;
+    dcterms:title &quot;Creation shape of ManagedItemCollection&quot;^^rdf:XMLLiteral ;
+    oslc:describes promcode:ManagedItemCollection ;
+    oslc:property
+        &lt;ManagedItemCollection#dcterms-identifier&gt; ,
+        &lt;ManagedItemCollection#dcterms-title&gt; ,
+        &lt;ManagedItemCollection#dcterms-date&gt; ,
+        &lt;ManagedItemCollection#belongsTo&gt; ,
+        &lt;ManagedItemCollection#collects&gt;
+    .
+&lt;ManagedItemCollection#dcterms-identifier&gt; a oslc:Property ;
+    oslc:propertyDefinition dcterms:identifier ;
+    oslc:name &quot;identifier&quot; ;
+    oslc:valueType xsd:string ;
+    oslc:occurs oslc:Exactly-one .
+&lt;ManagedItemCollection#dcterms-title&gt; a oslc:Property ;
+    oslc:propertyDefinition dcterms:title ;
+    oslc:name &quot;title&quot; ;
+    oslc:valueType xsd:string ;
+    oslc:occurs oslc:Zero-or-one .
+&lt;ManagedItemCollection#dcterms-date&gt; a oslc:Property ;
+    oslc:propertyDefinition dcterms:date ;
+    oslc:name &quot;date&quot; ;
+    oslc:valueType xsd:dateTime ;
+    oslc:occurs oslc:Zero-or-one .
+&lt;ManagedItemCollection#belongsTo&gt; a oslc:Property ;
+    oslc:propertyDefinition promcode:belongsTo ;
+    oslc:name &quot;belongsTo&quot; ;
+    oslc:valueType oslc:AnyResource ;
+    oslc:range promcode:Project ;
+    oslc:valueShape &lt;Project&gt; ;
+    oslc:occurs oslc:Zero-or-one .
+
+&lt;ManagedItemCollection#collects&gt; a oslc:Property ;
+    oslc:propertyDefinition promcode:collects;
+    oslc:name &quot;collects&quot; ;
+    oslc:valueType oslc:AnyResource ;
+    oslc:occurs oslc:Zero-or-many ;
+    oslc:range promcode:ManagedItem ;
+    oslc:valueShape &lt;ManagedItem&gt;
+    .</code></pre>
