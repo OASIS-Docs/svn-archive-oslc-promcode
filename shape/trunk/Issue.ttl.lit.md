@@ -9,7 +9,7 @@ In this section, Resource Shape is represented in RDF+Turtl format. The followin
     @prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
     @prefix promcode: <http://open-services.net/ns/promcode#> .
 
-    @base <http://open-services.net/oslc-promcode/shape/> .
+    @base <https://wiki.open-services.net/oslc-promcode/shape/> .
 
 ## Issue
 An issue is a situation that must be resolved in order to meet the objectives of a project. Failure to resolve the situation may result in negative consequences for the project, such as a schedule delay.

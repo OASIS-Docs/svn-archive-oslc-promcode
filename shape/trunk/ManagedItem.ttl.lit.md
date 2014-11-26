@@ -9,7 +9,7 @@ In this section, Resource Shape is represented in RDF+Turtl format. The followin
     @prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
     @prefix promcode: <http://open-services.net/ns/promcode#> .
 
-    @base <http://open-services.net/oslc-promcode/shape/> .
+    @base <https://wiki.open-services.net/oslc-promcode/shape/> .
 
 ## ManagedItem
 A managed item is a scope item, work item, artifact, issue, or some other entity that is part of a project. Managed item resources use dcterms:type to specify concrete subclasses. This practice is deprecated in OSLC Core 3.0.

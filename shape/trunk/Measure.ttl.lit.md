@@ -9,7 +9,7 @@ In this section, Resource Shape is represented in RDF+Turtl format. The followin
     @prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
     @prefix promcode: <http://open-services.net/ns/promcode#> .
 
-    @base <http://open-services.net/oslc-promcode/shape/> .
+    @base <https://wiki.open-services.net/oslc-promcode/shape/> .
 
 ## Measure
 A measure is an observation of some measurable aspect of an artifact. The rate of progress in developing an artifact is assessed by comparing the actual value to the planned value. Note that measure resources use dcterms:type to specify what is being measured. This practice is deprecated in OSLC Core 3.0. This class is related to similar classes in the OSLC EMS vocabulary which should be used instead.

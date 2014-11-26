@@ -9,7 +9,7 @@ In this section, Resource Shape is represented in RDF+Turtl format. The followin
     @prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
     @prefix promcode: <http://open-services.net/ns/promcode#> .
 
-    @base <http://open-services.net/oslc-promcode/shape/> .
+    @base <https://wiki.open-services.net/oslc-promcode/shape/> .
 
 ## Artifact
 An artifact is a work product that is produced in a project. An artifact may be physical or digital.
