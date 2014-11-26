@@ -1,0 +1,19 @@
+<h2 id="conventions">Conventions</h2>
+<p>In this section, Resource Shape is represented in RDF+Turtl format. The following common URI prefixes are used throughout this section.</p>
+<pre><code>$ Report.ttl
+@prefix rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
+@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+@prefix oslc: &lt;http://open-services.net/ns/core#&gt; .
+@prefix ext: &lt;http://ww.w3.org/TODO:extendsShapeNameSpace&gt; .
+@prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+
+@base &lt;http://open-services.net/oslc-promcode/shape/&gt; .</code></pre>
+<h2 id="report">Report</h2>
+<p>A Report is a resource which is a subclass of ManagedItemCollection to describe a report.</p>
+<pre><code>$ Report.ttl (+)
+    &lt;Report&gt; a oslc:ResourceShape ;
+        dcterms:title &quot;Creation shape of Report&quot;^^rdf:XMLLiteral ;
+        oslc:describes promcode:Report ;
+        ext:extendsShape &lt;ManagedItemCollection&gt;
+        .</code></pre>
