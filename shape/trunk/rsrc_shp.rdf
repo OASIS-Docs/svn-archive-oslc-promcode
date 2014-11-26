@@ -298,7 +298,7 @@
 	<oslc:propertyDefinition rdf:resource="http://docs.open-services.net/oslc-promcode/ns#definedFor"/>
 	<oslc:name>definedFor</oslc:name>
 	<oslc:valueShape rdf:resource="http://docs.open-services.net/oslc-promcode/shape/Artifact"/>
-	<oslc:occurs rdf:resource="http://open-services.net/ns/core#Zero-or-one"/>
+	<oslc:occurs rdf:resource="http://open-services.net/ns/core#Exactly-one"/>
 </rdf:Description>
 
 <rdf:Description rdf:about="http://docs.open-services.net/oslc-promcode/shape/MeasurementCriteria#determines">
@@ -306,7 +306,7 @@
 	<oslc:propertyDefinition rdf:resource="http://docs.open-services.net/oslc-promcode/ns#determines"/>
 	<oslc:name>determines</oslc:name>
 	<oslc:valueShape rdf:resource="http://docs.open-services.net/oslc-promcode/shape/Measure"/>
-	<oslc:occurs rdf:resource="http://open-services.net/ns/core#Zero-or-one"/>
+	<oslc:occurs rdf:resource="http://open-services.net/ns/core#Zero-or-many"/>
 </rdf:Description>
 
 <rdf:Description rdf:about="http://docs.open-services.net/oslc-promcode/shape/Measurement">
@@ -330,7 +330,7 @@
 	<oslc:propertyDefinition rdf:resource="http://docs.open-services.net/oslc-promcode/ns#observes"/>
 	<oslc:name>observes</oslc:name>
 	<oslc:valueShape rdf:resource="http://docs.open-services.net/oslc-promcode/shape/Measure"/>
-	<oslc:occurs rdf:resource="http://open-services.net/ns/core#Zero-or-one"/>
+	<oslc:occurs rdf:resource="http://open-services.net/ns/core#Zero-or-many"/>
 </rdf:Description>
 
 </rdf:RDF>
