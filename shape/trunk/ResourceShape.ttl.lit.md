@@ -67,9 +67,9 @@ In this section, Resource Shape is represented in RDF+Turtl format. The followin
 
 | Prefixed Name | Occurs | Read-only | Value-type | Rep. | Range | Description |
 | ------------- | ------ | --------- | ---------- | ---- | ----- | ----------- |
-| dcterms:date | Exactly-one | unspecified | xsd:dateTime | unspecified | unspecified | |
-| oslc_promcode:belongsTo | Zero-or-one | unspecified | xsd:dateTime | unspecified | unspecified | |
-| oslc_promcode:collects | One-or-many | unspecified | xsd:dateTime | ManagedItem | unspecified | |
+| dcterms:date | Exactly-one | unspecified | xsd:dateTime | unspecified | unspecified | date is either a property of Measurements or a property of ManagementItemCollection. It is the date on which the measurement was made when it is used in Measurements. It is the date on which the collection is held when it is used in ManagedItemCollection.|
+| oslc_promcode:belongsTo | Zero-or-one | unspecified | xsd:dateTime | unspecified | unspecified | belongsTo is a relation between ManagedItemCollections and a project. A project has several snapshots until completion. Sometimes a supplier or an acquirer operates several projects in parallel. The supplier or the acquirer identifies which snapshot should belong to a project. This relation may be omitted when the project is obvious between a supplier and an acquirer. |
+| oslc_promcode:collects | One-or-many | unspecified | xsd:dateTime | ManagedItem | unspecified | collects is a relation between a ManagedItemCollection and ManagedItems. ManagedItemCollection collects any combination of subclass such as a scope item, work item, artifact or issue.|
 
     $ ResourceShape.ttl (+)
     <ManagedItemCollection> a oslc:ResourceShape ;
@@ -124,7 +124,7 @@ A Report is a resource which is a subclass of ManagedItemCollection to describe 
 
 | Prefixed Name | Occurs | Read-only | Value-type | Rep. | Range | Description |
 | ------------- | ------ | --------- | ---------- | ---- | ----- | ----------- |
-| oslc_promcode:raisedBy | One-or-many | unspecified | oslc_promcode:ManagedItem | unspecified | unspecified | |
+| oslc_promcode:raisedBy | One-or-many | unspecified | oslc_promcode:ManagedItem | unspecified | unspecified | raisedBy is a relation between issues and managed items. An issue may be raised by one or more managed items. Note that that property is closely related to dcterms:relation and should be regarded as a subproperty of it.|
 
     $ ResourceShape.ttl (+)
     <Issue> a oslc:ResourceShape ;
@@ -146,8 +146,8 @@ A Report is a resource which is a subclass of ManagedItemCollection to describe 
 
 | Prefixed Name | Occurs | Read-only | Value-type | Rep. | Range | Description |
 | ------------- | ------ | --------- | ---------- | ---- | ----- | ----------- |
-| oslc_promcode:plannedSize | Zero-or-one | unspecified | xsd:decimal | unspecified | unspecified | |
-| oslc_promcode:actualSize | Zero-or-one | unspecified | xsd:decimal | unspecified | unspecified | |
+| oslc_promcode:plannedSize | Zero-or-one | unspecified | xsd:decimal | unspecified | unspecified | plannedSize is an estimate of the planned size of a scope item. The unit of size is implicit because an acquirer and suppliers preliminarily agree the unit of size.|
+| oslc_promcode:actualSize | Zero-or-one | unspecified | xsd:decimal | unspecified | unspecified | actualSize is a measurement of the actual size of a scope item. The unit of size is implicit because an acquirer and suppliers preliminarily agree the unit of size.|
 | oslc_promcode:isPartOf | Zero-or-one | unspecified | oslc_promcode:ScopeItem | unspecified | unspecified | |
 
     $ ResourceShape.ttl (+)
@@ -190,8 +190,8 @@ A Report is a resource which is a subclass of ManagedItemCollection to describe 
 | oslc_promcode:plannedEndDate | Zero-or-one | unspecified | xsd:dateTime | unspecified | unspecified | |
 | oslc_promcode:actualEndDate | Zero-or-one | unspecified | xsd:dateTime | unspecified | unspecified | |
 | oslc_promcode:isPartOf | Zero-or-one | unspecified | oslc_promcode:WorkItem | unspecified | unspecified | |
-| oslc_promcode:requiredBy | Zero-or-one | unspecified | oslc_promcode:ScopeItem, oslc_promcode:Artifact | unspecified | unspecified | |
-| oslc_promcode:representedBy | Zero-or-one | unspecified | unspecified | unspecified | unspecified | Describes a WorkItem being represented by a person.|
+| oslc_promcode:requiredBy | Zero-or-one | unspecified | oslc_promcode:ScopeItem, oslc_promcode:Artifact | unspecified | unspecified | requiredBy is a relation between work items and managed items. A work item may be required by a scope item or an artifact.|
+| oslc_promcode:representedBy | Zero-or-one | unspecified | unspecified | unspecified | unspecified | representedBy is a relation between work items and people. A work item may be represented by a person who acts as the contact for the work item. This person is responsible for the progress of this work item. This person may or may not actually do the required work.|
 
     $ ResourceShape.ttl (+)
     <WorkItem> a oslc:ResourceShape ;
@@ -256,7 +256,7 @@ A Report is a resource which is a subclass of ManagedItemCollection to describe 
 | Prefixed Name | Occurs | Read-only | Value-type | Rep. | Range | Description |
 | ------------- | ------ | --------- | ---------- | ---- | ----- | ----------- |
 | oslc_promcode:isPartOf | Zero-or-one | unspecified | oslc_promcode:Artifact | unspecified | unspecified | |
-| oslc_promcode:producedBy | Zero-or-one | unspecified | oslc_promcode:ScopeItem,oslc_promcode:WorkItem | unspecified | unspecified | |
+| oslc_promcode:producedBy | Zero-or-one | unspecified | oslc_promcode:ScopeItem,oslc_promcode:WorkItem | unspecified | unspecified |producedBy is a relation between artifacts and scope items or work items. Artifacts are produced in the course of implementing scope and work items. |
 
     $ ResourceShape.ttl (+)
     <Artifact> a oslc:ResourceShape ;
@@ -288,8 +288,8 @@ A Report is a resource which is a subclass of ManagedItemCollection to describe 
 | ------------- | ------ | --------- | ---------- | ---- | ----- | ----------- |
 | oslc_promcode:title | Zero-or-one | unspecified | xsd:string | unspecified | unspecified | |
 | oslc_promcode:type | Zero-or-one | unspecified | xsd:string | unspecified | unspecified | |
-| oslc_promcode:value | Zero-or-one | unspecified | xsd:decimal | unspecified | unspecified | |
-| oslc_promcode:unit | Exactly-one | unspecified | xsd:string | unspecified | unspecified | |
+| oslc_promcode:value | Zero-or-one | unspecified | xsd:decimal | unspecified | unspecified | value is a property of measure resources. It is either the actual value of a measurement or criteria value of a MeasurementCriteria.|
+| oslc_promcode:unit | Exactly-one | unspecified | xsd:string | unspecified | unspecified | unit is a property of measure resources. It is unit of volume. If acquirer sums up same type of measures in report, the value should be converted according to the unit.|
 
     $ ResourceShape.ttl (+)
     <Measure> a oslc:ResourceShape ;
@@ -325,8 +325,8 @@ A Report is a resource which is a subclass of ManagedItemCollection to describe 
 ## MeasurementCriteria
 | Prefixed Name | Occurs | Read-only | Value-type | Rep. | Range | Description |
 | ------------- | ------ | --------- | ---------- | ---- | ----- | ----------- |
-| oslc_promcode:definedFor | Exactly-one | unspecified | oslc_promcode:Artifact | unspecified | unspecified | |
-| oslc_promcode:determines | Zero-or-many | unspecified | oslc_promcode:Measure | unspecified | unspecified | |
+| oslc_promcode:definedFor | Exactly-one | unspecified | oslc_promcode:Artifact | unspecified | unspecified | definedFor is a relation between a MeasurementCriteria and an Artifact. Before project execution, an acquirer and a supplier define a criterion for an artifact. The criterion may relate quality assurance. The supplier makes effort to achieve the criteria until project completion. Some artifact may define no criterion. |
+| oslc_promcode:determines | Zero-or-many | unspecified | oslc_promcode:Measure | unspecified | unspecified | determins is a relation between a MeasurementCriteria and Measures. Before project execution, an acquirer and a supplier determine which type of measure should be used. Once selected, the measures are traced until project completion.|
 
     $ ResourceShape.ttl (+)
     <MeasurementCriteria> a oslc:ResourceShape ;
@@ -352,8 +352,8 @@ A Report is a resource which is a subclass of ManagedItemCollection to describe 
 ## Measurement
 | Prefixed Name | Occurs | Read-only | Value-type | Rep. | Range | Description |
 | ------------- | ------ | --------- | ---------- | ---- | ----- | ----------- |
-| oslc_promcode:measures | Exactly-one | unspecified | oslc_promcode:Artifact | unspecified | unspecified | |
-| oslc_promcode:observes | Exactly-one | unspecified | oslc_promcode:Measure | unspecified | unspecified | |
+| oslc_promcode:measures | Exactly-one | unspecified | oslc_promcode:Artifact | unspecified | unspecified | measures is a relation between measurements and artifacts. A measurement measures an artifact. Note that this property is related to similar properties in the OSLC EMS specification which should by used instead.|
+| oslc_promcode:observes | Exactly-one | unspecified | oslc_promcode:Measure | unspecified | unspecified | observes is a relation bewteen measurements and measures. A measurement observes a measure. Note that is property is related to similar properties in the OSLC EMS specification which should by used instead.|
 
     $ ResourceShape.ttl (+)
     <Measurement> a oslc:ResourceShape ;
