@@ -1,7 +1,7 @@
 # A Resource Shape Document of promcode:Project
 
 ## Navigation
-* [Shape Document Root](../shape.html)
+* [Shape Document Root](./)
 * [Artifact](./Artifact.html)
 * [IssueCollection](./IssueCollection.html)
 * [Issue](./Issue.html)
