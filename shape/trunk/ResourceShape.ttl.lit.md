@@ -20,17 +20,17 @@ In this section, Resource Shape is represented in RDF+Turtl format. The followin
     @base <http://docs.open-services.net/oslc-promcode/shape/> .
 
 ## ManagedItem
-   $ ResourceShape.ttl
+`$ ResourceShape.ttl
 
-   <ManagedItem> a oslc:ResourceShape ;
-   dcterms:title "Creation shape of ManagedItem"^^rdf:XMLLiteral ;
-   oslc:describes oslc_promcode:ManagedItem ;
-   oslc:property
-   <ManagedItem#dcterms-identifier> ,
-   <ManagedItem#dcterms-title> ,
-   <ManagedItem#dcterms-description> ,
-   <ManagedItem#dcterms-type>.
-
+<ManagedItem> a oslc:ResourceShape ;
+dcterms:title "Creation shape of ManagedItem"^^rdf:XMLLiteral ;
+oslc:describes oslc_promcode:ManagedItem ;
+oslc:property
+<ManagedItem#dcterms-identifier> ,
+<ManagedItem#dcterms-title> ,
+<ManagedItem#dcterms-description> ,
+<ManagedItem#dcterms-type>.
+`
 <ManagedItem#dcterms-identifier> a oslc:Property ;
 oslc:propertyDefinition dcterms:identifier ;
 oslc:name "identifier" ;
