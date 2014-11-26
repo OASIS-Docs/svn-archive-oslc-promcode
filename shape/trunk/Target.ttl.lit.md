@@ -9,7 +9,7 @@ In this section, Resource Shape is represented in RDF+Turtl format. The followin
     @prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
     @prefix promcode: <http://open-services.net/ns/promcode#> .
 
-    @base <http://open-services.net/oslc-promcode/shape/> .
+    @base <https://wiki.open-services.net/oslc-promcode/shape/> .
 
 ## Target
 
