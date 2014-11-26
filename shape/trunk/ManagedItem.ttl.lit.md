@@ -1,3 +1,21 @@
+# A Resource Shape Document of promcode:ManagedItem
+
+## Navigation
+* [Shape Document Root](../shape.html)
+* [Artifact](./Artifact.html)
+* [IssueCollection](./IssueCollection.html)
+* [Issue](./Issue.html)
+* [ManagedItemCollection](./ManagedItemCollection.html)
+* [ManagedItem](./ManagedItem.html)
+* [Measure](./Measure.html)
+* [Measurement](./Measurement.html)
+* [Plan](./Plan.html)
+* [Project](./Project.html)
+* [Report](./Report.html)
+* [ScopeItem](./ScopeItem.html)
+* [Target](./Target.html)
+* [WorkItem](./WorkItem.html)
+
 ## Conventions
 In this section, Resource Shape is represented in RDF+Turtl format. The following common URI prefixes are used throughout this section.
 
