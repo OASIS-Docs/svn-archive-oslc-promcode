@@ -11,6 +11,7 @@ This defines the definitions of the OSLC PROMCODE defined resources utilizing th
 * [Plan](./Plan.html)
 * [Report](./Report.html)
 * [Issue](./Issue.html)
+* [IssueCollection](./IssueCollection.html)
 * [WorkItem](./WorkItem.html)
 * [ScopeItem](./ScopeItem.html)
 * [Artifact](./Artifact.html)
