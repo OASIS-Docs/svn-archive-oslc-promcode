@@ -23,10 +23,10 @@ In this section, Resource Shape is represented in RDF+Turtl format. The followin
 
 | Prefixed Name | Occurs | Read-only | Value-type | Rep. | Range | Description |
 | ------------- | ------ | --------- | ---------- | ---- | ----- | ----------- |
-| dcterms:identifier | Exactly-one | unspecified | xsd:string | unspecified | A unique identifier for a ManagedItem. |
-| dcterms:title | Exactly-one | unspecified | xsd:string | unspecified | A title string for a ManagedItem. |
-| dcterms:description | Zero-or-one | unspecified | xsd:string | unspecified | A description string for a ManagedItem. |
-| dcterms:type | Zero-or-one | unspecified | xsd:string | unspecified | A type definition for a ManagedItem. |
+| dcterms:identifier | Exactly-one | unspecified | xsd:string | unspecified | unspecified |A unique identifier for a ManagedItem and ManagedItemCollection. |
+| dcterms:title | Exactly-one | unspecified | xsd:string | unspecified | unspecified |A title string for a ManagedItem and ManagedItemCollection. |
+| dcterms:description | Zero-or-one | unspecified | xsd:string | unspecified | unspecified |A description string for a ManagedItem. |
+| dcterms:type | Zero-or-one | unspecified | xsd:string | unspecified | unspecified | A type definition for a ManagedItem. |
 
     $ ResourceShape.ttl (+)
     
@@ -64,6 +64,12 @@ In this section, Resource Shape is represented in RDF+Turtl format. The followin
     oslc:occurs oslc:Exactly-one .
 
 ## ManagedItemCollection
+
+| Prefixed Name | Occurs | Read-only | Value-type | Rep. | Range | Description |
+| ------------- | ------ | --------- | ---------- | ---- | ----- | ----------- |
+| dcterms:date | Exactly-one | unspecified | xsd:dateTime | unspecified | unspecified | |
+| oslc_promcode:belongsTo | Zero-or-one | unspecified | xsd:dateTime | unspecified | unspecified | |
+| oslc_promcode:collects | One-or-many | unspecified | xsd:dateTime | ManagedItem | unspecified | |
 
     $ ResourceShape.ttl (+)
     <ManagedItemCollection> a oslc:ResourceShape ;
