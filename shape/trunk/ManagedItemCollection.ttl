@@ -1,0 +1,49 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix oslc: <http://open-services.net/ns/core#> .
+@prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
+@prefix promcode: <http://open-services.net/ns/promcode#> .
+
+@base <https://wiki.open-services.net/oslc-promcode/shape/> .
+<ManagedItemCollection> a oslc:ResourceShape ;
+    dcterms:title "Creation shape of ManagedItemCollection"^^rdf:XMLLiteral ;
+    oslc:describes promcode:ManagedItemCollection ;
+    oslc:property
+        <ManagedItemCollection#dcterms-identifier> ,
+        <ManagedItemCollection#dcterms-title> ,
+        <ManagedItemCollection#dcterms-date> ,
+        <ManagedItemCollection#belongsTo> ,
+        <ManagedItemCollection#collects>
+    .
+<ManagedItemCollection#dcterms-identifier> a oslc:Property ;
+    oslc:propertyDefinition dcterms:identifier ;
+    oslc:name "identifier" ;
+    oslc:valueType xsd:string ;
+    oslc:occurs oslc:Exactly-one .
+<ManagedItemCollection#dcterms-title> a oslc:Property ;
+    oslc:propertyDefinition dcterms:title ;
+    oslc:name "title" ;
+    oslc:valueType xsd:string ;
+    oslc:occurs oslc:Zero-or-one .
+<ManagedItemCollection#dcterms-date> a oslc:Property ;
+    oslc:propertyDefinition dcterms:date ;
+    oslc:name "date" ;
+    oslc:valueType xsd:dateTime ;
+    oslc:occurs oslc:Zero-or-one .
+<ManagedItemCollection#belongsTo> a oslc:Property ;
+    oslc:propertyDefinition promcode:belongsTo ;
+    oslc:name "belongsTo" ;
+    oslc:valueType oslc:AnyResource ;
+    oslc:range promcode:Project ;
+    oslc:valueShape <Project> ;
+    oslc:occurs oslc:Zero-or-one .
+
+<ManagedItemCollection#collects> a oslc:Property ;
+    oslc:propertyDefinition promcode:collects;
+    oslc:name "collects" ;
+    oslc:valueType oslc:AnyResource ;
+    oslc:occurs oslc:Zero-or-many ;
+    oslc:range promcode:ManagedItem ;
+    oslc:valueShape <ManagedItem>
+    .

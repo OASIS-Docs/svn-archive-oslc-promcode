@@ -1,0 +1,30 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix oslc: <http://open-services.net/ns/core#> .
+@prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
+@prefix promcode: <http://open-services.net/ns/promcode#> .
+
+@base <https://wiki.open-services.net/oslc-promcode/shape/> .
+<Issue> a oslc:ResourceShape ;
+    dcterms:title "Creation shape of Issue"^^rdf:XMLLiteral ;
+    oslc:describes promcode:Issue ;
+    ext:extendsShape <ManagedItem> ;
+    oslc:property  <Issue#raisedBy>, <Issue#rasedDate>
+    .
+
+<Issue#raisedBy> a oslc:Property ;
+    oslc:propertyDefinition promcode:raisedBy;
+    oslc:name "raisedBy" ;
+    oslc:occurs oslc:Zero-or-many ;
+    oslc:valueType oslc:Resource ;
+    oslc:valueShape <ManagedItem> ;
+    oslc:range promcode:ManagedItem ;
+    .
+
+<Issue#raisedDate> a oslc:Property ;
+    oslc:propertyDefinition promcode:raisedDate;
+    oslc:name "raisedDate";
+    oslc:occurs oslc:Zero-or-one;
+    oslc:valueType xsd:dateTime
+    .

@@ -1,0 +1,36 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix oslc: <http://open-services.net/ns/core#> .
+@prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
+@prefix promcode: <http://open-services.net/ns/promcode#> .
+
+@base <https://wiki.open-services.net/oslc-promcode/shape/> .
+<Artifact> a oslc:ResourceShape ;
+    dcterms:title "Creation shape of Artifact"^^rdf:XMLLiteral ;
+    oslc:describes promcode:Artifact ;
+    ext:extendsShape <ManagedItem> ;
+    oslc:property
+        <Artifact#isPartOf>,
+        <Artifact#producedBy>
+    .
+
+<Artifact#isPartOf> a oslc:Property ;
+    oslc:propertyDefinition promcode:isPartOf;
+    oslc:name "isPartOf" ;
+    oslc:occurs oslc:Zero-or-one ;
+    oslc:valueType oslc:Resource ;
+    oslc:range promcode:Artifact ;
+    oslc:valueShape <Artifact> ;
+    .
+
+<Artifact#producedFor> a oslc:Property ;
+    oslc:propertyDefinition promcode:producedFor;
+    oslc:name "producedFor" ;
+    oslc:occurs oslc:Zeor-or-many ;
+    oslc:valueType oslc:Resource ;
+    oslc:range promcode:ScopeItem, promcode:WorkItem ;
+    oslc:valueShape
+        <ScopeItem> ,
+        <WorkItem>
+    .

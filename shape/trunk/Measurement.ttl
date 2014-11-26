@@ -1,0 +1,39 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix oslc: <http://open-services.net/ns/core#> .
+@prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
+@prefix promcode: <http://open-services.net/ns/promcode#> .
+
+@base <https://wiki.open-services.net/oslc-promcode/shape/> .
+<Measurement> a oslc:ResourceShape ;
+    dcterms:title "Creation shape of Measurement"^^rdf:XMLLiteral ;
+    oslc:describes promcode:Measurement ;
+    oslc:property
+        <Measurement#dcterms-date> ,
+        <Measurement#measures> ,
+        <Measurement#observes>
+    .
+<Measurement#dcterms-date> a oslc:Property ;
+    oslc:propertyDefinition promcode:date ;
+    oslc:name "date" ;
+    oslc:occurs oslc:Exactly-one ;
+    oslc:valueType xsd:dataTime    
+    .
+<Measurement#measures> a oslc:Property ;
+    oslc:propertyDefinition promcode:measures;
+    oslc:name "measures";
+    oslc:occurs oslc:Exactly-one;
+    oslc:valueType oslc:Resource;
+    oslc:range promcode:Artifact;
+    oslc:valueShape <Artifact>
+    .
+
+<Measurement#observes> a oslc:Property ;
+    oslc:propertyDefinition promcode:observes;
+    oslc:name "observes";
+    oslc:occurs oslc:Zero-or-many;
+    oslc:valueType oslc:Resource;
+    oslc:range promcode:Artifact;
+    oslc:valueShape <Measure>
+    .
