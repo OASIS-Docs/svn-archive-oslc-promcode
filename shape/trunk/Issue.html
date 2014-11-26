@@ -29,6 +29,13 @@
 <td align="left">promcode:ManagedItem</td>
 <td align="left">raisedBy is a relation between issues and managed items. An issue may be raised by one or more managed items. Note that that property is closely related to dcterms:relation and should be regarded as a subproperty of it.</td>
 </tr>
+<tr class="even">
+<td align="left">promcode:raisedDate</td>
+<td align="left">Zero-or-one</td>
+<td align="left">xsd:dateTime</td>
+<td align="left">unspecified</td>
+<td align="left">raisedDate is a attribute which describes the date of the issue raised on.</td>
+</tr>
 </tbody>
 </table>
 <pre><code>$ Issue.ttl (+)
@@ -36,7 +43,7 @@
     dcterms:title &quot;Creation shape of Issue&quot;^^rdf:XMLLiteral ;
     oslc:describes promcode:Issue ;
     ext:extendsShape &lt;ManagedItem&gt; ;
-    oslc:property  &lt;Issue#raisedBy&gt;
+    oslc:property  &lt;Issue#raisedBy&gt;, &lt;Issue#rasedDate&gt;
     .
 
 &lt;Issue#raisedBy&gt; a oslc:Property ;
@@ -46,4 +53,11 @@
     oslc:valueType oslc:Resource ;
     oslc:valueShape &lt;ManagedItem&gt; ;
     oslc:range promcode:ManagedItem ;
+    .
+
+&lt;Issue#raisedDate&gt; a oslc:Property ;
+    oslc:propertyDefinition promcode:raisedDate;
+    oslc:name &quot;raisedDate&quot;;
+    oslc:occurs oslc:Zero-or-one;
+    oslc:valueType xsd:dateTime
     .</code></pre>

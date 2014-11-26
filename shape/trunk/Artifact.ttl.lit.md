@@ -17,7 +17,7 @@ An artifact is a work product that is produced in a project. An artifact may be 
 | Prefixed Name | Occurs | Value-type | Range | Description |
 | ------------- | ------ | ---------- | ----- | ----------- |
 | promcode:isPartOf | Zero-or-one | oslc:Resource | promcode:Artifact | |
-| promcode:producedBy | Zero-or-many | oslc:Resource | promcode:ScopeItem, promcode:WorkItem | producedBy is a relation between artifacts and scope items or work items. Artifacts are produced in the course of implementing scope and work items. |
+| promcode:producedFor | Zero-or-many | oslc:Resource | promcode:ScopeItem, promcode:WorkItem | producedBy is a relation between artifacts and scope items or work items. Artifacts are produced in the course of implementing scope and work items. |
 
     $ Artifact.ttl (+)
     <Artifact> a oslc:ResourceShape ;
@@ -38,9 +38,9 @@ An artifact is a work product that is produced in a project. An artifact may be 
         oslc:valueShape <Artifact> ;
         .
     
-    <Artifact#producedBy> a oslc:Property ;
-        oslc:propertyDefinition promcode:producedBy;
-        oslc:name "producedBy" ;
+    <Artifact#producedFor> a oslc:Property ;
+        oslc:propertyDefinition promcode:producedFor;
+        oslc:name "producedFor" ;
         oslc:occurs oslc:Zeor-or-many ;
         oslc:valueType oslc:Resource ;
         oslc:range promcode:ScopeItem, promcode:WorkItem ;
