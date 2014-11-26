@@ -16,7 +16,7 @@ A measurement measures some aspect of an artifact at some point in time. This cl
 
 | Prefixed Name | Occurs | Value-type | Range | Description |
 | ------------- | ------ | --------- | ---------- | ---- | ----- | ----------- |
-| promcode:date | Zero-or-one | unspecified | unspecified | date is either a property of Measurements or a property of ManagementItemCollection. It is the date on which the measurement was made when it is used in Measurements. It is the date on which the collection is held when it is used in ManagedItemCollection. |
+| dcterms:date | Exactly-one | xsd:dateTime | unspecified | date is either a property of Measurements or a property of ManagementItemCollection. It is the date on which the measurement was made when it is used in Measurements. It is the date on which the collection is held when it is used in ManagedItemCollection. |
 | promcode:measures | Exactly-one | oslc:Resource | promcode:Artifact | measures is a relation between measurements and artifacts. A measurement measures an artifact. Note that this property is related to similar properties in the OSLC EMS specification which should by used instead.|
 | promcode:observes | Zero-or-many | oslc:Resource | promcode:Measure |  observes is a relation between measurements and measures. A measurement observes a measure. Note that is property is related to similar properties in the OSLC EMS specification which should by used instead.|
 
@@ -25,15 +25,16 @@ A measurement measures some aspect of an artifact at some point in time. This cl
         dcterms:title "Creation shape of Measurement"^^rdf:XMLLiteral ;
         oslc:describes promcode:Measurement ;
         oslc:property
-            <Measurement#date> ,
+            <Measurement#dcterms-date> ,
             <Measurement#measures> ,
             <Measurement#observes>
         .
-    <Measurement#date> a oslc:Property ;
+    <Measurement#dcterms-date> a oslc:Property ;
         oslc:propertyDefinition promcode:date ;
         oslc:name "date" ;
-        oslc:occurs oslc:One-or-many
-    .
+        oslc:occurs oslc:Exactly-one ;
+        oslc:valueType xsd:dataTime	
+        .
     <Measurement#measures> a oslc:Property ;
         oslc:propertyDefinition promcode:measures;
         oslc:name "measures";

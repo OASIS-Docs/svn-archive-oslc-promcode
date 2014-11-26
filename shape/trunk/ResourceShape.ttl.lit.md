@@ -16,5 +16,5 @@ This defines the definitions of the OSLC PROMCODE defined resources utilizing th
 * [Artifact](./Artifact.html)
 * [Measure](./Measure.html)
 * [Measurement](./Measurement.html)
-* [MeasurementCriteria](./MeasurementCriteria.html)
+* [Target](./Target.html)
 * [Project](./Project.html)

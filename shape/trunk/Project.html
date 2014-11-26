@@ -23,13 +23,62 @@
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">dcterms:identifier</td>
+<td align="left">Exactly-one</td>
+<td align="left">xsd:string</td>
+<td align="left">unspecified</td>
+<td align="left"></td>
+</tr>
+<tr class="even">
+<td align="left">dcterms:title</td>
+<td align="left">Zero-or-one</td>
+<td align="left">xsd:string</td>
+<td align="left">unspecified</td>
+<td align="left"></td>
+</tr>
+<tr class="odd">
+<td align="left">dcterms:description</td>
+<td align="left">Zero-or-one</td>
+<td align="left">xsd:string</td>
+<td align="left">unspecified</td>
+<td align="left"></td>
+</tr>
+<tr class="even">
+<td align="left">promcode:plannedStartDate</td>
+<td align="left">Zero-or-one</td>
+<td align="left">xsd:dateTime</td>
+<td align="left">unspecified</td>
+<td align="left"></td>
+</tr>
+<tr class="odd">
+<td align="left">promcode:actualStartDate</td>
+<td align="left">Zero-or-one</td>
+<td align="left">xsd:dateTime</td>
+<td align="left">unspecified</td>
+<td align="left"></td>
+</tr>
+<tr class="even">
+<td align="left">promcode:plannedEndDate</td>
+<td align="left">Zero-or-one</td>
+<td align="left">xsd:dateTime</td>
+<td align="left">unspecified</td>
+<td align="left"></td>
+</tr>
+<tr class="odd">
+<td align="left">promcode:actualEndDate</td>
+<td align="left">Zero-or-one</td>
+<td align="left">xsd:dateTime</td>
+<td align="left">unspecified</td>
+<td align="left"></td>
+</tr>
+<tr class="even">
 <td align="left">promcode:typeOfScopeItemSize</td>
 <td align="left">Zero-or-one</td>
 <td align="left">oslc:Resource</td>
 <td align="left">unspecified</td>
 <td align="left">typeOfScopeItemSize is a relation between Project and MeasureType. It defines type of size which all the ScopeItems refer to in a project.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td align="left">promcode:unitOfScopeItemSize</td>
 <td align="left">Zero-or-one</td>
 <td align="left">oslc:Resource</td>
@@ -44,9 +93,57 @@
     oslc:describes promcode:Project ;
     oslc:property
         &lt;Project#typeOfScopeItemSize&gt; ,
-        &lt;Project#unitOfScopeItemSize&gt;
+        &lt;Project#unitOfScopeItemSize&gt; ,
+        &lt;Project#dcterms-identifier&gt; ,
+        &lt;Project#dcterms-title&gt; ,
+        &lt;Project#dcterms-description&gt; ,
+        &lt;Project#plannedStartDate&gt; ,
+        &lt;Project#actualStartDate&gt; ,
+        &lt;Project#plannedEndDate&gt; ,
+        &lt;Project#actualEndDate&gt;
 .
-
+&lt;Project#dcterms-identifier&gt; a oslc:Property ;
+    oslc:propertyDefinition dcterms:identifier;
+    oslc:name &quot;identifier&quot;;
+    oslc:occurs oslc:Exactly-one;
+    oslc:valueType xsd:string
+    .
+&lt;Project#dcterms-title&gt; a oslc:Property ;
+    oslc:propertyDefinition dcterms:title;
+    oslc:name &quot;title&quot;;
+    oslc:occurs oslc:Zero-or-one;
+    oslc:valueType xsd:string
+    .
+&lt;Project#dcterms-description&gt; a oslc:Property ;
+    oslc:propertyDefinition dcterms:description;
+    oslc:name &quot;description&quot;;
+    oslc:occurs oslc:Zero-or-one;
+    oslc:valueType xsd:string
+    .
+&lt;Project#plannedStartDate&gt; a oslc:Property ;
+    oslc:propertyDefinition promcode:plannedStartDate;
+    oslc:name &quot;plannedStartDate&quot;;
+    oslc:occurs oslc:Zero-or-one;
+    oslc:valueType xsd:dateTime
+    .
+&lt;Project#actualStartDate&gt; a oslc:Property ;
+    oslc:propertyDefinition promcode:actualStartDate;
+    oslc:name &quot;actualStartDate&quot;;
+    oslc:occurs oslc:Zero-or-one;
+    oslc:valueType xsd:dateTime
+    .
+&lt;Project#plannedEndDate&gt; a oslc:Property ;
+    oslc:propertyDefinition promcode:plannedEndDate;
+    oslc:name &quot;plannedEndDate&quot;;
+    oslc:occurs oslc:Zero-or-one;
+    oslc:valueType xsd:dateTime
+    .
+&lt;Project#actualEndDate&gt; a oslc:Property ;
+    oslc:propertyDefinition promcode:actualEndDate;
+    oslc:name &quot;actualEndDate&quot;;
+    oslc:occurs oslc:Zero-or-one;
+    oslc:valueType xsd:dateTime
+    .
 &lt;Project#typeOfScoleItemSize&gt; a oslc:Property ;
     oslc:propertyDefinition promcode:typeOfScopeItemSize;
     oslc:name &quot;typeOfScopeItemSize&quot;;

@@ -1,6 +1,6 @@
 <h2 id="conventions">Conventions</h2>
 <p>In this section, Resource Shape is represented in RDF+Turtl format. The following common URI prefixes are used throughout this section.</p>
-<pre><code>$ MeasurementCriteria.ttl
+<pre><code>$ Target.ttl
 @prefix rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
 @prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
 @prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
@@ -9,8 +9,8 @@
 @prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 @base &lt;http://open-services.net/oslc-promcode/shape/&gt; .</code></pre>
-<h2 id="measurementcriteria">MeasurementCriteria</h2>
-<p>A measurement criterion is value which an artifact should be achieved by a supplier until the project completes.</p>
+<h2 id="target">Target</h2>
+<p>A target is value which an artifact should be achieved by a supplier until the project completes.</p>
 <table>
 <thead>
 <tr class="header">
@@ -27,27 +27,27 @@
 <td align="left">Exactly-one</td>
 <td align="left">oslc:Resource</td>
 <td align="left">promcode:Artifact</td>
-<td align="left">definedFor is a relation between a MeasurementCriteria and an Artifact. Before project execution, an acquirer and a supplier define a criterion for an artifact. The criterion may relate quality assurance. The supplier makes effort to achieve the criteria until project completion. Some artifact may define no criterion.</td>
+<td align="left">definedFor is a relation between a Target and an Artifact. Before project execution, an acquirer and a supplier define a criterion for an artifact. The criterion may relate quality assurance. The supplier makes effort to achieve the criteria until project completion. Some artifact may define no criterion.</td>
 </tr>
 <tr class="even">
 <td align="left">promcode:determines</td>
 <td align="left">Zero-or-many</td>
 <td align="left">oslc:Resource</td>
 <td align="left">promcode:Measure</td>
-<td align="left">determins is a relation between a MeasurementCriteria and Measures. Before project execution, an acquirer and a supplier determine which type of measure should be used. Once selected, the measures are traced until project completion.</td>
+<td align="left">determins is a relation between a Target and Measures. Before project execution, an acquirer and a supplier determine which type of measure should be used. Once selected, the measures are traced until project completion.</td>
 </tr>
 </tbody>
 </table>
-<pre><code>$ MeasurementCriteria.ttl (+)
-&lt;MeasurementCriteria&gt; a oslc:ResourceShape ;
-    dcterms:title &quot;Creation shape of MeasurementCriteria&quot;^^rdf:XMLLiteral ;
-    oslc:describes promcode:MeasurementCriteria ;
+<pre><code>$ Target.ttl (+)
+&lt;Target&gt; a oslc:ResourceShape ;
+    dcterms:title &quot;Creation shape of Target&quot;^^rdf:XMLLiteral ;
+    oslc:describes promcode:Target ;
     oslc:property
-&lt;MeasurementCriteria#definedFor&gt; ,
-&lt;MeasurementCriteria#determines&gt;
+        &lt;Target#definedFor&gt; ,
+        &lt;Target#determines&gt;
     .
     
-&lt;MeasurementCriteria#definedFor&gt; a oslc:Property ;
+&lt;Target#definedFor&gt; a oslc:Property ;
     oslc:propertyDefinition promcode:definedFor ;
     oslc:name &quot;definedFor&quot; ;
     oslc:occurs oslc:Exactly-one ;
@@ -56,7 +56,7 @@
     oslc:valueShape &lt;Artifact&gt; ;
     .
     
-&lt;MeasurementCriteria#determines&gt; a oslc:Property ;
+&lt;Target#determines&gt; a oslc:Property ;
     oslc:propertyDefinition promcode:determines;
     oslc:name &quot;determines&quot;;
     oslc:occurs oslc:Zero-or-many;

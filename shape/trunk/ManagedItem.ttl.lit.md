@@ -17,9 +17,8 @@ A managed item is a scope item, work item, artifact, issue, or some other entity
 | Prefixed Name | Occurs | Value-type | Range | Description |
 | --------------| ------ | ---------- | ----- | ----------- |
 | dcterms:identifier | Exactly-one | xsd:string | unspecified |A unique identifier for a ManagedItem and ManagedItemCollection. |
-| dcterms:title | Exactly-one | xsd:string | unspecified | A title string for a ManagedItem and ManagedItemCollection. |
+| dcterms:title | Zero-or-one | xsd:string | unspecified | A title string for a ManagedItem and ManagedItemCollection. |
 | dcterms:description | Zero-or-one | xsd:string | unspecified |A description string for a ManagedItem. |
-| dcterms:type | Zero-or-one | xsd:string | unspecified | A type definition for a ManagedItem. |
 
     $ ManagedItem.ttl (+)
     
@@ -33,20 +32,19 @@ A managed item is a scope item, work item, artifact, issue, or some other entity
     .
     
     <ManagedItem#dcterms-identifier> a oslc:Property ;
-    oslc:propertyDefinition dcterms:identifier ;
-    oslc:name "identifier" ;
-    oslc:valueType xsd:string ;
-    oslc:occurs oslc:Exactly-one .
+        oslc:propertyDefinition dcterms:identifier ;
+		oslc:name "identifier" ;
+		oslc:valueType xsd:string ;
+		oslc:occurs oslc:Exactly-one .
     
     <ManagedItem#dcterms-title> a oslc:Property ;
-    oslc:propertyDefinition dcterms:title ;
-    oslc:name "title" ;
-    oslc:valueType xsd:string ;
-    oslc:occurs oslc:Zero-or-one .
+		oslc:propertyDefinition dcterms:title ;
+		oslc:name "title" ;
+		oslc:valueType xsd:string ;
+		oslc:occurs oslc:Zero-or-one .
     
     <ManagedItem#dcterms-description> a oslc:Property ;
-    oslc:propertyDefinition dcterms:description ;
-    oslc:name "description" ;
-    oslc:valueType xsd:string ;
-    oslc:occurs oslc:Zero-or-one .
-    
+		oslc:propertyDefinition dcterms:description ;
+		oslc:name "description" ;
+		oslc:valueType xsd:string ;
+		oslc:occurs oslc:Zero-or-one .

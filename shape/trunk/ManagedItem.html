@@ -31,7 +31,7 @@
 </tr>
 <tr class="even">
 <td align="left">dcterms:title</td>
-<td align="left">Exactly-one</td>
+<td align="left">Zero-or-one</td>
 <td align="left">xsd:string</td>
 <td align="left">unspecified</td>
 <td align="left">A title string for a ManagedItem and ManagedItemCollection.</td>
@@ -42,13 +42,6 @@
 <td align="left">xsd:string</td>
 <td align="left">unspecified</td>
 <td align="left">A description string for a ManagedItem.</td>
-</tr>
-<tr class="even">
-<td align="left">dcterms:type</td>
-<td align="left">Zero-or-one</td>
-<td align="left">xsd:string</td>
-<td align="left">unspecified</td>
-<td align="left">A type definition for a ManagedItem.</td>
 </tr>
 </tbody>
 </table>
@@ -64,19 +57,19 @@
 .
 
 &lt;ManagedItem#dcterms-identifier&gt; a oslc:Property ;
-oslc:propertyDefinition dcterms:identifier ;
-oslc:name &quot;identifier&quot; ;
-oslc:valueType xsd:string ;
-oslc:occurs oslc:Exactly-one .
+    oslc:propertyDefinition dcterms:identifier ;
+    oslc:name &quot;identifier&quot; ;
+    oslc:valueType xsd:string ;
+    oslc:occurs oslc:Exactly-one .
 
 &lt;ManagedItem#dcterms-title&gt; a oslc:Property ;
-oslc:propertyDefinition dcterms:title ;
-oslc:name &quot;title&quot; ;
-oslc:valueType xsd:string ;
-oslc:occurs oslc:Zero-or-one .
+    oslc:propertyDefinition dcterms:title ;
+    oslc:name &quot;title&quot; ;
+    oslc:valueType xsd:string ;
+    oslc:occurs oslc:Zero-or-one .
 
 &lt;ManagedItem#dcterms-description&gt; a oslc:Property ;
-oslc:propertyDefinition dcterms:description ;
-oslc:name &quot;description&quot; ;
-oslc:valueType xsd:string ;
-oslc:occurs oslc:Zero-or-one .</code></pre>
+    oslc:propertyDefinition dcterms:description ;
+    oslc:name &quot;description&quot; ;
+    oslc:valueType xsd:string ;
+    oslc:occurs oslc:Zero-or-one .</code></pre>

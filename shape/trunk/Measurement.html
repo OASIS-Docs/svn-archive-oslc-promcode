@@ -23,9 +23,9 @@
 </thead>
 <tbody>
 <tr class="odd">
-<td align="left">promcode:date</td>
-<td align="left">Zero-or-one</td>
-<td align="left">unspecified</td>
+<td align="left">dcterms:date</td>
+<td align="left">Exactly-one</td>
+<td align="left">xsd:dateTime</td>
 <td align="left">unspecified</td>
 <td align="left">date is either a property of Measurements or a property of ManagementItemCollection. It is the date on which the measurement was made when it is used in Measurements. It is the date on which the collection is held when it is used in ManagedItemCollection.</td>
 </tr>
@@ -50,15 +50,16 @@
     dcterms:title &quot;Creation shape of Measurement&quot;^^rdf:XMLLiteral ;
     oslc:describes promcode:Measurement ;
     oslc:property
-        &lt;Measurement#date&gt; ,
+        &lt;Measurement#dcterms-date&gt; ,
         &lt;Measurement#measures&gt; ,
         &lt;Measurement#observes&gt;
     .
-&lt;Measurement#date&gt; a oslc:Property ;
+&lt;Measurement#dcterms-date&gt; a oslc:Property ;
     oslc:propertyDefinition promcode:date ;
     oslc:name &quot;date&quot; ;
-    oslc:occurs oslc:One-or-many
-.
+    oslc:occurs oslc:Exactly-one ;
+    oslc:valueType xsd:dataTime 
+    .
 &lt;Measurement#measures&gt; a oslc:Property ;
     oslc:propertyDefinition promcode:measures;
     oslc:name &quot;measures&quot;;

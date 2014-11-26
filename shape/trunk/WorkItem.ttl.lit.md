@@ -82,7 +82,7 @@ A work item describes work to be performed in a project delivery contract. It ad
         oslc:range promcode:ScopeItem, promcode:Artifact ;
         oslc:valueShape
             <ScopeItem> ,
-            <Artifact> ;
+            <Artifact>
         .
     
     <WorkItem#representedBy> a oslc:Property ;
