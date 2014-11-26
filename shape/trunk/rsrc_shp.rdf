@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rdf:RDF
+	xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+	xmlns:dcterms="http://purl.org/dc/terms/"
+	xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+	xmlns:oslc="http://open-services.net/ns/core#"
+	xmlns:ext="http://ww.w3.org/TODO:extendsShapeNameSpace"
+	xmlns:oslc_promcode="http://docs.open-services.net/oslc-promcode/ns#">
+
+<rdf:Description rdf:about="http://docs.open-services.net/oslc-promcode/shape/ManagedItem">
+	<rdf:type rdf:resource="http://open-services.net/ns/core#ResourceShape"/>
+	<dcterms:title rdf:parseType="Literal">Creation shape of ManagedItem</dcterms:title>
+	<oslc:describes rdf:resource="http://docs.open-services.net/oslc-promcode/ns#ManagedItem"/>
+	<oslc:property rdf:resource="http://docs.open-services.net/oslc-promcode/shape/ManagedItem#dcterms-identifier"/>
+	<oslc:property rdf:resource="http://docs.open-services.net/oslc-promcode/shape/ManagedItem#dcterms-title"/>
+	<oslc:property rdf:resource="http://docs.open-services.net/oslc-promcode/shape/ManagedItem#dcterms-description"/>
+	<oslc:property rdf:resource="http://docs.open-services.net/oslc-promcode/shape/ManagedItem#dcterms-type"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://docs.open-services.net/oslc-promcode/shape/ManagedItem#dcterms-identifier">
+	<rdf:type rdf:resource="http://open-services.net/ns/core#Property"/>
+	<oslc:propertyDefinition rdf:resource="http://purl.org/dc/terms/identifier"/>
+	<oslc:name>identifier</oslc:name>
+	<oslc:valueType rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+	<oslc:occurs rdf:resource="http://open-services.net/ns/core#Exactly-one"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://docs.open-services.net/oslc-promcode/shape/ManagedItem#dcterms-title">
+	<rdf:type rdf:resource="http://open-services.net/ns/core#Property"/>
+	<oslc:propertyDefinition rdf:resource="http://purl.org/dc/terms/title"/>
+	<oslc:name>title</oslc:name>
+	<oslc:valueType rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+	<oslc:occurs rdf:resource="http://open-services.net/ns/core#Zero-or-one"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://docs.open-services.net/oslc-promcode/shape/ManagedItem#dcterms-description">
+	<rdf:type rdf:resource="http://open-services.net/ns/core#Property"/>
+	<oslc:propertyDefinition rdf:resource="http://purl.org/dc/terms/description"/>
+	<oslc:name>description</oslc:name>
+	<oslc:valueType rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+	<oslc:occurs rdf:resource="http://open-services.net/ns/core#Zero-or-one"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://docs.open-services.net/oslc-promcode/shape/ManagedItem#dcterms-type">
+	<rdf:type rdf:resource="http://open-services.net/ns/core#Property"/>
+	<oslc:propertyDefinition rdf:resource="http://purl.org/dc/terms/type"/>
+	<oslc:name>type</oslc:name>
+	<oslc:valueType rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+	<oslc:occurs rdf:resource="http://open-services.net/ns/core#Exactly-one"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#ManagedItemCollection">
+	<rdf:type rdf:resource="http://open-services.net/ns/core#ResourceShape"/>
+	<dcterms:title rdf:parseType="Literal">Creation shape of ManagedItemCollection</dcterms:title>
+	<oslc:describes rdf:resource="http://docs.open-services.net/oslc-promcode/ns#ManagedItemCollection"/>
+	<oslc:property rdf:resource="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#dcterms-identifier"/>
+	<oslc:property rdf:resource="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#dcterms-title"/>
+	<oslc:property rdf:resource="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#dcterms-date"/>
+	<oslc:property rdf:resource="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#ManagedItemCollection-belongsTo"/>
+	<oslc:property rdf:resource="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#ManagedItemCollection-collects"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#dcterms-date">
+	<rdf:type rdf:resource="http://open-services.net/ns/core#Property"/>
+	<oslc:propertyDefinition rdf:resource="http://purl.org/dc/terms/date"/>
+	<oslc:name>date</oslc:name>
+	<oslc:valueType rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+	<oslc:occurs rdf:resource="http://open-services.net/ns/core#Exactly-one"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#ManagedItemCollection-belongsTo">
+	<rdf:type rdf:resource="http://open-services.net/ns/core#Property"/>
+	<oslc:propertyDefinition rdf:resource="http://docs.open-services.net/oslc-promcode/ns#belongsTo"/>
+	<oslc:name>belongsTo</oslc:name>
+	<oslc:occurs rdf:resource="http://open-services.net/ns/core#Zero-or-one"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#ManagedItemCollection-collects">
+	<rdf:type rdf:resource="http://open-services.net/ns/core#Property"/>
+	<oslc:propertyDefinition rdf:resource="http://docs.open-services.net/oslc-promcode/ns#collects"/>
+	<oslc:name>collects</oslc:name>
+	<oslc:occurs rdf:resource="http://open-services.net/ns/core#One-or-many"/>
+	<oslc:valueShape rdf:resource="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#ManagedItem"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#Plan">
+	<rdf:type rdf:resource="http://open-services.net/ns/core#ResourceShape"/>
+	<dcterms:title rdf:parseType="Literal">Creation shape of Plan</dcterms:title>
+	<oslc:describes rdf:resource="http://docs.open-services.net/oslc-promcode/ns#Plan"/>
+	<extendsShapeNameSpaceextendsShape xmlns="http://ww.w3.org/TODO:" rdf:resource="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#ManagedItemCollection"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#Report">
+	<rdf:type rdf:resource="http://open-services.net/ns/core#ResourceShape"/>
+	<dcterms:title rdf:parseType="Literal">Creation shape of Report</dcterms:title>
+	<oslc:describes rdf:resource="http://docs.open-services.net/oslc-promcode/ns#Report"/>
+	<extendsShapeNameSpaceextendsShape xmlns="http://ww.w3.org/TODO:" rdf:resource="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#ManagedItemCollection"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#Issue">
+	<rdf:type rdf:resource="http://open-services.net/ns/core#ResourceShape"/>
+	<dcterms:title rdf:parseType="Literal">Creation shape of Issue</dcterms:title>
+	<oslc:describes rdf:resource="http://docs.open-services.net/oslc-promcode/ns#Issue"/>
+	<extendsShapeNameSpaceextendsShape xmlns="http://ww.w3.org/TODO:" rdf:resource="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#ManagedItem"/>
+	<oslc:property rdf:resource="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#Issue-raisedBy"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#Issue-raisedBy">
+	<rdf:type rdf:resource="http://open-services.net/ns/core#Property"/>
+	<oslc:propertyDefinition rdf:resource="http://docs.open-services.net/oslc-promcode/ns#raisedBy"/>
+	<oslc:name>raisedBy</oslc:name>
+	<oslc:occurs rdf:resource="http://open-services.net/ns/core#One-or-many"/>
+	<oslc:valueShape rdf:resource="http://docs.open-services.net/oslc-promcode/ns#ManagedItem"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#ScopeItem">
+	<rdf:type rdf:resource="http://open-services.net/ns/core#ResourceShape"/>
+	<dcterms:title rdf:parseType="Literal">Creation shape of ScopeItem</dcterms:title>
+	<oslc:describes rdf:resource="http://docs.open-services.net/oslc-promcode/ns#ScopeItem"/>
+	<extendsShapeNameSpaceextendsShape xmlns="http://ww.w3.org/TODO:" rdf:resource="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#ManagedItem"/>
+	<oslc:property rdf:resource="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#ScopeItem-plannedSize"/>
+	<oslc:property rdf:resource="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#ScopeItem-actualSize"/>
+	<oslc:property rdf:resource="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#ScopeItem-isPartOf"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#ScopeItem-plannedSize">
+	<rdf:type rdf:resource="http://open-services.net/ns/core#Property"/>
+	<oslc:propertyDefinition rdf:resource="http://docs.open-services.net/oslc-promcode/ns#plannedSize"/>
+	<oslc:name>plannedSize</oslc:name>
+	<oslc:occurs rdf:resource="http://open-services.net/ns/core#Zero-or-one"/>
+	<oslc:valueType rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#ScopeItem-actualSize">
+	<rdf:type rdf:resource="http://open-services.net/ns/core#Property"/>
+	<oslc:propertyDefinition rdf:resource="http://docs.open-services.net/oslc-promcode/ns#actualSize"/>
+	<oslc:name>actualSize</oslc:name>
+	<oslc:occurs rdf:resource="http://open-services.net/ns/core#Zero-or-one"/>
+	<oslc:valueType rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#ScopeItem-isPartOf">
+	<rdf:type rdf:resource="http://open-services.net/ns/core#Property"/>
+	<oslc:propertyDefinition rdf:resource="http://docs.open-services.net/oslc-promcode/ns#isPartOf"/>
+	<oslc:name>isPartOf</oslc:name>
+	<oslc:occurs rdf:resource="http://open-services.net/ns/core#Zero-or-one"/>
+	<oslc:valueShape rdf:resource="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#ScopeItem"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#WorkItem">
+	<rdf:type rdf:resource="http://open-services.net/ns/core#ResourceShape"/>
+	<dcterms:title rdf:parseType="Literal">Creation shape of WorkItem</dcterms:title>
+	<oslc:describes rdf:resource="http://docs.open-services.net/oslc-promcode/ns#WorkItem"/>
+	<extendsShapeNameSpaceextendsShape xmlns="http://ww.w3.org/TODO:" rdf:resource="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#ManagedItem"/>
+	<oslc:property rdf:resource="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#WorkItem-plannedStartDate"/>
+	<oslc:property rdf:resource="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#WorkItem-actualStartDate"/>
+	<oslc:property rdf:resource="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#WorkItem-plannedEndDate"/>
+	<oslc:property rdf:resource="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#WorkItem-actualEndDate"/>
+	<oslc:property rdf:resource="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#WorkItem-isPartOf"/>
+	<oslc:property rdf:resource="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#WorkItem-requiredBy"/>
+	<oslc:property rdf:resource="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#WorkItem-representedBy"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#WorkItem-plannedStartDate">
+	<rdf:type rdf:resource="http://open-services.net/ns/core#Property"/>
+	<oslc:propertyDefinition rdf:resource="http://docs.open-services.net/oslc-promcode/ns#plannedStartDate"/>
+	<oslc:name>plannedStartDate</oslc:name>
+	<oslc:valueType rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+	<oslc:occurs rdf:resource="http://open-services.net/ns/core#Zero-or-one"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#WorkItem-actualStartDate">
+	<rdf:type rdf:resource="http://open-services.net/ns/core#Property"/>
+	<oslc:propertyDefinition rdf:resource="http://docs.open-services.net/oslc-promcode/ns#actualStartDate"/>
+	<oslc:name>actualStartDate</oslc:name>
+	<oslc:valueType rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+	<oslc:occurs rdf:resource="http://open-services.net/ns/core#Zero-or-one"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#WorkItem-plannedEndDate">
+	<rdf:type rdf:resource="http://open-services.net/ns/core#Property"/>
+	<oslc:propertyDefinition rdf:resource="http://docs.open-services.net/oslc-promcode/ns#plannedEndDate"/>
+	<oslc:name>plannedEndDate</oslc:name>
+	<oslc:valueType rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+	<oslc:occurs rdf:resource="http://open-services.net/ns/core#Zero-or-one"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#WorkItem-acutalEndDate">
+	<rdf:type rdf:resource="http://open-services.net/ns/core#Property"/>
+	<oslc:propertyDefinition rdf:resource="http://docs.open-services.net/oslc-promcode/ns#actualEndDate"/>
+	<oslc:name>actualEndDate</oslc:name>
+	<oslc:valueType rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+	<oslc:occurs rdf:resource="http://open-services.net/ns/core#Zero-or-one"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#WorkItem-isPartOf">
+	<rdf:type rdf:resource="http://open-services.net/ns/core#Property"/>
+	<oslc:propertyDefinition rdf:resource="http://docs.open-services.net/oslc-promcode/ns#isPartOf"/>
+	<oslc:name>isPartOf</oslc:name>
+	<oslc:valueShape rdf:resource="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#WorkItem"/>
+	<oslc:occurs rdf:resource="http://open-services.net/ns/core#Zero-or-one"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#WorkItem-requiredBy">
+	<rdf:type rdf:resource="http://open-services.net/ns/core#Property"/>
+	<oslc:propertyDefinition rdf:resource="http://docs.open-services.net/oslc-promcode/ns#requiredBy"/>
+	<oslc:name>requiredBy</oslc:name>
+	<oslc:valueShape rdf:resource="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#ScopeItem"/>
+	<oslc:valueShape rdf:resource="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#Artifact"/>
+	<oslc:occurs rdf:resource="http://open-services.net/ns/core#Zero-or-one"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#WorkItem-representedBy">
+	<rdf:type rdf:resource="http://open-services.net/ns/core#Property"/>
+	<oslc:propertyDefinition rdf:resource="http://docs.open-services.net/oslc-promcode/ns#representedBy"/>
+	<oslc:name>representedBy</oslc:name>
+	<oslc:occurs rdf:resource="http://open-services.net/ns/core#Zero-or-one"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#Artifact">
+	<rdf:type rdf:resource="http://open-services.net/ns/core#ResourceShape"/>
+	<dcterms:title rdf:parseType="Literal">Creation shape of Artifact</dcterms:title>
+	<oslc:describes rdf:resource="http://docs.open-services.net/oslc-promcode/ns#Artifact"/>
+	<extendsShapeNameSpaceextendsShape xmlns="http://ww.w3.org/TODO:" rdf:resource="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#ManagedItem"/>
+	<oslc:property rdf:resource="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#Artifact-isPartOf"/>
+	<oslc:property rdf:resource="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#Artifact-producedBy"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#Artifact-isPartOf">
+	<rdf:type rdf:resource="http://open-services.net/ns/core#Property"/>
+	<oslc:propertyDefinition rdf:resource="http://docs.open-services.net/oslc-promcode/ns#isPartOf"/>
+	<oslc:name>isPartOf</oslc:name>
+	<oslc:valueShape rdf:resource="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#Artifact"/>
+	<oslc:occurs rdf:resource="http://open-services.net/ns/core#Zero-or-one"/>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#Artifact-producedBy">
+	<rdf:type rdf:resource="http://open-services.net/ns/core#Property"/>
+	<oslc:propertyDefinition rdf:resource="http://docs.open-services.net/oslc-promcode/ns#producedBy"/>
+	<oslc:name>producedBy</oslc:name>
+	<oslc:valueShape rdf:resource="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#ScopeItem"/>
+	<oslc:valueShape rdf:resource="http://docs.open-services.net/oslc-promcode/shape/oslc-promcode#WorkItem"/>
+	<oslc:occurs rdf:resource="http://open-services.net/ns/core#Zeor-or-one"/>
+</rdf:Description>
+
+</rdf:RDF>
