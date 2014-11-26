@@ -17,7 +17,7 @@
 * [WorkItem](./WorkItem.html)
 
 ## Conventions
-In this section, Resource Shape is represented in RDF+Turtl format. The following common URI prefixes are used throughout this section.
+In this section, Resource Shape is represented in RDF+Turtle format. The following common URI prefixes are used throughout this section.
 
     $ ScopeItem.ttl
     @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
