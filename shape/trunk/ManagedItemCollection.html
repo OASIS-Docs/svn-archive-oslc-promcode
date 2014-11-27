@@ -45,14 +45,14 @@
 <td align="left">Exactly-one</td>
 <td align="left">xsd:string</td>
 <td align="left">unspecified</td>
-<td align="left"></td>
+<td align="left">identifier is a attribute to distinguish ManagedItemCollection each other for systems.</td>
 </tr>
 <tr class="even">
 <td align="left">dcterms:title</td>
 <td align="left">Zero-or-one</td>
 <td align="left">xsd:string</td>
 <td align="left">unspecified</td>
-<td align="left"></td>
+<td align="left">title is a attribute to distinguish ManagedItemCollection each other for stakeholders. A title should be simple but descriptive.</td>
 </tr>
 <tr class="odd">
 <td align="left">dcterms:date</td>
@@ -72,8 +72,8 @@
 <td align="left">promcode:collects</td>
 <td align="left">Zero-or-many</td>
 <td align="left">oslc:AnyResource</td>
-<td align="left">promcode:ManagedItem</td>
-<td align="left">collects is a relation between a ManagedItemCollection and ManagedItems. ManagedItemCollection collects any combination of subclass such as a scope item, work item, artifact or issue.</td>
+<td align="left">promcode:Artifact, promcode:ScopeItem, promcode:WorkItem</td>
+<td align="left">collects is a relation between a ManagedItemCollection ManagedItems. ManagedItemCollection only collects any combination of artifacts, scope items or work items.</td>
 </tr>
 </tbody>
 </table>
@@ -116,6 +116,6 @@
     oslc:name &quot;collects&quot; ;
     oslc:valueType oslc:AnyResource ;
     oslc:occurs oslc:Zero-or-many ;
-    oslc:range promcode:ManagedItem ;
+    oslc:range promcode:Artifact, promcode:ScopeItem, promcode:WorkItem ;
     oslc:valueShape &lt;ManagedItem&gt;
     .</code></pre>

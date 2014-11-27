@@ -29,6 +29,26 @@
 @base &lt;https://wiki.open-services.net/oslc-promcode/shape/&gt; .</code></pre>
 <h2 id="issuecollection">IssueCollection</h2>
 <p>An IssueCollection is a resource which is a subclass of ManagedItemCollection. An IssueCollection only collects a set of Issues.</p>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Prefixed Name</th>
+<th align="left">Occurs</th>
+<th align="left">Value-type</th>
+<th align="left">Range</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">promcode:collects</td>
+<td align="left">Zero-or-one</td>
+<td align="left">oslc:Resource</td>
+<td align="left">promcode:Issue</td>
+<td align="left">collects is a relation between IssueCollection and Issue. Issues are usually managed differently to other ManagedItems.</td>
+</tr>
+</tbody>
+</table>
 <pre><code>$ IssueCollection.ttl (+)
     &lt;IssueCollection&gt; a oslc:ResourceShape ;
         dcterms:title &quot;Creation shape of IssueCollection&quot;^^rdf:XMLLiteral ;

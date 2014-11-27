@@ -35,7 +35,7 @@ In this section, Resource Shape is represented in RDF+Turtle format. The followi
 | ------------- | ------ | ---------- | ----- | ----------- |
 | promcode:plannedSize | Zero-or-one | xsd:decimal | unspecified | plannedSize is an estimate of the planned size of a scope item. The unit of size is implicit because an acquirer and suppliers preliminarily agree the unit of size.|
 | promcode:actualSize | Zero-or-one |  xsd:decimal | unspecified | actualSize is a measurement of the actual size of a scope item. The unit of size is implicit because an acquirer and suppliers preliminarily agree the unit of size.|
-| promcode:isPartOf | Zero-or-one | oslc:Resource | promcode:ScopeItem | unspecified | |
+| promcode:isPartOf | Zero-or-one | oslc:Resource | promcode:ScopeItem | unspecified | isPartOf is a relation between child ScopeItem and its parent ScopeItem. A ScopeItem may have multiple child ScopeItems. |
 
     $ ScopeItem.ttl (+)
     <ScopeItem> a oslc:ResourceShape ;

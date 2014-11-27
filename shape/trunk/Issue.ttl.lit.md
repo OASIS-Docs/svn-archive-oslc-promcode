@@ -35,7 +35,7 @@ An issue is a situation that must be resolved in order to meet the objectives of
 | Prefixed Name | Occurs | Value-type | Range | Description |
 | ------------- | ------ | ---------- | ----- | ----------- |
 | promcode:raisedBy | Zero-or-many | oslc:Resource | promcode:ManagedItem | raisedBy is a relation between issues and managed items. An issue may be raised by one or more managed items. Note that that property is closely related to dcterms:relation and should be regarded as a subproperty of it.|
-| promcode:raisedDate | Zero-or-one | xsd:dateTime | unspecified | raisedDate is a attribute which describes the date of the issue raised on.|
+| promcode:raisedDate | Zero-or-one | xsd:dateTime | unspecified | raisedDate is a property which describes the date of the issue raised on.|
 
     $ Issue.ttl (+)
     <Issue> a oslc:ResourceShape ;

@@ -34,11 +34,11 @@ A work item describes work to be performed in a project delivery contract. It ad
 
 | Prefixed Name | Occurs | Value-type | Range | Description |
 | ------------- | ------ | ---------- | ----- | ----------- |
-| promcode:plannedStartDate | Zero-or-one | xsd:dateTime | unspecified | |
-| promcode:actualStartDate | Zero-or-one | xsd:dateTime | unspecified | |
-| promcode:plannedEndDate | Zero-or-one | xsd:dateTime | unspecified | |
-| promcode:actualEndDate | Zero-or-one | xsd:dateTime | unspecified | |
-| promcode:isPartOf | Zero-or-one | oslc:Resource | promcode:WorkItem | |
+| promcode:plannedStartDate | Zero-or-one | xsd:dateTime | unspecified | plannedStartDate is a property of WorkItem that defines when the project should be started.|
+| promcode:actualStartDate | Zero-or-one | xsd:dateTime | unspecified | actualStartDate is a property of WorkItem that stands for actual start date of the project.|
+| promcode:plannedEndDate | Zero-or-one | xsd:dateTime | unspecified | plannedEndDate is a property of WorkItem that defines when the project should be end.|
+| promcode:actualEndDate | Zero-or-one | xsd:dateTime | unspecified | actualEndDate is a property of WorkItem that stands for actual end date of the project.|
+| promcode:isPartOf | Zero-or-one | oslc:Resource | promcode:WorkItem | isPartOf is a relation between child WorkItem and its parent WorkItem. A WorkItem may have multiple child WorkItems. |
 | promcode:requiredBy | Zero-or-many | oslc:Resource | promcode:ScopeItem, promcode:Artifact | requiredBy is a relation between work items and managed items. A work item may be required by a scope item or an artifact.|
 | promcode:representedBy | Zero-or-one | oslc:Resource | unspecified | representedBy is a relation between work items and people. A work item may be represented by a person who acts as the contact for the work item. This person is responsible for the progress of this work item. This person may or may not actually do the required work.|
 

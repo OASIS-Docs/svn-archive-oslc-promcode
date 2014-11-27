@@ -32,6 +32,10 @@ In this section, Resource Shape is represented in RDF+Turtle format. The followi
 ## IssueCollection
 An IssueCollection is a resource which is a subclass of ManagedItemCollection. An IssueCollection only collects a set of Issues.
 
+| Prefixed Name | Occurs | Value-type | Range | Description |
+| ------------- | ------ | ---------- | ----- | ----------- |
+| promcode:collects | Zero-or-one | oslc:Resource | promcode:Issue | collects is a relation between IssueCollection and Issue. Issues are usually managed differently to other ManagedItems.|
+
     $ IssueCollection.ttl (+)
         <IssueCollection> a oslc:ResourceShape ;
             dcterms:title "Creation shape of IssueCollection"^^rdf:XMLLiteral ;

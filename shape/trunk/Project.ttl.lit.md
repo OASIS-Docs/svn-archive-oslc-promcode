@@ -34,13 +34,13 @@ A project is software development work to achive some business goal.
 
 | Prefixed Name | Occurs | Value-type | Range | Description |
 | ------------- | ------ | --------- | ---------- | ---- | ----- | ----------- |
-| dcterms:identifier | Exactly-one | xsd:string | unspecified | |
-| dcterms:title | Zero-or-one | xsd:string | unspecified | |
-| dcterms:description | Zero-or-one | xsd:string | unspecified | |
-| promcode:plannedStartDate | Zero-or-one | xsd:dateTime | unspecified | |
-| promcode:actualStartDate | Zero-or-one | xsd:dateTime | unspecified | |
-| promcode:plannedEndDate | Zero-or-one | xsd:dateTime | unspecified | |
-| promcode:actualEndDate | Zero-or-one | xsd:dateTime | unspecified | |
+| dcterms:identifier | Exactly-one | xsd:string | unspecified | identifier is a property of Projects to distinguish each other for systems.|
+| dcterms:title | Zero-or-one | xsd:string | unspecified | title is a property of Projects to distinguish each other for human. It should be simple but descriptive.|
+| dcterms:description | Zero-or-one | xsd:string | unspecified | description is a property of Projects to help human to understand the abstract of the Project.|
+| promcode:plannedStartDate | Zero-or-one | xsd:dateTime | unspecified | plannedStartDate is a property of Project that defines when the project should be started.|
+| promcode:actualStartDate | Zero-or-one | xsd:dateTime | unspecified | actualStartDate is a property of Project that stands for actual start date of the project.|
+| promcode:plannedEndDate | Zero-or-one | xsd:dateTime | unspecified | plannedEndDate is a property of Project that defines when the project should be end.|
+| promcode:actualEndDate | Zero-or-one | xsd:dateTime | unspecified | actualEndDate is a property of Project that stands for actual end date of the project.|
 | promcode:typeOfScopeItemSize | Zero-or-one | oslc:Resource | unspecified | typeOfScopeItemSize is a relation between Project and MeasureType. It defines type of size which all the ScopeItems refer to in a project. |
 | promcode:unitOfScopeItemSize | Zero-or-one | oslc:Resource | unspecified | unitOfScopeItemSize is a relation between Project and UnitType. It is unit of volume. It defines volume of size which all the ScopeItems refer to in a project. |
 

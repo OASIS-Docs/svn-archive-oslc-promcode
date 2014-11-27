@@ -34,7 +34,7 @@ An artifact is a work product that is produced in a project. An artifact may be 
 
 | Prefixed Name | Occurs | Value-type | Range | Description |
 | ------------- | ------ | ---------- | ----- | ----------- |
-| promcode:isPartOf | Zero-or-one | oslc:Resource | promcode:Artifact | |
+| promcode:isPartOf | Zero-or-one | oslc:Resource | promcode:Artifact | isPartOf is a relation between a child Artifact and its parent Artifact. This relation is intended to express an artifact group. |
 | promcode:producedFor | Zero-or-many | oslc:Resource | promcode:ScopeItem, promcode:WorkItem | producedBy is a relation between artifacts and scope items or work items. Artifacts are produced in the course of implementing scope and work items. |
 
     $ Artifact.ttl (+)

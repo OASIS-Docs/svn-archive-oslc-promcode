@@ -34,7 +34,7 @@ A measure is an observation of some measurable aspect of an artifact. The rate o
 
 | Prefixed Name | Occurs | Value-type | Range | Description |
 | ------------- | ------ | ---------- | ----- | ----------- |
-| promcode:title | Zero-or-one | xsd:string | unspecified | |
+| promcode:title | Zero-or-one | xsd:string | unspecified | title is a property of measure resources to distinguish each other for human. It should be simple but descriptive.|
 | promcode:value | Exactly-one | xsd:decimal | unspecified | value is a property of measure resources. It is either the actual value of a measurement or criteria value of a MeasurementCriteria.|
 | promcode:unitOfMeasure | Zero-or-one | oslc:Resource | unspecified | unitOfMeasure is a property of measure resources. It is unit of volume. If acquirer sums up same type of measures in report, the value should be converted according to the unit.|
 | promcode:typeOfMeasure | Zero-or-one | oslc:Resource | unspecified | |
