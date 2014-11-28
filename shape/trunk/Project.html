@@ -1,3 +1,15 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <meta name="generator" content="pandoc" />
+  <title></title>
+  <style type="text/css">code{white-space: pre;}</style>
+  <script src='https://sspeiche.github.io/respec/builds/oasis/respec-oasis-common.js' async class='remove'></script>
+  <script src="https://sspeiche.github.io/respec/js/n3-browser.min.js" class="remove" type="text/javascript"></script>
+</head>
+<body>
 <h1 id="a-resource-shape-document-of-promcodeproject">A Resource Shape Document of promcode:Project</h1>
 <h2 id="navigation">Navigation</h2>
 <ul>
@@ -29,148 +41,8 @@
 @base &lt;https://wiki.open-services.net/oslc-promcode/shape/&gt; .</code></pre>
 <h2 id="project">Project</h2>
 <p>A project is software development work to achive some business goal.</p>
-<table>
-<thead>
-<tr class="header">
-<th align="left">Prefixed Name</th>
-<th align="left">Occurs</th>
-<th align="left">Value-type</th>
-<th align="left">Range</th>
-<th align="left">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td align="left">dcterms:identifier</td>
-<td align="left">Exactly-one</td>
-<td align="left">xsd:string</td>
-<td align="left">unspecified</td>
-<td align="left">identifier is a property of Projects to distinguish each other for systems.</td>
-</tr>
-<tr class="even">
-<td align="left">dcterms:title</td>
-<td align="left">Zero-or-one</td>
-<td align="left">xsd:string</td>
-<td align="left">unspecified</td>
-<td align="left">title is a property of Projects to distinguish each other for human. It should be simple but descriptive.</td>
-</tr>
-<tr class="odd">
-<td align="left">dcterms:description</td>
-<td align="left">Zero-or-one</td>
-<td align="left">xsd:string</td>
-<td align="left">unspecified</td>
-<td align="left">description is a property of Projects to help human to understand the abstract of the Project.</td>
-</tr>
-<tr class="even">
-<td align="left">promcode:plannedStartDate</td>
-<td align="left">Zero-or-one</td>
-<td align="left">xsd:dateTime</td>
-<td align="left">unspecified</td>
-<td align="left">plannedStartDate is a property of Project that defines when the project should be started.</td>
-</tr>
-<tr class="odd">
-<td align="left">promcode:actualStartDate</td>
-<td align="left">Zero-or-one</td>
-<td align="left">xsd:dateTime</td>
-<td align="left">unspecified</td>
-<td align="left">actualStartDate is a property of Project that stands for actual start date of the project.</td>
-</tr>
-<tr class="even">
-<td align="left">promcode:plannedEndDate</td>
-<td align="left">Zero-or-one</td>
-<td align="left">xsd:dateTime</td>
-<td align="left">unspecified</td>
-<td align="left">plannedEndDate is a property of Project that defines when the project should be end.</td>
-</tr>
-<tr class="odd">
-<td align="left">promcode:actualEndDate</td>
-<td align="left">Zero-or-one</td>
-<td align="left">xsd:dateTime</td>
-<td align="left">unspecified</td>
-<td align="left">actualEndDate is a property of Project that stands for actual end date of the project.</td>
-</tr>
-<tr class="even">
-<td align="left">promcode:typeOfScopeItemSize</td>
-<td align="left">Zero-or-one</td>
-<td align="left">oslc:Resource</td>
-<td align="left">unspecified</td>
-<td align="left">typeOfScopeItemSize is a relation between Project and MeasureType. It defines type of size which all the ScopeItems refer to in a project.</td>
-</tr>
-<tr class="odd">
-<td align="left">promcode:unitOfScopeItemSize</td>
-<td align="left">Zero-or-one</td>
-<td align="left">oslc:Resource</td>
-<td align="left">unspecified</td>
-<td align="left">unitOfScopeItemSize is a relation between Project and UnitType. It is unit of volume. It defines volume of size which all the ScopeItems refer to in a project.</td>
-</tr>
-</tbody>
-</table>
-<pre><code>$ Project.ttl (+)
-&lt;Project&gt; a oslc:ResourceShape ;
-    dcterms:title &quot;Creation shape of Project&quot;^^rdf:XMLLiteral ;
-    oslc:describes promcode:Project ;
-    oslc:property
-        &lt;Project#typeOfScopeItemSize&gt; ,
-        &lt;Project#unitOfScopeItemSize&gt; ,
-        &lt;Project#dcterms-identifier&gt; ,
-        &lt;Project#dcterms-title&gt; ,
-        &lt;Project#dcterms-description&gt; ,
-        &lt;Project#plannedStartDate&gt; ,
-        &lt;Project#actualStartDate&gt; ,
-        &lt;Project#plannedEndDate&gt; ,
-        &lt;Project#actualEndDate&gt;
-.
-&lt;Project#dcterms-identifier&gt; a oslc:Property ;
-    oslc:propertyDefinition dcterms:identifier;
-    oslc:name &quot;identifier&quot;;
-    oslc:occurs oslc:Exactly-one;
-    oslc:valueType xsd:string
-    .
-&lt;Project#dcterms-title&gt; a oslc:Property ;
-    oslc:propertyDefinition dcterms:title;
-    oslc:name &quot;title&quot;;
-    oslc:occurs oslc:Zero-or-one;
-    oslc:valueType xsd:string
-    .
-&lt;Project#dcterms-description&gt; a oslc:Property ;
-    oslc:propertyDefinition dcterms:description;
-    oslc:name &quot;description&quot;;
-    oslc:occurs oslc:Zero-or-one;
-    oslc:valueType xsd:string
-    .
-&lt;Project#plannedStartDate&gt; a oslc:Property ;
-    oslc:propertyDefinition promcode:plannedStartDate;
-    oslc:name &quot;plannedStartDate&quot;;
-    oslc:occurs oslc:Zero-or-one;
-    oslc:valueType xsd:dateTime
-    .
-&lt;Project#actualStartDate&gt; a oslc:Property ;
-    oslc:propertyDefinition promcode:actualStartDate;
-    oslc:name &quot;actualStartDate&quot;;
-    oslc:occurs oslc:Zero-or-one;
-    oslc:valueType xsd:dateTime
-    .
-&lt;Project#plannedEndDate&gt; a oslc:Property ;
-    oslc:propertyDefinition promcode:plannedEndDate;
-    oslc:name &quot;plannedEndDate&quot;;
-    oslc:occurs oslc:Zero-or-one;
-    oslc:valueType xsd:dateTime
-    .
-&lt;Project#actualEndDate&gt; a oslc:Property ;
-    oslc:propertyDefinition promcode:actualEndDate;
-    oslc:name &quot;actualEndDate&quot;;
-    oslc:occurs oslc:Zero-or-one;
-    oslc:valueType xsd:dateTime
-    .
-&lt;Project#typeOfScoleItemSize&gt; a oslc:Property ;
-    oslc:propertyDefinition promcode:typeOfScopeItemSize;
-    oslc:name &quot;typeOfScopeItemSize&quot;;
-    oslc:occurs oslc:Zero-or-one;
-    oslc:valueType oslc:Resource
-    .
-&lt;Project#unitOfScopeItemSize&gt; a oslc:Property ;
-    oslc:propertyDefinition promcode:unitOfScopeItemSize;
-    oslc:name &quot;unitOfScopeItemSize&quot;;
-    oslc:occurs oslc:Zero-or-one;
-    oslc:valueType oslc:Resource
-    .</code></pre>
+<div title="Shape of Project" data-include="./Project.ttl" data-oninclude="shapeToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
+
+</div>
+</body>
+</html>

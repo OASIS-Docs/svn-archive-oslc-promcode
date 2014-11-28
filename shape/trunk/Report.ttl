@@ -14,6 +14,7 @@
         .
     <Report#correspondsTo> a oslc:Property ;
         oslc:propertyDefinition promcode:correspondsTo ;
+	dcterms:description "promcode:correspondsTo is a relation from a report towards corresponding plan." ;
         oslc:name "correspondsTo" ;
         oslc:occurs oslc:Exactly-one ;
         oslc:valueType oslc:AnyResource ;

@@ -1,3 +1,15 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <meta name="generator" content="pandoc" />
+  <title></title>
+  <style type="text/css">code{white-space: pre;}</style>
+  <script src='https://sspeiche.github.io/respec/builds/oasis/respec-oasis-common.js' async class='remove'></script>
+  <script src="https://sspeiche.github.io/respec/js/n3-browser.min.js" class="remove" type="text/javascript"></script>
+</head>
+<body>
 <h1 id="a-resource-shape-document-of-promcodeissuecollection">A Resource Shape Document of promcode:IssueCollection</h1>
 <h2 id="navigation">Navigation</h2>
 <ul>
@@ -49,18 +61,8 @@
 </tr>
 </tbody>
 </table>
-<pre><code>$ IssueCollection.ttl (+)
-    &lt;IssueCollection&gt; a oslc:ResourceShape ;
-        dcterms:title &quot;Creation shape of IssueCollection&quot;^^rdf:XMLLiteral ;
-        oslc:describes promcode:IssueCollection ;
-        ext:extendsShape &lt;ManagedItemCollection&gt;;
-        oslc:property &lt;IssueCollection#collects&gt;
-        .
-    &lt;IssueCollection#collects&gt; a oslc:Property ;
-        oslc:propertyDefinition promcode:collects ;
-        oslc:name &quot;collects&quot; ;
-        oslc:occurs oslc:Zero-or-many ;
-        oslc:valueType oslc:AnyResource ;
-        oslc:range promcode:Issue ;
-        oslc:valueShape &lt;Issue&gt;
-        .</code></pre>
+<div title="Shape of IssueCollection" data-include="./IssueCollection.ttl" data-oninclude="shapeToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
+
+</div>
+</body>
+</html>

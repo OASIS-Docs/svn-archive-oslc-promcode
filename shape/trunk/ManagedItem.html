@@ -1,3 +1,15 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <meta name="generator" content="pandoc" />
+  <title></title>
+  <style type="text/css">code{white-space: pre;}</style>
+  <script src='https://sspeiche.github.io/respec/builds/oasis/respec-oasis-common.js' async class='remove'></script>
+  <script src="https://sspeiche.github.io/respec/js/n3-browser.min.js" class="remove" type="text/javascript"></script>
+</head>
+<body>
 <h1 id="a-resource-shape-document-of-promcodemanageditem">A Resource Shape Document of promcode:ManagedItem</h1>
 <h2 id="navigation">Navigation</h2>
 <ul>
@@ -29,65 +41,8 @@
 @base &lt;https://wiki.open-services.net/oslc-promcode/shape/&gt; .</code></pre>
 <h2 id="manageditem">ManagedItem</h2>
 <p>A managed item is a scope item, work item, artifact, issue, or some other entity that is part of a project. Managed item resources use dcterms:type to specify concrete subclasses. This practice is deprecated in OSLC Core 3.0.</p>
-<table>
-<thead>
-<tr class="header">
-<th align="left">Prefixed Name</th>
-<th align="left">Occurs</th>
-<th align="left">Value-type</th>
-<th align="left">Range</th>
-<th align="left">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td align="left">dcterms:identifier</td>
-<td align="left">Exactly-one</td>
-<td align="left">xsd:string</td>
-<td align="left">unspecified</td>
-<td align="left">A unique identifier for a ManagedItem and ManagedItemCollection.</td>
-</tr>
-<tr class="even">
-<td align="left">dcterms:title</td>
-<td align="left">Zero-or-one</td>
-<td align="left">xsd:string</td>
-<td align="left">unspecified</td>
-<td align="left">A title string for a ManagedItem and ManagedItemCollection.</td>
-</tr>
-<tr class="odd">
-<td align="left">dcterms:description</td>
-<td align="left">Zero-or-one</td>
-<td align="left">xsd:string</td>
-<td align="left">unspecified</td>
-<td align="left">A description string for a ManagedItem.</td>
-</tr>
-</tbody>
-</table>
-<pre><code>$ ManagedItem.ttl (+)
+<div title="Shape of ManagedItem" data-include="./ManagedItem.ttl" data-oninclude="shapeToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
 
-&lt;ManagedItem&gt; a oslc:ResourceShape ;
-  dcterms:title &quot;Creation shape of ManagedItem&quot;^^rdf:XMLLiteral ;
-  oslc:describes promcode:ManagedItem ;
-  oslc:property
-    &lt;ManagedItem#dcterms-identifier&gt; ,
-    &lt;ManagedItem#dcterms-title&gt; ,
-    &lt;ManagedItem#dcterms-description&gt;
-.
-
-&lt;ManagedItem#dcterms-identifier&gt; a oslc:Property ;
-    oslc:propertyDefinition dcterms:identifier ;
-    oslc:name &quot;identifier&quot; ;
-    oslc:valueType xsd:string ;
-    oslc:occurs oslc:Exactly-one .
-
-&lt;ManagedItem#dcterms-title&gt; a oslc:Property ;
-    oslc:propertyDefinition dcterms:title ;
-    oslc:name &quot;title&quot; ;
-    oslc:valueType xsd:string ;
-    oslc:occurs oslc:Zero-or-one .
-
-&lt;ManagedItem#dcterms-description&gt; a oslc:Property ;
-    oslc:propertyDefinition dcterms:description ;
-    oslc:name &quot;description&quot; ;
-    oslc:valueType xsd:string ;
-    oslc:occurs oslc:Zero-or-one .</code></pre>
+</div>
+</body>
+</html>

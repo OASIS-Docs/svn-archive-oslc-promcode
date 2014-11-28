@@ -1,3 +1,15 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <meta name="generator" content="pandoc" />
+  <title></title>
+  <style type="text/css">code{white-space: pre;}</style>
+  <script src='https://sspeiche.github.io/respec/builds/oasis/respec-oasis-common.js' async class='remove'></script>
+  <script src="https://sspeiche.github.io/respec/js/n3-browser.min.js" class="remove" type="text/javascript"></script>
+</head>
+<body>
 <h1 id="a-resource-shape-document-of-promcodemeasurement">A Resource Shape Document of promcode:Measurement</h1>
 <h2 id="navigation">Navigation</h2>
 <ul>
@@ -29,9 +41,8 @@
 @base &lt;https://wiki.open-services.net/oslc-promcode/shape/&gt; .</code></pre>
 <h2 id="plan">Plan</h2>
 <p>A Plan is a resource which is a subclass of ManagedItemCollection to descripe a plan.</p>
-<pre><code>$ Plan.ttl (+)
-&lt;Plan&gt; a oslc:ResourceShape ;
-    dcterms:title &quot;Creation shape of Plan&quot;^^rdf:XMLLiteral ;
-    oslc:describes promcode:Plan ;
-    ext:extendsShape &lt;ManagedItemCollection&gt;
-    .</code></pre>
+<div title="Shape of Plan" data-include="./Plan.ttl" data-oninclude="shapeToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
+
+</div>
+</body>
+</html>

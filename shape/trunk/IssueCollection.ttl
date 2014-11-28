@@ -14,6 +14,7 @@
         .
     <IssueCollection#collects> a oslc:Property ;
         oslc:propertyDefinition promcode:collects ;
+	dcterms:description "collects is a relation between IssueCollection and Issue. Issues are usually managed differently to other ManagedItems." ;
         oslc:name "collects" ;
         oslc:occurs oslc:Zero-or-many ;
         oslc:valueType oslc:AnyResource ;

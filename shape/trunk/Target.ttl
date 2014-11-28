@@ -16,6 +16,7 @@
     
 <Target#definedFor> a oslc:Property ;
     oslc:propertyDefinition promcode:definedFor ;
+    dcterms:description "definedFor is a relation between a Target and an Artifact. Before project execution, an acquirer and a supplier define a criterion for an artifact. The criterion may relate quality assurance. The supplier makes effort to achieve the criteria until project completion. Some artifact may define no criterion." ;
     oslc:name "definedFor" ;
     oslc:occurs oslc:Exactly-one ;
     oslc:valueType oslc:Resource ;
@@ -25,6 +26,7 @@
     
 <Target#determines> a oslc:Property ;
     oslc:propertyDefinition promcode:determines;
+    dcterms:description "determins is a relation between a Target and Measures. Before project execution, an acquirer and a supplier determine which type of measure should be used. Once selected, the measures are traced until project completion." ;
     oslc:name "determines";
     oslc:occurs oslc:Zero-or-many;
     oslc:valueType oslc:Resource;

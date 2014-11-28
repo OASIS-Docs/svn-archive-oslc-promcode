@@ -19,21 +19,25 @@
 
 <ManagedItemCollection#dcterms-identifier> a oslc:Property ;
     oslc:propertyDefinition dcterms:identifier ;
+    dcterms:description "identifier is a attribute to distinguish ManagedItemCollection each other for systems." ;
     oslc:name "identifier" ;
     oslc:valueType xsd:string ;
     oslc:occurs oslc:Exactly-one .
 <ManagedItemCollection#dcterms-title> a oslc:Property ;
     oslc:propertyDefinition dcterms:title ;
+    dcterms:description "title is a attribute to distinguish ManagedItemCollection each other for stakeholders. A title should be simple but descriptive." ;
     oslc:name "title" ;
     oslc:valueType xsd:string ;
     oslc:occurs oslc:Zero-or-one .
 <ManagedItemCollection#dcterms-date> a oslc:Property ;
     oslc:propertyDefinition dcterms:date ;
+    dcterms:description "date is either a property of Measurements or a property of ManagementItemCollection. It is the date on which the measurement was made when it is used in Measurements. It is the date on which the collection is held when it is used in ManagedItemCollection." ;
     oslc:name "date" ;
     oslc:valueType xsd:dateTime ;
     oslc:occurs oslc:Zero-or-one .
 <ManagedItemCollection#belongsTo> a oslc:Property ;
     oslc:propertyDefinition promcode:belongsTo ;
+    dcterms:description "belongsTo is a relation between ManagedItemCollections and a project. A project has several snapshots until completion. Sometimes a supplier or an acquirer operates several projects in parallel. The supplier or the acquirer identifies which snapshot should belong to a project. This relation may be omitted when the project is obvious between a supplier and an acquirer. " ;
     oslc:name "belongsTo" ;
     oslc:valueType oslc:AnyResource ;
     oslc:range promcode:Project ;
@@ -41,6 +45,7 @@
     oslc:occurs oslc:Zero-or-one .
 <ManagedItemCollection#collects> a oslc:Property ;
     oslc:propertyDefinition promcode:collects;
+    dcterms:description "promcode:Artifact, promcode:ScopeItem, promcode:WorkItem | collects is a relation between a ManagedItemCollection ManagedItems. ManagedItemCollection only collects any combination of artifacts, scope items or work items." ;
     oslc:name "collects" ;
     oslc:valueType oslc:AnyResource ;
     oslc:occurs oslc:Zero-or-many ;

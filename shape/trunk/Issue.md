@@ -1,4 +1,4 @@
-# A Resource Shape Document of promcode:Measurement
+# A Resource Shape Document of promcode:Issue
 
 ## Navigation
 * [Shape Document Root](./)
@@ -19,7 +19,7 @@
 ## Conventions
 In this section, Resource Shape is represented in RDF+Turtle format. The following common URI prefixes are used throughout this section.
 
-    $ Plan.ttl
+    $ Issue.ttl
     @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
     @prefix dcterms: <http://purl.org/dc/terms/> .
     @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -29,12 +29,12 @@ In this section, Resource Shape is represented in RDF+Turtle format. The followi
 
     @base <https://wiki.open-services.net/oslc-promcode/shape/> .
 
-## Plan
-A Plan is a resource which is a subclass of ManagedItemCollection to descripe a plan.
+## Issue
+An issue is a situation that must be resolved in order to meet the objectives of a project. Failure to resolve the situation may result in negative consequences for the project, such as a schedule delay.
 
-    $ Plan.ttl (+)
-    <Plan> a oslc:ResourceShape ;
-        dcterms:title "Creation shape of Plan"^^rdf:XMLLiteral ;
-        oslc:describes promcode:Plan ;
-        ext:extendsShape <ManagedItemCollection>
-        .
+<div title='Shape of Issue' 
+ data-include='./Issue.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 

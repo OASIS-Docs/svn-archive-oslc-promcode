@@ -10,11 +10,12 @@
     dcterms:title "Creation shape of Issue"^^rdf:XMLLiteral ;
     oslc:describes promcode:Issue ;
     ext:extendsShape <ManagedItem> ;
-    oslc:property  <Issue#raisedBy>, <Issue#rasedDate>
+    oslc:property  <Issue#raisedBy>, <Issue#raisedDate>
     .
 
 <Issue#raisedBy> a oslc:Property ;
     oslc:propertyDefinition promcode:raisedBy;
+    dcterms:description "raisedBy is a relation between issues and managed items. An issue may be raised by one or more managed items. Note that that property is closely related to dcterms:relation and should be regarded as a subproperty of it." ;
     oslc:name "raisedBy" ;
     oslc:occurs oslc:Zero-or-many ;
     oslc:valueType oslc:Resource ;
@@ -24,6 +25,7 @@
 
 <Issue#raisedDate> a oslc:Property ;
     oslc:propertyDefinition promcode:raisedDate;
+    dcterms:description "raisedDate is a property which describes the date of the issue raised on." ;
     oslc:name "raisedDate";
     oslc:occurs oslc:Zero-or-one;
     oslc:valueType xsd:dateTime

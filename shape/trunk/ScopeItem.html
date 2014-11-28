@@ -1,3 +1,15 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <meta name="generator" content="pandoc" />
+  <title></title>
+  <style type="text/css">code{white-space: pre;}</style>
+  <script src='https://sspeiche.github.io/respec/builds/oasis/respec-oasis-common.js' async class='remove'></script>
+  <script src="https://sspeiche.github.io/respec/js/n3-browser.min.js" class="remove" type="text/javascript"></script>
+</head>
+<body>
 <h1 id="a-resource-shape-document-of-promcodescopeitem">A Resource Shape Document of promcode:ScopeItem</h1>
 <h2 id="navigation">Navigation</h2>
 <ul>
@@ -28,70 +40,8 @@
 
 @base &lt;https://wiki.open-services.net/oslc-promcode/shape/&gt; .</code></pre>
 <h2 id="scopeitem">ScopeItem</h2>
-<table>
-<thead>
-<tr class="header">
-<th align="left">Prefixed Name</th>
-<th align="left">Occurs</th>
-<th align="left">Value-type</th>
-<th align="left">Range</th>
-<th align="left">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td align="left">promcode:plannedSize</td>
-<td align="left">Zero-or-one</td>
-<td align="left">xsd:decimal</td>
-<td align="left">unspecified</td>
-<td align="left">plannedSize is an estimate of the planned size of a scope item. The unit of size is implicit because an acquirer and suppliers preliminarily agree the unit of size.</td>
-</tr>
-<tr class="even">
-<td align="left">promcode:actualSize</td>
-<td align="left">Zero-or-one</td>
-<td align="left">xsd:decimal</td>
-<td align="left">unspecified</td>
-<td align="left">actualSize is a measurement of the actual size of a scope item. The unit of size is implicit because an acquirer and suppliers preliminarily agree the unit of size.</td>
-</tr>
-<tr class="odd">
-<td align="left">promcode:isPartOf</td>
-<td align="left">Zero-or-one</td>
-<td align="left">oslc:Resource</td>
-<td align="left">promcode:ScopeItem</td>
-<td align="left">unspecified</td>
-</tr>
-</tbody>
-</table>
-<pre><code>$ ScopeItem.ttl (+)
-&lt;ScopeItem&gt; a oslc:ResourceShape ;
-    dcterms:title &quot;Creation shape of ScopeItem&quot;^^rdf:XMLLiteral ;
-    oslc:describes promcode:ScopeItem ;
-    ext:extendsShape &lt;ManagedItem&gt; ;
-    oslc:property
-        &lt;ScopeItem#plannedSize&gt; ,
-        &lt;ScopeItem#actualSize&gt; ,
-        &lt;ScopeItem#isPartOf&gt;
-    .
+<div title="Shape of ScopeItem" data-include="./ScopeItem.ttl" data-oninclude="shapeToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
 
-&lt;ScopeItem#plannedSize&gt; a oslc:Property ;
-    oslc:propertyDefinition promcode:plannedSize;
-    oslc:name &quot;plannedSize&quot; ;
-    oslc:occurs oslc:Zero-or-one ;
-    oslc:valueType xsd:decimal
-    .
-
-&lt;ScopeItem#actualSize&gt; a oslc:Property ;
-    oslc:propertyDefinition promcode:actualSize;
-    oslc:name &quot;actualSize&quot; ;
-    oslc:occurs oslc:Zero-or-one ;
-    oslc:valueType xsd:decimal
-    .
-
-&lt;ScopeItem#isPartOf&gt; a oslc:Property ;
-    oslc:propertyDefinition promcode:isPartOf;
-    oslc:name &quot;isPartOf&quot; ;
-    oslc:occurs oslc:Zero-or-one ;
-    oslc:valueType oslc:Resource ;
-    oslc:valueShape &lt;ScopeItem&gt; ;
-    oslc:range promcode:ScopeItem
-    .</code></pre>
+</div>
+</body>
+</html>

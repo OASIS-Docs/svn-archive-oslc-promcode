@@ -32,22 +32,9 @@ In this section, Resource Shape is represented in RDF+Turtle format. The followi
 ## Report
 A Report is a resource which is a subclass of ManagedItemCollection to describe a report.
 
-| Prefixed Name          | Occurs      | Value-type       | Range         | Description |
-| ---------------------- | ----------- | ---------------- | ------------- | ----------- |
-| promcode:correspondsTo | Zero-or-one | oslc:AnyResource | promcode:Plan | promcode:correspondsTo is a relation from a report towards corresponding plan. |
-
-    $ Report.ttl (+)
-        <Report> a oslc:ResourceShape ;
-            dcterms:title "Creation shape of Report"^^rdf:XMLLiteral ;
-            oslc:describes promcode:Report ;
-            ext:extendsShape <ManagedItemCollection>;
-			oslc:property <Report#correspondsTo>
-            .
-        <Report#correspondsTo> a oslc:Property ;
-            oslc:propertyDefinition promcode:correspondsTo ;
-            oslc:name "correspondsTo" ;
-            oslc:occurs oslc:Exactly-one ;
-            oslc:valueType oslc:AnyResource ;
-            oslc:range promcode:Plan ;
-            oslc:valueShape <Plan>
-            .
+<div title='Shape of Report' 
+ data-include='./Report.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 

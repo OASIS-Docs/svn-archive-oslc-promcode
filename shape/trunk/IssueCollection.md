@@ -36,18 +36,9 @@ An IssueCollection is a resource which is a subclass of ManagedItemCollection. A
 | ------------- | ------ | ---------- | ----- | ----------- |
 | promcode:collects | Zero-or-one | oslc:Resource | promcode:Issue | collects is a relation between IssueCollection and Issue. Issues are usually managed differently to other ManagedItems.|
 
-    $ IssueCollection.ttl (+)
-        <IssueCollection> a oslc:ResourceShape ;
-            dcterms:title "Creation shape of IssueCollection"^^rdf:XMLLiteral ;
-            oslc:describes promcode:IssueCollection ;
-            ext:extendsShape <ManagedItemCollection>;
-			oslc:property <IssueCollection#collects>
-            .
-        <IssueCollection#collects> a oslc:Property ;
-            oslc:propertyDefinition promcode:collects ;
-            oslc:name "collects" ;
-            oslc:occurs oslc:Zero-or-many ;
-            oslc:valueType oslc:AnyResource ;
-            oslc:range promcode:Issue ;
-            oslc:valueShape <Issue>
-            .
+<div title='Shape of IssueCollection' 
+ data-include='./IssueCollection.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 

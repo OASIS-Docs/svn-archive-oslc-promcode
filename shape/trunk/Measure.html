@@ -1,3 +1,15 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <meta name="generator" content="pandoc" />
+  <title></title>
+  <style type="text/css">code{white-space: pre;}</style>
+  <script src='https://sspeiche.github.io/respec/builds/oasis/respec-oasis-common.js' async class='remove'></script>
+  <script src="https://sspeiche.github.io/respec/js/n3-browser.min.js" class="remove" type="text/javascript"></script>
+</head>
+<body>
 <h1 id="a-resource-shape-document-of-promcodemeasure">A Resource Shape Document of promcode:Measure</h1>
 <h2 id="navigation">Navigation</h2>
 <ul>
@@ -29,75 +41,8 @@
 @base &lt;https://wiki.open-services.net/oslc-promcode/shape/&gt; .</code></pre>
 <h2 id="measure">Measure</h2>
 <p>A measure is an observation of some measurable aspect of an artifact. The rate of progress in developing an artifact is assessed by comparing the actual value to the planned value. Note that measure resources use dcterms:type to specify what is being measured. This practice is deprecated in OSLC Core 3.0. This class is related to similar classes in the OSLC EMS vocabulary which should be used instead.</p>
-<table>
-<thead>
-<tr class="header">
-<th align="left">Prefixed Name</th>
-<th align="left">Occurs</th>
-<th align="left">Value-type</th>
-<th align="left">Range</th>
-<th align="left">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td align="left">promcode:title</td>
-<td align="left">Zero-or-one</td>
-<td align="left">xsd:string</td>
-<td align="left">unspecified</td>
-<td align="left">title is a property of measure resources to distinguish each other for human. It should be simple but descriptive.</td>
-</tr>
-<tr class="even">
-<td align="left">promcode:value</td>
-<td align="left">Exactly-one</td>
-<td align="left">xsd:decimal</td>
-<td align="left">unspecified</td>
-<td align="left">value is a property of measure resources. It is either the actual value of a measurement or criteria value of a MeasurementCriteria.</td>
-</tr>
-<tr class="odd">
-<td align="left">promcode:unitOfMeasure</td>
-<td align="left">Zero-or-one</td>
-<td align="left">oslc:Resource</td>
-<td align="left">unspecified</td>
-<td align="left">unitOfMeasure is a property of measure resources. It is unit of volume. If acquirer sums up same type of measures in report, the value should be converted according to the unit.</td>
-</tr>
-<tr class="even">
-<td align="left">promcode:typeOfMeasure</td>
-<td align="left">Zero-or-one</td>
-<td align="left">oslc:Resource</td>
-<td align="left">unspecified</td>
-<td align="left"></td>
-</tr>
-</tbody>
-</table>
-<pre><code>$ Measure.ttl (+)
-&lt;Measure&gt; a oslc:ResourceShape ;
-    dcterms:title &quot;Creation shape of Measure&quot;^^rdf:XMLLiteral ;
-    oslc:describes promcode:Measure ;
-    oslc:property &lt;Measure#title&gt;, &lt;Measure#type&gt;, &lt;Measure#value&gt;,&lt;Measure#unitOfMeasure&gt;, &lt;Measure#typeOfMeasure&gt;
-    .
+<div title="Shape of Measure" data-include="./Measure.ttl" data-oninclude="shapeToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
 
-&lt;Measure#title&gt; a oslc:Property ;
-    oslc:propertyDefinition dcterms:title ;
-    oslc:name &quot;title&quot; ;
-    oslc:valueType xsd:string ;
-    oslc:occurs oslc:Zero-or-one .
-
-&lt;Measure#value&gt; a oslc:Property ;
-    oslc:propertyDefinition promcode:value ;
-    oslc:name &quot;value&quot; ;
-    oslc:valueType xsd:decimal ;
-    oslc:occurs oslc:Exactly-one .
-
-&lt;Measure#unitOfMeasure&gt; a oslc:Property ;
-    oslc:propertyDefinition promcode:unitOfMeasure ;
-    oslc:name &quot;unitOfMeasure&quot; ;
-    oslc:occurs oslc:Zero-or-one ;
-    oslc:valueType oslc:Resource
-    .
-&lt;Measure#typeOfMeasure&gt; a oslc:Property ;
-    oslc:propertyDefinition promcode:typeOfMeasure ;
-    oslc:name &quot;typeOfMeasure&quot; ;
-    oslc:occurs oslc:Zero-or-one ;
-    oslc:valueType oslc:Resource
-    .</code></pre>
+</div>
+</body>
+</html>

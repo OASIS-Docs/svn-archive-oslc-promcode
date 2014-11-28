@@ -1,3 +1,15 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <meta name="generator" content="pandoc" />
+  <title></title>
+  <style type="text/css">code{white-space: pre;}</style>
+  <script src='https://sspeiche.github.io/respec/builds/oasis/respec-oasis-common.js' async class='remove'></script>
+  <script src="https://sspeiche.github.io/respec/js/n3-browser.min.js" class="remove" type="text/javascript"></script>
+</head>
+<body>
 <h1 id="a-resource-shape-document-of-promcodeartifact">A Resource Shape Document of promcode:Artifact</h1>
 <h2 id="navigation">Navigation</h2>
 <ul>
@@ -29,59 +41,8 @@
 @base &lt;https://wiki.open-services.net/oslc-promcode/shape/&gt; .</code></pre>
 <h2 id="artifact">Artifact</h2>
 <p>An artifact is a work product that is produced in a project. An artifact may be physical or digital.</p>
-<table>
-<thead>
-<tr class="header">
-<th align="left">Prefixed Name</th>
-<th align="left">Occurs</th>
-<th align="left">Value-type</th>
-<th align="left">Range</th>
-<th align="left">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td align="left">promcode:isPartOf</td>
-<td align="left">Zero-or-one</td>
-<td align="left">oslc:Resource</td>
-<td align="left">promcode:Artifact</td>
-<td align="left">isPartOf is a relation between a child Artifact and its parent Artifact. This relation is intended to express an artifact group.</td>
-</tr>
-<tr class="even">
-<td align="left">promcode:producedFor</td>
-<td align="left">Zero-or-many</td>
-<td align="left">oslc:Resource</td>
-<td align="left">promcode:ScopeItem, promcode:WorkItem</td>
-<td align="left">producedBy is a relation between artifacts and scope items or work items. Artifacts are produced in the course of implementing scope and work items.</td>
-</tr>
-</tbody>
-</table>
-<pre><code>$ Artifact.ttl (+)
-&lt;Artifact&gt; a oslc:ResourceShape ;
-    dcterms:title &quot;Creation shape of Artifact&quot;^^rdf:XMLLiteral ;
-    oslc:describes promcode:Artifact ;
-    ext:extendsShape &lt;ManagedItem&gt; ;
-    oslc:property
-        &lt;Artifact#isPartOf&gt;,
-        &lt;Artifact#producedBy&gt;
-    .
+<div title="Shape of Artifact" data-include="./Artifact.ttl" data-oninclude="shapeToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
 
-&lt;Artifact#isPartOf&gt; a oslc:Property ;
-    oslc:propertyDefinition promcode:isPartOf;
-    oslc:name &quot;isPartOf&quot; ;
-    oslc:occurs oslc:Zero-or-one ;
-    oslc:valueType oslc:Resource ;
-    oslc:range promcode:Artifact ;
-    oslc:valueShape &lt;Artifact&gt; ;
-    .
-
-&lt;Artifact#producedFor&gt; a oslc:Property ;
-    oslc:propertyDefinition promcode:producedFor;
-    oslc:name &quot;producedFor&quot; ;
-    oslc:occurs oslc:Zeor-or-many ;
-    oslc:valueType oslc:Resource ;
-    oslc:range promcode:ScopeItem, promcode:WorkItem ;
-    oslc:valueShape
-        &lt;ScopeItem&gt; ,
-        &lt;WorkItem&gt;
-    .</code></pre>
+</div>
+</body>
+</html>

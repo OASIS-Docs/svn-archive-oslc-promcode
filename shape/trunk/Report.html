@@ -1,3 +1,15 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <meta name="generator" content="pandoc" />
+  <title></title>
+  <style type="text/css">code{white-space: pre;}</style>
+  <script src='https://sspeiche.github.io/respec/builds/oasis/respec-oasis-common.js' async class='remove'></script>
+  <script src="https://sspeiche.github.io/respec/js/n3-browser.min.js" class="remove" type="text/javascript"></script>
+</head>
+<body>
 <h1 id="a-resource-shape-document-of-promcodereport">A Resource Shape Document of promcode:Report</h1>
 <h2 id="navigation">Navigation</h2>
 <ul>
@@ -29,38 +41,8 @@
 @base &lt;https://wiki.open-services.net/oslc-promcode/shape/&gt; .</code></pre>
 <h2 id="report">Report</h2>
 <p>A Report is a resource which is a subclass of ManagedItemCollection to describe a report.</p>
-<table>
-<thead>
-<tr class="header">
-<th align="left">Prefixed Name</th>
-<th align="left">Occurs</th>
-<th align="left">Value-type</th>
-<th align="left">Range</th>
-<th align="left">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td align="left">promcode:correspondsTo</td>
-<td align="left">Zero-or-one</td>
-<td align="left">oslc:AnyResource</td>
-<td align="left">promcode:Plan</td>
-<td align="left">promcode:correspondsTo is a relation from a report towards corresponding plan.</td>
-</tr>
-</tbody>
-</table>
-<pre><code>$ Report.ttl (+)
-    &lt;Report&gt; a oslc:ResourceShape ;
-        dcterms:title &quot;Creation shape of Report&quot;^^rdf:XMLLiteral ;
-        oslc:describes promcode:Report ;
-        ext:extendsShape &lt;ManagedItemCollection&gt;;
-        oslc:property &lt;Report#correspondsTo&gt;
-        .
-    &lt;Report#correspondsTo&gt; a oslc:Property ;
-        oslc:propertyDefinition promcode:correspondsTo ;
-        oslc:name &quot;correspondsTo&quot; ;
-        oslc:occurs oslc:Exactly-one ;
-        oslc:valueType oslc:AnyResource ;
-        oslc:range promcode:Plan ;
-        oslc:valueShape &lt;Plan&gt;
-        .</code></pre>
+<div title="Shape of Report" data-include="./Report.ttl" data-oninclude="shapeToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
+
+</div>
+</body>
+</html>
