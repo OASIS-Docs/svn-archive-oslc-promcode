@@ -8,205 +8,274 @@
 @base <http://docs.open-services.net/oslc-promcode/shape/> .
 
 <ManagedItem> a oslc:ResourceShape ;
-	dcterms:title "Creation shape of ManagedItem"^^rdf:XMLLiteral ;
-	oslc:describes oslc_promcode:ManagedItem ;
-	oslc:property
-		<ManagedItem#dcterms-identifier> ,
-		<ManagedItem#dcterms-title> ,
-		<ManagedItem#dcterms-description> ,
-		<ManagedItem#dcterms-type>
-	.
+    dcterms:title "Creation shape of ManagedItem"^^rdf:XMLLiteral ;
+    oslc:describes oslc_promcode:ManagedItem ;
+    oslc:property
+<ManagedItem#dcterms-identifier> ,
+<ManagedItem#dcterms-title> ,
+<ManagedItem#dcterms-description> ,
+<ManagedItem#dcterms-type>.
 
 <ManagedItem#dcterms-identifier> a oslc:Property ;
-	oslc:propertyDefinition dcterms:identifier ;
-	oslc:name "identifier" ;
-	oslc:valueType xsd:string ;
-	oslc:occurs oslc:Exactly-one .
+    oslc:propertyDefinition dcterms:identifier ;
+    oslc:name "identifier" ;
+    oslc:valueType xsd:string ;
+    oslc:occurs oslc:Exactly-one .
 
 <ManagedItem#dcterms-title> a oslc:Property ;
-	oslc:propertyDefinition dcterms:title ;
-	oslc:name "title" ;
-	oslc:valueType xsd:string ;
-	oslc:occurs oslc:Zero-or-one .
+    oslc:propertyDefinition dcterms:title ;
+    oslc:name "title" ;
+    oslc:valueType xsd:string ;
+    oslc:occurs oslc:Zero-or-one .
 
 <ManagedItem#dcterms-description> a oslc:Property ;
-	oslc:propertyDefinition dcterms:description ;
-	oslc:name "description" ;
-	oslc:valueType xsd:string ;
-	oslc:occurs oslc:Zero-or-one .
+    oslc:propertyDefinition dcterms:description ;
+    oslc:name "description" ;
+    oslc:valueType xsd:string ;
+    oslc:occurs oslc:Zero-or-one .
 
 <ManagedItem#dcterms-type> a oslc:Property ;
-	oslc:propertyDefinition dcterms:type ;
-	oslc:name "type" ;
-	oslc:valueType xsd:string ;
-	oslc:occurs oslc:Exactly-one .
+    oslc:propertyDefinition dcterms:type ;
+    oslc:name "type" ;
+    oslc:valueType xsd:string ;
+    oslc:occurs oslc:Exactly-one .
 
-<oslc-promcode#ManagedItemCollection> a oslc:ResourceShape ;
-	dcterms:title "Creation shape of ManagedItemCollection"^^rdf:XMLLiteral ;
-	oslc:describes oslc_promcode:ManagedItemCollection ;
-	oslc:property
-		<oslc-promcode#dcterms-identifier> ,
-		<oslc-promcode#dcterms-title> ,
-		<oslc-promcode#dcterms-date> ,
-		<oslc-promcode#ManagedItemCollection-belongsTo> ,
-		<oslc-promcode#ManagedItemCollection-collects>
-	.
+<ManagedItemCollection> a oslc:ResourceShape ;
+    dcterms:title "Creation shape of ManagedItemCollection"^^rdf:XMLLiteral ;
+    oslc:describes oslc_promcode:ManagedItemCollection ;
+    oslc:property
+<ManagedItem#dcterms-identifier> ,
+<ManagedItem#dcterms-title> ,
+<ManagedItemCollection#dcterms-date> ,
+<ManagedItemCollection#belongsTo> ,
+<ManagedItemCollection#collects>
+    .
 
-<oslc-promcode#dcterms-date> a oslc:Property ;
-	oslc:propertyDefinition dcterms:date ;
-	oslc:name "date" ;
-	oslc:valueType xsd:dateTime ;
-	oslc:occurs oslc:Exactly-one .
+<ManagedItemCollection#dcterms-date> a oslc:Property ;
+    oslc:propertyDefinition dcterms:date ;
+    oslc:name "date" ;
+    oslc:valueType xsd:dateTime ;
+    oslc:occurs oslc:Exactly-one .
 
-<oslc-promcode#ManagedItemCollection-belongsTo> a oslc:Property ;
-	oslc:propertyDefinition oslc_promcode:belongsTo ;
-	oslc:name "belongsTo" ;
-	oslc:occurs oslc:Zero-or-one .
+<ManagedItemCollection#belongsTo> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:belongsTo ;
+    oslc:name "belongsTo" ;
+    oslc:occurs oslc:Zero-or-one .
 
-<oslc-promcode#ManagedItemCollection-collects> a oslc:Property ;
-	oslc:propertyDefinition oslc_promcode:collects;
-	oslc:name "collects" ;
-	oslc:occurs oslc:One-or-many ;
-	oslc:valueShape <oslc-promcode#ManagedItem>
-	.
+<ManagedItemCollection#collects> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:collects;
+    oslc:name "collects" ;
+    oslc:occurs oslc:One-or-many ;
+    oslc:valueShape <ManagedItem>
+    .
 
-<oslc-promcode#Plan> a oslc:ResourceShape ;
-	dcterms:title "Creation shape of Plan"^^rdf:XMLLiteral ;
-	oslc:describes oslc_promcode:Plan ;
-	ext:extendsShape <oslc-promcode#ManagedItemCollection>
-	.
+<Plan> a oslc:ResourceShape ;
+    dcterms:title "Creation shape of Plan"^^rdf:XMLLiteral ;
+    oslc:describes oslc_promcode:Plan ;
+    ext:extendsShape <ManagedItemCollection>
+    .
 
-<oslc-promcode#Report> a oslc:ResourceShape ;
-	dcterms:title "Creation shape of Report"^^rdf:XMLLiteral ;
-	oslc:describes oslc_promcode:Report ;
-	ext:extendsShape <oslc-promcode#ManagedItemCollection>
-	.
+<Report> a oslc:ResourceShape ;
+    dcterms:title "Creation shape of Report"^^rdf:XMLLiteral ;
+    oslc:describes oslc_promcode:Report ;
+    ext:extendsShape <ManagedItemCollection>
+    .
 
-<oslc-promcode#Issue> a oslc:ResourceShape ;
-	dcterms:title "Creation shape of Issue"^^rdf:XMLLiteral ;
-	oslc:describes oslc_promcode:Issue ;
-	ext:extendsShape <oslc-promcode#ManagedItem> ;
-	oslc:property
-		<oslc-promcode#Issue-raisedBy>
-	.
+<Issue> a oslc:ResourceShape ;
+    dcterms:title "Creation shape of Issue"^^rdf:XMLLiteral ;
+    oslc:describes oslc_promcode:Issue ;
+    ext:extendsShape <ManagedItem> ;
+    oslc:property
+<Issue#raisedBy>
+    .
 
-<oslc-promcode#Issue-raisedBy> a oslc:Property ;
-	oslc:propertyDefinition oslc_promcode:raisedBy;
-	oslc:name "raisedBy" ;
-	oslc:occurs oslc:One-or-many ;
-	oslc:valueShape oslc_promcode:ManagedItem
-	.
+<Issue#raisedBy> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:raisedBy;
+    oslc:name "raisedBy" ;
+    oslc:occurs oslc:One-or-many ;
+    oslc:valueShape oslc_promcode:ManagedItem
+    .
 
-<oslc-promcode#ScopeItem> a oslc:ResourceShape ;
-	dcterms:title "Creation shape of ScopeItem"^^rdf:XMLLiteral ;
-	oslc:describes oslc_promcode:ScopeItem ;
-	ext:extendsShape <oslc-promcode#ManagedItem> ;
-	oslc:property
-		<oslc-promcode#ScopeItem-plannedSize> ,
-		<oslc-promcode#ScopeItem-actualSize> ,
-		<oslc-promcode#ScopeItem-isPartOf>
-	.
+<ScopeItem> a oslc:ResourceShape ;
+    dcterms:title "Creation shape of ScopeItem"^^rdf:XMLLiteral ;
+    oslc:describes oslc_promcode:ScopeItem ;
+    ext:extendsShape <ManagedItem> ;
+    oslc:property
+<ScopeItem#plannedSize> ,
+<ScopeItem#actualSize> ,
+<ScopeItem#isPartOf>
+    .
 
-<oslc-promcode#ScopeItem-plannedSize> a oslc:Property ;
-	oslc:propertyDefinition oslc_promcode:plannedSize;
-	oslc:name "plannedSize" ;
-	oslc:occurs oslc:Zero-or-one ;
-	oslc:valueType xsd:decimal
-	.
+<ScopeItem#plannedSize> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:plannedSize;
+    oslc:name "plannedSize" ;
+    oslc:occurs oslc:Zero-or-one ;
+    oslc:valueType xsd:decimal
+    .
 
-<oslc-promcode#ScopeItem-actualSize> a oslc:Property ;
-	oslc:propertyDefinition oslc_promcode:actualSize;
-	oslc:name "actualSize" ;
-	oslc:occurs oslc:Zero-or-one ;
-	oslc:valueType xsd:decimal
-	.
+<ScopeItem#actualSize> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:actualSize;
+    oslc:name "actualSize" ;
+    oslc:occurs oslc:Zero-or-one ;
+    oslc:valueType xsd:decimal
+    .
 
-<oslc-promcode#ScopeItem-isPartOf> a oslc:Property ;
-	oslc:propertyDefinition oslc_promcode:isPartOf;
-	oslc:name "isPartOf" ;
-	oslc:occurs oslc:Zero-or-one ;
-	oslc:valueShape <oslc-promcode#ScopeItem>
-	.
+<ScopeItem#isPartOf> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:isPartOf;
+    oslc:name "isPartOf" ;
+    oslc:occurs oslc:Zero-or-one ;
+    oslc:valueShape <ScopeItem>
+    .
 
-<oslc-promcode#WorkItem> a oslc:ResourceShape ;
-	dcterms:title "Creation shape of WorkItem"^^rdf:XMLLiteral ;
-	oslc:describes oslc_promcode:WorkItem ;
-	ext:extendsShape <oslc-promcode#ManagedItem> ;
-	oslc:property
-		<oslc-promcode#WorkItem-plannedStartDate> ,
-		<oslc-promcode#WorkItem-actualStartDate> ,
-		<oslc-promcode#WorkItem-plannedEndDate> ,
-		<oslc-promcode#WorkItem-actualEndDate> ,
-		<oslc-promcode#WorkItem-isPartOf> ,
-		<oslc-promcode#WorkItem-requiredBy> ,
-		<oslc-promcode#WorkItem-representedBy>		
-	.
+<WorkItem> a oslc:ResourceShape ;
+    dcterms:title "Creation shape of WorkItem"^^rdf:XMLLiteral ;
+    oslc:describes oslc_promcode:WorkItem ;
+    ext:extendsShape <ManagedItem> ;
+    oslc:property
+<WorkItem#plannedStartDate> ,
+<WorkItem#actualStartDate> ,
+<WorkItem#plannedEndDate> ,
+<WorkItem#actualEndDate> ,
+<WorkItem#isPartOf> ,
+<WorkItem#requiredBy> ,
+<WorkItem#representedBy>		
+    .
 
-<oslc-promcode#WorkItem-plannedStartDate> a oslc:Property ;
-	oslc:propertyDefinition oslc_promcode:plannedStartDate;
-	oslc:name "plannedStartDate" ;
-	oslc:valueType xsd:dateTime ;
-	oslc:occurs oslc:Zero-or-one
-	.
-<oslc-promcode#WorkItem-actualStartDate> a oslc:Property ;
-	oslc:propertyDefinition oslc_promcode:actualStartDate;
-	oslc:name "actualStartDate" ;
-	oslc:valueType xsd:dateTime ;
-	oslc:occurs oslc:Zero-or-one
-	.
-<oslc-promcode#WorkItem-plannedEndDate> a oslc:Property ;
-	oslc:propertyDefinition oslc_promcode:plannedEndDate;
-	oslc:name "plannedEndDate" ;
-	oslc:valueType xsd:dateTime ;
-	oslc:occurs oslc:Zero-or-one
-	.
-<oslc-promcode#WorkItem-acutalEndDate> a oslc:Property ;
-	oslc:propertyDefinition oslc_promcode:actualEndDate;
-	oslc:name "actualEndDate" ;
-	oslc:valueType xsd:dateTime ;
-	oslc:occurs oslc:Zero-or-one
-	.
+<WorkItem#plannedStartDate> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:plannedStartDate;
+    oslc:name "plannedStartDate" ;
+    oslc:valueType xsd:dateTime ;
+    oslc:occurs oslc:Zero-or-one
+    .
+<WorkItem#actualStartDate> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:actualStartDate;
+    oslc:name "actualStartDate" ;
+    oslc:valueType xsd:dateTime ;
+    oslc:occurs oslc:Zero-or-one
+    .
+<WorkItem#plannedEndDate> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:plannedEndDate;
+    oslc:name "plannedEndDate" ;
+    oslc:valueType xsd:dateTime ;
+    oslc:occurs oslc:Zero-or-one
+    .
+<WorkItem#acutalEndDate> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:actualEndDate;
+    oslc:name "actualEndDate" ;
+    oslc:valueType xsd:dateTime ;
+    oslc:occurs oslc:Zero-or-one
+    .
 
-<oslc-promcode#WorkItem-isPartOf> a oslc:Property ;
-	oslc:propertyDefinition oslc_promcode:isPartOf;
-	oslc:name "isPartOf" ;
-	oslc:valueShape <oslc-promcode#WorkItem> ;
-	oslc:occurs oslc:Zero-or-one .
+<WorkItem#isPartOf> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:isPartOf;
+    oslc:name "isPartOf" ;
+    oslc:valueShape <WorkItem> ;
+    oslc:occurs oslc:Zero-or-one .
 
-<oslc-promcode#WorkItem-requiredBy> a oslc:Property ;
-	oslc:propertyDefinition oslc_promcode:requiredBy;
-	oslc:name "requiredBy" ;
-	oslc:valueShape
-		<oslc-promcode#ScopeItem> ,
-		<oslc-promcode#Artifact> ;
-	oslc:occurs oslc:Zero-or-one .
+<WorkItem#requiredBy> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:requiredBy;
+    oslc:name "requiredBy" ;
+    oslc:valueShape
+<ScopeItem> ,
+<Artifact> ;
+    oslc:occurs oslc:Zero-or-one .
 
-<oslc-promcode#WorkItem-representedBy> a oslc:Property ;
-	oslc:propertyDefinition oslc_promcode:representedBy;
-	oslc:name "representedBy" ;
-	oslc:occurs oslc:Zero-or-one .
+<WorkItem#representedBy> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:representedBy;
+    oslc:name "representedBy" ;
+    oslc:occurs oslc:Zero-or-one .
 
-<oslc-promcode#Artifact> a oslc:ResourceShape ;
-	dcterms:title "Creation shape of Artifact"^^rdf:XMLLiteral ;
-	oslc:describes oslc_promcode:Artifact ;
-	ext:extendsShape <oslc-promcode#ManagedItem> ;
-	oslc:property
-		<oslc-promcode#Artifact-isPartOf>,
-		<oslc-promcode#Artifact-producedBy>
-	.
+<Artifact> a oslc:ResourceShape ;
+    dcterms:title "Creation shape of Artifact"^^rdf:XMLLiteral ;
+    oslc:describes oslc_promcode:Artifact ;
+    ext:extendsShape <ManagedItem> ;
+    oslc:property
+<Artifact#isPartOf>,
+<Artifact#producedBy>
+    .
 
-<oslc-promcode#Artifact-isPartOf> a oslc:Property ;
-	oslc:propertyDefinition oslc_promcode:isPartOf;
-	oslc:name "isPartOf" ;
-	oslc:valueShape <oslc-promcode#Artifact> ;
-	oslc:occurs oslc:Zero-or-one
-	.
+<Artifact#isPartOf> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:isPartOf;
+    oslc:name "isPartOf" ;
+    oslc:valueShape <Artifact> ;
+    oslc:occurs oslc:Zero-or-one
+    .
 
-<oslc-promcode#Artifact-producedBy> a oslc:Property ;
-	oslc:propertyDefinition oslc_promcode:producedBy;
-	oslc:name "producedBy" ;
-	oslc:valueShape
-		<oslc-promcode#ScopeItem> ,
-		<oslc-promcode#WorkItem> ;
-	oslc:occurs oslc:Zeor-or-one .
+<Artifact#producedBy> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:producedBy;
+    oslc:name "producedBy" ;
+    oslc:valueShape
+<ScopeItem> ,
+<WorkItem> ;
+    oslc:occurs oslc:Zeor-or-one    .
 
+<Measure> a oslc:ResourceShape ;
+    dcterms:title "Creation shape of Measure"^^rdf:XMLLiteral ;
+    oslc:describes oslc_promcode:Measure ;
+    oslc:property <Measure#title>, <Measure#type>, <Measure#value>,<Measure#unit>
+    .
+
+<Measure#title> a oslc:Property ;
+    oslc:propertyDefinition dcterms:title ;
+    oslc:name "title" ;
+    oslc:valueType xsd:string ;
+    oslc:occurs oslc:Zero-or-one .
+
+<Measure#type> a oslc:Property ;
+    oslc:propertyDefinition dcterms:type ;
+    oslc:name "type" ;
+    oslc:valueType xsd:string ;
+    oslc:occurs oslc:Zero-or-one .
+
+<Measure#value> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:value ;
+    oslc:name "value" ;
+    oslc:valueType xsd:decimal ;
+    oslc:occurs oslc:Zero-or-one .
+
+<Measure#unit> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:unit ;
+    oslc:name "unit" ;
+    oslc:valueType xsd:string ;
+    oslc:occurs oslc:Exactly-one .
+    
+<MeasurementCriteria> a oslc:ResourceShape ;
+    dcterms:title "Creation shape of MeasurementCriteria"^^rdf:XMLLiteral ;
+    oslc:describes oslc_promcode:MeasurementCriteria ;
+    oslc:property
+<MeasurementCriteria#definedFor> ,
+<MeasurementCriteria#determines>
+    .
+    
+<MeasurementCriteria#definedFor> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:definedFor ;
+    oslc:name "definedFor" ;
+    oslc:valueShape <Artifact> ;
+    oslc:occurs oslc:Zero-or-one.
+    
+<MeasurementCriteria#determines> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:determines;
+    oslc:name "determines";
+    oslc:valueShape <Measure>;
+    oslc:occurs oslc:Zero-or-one.
+
+<Measurement> a oslc:ResourceShape ;
+    dcterms:title "Creation shape of Measurement"^^rdf:XMLLiteral ;
+    oslc:describes oslc_promcode:Measurement ;
+    oslc:property
+<Measurement#measures> ,
+<Measurement#observes>
+    .
+
+<Measurement#measures> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:measures;
+    oslc:name "measures";
+    oslc:valueShape <Artifact> ;
+    oslc:occurs oslc:Exactly-one.
+
+<Measurement#observes> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:observes;
+    oslc:name "observes";
+    oslc:valueShape <Measure>;
+    oslc:occurs oslc:Zero-or-one.
+    
