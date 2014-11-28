@@ -4,53 +4,56 @@ An appendix of the OASIS OSLC Lyfecycle Integration for Project Management of Co
 
 ## Overview
 
-This defines the definitions of the OSLC PROMCODE defined
-resources utilizing the OSLC Core Shape Resource
-definition. Implementations may use these shapes to as a basis for
-their work, providing their own property additions and additional
-constraints on OSLC defined properties.
+This defines the definitions of the OSLC PROMCODE defined resources utilizing the OSLC Core Shape Resource definition. Implementations may use these shapes to as a basis for their work, providing their own property additions and additional constraints on OSLC defined properties.
 
-@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix oslc: <http://open-services.net/ns/core#> .
-@prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
-@prefix oslc_promcode: <http://docs.open-services.net/oslc-promcode/ns#> .
+## Conventions
+In this section, Resource Shape is represented in RDF+Turtl format. The following common URI prefixes are used throughout this section.
 
-@base <http://docs.open-services.net/oslc-promcode/shape/> .
+    $ ResourceShape.ttl
+    @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+    @prefix dcterms: <http://purl.org/dc/terms/> .
+    @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+    @prefix oslc: <http://open-services.net/ns/core#> .
+    @prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
+    @prefix oslc_promcode: <http://docs.open-services.net/oslc-promcode/ns#> .
 
-<ManagedItem> a oslc:ResourceShape ;
-    dcterms:title "Creation shape of ManagedItem"^^rdf:XMLLiteral ;
-    oslc:describes oslc_promcode:ManagedItem ;
-    oslc:property
-<ManagedItem#dcterms-identifier> ,
-<ManagedItem#dcterms-title> ,
-<ManagedItem#dcterms-description> ,
-<ManagedItem#dcterms-type>.
+    @base <http://docs.open-services.net/oslc-promcode/shape/> .
+
+## ManagedItem
+   $ ResourceShape.ttl
+
+   <ManagedItem> a oslc:ResourceShape ;
+   dcterms:title "Creation shape of ManagedItem"^^rdf:XMLLiteral ;
+   oslc:describes oslc_promcode:ManagedItem ;
+   oslc:property
+   <ManagedItem#dcterms-identifier> ,
+   <ManagedItem#dcterms-title> ,
+   <ManagedItem#dcterms-description> ,
+   <ManagedItem#dcterms-type>.
 
 <ManagedItem#dcterms-identifier> a oslc:Property ;
-    oslc:propertyDefinition dcterms:identifier ;
-    oslc:name "identifier" ;
-    oslc:valueType xsd:string ;
-    oslc:occurs oslc:Exactly-one .
+oslc:propertyDefinition dcterms:identifier ;
+oslc:name "identifier" ;
+oslc:valueType xsd:string ;
+oslc:occurs oslc:Exactly-one .
 
 <ManagedItem#dcterms-title> a oslc:Property ;
-    oslc:propertyDefinition dcterms:title ;
-    oslc:name "title" ;
-    oslc:valueType xsd:string ;
-    oslc:occurs oslc:Zero-or-one .
+oslc:propertyDefinition dcterms:title ;
+oslc:name "title" ;
+oslc:valueType xsd:string ;
+oslc:occurs oslc:Zero-or-one .
 
 <ManagedItem#dcterms-description> a oslc:Property ;
-    oslc:propertyDefinition dcterms:description ;
-    oslc:name "description" ;
-    oslc:valueType xsd:string ;
-    oslc:occurs oslc:Zero-or-one .
+oslc:propertyDefinition dcterms:description ;
+oslc:name "description" ;
+oslc:valueType xsd:string ;
+oslc:occurs oslc:Zero-or-one .
 
 <ManagedItem#dcterms-type> a oslc:Property ;
-    oslc:propertyDefinition dcterms:type ;
-    oslc:name "type" ;
-    oslc:valueType xsd:string ;
-    oslc:occurs oslc:Exactly-one .
+oslc:propertyDefinition dcterms:type ;
+oslc:name "type" ;
+oslc:valueType xsd:string ;
+oslc:occurs oslc:Exactly-one .
 
 <ManagedItemCollection> a oslc:ResourceShape ;
     dcterms:title "Creation shape of ManagedItemCollection"^^rdf:XMLLiteral ;
