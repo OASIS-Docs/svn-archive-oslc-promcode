@@ -1,0 +1,159 @@
+<h1 id="a-resource-shape-document-of-promcodeworkitem">A Resource Shape Document of promcode:WorkItem</h1>
+<h2 id="navigation">Navigation</h2>
+<ul>
+<li><a href="./">Shape Document Root</a></li>
+<li><a href="./Artifact.html">Artifact</a></li>
+<li><a href="./IssueCollection.html">IssueCollection</a></li>
+<li><a href="./Issue.html">Issue</a></li>
+<li><a href="./ManagedItemCollection.html">ManagedItemCollection</a></li>
+<li><a href="./ManagedItem.html">ManagedItem</a></li>
+<li><a href="./Measure.html">Measure</a></li>
+<li><a href="./Measurement.html">Measurement</a></li>
+<li><a href="./Plan.html">Plan</a></li>
+<li><a href="./Project.html">Project</a></li>
+<li><a href="./Report.html">Report</a></li>
+<li><a href="./ScopeItem.html">ScopeItem</a></li>
+<li><a href="./Target.html">Target</a></li>
+<li><a href="./WorkItem.html">WorkItem</a></li>
+</ul>
+<h2 id="conventions">Conventions</h2>
+<p>In this section, Resource Shape is represented in RDF+Turtle format. The following common URI prefixes are used throughout this section.</p>
+<pre><code>$ WorkItem.ttl
+@prefix rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
+@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+@prefix oslc: &lt;http://open-services.net/ns/core#&gt; .
+@prefix ext: &lt;http://ww.w3.org/TODO:extendsShapeNameSpace&gt; .
+@prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+
+@base &lt;https://wiki.open-services.net/oslc-promcode/shape/&gt; .</code></pre>
+<h2 id="workitem">WorkItem</h2>
+<p>A work item describes work to be performed in a project delivery contract. It adds detail to the description of work that is described by a scope item. These details typically include cost, schedule, and resource requirements. The set of all work items in a project form a work breakdown structure.</p>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Prefixed Name</th>
+<th align="left">Occurs</th>
+<th align="left">Value-type</th>
+<th align="left">Range</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">promcode:plannedStartDate</td>
+<td align="left">Zero-or-one</td>
+<td align="left">xsd:dateTime</td>
+<td align="left">unspecified</td>
+<td align="left">plannedStartDate is a property of WorkItem that defines when the project should be started.</td>
+</tr>
+<tr class="even">
+<td align="left">promcode:actualStartDate</td>
+<td align="left">Zero-or-one</td>
+<td align="left">xsd:dateTime</td>
+<td align="left">unspecified</td>
+<td align="left">actualStartDate is a property of WorkItem that stands for actual start date of the project.</td>
+</tr>
+<tr class="odd">
+<td align="left">promcode:plannedEndDate</td>
+<td align="left">Zero-or-one</td>
+<td align="left">xsd:dateTime</td>
+<td align="left">unspecified</td>
+<td align="left">plannedEndDate is a property of WorkItem that defines when the project should be end.</td>
+</tr>
+<tr class="even">
+<td align="left">promcode:actualEndDate</td>
+<td align="left">Zero-or-one</td>
+<td align="left">xsd:dateTime</td>
+<td align="left">unspecified</td>
+<td align="left">actualEndDate is a property of WorkItem that stands for actual end date of the project.</td>
+</tr>
+<tr class="odd">
+<td align="left">promcode:isPartOf</td>
+<td align="left">Zero-or-one</td>
+<td align="left">oslc:Resource</td>
+<td align="left">promcode:WorkItem</td>
+<td align="left">isPartOf is a relation between child WorkItem and its parent WorkItem. A WorkItem may have multiple child WorkItems.</td>
+</tr>
+<tr class="even">
+<td align="left">promcode:requiredBy</td>
+<td align="left">Zero-or-many</td>
+<td align="left">oslc:Resource</td>
+<td align="left">promcode:ScopeItem, promcode:Artifact</td>
+<td align="left">requiredBy is a relation between work items and managed items. A work item may be required by a scope item or an artifact.</td>
+</tr>
+<tr class="odd">
+<td align="left">promcode:representedBy</td>
+<td align="left">Zero-or-one</td>
+<td align="left">oslc:Resource</td>
+<td align="left">unspecified</td>
+<td align="left">representedBy is a relation between work items and people. A work item may be represented by a person who acts as the contact for the work item. This person is responsible for the progress of this work item. This person may or may not actually do the required work.</td>
+</tr>
+</tbody>
+</table>
+<pre><code>$ WorkItem.ttl (+)
+&lt;WorkItem&gt; a oslc:ResourceShape ;
+    dcterms:title &quot;Creation shape of WorkItem&quot;^^rdf:XMLLiteral ;
+    oslc:describes promcode:WorkItem ;
+    ext:extendsShape &lt;ManagedItem&gt; ;
+    oslc:property
+        &lt;WorkItem#plannedStartDate&gt; ,
+        &lt;WorkItem#actualStartDate&gt; ,
+        &lt;WorkItem#plannedEndDate&gt; ,
+        &lt;WorkItem#actualEndDate&gt; ,
+        &lt;WorkItem#isPartOf&gt; ,
+        &lt;WorkItem#requiredBy&gt; ,
+        &lt;WorkItem#representedBy&gt;        
+    .
+
+&lt;WorkItem#plannedStartDate&gt; a oslc:Property ;
+    oslc:propertyDefinition promcode:plannedStartDate;
+    oslc:name &quot;plannedStartDate&quot; ;
+    oslc:valueType xsd:dateTime ;
+    oslc:occurs oslc:Zero-or-one
+    .
+&lt;WorkItem#actualStartDate&gt; a oslc:Property ;
+    oslc:propertyDefinition promcode:actualStartDate;
+    oslc:name &quot;actualStartDate&quot; ;
+    oslc:valueType xsd:dateTime ;
+    oslc:occurs oslc:Zero-or-one
+    .
+&lt;WorkItem#plannedEndDate&gt; a oslc:Property ;
+    oslc:propertyDefinition promcode:plannedEndDate;
+    oslc:name &quot;plannedEndDate&quot; ;
+    oslc:valueType xsd:dateTime ;
+    oslc:occurs oslc:Zero-or-one
+    .
+&lt;WorkItem#acutalEndDate&gt; a oslc:Property ;
+    oslc:propertyDefinition promcode:actualEndDate;
+    oslc:name &quot;actualEndDate&quot; ;
+    oslc:valueType xsd:dateTime ;
+    oslc:occurs oslc:Zero-or-one
+    .
+
+&lt;WorkItem#isPartOf&gt; a oslc:Property ;
+    oslc:propertyDefinition promcode:isPartOf;
+    oslc:name &quot;isPartOf&quot; ;
+    oslc:occurs oslc:Zero-or-one ;
+    oslc:valueType oslc:Resource ;
+    oslc:range promcode:WorkItem;
+    oslc:valueShape &lt;WorkItem&gt;
+    .
+
+&lt;WorkItem#requiredBy&gt; a oslc:Property ;
+    oslc:propertyDefinition promcode:requiredBy;
+    oslc:name &quot;requiredBy&quot; ;
+    oslc:occurs oslc:Zero-or-many ;
+    oslc:valueType oslc:Resource ;
+    oslc:range promcode:ScopeItem, promcode:Artifact ;
+    oslc:valueShape
+        &lt;ScopeItem&gt; ,
+        &lt;Artifact&gt;
+    .
+
+&lt;WorkItem#representedBy&gt; a oslc:Property ;
+    oslc:propertyDefinition promcode:representedBy;
+    oslc:name &quot;representedBy&quot; ;
+    oslc:occurs oslc:Zero-or-one;
+    oslc:valueType oslc:AnyResource
+    .</code></pre>

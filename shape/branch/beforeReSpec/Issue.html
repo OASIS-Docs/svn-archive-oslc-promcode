@@ -1,0 +1,81 @@
+<h1 id="a-resource-shape-document-of-promcodeissue">A Resource Shape Document of promcode:Issue</h1>
+<h2 id="navigation">Navigation</h2>
+<ul>
+<li><a href="./">Shape Document Root</a></li>
+<li><a href="./Artifact.html">Artifact</a></li>
+<li><a href="./IssueCollection.html">IssueCollection</a></li>
+<li><a href="./Issue.html">Issue</a></li>
+<li><a href="./ManagedItemCollection.html">ManagedItemCollection</a></li>
+<li><a href="./ManagedItem.html">ManagedItem</a></li>
+<li><a href="./Measure.html">Measure</a></li>
+<li><a href="./Measurement.html">Measurement</a></li>
+<li><a href="./Plan.html">Plan</a></li>
+<li><a href="./Project.html">Project</a></li>
+<li><a href="./Report.html">Report</a></li>
+<li><a href="./ScopeItem.html">ScopeItem</a></li>
+<li><a href="./Target.html">Target</a></li>
+<li><a href="./WorkItem.html">WorkItem</a></li>
+</ul>
+<h2 id="conventions">Conventions</h2>
+<p>In this section, Resource Shape is represented in RDF+Turtle format. The following common URI prefixes are used throughout this section.</p>
+<pre><code>$ Issue.ttl
+@prefix rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
+@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+@prefix oslc: &lt;http://open-services.net/ns/core#&gt; .
+@prefix ext: &lt;http://ww.w3.org/TODO:extendsShapeNameSpace&gt; .
+@prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+
+@base &lt;https://wiki.open-services.net/oslc-promcode/shape/&gt; .</code></pre>
+<h2 id="issue">Issue</h2>
+<p>An issue is a situation that must be resolved in order to meet the objectives of a project. Failure to resolve the situation may result in negative consequences for the project, such as a schedule delay.</p>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Prefixed Name</th>
+<th align="left">Occurs</th>
+<th align="left">Value-type</th>
+<th align="left">Range</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">promcode:raisedBy</td>
+<td align="left">Zero-or-many</td>
+<td align="left">oslc:Resource</td>
+<td align="left">promcode:ManagedItem</td>
+<td align="left">raisedBy is a relation between issues and managed items. An issue may be raised by one or more managed items. Note that that property is closely related to dcterms:relation and should be regarded as a subproperty of it.</td>
+</tr>
+<tr class="even">
+<td align="left">promcode:raisedDate</td>
+<td align="left">Zero-or-one</td>
+<td align="left">xsd:dateTime</td>
+<td align="left">unspecified</td>
+<td align="left">raisedDate is a property which describes the date of the issue raised on.</td>
+</tr>
+</tbody>
+</table>
+<pre><code>$ Issue.ttl (+)
+&lt;Issue&gt; a oslc:ResourceShape ;
+    dcterms:title &quot;Creation shape of Issue&quot;^^rdf:XMLLiteral ;
+    oslc:describes promcode:Issue ;
+    ext:extendsShape &lt;ManagedItem&gt; ;
+    oslc:property  &lt;Issue#raisedBy&gt;, &lt;Issue#rasedDate&gt;
+    .
+
+&lt;Issue#raisedBy&gt; a oslc:Property ;
+    oslc:propertyDefinition promcode:raisedBy;
+    oslc:name &quot;raisedBy&quot; ;
+    oslc:occurs oslc:Zero-or-many ;
+    oslc:valueType oslc:Resource ;
+    oslc:valueShape &lt;ManagedItem&gt; ;
+    oslc:range promcode:ManagedItem ;
+    .
+
+&lt;Issue#raisedDate&gt; a oslc:Property ;
+    oslc:propertyDefinition promcode:raisedDate;
+    oslc:name &quot;raisedDate&quot;;
+    oslc:occurs oslc:Zero-or-one;
+    oslc:valueType xsd:dateTime
+    .</code></pre>
