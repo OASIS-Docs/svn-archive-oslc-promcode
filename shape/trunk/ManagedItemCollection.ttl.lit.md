@@ -29,7 +29,6 @@ In this section, Resource Shape is represented in RDF+Turtle format. The followi
 
     @base <https://wiki.open-services.net/oslc-promcode/shape/> .
 
-
 ## ManagedItemCollection
 A managed item collection is container of managed items. Any combination of subclass such as a scope item, work item, artifact or issue can be hold in a ManagedItemCollection as a snapshot. ManagedItemCollection has two concrete subclasses such as Plan and Report.
 
@@ -52,6 +51,7 @@ A managed item collection is container of managed items. Any combination of subc
             <ManagedItemCollection#belongsTo> ,
             <ManagedItemCollection#collects>
         .
+
     <ManagedItemCollection#dcterms-identifier> a oslc:Property ;
         oslc:propertyDefinition dcterms:identifier ;
         oslc:name "identifier" ;

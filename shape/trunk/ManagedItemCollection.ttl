@@ -16,6 +16,7 @@
         <ManagedItemCollection#belongsTo> ,
         <ManagedItemCollection#collects>
     .
+
 <ManagedItemCollection#dcterms-identifier> a oslc:Property ;
     oslc:propertyDefinition dcterms:identifier ;
     oslc:name "identifier" ;
