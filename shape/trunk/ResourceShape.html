@@ -1,0 +1,697 @@
+<h1 id="appendix">Appendix</h1>
+<h2 id="resourceshape">ResourceShape</h2>
+<p>An appendix of the OASIS OSLC Lyfecycle Integration for Project Management of Contracted Delivery (OSLC PROMCODE)</p>
+<h2 id="overview">Overview</h2>
+<p>This defines the definitions of the OSLC PROMCODE defined resources utilizing the OSLC Core Shape Resource definition. Implementations may use these shapes to as a basis for their work, providing their own property additions and additional constraints on OSLC defined properties.</p>
+<h2 id="conventions">Conventions</h2>
+<p>In this section, Resource Shape is represented in RDF+Turtl format. The following common URI prefixes are used throughout this section.</p>
+<pre><code>$ ResourceShape.ttl
+@prefix rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
+@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+@prefix oslc: &lt;http://open-services.net/ns/core#&gt; .
+@prefix ext: &lt;http://ww.w3.org/TODO:extendsShapeNameSpace&gt; .
+@prefix oslc_promcode: &lt;http://docs.open-services.net/oslc-promcode/ns#&gt; .
+
+@base &lt;http://docs.open-services.net/oslc-promcode/shape/&gt; .</code></pre>
+<h2 id="manageditem">ManagedItem</h2>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Prefixed Name</th>
+<th align="left">Occurs</th>
+<th align="left">Value-type</th>
+<th align="left">Range</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">dcterms:identifier</td>
+<td align="left">Exactly-one</td>
+<td align="left">xsd:string</td>
+<td align="left">unspecified</td>
+<td align="left">A unique identifier for a ManagedItem and ManagedItemCollection.</td>
+</tr>
+<tr class="even">
+<td align="left">dcterms:title</td>
+<td align="left">Exactly-one</td>
+<td align="left">xsd:string</td>
+<td align="left">unspecified</td>
+<td align="left">A title string for a ManagedItem and ManagedItemCollection.</td>
+</tr>
+<tr class="odd">
+<td align="left">dcterms:description</td>
+<td align="left">Zero-or-one</td>
+<td align="left">xsd:string</td>
+<td align="left">unspecified</td>
+<td align="left">A description string for a ManagedItem.</td>
+</tr>
+<tr class="even">
+<td align="left">dcterms:type</td>
+<td align="left">Zero-or-one</td>
+<td align="left">xsd:string</td>
+<td align="left">unspecified</td>
+<td align="left">A type definition for a ManagedItem.</td>
+</tr>
+</tbody>
+</table>
+<pre><code>$ ResourceShape.ttl (+)
+
+&lt;ManagedItem&gt; a oslc:ResourceShape ;
+  dcterms:title &quot;Creation shape of ManagedItem&quot;^^rdf:XMLLiteral ;
+  oslc:describes oslc_promcode:ManagedItem ;
+  oslc:property
+    &lt;ManagedItem#dcterms-identifier&gt; ,
+    &lt;ManagedItem#dcterms-title&gt; ,
+    &lt;ManagedItem#dcterms-description&gt; ,
+    &lt;ManagedItem#dcterms-type&gt;.
+
+&lt;ManagedItem#dcterms-identifier&gt; a oslc:Property ;
+oslc:propertyDefinition dcterms:identifier ;
+oslc:name &quot;identifier&quot; ;
+oslc:valueType xsd:string ;
+oslc:occurs oslc:Exactly-one .
+
+&lt;ManagedItem#dcterms-title&gt; a oslc:Property ;
+oslc:propertyDefinition dcterms:title ;
+oslc:name &quot;title&quot; ;
+oslc:valueType xsd:string ;
+oslc:occurs oslc:Zero-or-one .
+
+&lt;ManagedItem#dcterms-description&gt; a oslc:Property ;
+oslc:propertyDefinition dcterms:description ;
+oslc:name &quot;description&quot; ;
+oslc:valueType xsd:string ;
+oslc:occurs oslc:Zero-or-one .
+
+&lt;ManagedItem#dcterms-type&gt; a oslc:Property ;
+oslc:propertyDefinition dcterms:type ;
+oslc:name &quot;type&quot; ;
+oslc:valueType xsd:string ;
+oslc:occurs oslc:Exactly-one .</code></pre>
+<h2 id="manageditemcollection">ManagedItemCollection</h2>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Prefixed Name</th>
+<th align="left">Occurs</th>
+<th align="left">Value-type</th>
+<th align="left">Range</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">dcterms:date</td>
+<td align="left">Exactly-one</td>
+<td align="left">xsd:dateTime</td>
+<td align="left">unspecified</td>
+<td align="left">date is either a property of Measurements or a property of ManagementItemCollection. It is the date on which the measurement was made when it is used in Measurements. It is the date on which the collection is held when it is used in ManagedItemCollection.</td>
+</tr>
+<tr class="even">
+<td align="left">oslc_promcode:belongsTo</td>
+<td align="left">Zero-or-one</td>
+<td align="left">oslc:AnyResource</td>
+<td align="left">oslc_promcode:Project</td>
+<td align="left">belongsTo is a relation between ManagedItemCollections and a project. A project has several snapshots until completion. Sometimes a supplier or an acquirer operates several projects in parallel. The supplier or the acquirer identifies which snapshot should belong to a project. This relation may be omitted when the project is obvious between a supplier and an acquirer.</td>
+</tr>
+<tr class="odd">
+<td align="left">oslc_promcode:collects</td>
+<td align="left">One-or-many</td>
+<td align="left">oslc:AnyResource</td>
+<td align="left">oslc_promcode:ManagedItem</td>
+<td align="left">collects is a relation between a ManagedItemCollection and ManagedItems. ManagedItemCollection collects any combination of subclass such as a scope item, work item, artifact or issue.</td>
+</tr>
+</tbody>
+</table>
+<pre><code>$ ResourceShape.ttl (+)
+&lt;ManagedItemCollection&gt; a oslc:ResourceShape ;
+    dcterms:title &quot;Creation shape of ManagedItemCollection&quot;^^rdf:XMLLiteral ;
+    oslc:describes oslc_promcode:ManagedItemCollection ;
+    oslc:property
+&lt;ManagedItem#dcterms-identifier&gt; ,
+&lt;ManagedItem#dcterms-title&gt; ,
+&lt;ManagedItemCollection#dcterms-date&gt; ,
+&lt;ManagedItemCollection#belongsTo&gt; ,
+&lt;ManagedItemCollection#collects&gt;
+    .
+
+&lt;ManagedItemCollection#dcterms-date&gt; a oslc:Property ;
+    oslc:propertyDefinition dcterms:date ;
+    oslc:name &quot;date&quot; ;
+    oslc:valueType xsd:dateTime ;
+    oslc:occurs oslc:Exactly-one .
+
+&lt;ManagedItemCollection#belongsTo&gt; a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:belongsTo ;
+    oslc:name &quot;belongsTo&quot; ;
+    oslc:valueType oslc:AnyResource ;
+    oslc:range oslc_promcode:Project ;
+oslc:valueShape &lt;Project&gt; ;
+    oslc:occurs oslc:Zero-or-one .
+
+&lt;ManagedItemCollection#collects&gt; a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:collects;
+    oslc:name &quot;collects&quot; ;
+    oslc:valueType oslc:AnyResource ;
+    oslc:occurs oslc:One-or-many ;
+    oslc:range oslc_promcode:ManagedItem ;
+    oslc:valueShape &lt;ManagedItem&gt;
+    .</code></pre>
+<h2 id="plan">Plan</h2>
+<p>A Plan is a resource which is a subclass of ManagedItemCollection to descripe a plan.</p>
+<pre><code>$ ResourceShape.ttl (+)
+&lt;Plan&gt; a oslc:ResourceShape ;
+    dcterms:title &quot;Creation shape of Plan&quot;^^rdf:XMLLiteral ;
+    oslc:describes oslc_promcode:Plan ;
+    ext:extendsShape &lt;ManagedItemCollection&gt;
+    .</code></pre>
+<h2 id="report">Report</h2>
+<p>A Report is a resource which is a subclass of ManagedItemCollection to describe a report.</p>
+<pre><code>$ ResourceShape.ttl (+)
+    &lt;Report&gt; a oslc:ResourceShape ;
+        dcterms:title &quot;Creation shape of Report&quot;^^rdf:XMLLiteral ;
+        oslc:describes oslc_promcode:Report ;
+        ext:extendsShape &lt;ManagedItemCollection&gt;
+        .</code></pre>
+<h2 id="issue">Issue</h2>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Prefixed Name</th>
+<th align="left">Occurs</th>
+<th align="left">Value-type</th>
+<th align="left">Range</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">oslc_promcode:raisedBy</td>
+<td align="left">One-or-many</td>
+<td align="left">oslc:Resource</td>
+<td align="left">oslc_promcode:ManagedItem</td>
+<td align="left">raisedBy is a relation between issues and managed items. An issue may be raised by one or more managed items. Note that that property is closely related to dcterms:relation and should be regarded as a subproperty of it.</td>
+</tr>
+</tbody>
+</table>
+<pre><code>$ ResourceShape.ttl (+)
+&lt;Issue&gt; a oslc:ResourceShape ;
+    dcterms:title &quot;Creation shape of Issue&quot;^^rdf:XMLLiteral ;
+    oslc:describes oslc_promcode:Issue ;
+    ext:extendsShape &lt;ManagedItem&gt; ;
+    oslc:property
+&lt;Issue#raisedBy&gt;
+    .
+
+&lt;Issue#raisedBy&gt; a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:raisedBy;
+    oslc:name &quot;raisedBy&quot; ;
+    oslc:occurs oslc:One-or-many ;
+    oslc:valueType oslc:Resource ;
+    oslc:valueShape &lt;ManagedItem&gt; ;
+    oslc:range oslc_promcode:ManagedItem ;
+    .</code></pre>
+<h2 id="scopeitem">ScopeItem</h2>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Prefixed Name</th>
+<th align="left">Occurs</th>
+<th align="left">Value-type</th>
+<th align="left">Range</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">oslc_promcode:plannedSize</td>
+<td align="left">Zero-or-one</td>
+<td align="left">xsd:decimal</td>
+<td align="left">unspecified</td>
+<td align="left">plannedSize is an estimate of the planned size of a scope item. The unit of size is implicit because an acquirer and suppliers preliminarily agree the unit of size.</td>
+</tr>
+<tr class="even">
+<td align="left">oslc_promcode:actualSize</td>
+<td align="left">Zero-or-one</td>
+<td align="left">xsd:decimal</td>
+<td align="left">unspecified</td>
+<td align="left">actualSize is a measurement of the actual size of a scope item. The unit of size is implicit because an acquirer and suppliers preliminarily agree the unit of size.</td>
+</tr>
+<tr class="odd">
+<td align="left">oslc_promcode:isPartOf</td>
+<td align="left">Zero-or-one</td>
+<td align="left">oslc:Resource</td>
+<td align="left">oslc_promcode:ScopeItem</td>
+<td align="left">unspecified</td>
+</tr>
+</tbody>
+</table>
+<pre><code>$ ResourceShape.ttl (+)
+&lt;ScopeItem&gt; a oslc:ResourceShape ;
+    dcterms:title &quot;Creation shape of ScopeItem&quot;^^rdf:XMLLiteral ;
+    oslc:describes oslc_promcode:ScopeItem ;
+    ext:extendsShape &lt;ManagedItem&gt; ;
+    oslc:property
+&lt;ScopeItem#plannedSize&gt; ,
+&lt;ScopeItem#actualSize&gt; ,
+&lt;ScopeItem#isPartOf&gt;
+    .
+
+&lt;ScopeItem#plannedSize&gt; a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:plannedSize;
+    oslc:name &quot;plannedSize&quot; ;
+    oslc:occurs oslc:Zero-or-one ;
+    oslc:valueType xsd:decimal
+    .
+
+&lt;ScopeItem#actualSize&gt; a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:actualSize;
+    oslc:name &quot;actualSize&quot; ;
+    oslc:occurs oslc:Zero-or-one ;
+    oslc:valueType xsd:decimal
+    .
+
+&lt;ScopeItem#isPartOf&gt; a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:isPartOf;
+    oslc:name &quot;isPartOf&quot; ;
+    oslc:occurs oslc:Zero-or-one ;
+    oslc:valueType oslc:Resource ;
+    oslc:valueShape &lt;ScopeItem&gt; ;
+    oslc:range oslc_promcode:ScopeItem
+    .</code></pre>
+<h2 id="workitem">WorkItem</h2>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Prefixed Name</th>
+<th align="left">Occurs</th>
+<th align="left">Value-type</th>
+<th align="left">Range</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">oslc_promcode:plannedStartDate</td>
+<td align="left">Zero-or-one</td>
+<td align="left">xsd:dateTime</td>
+<td align="left">unspecified</td>
+<td align="left"></td>
+</tr>
+<tr class="even">
+<td align="left">oslc_promcode:actualStartDate</td>
+<td align="left">Zero-or-one</td>
+<td align="left">xsd:dateTime</td>
+<td align="left">unspecified</td>
+<td align="left"></td>
+</tr>
+<tr class="odd">
+<td align="left">oslc_promcode:plannedEndDate</td>
+<td align="left">Zero-or-one</td>
+<td align="left">xsd:dateTime</td>
+<td align="left">unspecified</td>
+<td align="left"></td>
+</tr>
+<tr class="even">
+<td align="left">oslc_promcode:actualEndDate</td>
+<td align="left">Zero-or-one</td>
+<td align="left">xsd:dateTime</td>
+<td align="left">unspecified</td>
+<td align="left"></td>
+</tr>
+<tr class="odd">
+<td align="left">oslc_promcode:isPartOf</td>
+<td align="left">Zero-or-one</td>
+<td align="left">oslc:Resource</td>
+<td align="left">oslc_promcode:WorkItem</td>
+<td align="left"></td>
+</tr>
+<tr class="even">
+<td align="left">oslc_promcode:requiredBy</td>
+<td align="left">Zero-or-one</td>
+<td align="left">oslc:Resource</td>
+<td align="left">oslc_promcode:ScopeItem, oslc_promcode:Artifact</td>
+<td align="left">requiredBy is a relation between work items and managed items. A work item may be required by a scope item or an artifact.</td>
+</tr>
+<tr class="odd">
+<td align="left">oslc_promcode:representedBy</td>
+<td align="left">Zero-or-one</td>
+<td align="left">oslc:Resource</td>
+<td align="left">unspecified</td>
+<td align="left">representedBy is a relation between work items and people. A work item may be represented by a person who acts as the contact for the work item. This person is responsible for the progress of this work item. This person may or may not actually do the required work.</td>
+</tr>
+</tbody>
+</table>
+<pre><code>$ ResourceShape.ttl (+)
+&lt;WorkItem&gt; a oslc:ResourceShape ;
+    dcterms:title &quot;Creation shape of WorkItem&quot;^^rdf:XMLLiteral ;
+    oslc:describes oslc_promcode:WorkItem ;
+    ext:extendsShape &lt;ManagedItem&gt; ;
+    oslc:property
+&lt;WorkItem#plannedStartDate&gt; ,
+&lt;WorkItem#actualStartDate&gt; ,
+&lt;WorkItem#plannedEndDate&gt; ,
+&lt;WorkItem#actualEndDate&gt; ,
+&lt;WorkItem#isPartOf&gt; ,
+&lt;WorkItem#requiredBy&gt; ,
+&lt;WorkItem#representedBy&gt;        
+    .
+
+&lt;WorkItem#plannedStartDate&gt; a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:plannedStartDate;
+    oslc:name &quot;plannedStartDate&quot; ;
+    oslc:valueType xsd:dateTime ;
+    oslc:occurs oslc:Zero-or-one
+    .
+&lt;WorkItem#actualStartDate&gt; a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:actualStartDate;
+    oslc:name &quot;actualStartDate&quot; ;
+    oslc:valueType xsd:dateTime ;
+    oslc:occurs oslc:Zero-or-one
+    .
+&lt;WorkItem#plannedEndDate&gt; a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:plannedEndDate;
+    oslc:name &quot;plannedEndDate&quot; ;
+    oslc:valueType xsd:dateTime ;
+    oslc:occurs oslc:Zero-or-one
+    .
+&lt;WorkItem#acutalEndDate&gt; a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:actualEndDate;
+    oslc:name &quot;actualEndDate&quot; ;
+    oslc:valueType xsd:dateTime ;
+    oslc:occurs oslc:Zero-or-one
+    .
+
+&lt;WorkItem#isPartOf&gt; a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:isPartOf;
+    oslc:name &quot;isPartOf&quot; ;
+    oslc:occurs oslc:Zero-or-one ;
+    oslc:valueType oslc:Resource ;
+    oslc:range oslc_promcode:WorkItem;
+    oslc:valueShape &lt;WorkItem&gt;
+    .
+
+&lt;WorkItem#requiredBy&gt; a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:requiredBy;
+    oslc:name &quot;requiredBy&quot; ;
+    oslc:occurs oslc:Zero-or-one ;
+    oslc:valueType oslc:Resource ;
+    oslc:range oslc_promcode:ScopeItem, oslc_promcode:Artifact ;
+    oslc:valueShape
+        &lt;ScopeItem&gt; ,
+        &lt;Artifact&gt; ;
+    .
+
+&lt;WorkItem#representedBy&gt; a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:representedBy;
+    oslc:name &quot;representedBy&quot; ;
+    oslc:occurs oslc:Zero-or-one;
+    oslc:valueType oslc:AnyResource
+    .</code></pre>
+<h2 id="artifact">Artifact</h2>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Prefixed Name</th>
+<th align="left">Occurs</th>
+<th align="left">Value-type</th>
+<th align="left">Range</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">oslc_promcode:isPartOf</td>
+<td align="left">Zero-or-one</td>
+<td align="left">oslc:Resource</td>
+<td align="left">oslc_promcode:Artifact</td>
+<td align="left"></td>
+</tr>
+<tr class="even">
+<td align="left">oslc_promcode:producedBy</td>
+<td align="left">Zero-or-one</td>
+<td align="left">oslc:Resource</td>
+<td align="left">oslc_promcode:ScopeItem, oslc_promcode:WorkItem</td>
+<td align="left">producedBy is a relation between artifacts and scope items or work items. Artifacts are produced in the course of implementing scope and work items.</td>
+</tr>
+</tbody>
+</table>
+<pre><code>$ ResourceShape.ttl (+)
+&lt;Artifact&gt; a oslc:ResourceShape ;
+    dcterms:title &quot;Creation shape of Artifact&quot;^^rdf:XMLLiteral ;
+    oslc:describes oslc_promcode:Artifact ;
+    ext:extendsShape &lt;ManagedItem&gt; ;
+    oslc:property
+&lt;Artifact#isPartOf&gt;,
+&lt;Artifact#producedBy&gt;
+    .
+
+&lt;Artifact#isPartOf&gt; a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:isPartOf;
+    oslc:name &quot;isPartOf&quot; ;
+    oslc:occurs oslc:Zero-or-one ;
+    oslc:valueType oslc:Resource ;
+    oslc:range oslc_promcode:Artifact ;
+    oslc:valueShape &lt;Artifact&gt; ;
+    .
+
+&lt;Artifact#producedBy&gt; a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:producedBy;
+    oslc:name &quot;producedBy&quot; ;
+    oslc:occurs oslc:Zeor-or-one ;
+    oslc:valueType oslc:Resource ;
+    oslc:range oslc_promcode:ScopeItem, oslc_promcode:WorkItem ;
+    oslc:valueShape
+        &lt;ScopeItem&gt; ,
+        &lt;WorkItem&gt;
+    .</code></pre>
+<h2 id="measure">Measure</h2>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Prefixed Name</th>
+<th align="left">Occurs</th>
+<th align="left">Value-type</th>
+<th align="left">Range</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">oslc_promcode:title</td>
+<td align="left">Zero-or-one</td>
+<td align="left">xsd:string</td>
+<td align="left">unspecified</td>
+<td align="left"></td>
+</tr>
+<tr class="even">
+<td align="left">oslc_promcode:type</td>
+<td align="left">Zero-or-one</td>
+<td align="left">xsd:string</td>
+<td align="left">unspecified</td>
+<td align="left"></td>
+</tr>
+<tr class="odd">
+<td align="left">oslc_promcode:value</td>
+<td align="left">Zero-or-one</td>
+<td align="left">xsd:decimal</td>
+<td align="left">unspecified</td>
+<td align="left">value is a property of measure resources. It is either the actual value of a measurement or criteria value of a MeasurementCriteria.</td>
+</tr>
+<tr class="even">
+<td align="left">oslc_promcode:unitOfMeasure</td>
+<td align="left">Zero-or-one</td>
+<td align="left">oslc:Resource</td>
+<td align="left">unspecified</td>
+<td align="left">unitOfMeasure is a property of measure resources. It is unit of volume. If acquirer sums up same type of measures in report, the value should be converted according to the unit.</td>
+</tr>
+<tr class="odd">
+<td align="left">oslc_promcode:typeOfMeasure</td>
+<td align="left">Zero-or-one</td>
+<td align="left">oslc:Resource</td>
+<td align="left">unspecified</td>
+<td align="left"></td>
+</tr>
+</tbody>
+</table>
+<pre><code>$ ResourceShape.ttl (+)
+&lt;Measure&gt; a oslc:ResourceShape ;
+    dcterms:title &quot;Creation shape of Measure&quot;^^rdf:XMLLiteral ;
+    oslc:describes oslc_promcode:Measure ;
+    oslc:property &lt;Measure#title&gt;, &lt;Measure#type&gt;, &lt;Measure#value&gt;,&lt;Measure#unitOfMeasure&gt;, &lt;Measure#typeOfMeasure&gt;
+    .
+
+&lt;Measure#title&gt; a oslc:Property ;
+    oslc:propertyDefinition dcterms:title ;
+    oslc:name &quot;title&quot; ;
+    oslc:valueType xsd:string ;
+    oslc:occurs oslc:Zero-or-one .
+
+&lt;Measure#type&gt; a oslc:Property ;
+    oslc:propertyDefinition dcterms:type ;
+    oslc:name &quot;type&quot; ;
+    oslc:valueType xsd:string ;
+    oslc:occurs oslc:Zero-or-one .
+
+&lt;Measure#value&gt; a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:value ;
+    oslc:name &quot;value&quot; ;
+    oslc:valueType xsd:decimal ;
+    oslc:occurs oslc:Zero-or-one .
+
+&lt;Measure#unitOfMeasure&gt; a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:unitOfMeasure ;
+    oslc:name &quot;unitOfMeasure&quot; ;
+    oslc:occurs oslc:Zero-or-one ;
+    oslc:valueType oslc:Resource
+    .
+&lt;Measure#typeOfMeasure&gt; a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:typeOfMeasure ;
+    oslc:name &quot;typeOfMeasure&quot; ;
+    oslc:occurs oslc:Zero-or-one ;
+    oslc:valueType oslc:Resource
+    .</code></pre>
+<h2 id="measurementcriteria">MeasurementCriteria</h2>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Prefixed Name</th>
+<th align="left">Occurs</th>
+<th align="left">Value-type</th>
+<th align="left">Range</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">oslc_promcode:definedFor</td>
+<td align="left">Exactly-one</td>
+<td align="left">oslc:Resource</td>
+<td align="left">oslc_promcode:Artifact</td>
+<td align="left">definedFor is a relation between a MeasurementCriteria and an Artifact. Before project execution, an acquirer and a supplier define a criterion for an artifact. The criterion may relate quality assurance. The supplier makes effort to achieve the criteria until project completion. Some artifact may define no criterion.</td>
+</tr>
+<tr class="even">
+<td align="left">oslc_promcode:determines</td>
+<td align="left">Zero-or-many</td>
+<td align="left">oslc:Resource</td>
+<td align="left">oslc_promcode:Measure</td>
+<td align="left">determins is a relation between a MeasurementCriteria and Measures. Before project execution, an acquirer and a supplier determine which type of measure should be used. Once selected, the measures are traced until project completion.</td>
+</tr>
+</tbody>
+</table>
+<pre><code>$ ResourceShape.ttl (+)
+&lt;MeasurementCriteria&gt; a oslc:ResourceShape ;
+    dcterms:title &quot;Creation shape of MeasurementCriteria&quot;^^rdf:XMLLiteral ;
+    oslc:describes oslc_promcode:MeasurementCriteria ;
+    oslc:property
+&lt;MeasurementCriteria#definedFor&gt; ,
+&lt;MeasurementCriteria#determines&gt;
+    .
+    
+&lt;MeasurementCriteria#definedFor&gt; a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:definedFor ;
+    oslc:name &quot;definedFor&quot; ;
+    oslc:occurs oslc:Exactly-one ;
+    oslc:valueType oslc:Resource ;
+    oslc:range oslc_promcode:Artifact ; 
+    oslc:valueShape &lt;Artifact&gt; ;
+    .
+    
+&lt;MeasurementCriteria#determines&gt; a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:determines;
+    oslc:name &quot;determines&quot;;
+    oslc:occurs oslc:Zero-or-many;
+    oslc:valueType oslc:Resource;
+    oslc:range oslc_promcode:Measure;
+    oslc:valueShape &lt;Measure&gt;
+    .</code></pre>
+<h2 id="measurement">Measurement</h2>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Prefixed Name</th>
+<th align="left">Occurs</th>
+<th align="left">Value-type</th>
+<th align="left">Range</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">oslc_promcode:measures</td>
+<td align="left">Exactly-one</td>
+<td align="left">oslc:Resource</td>
+<td align="left">oslc_promcode:Artifact</td>
+<td align="left">measures is a relation between measurements and artifacts. A measurement measures an artifact. Note that this property is related to similar properties in the OSLC EMS specification which should by used instead.</td>
+</tr>
+<tr class="even">
+<td align="left">oslc_promcode:observes</td>
+<td align="left">Exactly-one</td>
+<td align="left">oslc:Resource</td>
+<td align="left">oslc_promcode:Measure</td>
+<td align="left">observes is a relation between measurements and measures. A measurement observes a measure. Note that is property is related to similar properties in the OSLC EMS specification which should by used instead.</td>
+</tr>
+</tbody>
+</table>
+<pre><code>$ ResourceShape.ttl (+)
+&lt;Measurement&gt; a oslc:ResourceShape ;
+    dcterms:title &quot;Creation shape of Measurement&quot;^^rdf:XMLLiteral ;
+    oslc:describes oslc_promcode:Measurement ;
+    oslc:property
+&lt;Measurement#measures&gt; ,
+&lt;Measurement#observes&gt;
+    .
+
+&lt;Measurement#measures&gt; a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:measures;
+    oslc:name &quot;measures&quot;;
+    oslc:occurs oslc:Exactly-one;
+    oslc:valueType oslc:Resource;
+    oslc:range oslc_promcode:Artifact;
+    oslc:valueShape &lt;Artifact&gt;
+    .
+
+&lt;Measurement#observes&gt; a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:observes;
+    oslc:name &quot;observes&quot;;
+    oslc:occurs oslc:Zero-or-many;
+    oslc:valueType oslc:Resource;
+    oslc:range oslc_promcode:Artifact;
+    oslc:valueShape &lt;Measure&gt;
+    .</code></pre>
+<h2 id="project">Project</h2>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Prefixed Name</th>
+<th align="left">Occurs</th>
+<th align="left">Value-type</th>
+<th align="left">Range</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">oslc_promcode:typeOfScopeItemSize</td>
+<td align="left">One-or-many</td>
+<td align="left">oslc:Resource</td>
+<td align="left">unspecified</td>
+<td align="left"></td>
+</tr>
+</tbody>
+</table>
+<pre><code>$ ResourceShape.ttl (+)
+&lt;Project&gt; a oslc:ResourceShape ;
+    dcterms:title &quot;Creation shape of Project&quot;^^rdf:XMLLiteral ;
+    oslc:describes oslc_promcode:Project ;
+    oslc:property &lt;Project#typeOfScoleItemSize&gt;
+    .
+
+&lt;Project#typeOfScoleItemSize&gt; a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:typeOfScopeItemSize;
+    oslc:name &quot;typeOfScopeItemSize&quot;;
+    oslc:occurs oslc:One-or-many;
+    oslc:valueType oslc:Resource
+    .</code></pre>
