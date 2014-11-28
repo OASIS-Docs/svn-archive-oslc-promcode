@@ -19,4 +19,3 @@ This defines the definitions of the OSLC PROMCODE defined resources utilizing th
 * [ScopeItem](./ScopeItem.html)
 * [Target](./Target.html)
 * [WorkItem](./WorkItem.html)
-
