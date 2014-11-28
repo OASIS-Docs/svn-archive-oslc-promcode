@@ -74,7 +74,6 @@ A managed item collection is container of managed items. Any combination of subc
         oslc:range promcode:Project ;
         oslc:valueShape <Project> ;
         oslc:occurs oslc:Zero-or-one .
-    
     <ManagedItemCollection#collects> a oslc:Property ;
         oslc:propertyDefinition promcode:collects;
         oslc:name "collects" ;
