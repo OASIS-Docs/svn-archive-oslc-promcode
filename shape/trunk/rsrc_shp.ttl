@@ -251,13 +251,13 @@
     oslc:propertyDefinition oslc_promcode:definedFor ;
     oslc:name "definedFor" ;
     oslc:valueShape <Artifact> ;
-    oslc:occurs oslc:Zero-or-one.
+    oslc:occurs oslc:Exactly-one.
     
 <MeasurementCriteria#determines> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:determines;
     oslc:name "determines";
     oslc:valueShape <Measure>;
-    oslc:occurs oslc:Zero-or-one.
+    oslc:occurs oslc:Zero-or-many.
 
 <Measurement> a oslc:ResourceShape ;
     dcterms:title "Creation shape of Measurement"^^rdf:XMLLiteral ;
@@ -277,5 +277,5 @@
     oslc:propertyDefinition oslc_promcode:observes;
     oslc:name "observes";
     oslc:valueShape <Measure>;
-    oslc:occurs oslc:Zero-or-one.
+    oslc:occurs oslc:Zero-or-many.
     
