@@ -5,7 +5,7 @@
 @prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
 @prefix promcode: <http://open-services.net/ns/promcode#> .
 
-@base <https://wiki.open-services.net/oslc-promcode/shape/> .
+@base <http://open-services.net/ns/promcode/shapes/1.0/shape/>.
 
 <Measure> a oslc:ResourceShape ;
     dcterms:title "Creation shape of Measure"^^rdf:XMLLiteral ;

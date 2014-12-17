@@ -4,31 +4,231 @@
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
   <meta http-equiv="Content-Style-Type" content="text/css" />
   <meta name="generator" content="pandoc" />
-  <title></title>
+  <title>OSLC PROMCODE Specification Appendix A - PROMCODE Resource Shape</title>
   <style type="text/css">code{white-space: pre;}</style>
   <script src='https://sspeiche.github.io/respec/builds/oasis/respec-oasis-common.js' async class='remove'></script>
   <script src="https://sspeiche.github.io/respec/js/n3-browser.min.js" class="remove" type="text/javascript"></script>
+  <script class='remove'>
+    var respecConfig = {
+    // specification status (WD, CSD, CSPRD, CS, COS, OS, Errata, CND, CNPRD, CN). If in doubt use WD.
+    // See http://docs.oasis-open.org/specGuidelines/ndr/namingDirectives.html#stage
+    specStatus : "WD", // "CS",
+    
+  
+        edDraftURI:           "http://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/shape.html",
+  
+        // the specification's short name, as in http://www.w3.org/TR/short-name/
+        shortName:            "OSLC PROMCODE ResourceShape",
+  
+        // if your specification has a subtitle that goes below the main
+        // formal title, define it here
+        subtitle   :  "Resource Shape",
+  
+        // if you wish the publication date to be other than the last modification, set this
+        // publishDate:  "2009-08-06",
+  
+        // if the specification's copyright date is a range of years, specify
+        // the start date here:
+        // copyrightStart: "2005"
+  
+        // if there is a previously published draft, uncomment this and set its YYYY-MM-DD date
+        // and its maturity status
+        // previousPublishDate:  "1977-03-15",
+        // previousMaturity:  "WD",
+  
+        // if there a publicly available Editor's Draft, this is the link
+        // edDraftURI:           "http://berjon.com/",
+  
+        // if this is a LCWD, uncomment and set the end of its review period
+        // lcEnd: "2009-08-05",
+  
+        // editors, add as many as you like
+        // only "name" is required
+        editors:  [
+            {
+                name:       "Mikio Aoyama"
+            ,   url:        ""
+            ,   mailto:     ""
+            ,   company:    "Nanzan University"
+            ,   companyURL: ""
+            },
+            {
+                name:       "Kazuhiro Funakoshi"
+            ,   url:        ""
+            ,   mailto:     ""
+            ,   company:    "NEC"
+            ,   companyURL: ""
+            },
+            {
+                name:       "Yoshio Horiuchi"
+            ,   url:        ""
+            ,   mailto:     ""
+            ,   company:    "IBM"
+            ,   companyURL: ""
+            },
+            {
+                name:       "Tsutomu Kamimura"
+            ,   url:        ""
+            ,   mailto:     ""
+            ,   company:    "IBM"
+            ,   companyURL: ""
+            },
+            {
+                name:       "Shigeaki Matsumoto"
+            ,   url:        ""
+            ,   mailto:     ""
+            ,   company:    "NEC"
+            ,   companyURL: ""
+            },
+            {
+                name:       "Arthur Ryman"
+            ,   url:        ""
+            ,   mailto:     ""
+            ,   company:    "IBM"
+            ,   companyURL: ""
+            },
+            {
+                name:       "Kazuo Yabuta"
+            ,   url:        ""
+            ,   mailto:     ""
+            ,   company:    "Fujitsu"
+            ,   companyURL: ""
+            }
+        ],
+  
+        maxTocLevel: 2,
+  
+        // previousURI: "http://open-services.net/wiki/change-management/Specification-3.0/",
+        // prevED: "http://open-services.net/bin/view/Main/OslcCoreUiPreview",
+  
+        // name of the WG
+        wg:           "OASIS OSLC PROMCODE TC",
+  
+        // URI of the public WG page
+        wgURI:        "https://www.oasis-open.org/apps/org/workgroup/oslc-promcode/",
+  
+        // name (without the @w3c.org) of the public mailing to which comments are due
+        wgPublicList: "oslc-promcode",
+  
+        // URI of the patent status for this WG, for Rec-track documents
+        // !!!! IMPORTANT !!!!
+        // This is important for Rec-track documents, do not copy a patent URI from a random
+        // document unless you know what you're doing. If in doubt ask your friendly neighbourhood
+        // Team Contact.
+        wgPatentURI:  "",
+        // !!!! IMPORTANT !!!! MAKE THE ABOVE BLINK IN YOUR HEAD
+        localBiblio:  {
+    "OSLCPROMCODE": {
+    title:    "OSLC PROMCODE Resource Shape",
+    href:     "http://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/shape.html",
+    authors:  ["Kazuhiro Funakoshi"],
+    publisher:  "OASIS",
+    }
+      }
+    };
+  </script>
 </head>
 <body>
-<h1 id="appendix">Appendix</h1>
-<h2 id="resourceshape">ResourceShape</h2>
+<div id="header">
+<h1 class="title">PROMCODE Resource Shape</h1>
+</div>
 <p>An appendix of the OASIS OSLC Lifecycle Integration for Project Management of Contracted Delivery (OSLC PROMCODE)</p>
-<h2 id="overview">Overview</h2>
-<p>This defines the definitions of the OSLC PROMCODE defined resources utilizing the OSLC Core Shape Resource definition. Implementations may use these shapes to as a basis for their work, providing their own property additions and additional constraints on OSLC defined properties.</p>
+<section id='abstract'>
+This defines the definitions of the OSLC PROMCODE defined resources utilizing the OSLC Core Shape Resource definition. Implementations may use these shapes to as a basis for their work, providing their own property additions and additional constraints on OSLC defined properties.
+</section>
+
+<section id='sotd'></section>
+<section id='toc'></section>
+
 <ul>
-<li><a href="./Artifact.html">Artifact</a></li>
-<li><a href="./IssueCollection.html">IssueCollection</a></li>
-<li><a href="./Issue.html">Issue</a></li>
-<li><a href="./ManagedItemCollection.html">ManagedItemCollection</a></li>
-<li><a href="./ManagedItem.html">ManagedItem</a></li>
-<li><a href="./Measure.html">Measure</a></li>
-<li><a href="./Measurement.html">Measurement</a></li>
-<li><a href="./Plan.html">Plan</a></li>
-<li><a href="./Project.html">Project</a></li>
-<li><a href="./Report.html">Report</a></li>
-<li><a href="./ScopeItem.html">ScopeItem</a></li>
-<li><a href="./Target.html">Target</a></li>
-<li><a href="./WorkItem.html">WorkItem</a></li>
+<li><a href="./shape.html#artifact">Artifact</a></li>
+<li><a href="./shape.html#issuecollection">IssueCollection</a></li>
+<li><a href="./shape.html#issue">Issue</a></li>
+<li><a href="./shape.html#manageditemcollection">ManagedItemCollection</a></li>
+<li><a href="./shape.html#manageditem">ManagedItem</a></li>
+<li><a href="./shape.html#measure">Measure</a></li>
+<li><a href="./shape.html#measurement">Measurement</a></li>
+<li><a href="./shape.html#plan">Plan</a></li>
+<li><a href="./shape.html#project">Project</a></li>
+<li><a href="./shape.html#report">Report</a></li>
+<li><a href="./shape.html#scopeitem">ScopeItem</a></li>
+<li><a href="./shape.html#target">Target</a></li>
+<li><a href="./shape.html#workitem">WorkItem</a></li>
 </ul>
+<h2 id="conventions">Conventions</h2>
+<p>In this section, Resource Shape is represented in RDF+Turtle format. The following common URI prefixes are used throughout this section.</p>
+<pre><code>$ ManagedItem.ttl
+@prefix rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
+@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+@prefix oslc: &lt;http://open-services.net/ns/core#&gt; .
+@prefix ext: &lt;http://ww.w3.org/TODO:extendsShapeNameSpace&gt; .
+@prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+
+@base &lt;http://open-services.net/ns/promcode/shapes/1.0/shape/&gt; .</code></pre>
+<h2 id="artifact">Artifact</h2>
+<p>An artifact is a work product that is produced in a project. An artifact may be physical or digital.</p>
+<div title="Shape of Artifact" data-include="./Artifact.ttl" data-oninclude="shapeToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
+
+</div>
+<h2 id="issuecollection">IssueCollection</h2>
+<p>An IssueCollection is a resource which is a subclass of ManagedItemCollection. An IssueCollection only collects a set of Issues.</p>
+<div title="Shape of IssueCollection" data-include="./IssueCollection.ttl" data-oninclude="shapeToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
+
+</div>
+<h2 id="issue">Issue</h2>
+<p>An issue is a situation that must be resolved in order to meet the objectives of a project. Failure to resolve the situation may result in negative consequences for the project, such as a schedule delay.</p>
+<div title="Shape of Issue" data-include="./Issue.ttl" data-oninclude="shapeToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
+
+</div>
+<h2 id="manageditemcollection">ManagedItemCollection</h2>
+<p>A managed item collection is container of managed items. Any combination of subclass such as a scope item, work item, artifact or issue can be hold in a ManagedItemCollection as a snapshot. ManagedItemCollection has two concrete subclasses such as Plan and Report.</p>
+<div title="Shape of ManagedItemCollection" data-include="./ManagedItemCollection.ttl" data-oninclude="shapeToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
+
+</div>
+<h2 id="manageditem">ManagedItem</h2>
+<p>A managed item is a scope item, work item, artifact, issue, or some other entity that is part of a project. Managed item resources use dcterms:type to specify concrete subclasses. This practice is deprecated in OSLC Core 3.0.</p>
+<div title="Shape of ManagedItem" data-include="./ManagedItem.ttl" data-oninclude="shapeToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
+
+</div>
+<h2 id="measure">Measure</h2>
+<p>A measure is an observation of some measurable aspect of an artifact. The rate of progress in developing an artifact is assessed by comparing the actual value to the planned value. Note that measure resources use dcterms:type to specify what is being measured. This practice is deprecated in OSLC Core 3.0. This class is related to similar classes in the OSLC EMS vocabulary which should be used instead.</p>
+<div title="Shape of Measure" data-include="./Measure.ttl" data-oninclude="shapeToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
+
+</div>
+<h2 id="measurement">Measurement</h2>
+<p>A measurement measures some aspect of an artifact at some point in time. This class is related to similar classes in the OSLC EMS vocabulary which should be used instead.</p>
+<div title="Shape of Measurement" data-include="./Measurement.ttl" data-oninclude="shapeToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
+
+</div>
+<h2 id="plan">Plan</h2>
+<p>A Plan is a resource which is a subclass of ManagedItemCollection to descripe a plan.</p>
+<div title="Shape of Plan" data-include="./Plan.ttl" data-oninclude="shapeToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
+
+</div>
+<h2 id="project">Project</h2>
+<p>A project is software development work to achive some business goal.</p>
+<div title="Shape of Project" data-include="./Project.ttl" data-oninclude="shapeToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
+
+</div>
+<h2 id="report">Report</h2>
+<p>A Report is a resource which is a subclass of ManagedItemCollection to describe a report.</p>
+<div title="Shape of Report" data-include="./Report.ttl" data-oninclude="shapeToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
+
+</div>
+<h2 id="scopeitem">ScopeItem</h2>
+<div title="Shape of ScopeItem" data-include="./ScopeItem.ttl" data-oninclude="shapeToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
+
+</div>
+<h2 id="target">Target</h2>
+<p>A target is value which an artifact should be achieved by a supplier until the project completes.</p>
+<div title="Shape of Target" data-include="./Target.ttl" data-oninclude="shapeToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
+
+</div>
+<h2 id="workitem">WorkItem</h2>
+<p>A work item describes work to be performed in a project delivery contract. It adds detail to the description of work that is described by a scope item. These details typically include cost, schedule, and resource requirements. The set of all work items in a project form a work breakdown structure.</p>
+<div title="Shape of WorkItem" data-include="./WorkItem.ttl" data-oninclude="shapeToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
+
+</div>
 </body>
 </html>
