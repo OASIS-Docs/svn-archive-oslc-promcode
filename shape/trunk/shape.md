@@ -109,7 +109,7 @@ A measurement measures some aspect of an artifact at some point in time. This cl
  data-include-format='html'></div> 
 
 ## Plan
-A Plan is a resource which is a subclass of ManagedItemCollection to descripe a plan.
+A Plan is a resource which is a subclass of ManagedItemCollection to describe a plan.
 
 <div title='Shape of Plan' 
  data-include='./Plan.ttl' 
@@ -119,7 +119,7 @@ A Plan is a resource which is a subclass of ManagedItemCollection to descripe a 
  data-include-format='html'></div> 
 
 ## Project
-A project is software development work to achive some business goal.
+A project is software development work to achieve some business goal.
 
 <div title='Shape of Project' 
  data-include='./Project.ttl' 
@@ -167,3 +167,9 @@ A work item describes work to be performed in a project delivery contract. It ad
  data-include-sync='true' 
  data-include-replace='true' 
  data-include-format='html'></div> 
+
+LocalWords:  PROMCODE OSLC Lifecycle IssueCollection issuecollection
+LocalWords:  ManagedItemCollection manageditemcollection ManagedItem
+LocalWords:  manageditem ScopeItem scopeitem WorkItem workitem RDF
+LocalWords:  URI ttl rdf dcterms xsd oslc promcode oninclude html
+LocalWords:  subclasses
