@@ -11,7 +11,7 @@
     dcterms:title "Creation shape of Issue"^^rdf:XMLLiteral ;
     oslc:describes promcode:Issue ;
     ext:extendsShape <ManagedItem> ;
-    oslc:property  <Issue#raisedBy>, <Issue#raisedDate>
+    oslc:property  <Issue#raisedBy>, <Issue#raisedDate>, <Issue#stateOfIssue>
     .
 
 <Issue#raisedBy> a oslc:Property ;
@@ -31,3 +31,12 @@
     oslc:occurs oslc:Zero-or-one;
     oslc:valueType xsd:dateTime
     .
+
+<Issue#stateOfIssue> a oslc:Property ;
+    oslc:propertyDefinition promcode:stateOfIssue;
+    dcterms:description "TBD" ;
+    oslc:name "stateOfIssue";
+    oslc:occurs oslc:exactly-one;
+    oslc:valueType oslc:AnyResource
+    .
+    
