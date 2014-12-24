@@ -7,7 +7,6 @@
 
 @base <http://open-services.net/ns/promcode/shapes/1.0/shape/>.
 
-
 <Artifact> a oslc:ResourceShape ;
 dcterms:title "Creation shape of Artifact"^^rdf:XMLLiteral ;
 oslc:describes promcode:Artifact ;
