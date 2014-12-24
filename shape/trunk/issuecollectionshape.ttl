@@ -4,21 +4,23 @@
 @prefix oslc: <http://open-services.net/ns/core#> .
 @prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
 @prefix promcode: <http://open-services.net/ns/promcode#> .
+@prefix shapebase: <http://open-services.net/ns/promcode/shapes/1.0/> .
 
-@base <http://open-services.net/ns/promcode/shapes/1.0/shape/>.
+@base <http://open-services.net/ns/promcode/shapes/1.0/IssueCollection>.
 
-    <IssueCollection> a oslc:ResourceShape ;
-        dcterms:title "Creation shape of IssueCollection"^^rdf:XMLLiteral ;
+    <> a oslc:ResourceShape ;
+        dcterms:title "Shape resource of an IssueCollection."^^rdf:XMLLiteral ;
+	dcterms:description "Shape resource of IssueCollection uses ext:extendsShape to ManagedItemCollection and only collects promcode#Issue." ;
         oslc:describes promcode:IssueCollection ;
-        ext:extendsShape <ManagedItemCollection>;
-		oslc:property <IssueCollection#collects>
+        ext:extendsShape shapebase:ManagedItemCollection;
+	oslc:property <#collects>
         .
-    <IssueCollection#collects> a oslc:Property ;
+    <#collects> a oslc:Property ;
         oslc:propertyDefinition promcode:collects ;
 	dcterms:description "collects is a relation between IssueCollection and Issue. Issues are usually managed differently to other ManagedItems." ;
         oslc:name "collects" ;
         oslc:occurs oslc:Zero-or-many ;
         oslc:valueType oslc:AnyResource ;
         oslc:range promcode:Issue ;
-        oslc:valueShape <Issue>
+        oslc:valueShape shapebase:Issue
         .

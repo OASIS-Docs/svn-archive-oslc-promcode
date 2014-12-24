@@ -4,80 +4,81 @@
 @prefix oslc: <http://open-services.net/ns/core#> .
 @prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
 @prefix promcode: <http://open-services.net/ns/promcode#> .
+@prefix shapebase: <http://open-services.net/ns/promcode/shapes/1.0/> .
 
-@base <http://open-services.net/ns/promcode/shapes/1.0/shape/>.
+@base <http://open-services.net/ns/promcode/shapes/1.0/Project>.
 
-<Project> a oslc:ResourceShape ;
-    dcterms:title "Creation shape of Project"^^rdf:XMLLiteral ;
+<> a oslc:ResourceShape ;
+    dcterms:title "Shape resource of a Project"^^rdf:XMLLiteral ;
     oslc:describes promcode:Project ;
     oslc:property
-        <Project#typeOfScopeItemSize> ,
-        <Project#unitOfScopeItemSize> ,
-        <Project#dcterms-identifier> ,
-		<Project#dcterms-title> ,
-		<Project#dcterms-description> ,
-		<Project#plannedStartDate> ,
-		<Project#actualStartDate> ,
-		<Project#plannedEndDate> ,
-		<Project#actualEndDate>
+        <#typeOfScopeItemSize> ,
+        <#unitOfScopeItemSize> ,
+        <#dcterms-identifier> ,
+	<#dcterms-title> ,
+	<#dcterms-description> ,
+	<#plannedStartDate> ,
+	<#actualStartDate> ,
+	<#plannedEndDate> ,
+	<#actualEndDate>
 .
-<Project#dcterms-identifier> a oslc:Property ;
+<#dcterms-identifier> a oslc:Property ;
 	oslc:propertyDefinition dcterms:identifier;
 	dcterms:description "identifier is a property of Projects to distinguish each other for systems." ;
 	oslc:name "identifier";
 	oslc:occurs oslc:Exactly-one;
 	oslc:valueType xsd:string
 	.
-<Project#dcterms-title> a oslc:Property ;
+<#dcterms-title> a oslc:Property ;
 	oslc:propertyDefinition dcterms:title;
 	dcterms:description "title is a property of Projects to distinguish each other for human. It should be simple but descriptive." ;
 	oslc:name "title";
 	oslc:occurs oslc:Zero-or-one;
 	oslc:valueType xsd:string
 	.
-<Project#dcterms-description> a oslc:Property ;
+<#dcterms-description> a oslc:Property ;
 	oslc:propertyDefinition dcterms:description;
 	dcterms:description "description is a property of Projects to help human to understand the abstract of the Project." ;
 	oslc:name "description";
 	oslc:occurs oslc:Zero-or-one;
 	oslc:valueType xsd:string
 	.
-<Project#plannedStartDate> a oslc:Property ;
+<#plannedStartDate> a oslc:Property ;
 	oslc:propertyDefinition promcode:plannedStartDate;
 	dcterms:description "plannedStartDate is a property of Project that defines when the project should be started." ;
 	oslc:name "plannedStartDate";
 	oslc:occurs oslc:Zero-or-one;
 	oslc:valueType xsd:dateTime
 	.
-<Project#actualStartDate> a oslc:Property ;
+<#actualStartDate> a oslc:Property ;
 	oslc:propertyDefinition promcode:actualStartDate;
 	dcterms:description "actualStartDate is a property of Project that stands for actual start date of the project." ;
 	oslc:name "actualStartDate";
 	oslc:occurs oslc:Zero-or-one;
 	oslc:valueType xsd:dateTime
 	.
-<Project#plannedEndDate> a oslc:Property ;
+<#plannedEndDate> a oslc:Property ;
 	oslc:propertyDefinition promcode:plannedEndDate;
 	dcterms:description "plannedEndDate is a property of Project that defines when the project should be end." ;
 	oslc:name "plannedEndDate";
 	oslc:occurs oslc:Zero-or-one;
 	oslc:valueType xsd:dateTime
 	.
-<Project#actualEndDate> a oslc:Property ;
+<#actualEndDate> a oslc:Property ;
 	oslc:propertyDefinition promcode:actualEndDate;
 	dcterms:description "actualEndDate is a property of Project that stands for actual end date of the project." ;
 	oslc:name "actualEndDate";
 	oslc:occurs oslc:Zero-or-one;
 	oslc:valueType xsd:dateTime
 	.
-<Project#typeOfScopeItemSize> a oslc:Property ;
+<#typeOfScopeItemSize> a oslc:Property ;
     oslc:propertyDefinition promcode:typeOfScopeItemSize;
     dcterms:description "typeOfScopeItemSize is a relation between Project and MeasureType. It defines type of size which all the ScopeItems refer to in a project." ;
     oslc:name "typeOfScopeItemSize";
     oslc:occurs oslc:Zero-or-one;
     oslc:valueType oslc:Resource
     .
-<Project#unitOfScopeItemSize> a oslc:Property ;
+<#unitOfScopeItemSize> a oslc:Property ;
     oslc:propertyDefinition promcode:unitOfScopeItemSize;
     dcterms:description "unitOfScopeItemSize is a relation between Project and UnitType. It is unit of volume. It defines volume of size which all the ScopeItems refer to in a project. " ;
     oslc:name "unitOfScopeItemSize";

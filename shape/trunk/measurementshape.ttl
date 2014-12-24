@@ -4,40 +4,40 @@
 @prefix oslc: <http://open-services.net/ns/core#> .
 @prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
 @prefix promcode: <http://open-services.net/ns/promcode#> .
+@prefix shapebase: <http://open-services.net/ns/promcode/shapes/1.0/> .
+@base <http://open-services.net/ns/promcode/shapes/1.0/Measurement>.
 
-@base <http://open-services.net/ns/promcode/shapes/1.0/shape/>.
-
-<Measurement> a oslc:ResourceShape ;
-    dcterms:title "Creation shape of Measurement"^^rdf:XMLLiteral ;
+<> a oslc:ResourceShape ;
+    dcterms:title "Shape resource of a Measurement"^^rdf:XMLLiteral ;
     oslc:describes promcode:Measurement ;
     oslc:property
-        <Measurement#dcterms-date> ,
-        <Measurement#measures> ,
-        <Measurement#observes>
+        <#dcterms-date> ,
+        <#measures> ,
+        <#observes>
     .
-<Measurement#dcterms-date> a oslc:Property ;
+<#dcterms-date> a oslc:Property ;
     oslc:propertyDefinition promcode:date ;
     dcterms:description "date is either a property of Measurements or a property of ManagementItemCollection. It is the date on which the measurement was made when it is used in Measurements. It is the date on which the collection is held when it is used in ManagedItemCollection. " ;
     oslc:name "date" ;
     oslc:occurs oslc:Exactly-one ;
     oslc:valueType xsd:dataTime    
     .
-<Measurement#measures> a oslc:Property ;
+<#measures> a oslc:Property ;
     oslc:propertyDefinition promcode:measures;
     dcterms:description "measures is a relation between measurements and artifacts. A measurement measures an artifact. Note that this property is related to similar properties in the OSLC EMS specification which should by used instead." ;
     oslc:name "measures";
     oslc:occurs oslc:Exactly-one;
     oslc:valueType oslc:Resource;
     oslc:range promcode:Artifact;
-    oslc:valueShape <Artifact>
+    oslc:valueShape shapebase:Artifact
     .
 
-<Measurement#observes> a oslc:Property ;
+<#observes> a oslc:Property ;
     oslc:propertyDefinition promcode:observes;
     dcterms:description " observes is a relation between measurements and measures. A measurement observes a measure. Note that is property is related to similar properties in the OSLC EMS specification which should by used instead." ;
     oslc:name "observes";
     oslc:occurs oslc:Zero-or-many;
     oslc:valueType oslc:Resource;
     oslc:range promcode:Artifact;
-    oslc:valueShape <Measure>
+    oslc:valueShape shapebase:Artifact
     .

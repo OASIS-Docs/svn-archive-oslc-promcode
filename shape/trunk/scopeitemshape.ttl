@@ -4,20 +4,22 @@
 @prefix oslc: <http://open-services.net/ns/core#> .
 @prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
 @prefix promcode: <http://open-services.net/ns/promcode#> .
+@prefix shapebase: <http://open-services.net/ns/promcode/shapes/1.0/> .
 
-@base <http://open-services.net/ns/promcode/shapes/1.0/shape/>.
+@base <http://open-services.net/ns/promcode/shapes/1.0/ScopeItem>.
 
-<ScopeItem> a oslc:ResourceShape ;
-    dcterms:title "Creation shape of ScopeItem"^^rdf:XMLLiteral ;
+<> a oslc:ResourceShape ;
+    dcterms:title "Shape resource of a ScopeItem"^^rdf:XMLLiteral ;
+    dcterms:description "Shape resource of a ScopeItem uses ext:extendsShape to ManagedItem." ;
     oslc:describes promcode:ScopeItem ;
-    ext:extendsShape <ManagedItem> ;
+    ext:extendsShape shapebase:ManagedItem ;
     oslc:property
-        <ScopeItem#plannedSize> ,
-        <ScopeItem#actualSize> ,
-        <ScopeItem#isPartOf>
+        <#plannedSize> ,
+        <#actualSize> ,
+        <#isPartOf>
     .
 
-<ScopeItem#plannedSize> a oslc:Property ;
+<#plannedSize> a oslc:Property ;
     oslc:propertyDefinition promcode:plannedSize;
     dcterms:description "plannedSize is an estimate of the planned size of a scope item. The unit of size is implicit because an acquirer and suppliers preliminarily agree the unit of size." ;
     oslc:name "plannedSize" ;
@@ -25,7 +27,7 @@
     oslc:valueType xsd:decimal
     .
 
-<ScopeItem#actualSize> a oslc:Property ;
+<#actualSize> a oslc:Property ;
     oslc:propertyDefinition promcode:actualSize;
     dcterms:description "actualSize is a measurement of the actual size of a scope item. The unit of size is implicit because an acquirer and suppliers preliminarily agree the unit of size." ;
     oslc:name "actualSize" ;
@@ -33,12 +35,12 @@
     oslc:valueType xsd:decimal
     .
 
-<ScopeItem#isPartOf> a oslc:Property ;
+<#isPartOf> a oslc:Property ;
     oslc:propertyDefinition promcode:isPartOf;
     dcterms:description "isPartOf is a relation between child ScopeItem and its parent ScopeItem. A ScopeItem may have multiple child ScopeItems." ;
     oslc:name "isPartOf" ;
     oslc:occurs oslc:Zero-or-one ;
     oslc:valueType oslc:Resource ;
-    oslc:valueShape <ScopeItem> ;
+    oslc:valueShape <> ;
     oslc:range promcode:ScopeItem
     .

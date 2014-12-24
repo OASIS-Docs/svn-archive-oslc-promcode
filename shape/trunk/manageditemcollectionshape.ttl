@@ -5,17 +5,17 @@
 @prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
 @prefix promcode: <http://open-services.net/ns/promcode#> .
 
-@base <http://open-services.net/ns/promcode/shapes/1.0/shape/>.
+@base <http://open-services.net/ns/promcode/shapes/1.0/ManagedItemCollection>.
 
-<ManagedItemCollection> a oslc:ResourceShape ;
-    dcterms:title "Creation shape of ManagedItemCollection"^^rdf:XMLLiteral ;
+<> a oslc:ResourceShape ;
+    dcterms:title "Shape resource of a ManagedItemCollection."^^rdf:XMLLiteral ;
     oslc:describes promcode:ManagedItemCollection ;
     oslc:property
-        <ManagedItemCollection#dcterms-identifier> ,
-        <ManagedItemCollection#dcterms-title> ,
-        <ManagedItemCollection#dcterms-date> ,
-        <ManagedItemCollection#belongsTo> ,
-        <ManagedItemCollection#collects>
+        <#dcterms-identifier> ,
+        <#dcterms-title> ,
+        <#dcterms-date> ,
+        <#belongsTo> ,
+        <#collects>
     .
 
 <ManagedItemCollection#dcterms-identifier> a oslc:Property ;

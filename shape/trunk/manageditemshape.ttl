@@ -5,32 +5,33 @@
 @prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
 @prefix promcode: <http://open-services.net/ns/promcode#> .
 
-@base <http://open-services.net/ns/promcode/shapes/1.0/shape/>.
+@base <http://open-services.net/ns/promcode/shapes/1.0/shape/ManagedItem>.
 
-<ManagedItem> a oslc:ResourceShape ;
-  dcterms:title "Creation shape of ManagedItem"^^rdf:XMLLiteral ;
+<> a oslc:ResourceShape ;
+  dcterms:title "Shape resource of a ManagedItem."^^rdf:XMLLiteral ;
+  dcterms:description "Shape resource of a ManagedItem is a foundamental resource for ext:extendsShape by Artifact, ScopeItem and WorkItem." ;
   oslc:describes promcode:ManagedItem ;
   oslc:property
-    <ManagedItem#dcterms-identifier> ,
-    <ManagedItem#dcterms-title> ,
-    <ManagedItem#dcterms-description>
+    <#dcterms-identifier> ,
+    <#dcterms-title> ,
+    <#dcterms-description>
 .
 
-<ManagedItem#dcterms-identifier> a oslc:Property ;
+<#dcterms-identifier> a oslc:Property ;
     oslc:propertyDefinition dcterms:identifier ;
     dcterms:description "A unique identifier for a ManagedItem and ManagedItemCollection. ";
 	oslc:name "identifier" ;
 	oslc:valueType xsd:string ;
 	oslc:occurs oslc:Exactly-one .
 
-<ManagedItem#dcterms-title> a oslc:Property ;
+<#dcterms-title> a oslc:Property ;
     oslc:propertyDefinition dcterms:title ;
     dcterms:description "A title string for a ManagedItem and ManagedItemCollection.";
 	oslc:name "title" ;
 	oslc:valueType xsd:string ;
 	oslc:occurs oslc:Zero-or-one .
 
-<ManagedItem#dcterms-description> a oslc:Property ;
+<#dcterms-description> a oslc:Property ;
 	oslc:propertyDefinition dcterms:description ;
 	dcterms:description "A description string for a ManagedItem. ";
 	oslc:name "description" ;

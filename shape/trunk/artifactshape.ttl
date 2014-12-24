@@ -4,32 +4,35 @@
 @prefix oslc: <http://open-services.net/ns/core#> .
 @prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
 @prefix promcode: <http://open-services.net/ns/promcode#> .
+@prefix shapebase: <http://open-services.net/ns/promcode/shapes/1.0/> .
 
-@base <http://open-services.net/ns/promcode/shapes/1.0/shape/>.
+@base <http://open-services.net/ns/promcode/shapes/1.0/Artifact>.
 
-<Artifact> a oslc:ResourceShape ;
-dcterms:title "Creation shape of Artifact"^^rdf:XMLLiteral ;
+<> a oslc:ResourceShape ;
+dcterms:title "Shape resource of an Artifact."^^rdf:XMLLiteral ;
+    dcterms:description "Shape resource of Artifact uses ext:extendsShape to ManagedItem and has properties isPartOf to Artifact, and producedFor to ScopeItem and WorkItem.";
+    
 oslc:describes promcode:Artifact ;
-ext:extendsShape <ManagedItem> ;
-oslc:property <Artifact#isPartOf>, <Artifact#producedFor>
+ext:extendsShape shapebase:ManagedItem ;
+oslc:property <#isPartOf>, <#producedFor>
 .
 
-<Artifact#isPartOf> a oslc:Property ;
+<#isPartOf> a oslc:Property ;
 oslc:propertyDefinition promcode:isPartOf;
 dcterms:description "isPartOf is a relation between a child Artifact and its parent Artifact. This relation is intended to express an artifact group.";
 oslc:name "isPartOf" ;
 oslc:occurs oslc:Zero-or-one ;
 oslc:valueType oslc:Resource ;
 oslc:range promcode:Artifact ;
-oslc:valueShape <Artifact>
+oslc:valueShape <>
 .
 
-<Artifact#producedFor> a oslc:Property ;
+<#producedFor> a oslc:Property ;
 oslc:propertyDefinition promcode:producedFor;
 dcterms:description "producedBy is a relation between artifacts and scope items or work items. Artifacts are produced in the course of implementing scope and work items." ;
 oslc:name "producedFor" ;
 oslc:occurs oslc:Zeor-or-many ;
 oslc:valueType oslc:Resource ;
 oslc:range promcode:ScopeItem, promcode:WorkItem ;
-oslc:valueShape <ScopeItem>, <WorkItem>
+oslc:valueShape shapebase:ScopeItem, shapebase:WorkItem
 .

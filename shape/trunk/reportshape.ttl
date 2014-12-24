@@ -4,21 +4,23 @@
 @prefix oslc: <http://open-services.net/ns/core#> .
 @prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
 @prefix promcode: <http://open-services.net/ns/promcode#> .
+@prefix shapebase: <http://open-services.net/ns/promcode/shapes/1.0/shape/> .
 
-@base <http://open-services.net/ns/promcode/shapes/1.0/shape/>.
+@base <http://open-services.net/ns/promcode/shapes/1.0/Report>.
 
-    <Report> a oslc:ResourceShape ;
-        dcterms:title "Creation shape of Report"^^rdf:XMLLiteral ;
+    <> a oslc:ResourceShape ;
+        dcterms:title "Shape resource of a Report"^^rdf:XMLLiteral ;
+	dcterms:description "Shape resource of a Report uses ext:extendsShape to ManagedItemCollection." ;
         oslc:describes promcode:Report ;
-        ext:extendsShape <ManagedItemCollection>;
-		oslc:property <Report#correspondsTo>
+        ext:extendsShape shapebase:ManagedItemCollection;
+	oslc:property <#correspondsTo>
         .
-    <Report#correspondsTo> a oslc:Property ;
+    <#correspondsTo> a oslc:Property ;
         oslc:propertyDefinition promcode:correspondsTo ;
 	dcterms:description "promcode:correspondsTo is a relation from a report towards corresponding plan." ;
         oslc:name "correspondsTo" ;
         oslc:occurs oslc:Exactly-one ;
         oslc:valueType oslc:AnyResource ;
         oslc:range promcode:Plan ;
-        oslc:valueShape <Plan>
+        oslc:valueShape shapebase:Plan
         .

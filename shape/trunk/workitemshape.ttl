@@ -4,46 +4,47 @@
 @prefix oslc: <http://open-services.net/ns/core#> .
 @prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
 @prefix promcode: <http://open-services.net/ns/promcode#> .
+@prefix shapebase: <http://open-services.net/ns/promcode/shapes/1.0/> . 
 
-@base <http://open-services.net/ns/promcode/shapes/1.0/shape/>.
+@base <http://open-services.net/ns/promcode/shapes/1.0/WorkItem>.
 
-<WorkItem> a oslc:ResourceShape ;
-    dcterms:title "Creation shape of WorkItem" ;
+<> a oslc:ResourceShape ;
+    dcterms:title "Shape resource of a WorkItem" ;
     oslc:name "WorkItem" ;
     oslc:describes promcode:WorkItem ;
-    ext:extendsShape <ManagedItem> ;
+    ext:extendsShape shapebase:ManagedItem ;
     oslc:property
-        <WorkItem#plannedStartDate> ,
-        <WorkItem#actualStartDate> ,
-        <WorkItem#plannedEndDate> ,
-        <WorkItem#actualEndDate> ,
-        <WorkItem#isPartOf> ,
-        <WorkItem#requiredBy> ,
-        <WorkItem#representedBy>    	
+        <#plannedStartDate> ,
+        <#actualStartDate> ,
+        <#plannedEndDate> ,
+        <#actualEndDate> ,
+        <#isPartOf> ,
+        <#requiredBy> ,
+        <#representedBy>    	
     .
 
-<WorkItem#plannedStartDate> a oslc:Property ;
+<#plannedStartDate> a oslc:Property ;
     oslc:propertyDefinition promcode:plannedStartDate;
     dcterms:description "plannedStartDate is a property of WorkItem that defines when the project should be started." ;
     oslc:name "plannedStartDate" ;
     oslc:valueType xsd:dateTime ;
     oslc:occurs oslc:Zero-or-one
     .
-<WorkItem#actualStartDate> a oslc:Property ;
+<#actualStartDate> a oslc:Property ;
     oslc:propertyDefinition promcode:actualStartDate;
     dcterms:description "actualStartDate is a property of WorkItem that stands for actual start date of the project." ;
     oslc:name "actualStartDate" ;
     oslc:valueType xsd:dateTime ;
     oslc:occurs oslc:Zero-or-one
     .
-<WorkItem#plannedEndDate> a oslc:Property ;
+<#plannedEndDate> a oslc:Property ;
     oslc:propertyDefinition promcode:plannedEndDate;
     dcterms:description "plannedEndDate is a property of WorkItem that defines when the project should be end." ;
     oslc:name "plannedEndDate" ;
     oslc:valueType xsd:dateTime ;
     oslc:occurs oslc:Zero-or-one
     .
-<WorkItem#actualEndDate> a oslc:Property ;
+<#actualEndDate> a oslc:Property ;
     oslc:propertyDefinition promcode:actualEndDate;
     dcterms:description "actualEndDate is a property of WorkItem that stands for actual end date of the project." ;
     oslc:name "actualEndDate" ;
@@ -51,17 +52,17 @@
     oslc:occurs oslc:Zero-or-one
     .
 
-<WorkItem#isPartOf> a oslc:Property ;
+<#isPartOf> a oslc:Property ;
     oslc:propertyDefinition promcode:isPartOf;
     dcterms:description "isPartOf is a relation between child WorkItem and its parent WorkItem. A WorkItem may have multiple child WorkItems." ;
     oslc:name "isPartOf" ;
     oslc:occurs oslc:Zero-or-one ;
     oslc:valueType oslc:Resource ;
     oslc:range promcode:WorkItem;
-    oslc:valueShape <WorkItem>
+    oslc:valueShape <>
     .
 
-<WorkItem#requiredBy> a oslc:Property ;
+<#requiredBy> a oslc:Property ;
     oslc:propertyDefinition promcode:requiredBy;
     dcterms:description "requiredBy is a relation between work items and managed items. A work item may be required by a scope item or an artifact." ;
     oslc:name "requiredBy" ;
@@ -69,11 +70,11 @@
     oslc:valueType oslc:Resource ;
     oslc:range promcode:ScopeItem, promcode:Artifact ;
     oslc:valueShape
-        <ScopeItem> ,
-        <Artifact>
+        shapebase:ScopeItem ,
+        shapebase:Artifact
     .
 
-<WorkItem#representedBy> a oslc:Property ;
+<#representedBy> a oslc:Property ;
     oslc:propertyDefinition promcode:representedBy;
     dcterms:description "representedBy is a relation between work items and people. A work item may be represented by a person who acts as the contact for the work item. This person is responsible for the progress of this work item. This person may or may not actually do the required work." ;
     oslc:name "representedBy" ;
