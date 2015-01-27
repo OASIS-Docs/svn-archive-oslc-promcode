@@ -35,7 +35,7 @@
 
 <#stateOfIssue> a oslc:Property ;
     oslc:propertyDefinition promcode:stateOfIssue;
-    dcterms:description "TBD" ;
+    dcterms:description "stateOfIssue is a relation between Issue and State. The State resources defines set of values which represent state of issue." ;
     oslc:name "stateOfIssue";
     oslc:occurs oslc:exactly-one;
     oslc:valueType oslc:AnyResource

@@ -36,7 +36,7 @@
     .
 <#typeOfMeasure> a oslc:Property ;
     oslc:propertyDefinition promcode:typeOfMeasure ;
-    dcterms:description "TBD";
+    dcterms:description "typeOfMeasure is a relation between Measure and Metric. It defines type of size which a Measure refer to.";
     oslc:name "typeOfMeasure" ;
     oslc:occurs oslc:Zero-or-one ;
     oslc:valueType oslc:Resource
