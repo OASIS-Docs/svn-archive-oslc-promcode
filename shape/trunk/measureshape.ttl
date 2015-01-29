@@ -4,40 +4,41 @@
 @prefix oslc: <http://open-services.net/ns/core#> .
 @prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
 @prefix promcode: <http://open-services.net/ns/promcode#> .
+@prefix ems: <http://open-services.net/ns/ems#> .
 
 @base <http://open-services.net/ns/promcode/shapes/1.0/Measure>.
 
 <> a oslc:ResourceShape ;
     dcterms:title "Shape resource of a Measure"^^rdf:XMLLiteral ;
-    oslc:describes promcode:Measure ;
-    oslc:property <#title>, <#value>,<#unitOfMeasure>, <#typeOfMeasure>
+    oslc:describes ems:Measure ;
+    oslc:property <#dcterms-title>, <#ems-numericValue>,<#ems-unitOfMeasure>, <#ems-metric>
     .
 
-<#title> a oslc:Property ;
+<#dcterms-title> a oslc:Property ;
     oslc:propertyDefinition dcterms:title ;
     dcterms:description "title is a property of measure resources to distinguish each other for human. It should be simple but descriptive.";
     oslc:name "title" ;
     oslc:valueType xsd:string ;
     oslc:occurs oslc:Zero-or-one .
 
-<#value> a oslc:Property ;
-    oslc:propertyDefinition promcode:value ;
-    dcterms:description "value is a property of measure resources. It is either the actual value of a measurement or criteria value of a MeasurementCriteria.";
-    oslc:name "value" ;
+<#ems-numericValue> a oslc:Property ;
+    oslc:propertyDefinition ems:numericValue ;
+    dcterms:description "numericValue is a property of measure resources. It is either the actual value of a measurement or criteria value of a MeasurementCriteria.";
+    oslc:name "numericValue" ;
     oslc:valueType xsd:decimal ;
     oslc:occurs oslc:Exactly-one .
 
-<#unitOfMeasure> a oslc:Property ;
-    oslc:propertyDefinition promcode:unitOfMeasure ;
+<#ems-unitOfMeasure> a oslc:Property ;
+    oslc:propertyDefinition ems:unitOfMeasure ;
     dcterms:description "unitOfMeasure is a property of measure resources. It is unit of volume. If acquirer sums up same type of measures in report, the value should be converted according to the unit.";
     oslc:name "unitOfMeasure" ;
     oslc:occurs oslc:Zero-or-one ;
     oslc:valueType oslc:Resource
     .
-<#typeOfMeasure> a oslc:Property ;
-    oslc:propertyDefinition promcode:typeOfMeasure ;
-    dcterms:description "typeOfMeasure is a relation between Measure and Metric. It defines type of size which a Measure refer to.";
-    oslc:name "typeOfMeasure" ;
+<#ems-metric> a oslc:Property ;
+    oslc:propertyDefinition ems:metric ;
+    dcterms:description "metric is a relation between Measure and Metric. It defines type of size which a Measure refer to.";
+    oslc:name "metric" ;
     oslc:occurs oslc:Zero-or-one ;
     oslc:valueType oslc:Resource
     .

@@ -5,6 +5,8 @@
 @prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
 @prefix promcode: <http://open-services.net/ns/promcode#> .
 @prefix shapebase: <http://open-services.net/ns/promcode/shapes/1.0/> .
+@prefix ems: <http://open-services.net/ns/ems#> .
+
 @base <http://open-services.net/ns/promcode/shapes/1.0/Measurement>.
 
 <> a oslc:ResourceShape ;
@@ -13,7 +15,7 @@
     oslc:property
         <#dcterms-date> ,
         <#measures> ,
-        <#observes>
+        <#ems-observes>
     .
 <#dcterms-date> a oslc:Property ;
     oslc:propertyDefinition promcode:date ;
@@ -32,12 +34,12 @@
     oslc:valueShape shapebase:Artifact
     .
 
-<#observes> a oslc:Property ;
-    oslc:propertyDefinition promcode:observes;
+<#ems-observes> a oslc:Property ;
+    oslc:propertyDefinition ems:observes;
     dcterms:description " observes is a relation between measurements and measures. A measurement observes a measure. Note that is property is related to similar properties in the OSLC EMS specification which should by used instead." ;
     oslc:name "observes";
     oslc:occurs oslc:Zero-or-many;
     oslc:valueType oslc:Resource;
-    oslc:range promcode:Artifact;
-    oslc:valueShape shapebase:Artifact
+    oslc:range ems:Measure;
+    oslc:valueShape shapebase:Measure
     .

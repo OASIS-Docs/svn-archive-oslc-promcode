@@ -34,6 +34,7 @@ In this section, Resource Shape is represented in RDF+Turtle format. The followi
     @prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
     @prefix promcode: <http://open-services.net/ns/promcode#> .
     @prefix shapebase <http://open-services.net/ns/promcode/shapes/1.0/> .
+    @prefix ems: <http://open-services.net/ns/ems#> .
 
 ## Artifact
 An artifact is a work product that is produced in a project. An artifact may be physical or digital.
@@ -167,8 +168,3 @@ A work item describes work to be performed in a project delivery contract. It ad
  data-include-replace='true' 
  data-include-format='html'></div> 
 
-LocalWords:  PROMCODE OSLC Lifecycle IssueCollection issuecollection
-LocalWords:  ManagedItemCollection manageditemcollection ManagedItem
-LocalWords:  manageditem ScopeItem scopeitem WorkItem workitem RDF
-LocalWords:  URI ttl rdf dcterms xsd oslc promcode oninclude html
-LocalWords:  subclasses

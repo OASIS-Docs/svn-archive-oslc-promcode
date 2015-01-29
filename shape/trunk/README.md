@@ -3,7 +3,7 @@ README(Resource Shape Documents)
 
 These resource shape documents are draft version of OASIS
 OSLC-PROMCODE. All documents are written in Markdown format(*.md
-files) and RDF+Turtle.
+files), RDF+Turtle and HTML (for header) .
 
 ## Setup
 
@@ -33,8 +33,8 @@ requires patience.
 
 ## Summary
 
-| Modify these files | Generate these files(should not modify) |
-|:-------------------|:----------------------|
-|`shape.md`          | `shape.html`          |
-|`header.html`       | (part of `shape.html` by pandoc)|
-|`*.ttl`             | (preview as `shape.html` by ReSpec)|
+| Modify these files | Run command           |Generate these files(should not modify) |
+|:-------------------|:----------------------|:----------------------|
+|`shape.md`          | `./pandocall.sh`      | `shape.html` |
+|`header.html`       | `./pandocall.sh`      | `shape.html` |
+|`*.ttl`             | reload html           | re-rendered `shape.html` |

@@ -32,6 +32,6 @@
     oslc:name "determines";
     oslc:occurs oslc:Zero-or-many;
     oslc:valueType oslc:Resource;
-    oslc:range promcode:Measure;
+    oslc:range ems:Measure;
     oslc:valueShape shapebase:Measure
     .
