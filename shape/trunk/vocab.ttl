@@ -1,7 +1,7 @@
 # Author: Arthur Ryman, ryman@ca.ibm.com
 #         Shigeaki Matsumoto, s-matsumoto@cw.jp.nec.com
 #
-# Last modified: 2014-12-02
+# Last modified: 2015-01-19
 
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
@@ -73,9 +73,8 @@ IssueCollection have all issues which was raised in a project.""" .
 	a rdfs:Class ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "ManagedItem" ;
-	rdfs:comment """A managed item is a scope item, work item, artifact, issue, or some other entity that is part of a project.
-Managed item resources use dcterms:type to specify concrete subclasses.
-This practice is deprecated in OSLC Core 3.0.""" .
+	rdfs:comment """A managed item is a scope item, work item, artifact, issue, risk or some other entity that is part of a project.
+Managed item resources use rdf:type to specify concrete subclasses.""" .
 
 :ManagedItemCollection
 	a rdfs:Class ;
@@ -89,8 +88,7 @@ ManagedItemCollection has three concrete subclasses such as Plan, Report and Iss
 	a rdfs:Class ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "Measurement" ;
-	rdfs:comment """A measurement measures some aspect of an artifact at some point in time.
-This class is related to similar classes in the OSLC EMS vocabulary which should be used instead.""" .
+	rdfs:comment """A measurement measures some aspect of an artifact at some point in time.""" .
 
 :Target
 	a rdfs:Class ;
@@ -103,9 +101,7 @@ This class is related to similar classes in the OSLC EMS vocabulary which should
 	rdfs:isDefinedBy : ;
 	rdfs:label "Measure" ;
 	rdfs:comment """A measure is an observation of some measurable aspect of an artifact. 
-Note that measure resources use dcterms:type to specify what is being measured.
-This practice is deprecated in OSLC Core 3.0.
-This class is related to similar classes in the OSLC EMS vocabulary which should be used instead.""" .
+Note that measure resources refer to Metric resources to specify what is being measured.""" .
 
 :Plan
 	a rdfs:Class ;
@@ -241,14 +237,34 @@ Before project execution, an acquirer and a supplier determine which type of mea
 Once selected, the measures are traced until project completion.""" ;
 	rdfs:domain :Target ;
 	rdfs:range :Measure .
-	
+
+:identifiedBy
+	a rdf:Property ;
+	rdfs:isDefinedBy : ;
+	rdfs:label "identifiedBy" ;
+	rdfs:comment """identifiedBy is a relation between risks and managed items.
+An risk may be identified by one or more managed items.
+Note that that property is closely related to dcterms:relation and
+should be regarded as a subproperty of it.""" ;
+	rdfs:domain :Risk ;
+	rdfs:range :ManagedItem .
+
+:identifiedDate
+	a rdf:Property ;
+	rdfs:isDefinedBy : ;
+	rdfs:label "identifiedDate" ;
+	rdfs:comment """identifiedDate is an optional property of Risk.
+It is the identified date of the risk.
+Its value is a date-time.""" ;
+	rdfs:domain :Issue .
+
+
 :measures 
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "measures" ;
 	rdfs:comment """measures is a relation between measurements and artifacts.
-A measurement measures an artifact.
-Note that this property is related to similar properties in the OSLC EMS specification which should by used instead.""" ;
+A measurement measures an artifact.""" ;
 	rdfs:domain :Measurement ;
 	rdfs:range :Artifact .	
 
@@ -257,8 +273,7 @@ Note that this property is related to similar properties in the OSLC EMS specifi
 	rdfs:isDefinedBy : ;
 	rdfs:label "observes" ;
 	rdfs:comment """observes is a relation bewteen measurements and measures.
-A measurement observes a measure.
-Note that is property is related to similar properties in the OSLC EMS specification which should by used instead.""" ;
+A measurement observes a measure.""" ;
 	rdfs:domain :Measurement ;
 	rdfs:range :Measure .
 
@@ -339,7 +354,25 @@ A work item may be required by a scope item or an artifact.""" ;
 	rdfs:domain :WorkItem ;
 	rdfs:range :Artifact ;
 	rdfs:range :ScopeItem .
-	
+
+:Risk
+	a rdfs:Class ;
+	rdfs:subClassOf :ManagedItem ;
+	rdfs:isDefinedBy : ;
+	rdfs:label "Risk" ;
+	rdfs:comment """A risk is a potentntial problem that must be controlled in order to meet the objectives
+of a project. Failure to control the situation may result in negative
+consequences for the project, such as a schedule delay.""" .
+
+:RiskCollection
+	a rdfs:Class ;
+	rdfs:subClassOf :ManagedItemCollection ;
+	rdfs:isDefinedBy : ;
+	rdfs:label "RiskCollection" ;
+	rdfs:comment """A risk collection is container of risks.
+Only risk resources can be hold in a RiskCollection as a snapshot.
+RiskCollection have all risks which was identified in a project.""" .
+
 :stateOfIssue
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
@@ -347,20 +380,28 @@ A work item may be required by a scope item or an artifact.""" ;
 	rdfs:comment """stateOfIssue is a relation between Issue and State.
 The State resources defines set of values which represent state of issue.""" ;
 	rdfs:domain :Issue .
-	
-:type
+
+:stateOfRisk
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
-	rdfs:label "type" ;
-	rdfs:comment """type is a relation between Measure and MeasureType.
+	rdfs:label "stateOfRisk" ;
+	rdfs:comment """stateOfRisk is a relation between Risk and State.
+The State resources defines set of values which represent state of risk.""" ;
+	rdfs:domain :Issue .
+	
+:metric
+	a rdf:Property ;
+	rdfs:isDefinedBy : ;
+	rdfs:label "metric" ;
+	rdfs:comment """metric is a relation between Measure and Metric.
 It defines type of size which a Measure refer to. """ ;
 	rdfs:domain :Measure .
 	
-:typeOfScopeItemSize
+:metricOfScopeItemSize
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
-	rdfs:label "typeOfScopeItemSize" ;
-	rdfs:comment """typeOfScopeItemSize is a relation between Project and MeasureType.
+	rdfs:label "metricOfScopeItemSize" ;
+	rdfs:comment """metricOfScopeItemSize is a relation between Project and Metric.
 It defines type of size which all the ScopeItems refer to in a project. """ ;
 	rdfs:domain :Project .
 
@@ -368,7 +409,7 @@ It defines type of size which all the ScopeItems refer to in a project. """ ;
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "unitOfMeasure" ;
-	rdfs:comment """unitOfmeasure is a relation between Measure and UnitType. 
+	rdfs:comment """unitOfmeasure is a relation between Measure and UnitOfMeasure. 
 It is unit of volume. 
 If acquirer sums up same type of measures in report, the value should be converted according to the unit.""" ;
 	rdfs:domain :Measure .
@@ -377,7 +418,7 @@ If acquirer sums up same type of measures in report, the value should be convert
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "unitOfScopeItemSize" ;
-	rdfs:comment """unitOfScopeItemSize is a relation between Project and UnitType. 
+	rdfs:comment """unitOfScopeItemSize is a relation between Project and UnitOfMeasure. 
 It is unit of volume. 
 It defines volume of size which all the ScopeItems refer to in a project. """ ;
 	rdfs:domain :Project .
