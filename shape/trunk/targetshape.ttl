@@ -5,6 +5,7 @@
 @prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
 @prefix promcode: <http://open-services.net/ns/promcode#> .
 @prefix shapebase: <http://open-services.net/ns/promcode/shapes/1.0/> .
+@prefix ems: <http://open-services.net/ns/ems#> .
 
 @base <http://open-services.net/ns/promcode/shapes/1.0/Target>.
 
