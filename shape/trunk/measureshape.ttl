@@ -3,7 +3,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix oslc: <http://open-services.net/ns/core#> .
 @prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
-@prefix promcode: <http://open-services.net/ns/promcode#> .
+@prefix oslc-promcode: <http://open-services.net/ns/promcode#> .
 @prefix ems: <http://open-services.net/ns/ems#> .
 
 @base <http://open-services.net/ns/promcode/shapes/1.0/Measure>.

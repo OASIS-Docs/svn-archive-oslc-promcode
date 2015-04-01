@@ -3,30 +3,30 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix oslc: <http://open-services.net/ns/core#> .
 @prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
-@prefix promcode: <http://open-services.net/ns/promcode#> .
+@prefix oslc-promcode: <http://open-services.net/ns/promcode#> .
 @prefix shapebase: <http://open-services.net/ns/promcode/shapes/1.0/> .
 @base <http://open-services.net/ns/promcode/shapes/1.0/Issue>.
 
 <> a oslc:ResourceShape ;
     dcterms:title "Shape resource of an Issue."^^rdf:XMLLiteral ;
     dcterms:description "Shape resource of an Issue uses ext:extendsShape to ManagedItem." ;
-    oslc:describes promcode:Issue ;
+    oslc:describes oslc-promcode:Issue ;
     ext:extendsShape shapebase:ManagedItem ;
     oslc:property  <#raisedBy>, <#raisedDate>, <#stateOfIssue>
     .
 
 <#raisedBy> a oslc:Property ;
-    oslc:propertyDefinition promcode:raisedBy;
+    oslc:propertyDefinition oslc-promcode:raisedBy;
     dcterms:description "raisedBy is a relation between issues and managed items. An issue may be raised by one or more managed items. Note that that property is closely related to dcterms:relation and should be regarded as a subproperty of it." ;
     oslc:name "raisedBy" ;
     oslc:occurs oslc:Zero-or-many ;
     oslc:valueType oslc:Resource ;
     oslc:valueShape shapebase:ManagedItem ;
-    oslc:range promcode:ManagedItem ;
+    oslc:range oslc-promcode:ManagedItem ;
     .
 
 <#raisedDate> a oslc:Property ;
-    oslc:propertyDefinition promcode:raisedDate;
+    oslc:propertyDefinition oslc-promcode:raisedDate;
     dcterms:description "raisedDate is a property which describes the date of the issue raised on." ;
     oslc:name "raisedDate";
     oslc:occurs oslc:Zero-or-one;
@@ -34,7 +34,7 @@
     .
 
 <#stateOfIssue> a oslc:Property ;
-    oslc:propertyDefinition promcode:stateOfIssue;
+    oslc:propertyDefinition oslc-promcode:stateOfIssue;
     dcterms:description "stateOfIssue is a relation between Issue and State. The State resources defines set of values which represent state of issue." ;
     oslc:name "stateOfIssue";
     oslc:occurs oslc:exactly-one;

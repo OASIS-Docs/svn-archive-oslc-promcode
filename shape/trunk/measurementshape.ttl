@@ -3,7 +3,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix oslc: <http://open-services.net/ns/core#> .
 @prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
-@prefix promcode: <http://open-services.net/ns/promcode#> .
+@prefix oslc-promcode: <http://open-services.net/ns/promcode#> .
 @prefix shapebase: <http://open-services.net/ns/promcode/shapes/1.0/> .
 @prefix ems: <http://open-services.net/ns/ems#> .
 
@@ -11,26 +11,26 @@
 
 <> a oslc:ResourceShape ;
     dcterms:title "Shape resource of a Measurement"^^rdf:XMLLiteral ;
-    oslc:describes promcode:Measurement ;
+    oslc:describes oslc-promcode:Measurement ;
     oslc:property
         <#dcterms-date> ,
         <#measures> ,
         <#ems-observes>
     .
 <#dcterms-date> a oslc:Property ;
-    oslc:propertyDefinition promcode:date ;
+    oslc:propertyDefinition oslc-promcode:date ;
     dcterms:description "date is either a property of Measurements or a property of ManagementItemCollection. It is the date on which the measurement was made when it is used in Measurements. It is the date on which the collection is held when it is used in ManagedItemCollection. " ;
     oslc:name "date" ;
     oslc:occurs oslc:Exactly-one ;
     oslc:valueType xsd:dataTime    
     .
 <#measures> a oslc:Property ;
-    oslc:propertyDefinition promcode:measures;
+    oslc:propertyDefinition oslc-promcode:measures;
     dcterms:description "measures is a relation between measurements and artifacts. A measurement measures an artifact." ;
     oslc:name "measures";
     oslc:occurs oslc:Exactly-one;
     oslc:valueType oslc:Resource;
-    oslc:range promcode:Artifact;
+    oslc:range oslc-promcode:Artifact;
     oslc:valueShape shapebase:Artifact
     .
 
