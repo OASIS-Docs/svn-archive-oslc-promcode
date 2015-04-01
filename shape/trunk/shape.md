@@ -138,6 +138,24 @@ A Report is a resource which is a subclass of ManagedItemCollection to describe 
  data-include-replace='true' 
  data-include-format='html'></div> 
 
+## RiskCollection
+
+<div title='Shape of RiskCollection' 
+ data-include='./riskcollectionshape.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 
+
+## Risk
+
+<div title='Shape of Risk' 
+ data-include='./riskshape.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 
+
 ## ScopeItem
 A ScopeItem defines the work to be included in or excluded from a project. It defines the boundaries of the project.
 
