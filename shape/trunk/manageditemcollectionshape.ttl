@@ -20,13 +20,13 @@
 
 <ManagedItemCollection#dcterms-identifier> a oslc:Property ;
     oslc:propertyDefinition dcterms:identifier ;
-    dcterms:description "identifier is a attribute to distinguish ManagedItemCollection each other for systems." ;
+    dcterms:description "A unique idetifier for a ManagedItemCollection." ;
     oslc:name "identifier" ;
     oslc:valueType xsd:string ;
     oslc:occurs oslc:Exactly-one .
 <ManagedItemCollection#dcterms-title> a oslc:Property ;
     oslc:propertyDefinition dcterms:title ;
-    dcterms:description "title is a attribute to distinguish ManagedItemCollection each other for stakeholders. A title should be simple but descriptive." ;
+    dcterms:description "A title string for a ManagedItemCollection." ;
     oslc:name "title" ;
     oslc:valueType xsd:string ;
     oslc:occurs oslc:Zero-or-one .
@@ -46,7 +46,7 @@
     oslc:occurs oslc:Zero-or-one .
 <ManagedItemCollection#collects> a oslc:Property ;
     oslc:propertyDefinition promcode:collects;
-    dcterms:description "promcode:Artifact, promcode:ScopeItem, promcode:WorkItem | collects is a relation between a ManagedItemCollection ManagedItems. ManagedItemCollection only collects any combination of artifacts, scope items or work items." ;
+    dcterms:description "collects is a relation between a ManagedItemCollection and ManagedItems. ManagedItemCollection only collects any combination of subclass such as a scope item, work item, artifact or issue." ;
     oslc:name "collects" ;
     oslc:valueType oslc:AnyResource ;
     oslc:occurs oslc:Zero-or-many ;

@@ -47,7 +47,7 @@ An artifact is a work product that is produced in a project. An artifact may be 
  data-include-format='html'></div> 
 
 ## IssueCollection
-An IssueCollection is a resource which is a subclass of ManagedItemCollection. An IssueCollection only collects a set of Issues.
+An IssueCollection is a resource which is a subclass of ManagedItemCollection. An IssueCollection only collects Issues. All of Issues raised in a project should be collected by an IssueCollection.
 
 <div title='Shape of IssueCollection' 
  data-include='./issuecollectionshape.ttl' 
@@ -68,7 +68,7 @@ An issue is a situation that must be resolved in order to meet the objectives of
 
 ## ManagedItemCollection
 
-A managed item collection is container of managed items. Any combination of subclass such as a scope item, work item, artifact or issue can be hold in a ManagedItemCollection as a snapshot. ManagedItemCollection has two concrete subclasses such as Plan and Report.
+A managed item collection is container of managed items. Any combination of subclass such as a scope item, work item, artifact or issue can be hold in a ManagedItemCollection as a snapshot. ManagedItemCollection has concrete subclasses such as Plan, Report and IssueCollection.
 
 <div title='Shape of ManagedItemCollection' 
  data-include='./manageditemcollectionshape.ttl' 
@@ -89,7 +89,7 @@ A managed item is a scope item, work item, artifact, issue, or some other entity
  data-include-format='html'></div> 
 
 ## Measure
-A measure is an observation of some measurable aspect of an artifact. The rate of progress in developing an artifact is assessed by comparing the actual value to the planned value. Note that measure resources use dcterms:type to specify what is being measured. This practice is deprecated in OSLC Core 3.0. This class is related to similar classes in the OSLC EMS vocabulary which should be used instead.
+A measure is an observation of some measurable aspect of an artifact. 
 
 <div title='Shape of Measure' 
  data-include='./measureshape.ttl' 
@@ -99,7 +99,7 @@ A measure is an observation of some measurable aspect of an artifact. The rate o
  data-include-format='html'></div> 
 
 ## Measurement
-A measurement measures some aspect of an artifact at some point in time. This class is related to similar classes in the OSLC EMS vocabulary which should be used instead.
+A measurement measures some aspect of an artifact at some point in time. 
 
 <div title='Shape of Measurement' 
  data-include='./measurementshape.ttl' 
@@ -109,7 +109,7 @@ A measurement measures some aspect of an artifact at some point in time. This cl
  data-include-format='html'></div> 
 
 ## Plan
-A Plan is a resource which is a subclass of ManagedItemCollection to describe a plan.
+A Plan is a resource which is a subclass of ManagedItemCollection to describe a plan, which is agreed between an acquirer and a supplier at project initiation. A plan consists of ScopeItems, WorkItems, Artifacts, Targets and Measures.
 
 <div title='Shape of Plan' 
  data-include='./planshape.ttl' 
@@ -129,7 +129,7 @@ A project is software development work to achieve some business goal.
  data-include-format='html'></div> 
 
 ## Report
-A Report is a resource which is a subclass of ManagedItemCollection to describe a report.
+A Report is a resource which is a subclass of ManagedItemCollection to describe a report. A Report is associated to corresponding Plan.
 
 <div title='Shape of Report' 
  data-include='./reportshape.ttl' 
@@ -139,6 +139,7 @@ A Report is a resource which is a subclass of ManagedItemCollection to describe 
  data-include-format='html'></div> 
 
 ## ScopeItem
+A ScopeItem defines the work to be included in or excluded from a project. It defines the boundaries of the project.
 
 <div title='Shape of ScopeItem' 
  data-include='./scopeitemshape.ttl' 

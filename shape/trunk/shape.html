@@ -170,7 +170,7 @@ This defines the definitions of the OSLC PROMCODE defined utilizing the OSLC Cor
 
 </div>
 <h2 id="issuecollection">IssueCollection</h2>
-<p>An IssueCollection is a resource which is a subclass of ManagedItemCollection. An IssueCollection only collects a set of Issues.</p>
+<p>An IssueCollection is a resource which is a subclass of ManagedItemCollection. An IssueCollection only collects Issues. All of Issues raised in a project should be collected by an IssueCollection.</p>
 <div title="Shape of IssueCollection" data-include="./issuecollectionshape.ttl" data-oninclude="shapeToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
 
 </div>
@@ -180,7 +180,7 @@ This defines the definitions of the OSLC PROMCODE defined utilizing the OSLC Cor
 
 </div>
 <h2 id="manageditemcollection">ManagedItemCollection</h2>
-<p>A managed item collection is container of managed items. Any combination of subclass such as a scope item, work item, artifact or issue can be hold in a ManagedItemCollection as a snapshot. ManagedItemCollection has two concrete subclasses such as Plan and Report.</p>
+<p>A managed item collection is container of managed items. Any combination of subclass such as a scope item, work item, artifact or issue can be hold in a ManagedItemCollection as a snapshot. ManagedItemCollection has concrete subclasses such as Plan, Report and IssueCollection.</p>
 <div title="Shape of ManagedItemCollection" data-include="./manageditemcollectionshape.ttl" data-oninclude="shapeToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
 
 </div>
@@ -190,17 +190,17 @@ This defines the definitions of the OSLC PROMCODE defined utilizing the OSLC Cor
 
 </div>
 <h2 id="measure">Measure</h2>
-<p>A measure is an observation of some measurable aspect of an artifact. The rate of progress in developing an artifact is assessed by comparing the actual value to the planned value. Note that measure resources use dcterms:type to specify what is being measured. This practice is deprecated in OSLC Core 3.0. This class is related to similar classes in the OSLC EMS vocabulary which should be used instead.</p>
+<p>A measure is an observation of some measurable aspect of an artifact.</p>
 <div title="Shape of Measure" data-include="./measureshape.ttl" data-oninclude="shapeToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
 
 </div>
 <h2 id="measurement">Measurement</h2>
-<p>A measurement measures some aspect of an artifact at some point in time. This class is related to similar classes in the OSLC EMS vocabulary which should be used instead.</p>
+<p>A measurement measures some aspect of an artifact at some point in time.</p>
 <div title="Shape of Measurement" data-include="./measurementshape.ttl" data-oninclude="shapeToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
 
 </div>
 <h2 id="plan">Plan</h2>
-<p>A Plan is a resource which is a subclass of ManagedItemCollection to describe a plan.</p>
+<p>A Plan is a resource which is a subclass of ManagedItemCollection to describe a plan, which is agreed between an acquirer and a supplier at project initiation. A plan consists of ScopeItems, WorkItems, Artifacts, Targets and Measures.</p>
 <div title="Shape of Plan" data-include="./planshape.ttl" data-oninclude="shapeToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
 
 </div>
@@ -210,11 +210,12 @@ This defines the definitions of the OSLC PROMCODE defined utilizing the OSLC Cor
 
 </div>
 <h2 id="report">Report</h2>
-<p>A Report is a resource which is a subclass of ManagedItemCollection to describe a report.</p>
+<p>A Report is a resource which is a subclass of ManagedItemCollection to describe a report. A Report is associated to corresponding Plan.</p>
 <div title="Shape of Report" data-include="./reportshape.ttl" data-oninclude="shapeToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
 
 </div>
 <h2 id="scopeitem">ScopeItem</h2>
+<p>A ScopeItem defines the work to be included in or excluded from a project. It defines the boundaries of the project.</p>
 <div title="Shape of ScopeItem" data-include="./scopeitemshape.ttl" data-oninclude="shapeToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
 
 </div>

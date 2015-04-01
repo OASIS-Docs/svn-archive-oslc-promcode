@@ -26,7 +26,7 @@
     .
 <#measures> a oslc:Property ;
     oslc:propertyDefinition promcode:measures;
-    dcterms:description "measures is a relation between measurements and artifacts. A measurement measures an artifact. Note that this property is related to similar properties in the OSLC EMS specification which should by used instead." ;
+    dcterms:description "measures is a relation between measurements and artifacts. A measurement measures an artifact." ;
     oslc:name "measures";
     oslc:occurs oslc:Exactly-one;
     oslc:valueType oslc:Resource;
@@ -36,7 +36,7 @@
 
 <#ems-observes> a oslc:Property ;
     oslc:propertyDefinition ems:observes;
-    dcterms:description " observes is a relation between measurements and measures. A measurement observes a measure. Note that is property is related to similar properties in the OSLC EMS specification which should by used instead." ;
+    dcterms:description " observes is a relation between measurements and measures. A measurement observes a measure. Note that property is related to similar properties in the OSLC EMS specification" ;
     oslc:name "observes";
     oslc:occurs oslc:Zero-or-many;
     oslc:valueType oslc:Resource;

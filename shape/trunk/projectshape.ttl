@@ -24,14 +24,14 @@
 .
 <#dcterms-identifier> a oslc:Property ;
 	oslc:propertyDefinition dcterms:identifier;
-	dcterms:description "identifier is a property of Projects to distinguish each other for systems." ;
+	dcterms:description "A unique identifier for a Project." ;
 	oslc:name "identifier";
 	oslc:occurs oslc:Exactly-one;
 	oslc:valueType xsd:string
 	.
 <#dcterms-title> a oslc:Property ;
 	oslc:propertyDefinition dcterms:title;
-	dcterms:description "title is a property of Projects to distinguish each other for human. It should be simple but descriptive." ;
+	dcterms:description "A title string for a Project." ;
 	oslc:name "title";
 	oslc:occurs oslc:Zero-or-one;
 	oslc:valueType xsd:string

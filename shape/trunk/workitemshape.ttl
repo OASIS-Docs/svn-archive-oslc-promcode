@@ -54,7 +54,7 @@
 
 <#isPartOf> a oslc:Property ;
     oslc:propertyDefinition promcode:isPartOf;
-    dcterms:description "isPartOf is a relation between child WorkItem and its parent WorkItem. A WorkItem may have multiple child WorkItems." ;
+    dcterms:description "isPartOf is a relation between a child WorkItem and its parent WorkItem. A WorkItem may have multiple child WorkItems." ;
     oslc:name "isPartOf" ;
     oslc:occurs oslc:Zero-or-one ;
     oslc:valueType oslc:Resource ;

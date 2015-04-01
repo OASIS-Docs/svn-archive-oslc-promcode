@@ -33,7 +33,7 @@
 
 <#dcterms-description> a oslc:Property ;
 	oslc:propertyDefinition dcterms:description ;
-	dcterms:description "A description string for a ManagedItem. ";
+	dcterms:description "description is a property of ManagedItem to help human to understand the abstract of the item.";
 	oslc:name "description" ;
 	oslc:valueType xsd:string ;
 	oslc:occurs oslc:Zero-or-one .

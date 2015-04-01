@@ -19,7 +19,7 @@ oslc:property <#isPartOf>, <#producedFor>
 
 <#isPartOf> a oslc:Property ;
 oslc:propertyDefinition promcode:isPartOf;
-dcterms:description "isPartOf is a relation between a child Artifact and its parent Artifact. This relation is intended to express an artifact group.";
+dcterms:description "isPartOf is a relation between a child Artifact and its parent Artifact. A Artifact may have multiple child WorkItems";
 oslc:name "isPartOf" ;
 oslc:occurs oslc:Zero-or-one ;
 oslc:valueType oslc:Resource ;
@@ -29,7 +29,7 @@ oslc:valueShape <>
 
 <#producedFor> a oslc:Property ;
 oslc:propertyDefinition promcode:producedFor;
-dcterms:description "producedBy is a relation between artifacts and scope items or work items. Artifacts are produced in the course of implementing scope and work items." ;
+dcterms:description "producedFor is a relation between artifacts and scope items or work items. Artifacts are produced in the course of implementing scope and work items." ;
 oslc:name "producedFor" ;
 oslc:occurs oslc:Zeor-or-many ;
 oslc:valueType oslc:Resource ;
