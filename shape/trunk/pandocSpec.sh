@@ -1,0 +1,6 @@
+#!/bin/bash
+echo "- Using pandoc to convert Markdown to HTML"
+
+echo "-- Converting from spec.md"
+pandoc spec-ch1.md spec-ch2.md spec-ch3.md spec-ch4.md spec-cha.md spec-chb.md -o spec.html -t html5 --section-divs --include-in-header SpecHeader.html -T "OSLC PROMCODE Interface Specification Version 1.0";
+
