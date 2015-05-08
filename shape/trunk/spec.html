@@ -171,7 +171,7 @@ aside.example div.example div.example-title {
   
     <h2 property="bibo:subtitle" id="subtitle">OASIS Working Draft</h2>
   
-  <h2 id="x30-april-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-04-30T08:07:17.000Z"><time class="dt-published" datetime="2015-04-30">30 April 2015</time></h2>
+  <h2 id="x08-may-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-05-08T07:58:18.000Z"><time class="dt-published" datetime="2015-05-08">08 May 2015</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -1444,7 +1444,7 @@ Example of Project Model for Quality Management
 </section>
 <section rel="bibo:Chapter" resource="#issuecollection-1" typeof="bibo:Chapter" id="issuecollection-1" class="level3">
 <h4 id="h4_issuecollection-1" role="heading" aria-level="3"><span class="secno">5.1.3 </span>IssueCollection</h4>
-<p>An IssueCollection is a resource which is a subclass of ManagedItemCollection. An IssueCollection only collects Issues. All of Issues raised in a project should be collected by an IssueCollection.</p>
+<p>An issue collection is container of shared issues. Shared issues of resolved status continue to be included in the collection. Only issue resources can be held by an IssueCollection as a snapshot.</p>
 <ul>
 <li><strong>Name:</strong> <code>IssueCollection</code></li>
 <li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#IssueCollection</code></li>
@@ -1480,7 +1480,7 @@ Example of Project Model for Quality Management
 </section>
 <section rel="bibo:Chapter" resource="#issue-1" typeof="bibo:Chapter" id="issue-1" class="level3">
 <h4 id="h4_issue-1" role="heading" aria-level="3"><span class="secno">5.1.4 </span>Issue</h4>
-<p>An issue is a situation that must be resolved in order to meet the objectives of a project. Failure to resolve the situation may result in negative consequences for the project, such as a schedule delay.</p>
+<p>An issue is a situation that must be resolved in order to meet the objectives of a project. Shared issues between an acquirer and a supplier must be managed. Internal issues which can be resolved only by supplier may not be shared. Failure to resolve the situation may result in negative consequences for the project, such as a schedule delay.</p>
 <ul>
 <li><strong>Name:</strong> <code>Issue</code></li>
 <li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#Issue</code></li>
@@ -1534,7 +1534,7 @@ Example of Project Model for Quality Management
 </section>
 <section rel="bibo:Chapter" resource="#manageditemcollection-1" typeof="bibo:Chapter" id="manageditemcollection-1" class="level3">
 <h4 id="h4_manageditemcollection-1" role="heading" aria-level="3"><span class="secno">5.1.5 </span>ManagedItemCollection</h4>
-<p>A managed item collection is container of managed items. Any combination of subclass such as a scope item, work item, artifact or issue can be hold in a ManagedItemCollection as a snapshot. ManagedItemCollection has concrete subclasses such as Plan, Report and IssueCollection.</p>
+<p>A managed item collection is container of managed items. Any combination of subclass such as a scope item, work item or artifact can be held by a ManagedItemCollection as a snapshot. ManagedItemCollection has four concrete subclasses such as Plan, Report, IssueCollection and RiskCollection.</p>
 <ul>
 <li><strong>Name:</strong> <code>ManagedItemCollection</code></li>
 <li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#ManagedItemCollection</code></li>
@@ -1606,7 +1606,7 @@ Example of Project Model for Quality Management
 </section>
 <section rel="bibo:Chapter" resource="#manageditem-1" typeof="bibo:Chapter" id="manageditem-1" class="level3">
 <h4 id="h4_manageditem-1" role="heading" aria-level="3"><span class="secno">5.1.6 </span>ManagedItem</h4>
-<p>A managed item is a scope item, work item, artifact, issue, or some other entity that is part of a project. Managed item resources use dcterms:type to specify concrete subclasses. This practice is deprecated in OSLC Core 3.0.</p>
+<p>A managed item is a scope item, work item, artifact, issue, risk or some other entity that is part of a project. Managed item resources use rdf:type to specify concrete subclasses.</p>
 <ul>
 <li><strong>Name:</strong> <code>ManagedItem</code></li>
 <li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#ManagedItem</code></li>
@@ -1660,7 +1660,7 @@ Example of Project Model for Quality Management
 </section>
 <section rel="bibo:Chapter" resource="#measure-1" typeof="bibo:Chapter" id="measure-1" class="level3">
 <h4 id="h4_measure-1" role="heading" aria-level="3"><span class="secno">5.1.7 </span>Measure</h4>
-<p>A measure is an observation of some measurable aspect of an artifact.</p>
+<p>A measure is an observation of some measurable aspect of an artifact. Note that measure resources refer to Metric resources to specify what is being measured.</p>
 <ul>
 <li><strong>Name:</strong> <code>Measure</code></li>
 <li><strong>URI: </strong> <code>http://open-services.net/ns/ems#Measure</code></li>
@@ -1777,7 +1777,7 @@ Example of Project Model for Quality Management
 </section>
 <section rel="bibo:Chapter" resource="#plan-1" typeof="bibo:Chapter" id="plan-1" class="level3">
 <h4 id="h4_plan-1" role="heading" aria-level="3"><span class="secno">5.1.9 </span>Plan</h4>
-<p>A Plan is a resource which is a subclass of ManagedItemCollection to describe a plan, which is agreed between an acquirer and a supplier at project initiation. A plan consists of ScopeItems, WorkItems, Artifacts, Targets and Measures.</p>
+<p>A plan is agreed between an acquirer and a supplier at project initiation. Plan consists of any combination of ScopeItem, WorkItem, Artifact, Target and Measure.</p>
 <ul>
 <li><strong>Name:</strong> <code>Plan</code></li>
 <li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#Plan</code></li>
@@ -1912,7 +1912,7 @@ Example of Project Model for Quality Management
 </section>
 <section rel="bibo:Chapter" resource="#report-1" typeof="bibo:Chapter" id="report-1" class="level3">
 <h4 id="h4_report-1" role="heading" aria-level="3"><span class="secno">5.1.11 </span>Report</h4>
-<p>A Report is a resource which is a subclass of ManagedItemCollection to describe a report. A Report is associated to corresponding Plan.</p>
+<p>A report is submitted by a supplier for project monitoring. The Report consists of any combination of ScopeItem, WorkItem, Artifact, Measurement and Measure. The Report is associated to corresponding Plan.</p>
 <ul>
 <li><strong>Name:</strong> <code>Report</code></li>
 <li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#Report</code></li>
@@ -1948,6 +1948,7 @@ Example of Project Model for Quality Management
 </section>
 <section rel="bibo:Chapter" resource="#riskcollection-1" typeof="bibo:Chapter" id="riskcollection-1" class="level3">
 <h4 id="h4_riskcollection-1" role="heading" aria-level="3"><span class="secno">5.1.12 </span>RiskCollection</h4>
+<p>A risk collection is container of shared risks. Shared risks of resolved status continue to be included in the collection. Only risk resources can be held by a RiskCollection as a snapshot.</p>
 <ul>
 <li><strong>Name:</strong> <code>RiskCollection</code></li>
 <li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#RiskCollection</code></li>
@@ -1983,6 +1984,7 @@ Example of Project Model for Quality Management
 </section>
 <section rel="bibo:Chapter" resource="#risk-1" typeof="bibo:Chapter" id="risk-1" class="level3">
 <h4 id="h4_risk-1" role="heading" aria-level="3"><span class="secno">5.1.13 </span>Risk</h4>
+<p>A risk is a potential problem that must be controlled in order to meet the objectives of a project. Shared risks between an acquirer and a supplier must be managed. Internal risks which can be resolved only by supplier may not be shared. Failure to control the situation may result in negative consequences for the project, such as a schedule delay.</p>
 <ul>
 <li><strong>Name:</strong> <code>Risk</code></li>
 <li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#Risk</code></li>
@@ -2090,7 +2092,7 @@ Example of Project Model for Quality Management
 </section>
 <section rel="bibo:Chapter" resource="#target-1" typeof="bibo:Chapter" id="target-1" class="level3">
 <h4 id="h4_target-1" role="heading" aria-level="3"><span class="secno">5.1.15 </span>Target</h4>
-<p>A target is value which an artifact should be achieved by a supplier until the project completes.</p>
+<p>A target is attainment criterion at which an artifact should be achieved by a supplier until the project completes.</p>
 <ul>
 <li><strong>Name:</strong> <code>Target</code></li>
 <li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#Target</code></li>
@@ -2242,41 +2244,19 @@ This is a DRAFT vocabulary. It is under review by the OASIS OSLC PROMCODE Techni
 
 
 <section id="rdfs-classes-in-this-namespace"><h5 id="h5_rdfs-classes-in-this-namespace" role="heading" aria-level="4"><span class="secno">5.2.1.1 </span>RDFS Classes in this namespace</h5>
-<p><a href="#RiskCollection">RiskCollection</a>, <a href="#Risk">Risk</a>, <a href="#WorkItem">WorkItem</a>, <a href="#ScopeItem">ScopeItem</a>, <a href="#Report">Report</a>, <a href="#Project">Project</a>, <a href="#Plan">Plan</a>, <a href="#Measure">Measure</a>, <a href="#Target">Target</a>, <a href="#Measurement">Measurement</a>, <a href="#ManagedItemCollection">ManagedItemCollection</a>, <a href="#IssueCollection">IssueCollection</a>, <a href="#Issue">Issue</a>, <a href="#ManagedItem">ManagedItem</a>, <a href="#Artifact">Artifact</a>, </p>
+<p><a href="#WorkItem">WorkItem</a>, <a href="#ScopeItem">ScopeItem</a>, <a href="#RiskCollection">RiskCollection</a>, <a href="#Risk">Risk</a>, <a href="#Report">Report</a>, <a href="#Project">Project</a>, <a href="#Plan">Plan</a>, <a href="#Measure">Measure</a>, <a href="#Target">Target</a>, <a href="#Measurement">Measurement</a>, <a href="#ManagedItemCollection">ManagedItemCollection</a>, <a href="#IssueCollection">IssueCollection</a>, <a href="#Issue">Issue</a>, <a href="#ManagedItem">ManagedItem</a>, <a href="#Artifact">Artifact</a>, </p>
 </section>
 
 
 
 <section id="rdf-properties-in-this-namespace"><h5 id="h5_rdf-properties-in-this-namespace" role="heading" aria-level="4"><span class="secno">5.2.1.2 </span>RDF Properties in this namespace</h5>
-<p><a href="#value">value</a>, <a href="#unitOfScopeItemSize">unitOfScopeItemSize</a>, <a href="#unitOfMeasure">unitOfMeasure</a>, <a href="#metricOfScopeItemSize">metricOfScopeItemSize</a>, <a href="#metric">metric</a>, <a href="#stateOfRisk">stateOfRisk</a>, <a href="#stateOfIssue">stateOfIssue</a>, <a href="#requiredBy">requiredBy</a>, <a href="#representedBy">representedBy</a>, <a href="#raisedDate">raisedDate</a>, <a href="#raisedBy">raisedBy</a>, <a href="#producedFor">producedFor</a>, <a href="#plannedStartDate">plannedStartDate</a>, <a href="#plannedSize">plannedSize</a>, <a href="#plannedEndDate">plannedEndDate</a>, <a href="#observes">observes</a>, <a href="#measures">measures</a>, <a href="#identifiedDate">identifiedDate</a>, <a href="#identifiedBy">identifiedBy</a>, <a href="#determines">determines</a>, <a href="#definedFor">definedFor</a>, <a href="#date">date</a>, <a href="#correspondsTo">correspondsTo</a>, <a href="#collects">collects</a>, <a href="#belongsTo">belongsTo</a>, <a href="#actualStartDate">actualStartDate</a>, <a href="#actualSize">actualSize</a>, <a href="#actualEndDate">actualEndDate</a>, </p>
+<p><a href="#value">value</a>, <a href="#unitOfScopeItemSize">unitOfScopeItemSize</a>, <a href="#unitOfMeasure">unitOfMeasure</a>, <a href="#stateOfRisk">stateOfRisk</a>, <a href="#stateOfIssue">stateOfIssue</a>, <a href="#requiredBy">requiredBy</a>, <a href="#representedBy">representedBy</a>, <a href="#raisedDate">raisedDate</a>, <a href="#raisedBy">raisedBy</a>, <a href="#producedFor">producedFor</a>, <a href="#plannedStartDate">plannedStartDate</a>, <a href="#plannedSize">plannedSize</a>, <a href="#plannedEndDate">plannedEndDate</a>, <a href="#observes">observes</a>, <a href="#metricOfScopeItemSize">metricOfScopeItemSize</a>, <a href="#metric">metric</a>, <a href="#measures">measures</a>, <a href="#identifiedDate">identifiedDate</a>, <a href="#identifiedBy">identifiedBy</a>, <a href="#determines">determines</a>, <a href="#definedFor">definedFor</a>, <a href="#date">date</a>, <a href="#correspondsTo">correspondsTo</a>, <a href="#collects">collects</a>, <a href="#belongsTo">belongsTo</a>, <a href="#actualStartDate">actualStartDate</a>, <a href="#actualSize">actualSize</a>, <a href="#actualEndDate">actualEndDate</a>, </p>
 </section>
 
 
-
-<section id="riskcollection-2" rel="bibo:Chapter" resource="#RiskCollection" typeof="bibo:Chapter">
-<h5 role="heading" aria-level="4" class="TML" id="RiskCollection"><span class="secno">5.2.1.3 </span>RiskCollection</h5>
-<p>
-<verbatim>http://docs.oasis-open.org/oslc-promcode/ns/core#RiskCollection</verbatim>
-<em>RiskCollection</em> is an RDFS class.</p>
-<p>A risk collection is container of risks.
-Only risk resources can be hold in a RiskCollection as a snapshot.
-RiskCollection have all risks which was identified in a project.</p>
-
-</section>
-
-<section id="risk-2" rel="bibo:Chapter" resource="#Risk" typeof="bibo:Chapter">
-<h5 role="heading" aria-level="4" class="TML" id="Risk"><span class="secno">5.2.1.4 </span>Risk</h5>
-<p>
-<verbatim>http://docs.oasis-open.org/oslc-promcode/ns/core#Risk</verbatim>
-<em>Risk</em> is an RDFS class.</p>
-<p>A risk is a potentntial problem that must be controlled in order to meet the objectives
-of a project. Failure to control the situation may result in negative
-consequences for the project, such as a schedule delay.</p>
-
-</section>
 
 <section id="workitem-2" rel="bibo:Chapter" resource="#WorkItem" typeof="bibo:Chapter">
-<h5 role="heading" aria-level="4" class="TML" id="WorkItem"><span class="secno">5.2.1.5 </span>WorkItem</h5>
+<h5 role="heading" aria-level="4" class="TML" id="WorkItem"><span class="secno">5.2.1.3 </span>WorkItem</h5>
 <p>
 <verbatim>http://docs.oasis-open.org/oslc-promcode/ns/core#WorkItem</verbatim>
 <em>WorkItem</em> is an RDFS class.</p>
@@ -2293,7 +2273,7 @@ The set of all work items in a project form a work breakdown structure.</p>
 </section>
 
 <section id="scopeitem-2" rel="bibo:Chapter" resource="#ScopeItem" typeof="bibo:Chapter">
-<h5 role="heading" aria-level="4" class="TML" id="ScopeItem"><span class="secno">5.2.1.6 </span>ScopeItem</h5>
+<h5 role="heading" aria-level="4" class="TML" id="ScopeItem"><span class="secno">5.2.1.4 </span>ScopeItem</h5>
 <p>
 <verbatim>http://docs.oasis-open.org/oslc-promcode/ns/core#ScopeItem</verbatim>
 <em>ScopeItem</em> is an RDFS class.</p>
@@ -2304,6 +2284,28 @@ It defines the boundaries of the project.</p>
 <ul>
 <li><a href="http://en.wikipedia.org/wiki/Scope_%28project_management%29">http://en.wikipedia.org/wiki/Scope_%28project_management%29</a></li>
 </ul>
+
+</section>
+
+<section id="riskcollection-2" rel="bibo:Chapter" resource="#RiskCollection" typeof="bibo:Chapter">
+<h5 role="heading" aria-level="4" class="TML" id="RiskCollection"><span class="secno">5.2.1.5 </span>RiskCollection</h5>
+<p>
+<verbatim>http://docs.oasis-open.org/oslc-promcode/ns/core#RiskCollection</verbatim>
+<em>RiskCollection</em> is an RDFS class.</p>
+<p>A risk collection is container of risks.
+Only risk resources can be held by a RiskCollection as a snapshot.
+RiskCollection have all risks which was identified in a project.</p>
+
+</section>
+
+<section id="risk-2" rel="bibo:Chapter" resource="#Risk" typeof="bibo:Chapter">
+<h5 role="heading" aria-level="4" class="TML" id="Risk"><span class="secno">5.2.1.6 </span>Risk</h5>
+<p>
+<verbatim>http://docs.oasis-open.org/oslc-promcode/ns/core#Risk</verbatim>
+<em>Risk</em> is an RDFS class.</p>
+<p>A risk is a potentntial problem that must be controlled in order to meet the objectives
+of a project. Failure to control the situation may result in negative
+consequences for the project, such as a schedule delay.</p>
 
 </section>
 
@@ -2370,7 +2372,7 @@ Note that measure resources refer to Metric resources to specify what is being m
 <verbatim>http://docs.oasis-open.org/oslc-promcode/ns/core#ManagedItemCollection</verbatim>
 <em>ManagedItemCollection</em> is an RDFS class.</p>
 <p>A managed item collection is container of managed items. 
-Any combination of subclass such as a scope item, work item or artifact can be hold in a ManagedItemCollection as a snapshot. 
+Any combination of subclass such as a scope item, work item or artifact can be held by a ManagedItemCollection as a snapshot. 
 ManagedItemCollection has three concrete subclasses such as Plan, Report and IssueCollection.</p>
 
 </section>
@@ -2381,7 +2383,7 @@ ManagedItemCollection has three concrete subclasses such as Plan, Report and Iss
 <verbatim>http://docs.oasis-open.org/oslc-promcode/ns/core#IssueCollection</verbatim>
 <em>IssueCollection</em> is an RDFS class.</p>
 <p>An issue collection is container of issues.
-Only issue resources can be hold in a IssueCollection as a snapshot.
+Only issue resources can be held by a IssueCollection as a snapshot.
 IssueCollection have all issues which was raised in a project.</p>
 
 </section>
@@ -2451,28 +2453,8 @@ If acquirer sums up same type of measures in report, the value should be convert
 
 </section>
 
-<section id="metricofscopeitemsize" rel="bibo:Chapter" resource="#metricOfScopeItemSize" typeof="bibo:Chapter">
-<h5 role="heading" aria-level="4" class="TML" id="metricOfScopeItemSize"><span class="secno">5.2.1.21 </span>metricOfScopeItemSize</h5>
-<p>
-<verbatim>http://docs.oasis-open.org/oslc-promcode/ns/core#metricOfScopeItemSize</verbatim>
-<em>metricOfScopeItemSize</em> is an RDF property.</p>
-<p>metricOfScopeItemSize is a relation between Project and Metric.
-It defines type of size which all the ScopeItems refer to in a project. </p>
-
-</section>
-
-<section id="metric-1" rel="bibo:Chapter" resource="#metric" typeof="bibo:Chapter">
-<h5 role="heading" aria-level="4" class="TML" id="metric"><span class="secno">5.2.1.22 </span>metric</h5>
-<p>
-<verbatim>http://docs.oasis-open.org/oslc-promcode/ns/core#metric</verbatim>
-<em>metric</em> is an RDF property.</p>
-<p>metric is a relation between Measure and Metric.
-It defines type of size which a Measure refer to. </p>
-
-</section>
-
 <section id="stateofrisk" rel="bibo:Chapter" resource="#stateOfRisk" typeof="bibo:Chapter">
-<h5 role="heading" aria-level="4" class="TML" id="stateOfRisk"><span class="secno">5.2.1.23 </span>stateOfRisk</h5>
+<h5 role="heading" aria-level="4" class="TML" id="stateOfRisk"><span class="secno">5.2.1.21 </span>stateOfRisk</h5>
 <p>
 <verbatim>http://docs.oasis-open.org/oslc-promcode/ns/core#stateOfRisk</verbatim>
 <em>stateOfRisk</em> is an RDF property.</p>
@@ -2482,7 +2464,7 @@ The State resources defines set of values which represent state of risk.</p>
 </section>
 
 <section id="stateofissue" rel="bibo:Chapter" resource="#stateOfIssue" typeof="bibo:Chapter">
-<h5 role="heading" aria-level="4" class="TML" id="stateOfIssue"><span class="secno">5.2.1.24 </span>stateOfIssue</h5>
+<h5 role="heading" aria-level="4" class="TML" id="stateOfIssue"><span class="secno">5.2.1.22 </span>stateOfIssue</h5>
 <p>
 <verbatim>http://docs.oasis-open.org/oslc-promcode/ns/core#stateOfIssue</verbatim>
 <em>stateOfIssue</em> is an RDF property.</p>
@@ -2492,7 +2474,7 @@ The State resources defines set of values which represent state of issue.</p>
 </section>
 
 <section id="requiredby" rel="bibo:Chapter" resource="#requiredBy" typeof="bibo:Chapter">
-<h5 role="heading" aria-level="4" class="TML" id="requiredBy"><span class="secno">5.2.1.25 </span>requiredBy</h5>
+<h5 role="heading" aria-level="4" class="TML" id="requiredBy"><span class="secno">5.2.1.23 </span>requiredBy</h5>
 <p>
 <verbatim>http://docs.oasis-open.org/oslc-promcode/ns/core#requiredBy</verbatim>
 <em>requiredBy</em> is an RDF property.</p>
@@ -2502,7 +2484,7 @@ A work item may be required by a scope item or an artifact.</p>
 </section>
 
 <section id="representedby" rel="bibo:Chapter" resource="#representedBy" typeof="bibo:Chapter">
-<h5 role="heading" aria-level="4" class="TML" id="representedBy"><span class="secno">5.2.1.26 </span>representedBy</h5>
+<h5 role="heading" aria-level="4" class="TML" id="representedBy"><span class="secno">5.2.1.24 </span>representedBy</h5>
 <p>
 <verbatim>http://docs.oasis-open.org/oslc-promcode/ns/core#representedBy</verbatim>
 <em>representedBy</em> is an RDF property.</p>
@@ -2514,7 +2496,7 @@ This person may or may not actually do the required work.</p>
 </section>
 
 <section id="raiseddate" rel="bibo:Chapter" resource="#raisedDate" typeof="bibo:Chapter">
-<h5 role="heading" aria-level="4" class="TML" id="raisedDate"><span class="secno">5.2.1.27 </span>raisedDate</h5>
+<h5 role="heading" aria-level="4" class="TML" id="raisedDate"><span class="secno">5.2.1.25 </span>raisedDate</h5>
 <p>
 <verbatim>http://docs.oasis-open.org/oslc-promcode/ns/core#raisedDate</verbatim>
 <em>raisedDate</em> is an RDF property.</p>
@@ -2525,7 +2507,7 @@ Its value is a date-time.</p>
 </section>
 
 <section id="raisedby" rel="bibo:Chapter" resource="#raisedBy" typeof="bibo:Chapter">
-<h5 role="heading" aria-level="4" class="TML" id="raisedBy"><span class="secno">5.2.1.28 </span>raisedBy</h5>
+<h5 role="heading" aria-level="4" class="TML" id="raisedBy"><span class="secno">5.2.1.26 </span>raisedBy</h5>
 <p>
 <verbatim>http://docs.oasis-open.org/oslc-promcode/ns/core#raisedBy</verbatim>
 <em>raisedBy</em> is an RDF property.</p>
@@ -2537,7 +2519,7 @@ should be regarded as a subproperty of it.</p>
 </section>
 
 <section id="producedfor" rel="bibo:Chapter" resource="#producedFor" typeof="bibo:Chapter">
-<h5 role="heading" aria-level="4" class="TML" id="producedFor"><span class="secno">5.2.1.29 </span>producedFor</h5>
+<h5 role="heading" aria-level="4" class="TML" id="producedFor"><span class="secno">5.2.1.27 </span>producedFor</h5>
 <p>
 <verbatim>http://docs.oasis-open.org/oslc-promcode/ns/core#producedFor</verbatim>
 <em>producedFor</em> is an RDF property.</p>
@@ -2547,7 +2529,7 @@ Artifacts are produced in the course of implementing scope and work items. </p>
 </section>
 
 <section id="plannedstartdate" rel="bibo:Chapter" resource="#plannedStartDate" typeof="bibo:Chapter">
-<h5 role="heading" aria-level="4" class="TML" id="plannedStartDate"><span class="secno">5.2.1.30 </span>plannedStartDate</h5>
+<h5 role="heading" aria-level="4" class="TML" id="plannedStartDate"><span class="secno">5.2.1.28 </span>plannedStartDate</h5>
 <p>
 <verbatim>http://docs.oasis-open.org/oslc-promcode/ns/core#plannedStartDate</verbatim>
 <em>plannedStartDate</em> is an RDF property.</p>
@@ -2558,7 +2540,7 @@ Its value is a date-time.</p>
 </section>
 
 <section id="plannedsize" rel="bibo:Chapter" resource="#plannedSize" typeof="bibo:Chapter">
-<h5 role="heading" aria-level="4" class="TML" id="plannedSize"><span class="secno">5.2.1.31 </span>plannedSize</h5>
+<h5 role="heading" aria-level="4" class="TML" id="plannedSize"><span class="secno">5.2.1.29 </span>plannedSize</h5>
 <p>
 <verbatim>http://docs.oasis-open.org/oslc-promcode/ns/core#plannedSize</verbatim>
 <em>plannedSize</em> is an RDF property.</p>
@@ -2568,7 +2550,7 @@ The unit of size is implicit because an acquirer and suppliers preliminarily agr
 </section>
 
 <section id="plannedenddate" rel="bibo:Chapter" resource="#plannedEndDate" typeof="bibo:Chapter">
-<h5 role="heading" aria-level="4" class="TML" id="plannedEndDate"><span class="secno">5.2.1.32 </span>plannedEndDate</h5>
+<h5 role="heading" aria-level="4" class="TML" id="plannedEndDate"><span class="secno">5.2.1.30 </span>plannedEndDate</h5>
 <p>
 <verbatim>http://docs.oasis-open.org/oslc-promcode/ns/core#plannedEndDate</verbatim>
 <em>plannedEndDate</em> is an RDF property.</p>
@@ -2579,12 +2561,32 @@ Its value is a date-time.</p>
 </section>
 
 <section id="observes-1" rel="bibo:Chapter" resource="#observes" typeof="bibo:Chapter">
-<h5 role="heading" aria-level="4" class="TML" id="observes"><span class="secno">5.2.1.33 </span>observes</h5>
+<h5 role="heading" aria-level="4" class="TML" id="observes"><span class="secno">5.2.1.31 </span>observes</h5>
 <p>
 <verbatim>http://docs.oasis-open.org/oslc-promcode/ns/core#observes</verbatim>
 <em>observes</em> is an RDF property.</p>
 <p>observes is a relation bewteen measurements and measures.
 A measurement observes a measure.</p>
+
+</section>
+
+<section id="metricofscopeitemsize" rel="bibo:Chapter" resource="#metricOfScopeItemSize" typeof="bibo:Chapter">
+<h5 role="heading" aria-level="4" class="TML" id="metricOfScopeItemSize"><span class="secno">5.2.1.32 </span>metricOfScopeItemSize</h5>
+<p>
+<verbatim>http://docs.oasis-open.org/oslc-promcode/ns/core#metricOfScopeItemSize</verbatim>
+<em>metricOfScopeItemSize</em> is an RDF property.</p>
+<p>metricOfScopeItemSize is a relation between Project and Metric.
+It defines type of size which all the ScopeItems refer to in a project. </p>
+
+</section>
+
+<section id="metric-1" rel="bibo:Chapter" resource="#metric" typeof="bibo:Chapter">
+<h5 role="heading" aria-level="4" class="TML" id="metric"><span class="secno">5.2.1.33 </span>metric</h5>
+<p>
+<verbatim>http://docs.oasis-open.org/oslc-promcode/ns/core#metric</verbatim>
+<em>metric</em> is an RDF property.</p>
+<p>metric is a relation between Measure and Metric.
+It defines type of size which a Measure refer to. </p>
 
 </section>
 

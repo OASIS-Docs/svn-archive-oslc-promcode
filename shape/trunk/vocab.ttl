@@ -66,7 +66,7 @@ consequences for the project, such as a schedule delay.""" .
 	rdfs:isDefinedBy : ;
 	rdfs:label "IssueCollection" ;
 	rdfs:comment """An issue collection is container of issues.
-Only issue resources can be hold in a IssueCollection as a snapshot.
+Only issue resources can be held by a IssueCollection as a snapshot.
 IssueCollection have all issues which was raised in a project.""" .
 
 :ManagedItem
@@ -81,7 +81,7 @@ Managed item resources use rdf:type to specify concrete subclasses.""" .
 	rdfs:isDefinedBy : ;
 	rdfs:label "ManagedItemCollection" ;
 	rdfs:comment """A managed item collection is container of managed items. 
-Any combination of subclass such as a scope item, work item or artifact can be hold in a ManagedItemCollection as a snapshot. 
+Any combination of subclass such as a scope item, work item or artifact can be held by a ManagedItemCollection as a snapshot. 
 ManagedItemCollection has three concrete subclasses such as Plan, Report and IssueCollection.""" .
 
 :Measurement
@@ -124,6 +124,24 @@ A plan consists of scopeitems, workitems, artifacts, targets and measures.""" .
 	rdfs:label "Report" ;
 	rdfs:comment """A report is submitted by a supplier for project monitoring. 
 A report consists of scopeitems, workitems, artifacts, measurement and measures.""" .
+
+:Risk
+	a rdfs:Class ;
+	rdfs:subClassOf :ManagedItem ;
+	rdfs:isDefinedBy : ;
+	rdfs:label "Risk" ;
+	rdfs:comment """A risk is a potentntial problem that must be controlled in order to meet the objectives
+of a project. Failure to control the situation may result in negative
+consequences for the project, such as a schedule delay.""" .
+
+:RiskCollection
+	a rdfs:Class ;
+	rdfs:subClassOf :ManagedItemCollection ;
+	rdfs:isDefinedBy : ;
+	rdfs:label "RiskCollection" ;
+	rdfs:comment """A risk collection is container of risks.
+Only risk resources can be held by a RiskCollection as a snapshot.
+RiskCollection have all risks which was identified in a project.""" .
 
 :ScopeItem
 	a rdfs:Class ;
@@ -258,7 +276,6 @@ It is the identified date of the risk.
 Its value is a date-time.""" ;
 	rdfs:domain :Issue .
 
-
 :measures 
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
@@ -267,6 +284,22 @@ Its value is a date-time.""" ;
 A measurement measures an artifact.""" ;
 	rdfs:domain :Measurement ;
 	rdfs:range :Artifact .	
+
+:metric
+	a rdf:Property ;
+	rdfs:isDefinedBy : ;
+	rdfs:label "metric" ;
+	rdfs:comment """metric is a relation between Measure and Metric.
+It defines type of size which a Measure refer to. """ ;
+	rdfs:domain :Measure .
+	
+:metricOfScopeItemSize
+	a rdf:Property ;
+	rdfs:isDefinedBy : ;
+	rdfs:label "metricOfScopeItemSize" ;
+	rdfs:comment """metricOfScopeItemSize is a relation between Project and Metric.
+It defines type of size which all the ScopeItems refer to in a project. """ ;
+	rdfs:domain :Project .
 
 :observes 
 	a rdf:Property ;
@@ -355,24 +388,6 @@ A work item may be required by a scope item or an artifact.""" ;
 	rdfs:range :Artifact ;
 	rdfs:range :ScopeItem .
 
-:Risk
-	a rdfs:Class ;
-	rdfs:subClassOf :ManagedItem ;
-	rdfs:isDefinedBy : ;
-	rdfs:label "Risk" ;
-	rdfs:comment """A risk is a potentntial problem that must be controlled in order to meet the objectives
-of a project. Failure to control the situation may result in negative
-consequences for the project, such as a schedule delay.""" .
-
-:RiskCollection
-	a rdfs:Class ;
-	rdfs:subClassOf :ManagedItemCollection ;
-	rdfs:isDefinedBy : ;
-	rdfs:label "RiskCollection" ;
-	rdfs:comment """A risk collection is container of risks.
-Only risk resources can be hold in a RiskCollection as a snapshot.
-RiskCollection have all risks which was identified in a project.""" .
-
 :stateOfIssue
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
@@ -389,22 +404,6 @@ The State resources defines set of values which represent state of issue.""" ;
 The State resources defines set of values which represent state of risk.""" ;
 	rdfs:domain :Issue .
 	
-:metric
-	a rdf:Property ;
-	rdfs:isDefinedBy : ;
-	rdfs:label "metric" ;
-	rdfs:comment """metric is a relation between Measure and Metric.
-It defines type of size which a Measure refer to. """ ;
-	rdfs:domain :Measure .
-	
-:metricOfScopeItemSize
-	a rdf:Property ;
-	rdfs:isDefinedBy : ;
-	rdfs:label "metricOfScopeItemSize" ;
-	rdfs:comment """metricOfScopeItemSize is a relation between Project and Metric.
-It defines type of size which all the ScopeItems refer to in a project. """ ;
-	rdfs:domain :Project .
-
 :unitOfMeasure
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
