@@ -84,6 +84,9 @@ with PROMCODE resources.
 <figcaption>`PROMCODE LDP Containers`</figcaption>
 </figure>
 
+Black boxes are PROMCODE resources and orange boxes are PROMCODE LDP containers.
+
+All PROMCODE LDP containers **MUST** be a [LDP Basic Contaiener](http://www.w3.org/TR/ldp/#ldpbc).
 
 ### Project Container Resource
 
@@ -91,14 +94,21 @@ OSLC PROMCODE service providers **MUST** provide a
 [Project Container Resource](#Project_Container_Resource) that can be 
 retrieved at a implementation dependent URI.
 
-The Project Container resource is a [LDP Basic Contaiener](http://www.w3.org/TR/ldp/#ldpbc) for PROMCODE [Project](#project-1) resource.
+The Project Container resource **MUST** be a [LDP Basic Contaiener](http://www.w3.org/TR/ldp/#ldpbc) for [Project](#project-1) resource.
+
+### Creation of Resources
+
+OSLC PROMCODE consumers can create a PROMCODE resource through a corresponding PROMCODE LDP container.
+For example, [Plan](#plan-1) resource can be created by sending an HTTP POST resuest to a PlanContainer resource. 
+The behaviors are described in [LDP](#bib-LDP).
+
 
 ### Query Capabilities
 
 OSLC PROMCODE service providers **MAY** provide query capabilities.
 
 OSLC PROMCODE service providers **MAY** include the target URI of a 
-** Link: <query-URI>; rel="http://open-services.net/ns/core#queryType" **
+Link: <query-URI>; rel="http://open-services.net/ns/core#queryType"
 header on an HTTP response to a Project Container resource.
 
 ~~~~~{.example}

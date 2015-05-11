@@ -171,7 +171,7 @@ aside.example div.example div.example-title {
   
     <h2 property="bibo:subtitle" id="subtitle">OASIS Working Draft</h2>
   
-  <h2 id="x12-may-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-05-11T16:11:45.000Z"><time class="dt-published" datetime="2015-05-12">12 May 2015</time></h2>
+  <h2 id="x12-may-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-05-11T16:58:31.000Z"><time class="dt-published" datetime="2015-05-12">12 May 2015</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -1154,16 +1154,21 @@ Example of Project Model for Quality Management
 </span></figcaption>
 </figure>
 
-
+<p>Black boxes are PROMCODE resources and orange boxes are PROMCODE LDP containers.</p>
+<p>All PROMCODE LDP containers <strong><em title="MUST" class="rfc2119">MUST</em></strong> be a <a href="http://www.w3.org/TR/ldp/#ldpbc">LDP Basic Contaiener</a>.</p>
 <section rel="bibo:Chapter" resource="#project-container-resource" typeof="bibo:Chapter" id="project-container-resource" class="level3">
 <h4 id="h4_project-container-resource" role="heading" aria-level="3"><span class="secno">4.4.1 </span>Project Container Resource</h4>
 <p>OSLC PROMCODE service providers <strong><em title="MUST" class="rfc2119">MUST</em></strong> provide a <a href="#Project_Container_Resource">Project Container Resource</a> that can be retrieved at a implementation dependent URI.</p>
-<p>The Project Container resource is a <a href="http://www.w3.org/TR/ldp/#ldpbc">LDP Basic Contaiener</a> for PROMCODE <a href="#project-1">Project</a> resource.</p>
+<p>The Project Container resource <strong><em title="MUST" class="rfc2119">MUST</em></strong> be a <a href="http://www.w3.org/TR/ldp/#ldpbc">LDP Basic Contaiener</a> for <a href="#project-1">Project</a> resource.</p>
+</section>
+<section rel="bibo:Chapter" resource="#creation-of-resources" typeof="bibo:Chapter" id="creation-of-resources" class="level3">
+<h4 id="h4_creation-of-resources" role="heading" aria-level="3"><span class="secno">4.4.2 </span>Creation of Resources</h4>
+<p>OSLC PROMCODE consumers can create a PROMCODE resource through a corresponding PROMCODE LDP container. For example, <a href="#plan-1">Plan</a> resource can be created by sending an HTTP POST resuest to a PlanContainer resource. The behaviors are described in <a href="#bib-LDP">LDP</a>.</p>
 </section>
 <section rel="bibo:Chapter" resource="#query-capabilities" typeof="bibo:Chapter" id="query-capabilities" class="level3">
-<h4 id="h4_query-capabilities" role="heading" aria-level="3"><span class="secno">4.4.2 </span>Query Capabilities</h4>
+<h4 id="h4_query-capabilities" role="heading" aria-level="3"><span class="secno">4.4.3 </span>Query Capabilities</h4>
 <p>OSLC PROMCODE service providers <strong><em title="MAY" class="rfc2119">MAY</em></strong> provide query capabilities.</p>
-<p>OSLC PROMCODE service providers <strong><em title="MAY" class="rfc2119">MAY</em></strong> include the target URI of a ** Link: <query-uri>; rel="http://open-services.net/ns/core#queryType" ** header on an HTTP response to a Project Container resource.</query-uri></p>
+<p>OSLC PROMCODE service providers <strong><em title="MAY" class="rfc2119">MAY</em></strong> include the target URI of a Link: <query-uri>; rel="http://open-services.net/ns/core#queryType" header on an HTTP response to a Project Container resource.</query-uri></p>
 <div class="example"><div class="example-title"><span>Example 1</span></div><pre class="example"><code>Link: &lt;http://example.com/promcode/sparql&gt;; rel="http://open-services.net/ns/core#queryType" </code></pre></div>
 </section>
 </section>
@@ -2744,13 +2749,18 @@ Scope of Use Cases
 <h5 id="h5_scenario" role="heading" aria-level="4"><span class="secno">7.3.1.1 </span>Scenario</h5>
 <p>The first step of starting project is to create a project resource and a plan resource in PROMCODE server through PROMCODE Server Web UI.</p>
 <ol type="1">
-<li><p>Acquirer inputs the following information in the PROMCDE Server Web UI and submit them to PROMCODE Server.</p>
+<li><p>Acquirer inputs the following information in the PROMCDE Server Web UI and clicks the button "Create a project with a plan".</p>
 <ul>
 <li><p>project name : “projX”</p></li>
 <li><p>plan name : “planX”</p></li>
 <li><p>metric and unit of size of ScopeItem: “Person Month”</p></li>
 </ul></li>
-<li><p>PROMCODE Server creates PROMCODE Project resource and Plan resource, and returns the URLs to Acquirer through its Web UI.</p></li>
+<li>PROMCODE Server Web UI submits HTTP GET request to the PROMCODE Sever and retrieves the Project Container resource, which is the top-level resource of the PROMCODE resource model.</li>
+<li>PROMCODE Server Web UI submits HTTP POST request that includes the project name to the Project Container.</li>
+<li>PROMCODE Server creates a new Project resource and returns the URL to the PROMCODE Server Web UI.</li>
+<li>PROMCODE Server Web UI submits HTTP GET request to the PROMCODE Server and retrieves the projX resource, and extracts the ManagedItem Container.</li>
+<li>PROMCODE Server Web UI submits HTTP POST request that includes the plan name and metric and unit of size of ScopeItem to the ManagedItem Container.</li>
+<li><p>PROMCODE Server creates a new Plan resource, and returns the URL to Acquirer through its Web UI.</p></li>
 </ol>
 <p>Listing of Project resource</p>
 <div class="example"><div class="example-title"><span>Example 6</span></div><pre class="example"><code>&lt;?xml version="1.0"?&gt;
@@ -2772,10 +2782,8 @@ Scope of Use Cases
    &lt;oslc_promcode:belongsTo&gt;http://example.com/pm/projects/100&lt;/oslc_promcode:belongsTo&gt;
 &lt;/oslc_promcode:Plan&gt;</code></pre></div>
 <p>The next step is to fill scope items for the plan.</p>
-<ol type="1">
-<li>Acquirer creates an Excel file (<a class="fig-ref" href="#fig-data-xls">Fig. <span class="figno">12</span> <span class="fig-title">
-<code>data.xls</code>
-</span></a>) which contains all scope items for projX.</li>
+<ol start="8" type="1">
+<li>Acquirer creates <a class="fig-ref" href="#fig-data-xls">an Excel file</a> which contains all scope items for projX.</li>
 </ol>
 <figure id="fig-data-xls">
 <img src="img/data-xls.png" width="80%">
@@ -2784,10 +2792,8 @@ Scope of Use Cases
 </span></figcaption>
 </figure>
 
-<ol start="2" type="1">
-<li>Acquirer creates another Excel file (<a class="fig-ref" href="#fig-mapping-xls">Fig. <span class="figno">13</span> <span class="fig-title">
-<code>mapping.xls</code>
-</span></a>) which defines mapping from Excel cells in data.xls file to PROMCODE resources and properties.</li>
+<ol start="9" type="1">
+<li>Acquirer creates <a class="fig-ref" href="#fig-mapping-xls">another Excel file</a> which defines mapping from Excel cells in data.xls file to PROMCODE resources and properties.</li>
 </ol>
 <figure id="fig-mapping-xls">
 <img src="img/mapping-xls.png" width="80%">
@@ -2796,8 +2802,14 @@ Scope of Use Cases
 </span></figcaption>
 </figure>
 
-<ol start="3" type="1">
-<li>Acquirer sends the planX URL and two Excel files to Excel Adapter through its Web UI. Excel Adapter parses the <code>data.xml</code> using mapping information defined in <code>mapping.xls</code>, creates PROMCODE ScopeItem, WorkItem, Artifact, Target, Measure resources, and posts the resources to PROMCODE server for planX.</li>
+<ol start="10" type="1">
+<li>Acquirer sends the planX URL and two Excel files to Excel Adapter through its Web UI.</li>
+<li>Excel Adapter submits HTTP GET request to the PROMCODE Server and retrieves the planX resource and the associated projX resource. Excel Adapter then extracts the MangedItem Container.</li>
+<li>Excel Adapter parses the <code>data.xml</code> using mapping information defined in <code>mapping.xls</code>, creates PROMCODE ScopeItem, WorkItem, Artifact, Target, Measure resources.</li>
+<li>Excel Adapter submits HTTP POST request that includes ScoleItem, WorkItem and Artifact resources, to the ManagedItem Container.</li>
+<li>PROMCODE Server creates new ScopeItem, WorkItem and Artifact resources, and returns the URLs to Excel Adapter.</li>
+<li>Excel Adapter submits HTTP GET request to the PROMCODE Server, and retrieves the Artifact resources, with which the Target and Measure resources are associated.</li>
+<li>Excel Adapter extracts Target Container and Measure Container for each Artifact resource, and submits HTTP POST request that includes Target and Measure resources to the Target Container and Measure Container respectively.</li>
 </ol>
 <p>Listing of ScopeItem resource</p>
 <div class="example"><div class="example-title"><span>Example 8</span></div><pre class="example"><code>&lt;?xml version="1.0"?&gt;
@@ -2867,12 +2879,12 @@ Scope of Use Cases
    &lt;oslc_promcode:belongsTo&gt;http://example.com/pm/projects/100&lt;/oslc_promcode:belongsTo &gt;
    &lt;oslc_promcode:collects&gt;http://example.com/pm/scopeitems/1010&lt;/oslc_promcode:collects &gt;
 &lt;/ oslc_promcode:Plan&gt;</code></pre></div>
-<ol start="4" type="1">
+<ol start="17" type="1">
 <li>Excel Adapter’s Web UI displays list of SopeItem resources.</li>
 </ol>
 <p>Acquirer sends an e-mail to Supplier to notify URL of planX and ask supplier to review it.</p>
 <p>When Supplier receives the notification from Acquirer, Supplier reviews the planX using Excel Client.</p>
-<ol type="1">
+<ol start="18" type="1">
 <li>Supplier sets planX URL to Excel Client.</li>
 <li>Excel Client submits HTTP GET request to the PROMCODE server and retrieves Scope Item resources for planX from PROMCODE server and display the Scope Item resources on Excel sheet.</li>
 <li>Supplier reviews the scope items on the Excel.</li>
@@ -2900,14 +2912,14 @@ Project start with PROMCODE with Excel
 <p>First, Supplier gets the plan planX and ScopeItem, WorkItem and Artifact resources that are associated with planX.</p>
 <ol type="1">
 <li>Supplier inputs the planX URL to Excel Client.</li>
-<li>Excel Client submits HTTP GET request to the PROMCODE server and retrieves the planX resource.</li>
+<li>Excel Client submits HTTP GET request to the PROMCODE Server and retrieves the planX resource and associated projX resouce.</li>
 <li><p>Excel Client parses the planX resource and lists associated resources, such as ScopeItem, WorkItem and Artifact resources.</p></li>
-<li><p>Excel Client then submits GET request to the PROMCODE server and retrieve the ScopeItem, WorkItem, Artifact, Target and Measure resources.</p></li>
+<li><p>Excel Client then submits GET request to the PROMCODE Server and retrieves the ScopeItem, WorkItem, Artifact, Target and Measure resources.</p></li>
 <li><p>Excel Client parses the resources and converts them to human readable format to display the resources.</p></li>
 <li><p>Supplier reviews the resources.</p></li>
 </ol>
-<p>Next, Supplier updates and createsthe ScopeItem, WorkItem, Artifact, Measure and Mesasurement resources, based on the current status of the project. 1. Supplier updates the resources on Excel Client</p>
-<p>Next, Supplier publishes the report reportX to the PROMCODE server. 1. Supplier click the button “publish report” on the Excel Client. 2. Excel Client submits HTTP POST request to the PROMCODE server and creates Measure and Measurement resources in planX.</p>
+<p>Next, Supplier updates and createsthe ScopeItem, WorkItem, Artifact, Measure and Mesasurement resources, based on the current status of the project. 7. Supplier updates the resources on Excel Client</p>
+<p>Next, Supplier publishes the report reportX to the PROMCODE server. 8. Supplier click the button “publish report” on the Excel Client. 9. Excel Client creates Measure and Measurement resources based on the update by Supplier. 10. Excel Client extracts Measure Container and Measurement Container for each Artifact resource, and submits HTTP POST request that includes Measure and Measurement resources to the Measure Container and Measurement Conatiner respectively..</p>
 <p>Listing of Measure resource for code size</p>
 <div class="example"><div class="example-title"><span>Example 15</span></div><pre class="example"><code>&lt;?xml version="1.0"?&gt;
 &lt;oslc_promcode:Meaure xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
@@ -2928,7 +2940,7 @@ Project start with PROMCODE with Excel
    &lt;oslc_promcode:determins&gt;http://example.com/pm/measures/6101&lt;/oslc_promcode:determins&gt;
 &lt;/oslc_promcode:Mreasurement&gt;
 </code></pre></div>
-<ol start="3" type="1">
+<ol start="11" type="1">
 <li>Excel Client submits HTTP PUT request to the PROMCODE server and updates ScopeItem and WorkItem resources in planX.</li>
 </ol>
 <p>Listing of ScopeItem resource</p>
@@ -2953,8 +2965,9 @@ Project start with PROMCODE with Excel
    &lt;oslc_promcode:planedEndDate&gt;2015-03-31&lt;/oslc_promcode: planedEndDate &gt;
 &lt;oslc_promcode:requiredBy&gt;http://example.com/pm/artifact/2010&lt;/oslc_promcode:requiredBy&gt;
 &lt;/oslc_promcode:WorkItem &gt;</code></pre></div>
-<ol start="4" type="1">
-<li>Excel Client then submit HTTP POST request to the PROMCODE server to create a new Report resource reportX.</li>
+<ol start="12" type="1">
+<li>Excel Client creates a new Report resource.</li>
+<li>Excel Client extracts Report Container from the projX resource, and submits HTTP POST request that includes the Report resource to the Report Container.</li>
 </ol>
 <p>Listing of Report resource</p>
 <div class="example"><div class="example-title"><span>Example 19</span></div><pre class="example"><code>&lt;?xml version="1.0"?&gt;
@@ -2966,16 +2979,16 @@ Project start with PROMCODE with Excel
    &lt;dcterms:date&gt;2015-03-15&lt;/dcterms:date&gt;
    &lt;oslc_promcode:belongsTo&gt; http://example.com/pm/projects/100&lt;/oslc_promcode:belongsTo &gt;
 &lt;/oslc_promcode:Report&gt;</code></pre></div>
-<ol start="5" type="1">
+<ol start="14" type="1">
 <li>PROMCODE server returns the URL of ReportX.</li>
 <li>Excel Client displays the URL of reportX so that Supplier can get the URL.</li>
 </ol>
 <p>Now the Report resource reportX is created and it’s ready to review by Acquirer. Supplier notifies the URL of reportX to Acquirer.</p>
-<ol type="1">
+<ol start="16" type="1">
 <li>Supplier sends an e-mail which contains the URL of reportX</li>
 </ol>
 <p>Upon the notification, Acquirer starts review of the status of the project.</p>
-<ol type="1">
+<ol start="17" type="1">
 <li>Acquirer gets the URL of reportX from the e-mail, then set it to the Excel Client.</li>
 <li>Excel Client submits HTTP GET request to the PROMCODE server and retrieve the reportX resource.</li>
 <li>Excel Client parses the reportX resources and lists associated resources, such as ScopeItem, WorkItem and Artifact resources.</li>
@@ -3009,11 +3022,19 @@ Status Reporting
 <p>This scenario illustrates how OSLC PROMCODE 1.0 may be used in the process of issue management.</p>
 <section rel="bibo:Chapter" resource="#scenario-2" typeof="bibo:Chapter" id="scenario-2" class="level4">
 <h5 id="h5_scenario-2" role="heading" aria-level="4"><span class="secno">7.3.5.1 </span>Scenario</h5>
-<p>First Acquirer evaluates the reportX and finds possible risks. 1. Acquirer sets the URL of reportX to Excel Client 2. Excel Client submits HTTP GET request to PROMCODE server to retrieve reportX and associated resources, such as ScopeItem, WorkItem, Artifact, Measurement and Measure. 3. Excel Client parses resources and displays on the sheet. 4. Acquirer then reviews the resources and finds possible risks.</p>
-<p>Next, Acquirer registers a RiskCollection resource that is a placeholder of risks.</p>
+<p>First Acquirer evaluates the reportX and finds possible risks.</p>
 <ol type="1">
-<li>Acquirer clicks the “Create a RiskCollection” button on PROMCODE server WebUI.</li>
-<li>PROMCODE server WebUI submits HTTP POST request to PROMCODE server to create a RiskCollection resource riskCollectionX.</li>
+<li>Acquirer sets the URL of reportX to Excel Client</li>
+<li>Excel Client submits HTTP GET request to PROMCODE server to retrieve reportX resource and associated projX resouce.</li>
+<li>Excel Client parses the reportX resource and list associated resources, such as ScopeItem, WorkItem, Artifact, Measurement and Measure.</li>
+<li>Excel Client displays the resources on the sheet.</li>
+<li>Acquirer then reviews the resources and finds possible risks.</li>
+</ol>
+<p>Next, Acquirer registers a RiskCollection resource that is a placeholder of risks.</p>
+<ol start="6" type="1">
+<li>Acquirer clicks the “Create a RiskCollection” button on PROMCODE Server WebUI.</li>
+<li>PROMCODE Server Web UI extracts RiskCollection Container from the projX resource.</li>
+<li>PROMCODE Server Web UI creates a new RiskCollection resource riskCollectionX, and submits HTTP POST request that includes the RiskCollection resource to the RiskCollection Container.</li>
 </ol>
 <p>Listing of RiskCollection resource</p>
 <div class="example"><div class="example-title"><span>Example 20</span></div><pre class="example"><code>&lt;?xml version="1.0"?&gt;
@@ -3024,19 +3045,20 @@ Status Reporting
    &lt;dcterms:title&gt;riskCollectionX&lt;/dcterms:title&gt;
    &lt;oslc_promcode:belongsTo&gt; http://example.com/pm/projects/100&lt;/oslc_promcode:belongsTo&gt;
 &lt;/oslc_promcode:RiskCollection&gt;</code></pre></div>
-<ol start="3" type="1">
-<li>PROMCODE server returns the URL of riskCollectionX resource to PROMCODE server WebUI.</li>
+<ol start="9" type="1">
+<li>PROMCODE server returns the URL of riskCollectionX resource to PROMCODE Server Web UI.</li>
 <li>PROMCODE server WebUI displays the URL of riskCollectionX.</li>
 </ol>
 <p>Acquirer notify the URL of riskCollectionX to Supplier, and ask to file possible risks.</p>
-<ol type="1">
+<ol start="11" type="1">
 <li>Acquirer sends an e-mail which contains the URL of riskCollectionX</li>
 </ol>
 <p>Supplier already identifies possible risks during project execution, then supplier registers a Risk for riskCollectionX.</p>
-<ol type="1">
-<li>Supplier sets the URL of riskCollectionX to PROMCODE server WebUI.</li>
-<li>Supplier click the “File a Risk” button on PROMCODE server WebUI.</li>
-<li>PROMCODE server WebUI submits HTTP POST request to PROMCODE server to create a Risk resource riskX.</li>
+<ol start="12" type="1">
+<li>Supplier sets the URL of riskCollectionX to PROMCODE Server Web UI.</li>
+<li>Supplier click the “File a Risk” button on PROMCODE Server Web UI.</li>
+<li>PROMCODE Server Web UI creates a new Risk resource, riskX.</li>
+<li>PROMCODE Server Web UI extracts ManagedItem Container from projX resource, and submits HTTP POST request that includes riskX resource to the ManagedItem Container.</li>
 </ol>
 <p>Listing of Risk resource</p>
 <div class="example"><div class="example-title"><span>Example 21</span></div><pre class="example"><code>&lt;?xml version="1.0"?&gt;
@@ -3049,8 +3071,8 @@ Status Reporting
    &lt;oslc_promcode:identifiedFor&gt;http://example.com/pm/scopeitem/1010&lt;/oslc_promcode:identifiedFor&gt;
    &lt;oslc_promcode:stateOfIssue resource=” http://example.com/project/status#open” /&gt;
 &lt;/oslc_promcode:Issue&gt;</code></pre></div>
-<ol start="4" type="1">
-<li>PROMCODE server WebUI submits HTTP PUT request to PROMCODE server to update the riskCollectionX to have the riskX.</li>
+<ol start="16" type="1">
+<li>PROMCODE Server Web UI submits HTTP PUT request to PROMCODE Server to update the riskCollectionX to have the riskX.</li>
 </ol>
 <p>Listing of RiskCollection resource</p>
 <div class="example"><div class="example-title"><span>Example 22</span></div><pre class="example"><code>&lt;?xml version="1.0"?&gt;
@@ -3062,27 +3084,27 @@ Status Reporting
    &lt;oslc_promcode:belongsTo&gt; http://example.com/pm/projects/100&lt;/oslc_promcode:belongsTo&gt;
    &lt;oslc_promcode:collects&gt; http://example.com/pm/risks/8000&lt;/oslc_promcode:collects&gt;
 &lt;/oslc_promcode:RiskCollection&gt;</code></pre></div>
-<ol start="5" type="1">
-<li>PROMCODE server returns the URL of riskX to PROMCODE server WebUI.</li>
-<li>PROMCODE server WebUI displays the URL of riskX.</li>
+<ol start="17" type="1">
+<li>PROMCODE Server returns the URL of riskX to PROMCODE server Web UI.</li>
+<li>PROMCODE Server Web UI displays the URL of riskX.</li>
 </ol>
 <p>Now the riskX is ready to review by Acquirer. Supplier notify the URL of riskX to Acquirer.</p>
-<ol type="1">
+<ol start="20" type="1">
 <li>Supplier sends an e-mail which contains the URL of riskX.</li>
 </ol>
 <p>Acquirer reviews the riskX and creates a new issue.</p>
-<ol type="1">
-<li>Acquirer set the URL of issueX to get the resource to PROMCODDE server WebUL.</li>
-<li>PRMCODE server WebUI submits HTTP GET request to PROMCODE server, and retrieves the issueX.</li>
-<li>PROMCODE server returns issueX resource to PROMCODE server WebUI.</li>
-<li>PROMCODE server WebUI displays the issueX.</li>
+<ol start="21" type="1">
+<li>Acquirer set the URL of issueX to get the resource to PROMCODDE Server Web UI.</li>
+<li>PROMCODE Server Web UI submits HTTP GET request to PROMCODE server, and retrieves the issueX.</li>
+<li>PROMCODE Server returns issueX resource to PROMCODE server WebUI.</li>
+<li>PROMCODE Server Web UI displays the issueX.</li>
 <li>Acquire reviews the issueX.</li>
 <li>Go to Issue Management scenario to create a new issue if necessary.</li>
 </ol>
 <p>Acquirer then closes the riskX.</p>
-<ol type="1">
-<li>Acquirer clicks the “Close” button on PROMCODE server WebUI, if the riskX is no longer needed.</li>
-<li>PROMCODE server WebUI changes the statusOfRisk property of the riskX to “Closed”, and submits HTTP PUT request to PROMCODE server.</li>
+<ol start="27" type="1">
+<li>Acquirer clicks the “Close” button on PROMCODE Server WebUI, if the riskX is no longer needed.</li>
+<li>PROMCODE Server Web UI changes the statusOfRisk property of the riskX to “Closed”, and submits HTTP PUT request to PROMCODE Server.</li>
 </ol>
 <p>Listing of Risk resource</p>
 <div class="example"><div class="example-title"><span>Example 23</span></div><pre class="example"><code>&lt;?xml version="1.0"?&gt;
@@ -3095,10 +3117,238 @@ Status Reporting
    &lt;oslc_promcode:identifiedFor&gt;http://example.com/pm/scopeitem/1010&lt;/oslc_promcode:identifiedFor&gt;
    &lt;oslc_promcode:stateOfIssue resource=” http://example.com/project/status#closed” /&gt;
 &lt;/oslc_promcode:Issue&gt;</code></pre></div>
-<ol start="3" type="1">
+<ol start="29" type="1">
 <li>PROMCODE server returns the closed riskX resource to PROMCODE server WebUI.</li>
 <li>PROMCODE server WebUI displays the closed riskX.</li>
 </ol>
+</section>
+<section rel="bibo:Chapter" resource="#summary-sequence-diagram-2" typeof="bibo:Chapter" id="summary-sequence-diagram-2" class="level4">
+<h5 id="h5_summary-sequence-diagram-2" role="heading" aria-level="4"><span class="secno">7.3.5.2 </span>Summary Sequence Diagram</h5>
+<p>The following sequence diagram summarizes Risk Management scenario:</p>
+<figure id="risk-management">
+<img src="img/risk-management.png">
+<figcaption>Fig. <span class="figno">16</span> <span class="fig-title">
+Risk Management
+</span></figcaption>
+</figure>
+
+</section>
+</section>
+<section rel="bibo:Chapter" resource="#issue-management-1" typeof="bibo:Chapter" id="issue-management-1" class="level3">
+<h4 id="h4_issue-management-1" role="heading" aria-level="3"><span class="secno">7.3.6 </span>Issue Management</h4>
+<p>This scenario illustrates how OSLC PROMCODE 1.0 may be used in the process of issue management.</p>
+</section>
+<section rel="bibo:Chapter" resource="#scenario-3" typeof="bibo:Chapter" id="scenario-3" class="level3">
+<h4 id="h4_scenario-3" role="heading" aria-level="3"><span class="secno">7.3.7 </span>Scenario</h4>
+<p>First, Acquirer registers an IssueCollection resource that is a placeholder of issues.</p>
+<ol type="1">
+<li>Acquirer clicks the "Create an IssueCollection" button on PROMCODE Server Web UI.</li>
+<li>PROMCODE Server Web UI creates a new IssueCollection resource, issueCollectionX.</li>
+<li>PROMCODE Server Web UI extracts IssueCollection Container from the projX resource, and submits HTTP POST request that includes issueCollectionX resource to the IssueCollection Container.</li>
+</ol>
+<p>Listing of IssueCollection resource</p>
+<div class="example"><div class="example-title"><span>Example 24</span></div><pre class="example"><code>&lt;?xml version="1.0"?&gt;
+&lt;oslc_promcode:IssueCollection xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:dcterms="http://purl.org/dc/terms/" xmlns:oslc_promcode="http://open-services.net/ns/promcode#"
+   rdf:about="http://example.com/pm/issuecollections/710"&gt;
+   &lt;dcterms:identifier&gt;710&lt;/dcterms:identifier&gt;
+   &lt;dcterms:title&gt;issueCollectionX&lt;/dcterms:title&gt;
+   &lt;oslc_promcode:belongsTo&gt; http://example.com/pm/projects/100&lt;/oslc_promcode:belongsTo&gt;
+&lt;/oslc_promcode:IssueCollection&gt;</code></pre></div>
+<ol start="4" type="1">
+<li>PROMCODE Server returns the URL of issueCollectionX resource to PROMCODE Server Web UI.</li>
+<li>PROMCODE Server WebUI displays the URL of issueCollectionX.</li>
+</ol>
+<p>Acquirer notify the URL of issueCollectionX to Supplier.</p>
+<ol start="6" type="1">
+<li>Acquirer sends an e-mail which contains the URL of issueCollectionX</li>
+</ol>
+<p>Supplier already identifies possible issues during the project execution, then supplier registers an Issue for issueCollectionX.</p>
+<ol start="7" type="1">
+<li>Supplier sets the URL of issueCollectionX to PROMCODE Server Web UI.</li>
+<li>Supplier clicks the "File an Issue" button on PROMCODE Server Web UI.</li>
+<li>PROMCODE Server Web UI creates a new Issue resource, issueX.</li>
+<li>PROMCODE Server Web UI extracts ManagedItem Conatiner from the projX resource, and csubmits HTTP POST request that includes the issueX resource to the ManagedItem Container.</li>
+</ol>
+<p>Listing of Issue resource</p>
+<div class="example"><div class="example-title"><span>Example 25</span></div><pre class="example"><code>&lt;?xml version="1.0"?&gt;
+&lt;oslc_promcode:Issue xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:dcterms="http://purl.org/dc/terms/" xmlns:oslc_promcode="http://open-services.net/ns/promcode#"
+   rdf:about="http://example.com/pm/issues/7010"&gt;
+   &lt;dcterms:identifier&gt;7010&lt;/dcterms:identifier&gt;
+   &lt;dcterms:title&gt;Estimation for Make Reservation UI needs to be updated&lt;/dcterms:title&gt;
+   &lt;oslc_promcode:raisedDate&gt;2015-03-15&lt;/oslc_promcode:raisedDate&gt;
+&lt;oslc_promcode:raisedFor&gt;http://example.com/pm/scopeitem/1010&lt;/oslc_promcode:raisedFor&gt;
+   &lt;oslc_promcode:stateOfIssue resource="http://example.com/project/status#open" /&gt;
+&lt;/oslc_promcode:Issue&gt;</code></pre></div>
+<ol start="11" type="1">
+<li>PROMCODE Server Web UI submits HTTP PUT request to PROMCODE server to update the issueCollectionX to have the issueX.</li>
+</ol>
+<p>Listing of IssueCollection resource</p>
+<div class="example"><div class="example-title"><span>Example 26</span></div><pre class="example"><code>&lt;?xml version="1.0"?&gt;
+&lt;oslc_promcode:IssueCollection xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:dcterms="http://purl.org/dc/terms/" xmlns:oslc_promcode="http://open-services.net/ns/promcode#"
+   rdf:about="http://example.com/pm/issuecollections/710"&gt;
+   &lt;dcterms:identifier&gt;710&lt;/dcterms:identifier&gt;
+   &lt;dcterms:title&gt;issueCollectionX&lt;/dcterms:title&gt;
+   &lt;oslc_promcode:belongsTo&gt; http://example.com/pm/projects/100&lt;/oslc_promcode:belongsTo&gt;
+   &lt;oslc_promcode:collects&gt; http://example.com/pm/issues/7010&lt;/oslc_promcode:collects&gt;
+&lt;/oslc_promcode:IssueCollection&gt;</code></pre></div>
+<ol start="12" type="1">
+<li>PROMCODE Server returns the URL of issueX to PROMCODE Server Web UI.</li>
+<li>PROMCODE Server Web UI displays the URL of issueX.</li>
+</ol>
+<p>Now the issueX is ready to review by Acquirer. Supplier notify the URL of issueX to Acquirer.</p>
+<ol start="14" type="1">
+<li>Supplier sends an e-mail which contains the URL of issueX.</li>
+</ol>
+<p>Acquirer reviews the issueX and change plan.</p>
+<ol start="15" type="1">
+<li>Acquirer sets the URL of issueX to get the resource to PROMCODDE Server Web UI.</li>
+<li>PROMCODE Server Web UI submits HTTP GET request to PROMCODE server, and retrieves the issueX.</li>
+<li>PROMCODE Server returns issueX resource to PROMCODE Server Web UI.</li>
+<li>PROMCODE Server Web UI displays the issueX.</li>
+<li>Acquire reviews the issueX.</li>
+<li>Go to Plan Change scenario to change plan if necessary.</li>
+</ol>
+<p>Acquirer then closes the issueX</p>
+<ol start="21" type="1">
+<li>Acquirer clicks the "Close" button on PROMCODE Server Web UI.</li>
+<li>PROMCODE Server Web UI changes the statusOfIssue property of the issueX to "Closed", and submits HTTP PUT request to PROMCODE Server.</li>
+</ol>
+<p>Listing of Issue resource</p>
+<div class="example"><div class="example-title"><span>Example 27</span></div><pre class="example"><code>&lt;?xml version="1.0"?&gt;
+&lt;oslc_promcode:Issue xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:dcterms="http://purl.org/dc/terms/" xmlns:oslc_promcode="http://open-services.net/ns/promcode#"
+   rdf:about="http://example.com/pm/issues/7010"&gt;
+   &lt;dcterms:identifier&gt;7010&lt;/dcterms:identifier&gt;
+   &lt;dcterms:title&gt;Estimation for Make Reservation UI needs to be updated&lt;/dcterms:title&gt;
+   &lt;oslc_promcode:raisedDate&gt;2015-03-15&lt;/oslc_promcode:raisedDate&gt;
+&lt;oslc_promcode:raisedFor&gt;http://example.com/pm/scopeitem/1010&lt;/oslc_promcode:raisedFor&gt;
+   &lt;oslc_promcode:stateOfIssue resource="http://example.com/project/status#closed" /&gt;
+&lt;/oslc_promcode:Issue&gt;</code></pre></div>
+<ol start="23" type="1">
+<li>PROMCODE Server returns the closed issueX resource to PROMCODE Server Web UI.</li>
+<li>PROMCODE Server Web UI displays the closed issueX.</li>
+</ol>
+<section rel="bibo:Chapter" resource="#summary-sequence-diagram-3" typeof="bibo:Chapter" id="summary-sequence-diagram-3" class="level4">
+<h5 id="h5_summary-sequence-diagram-3" role="heading" aria-level="4"><span class="secno">7.3.7.1 </span>Summary Sequence Diagram</h5>
+<p>The following sequence diagram summarizes Issue Management scenario:</p>
+<figure id="issue-management">
+<img src="img/issue-management.png">
+<figcaption>Fig. <span class="figno">17</span> <span class="fig-title">
+Issue Management
+</span></figcaption>
+</figure>
+
+
+</section>
+</section>
+<section rel="bibo:Chapter" resource="#plan-change-1" typeof="bibo:Chapter" id="plan-change-1" class="level3">
+<h4 id="h4_plan-change-1" role="heading" aria-level="3"><span class="secno">7.3.8 </span>Plan Change</h4>
+<p>This scenario illustrates how OSLC PROMCODE 1.0 may be used in the process of Plan Change scenario described in Appendix A.3.2.5</p>
+<section rel="bibo:Chapter" resource="#scenario-4" typeof="bibo:Chapter" id="scenario-4" class="level4">
+<h5 id="h5_scenario-4" role="heading" aria-level="4"><span class="secno">7.3.8.1 </span>Scenario</h5>
+<p>First, Acquirer gets the plan planX and ScopeItem, WorkItem and Artifact resources that are associated with planX.</p>
+<ol type="1">
+<li>Acquirer inputs the planX URL to Excel Client.</li>
+<li>Excel Client submits HTTP GET request to the PROMCODE server and retrieves the planX resource and associated projX resource.</li>
+<li>Excel Client parses the planX resource and lists associated resources, such as ScopeItem, WorkItem and Artifact resources.</li>
+<li>Excel Client then submits HTTP GET request to the PROMCODE server and retrieve the ScopeItem, WorkItem, Artifact, Measure, Measurement and Target resources.</li>
+<li>Excel Client parses the resources and converts them to human readable format to display the resources.</li>
+</ol>
+<p>Next, Acquirer updates the ScopeItem, WorkItem, Artifact, Measure and Target resources for the changes of plan.</p>
+<ol start="6" type="1">
+<li>Acquirer updates the resources on Excel Client</li>
+</ol>
+<p>Next, Acquirer publishes the plan to the PROMCODE server.</p>
+<ol start="7" type="1">
+<li>Acquirer click the button "Update Plan" on the Excel Client.</li>
+<li>Exel Client submits HTTP PUT request to the PROMCODE server and updates ScopeItem resources in planX.</li>
+</ol>
+<p>Listing of ScopeItem resource</p>
+<div class="example"><div class="example-title"><span>Example 28</span></div><pre class="example"><code>&lt;?xml version="1.0"?&gt;
+&lt;oslc_promcode:ScopeItem xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:dcterms="http://purl.org/dc/terms/" xmlns:oslc_promcode="http://open-services.net/ns/promcode#"
+   rdf:about="http://example.com/pm/scopeitems/1010"&gt;
+   &lt;dcterms:identifier&gt;1010&lt;/dcterms:identifier&gt;
+   &lt;dcterms:title&gt;Reservation System&lt;/dcterms:title&gt;
+   &lt;oslc_promcode:plannedSize&gt;25&lt;/oslc_promcode:plannedSize&gt;
+   &lt;oslc_promcode:actualSize&gt;25&lt;/oslc_promcode:actualSize&gt;
+&lt;/oslc_promcode:ScopeItem&gt;</code></pre></div>
+<ol start="9" type="1">
+<li>Excel Client creates a new Measure resource.</li>
+<li>Excel Client extracts ManagedItem Container from the projX resource, and submits HTTP POST request that includes the Measure resource to the ManagedItem Container.</li>
+</ol>
+<p>Listing of Measure resource for code size</p>
+<div class="example"><div class="example-title"><span>Example 29</span></div><pre class="example"><code>&lt;?xml version="1.0"?&gt;
+&lt;oslc_promcode:Measure xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:dcterms="http://purl.org/dc/terms/" xmlns:oslc_promcode="http://open-services.net/ns/promcode#"
+   rdf:about="http://example.com/pm/measures/6102"&gt;
+   &lt;dcterms:title&gt;Code size (kloc)&lt;/dcterms:title&gt;
+   &lt;oslc_promcode:value &gt;15&lt;/oslc_promcode:value&gt;
+   &lt;oslc_promcode:metricOfMeasure resource="http://open-services.net/ns/ems/metric#Sloc" /&gt;
+   &lt;oslc_promcode:unitOfMeasure resource="http://open-services.net/ns/ems/unit#Loc" /&gt;
+&lt;/oslc_promcode:Measure&gt;</code></pre></div>
+<ol start="11" type="1">
+<li>Excel Client submit HTTP PUT request to the PROMCODE server to update Target resource.</li>
+</ol>
+<p>Listing of Target resource</p>
+<div class="example"><div class="example-title"><span>Example 30</span></div><pre class="example"><code>&lt;?xml version="1.0"?&gt;
+&lt;oslc_promcode:Target xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:dcterms="http://purl.org/dc/terms/" xmlns:oslc_promcode="http://open-services.net/ns/promcode#"
+   rdf:about="http://example.com/pm/targets/4000"&gt;
+   &lt;oslc_promcode:definedFor&gt;http://example.com/pm/artifacts/2010&lt;/oslc_promcode:definedFor&gt;
+   &lt;oslc_promcode:determins&gt;http://example.com/pm/measures/6102&lt;/oslc_promcode:determins&gt;
+   &lt;oslc_promcode:determins&gt;http://example.com/pm/measures/6200&lt;/oslc_promcode:determins&gt;
+&lt;/oslc_promcode:Target&gt;</code></pre></div>
+<ol start="12" type="1">
+<li>Excel Client creates a new Plan resource, planX-2.</li>
+<li>Excel Client extracts Plan Conatiner from the projX resource, and submits HTTP POST request that includes the planX-2 resource to the Plan Container.</li>
+</ol>
+<p>Listing of updated Plan resource</p>
+<div class="example"><div class="example-title"><span>Example 31</span></div><pre class="example"><code>&lt;?xml version="1.0"?&gt;
+&lt;oslc_promcode:Plan xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:dcterms="http://purl.org/dc/terms/" xmlns:oslc_promcode="http://open-services.net/ns/promcode#"
+   rdf:about="http://example.com/pm/plans/201"&gt;
+   &lt;dcterms:identifier&gt;201&lt;/dcterms:identifier&gt;
+   &lt;dcterms:title&gt;planX-2&lt;/dcterms:title&gt;
+   &lt;oslc_promcode:belongsTo&gt;http://example.com/pm/projects/100&lt;/oslc_promcode:belongsTo &gt;
+   &lt;oslc_promcode:collects&gt;http://example.com/pm/scopeitems/1010&lt;/oslc_promcode:collects &gt;
+&lt;/oslc_promcode:Plan&gt;</code></pre></div>
+<ol start="14" type="1">
+<li>PROMCODE Server returns the URL of planX-2.</li>
+<li>Excel Client displays the URL of planX-2 so that Acquirer can get the URL.</li>
+</ol>
+<p>Now the Plan resource planX-2 is created and it’s ready to review by Supplier. Acquirer notifies the URL of planX-2 to Supplier.</p>
+<ol start="16" type="1">
+<li>Acquirer sends an e-mail which contains the URL of planX-2.</li>
+</ol>
+<p>Upon the notification, Supplier starts review of the change of the plan.</p>
+<ol start="17" type="1">
+<li>Supplier gets the URL of planX-2 from the e-mail, then sets it to the Excel Client.</li>
+<li>Excel Client submits HTTP GET request to the PROMCODE Server and retrieves the planX-2 resource.</li>
+<li>Excel Client parses the planX-2 resources and lists associated resources, such as ScopeItem, WorkItem and Artifact resources.</li>
+<li>Excel Client then submits HTTP GET request to the PROMCODE Server and retrieves the ScopeItem, WorkItem and Artifact resources.</li>
+<li>Excel Client parses the resources and converts them to human readable format. Excel Client displays the resources.</li>
+<li>Supplier reviews the resources.</li>
+<li>Supplier notifies the result of review to Acquirer.</li>
+</ol>
+<p>If necessary, Acquirer update the plan again by go through the scenario again.</p>
+</section>
+<section rel="bibo:Chapter" resource="#summary-sequence-diagram-4" typeof="bibo:Chapter" id="summary-sequence-diagram-4" class="level4">
+<h5 id="h5_summary-sequence-diagram-4" role="heading" aria-level="4"><span class="secno">7.3.8.2 </span>Summary Sequence Diagram</h5>
+<p>The following sequence diagram summarizes Plan Change scenario:</p>
+<figure id="plan-change">
+<img src="img/plan-change.png">
+<figcaption>Fig. <span class="figno">18</span> <span class="fig-title">
+Plan Change
+</span></figcaption>
+</figure>
+
+
+
+
 </section>
 </section>
 </section>
