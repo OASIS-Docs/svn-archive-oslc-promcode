@@ -171,7 +171,7 @@ aside.example div.example div.example-title {
   
     <h2 property="bibo:subtitle" id="subtitle">OASIS Working Draft</h2>
   
-  <h2 id="x11-may-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-05-11T00:42:50.000Z"><time class="dt-published" datetime="2015-05-11">11 May 2015</time></h2>
+  <h2 id="x11-may-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-05-11T01:16:48.000Z"><time class="dt-published" datetime="2015-05-11">11 May 2015</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -1462,11 +1462,11 @@ Example of Project Model for Quality Management
 
 <tr>
   <td><code>oslc_promcode:belongsTo</code></td>
-  <td>Zero-or-one</td>
+  <td>Exactly-one</td>
   <td>unspecified</td>
   <td>AnyResource</td>
   <td>Project</td>
-  <td>belongsTo is a relation between ManagedItemCollections and a project. A project has several snapshots until completion. Sometimes a supplier or an acquirer operates several projects in parallel. The supplier or the acquirer identifies which snapshot should belong to a project. This relation may be omitted when the project is obvious between a supplier and an acquirer. </td>
+  <td>belongsTo is a relation between ManagedItemCollections and a project. A project has several snapshots until completion. Sometimes a supplier or an acquirer operates several projects in parallel. The supplier or the acquirer identifies which snapshot should belong to a project. </td>
 </tr>
 
 <tr>
@@ -2581,8 +2581,7 @@ ManagedItemCollection collects any combination of subclass such as a scope item,
 <p>belongsTo is a relation between ManagedItemCollections and a project. 
 A project has several snapshots until completion. 
 Sometimes a supplier or an acquirer operates several projects in parallel. 
-The supplier or the acquirer identifies which snapshot should belong to a project. 
-This relation may be omitted when the project is obvious between a supplier and an acquirer.</p>
+The supplier or the acquirer identifies which snapshot should belong to a project. </p>
 
 </section>
 

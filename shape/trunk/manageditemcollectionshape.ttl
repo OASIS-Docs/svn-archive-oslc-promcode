@@ -38,12 +38,12 @@
     oslc:occurs oslc:Zero-or-one .
 <ManagedItemCollection#belongsTo> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:belongsTo ;
-    dcterms:description "belongsTo is a relation between ManagedItemCollections and a project. A project has several snapshots until completion. Sometimes a supplier or an acquirer operates several projects in parallel. The supplier or the acquirer identifies which snapshot should belong to a project. This relation may be omitted when the project is obvious between a supplier and an acquirer. " ;
+    dcterms:description "belongsTo is a relation between ManagedItemCollections and a project. A project has several snapshots until completion. Sometimes a supplier or an acquirer operates several projects in parallel. The supplier or the acquirer identifies which snapshot should belong to a project. " ;
     oslc:name "belongsTo" ;
     oslc:valueType oslc:AnyResource ;
     oslc:range oslc_promcode:Project ;
     oslc:valueShape <Project> ;
-    oslc:occurs oslc:Zero-or-one .
+    oslc:occurs oslc:Exactly-one .
 <ManagedItemCollection#collects> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:collects;
     dcterms:description "collects is a relation between a ManagedItemCollection and ManagedItems. ManagedItemCollection only collects any combination of subclass such as a scope item, work item, artifact or issue." ;

@@ -199,8 +199,7 @@ Its value is a date-time.""" ;
 	rdfs:comment """belongsTo is a relation between ManagedItemCollections and a project. 
 A project has several snapshots until completion. 
 Sometimes a supplier or an acquirer operates several projects in parallel. 
-The supplier or the acquirer identifies which snapshot should belong to a project. 
-This relation may be omitted when the project is obvious between a supplier and an acquirer.""" ;
+The supplier or the acquirer identifies which snapshot should belong to a project. """ ;
 	rdfs:domain :ManagedItemCollection ;
 	rdfs:range :Project .
 	
