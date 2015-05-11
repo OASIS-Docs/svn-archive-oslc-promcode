@@ -3,7 +3,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix oslc: <http://open-services.net/ns/core#> .
 @prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
-@prefix oslc-promcode: <http://open-services.net/ns/promcode#> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 @prefix shapebase: <http://open-services.net/ns/promcode/shapes/1.0/> .
 @prefix ems: <http://open-services.net/ns/ems#> .
 
@@ -11,24 +11,24 @@
 
 <> a oslc:ResourceShape ;
     dcterms:title "Shape resource of a Target"^^rdf:XMLLiteral ;
-    oslc:describes oslc-promcode:Target ;
+    oslc:describes oslc_promcode:Target ;
     oslc:property
         <#definedFor> ,
         <#determines>
     .
     
 <#definedFor> a oslc:Property ;
-    oslc:propertyDefinition oslc-promcode:definedFor ;
+    oslc:propertyDefinition oslc_promcode:definedFor ;
     dcterms:description "definedFor is a relation between a Target and an Artifact. Before project execution, an acquirer and a supplier define a criterion for an artifact. The criterion may relate quality assurance. The supplier makes effort to achieve the criteria until project completion. Some artifact may define no criterion." ;
     oslc:name "definedFor" ;
     oslc:occurs oslc:Exactly-one ;
     oslc:valueType oslc:Resource ;
-    oslc:range oslc-promcode:Artifact ;    
+    oslc:range oslc_promcode:Artifact ;    
     oslc:valueShape shapebase:Artifact
     .
     
 <#determines> a oslc:Property ;
-    oslc:propertyDefinition oslc-promcode:determines;
+    oslc:propertyDefinition oslc_promcode:determines;
     dcterms:description "determines is a relation between a Target and Measures. Before project execution, an acquirer and a supplier determine which type of measure should be used. Once selected, the measures are traced until project completion." ;
     oslc:name "determines";
     oslc:occurs oslc:Zero-or-many;

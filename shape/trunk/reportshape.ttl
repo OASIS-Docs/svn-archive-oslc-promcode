@@ -3,7 +3,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix oslc: <http://open-services.net/ns/core#> .
 @prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
-@prefix oslc-promcode: <http://open-services.net/ns/promcode#> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 @prefix shapebase: <http://open-services.net/ns/promcode/shapes/1.0/shape/> .
 
 @base <http://open-services.net/ns/promcode/shapes/1.0/Report>.
@@ -11,16 +11,16 @@
     <> a oslc:ResourceShape ;
         dcterms:title "Shape resource of a Report"^^rdf:XMLLiteral ;
 	dcterms:description "Shape resource of a Report uses ext:extendsShape to ManagedItemCollection." ;
-        oslc:describes oslc-promcode:Report ;
+        oslc:describes oslc_promcode:Report ;
         ext:extendsShape shapebase:ManagedItemCollection;
 	oslc:property <#correspondsTo>
         .
     <#correspondsTo> a oslc:Property ;
-        oslc:propertyDefinition oslc-promcode:correspondsTo ;
+        oslc:propertyDefinition oslc_promcode:correspondsTo ;
 	dcterms:description "correspondsTo is a relation between a Plan and Reports. Report is submitted to the corresponding plan. If plan is changed, the report is submitted to the new plan." ;
         oslc:name "correspondsTo" ;
         oslc:occurs oslc:Exactly-one ;
         oslc:valueType oslc:AnyResource ;
-        oslc:range oslc-promcode:Plan ;
+        oslc:range oslc_promcode:Plan ;
         oslc:valueShape shapebase:Plan
         .

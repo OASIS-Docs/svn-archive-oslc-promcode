@@ -10,7 +10,7 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-@prefix : <http://docs.oasis-open.org/oslc-promcode/ns/core#> .
+@prefix : <http://docs.oasis-open.org/oslc_promcode/ns/core#> .
 
 # prefixes for terms used in the vocabulary
 
@@ -36,8 +36,8 @@ and other related project management concepts that arise in contracted delivery 
 In contracted delivery, an acquirer specifies work to be performed by a supplier.
 This is a DRAFT vocabulary. It is under review by the OASIS OSLC PROMCODE Technical Committee.""" ;
 	rdfs:label "OSLC PROMCODE" ;
-	rdfs:seeAlso <https://www.oasis-open.org/apps/org/workgroup/oslc-promcode/> ;
-	dcterms:source <https://www.oasis-open.org/apps/org/workgroup/oslc-promcode/> ;
+	rdfs:seeAlso <https://www.oasis-open.org/apps/org/workgroup/oslc_promcode/> ;
+	dcterms:source <https://www.oasis-open.org/apps/org/workgroup/oslc_promcode/> ;
 	dcterms:license <https://www.oasis-open.org/policies-guidelines/ipr> ;
 	dcterms:dateCopyrighted "2014" .
 	

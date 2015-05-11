@@ -5,16 +5,16 @@
 ### Conventions
 In this section, Resource Shape is represented in RDF+Turtle format. The following common URI prefixes are used throughout this section.
 
-    $ ManagedItem.ttl
+~~~~~{.example}
     @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
     @prefix dcterms: <http://purl.org/dc/terms/> .
     @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
     @prefix oslc: <http://open-services.net/ns/core#> .
     @prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
-    @prefix promcode: <http://open-services.net/ns/promcode#> .
+    @prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
     @prefix shapebase <http://open-services.net/ns/promcode/shapes/1.0/> .
     @prefix ems: <http://open-services.net/ns/ems#> .
-
+~~~~~
 
 
 ### Artifact

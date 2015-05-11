@@ -3,7 +3,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix oslc: <http://open-services.net/ns/core#> .
 @prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
-@prefix oslc-promcode: <http://open-services.net/ns/promcode#> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 @prefix shapebase: <http://open-services.net/ns/promcode/shapes/1.0/> .
 
 @base <http://open-services.net/ns/promcode/shapes/1.0/RiskCollection>.
@@ -11,16 +11,16 @@
     <> a oslc:ResourceShape ;
         dcterms:title "Shape resource of an RiskCollection."^^rdf:XMLLiteral ;
 	dcterms:description "Shape resource of RiskCollection uses ext:extendsShape to ManagedItemCollection and only collects promcode#Risk." ;
-        oslc:describes oslc-promcode:RiskCollection ;
+        oslc:describes oslc_promcode:RiskCollection ;
         ext:extendsShape shapebase:ManagedItemCollection;
 	oslc:property <#collects>
         .
     <#collects> a oslc:Property ;
-        oslc:propertyDefinition oslc-promcode:collects ;
+        oslc:propertyDefinition oslc_promcode:collects ;
 	dcterms:description "collects is a relation between RiskCollection and Risk. Risks are usually managed differently to other ManagedItems." ;
         oslc:name "collects" ;
         oslc:occurs oslc:Zero-or-many ;
         oslc:valueType oslc:AnyResource ;
-        oslc:range oslc-promcode:Risk ;
+        oslc:range oslc_promcode:Risk ;
         oslc:valueShape shapebase:Risk
         .

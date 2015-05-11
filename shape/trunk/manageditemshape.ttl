@@ -3,14 +3,14 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix oslc: <http://open-services.net/ns/core#> .
 @prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
-@prefix oslc-promcode: <http://open-services.net/ns/promcode#> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 
 @base <http://open-services.net/ns/promcode/shapes/1.0/shape/ManagedItem>.
 
 <> a oslc:ResourceShape ;
   dcterms:title "Shape resource of a ManagedItem."^^rdf:XMLLiteral ;
   dcterms:description "Shape resource of a ManagedItem is a foundamental resource for ext:extendsShape by Artifact, ScopeItem and WorkItem." ;
-  oslc:describes oslc-promcode:ManagedItem ;
+  oslc:describes oslc_promcode:ManagedItem ;
   oslc:property
     <#dcterms-identifier> ,
     <#dcterms-title> ,

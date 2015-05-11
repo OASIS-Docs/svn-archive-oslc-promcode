@@ -3,30 +3,30 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix oslc: <http://open-services.net/ns/core#> .
 @prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
-@prefix oslc-promcode: <http://open-services.net/ns/promcode#> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 @prefix shapebase: <http://open-services.net/ns/promcode/shapes/1.0/> .
 @base <http://open-services.net/ns/promcode/shapes/1.0/Risk>.
 
 <> a oslc:ResourceShape ;
     dcterms:title "Shape resource of a Risk."^^rdf:XMLLiteral ;
     dcterms:description "Shape resource of a Risk uses ext:extendsShape to ManagedItem." ;
-    oslc:describes oslc-promcode:Risk ;
+    oslc:describes oslc_promcode:Risk ;
     ext:extendsShape shapebase:ManagedItem ;
     oslc:property  <#identifiedBy>, <#identifiedDate>, <#stateOfRisk>
     .
 
 <#identifiedBy> a oslc:Property ;
-    oslc:propertyDefinition oslc-promcode:identifiedBy;
+    oslc:propertyDefinition oslc_promcode:identifiedBy;
     dcterms:description "identifiedBy is a relation between risks and managed items. A risk may be identified by one or more managed items. Note that the property is closely related to dcterms:relation and should be regarded as a subproperty of it." ;
     oslc:name "identifiedBy" ;
     oslc:occurs oslc:Zero-or-many ;
     oslc:valueType oslc:Resource ;
     oslc:valueShape shapebase:ManagedItem ;
-    oslc:range oslc-promcode:ManagedItem ;
+    oslc:range oslc_promcode:ManagedItem ;
     .
 
 <#identifiedDate> a oslc:Property ;
-    oslc:propertyDefinition oslc-promcode:identifiedDate;
+    oslc:propertyDefinition oslc_promcode:identifiedDate;
     dcterms:description "identifiedDate is a property which describes the date of the risk identified on." ;
     oslc:name "identifiedDate";
     oslc:occurs oslc:Zero-or-one;
@@ -34,7 +34,7 @@
     .
 
 <#stateOfRisk> a oslc:Property ;
-    oslc:propertyDefinition oslc-promcode:stateOfRisk;
+    oslc:propertyDefinition oslc_promcode:stateOfRisk;
     dcterms:description "stateOfRisk is a relation between Risk and State. The State resource defines set of values which represent state of risk." ;
     oslc:name "stateOfRisk";
     oslc:occurs oslc:exactly-one;
