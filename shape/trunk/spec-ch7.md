@@ -20,11 +20,18 @@ PROMCODE Server
 PROMCODE Server Web UI
 : Web user interface of PROMCODE Server. It provides user interfaces for the following operations:
 
--   Create a project
--   Create a plan for a project
+-   Create Project and Plan
 -   List projects
 -   List plans for a project
 -   List reports for a project
+-   Pulish Report
+-   Create Risk Collection
+-   File Risk
+-   Close Risk
+-   Create Issue Collection
+-   File Risk
+-   Close Risk
+-   Update Plan
 
 Excel Adapter
 : A tool which accept Excel files as input from user through its web user interface.
@@ -83,28 +90,32 @@ The first step of starting project is to create a project resource and a
 plan resource in PROMCODE server through PROMCODE Server Web UI.
 
 1.  Acquirer inputs the following information in the PROMCDE Server Web
-    UI and clicks the button "Create a project with a plan".
+    UI and clicks the button "Create Project with Plan".
 
-    -   project name : “projX”
+    -   project name : "projX"
 
-    -   plan name : “planX”
+    -   plan name : "planX"
 
-    -   metric and unit of size of ScopeItem: “Person Month”
+    -   metric and unit of size of ScopeItem: "Person Month"
 
 2.  PROMCODE Server Web UI submits HTTP GET request to the PROMCODE Sever and retrieves the Project Container resource,
     which is the top-level resource of the PROMCODE resource model.
 
-3.  PROMCODE Server Web UI submits HTTP POST request that includes the project name to the Project Container.
+3.  PROMCODE Server Web UI creates a new Project resource, projX, from the information which is set at step1.
 
-4.  PROMCODE Server creates a new Project resource and returns the URL to the PROMCODE Server Web UI.
+4.  PROMCODE Server Web UI submits HTTP POST request that includes the projX resource to the Project Container.
 
-5.  PROMCODE Server Web UI submits HTTP GET request to the PROMCODE Server and retrieves the projX resource, and
+5.  PROMCODE Server creates the projX resource and returns the URL to the PROMCODE Server Web UI.
+
+6.  PROMCODE Server Web UI submits HTTP GET request to the PROMCODE Server and retrieves the projX resource, and
     extracts the ManagedItem Container.
 
-6.  PROMCODE Server Web UI submits HTTP POST request that includes the plan name and metric and unit of size of ScopeItem
+7.  PROMCODE Server Web UI creates a new Plan resource, planX, from the information which is set at step1.
+
+8.  PROMCODE Server Web UI submits HTTP POST request that the planX resource
     to the ManagedItem Container.
 
-7.  PROMCODE Server creates a new Plan resource,
+9.  PROMCODE Server creates the planX resource,
     and returns the URL to Acquirer through its Web UI.
 
 Listing of Project resource
@@ -136,7 +147,7 @@ Listing of Plan resource
 
 The next step is to fill scope items for the plan.
 
-8.  Acquirer creates <a href="#fig-data-xls">an Excel file</a> which contains all scope
+10.  Acquirer creates <a href="#fig-data-xls">an Excel file</a> which contains all scope
     items for projX.
 
 <figure id="fig-data-xls">
@@ -144,7 +155,7 @@ The next step is to fill scope items for the plan.
 <figcaption>`data.xls`</figcaption>
 </figure>
 
-9.  Acquirer creates <a href="#fig-mapping-xls">another Excel file</a> which defines
+11.  Acquirer creates <a href="#fig-mapping-xls">another Excel file</a> which defines
     mapping from Excel cells in data.xls file to PROMCODE resources and
     properties.
 
@@ -153,26 +164,26 @@ The next step is to fill scope items for the plan.
 <figcaption>`mapping.xls`</figcaption>
 </figure>
 
-10.  Acquirer sends the planX URL and two Excel files to Excel Adapter
+12.  Acquirer sends the planX URL and two Excel files to Excel Adapter
 through its Web UI. 
 
-11.  Excel Adapter submits HTTP GET request to the PROMCODE Server and retrieves the planX resource and 
+13.  Excel Adapter submits HTTP GET request to the PROMCODE Server and retrieves the planX resource and 
     the associated projX resource. Excel Adapter then extracts the MangedItem Container.
 
-12.  Excel Adapter parses the `data.xml` using mapping information defined in
+14.  Excel Adapter parses the `data.xml` using mapping information defined in
 `mapping.xls`, creates PROMCODE ScopeItem, WorkItem, Artifact, Target,
 Measure resources.
 
-13.  Excel Adapter submits HTTP POST request that includes ScoleItem, WorkItem and Artifact resources,
+15.  Excel Adapter submits HTTP POST request that includes ScopeItem, WorkItem and Artifact resources,
     to the ManagedItem Container.
 
-14.  PROMCODE Server creates new ScopeItem, WorkItem and Artifact resources, and returns the URLs to
+16.  PROMCODE Server creates new ScopeItem, WorkItem and Artifact resources, and returns the URLs to
     Excel Adapter.
 
-15.  Excel Adapter submits HTTP GET request to the PROMCODE Server, and retrieves the Artifact resources,
+17.  Excel Adapter submits HTTP GET request to the PROMCODE Server, and retrieves the Artifact resources,
     with which the Target and Measure resources are associated.
 
-16.  Excel Adapter extracts Target Container and Measure Container for each Artifact resource, and submits
+18.  Excel Adapter extracts Target Container and Measure Container for each Artifact resource, and submits
     HTTP POST request that includes Target and Measure resources to the Target Container and Measure Container
     respectively.
 
@@ -271,7 +282,7 @@ Listing of updated Plan resource
 </ oslc_promcode:Plan>
 ~~~~~
 
-17.  Excel Adapter’s Web UI displays list of SopeItem resources.
+19.  Excel Adapter’s Web UI displays list of SopeItem resources.
 
 Acquirer sends an e-mail to Supplier to notify URL of planX and ask
 supplier to review it.
@@ -279,11 +290,11 @@ supplier to review it.
 When Supplier receives the notification from Acquirer, Supplier reviews
 the planX using Excel Client.
 
-18.  Supplier sets planX URL to Excel Client.
+20.  Supplier sets planX URL to Excel Client.
 
-19.  Excel Client submits HTTP GET request to the PROMCODE server and retrieves Scope Item resources for planX from PROMCODE server and display the Scope Item resources on Excel sheet.
+21.  Excel Client submits HTTP GET request to the PROMCODE server and retrieves Scope Item resources for planX from PROMCODE server and display the Scope Item resources on Excel sheet.
 
-20.  Supplier reviews the scope items on the Excel.
+22.  Supplier reviews the scope items on the Excel.
 
 #### Summary Sequence Diagram
 
@@ -324,7 +335,7 @@ Next, Supplier updates and createsthe ScopeItem, WorkItem, Artifact, Measure and
 
 Next, Supplier publishes the report reportX to the PROMCODE server.
 
-8. Supplier click the button “publish report” on the Excel Client.
+8. Supplier click the button "Publish Report" on the Excel Client.
 
 9. Excel Client creates Measure and Measurement resources based on the update by Supplier.
 
@@ -392,7 +403,7 @@ Listing of WorkItem resource
 </oslc_promcode:WorkItem >
 ~~~~~
 
-12. Excel Client creates a new Report resource.
+12. Excel Client creates a new Report resource, reportX.
 
 13. Excel Client extracts Report Container from the projX resource, and submits HTTP POST request that
     includes the Report resource to the Report Container.
@@ -452,7 +463,7 @@ This use case is just interaction between persons. As the results, the scenario 
 
 ### Risk Management
 
-This scenario illustrates how OSLC PROMCODE 1.0 may be used in the process of issue management.
+This scenario illustrates how OSLC PROMCODE 1.0 may be used in the process of risk management.
 
 #### Scenario
 
@@ -470,7 +481,7 @@ First Acquirer evaluates the reportX and finds possible risks.
 
 Next, Acquirer registers a RiskCollection resource that is a placeholder of risks.
 
-6. Acquirer clicks the “Create a RiskCollection” button on PROMCODE Server WebUI.
+6. Acquirer clicks the "Create RiskCollection" button on PROMCODE Server Web UI.
 
 7. PROMCODE Server Web UI extracts RiskCollection Container from the projX resource.
 
@@ -490,9 +501,9 @@ Listing of RiskCollection resource
 </oslc_promcode:RiskCollection>
 ~~~~~
 
-9. PROMCODE server returns the URL of riskCollectionX resource to PROMCODE Server Web UI.
+9. PROMCODE Server returns the URL of riskCollectionX resource to PROMCODE Server Web UI.
 
-10. PROMCODE server WebUI displays the URL of riskCollectionX.
+10. PROMCODE Server Web UI displays the URL of riskCollectionX.
 
 Acquirer notify the URL of riskCollectionX to Supplier, and ask to file possible risks.
 
@@ -502,7 +513,7 @@ Supplier already identifies possible risks during project execution, then suppli
 
 12. Supplier sets the URL of riskCollectionX to PROMCODE Server Web UI.
 
-13. Supplier click the “File a Risk” button on PROMCODE Server Web UI.
+13. Supplier click the "File Risk" button on PROMCODE Server Web UI.
 
 14. PROMCODE Server Web UI creates a new Risk resource, riskX.
 
@@ -513,15 +524,15 @@ Listing of Risk resource
 
 ~~~~~{.example}
 <?xml version="1.0"?>
-<oslc_promcode:Issue xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+<oslc_promcode:Risk xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
    xmlns:dcterms="http://purl.org/dc/terms/" xmlns:oslc_promcode="http://open-services.net/ns/promcode#"
    rdf:about="http://example.com/pm/risks/8000">
    <dcterms:identifier>8000</dcterms:identifier>
    <dcterms:title>Work load for Make Reservation UI may exceed estimation</dcterms:title>
    <oslc_promcode:raisedDate>2015-03-15</oslc_promcode:raisedDate>
    <oslc_promcode:identifiedFor>http://example.com/pm/scopeitem/1010</oslc_promcode:identifiedFor>
-   <oslc_promcode:stateOfIssue resource=” http://example.com/project/status#open” />
-</oslc_promcode:Issue>
+   <oslc_promcode:stateOfRisk resource=” http://example.com/project/status#open” />
+</oslc_promcode:Risk>
 ~~~~~
 
 16. PROMCODE Server Web UI submits HTTP PUT request to PROMCODE Server to update the riskCollectionX to have the riskX.
@@ -554,7 +565,7 @@ Acquirer reviews the riskX and creates a new issue.
 
 22. PROMCODE Server Web UI submits HTTP GET request to PROMCODE server, and retrieves the issueX.
 
-23. PROMCODE Server returns issueX resource to PROMCODE server WebUI.
+23. PROMCODE Server returns issueX resource to PROMCODE Server Web UI.
 
 24. PROMCODE Server Web UI displays the issueX.
 
@@ -564,28 +575,28 @@ Acquirer reviews the riskX and creates a new issue.
 
 Acquirer then closes the riskX.
 
-27. Acquirer clicks the “Close” button on PROMCODE Server WebUI, if the riskX is no longer needed.
+27. Acquirer clicks the "Close Risk" button on PROMCODE Server Web UI, if the riskX is no longer needed.
 
-28. PROMCODE Server Web UI changes the statusOfRisk property of the riskX to “Closed”, and submits HTTP PUT request to PROMCODE Server.
+28. PROMCODE Server Web UI changes the statusOfRisk property of the riskX to "Closed", and submits HTTP PUT request to PROMCODE Server.
 
 Listing of Risk resource
 
 ~~~~~{.example}
 <?xml version="1.0"?>
-<oslc_promcode:Issue xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+<oslc_promcode:Risk xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
    xmlns:dcterms="http://purl.org/dc/terms/" xmlns:oslc_promcode="http://open-services.net/ns/promcode#"
    rdf:about="http://example.com/pm/risks/8000">
    <dcterms:identifier>8000</dcterms:identifier>
    <dcterms:title>Work load for Make Reservation may exceed estimation</dcterms:title>
    <oslc_promcode:raisedDate>2015-03-31</oslc_promcode:raisedDate>
    <oslc_promcode:identifiedFor>http://example.com/pm/scopeitem/1010</oslc_promcode:identifiedFor>
-   <oslc_promcode:stateOfIssue resource=” http://example.com/project/status#closed” />
-</oslc_promcode:Issue>
+   <oslc_promcode:stateOfRisk resource=” http://example.com/project/status#closed” />
+</oslc_promcode:Risk>
 ~~~~~
 
-29. PROMCODE server returns the closed riskX resource to PROMCODE server WebUI.
+29. PROMCODE server returns the closed riskX resource to PROMCODE Server Web UI.
 
-30. PROMCODE server WebUI displays the closed riskX.
+30. PROMCODE Server Web UI displays the closed riskX.
 
 #### Summary Sequence Diagram
 
@@ -604,7 +615,7 @@ This scenario illustrates how OSLC PROMCODE 1.0 may be used in the process of is
 
 First, Acquirer registers an IssueCollection resource that is a placeholder of issues.
 
-1.  Acquirer clicks the "Create an IssueCollection" button on PROMCODE Server Web UI.
+1.  Acquirer clicks the "Create IssueCollection" button on PROMCODE Server Web UI.
 
 2.  PROMCODE Server Web UI creates a new IssueCollection resource, issueCollectionX.
 
@@ -626,7 +637,7 @@ Listing of IssueCollection resource
 
 4.  PROMCODE Server returns the URL of issueCollectionX resource to PROMCODE Server Web UI.
 
-5.  PROMCODE Server WebUI displays the URL of issueCollectionX.
+5.  PROMCODE Server Web UI displays the URL of issueCollectionX.
 
 Acquirer notify the URL of issueCollectionX to Supplier.
 
@@ -636,7 +647,7 @@ Supplier already identifies possible issues during the project execution, then s
 
 7.  Supplier sets the URL of issueCollectionX to PROMCODE Server Web UI.
 
-8.  Supplier clicks the "File an Issue" button on PROMCODE Server Web UI.
+8.  Supplier clicks the "File Issue" button on PROMCODE Server Web UI.
 
 9.  PROMCODE Server Web UI creates a new Issue resource, issueX.
 
@@ -698,7 +709,8 @@ Acquirer reviews the issueX and change plan.
 
 Acquirer then closes the issueX
 
-21.  Acquirer clicks the "Close" button on PROMCODE Server Web UI.
+21.  Acquirer clicks the "Close Issue" button on PROMCODE Server Web UI.
+
 22.  PROMCODE Server Web UI changes the statusOfIssue property of the issueX to "Closed", and submits HTTP PUT request to PROMCODE Server.
 
 Listing of Issue resource
@@ -717,6 +729,7 @@ Listing of Issue resource
 ~~~~~
 
 23.	PROMCODE Server returns the closed issueX resource to PROMCODE Server Web UI.
+
 24.	PROMCODE Server Web UI displays the closed issueX.
 
 #### Summary Sequence Diagram
@@ -772,6 +785,7 @@ Listing of ScopeItem resource
 ~~~~~
 
 9.  Excel Client creates a new Measure resource.
+
 10.  Excel Client extracts ManagedItem Container from the projX resource, and submits HTTP POST request that
     includes the Measure resource to the ManagedItem Container.
 
