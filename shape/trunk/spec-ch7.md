@@ -155,37 +155,26 @@ The next step is to fill scope items for the plan.
 <figcaption>`data.xls`</figcaption>
 </figure>
 
-11.  Acquirer creates <a href="#fig-mapping-xls">another Excel file</a> which defines
-    mapping from Excel cells in data.xls file to PROMCODE resources and
-    properties.
-
-<figure id="fig-mapping-xls">
-<img src="img/mapping-xls.png" width="80%"/>
-<figcaption>`mapping.xls`</figcaption>
-</figure>
-
-12.  Acquirer sends the planX URL and two Excel files to Excel Adapter
+11.  Acquirer sends the planX URL and the  `data.xml` to Excel Adapter
 through its Web UI. 
 
-13.  Excel Adapter submits HTTP GET request to the PROMCODE Server and retrieves the planX resource and 
+12.  Excel Adapter submits HTTP GET request to the PROMCODE Server and retrieves the planX resource and 
     the associated projX resource. Excel Adapter then extracts the MangedItem Container.
 
-14.  Excel Adapter parses the `data.xml` using mapping information defined in
-`mapping.xls`, creates PROMCODE ScopeItem, WorkItem, Artifact, Target,
+13.  Excel Adapter parses the `data.xml` and converts to ScopeItem, WorkItem, Artifact, Target,
 Measure resources.
 
-15.  Excel Adapter submits HTTP POST request that includes ScopeItem, WorkItem and Artifact resources,
+14.  Excel Adapter submits HTTP POST request that includes ScopeItem, WorkItem, Artifact and Target resources,
     to the ManagedItem Container.
 
-16.  PROMCODE Server creates new ScopeItem, WorkItem and Artifact resources, and returns the URLs to
+15.  PROMCODE Server creates new ScopeItem, WorkItem, Artifact and Target resources, and returns the URLs to
     Excel Adapter.
 
-17.  Excel Adapter submits HTTP GET request to the PROMCODE Server, and retrieves the Artifact resources,
-    with which the Target and Measure resources are associated.
+16.  Excel Adapter submits HTTP GET request to the PROMCODE Server, and retrieves the Artifact resources,
+    with which the Measure resource is associated.
 
-18.  Excel Adapter extracts Target Container and Measure Container for each Artifact resource, and submits
-    HTTP POST request that includes Target and Measure resources to the Target Container and Measure Container
-    respectively.
+17.  Excel Adapter extracts Measure Container for each Artifact resource, and submits
+    HTTP POST request that includes the Measure resource to the Measure Container.
 
 Listing of ScopeItem resource
 
@@ -282,7 +271,7 @@ Listing of updated Plan resource
 </ oslc_promcode:Plan>
 ~~~~~
 
-19.  Excel Adapter’s Web UI displays list of SopeItem resources.
+18.  Excel Adapter’s Web UI displays list of SopeItem resources.
 
 Acquirer sends an e-mail to Supplier to notify URL of planX and ask
 supplier to review it.
@@ -290,11 +279,11 @@ supplier to review it.
 When Supplier receives the notification from Acquirer, Supplier reviews
 the planX using Excel Client.
 
-20.  Supplier sets planX URL to Excel Client.
+19.  Supplier sets planX URL to Excel Client.
 
-21.  Excel Client submits HTTP GET request to the PROMCODE server and retrieves Scope Item resources for planX from PROMCODE server and display the Scope Item resources on Excel sheet.
+20.  Excel Client submits HTTP GET request to the PROMCODE server and retrieves Scope Item resources for planX from PROMCODE server and display the Scope Item resources on Excel sheet.
 
-22.  Supplier reviews the scope items on the Excel.
+21.  Supplier reviews the scope items on the Excel.
 
 #### Summary Sequence Diagram
 
