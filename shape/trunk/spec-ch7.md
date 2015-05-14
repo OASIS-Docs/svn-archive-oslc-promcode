@@ -101,7 +101,7 @@ plan resource in PROMCODE server through PROMCODE Server Web UI.
 2.  PROMCODE Server Web UI submits HTTP GET request to the PROMCODE Sever and retrieves the Project Container resource,
     which is the top-level resource of the PROMCODE resource model.
 
-3.  PROMCODE Server Web UI creates a new Project resource, projX, from the information which is set at step1.
+3.  PROMCODE Server Web UI creates a content of Project resource for projX in RDF (e.g. Turtle format) from the information which is set at step1.
 
 4.  PROMCODE Server Web UI submits HTTP POST request that includes the projX resource to the Project Container.
 
