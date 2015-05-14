@@ -171,7 +171,7 @@ aside.example div.example div.example-title {
   
     <h2 property="bibo:subtitle" id="subtitle">OASIS Working Draft</h2>
   
-  <h2 id="x14-may-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-05-14T09:40:31.000Z"><time class="dt-published" datetime="2015-05-14">14 May 2015</time></h2>
+  <h2 id="x14-may-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-05-14T12:11:19.000Z"><time class="dt-published" datetime="2015-05-14">14 May 2015</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -230,6 +230,7 @@ Abstract here
          https://www.oasis-open.org/standards.</em>
        </p>
        
+
        <p>
          This document was published by the  as a Working Draft.
          
@@ -261,7 +262,6 @@ Abstract here
   
   
 </div>
-
 
 
 <hr>
@@ -343,7 +343,6 @@ for above guidance.</p>
   
 
 <hr><section id="toc"><h2 id="h2_toc" role="heading" aria-level="1" class="introductory">Table of Contents</h2><ul id="respecContents" role="directory" class="toc"><li class="tocline"><a class="tocxref" href="#introduction"><span class="secno">1. </span>Introduction</a><ul class="toc"><li class="tocline"><a class="tocxref" href="#background-and-motivation"><span class="secno">1.1 </span>Background and Motivation</a></li><li class="tocline"><a class="tocxref" href="#problem-and-solution-framework"><span class="secno">1.2 </span>Problem and Solution Framework</a></li><li class="tocline"><a class="tocxref" href="#terminology"><span class="secno">1.3 </span>Terminology</a></li><li class="tocline"><a class="tocxref" href="#normative-references"><span class="secno">1.4 </span>Normative References</a></li><li class="tocline"><a class="tocxref" href="#non-normative-references"><span class="secno">1.5 </span>Non-Normative References</a></li></ul></li><li class="tocline"><a class="tocxref" href="#promcode-architecture"><span class="secno">2. </span>PROMCODE Architecture</a></li><li class="tocline"><a class="tocxref" href="#promcode-domain-model-specification"><span class="secno">3. </span>PROMCODE Domain Model Specification</a><ul class="toc"><li class="tocline"><a class="tocxref" href="#domain-model"><span class="secno">3.1 </span>Domain Model</a><ul class="toc"></ul></li><li class="tocline"><a class="tocxref" href="#samples-of-project-models"><span class="secno">3.2 </span>Samples of Project Models</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a class="tocxref" href="#promcode-service-specification"><span class="secno">4. </span>PROMCODE Service Specification</a><ul class="toc"><li class="tocline"><a class="tocxref" href="#compliance"><span class="secno">4.1 </span>Compliance</a></li><li class="tocline"><a class="tocxref" href="#specification-versioning"><span class="secno">4.2 </span>Specification Versioning</a></li><li class="tocline"><a class="tocxref" href="#namespaces"><span class="secno">4.3 </span>Namespaces</a></li><li class="tocline"><a class="tocxref" href="#promcode-ldp-containers"><span class="secno">4.4 </span>PROMCODE LDP Containers</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a class="tocxref" href="#promcode-resource-definitions"><span class="secno">5. </span>PROMCODE Resource Definitions</a><ul class="toc"><li class="tocline"><a class="tocxref" href="#resource-shape"><span class="secno">5.1 </span>Resource Shape</a><ul class="toc"></ul></li><li class="tocline"><a class="tocxref" href="#vocabulary"><span class="secno">5.2 </span>Vocabulary</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a class="tocxref" href="#use-cases-and-scenarios"><span class="secno">6. </span>Use Cases and Scenarios</a><ul class="toc"><li class="tocline"><a class="tocxref" href="#usage-context-of-promcode-interface"><span class="secno">6.1 </span>Usage Context of PROMCODE Interface</a></li><li class="tocline"><a class="tocxref" href="#deployment-patterns-and-high-level-scenario"><span class="secno">6.2 </span>Deployment Patterns and High-level Scenario</a></li><li class="tocline"><a class="tocxref" href="#use-cases"><span class="secno">6.3 </span>Use Cases</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a class="tocxref" href="#systems-and-data-flow-for-scenarios"><span class="secno">7. </span>Systems and Data Flow for Scenarios</a><ul class="toc"><li class="tocline"><a class="tocxref" href="#roles-and-tools"><span class="secno">7.1 </span>Roles and Tools</a></li><li class="tocline"><a class="tocxref" href="#assumption-pre-condition"><span class="secno">7.2 </span>Assumption (Pre-condition)</a></li><li class="tocline"><a class="tocxref" href="#scenarios"><span class="secno">7.3 </span>Scenarios</a><ul class="toc"></ul></li></ul></li></ul></section>
-
 <section rel="bibo:Chapter" resource="#introduction" typeof="bibo:Chapter" id="introduction" class="level1">
 <!--OddPage--><h2 id="h2_introduction" role="heading" aria-level="1"><span class="secno">1. </span>Introduction</h2>
 <section rel="bibo:Chapter" resource="#background-and-motivation" typeof="bibo:Chapter" id="background-and-motivation" class="level2">
@@ -359,8 +358,6 @@ for above guidance.</p>
 Collaborative Software Development
 </span></figcaption>
 </figure>
-
-
 </section>
 <section rel="bibo:Chapter" resource="#terminology" typeof="bibo:Chapter" id="terminology" class="level2">
 <h3 id="h3_terminology" role="heading" aria-level="2"><span class="secno">1.3 </span>Terminology</h3>
@@ -377,41 +374,31 @@ Collaborative Software Development
 </section>
 <section rel="bibo:Chapter" resource="#promcode-architecture" typeof="bibo:Chapter" id="promcode-architecture" class="level1">
 <!--OddPage--><h2 id="h2_promcode-architecture" role="heading" aria-level="1"><span class="secno">2. </span>PROMCODE Architecture</h2>
-<p>PROMCODE is intended to provide a common interface to exchange the management data across the organizational boundaries. Figure 1 illustrates the a generic model of collaborative software development. A set of organizations, including A, B1, …, Bn, C11, …, C1m, …Cnm, are working together to deliver a software system. We assume two roles between any two organizations working together, that are, acquirer and supplier. The goal of PROMCODE specification is to provide an open standard interface to exchange the management data between acquirer and supplier. Therefore, we only use the role of acquirere and supplier throughout this specification. Here, we assume the schema of management data and its management tool of each organization is different.</p>
-<figure id="fig-collaborative-software-development">
-<img src="img/CollaborativeSoftwareDevelopment.png" width="80%">
-<figcaption>Fig. <span class="figno">2</span> <span class="fig-title">
-Collaborative Software Development
-</span></figcaption>
-</figure>
-
 <p>To enable to share the management data through the PROMCODE specification, the PROMCODE specification consists of two layers: domain model and resource definitions as illustrated in Figure 2. The domain model is an abstract definition of the structure of the project management data. The resource definition defines the data schema of the domain model data in terms of RDF resources. The RDF resource description is based on the LDP (Linked Data Platform) [LDP ] and OSLC Core [].</p>
 <figure id="fig-solution-framework">
 <img src="img/SolutionFramework.png" width="80%">
-<figcaption>Fig. <span class="figno">3</span> <span class="fig-title">
+<figcaption>Fig. <span class="figno">2</span> <span class="fig-title">
 Solution Framework
 </span></figcaption>
 </figure>
-
 </section>
 <section rel="bibo:Chapter" resource="#promcode-domain-model-specification" typeof="bibo:Chapter" id="promcode-domain-model-specification" class="level1">
 <!--OddPage--><h2 id="h2_promcode-domain-model-specification" role="heading" aria-level="1"><span class="secno">3. </span>PROMCODE Domain Model Specification</h2>
 <section rel="bibo:Chapter" resource="#domain-model" typeof="bibo:Chapter" id="domain-model" class="level2">
 <h3 id="h3_domain-model" role="heading" aria-level="2"><span class="secno">3.1 </span>Domain Model</h3>
-<a class="fig-ref" href="#fig-domain-model">Fig. <span class="figno">4</span> <span class="fig-title">
+<a class="fig-ref" href="#fig-domain-model">Fig. <span class="figno">3</span> <span class="fig-title">
 PROMCODE Domain Model
 </span></a> illustrates PROMIS Domain Model.
 <figure id="fig-domain-model">
 <img src="img/DomainModel.png" width="80%">
-<figcaption>Fig. <span class="figno">4</span> <span class="fig-title">
+<figcaption>Fig. <span class="figno">3</span> <span class="fig-title">
 PROMCODE Domain Model
 </span></figcaption>
 </figure>
-
 <p>In this figure, if no multiplicity is shown on an association end, it implies a multiplicity of zero to unlimited (0 .. *). The multiplicity of an attribute is also omitted for simplification. While its default is a multiplicity of zero to one (0 .. 1), there are exceptional cases where the multiplicity is exactly 1 in which it will be explicitly described as such in the following part of this section. Each of the following subsections describes each class in the domain model.</p>
 <section rel="bibo:Chapter" resource="#scopeitem" typeof="bibo:Chapter" id="scopeitem" class="level3">
 <h4 id="h4_scopeitem" role="heading" aria-level="3"><span class="secno">3.1.1 </span>ScopeItem</h4>
-<p>A scope item defines the work to be included in or excluded from a project. It defines the boundaries of the project.</p>
+<p>A scope item defines the work to be included in or excluded from a Project. It defines the boundaries of the Project.</p>
 <p>A ScopeItem is an entity that represents a scope of work from the acquirer’s view of a software development contract. It represents a unit of value to be accomplished by the software suppliers in the contract will develop. For example, it may represent a function required, a use case in which the software will be used, a requirement which the acquirer expects, or a screen which will provide some concrete function to the user of the software.</p>
 <p>Because a ScopeItem is not an activity, it cannot be started nor ended. Because it is not a produced artifact, it does not represent any measurable entity.</p>
 <p>The acquirer can use a set of ScopeItems as managed units to manage a whole scope of development. Both the acquirer and suppliers also use a set of ScopeItems to estimate the scale of development and so the size of each ScopeItem should be estimated. There should be agreement between the acquirer and suppliers on what kind of ScopeItem should be used and on how large each ScopeItem is. A change of some ScopeItem or its estimated size needs another agreement. A ScopeItem can be decomposed into finer grained ScopeItems to be used in detailed management. In that case, a coarse grained ScopeItem may be used to aggregate a set of finer grained ScopeItems.</p>
@@ -442,7 +429,7 @@ PROMCODE Domain Model
 </section>
 <section rel="bibo:Chapter" resource="#workitem" typeof="bibo:Chapter" id="workitem" class="level3">
 <h4 id="h4_workitem" role="heading" aria-level="3"><span class="secno">3.1.2 </span>WorkItem</h4>
-<p>A work item describes an activity to be performed in a software development contract. It adds detail to the description of work that is described by a scope item. These details typically include cost, schedule, and resource requirements. The set of all work items in a project form a work breakdown structure.</p>
+<p>A work item describes an activity to be performed in a software development contract. It adds detail to the description of work that is described by a ScopeItem. These details typically include cost, schedule, and resource requirements. The set of all WorkItems in a Project form a work breakdown structure.</p>
 <p>A WorkItem is an entity to represent the supplier’s internal activity. For example, it may represent a development phase such as analysis, design, implementation, or test. It may also represent a finer grained activity such as document writing, reviewing, or coding. A WorkItem is a managed unit of activity required to implement a ScopeItem or to produce an Artifact.</p>
 <p>Progress of a WorkItem is managed by comparing planned and actual dates on which it is started and ended.</p>
 <p>A WorkItem can be decomposed into finer grained WorkItems to be used in detailed management. A coarse grained WorkItem is used to aggregate a set of finer grained WorkItems.</p>
@@ -493,9 +480,9 @@ PROMCODE Domain Model
 </section>
 <section rel="bibo:Chapter" resource="#artifact" typeof="bibo:Chapter" id="artifact" class="level3">
 <h4 id="h4_artifact" role="heading" aria-level="3"><span class="secno">3.1.3 </span>Artifact</h4>
-<p>An artifact is a work product that is produced in a project such as design documents, source code, test report, and so on. An artifact may be physical or digital.</p>
+<p>An artifact is a work product that is produced in a Project such as design documents, source code, test report, and so on. An Artifact may be physical or digital.</p>
 <p>An Artifact is produced for a WorkItem or a ScopeItem.</p>
-<p>An Artifact can be measured using some measure, and their measured values may vary at each point of time on a project. The quality of an Artifact is managed by comparing planned and actual measures.</p>
+<p>An Artifact can be measured using some measure, and their measured values may vary at each point of time on a Project. The quality of an Artifact is managed by comparing planned and actual measures.</p>
 <p>An Artifact can be decomposed into finer grained Artifacts to be used in detailed management. A coarse grained Artifact may be used to aggregate a set of finer grained Artifacts.</p>
 <ol type="1">
 <li>Super Class
@@ -521,7 +508,7 @@ PROMCODE Domain Model
 </section>
 <section rel="bibo:Chapter" resource="#issue" typeof="bibo:Chapter" id="issue" class="level3">
 <h4 id="h4_issue" role="heading" aria-level="3"><span class="secno">3.1.4 </span>Issue</h4>
-<p>An Issue is a situation that must be resolved in order to meet the objectives of a project. Failure to resolve the situation may result in negative consequences for the project, such as a schedule delay.</p>
+<p>An Issue is a situation that must be resolved in order to meet the objectives of a Project. Failure to resolve the situation may result in negative consequences for the Project, such as a schedule delay.</p>
 <ol type="1">
 <li>Super Class
 <ul>
@@ -549,7 +536,7 @@ PROMCODE Domain Model
 </section>
 <section rel="bibo:Chapter" resource="#risk" typeof="bibo:Chapter" id="risk" class="level3">
 <h4 id="h4_risk" role="heading" aria-level="3"><span class="secno">3.1.5 </span>Risk</h4>
-<p>A Risk is a potential problem that must be controlled before it occurs in order to meet the objectives of a project. Failure to control the situation may result in negative consequences for the project, such as a schedule delay. After a Risk actually occurs, it typically becomes an Issue.</p>
+<p>A Risk is a potential problem that must be controlled before it occurs in order to meet the objectives of a Project. Failure to control the situation may result in negative consequences for the Project, such as a schedule delay. After a Risk actually occurs, it typically becomes an Issue.</p>
 <ol type="1">
 <li>Super Class
 <ul>
@@ -598,7 +585,7 @@ PROMCODE Domain Model
 </section>
 <section rel="bibo:Chapter" resource="#manageditemcollection" typeof="bibo:Chapter" id="manageditemcollection" class="level3">
 <h4 id="h4_manageditemcollection" role="heading" aria-level="3"><span class="secno">3.1.7 </span>ManagedItemCollection</h4>
-<p>A managed item collection is container of managed items. Any type of managed items, that is, scope items, work items, artifacts, issues, or risks can be hold in a ManagedItemCollection as a snapshot on a specified date. ManagedItemCollection has four concrete subclasses such as Plan, Report, IssueCollection, and RiskCollection.</p>
+<p>A managed item collection is a collection of ManagedItems with a specific concern. Any type of ManagedItems, that is, ScopeItems, WorkItems, Artifacts, Issues, or Risks can be collected in a ManagedItemCollection as a snapshot on a specified date. ManagedItemCollection has four concrete subclasses such as Plan, Report, IssueCollection, and RiskCollection. A ManagedItemCollection must belong to a Project.</p>
 <ol type="1">
 <li>Attributes
 <ol type="1">
@@ -619,18 +606,18 @@ PROMCODE Domain Model
 <ol type="1">
 <li>collects: ManagedItem [*]
 <ul>
-<li>ManagedItems included in this ManagedItemCollection. A ManagedItemCollection collects any combination of subclass such as ScopeItem, WorkItem, Artifact, Issue, or Risk.</li>
+<li>ManagedItems included in this ManagedItemCollection. A ManagedItemCollection collects any type of ManagedItems such as ScopeItems, WorkItems, Artifacts, Issues, or Risks.</li>
 </ul></li>
-<li>belongsTo: Project [0 .. 1]
+<li>belongsTo: Project [1]
 <ul>
-<li>A Project which this ManagedItemCollection belongs to. A Project has several snapshots until completion. Sometimes a supplier or an acquirer operates several projects in parallel. The supplier or the acquirer identifies which snapshot should belong to a project. This link may be omitted when the project is obvious between a supplier and an acquirer.</li>
+<li>A Project which this ManagedItemCollection belongs to. A Project has several snapshots until completion. Sometimes a supplier or an acquirer operates several Projects in parallel. The supplier or the acquirer identifies which snapshot should belong to a Project.</li>
 </ul></li>
 </ol></li>
 </ol>
 </section>
 <section rel="bibo:Chapter" resource="#plan" typeof="bibo:Chapter" id="plan" class="level3">
 <h4 id="h4_plan" role="heading" aria-level="3"><span class="secno">3.1.8 </span>Plan</h4>
-<p>A plan is a collection, or a snapshot, of ManagedItems which is agreed between the acquirer and suppliers at project initiation. A Plan is a ManagedItemCollection which is typically a group of planned ScopeItems, WorkItems, and Artifacts together with associated Targets and Measures.</p>
+<p>A plan is a collection, or a snapshot, of ManagedItems which is agreed between the acquirer and suppliers at project initiation. A Plan is a ManagedItemCollection which is typically a collection of planned ScopeItems, WorkItems, and Artifacts together with associated Targets and Measures. However, a Plan may collect any type of ManagedItems.</p>
 <ol type="1">
 <li>Super Class
 <ul>
@@ -640,7 +627,7 @@ PROMCODE Domain Model
 </section>
 <section rel="bibo:Chapter" resource="#report" typeof="bibo:Chapter" id="report" class="level3">
 <h4 id="h4_report" role="heading" aria-level="3"><span class="secno">3.1.9 </span>Report</h4>
-<p>A report is a collection, or a snapshot, of ManagedItems which is submitted by a supplier for project monitoring. A Report is a ManagedItemCollection which is typically a group of ScopeItems, WorkItems, and Artifacts together with associated Measurements and Measures. It represents the situation of the project on a specific date.</p>
+<p>A report is a collection, or a snapshot, of ManagedItems which is submitted by a supplier for project monitoring. A Report is a ManagedItemCollection which is typically a collection of ScopeItems, WorkItems, and Artifacts together with associated Measurements and Measures. However, a Report may collect any type of ManagedItems. It represents the situation of the Project on a specific date.</p>
 <ol type="1">
 <li>Super Class
 <ul>
@@ -657,7 +644,7 @@ PROMCODE Domain Model
 </section>
 <section rel="bibo:Chapter" resource="#issuecollection" typeof="bibo:Chapter" id="issuecollection" class="level3">
 <h4 id="h4_issuecollection" role="heading" aria-level="3"><span class="secno">3.1.10 </span>IssueCollection</h4>
-<p>An issue collection is a container of Issues. Only Issues can be hold in an IssueCollection as a snapshot.</p>
+<p>An issue collection is a collecton, or a snapshot, of Issues. Only Issues can be collected in an IssueCollection. It may collects all Issues of the Project on a specific date, however, it also may collect Issues of some category, such as status, priority, related ScopeItem, and so on.</p>
 <ol type="1">
 <li>Super Class
 <ul>
@@ -667,7 +654,7 @@ PROMCODE Domain Model
 </section>
 <section rel="bibo:Chapter" resource="#riskcollection" typeof="bibo:Chapter" id="riskcollection" class="level3">
 <h4 id="h4_riskcollection" role="heading" aria-level="3"><span class="secno">3.1.11 </span>RiskCollection</h4>
-<p>A RiskCollection is a container of Risks. Only Risks can be hold in a RiskCollection as a snapshot.</p>
+<p>A RiskCollection is a collection, or a snapshot, of Risks. Only Risks can be collected in a RiskCollection. It may collect all Risks of the Project on a specific date, however, it also may collect Risks of some category, such as status, priority, related ScopeItem, and so on.</p>
 <ol type="1">
 <li>Super Class
 <ul>
@@ -679,7 +666,7 @@ PROMCODE Domain Model
 <h4 id="h4_measure" role="heading" aria-level="3"><span class="secno">3.1.12 </span>Measure</h4>
 <p>A Measure is an observation of some measurable quality aspect of an Artifact.</p>
 <p>A Measure has a metric such as “number of lines of codes (LOC)”, “number of found bugs”, and so on.</p>
-<p>It also has a unit type which designate what is the unit of the numbered value, for example, whether “1” means one line or one kilo lines.</p>
+<p>It also has a unit type which designate what is the unit of the numbered value, for example, whether “1” means one line or one kilo lines. A Measure must be determined by one Target or observed by one Measurement.</p>
 <ol type="1">
 <li>Attributes
 <ol type="1">
@@ -731,7 +718,7 @@ PROMCODE Domain Model
 </section>
 <section rel="bibo:Chapter" resource="#target" typeof="bibo:Chapter" id="target" class="level3">
 <h4 id="h4_target" role="heading" aria-level="3"><span class="secno">3.1.14 </span>Target</h4>
-<p>A Target links between an Artifact and planned measures which should be achieved by a supplier until the project completes.</p>
+<p>A Target links between an Artifact and planned measures which should be achieved by a supplier until the Project completes.</p>
 <ol type="1">
 <li>Links
 <ol type="1">
@@ -806,145 +793,207 @@ PROMCODE Domain Model
 <caption>
 Example of Progress Management Table
 </caption>
-<tbody><tr><th rowspan="2">
+<tbody><tr>
+<th rowspan="2">
 Function
-</th><th rowspan="2" colspan="2">
+</th>
+<th rowspan="2" colspan="2">
 Sub Function
-</th><th colspan="2">
+</th>
+<th colspan="2">
 Analysis
-</th><th colspan="2">
+</th>
+<th colspan="2">
 Design
-</th><th colspan="2">
+</th>
+<th colspan="2">
 Coding
-</th></tr>
-<tr><th>
+</th>
+</tr>
+<tr>
+<th>
 Start
-</th><th>
+</th>
+<th>
 End
-</th><th>
+</th>
+<th>
 Start
-</th><th>
+</th>
+<th>
 End
-</th><th>
+</th>
+<th>
 Start
-</th><th>
+</th>
+<th>
 End
-</th></tr>
-<tr><td rowspan="4">
+</th>
+</tr>
+<tr>
+<td rowspan="4">
 A
-</td><td rowspan="2">
+</td>
+<td rowspan="2">
 A1
-</td><td>
+</td>
+<td>
 Planned
-</td><td>
+</td>
+<td>
 6/4
-</td><td>
+</td>
+<td>
 6/11
-</td><td>
+</td>
+<td>
 6/12
-</td><td>
+</td>
+<td>
 6/19
-</td><td>
+</td>
+<td>
 6/20
-</td><td>
+</td>
+<td>
 6/27
-</td></tr>
-<tr><td>
+</td>
+</tr>
+<tr>
+<td>
 Actual
-</td><td>
+</td>
+<td>
 6/4
-</td><td>
+</td>
+<td>
 6/10
-</td><td>
+</td>
+<td>
 6/11
-</td><td>
+</td>
+<td>
 6/19
-</td><td>
+</td>
+<td>
 6/20
-</td><td>
+</td>
+<td>
 6/26
-</td></tr>
-<tr><td rowspan="2">
+</td>
+</tr>
+<tr>
+<td rowspan="2">
 A2
-</td><td>
+</td>
+<td>
 Planned
-</td><td>
+</td>
+<td>
 6/4
-</td><td>
+</td>
+<td>
 6/11
-</td><td>
+</td>
+<td>
 6/12
-</td><td>
+</td>
+<td>
 6/19
-</td><td>
+</td>
+<td>
 6/20
-</td><td>
+</td>
+<td>
 6/25
-</td></tr>
-<tr><td>
+</td>
+</tr>
+<tr>
+<td>
 Actual
-</td><td>
+</td>
+<td>
 6/4
-</td><td>
+</td>
+<td>
 6/12
-</td><td>
+</td>
+<td>
 6/13
-</td><td>
+</td>
+<td>
 6/20
-</td><td>
+</td>
+<td>
 6/21
-</td><td>
+</td>
+<td>
 6/26
-</td></tr>
-<tr><td rowspan="2">
+</td>
+</tr>
+<tr>
+<td rowspan="2">
 B
-</td><td rowspan="2">
+</td>
+<td rowspan="2">
 B1
-</td><td>
+</td>
+<td>
 Planned
-</td><td>
+</td>
+<td>
 6/4
-</td><td>
+</td>
+<td>
 6/11
-</td><td>
+</td>
+<td>
 6/12
-</td><td>
+</td>
+<td>
 6/19
-</td><td>
+</td>
+<td>
 6/20
-</td><td>
+</td>
+<td>
 6/27
-</td></tr>
-<tr><td>
+</td>
+</tr>
+<tr>
+<td>
 Actual
-</td><td>
+</td>
+<td>
 6/4
-</td><td>
+</td>
+<td>
 6/12
-</td><td>
+</td>
+<td>
 6/13
-</td><td>
+</td>
+<td>
 6/20
-</td><td>
+</td>
+<td>
 6/21
-</td><td>
+</td>
+<td>
 6/28
-</td></tr>
+</td>
+</tr>
 </tbody></table>
 </center>
-
-<p><a class="fig-ref" href="#fig-example-project-model">Fig. <span class="figno">5</span> <span class="fig-title">
+<p><a class="fig-ref" href="#fig-example-project-model">Fig. <span class="figno">4</span> <span class="fig-title">
 Example of Project Model for Progress Management
 </span></a> illustrates the corresponding project model. Function and Sub Function are subclasses of ScopeItem, and the Analysis, Design, and Coding activities are subclasses of WorkItem. A Function is decomposed into a collection of SubFunctions which have three kinds of required WorkItems for implementation. This structure indicates that all project management data in Table 1 can be represented as instances of the PROMCODE Domain Model classes of ScopeItem and WorkItem.</p>
 <figure id="fig-example-project-model">
 <img src="img/example-project-model.png">
-<figcaption>Fig. <span class="figno">5</span> <span class="fig-title">
+<figcaption>Fig. <span class="figno">4</span> <span class="fig-title">
 Example of Project Model for Progress Management
 </span></figcaption>
 </figure>
-
-
-
 </section>
 <section rel="bibo:Chapter" resource="#applying-quality-management" typeof="bibo:Chapter" id="applying-quality-management" class="level3">
 <h4 id="h4_applying-quality-management" role="heading" aria-level="3"><span class="secno">3.2.2 </span>Applying Quality Management</h4>
@@ -954,108 +1003,152 @@ Example of Project Model for Progress Management
 <caption>
 Example of Quality Management Table
 </caption>
-<tbody><tr><th rowspan="2">
+<tbody><tr>
+<th rowspan="2">
 Requirement
-</th><th rowspan="2">
+</th>
+<th rowspan="2">
 Module
-</th><th colspan="2">
+</th>
+<th colspan="2">
 Line of Code
-</th><th colspan="2">
+</th>
+<th colspan="2">
 #Test Case
-</th><th colspan="2">
+</th>
+<th colspan="2">
 #Defect
-</th></tr>
-<tr><th>
+</th>
+</tr>
+<tr>
+<th>
 Planned
-</th><th>
+</th>
+<th>
 Actual
-</th><th>
+</th>
+<th>
 Planned
-</th><th>
+</th>
+<th>
 Actual
-</th><th>
+</th>
+<th>
 Planned
-</th><th>
+</th>
+<th>
 Actual
-</th></tr>
-<tr><td rowspan="2">
+</th>
+</tr>
+<tr>
+<td rowspan="2">
 R1
-</td><td>
+</td>
+<td>
 M1-1
-</td><td>
+</td>
+<td>
 2,0 ..0 ..0 ..
-</td><td>
+</td>
+<td>
 2,130 ..
-</td><td>
+</td>
+<td>
 60 ..
-</td><td>
+</td>
+<td>
 62.
-</td><td>
+</td>
+<td>
 5
-</td><td>
+</td>
+<td>
 5
-</td></tr>
-<tr><td>
+</td>
+</tr>
+<tr>
+<td>
 M1-2
-</td><td>
+</td>
+<td>
 1,50 ..0 ..
-</td><td>
+</td>
+<td>
 1,450 ..
-</td><td>
+</td>
+<td>
 45 ..
-</td><td>
+</td>
+<td>
 43.
-</td><td>
+</td>
+<td>
 3
-</td><td>
+</td>
+<td>
 2
-</td></tr>
-<tr><td rowspan="2">
+</td>
+</tr>
+<tr>
+<td rowspan="2">
 R2
-</td><td>
+</td>
+<td>
 M2-1
-</td><td>
+</td>
+<td>
 2,0 ..0 ..0 ..
-</td><td>
+</td>
+<td>
 1,980 ..
-</td><td>
+</td>
+<td>
 60 ..
-</td><td>
+</td>
+<td>
 65.
-</td><td>
+</td>
+<td>
 5
-</td><td>
+</td>
+<td>
 4
-</td></tr>
-<tr><td>
+</td>
+</tr>
+<tr>
+<td>
 M2-2
-</td><td>
+</td>
+<td>
 1,0 ..0 ..0 ..
-</td><td>
+</td>
+<td>
 950 ..
-</td><td>
+</td>
+<td>
 30 ..
-</td><td>
+</td>
+<td>
 35.
-</td><td>
+</td>
+<td>
 2
-</td><td>
+</td>
+<td>
 2
-</td></tr>
+</td>
+</tr>
 </tbody></table>
 </center>
-
-
-<p><a class="fig-ref" href="#fig-example-project-model-quality">Fig. <span class="figno">6</span> <span class="fig-title">
+<p><a class="fig-ref" href="#fig-example-project-model-quality">Fig. <span class="figno">5</span> <span class="fig-title">
 Example of Project Model for Quality Management
 </span></a> illustrates the corresponding project model. Requirement is a subclass of ScopeItem and Module is a subclass of Artifact. A Requirement is used to group Modules that implement it. The structure indicates that all project management data in Table 2 can be represented as instances of PROMCODE Domain Model classes of ScopeItem, Artifact, and Measure.</p>
 <figure id="fig-example-project-model-quality">
 <img src="img/example-project-model-quality.png">
-<figcaption>Fig. <span class="figno">6</span> <span class="fig-title">
+<figcaption>Fig. <span class="figno">5</span> <span class="fig-title">
 Example of Project Model for Quality Management
 </span></figcaption>
 </figure>
-
 </section>
 </section>
 </section>
@@ -1067,7 +1160,12 @@ Example of Project Model for Quality Management
 <h3 id="h3_compliance" role="heading" aria-level="2"><span class="secno">4.1 </span>Compliance</h3>
 <p>This specification is based on OSLC Core Specification Version 3.0. PROMCODE consumers and service providers <em title="MUST" class="rfc2119">MUST</em> be compliant with both the core specification and this PROMCODE specification, and <em title="SHOULD" class="rfc2119">SHOULD</em> follow all the guidelines and recommendations in both these specifications. The following table summarizes the requirements from OSLC Core Specification as well as some additional ones specific to PROMCODE. Note that this specification further restricts some of the requirements for OSLC Core Specification. See further sections in this specification or the OSLC Core Specification to get further details on each of these requirements.</p>
 <table>
-<colgroup><col style="width: 15%"><col style="width: 12%"><col style="width: 71%"></colgroup><tbody>
+<colgroup>
+<col style="width: 15%">
+<col style="width: 12%">
+<col style="width: 71%">
+</colgroup>
+<tbody>
 <tr class="odd">
 <td style="text-align: left;"><a href="#sorted_table"><strong>Requirement</strong></a></td>
 <td style="text-align: left;"><a href="#sorted_table"><strong>Level</strong></a></td>
@@ -1149,11 +1247,10 @@ Example of Project Model for Quality Management
 <p>PROMCODE service providers <strong><em title="MUST" class="rfc2119">MUST</em></strong> provide set of LDP containers. The diagram below illustrates the PROMCODE LDP containers and relationshops with PROMCODE resources.</p>
 <figure id="fig-containers">
 <img src="img/containers.png" width="80%">
-<figcaption>Fig. <span class="figno">7</span> <span class="fig-title">
+<figcaption>Fig. <span class="figno">6</span> <span class="fig-title">
 <code>PROMCODE LDP Containers</code>
 </span></figcaption>
 </figure>
-
 <p>Black boxes are PROMCODE resources and orange boxes are PROMCODE LDP containers.</p>
 <p>All PROMCODE LDP containers <strong><em title="MUST" class="rfc2119">MUST</em></strong> be a <a href="http://www.w3.org/TR/ldp/#ldpbc">LDP Basic Contaiener</a>.</p>
 <section rel="bibo:Chapter" resource="#project-container-resource" typeof="bibo:Chapter" id="project-container-resource" class="level3">
@@ -2481,31 +2578,28 @@ Its value is a date-time.</p>
 <p>The specification define data interface between acquire and supplier. The project team can be formed by chaining the acquirer and supplier through the PROMCODE interface. Assume that the plan is completed and project scope is defined, which implies that scope definition including planning is out of scope of PROMCODE.</p>
 <figure id="project-team-by-acquirers-and-suppliers">
 <img src="img/project-team-by-acquirers-and-suppliers.png">
-<figcaption>Fig. <span class="figno">8</span> <span class="fig-title">
+<figcaption>Fig. <span class="figno">7</span> <span class="fig-title">
 Project team by acquirers and suppliers
 </span></figcaption>
 </figure>
-
 </section>
 <section rel="bibo:Chapter" resource="#deployment-patterns-and-high-level-scenario" typeof="bibo:Chapter" id="deployment-patterns-and-high-level-scenario" class="level2">
 <h3 id="h3_deployment-patterns-and-high-level-scenario" role="heading" aria-level="2"><span class="secno">6.2 </span>Deployment Patterns and High-level Scenario</h3>
 <p>There are three deployment patterns. The deployment pattern ‘A’ is appropriate for PROMCODE. The deployment pattern ‘B’ and ‘C’ is deliberative ones. The difference between them is network location.</p>
 <figure id="deployment-pattern-a">
 <img src="img/deployment-pattern-a.png">
-<figcaption>Fig. <span class="figno">9</span> <span class="fig-title">
+<figcaption>Fig. <span class="figno">8</span> <span class="fig-title">
 Deployment Pattern A
 </span></figcaption>
 </figure>
-
 <p>The deployment pattern ‘A’ describes tools used by supplier which send PROMCODE format data to OSLC provider. Then, tools used by acquirer get the PROMCODE format data. The provider runs web services which has REST architecture. The supplier tool ‘S1’, provider and acquire tool ‘A’ is located in independent network. The data is transferred on HTTP protocol.</p>
 <p>In many cases, the supplier and acquirer use different project management tools including Excel of different schema.</p>
 <figure id="deployment-pattern-b-and-c">
 <img src="img/deployment-pattern-b-and-c.png">
-<figcaption>Fig. <span class="figno">10</span> <span class="fig-title">
+<figcaption>Fig. <span class="figno">9</span> <span class="fig-title">
 Deployment Pattern B and C
 </span></figcaption>
 </figure>
-
 <p>The deployment pattern ‘B’ takes another architecture which the provider and consumer is located in the same network. The supplier pushes a report in PROMCODE resources to a PROMCODE Provider deployed in a web server located in acquirer’s network segment.</p>
 <p>The deployment pattern ‘C’ takes an architecture which the provider is located in the supplier’s network segment. The acquirer collects the reports from the PROMCODE provider as a PROMCODE consumer, and presents the project status on its dashboard.</p>
 </section>
@@ -2517,11 +2611,10 @@ Deployment Pattern B and C
 <p>Project initiation and planning phase in PMBOK is out of scope in this use case. The project execution phase and project closing phase are target scope.</p>
 <figure id="scope-of-use-cases">
 <img src="img/scope-of-use-cases.png">
-<figcaption>Fig. <span class="figno">11</span> <span class="fig-title">
+<figcaption>Fig. <span class="figno">10</span> <span class="fig-title">
 Scope of Use Cases
 </span></figcaption>
 </figure>
-
 <p>In the project execution phase, there are 4 use cases such as project start, status reporting, status aggregation and project closing.</p>
 </section>
 <section rel="bibo:Chapter" resource="#project-execution-and-control" typeof="bibo:Chapter" id="project-execution-and-control" class="level3">
@@ -2651,11 +2744,18 @@ Scope of Use Cases
 <p>PROMCODE Server : A tool which supports OSLC PROMCODE Interface Specification Version 1.0. It provides web user interface to access project management data in addition to REST services defined in OSLC PROMCODE Interface Specification Version 1.0.</p>
 <p>PROMCODE Server Web UI : Web user interface of PROMCODE Server. It provides user interfaces for the following operations:</p>
 <ul>
-<li>Create a project</li>
-<li>Create a plan for a project</li>
+<li>Create Project and Plan</li>
 <li>List projects</li>
 <li>List plans for a project</li>
 <li>List reports for a project</li>
+<li>Pulish Report</li>
+<li>Create Risk Collection</li>
+<li>File Risk</li>
+<li>Close Risk</li>
+<li>Create Issue Collection</li>
+<li>File Risk</li>
+<li>Close Risk</li>
+<li>Update Plan</li>
 </ul>
 <p>Excel Adapter : A tool which accept Excel files as input from user through its web user interface.</p>
 <p>Excel Adapter Server Web UI :</p>
@@ -2683,9 +2783,9 @@ Scope of Use Cases
 <ul>
 <li>Define own status values for Issue and Rick resources
 <ul>
-<li><a href="http://example.com/project/status#open">http://example.com/project/status#open</a></li>
-<li><a href="http://example.com/project/status#inprogress">http://example.com/project/status#inprogress</a></li>
-<li><a href="http://example.com/project/status#closed">http://example.com/project/status#closed</a></li>
+<li><a href="http://example.com/project/status#open" class="uri">http://example.com/project/status#open</a></li>
+<li><a href="http://example.com/project/status#inprogress" class="uri">http://example.com/project/status#inprogress</a></li>
+<li><a href="http://example.com/project/status#closed" class="uri">http://example.com/project/status#closed</a></li>
 </ul></li>
 </ul>
 </section>
@@ -2699,18 +2799,20 @@ Scope of Use Cases
 <h5 id="h5_scenario" role="heading" aria-level="4"><span class="secno">7.3.1.1 </span>Scenario</h5>
 <p>The first step of starting project is to create a project resource and a plan resource in PROMCODE server through PROMCODE Server Web UI.</p>
 <ol type="1">
-<li><p>Acquirer inputs the following information in the PROMCDE Server Web UI and clicks the button "Create a project with a plan".</p>
+<li><p>Acquirer inputs the following information in the PROMCDE Server Web UI and clicks the button "Create Project with Plan".</p>
 <ul>
-<li><p>project name : “projX”</p></li>
-<li><p>plan name : “planX”</p></li>
-<li><p>metric and unit of size of ScopeItem: “Person Month”</p></li>
+<li><p>project name : "projX"</p></li>
+<li><p>plan name : "planX"</p></li>
+<li><p>metric and unit of size of ScopeItem: "Person Month"</p></li>
 </ul></li>
 <li><p>PROMCODE Server Web UI submits HTTP GET request to the PROMCODE Sever and retrieves the Project Container resource, which is the top-level resource of the PROMCODE resource model.</p></li>
-<li><p>PROMCODE Server Web UI submits HTTP POST request that includes the project name to the Project Container.</p></li>
-<li><p>PROMCODE Server creates a new Project resource and returns the URL to the PROMCODE Server Web UI.</p></li>
+<li><p>PROMCODE Server Web UI creates a content of Project resource for projX in RDF (e.g. Turtle format) from the information which is set at step1.</p></li>
+<li><p>PROMCODE Server Web UI submits HTTP POST request that includes the content of the projX resource to the Project Container.</p></li>
+<li><p>PROMCODE Server creates the projX resource and returns the URL to the PROMCODE Server Web UI.</p></li>
 <li><p>PROMCODE Server Web UI submits HTTP GET request to the PROMCODE Server and retrieves the projX resource, and extracts the ManagedItem Container.</p></li>
-<li><p>PROMCODE Server Web UI submits HTTP POST request that includes the plan name and metric and unit of size of ScopeItem to the ManagedItem Container.</p></li>
-<li><p>PROMCODE Server creates a new Plan resource, and returns the URL to Acquirer through its Web UI.</p></li>
+<li><p>PROMCODE Server Web UI creates a content of Plan resource for planX in RDF from the information which is set at step1.</p></li>
+<li><p>PROMCODE Server Web UI submits HTTP POST request that includes the content of the planX resource to the ManagedItem Container.</p></li>
+<li><p>PROMCODE Server creates the planX resource, and returns the URL to Acquirer through its Web UI.</p></li>
 </ol>
 <p>Listing of Project resource</p>
 <div class="example"><div class="example-title"><span>Example 7</span></div><pre class="example"><code>&lt;?xml version="1.0"?&gt;
@@ -2732,34 +2834,21 @@ Scope of Use Cases
    &lt;oslc_promcode:belongsTo&gt;http://example.com/pm/projects/100&lt;/oslc_promcode:belongsTo&gt;
 &lt;/oslc_promcode:Plan&gt;</code></pre></div>
 <p>The next step is to fill scope items for the plan.</p>
-<ol start="8" type="1">
+<ol start="10" type="1">
 <li>Acquirer creates <a class="fig-ref" href="#fig-data-xls">an Excel file</a> which contains all scope items for projX.</li>
 </ol>
 <figure id="fig-data-xls">
 <img src="img/data-xls.png" width="80%">
-<figcaption>Fig. <span class="figno">12</span> <span class="fig-title">
+<figcaption>Fig. <span class="figno">11</span> <span class="fig-title">
 <code>data.xls</code>
 </span></figcaption>
 </figure>
-
-<ol start="9" type="1">
-<li>Acquirer creates <a class="fig-ref" href="#fig-mapping-xls">another Excel file</a> which defines mapping from Excel cells in data.xls file to PROMCODE resources and properties.</li>
-</ol>
-<figure id="fig-mapping-xls">
-<img src="img/mapping-xls.png" width="80%">
-<figcaption>Fig. <span class="figno">13</span> <span class="fig-title">
-<code>mapping.xls</code>
-</span></figcaption>
-</figure>
-
-<ol start="10" type="1">
-<li><p>Acquirer sends the planX URL and two Excel files to Excel Adapter through its Web UI.</p></li>
+<ol start="11" type="1">
+<li><p>Acquirer sends the planX URL and the <code>data.xml</code> to Excel Adapter through its Web UI.</p></li>
 <li><p>Excel Adapter submits HTTP GET request to the PROMCODE Server and retrieves the planX resource and the associated projX resource. Excel Adapter then extracts the MangedItem Container.</p></li>
-<li><p>Excel Adapter parses the <code>data.xml</code> using mapping information defined in <code>mapping.xls</code>, creates PROMCODE ScopeItem, WorkItem, Artifact, Target, Measure resources.</p></li>
-<li><p>Excel Adapter submits HTTP POST request that includes ScoleItem, WorkItem and Artifact resources, to the ManagedItem Container.</p></li>
-<li><p>PROMCODE Server creates new ScopeItem, WorkItem and Artifact resources, and returns the URLs to Excel Adapter.</p></li>
-<li><p>Excel Adapter submits HTTP GET request to the PROMCODE Server, and retrieves the Artifact resources, with which the Target and Measure resources are associated.</p></li>
-<li><p>Excel Adapter extracts Target Container and Measure Container for each Artifact resource, and submits HTTP POST request that includes Target and Measure resources to the Target Container and Measure Container respectively.</p></li>
+<li><p>Excel Adapter parses the <code>data.xml</code> and converts to contens of ScopeItem, WorkItem, Artifact resources in RDF. Excel Adapter creates a content of Target resource as a subresource of the Artifact in RDF. Excel Adapter also creates a content of Measure resource as a subresource of the Target in RDF.</p></li>
+<li><p>Excel Adapter submits HTTP POST request that includes the contents of the ScopeItem, WorkItem, Artifact resources, to the ManagedItem Container.</p></li>
+<li><p>PROMCODE Server creates new ScopeItem, WorkItem, Artifact resources, and returns the URLs to Excel Adapter.</p></li>
 </ol>
 <p>Listing of ScopeItem resource</p>
 <div class="example"><div class="example-title"><span>Example 9</span></div><pre class="example"><code>&lt;?xml version="1.0"?&gt;
@@ -2829,12 +2918,12 @@ Scope of Use Cases
    &lt;oslc_promcode:belongsTo&gt;http://example.com/pm/projects/100&lt;/oslc_promcode:belongsTo &gt;
    &lt;oslc_promcode:collects&gt;http://example.com/pm/scopeitems/1010&lt;/oslc_promcode:collects &gt;
 &lt;/ oslc_promcode:Plan&gt;</code></pre></div>
-<ol start="17" type="1">
+<ol start="16" type="1">
 <li>Excel Adapter’s Web UI displays list of SopeItem resources.</li>
 </ol>
 <p>Acquirer sends an e-mail to Supplier to notify URL of planX and ask supplier to review it.</p>
 <p>When Supplier receives the notification from Acquirer, Supplier reviews the planX using Excel Client.</p>
-<ol start="18" type="1">
+<ol start="17" type="1">
 <li><p>Supplier sets planX URL to Excel Client.</p></li>
 <li><p>Excel Client submits HTTP GET request to the PROMCODE server and retrieves Scope Item resources for planX from PROMCODE server and display the Scope Item resources on Excel sheet.</p></li>
 <li><p>Supplier reviews the scope items on the Excel.</p></li>
@@ -2845,12 +2934,10 @@ Scope of Use Cases
 <p>The following sequence diagram summarizes Project Start scenario:</p>
 <figure id="project-start-with-promcode-with-excel">
 <img src="img/project-start-with-promcode-with-excel.png">
-<figcaption>Fig. <span class="figno">14</span> <span class="fig-title">
+<figcaption>Fig. <span class="figno">12</span> <span class="fig-title">
 Project start with PROMCODE with Excel
 </span></figcaption>
 </figure>
-
-
 </section>
 </section>
 <section rel="bibo:Chapter" resource="#status-reporting-1" typeof="bibo:Chapter" id="status-reporting-1" class="level3">
@@ -2868,15 +2955,15 @@ Project start with PROMCODE with Excel
 <li><p>Excel Client parses the resources and converts them to human readable format to display the resources.</p></li>
 <li><p>Supplier reviews the resources.</p></li>
 </ol>
-<p>Next, Supplier updates and createsthe ScopeItem, WorkItem, Artifact, Measure and Mesasurement resources, based on the current status of the project.</p>
+<p>Next, Supplier updates and creates the ScopeItem, WorkItem, Artifact, Measure and Mesasurement resources, based on the current status of the project.</p>
 <ol start="7" type="1">
 <li>Supplier updates the resources on Excel Client</li>
 </ol>
 <p>Next, Supplier publishes the report reportX to the PROMCODE server.</p>
 <ol start="8" type="1">
-<li><p>Supplier click the button “publish report” on the Excel Client.</p></li>
-<li><p>Excel Client creates Measure and Measurement resources based on the update by Supplier.</p></li>
-<li><p>Excel Client extracts Measure Container and Measurement Container for each Artifact resource, and submits HTTP POST request that includes Measure and Measurement resources to the Measure Container and Measurement Conatiner respectively..</p></li>
+<li><p>Supplier click the button "Publish Report" on the Excel Client.</p></li>
+<li><p>Excel Client creates a content of Measurement resource in RDF, based on the update by Supplier. Excel Client also creates a content of Measure resource as a subresource of the Measurement in RDF.</p></li>
+<li><p>Excel Client extracts Measurement Container for each Artifact resource, and submits HTTP POST request that includes the content of Measurement resource to the Measurement Conatiner.</p></li>
 </ol>
 <p>Listing of Measure resource for code size</p>
 <div class="example"><div class="example-title"><span>Example 16</span></div><pre class="example"><code>&lt;?xml version="1.0"?&gt;
@@ -2924,8 +3011,8 @@ Project start with PROMCODE with Excel
 &lt;oslc_promcode:requiredBy&gt;http://example.com/pm/artifact/2010&lt;/oslc_promcode:requiredBy&gt;
 &lt;/oslc_promcode:WorkItem &gt;</code></pre></div>
 <ol start="12" type="1">
-<li><p>Excel Client creates a new Report resource.</p></li>
-<li><p>Excel Client extracts Report Container from the projX resource, and submits HTTP POST request that includes the Report resource to the Report Container.</p></li>
+<li><p>Excel Client creates a content of Report resource for reportX in RDF.</p></li>
+<li><p>Excel Client extracts Report Container from the projX resource, and submits HTTP POST request that includes the content of Report resource to the Report Container.</p></li>
 </ol>
 <p>Listing of Report resource</p>
 <div class="example"><div class="example-title"><span>Example 20</span></div><pre class="example"><code>&lt;?xml version="1.0"?&gt;
@@ -2960,11 +3047,10 @@ Project start with PROMCODE with Excel
 <p>The following sequence diagram summarizes Status reporting scenario:</p>
 <figure id="status-reporting">
 <img src="img/status-reporting.png">
-<figcaption>Fig. <span class="figno">15</span> <span class="fig-title">
+<figcaption>Fig. <span class="figno">13</span> <span class="fig-title">
 Status Reporting
 </span></figcaption>
 </figure>
-
 </section>
 </section>
 <section rel="bibo:Chapter" resource="#review-and-actions-for-schedule-problems-1" typeof="bibo:Chapter" id="review-and-actions-for-schedule-problems-1" class="level3">
@@ -2977,7 +3063,7 @@ Status Reporting
 </section>
 <section rel="bibo:Chapter" resource="#risk-management-1" typeof="bibo:Chapter" id="risk-management-1" class="level3">
 <h4 id="h4_risk-management-1" role="heading" aria-level="3"><span class="secno">7.3.5 </span>Risk Management</h4>
-<p>This scenario illustrates how OSLC PROMCODE 1.0 may be used in the process of issue management.</p>
+<p>This scenario illustrates how OSLC PROMCODE 1.0 may be used in the process of risk management.</p>
 <section rel="bibo:Chapter" resource="#scenario-2" typeof="bibo:Chapter" id="scenario-2" class="level4">
 <h5 id="h5_scenario-2" role="heading" aria-level="4"><span class="secno">7.3.5.1 </span>Scenario</h5>
 <p>First Acquirer evaluates the reportX and finds possible risks.</p>
@@ -2990,9 +3076,9 @@ Status Reporting
 </ol>
 <p>Next, Acquirer registers a RiskCollection resource that is a placeholder of risks.</p>
 <ol start="6" type="1">
-<li><p>Acquirer clicks the “Create a RiskCollection” button on PROMCODE Server WebUI.</p></li>
+<li><p>Acquirer clicks the "Create RiskCollection" button on PROMCODE Server Web UI.</p></li>
 <li><p>PROMCODE Server Web UI extracts RiskCollection Container from the projX resource.</p></li>
-<li><p>PROMCODE Server Web UI creates a new RiskCollection resource riskCollectionX, and submits HTTP POST request that includes the RiskCollection resource to the RiskCollection Container.</p></li>
+<li><p>PROMCODE Server Web UI creates a content of RiskCollection resource for riskCollectionX in RDF, and submits HTTP POST request that includes the content of RiskCollection resource to the RiskCollection Container.</p></li>
 </ol>
 <p>Listing of RiskCollection resource</p>
 <div class="example"><div class="example-title"><span>Example 21</span></div><pre class="example"><code>&lt;?xml version="1.0"?&gt;
@@ -3004,8 +3090,8 @@ Status Reporting
    &lt;oslc_promcode:belongsTo&gt; http://example.com/pm/projects/100&lt;/oslc_promcode:belongsTo&gt;
 &lt;/oslc_promcode:RiskCollection&gt;</code></pre></div>
 <ol start="9" type="1">
-<li><p>PROMCODE server returns the URL of riskCollectionX resource to PROMCODE Server Web UI.</p></li>
-<li><p>PROMCODE server WebUI displays the URL of riskCollectionX.</p></li>
+<li><p>PROMCODE Server returns the URL of riskCollectionX resource to PROMCODE Server Web UI.</p></li>
+<li><p>PROMCODE Server Web UI displays the URL of riskCollectionX.</p></li>
 </ol>
 <p>Acquirer notify the URL of riskCollectionX to Supplier, and ask to file possible risks.</p>
 <ol start="11" type="1">
@@ -3014,21 +3100,21 @@ Status Reporting
 <p>Supplier already identifies possible risks during project execution, then supplier registers a Risk for riskCollectionX.</p>
 <ol start="12" type="1">
 <li><p>Supplier sets the URL of riskCollectionX to PROMCODE Server Web UI.</p></li>
-<li><p>Supplier click the “File a Risk” button on PROMCODE Server Web UI.</p></li>
-<li><p>PROMCODE Server Web UI creates a new Risk resource, riskX.</p></li>
+<li><p>Supplier click the "File Risk" button on PROMCODE Server Web UI.</p></li>
+<li><p>PROMCODE Server Web UI creates a content of Risk resource for riskX in RDF.</p></li>
 <li><p>PROMCODE Server Web UI extracts ManagedItem Container from projX resource, and submits HTTP POST request that includes riskX resource to the ManagedItem Container.</p></li>
 </ol>
 <p>Listing of Risk resource</p>
 <div class="example"><div class="example-title"><span>Example 22</span></div><pre class="example"><code>&lt;?xml version="1.0"?&gt;
-&lt;oslc_promcode:Issue xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+&lt;oslc_promcode:Risk xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
    xmlns:dcterms="http://purl.org/dc/terms/" xmlns:oslc_promcode="http://open-services.net/ns/promcode#"
    rdf:about="http://example.com/pm/risks/8000"&gt;
    &lt;dcterms:identifier&gt;8000&lt;/dcterms:identifier&gt;
    &lt;dcterms:title&gt;Work load for Make Reservation UI may exceed estimation&lt;/dcterms:title&gt;
    &lt;oslc_promcode:raisedDate&gt;2015-03-15&lt;/oslc_promcode:raisedDate&gt;
    &lt;oslc_promcode:identifiedFor&gt;http://example.com/pm/scopeitem/1010&lt;/oslc_promcode:identifiedFor&gt;
-   &lt;oslc_promcode:stateOfIssue resource=” http://example.com/project/status#open” /&gt;
-&lt;/oslc_promcode:Issue&gt;</code></pre></div>
+   &lt;oslc_promcode:stateOfRisk resource=” http://example.com/project/status#open” /&gt;
+&lt;/oslc_promcode:Risk&gt;</code></pre></div>
 <ol start="16" type="1">
 <li>PROMCODE Server Web UI submits HTTP PUT request to PROMCODE Server to update the riskCollectionX to have the riskX.</li>
 </ol>
@@ -3052,32 +3138,32 @@ Status Reporting
 </ol>
 <p>Acquirer reviews the riskX and creates a new issue.</p>
 <ol start="21" type="1">
-<li><p>Acquirer set the URL of issueX to get the resource to PROMCODDE Server Web UI.</p></li>
-<li><p>PROMCODE Server Web UI submits HTTP GET request to PROMCODE server, and retrieves the issueX.</p></li>
-<li><p>PROMCODE Server returns issueX resource to PROMCODE server WebUI.</p></li>
-<li><p>PROMCODE Server Web UI displays the issueX.</p></li>
-<li><p>Acquire reviews the issueX.</p></li>
+<li><p>Acquirer set the URL of riskX to get the resource to PROMCODDE Server Web UI.</p></li>
+<li><p>PROMCODE Server Web UI submits HTTP GET request to PROMCODE server, and retrieves the riskX.</p></li>
+<li><p>PROMCODE Server returns riskX resource to PROMCODE Server Web UI.</p></li>
+<li><p>PROMCODE Server Web UI displays the riskX.</p></li>
+<li><p>Acquire reviews the riskX.</p></li>
 <li><p>Go to Issue Management scenario to create a new issue if necessary.</p></li>
 </ol>
 <p>Acquirer then closes the riskX.</p>
 <ol start="27" type="1">
-<li><p>Acquirer clicks the “Close” button on PROMCODE Server WebUI, if the riskX is no longer needed.</p></li>
-<li><p>PROMCODE Server Web UI changes the statusOfRisk property of the riskX to “Closed”, and submits HTTP PUT request to PROMCODE Server.</p></li>
+<li><p>Acquirer clicks the "Close Risk" button on PROMCODE Server Web UI, if the riskX is no longer needed.</p></li>
+<li><p>PROMCODE Server Web UI changes the statusOfRisk property of the riskX to "Closed", and submits HTTP PUT request to PROMCODE Server.</p></li>
 </ol>
 <p>Listing of Risk resource</p>
 <div class="example"><div class="example-title"><span>Example 24</span></div><pre class="example"><code>&lt;?xml version="1.0"?&gt;
-&lt;oslc_promcode:Issue xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+&lt;oslc_promcode:Risk xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
    xmlns:dcterms="http://purl.org/dc/terms/" xmlns:oslc_promcode="http://open-services.net/ns/promcode#"
    rdf:about="http://example.com/pm/risks/8000"&gt;
    &lt;dcterms:identifier&gt;8000&lt;/dcterms:identifier&gt;
    &lt;dcterms:title&gt;Work load for Make Reservation may exceed estimation&lt;/dcterms:title&gt;
    &lt;oslc_promcode:raisedDate&gt;2015-03-31&lt;/oslc_promcode:raisedDate&gt;
    &lt;oslc_promcode:identifiedFor&gt;http://example.com/pm/scopeitem/1010&lt;/oslc_promcode:identifiedFor&gt;
-   &lt;oslc_promcode:stateOfIssue resource=” http://example.com/project/status#closed” /&gt;
-&lt;/oslc_promcode:Issue&gt;</code></pre></div>
+   &lt;oslc_promcode:stateOfRisk resource=” http://example.com/project/status#closed” /&gt;
+&lt;/oslc_promcode:Risk&gt;</code></pre></div>
 <ol start="29" type="1">
-<li><p>PROMCODE server returns the closed riskX resource to PROMCODE server WebUI.</p></li>
-<li><p>PROMCODE server WebUI displays the closed riskX.</p></li>
+<li><p>PROMCODE server returns the closed riskX resource to PROMCODE Server Web UI.</p></li>
+<li><p>PROMCODE Server Web UI displays the closed riskX.</p></li>
 </ol>
 </section>
 <section rel="bibo:Chapter" resource="#summary-sequence-diagram-2" typeof="bibo:Chapter" id="summary-sequence-diagram-2" class="level4">
@@ -3085,11 +3171,10 @@ Status Reporting
 <p>The following sequence diagram summarizes Risk Management scenario:</p>
 <figure id="risk-management">
 <img src="img/risk-management.png">
-<figcaption>Fig. <span class="figno">16</span> <span class="fig-title">
+<figcaption>Fig. <span class="figno">14</span> <span class="fig-title">
 Risk Management
 </span></figcaption>
 </figure>
-
 </section>
 </section>
 <section rel="bibo:Chapter" resource="#issue-management-1" typeof="bibo:Chapter" id="issue-management-1" class="level3">
@@ -3100,8 +3185,8 @@ Risk Management
 <h4 id="h4_scenario-3" role="heading" aria-level="3"><span class="secno">7.3.7 </span>Scenario</h4>
 <p>First, Acquirer registers an IssueCollection resource that is a placeholder of issues.</p>
 <ol type="1">
-<li><p>Acquirer clicks the "Create an IssueCollection" button on PROMCODE Server Web UI.</p></li>
-<li><p>PROMCODE Server Web UI creates a new IssueCollection resource, issueCollectionX.</p></li>
+<li><p>Acquirer clicks the "Create IssueCollection" button on PROMCODE Server Web UI.</p></li>
+<li><p>PROMCODE Server Web UI creates a content of IssueCollection resource for issueCollectionX in RDF.</p></li>
 <li><p>PROMCODE Server Web UI extracts IssueCollection Container from the projX resource, and submits HTTP POST request that includes issueCollectionX resource to the IssueCollection Container.</p></li>
 </ol>
 <p>Listing of IssueCollection resource</p>
@@ -3115,7 +3200,7 @@ Risk Management
 &lt;/oslc_promcode:IssueCollection&gt;</code></pre></div>
 <ol start="4" type="1">
 <li><p>PROMCODE Server returns the URL of issueCollectionX resource to PROMCODE Server Web UI.</p></li>
-<li><p>PROMCODE Server WebUI displays the URL of issueCollectionX.</p></li>
+<li><p>PROMCODE Server Web UI displays the URL of issueCollectionX.</p></li>
 </ol>
 <p>Acquirer notify the URL of issueCollectionX to Supplier.</p>
 <ol start="6" type="1">
@@ -3124,8 +3209,8 @@ Risk Management
 <p>Supplier already identifies possible issues during the project execution, then supplier registers an Issue for issueCollectionX.</p>
 <ol start="7" type="1">
 <li><p>Supplier sets the URL of issueCollectionX to PROMCODE Server Web UI.</p></li>
-<li><p>Supplier clicks the "File an Issue" button on PROMCODE Server Web UI.</p></li>
-<li><p>PROMCODE Server Web UI creates a new Issue resource, issueX.</p></li>
+<li><p>Supplier clicks the "File Issue" button on PROMCODE Server Web UI.</p></li>
+<li><p>PROMCODE Server Web UI creates a content of Issue resource for issueX in RDF.</p></li>
 <li><p>PROMCODE Server Web UI extracts ManagedItem Conatiner from the projX resource, and csubmits HTTP POST request that includes the issueX resource to the ManagedItem Container.</p></li>
 </ol>
 <p>Listing of Issue resource</p>
@@ -3171,8 +3256,8 @@ Risk Management
 </ol>
 <p>Acquirer then closes the issueX</p>
 <ol start="21" type="1">
-<li>Acquirer clicks the "Close" button on PROMCODE Server Web UI.</li>
-<li>PROMCODE Server Web UI changes the statusOfIssue property of the issueX to "Closed", and submits HTTP PUT request to PROMCODE Server.</li>
+<li><p>Acquirer clicks the "Close Issue" button on PROMCODE Server Web UI.</p></li>
+<li><p>PROMCODE Server Web UI changes the statusOfIssue property of the issueX to "Closed", and submits HTTP PUT request to PROMCODE Server.</p></li>
 </ol>
 <p>Listing of Issue resource</p>
 <div class="example"><div class="example-title"><span>Example 28</span></div><pre class="example"><code>&lt;?xml version="1.0"?&gt;
@@ -3186,20 +3271,18 @@ Risk Management
    &lt;oslc_promcode:stateOfIssue resource="http://example.com/project/status#closed" /&gt;
 &lt;/oslc_promcode:Issue&gt;</code></pre></div>
 <ol start="23" type="1">
-<li>PROMCODE Server returns the closed issueX resource to PROMCODE Server Web UI.</li>
-<li>PROMCODE Server Web UI displays the closed issueX.</li>
+<li><p>PROMCODE Server returns the closed issueX resource to PROMCODE Server Web UI.</p></li>
+<li><p>PROMCODE Server Web UI displays the closed issueX.</p></li>
 </ol>
 <section rel="bibo:Chapter" resource="#summary-sequence-diagram-3" typeof="bibo:Chapter" id="summary-sequence-diagram-3" class="level4">
 <h5 id="h5_summary-sequence-diagram-3" role="heading" aria-level="4"><span class="secno">7.3.7.1 </span>Summary Sequence Diagram</h5>
 <p>The following sequence diagram summarizes Issue Management scenario:</p>
 <figure id="issue-management">
 <img src="img/issue-management.png">
-<figcaption>Fig. <span class="figno">17</span> <span class="fig-title">
+<figcaption>Fig. <span class="figno">15</span> <span class="fig-title">
 Issue Management
 </span></figcaption>
 </figure>
-
-
 </section>
 </section>
 <section rel="bibo:Chapter" resource="#plan-change-1" typeof="bibo:Chapter" id="plan-change-1" class="level3">
@@ -3235,8 +3318,7 @@ Issue Management
    &lt;oslc_promcode:actualSize&gt;25&lt;/oslc_promcode:actualSize&gt;
 &lt;/oslc_promcode:ScopeItem&gt;</code></pre></div>
 <ol start="9" type="1">
-<li>Excel Client creates a new Measure resource.</li>
-<li>Excel Client extracts ManagedItem Container from the projX resource, and submits HTTP POST request that includes the Measure resource to the ManagedItem Container.</li>
+<li>Excel Client creates a content of Measure resource in RDF, as a subresource of the Target resource.</li>
 </ol>
 <p>Listing of Measure resource for code size</p>
 <div class="example"><div class="example-title"><span>Example 30</span></div><pre class="example"><code>&lt;?xml version="1.0"?&gt;
@@ -3248,7 +3330,7 @@ Issue Management
    &lt;oslc_promcode:metricOfMeasure resource="http://open-services.net/ns/ems/metric#Sloc" /&gt;
    &lt;oslc_promcode:unitOfMeasure resource="http://open-services.net/ns/ems/unit#Loc" /&gt;
 &lt;/oslc_promcode:Measure&gt;</code></pre></div>
-<ol start="11" type="1">
+<ol start="10" type="1">
 <li>Excel Client submit HTTP PUT request to the PROMCODE server to update Target resource.</li>
 </ol>
 <p>Listing of Target resource</p>
@@ -3260,8 +3342,8 @@ Issue Management
    &lt;oslc_promcode:determins&gt;http://example.com/pm/measures/6102&lt;/oslc_promcode:determins&gt;
    &lt;oslc_promcode:determins&gt;http://example.com/pm/measures/6200&lt;/oslc_promcode:determins&gt;
 &lt;/oslc_promcode:Target&gt;</code></pre></div>
-<ol start="12" type="1">
-<li><p>Excel Client creates a new Plan resource, planX-2.</p></li>
+<ol start="11" type="1">
+<li><p>Excel Client creates a content of Plan resource for planX-2 in RDF.</p></li>
 <li><p>Excel Client extracts Plan Conatiner from the projX resource, and submits HTTP POST request that includes the planX-2 resource to the Plan Container.</p></li>
 </ol>
 <p>Listing of updated Plan resource</p>
@@ -3274,16 +3356,16 @@ Issue Management
    &lt;oslc_promcode:belongsTo&gt;http://example.com/pm/projects/100&lt;/oslc_promcode:belongsTo &gt;
    &lt;oslc_promcode:collects&gt;http://example.com/pm/scopeitems/1010&lt;/oslc_promcode:collects &gt;
 &lt;/oslc_promcode:Plan&gt;</code></pre></div>
-<ol start="14" type="1">
+<ol start="13" type="1">
 <li><p>PROMCODE Server returns the URL of planX-2.</p></li>
 <li><p>Excel Client displays the URL of planX-2 so that Acquirer can get the URL.</p></li>
 </ol>
 <p>Now the Plan resource planX-2 is created and it’s ready to review by Supplier. Acquirer notifies the URL of planX-2 to Supplier.</p>
-<ol start="16" type="1">
+<ol start="15" type="1">
 <li>Acquirer sends an e-mail which contains the URL of planX-2.</li>
 </ol>
 <p>Upon the notification, Supplier starts review of the change of the plan.</p>
-<ol start="17" type="1">
+<ol start="16" type="1">
 <li><p>Supplier gets the URL of planX-2 from the e-mail, then sets it to the Excel Client.</p></li>
 <li><p>Excel Client submits HTTP GET request to the PROMCODE Server and retrieves the planX-2 resource.</p></li>
 <li><p>Excel Client parses the planX-2 resources and lists associated resources, such as ScopeItem, WorkItem and Artifact resources.</p></li>
@@ -3299,14 +3381,10 @@ Issue Management
 <p>The following sequence diagram summarizes Plan Change scenario:</p>
 <figure id="plan-change">
 <img src="img/plan-change.png">
-<figcaption>Fig. <span class="figno">18</span> <span class="fig-title">
+<figcaption>Fig. <span class="figno">16</span> <span class="fig-title">
 Plan Change
 </span></figcaption>
 </figure>
-
-
-
-
 </section>
 </section>
 </section>
