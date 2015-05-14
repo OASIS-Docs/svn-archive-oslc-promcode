@@ -171,7 +171,7 @@ aside.example div.example div.example-title {
   
     <h2 property="bibo:subtitle" id="subtitle">OASIS Working Draft</h2>
   
-  <h2 id="x14-may-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-05-14T02:54:51.000Z"><time class="dt-published" datetime="2015-05-14">14 May 2015</time></h2>
+  <h2 id="x14-may-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-05-14T02:55:34.000Z"><time class="dt-published" datetime="2015-05-14">14 May 2015</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -377,18 +377,10 @@ Collaborative Software Development
 </section>
 <section rel="bibo:Chapter" resource="#promcode-architecture" typeof="bibo:Chapter" id="promcode-architecture" class="level1">
 <!--OddPage--><h2 id="h2_promcode-architecture" role="heading" aria-level="1"><span class="secno">2. </span>PROMCODE Architecture</h2>
-<p>PROMCODE is intended to provide a common interface to exchange the management data across the organizational boundaries. Figure 1 illustrates the a generic model of collaborative software development. A set of organizations, including A, B1, …, Bn, C11, …, C1m, …Cnm, are working together to deliver a software system. We assume two roles between any two organizations working together, that are, acquirer and supplier. The goal of PROMCODE specification is to provide an open standard interface to exchange the management data between acquirer and supplier. Therefore, we only use the role of acquirere and supplier throughout this specification. Here, we assume the schema of management data and its management tool of each organization is different.</p>
-<figure id="fig-collaborative-software-development">
-<img src="img/CollaborativeSoftwareDevelopment.png" width="80%">
-<figcaption>Fig. <span class="figno">2</span> <span class="fig-title">
-Collaborative Software Development
-</span></figcaption>
-</figure>
-
 <p>To enable to share the management data through the PROMCODE specification, the PROMCODE specification consists of two layers: domain model and resource definitions as illustrated in Figure 2. The domain model is an abstract definition of the structure of the project management data. The resource definition defines the data schema of the domain model data in terms of RDF resources. The RDF resource description is based on the LDP (Linked Data Platform) [LDP ] and OSLC Core [].</p>
 <figure id="fig-solution-framework">
 <img src="img/SolutionFramework.png" width="80%">
-<figcaption>Fig. <span class="figno">3</span> <span class="fig-title">
+<figcaption>Fig. <span class="figno">2</span> <span class="fig-title">
 Solution Framework
 </span></figcaption>
 </figure>
@@ -398,12 +390,12 @@ Solution Framework
 <!--OddPage--><h2 id="h2_promcode-domain-model-specification" role="heading" aria-level="1"><span class="secno">3. </span>PROMCODE Domain Model Specification</h2>
 <section rel="bibo:Chapter" resource="#domain-model" typeof="bibo:Chapter" id="domain-model" class="level2">
 <h3 id="h3_domain-model" role="heading" aria-level="2"><span class="secno">3.1 </span>Domain Model</h3>
-<a class="fig-ref" href="#fig-domain-model">Fig. <span class="figno">4</span> <span class="fig-title">
+<a class="fig-ref" href="#fig-domain-model">Fig. <span class="figno">3</span> <span class="fig-title">
 PROMCODE Domain Model
 </span></a> illustrates PROMIS Domain Model.
 <figure id="fig-domain-model">
 <img src="img/DomainModel.png" width="80%">
-<figcaption>Fig. <span class="figno">4</span> <span class="fig-title">
+<figcaption>Fig. <span class="figno">3</span> <span class="fig-title">
 PROMCODE Domain Model
 </span></figcaption>
 </figure>
@@ -933,12 +925,12 @@ Actual
 </tbody></table>
 </center>
 
-<p><a class="fig-ref" href="#fig-example-project-model">Fig. <span class="figno">5</span> <span class="fig-title">
+<p><a class="fig-ref" href="#fig-example-project-model">Fig. <span class="figno">4</span> <span class="fig-title">
 Example of Project Model for Progress Management
 </span></a> illustrates the corresponding project model. Function and Sub Function are subclasses of ScopeItem, and the Analysis, Design, and Coding activities are subclasses of WorkItem. A Function is decomposed into a collection of SubFunctions which have three kinds of required WorkItems for implementation. This structure indicates that all project management data in Table 1 can be represented as instances of the PROMCODE Domain Model classes of ScopeItem and WorkItem.</p>
 <figure id="fig-example-project-model">
 <img src="img/example-project-model.png">
-<figcaption>Fig. <span class="figno">5</span> <span class="fig-title">
+<figcaption>Fig. <span class="figno">4</span> <span class="fig-title">
 Example of Project Model for Progress Management
 </span></figcaption>
 </figure>
@@ -1046,12 +1038,12 @@ M2-2
 </center>
 
 
-<p><a class="fig-ref" href="#fig-example-project-model-quality">Fig. <span class="figno">6</span> <span class="fig-title">
+<p><a class="fig-ref" href="#fig-example-project-model-quality">Fig. <span class="figno">5</span> <span class="fig-title">
 Example of Project Model for Quality Management
 </span></a> illustrates the corresponding project model. Requirement is a subclass of ScopeItem and Module is a subclass of Artifact. A Requirement is used to group Modules that implement it. The structure indicates that all project management data in Table 2 can be represented as instances of PROMCODE Domain Model classes of ScopeItem, Artifact, and Measure.</p>
 <figure id="fig-example-project-model-quality">
 <img src="img/example-project-model-quality.png">
-<figcaption>Fig. <span class="figno">6</span> <span class="fig-title">
+<figcaption>Fig. <span class="figno">5</span> <span class="fig-title">
 Example of Project Model for Quality Management
 </span></figcaption>
 </figure>
@@ -1149,7 +1141,7 @@ Example of Project Model for Quality Management
 <p>OSLC PROMCODE service providers <strong><em title="MUST" class="rfc2119">MUST</em></strong> provide set of LDP containers. The diagram below illustrates the PROMCODE LDP containers and relationshops with PROMCODE resources.</p>
 <figure id="fig-containers">
 <img src="img/containers.png" width="80%">
-<figcaption>Fig. <span class="figno">7</span> <span class="fig-title">
+<figcaption>Fig. <span class="figno">6</span> <span class="fig-title">
 <code>PROMCODE LDP Containers</code>
 </span></figcaption>
 </figure>
@@ -2531,7 +2523,7 @@ Its value is a date-time.</p>
 <p>The specification define data interface between acquire and supplier. The project team can be formed by chaining the acquirer and supplier through the PROMCODE interface. Assume that the plan is completed and project scope is defined, which implies that scope definition including planning is out of scope of PROMCODE.</p>
 <figure id="project-team-by-acquirers-and-suppliers">
 <img src="img/project-team-by-acquirers-and-suppliers.png">
-<figcaption>Fig. <span class="figno">8</span> <span class="fig-title">
+<figcaption>Fig. <span class="figno">7</span> <span class="fig-title">
 Project team by acquirers and suppliers
 </span></figcaption>
 </figure>
@@ -2542,7 +2534,7 @@ Project team by acquirers and suppliers
 <p>There are three deployment patterns. The deployment pattern ‘A’ is appropriate for PROMCODE. The deployment pattern ‘B’ and ‘C’ is deliberative ones. The difference between them is network location.</p>
 <figure id="deployment-pattern-a">
 <img src="img/deployment-pattern-a.png">
-<figcaption>Fig. <span class="figno">9</span> <span class="fig-title">
+<figcaption>Fig. <span class="figno">8</span> <span class="fig-title">
 Deployment Pattern A
 </span></figcaption>
 </figure>
@@ -2551,7 +2543,7 @@ Deployment Pattern A
 <p>In many cases, the supplier and acquirer use different project management tools including Excel of different schema.</p>
 <figure id="deployment-pattern-b-and-c">
 <img src="img/deployment-pattern-b-and-c.png">
-<figcaption>Fig. <span class="figno">10</span> <span class="fig-title">
+<figcaption>Fig. <span class="figno">9</span> <span class="fig-title">
 Deployment Pattern B and C
 </span></figcaption>
 </figure>
@@ -2567,7 +2559,7 @@ Deployment Pattern B and C
 <p>Project initiation and planning phase in PMBOK is out of scope in this use case. The project execution phase and project closing phase are target scope.</p>
 <figure id="scope-of-use-cases">
 <img src="img/scope-of-use-cases.png">
-<figcaption>Fig. <span class="figno">11</span> <span class="fig-title">
+<figcaption>Fig. <span class="figno">10</span> <span class="fig-title">
 Scope of Use Cases
 </span></figcaption>
 </figure>
@@ -2796,7 +2788,7 @@ Scope of Use Cases
 </ol>
 <figure id="fig-data-xls">
 <img src="img/data-xls.png" width="80%">
-<figcaption>Fig. <span class="figno">12</span> <span class="fig-title">
+<figcaption>Fig. <span class="figno">11</span> <span class="fig-title">
 <code>data.xls</code>
 </span></figcaption>
 </figure>
@@ -2894,7 +2886,7 @@ Scope of Use Cases
 <p>The following sequence diagram summarizes Project Start scenario:</p>
 <figure id="project-start-with-promcode-with-excel">
 <img src="img/project-start-with-promcode-with-excel.png">
-<figcaption>Fig. <span class="figno">13</span> <span class="fig-title">
+<figcaption>Fig. <span class="figno">12</span> <span class="fig-title">
 Project start with PROMCODE with Excel
 </span></figcaption>
 </figure>
@@ -3009,7 +3001,7 @@ Project start with PROMCODE with Excel
 <p>The following sequence diagram summarizes Status reporting scenario:</p>
 <figure id="status-reporting">
 <img src="img/status-reporting.png">
-<figcaption>Fig. <span class="figno">14</span> <span class="fig-title">
+<figcaption>Fig. <span class="figno">13</span> <span class="fig-title">
 Status Reporting
 </span></figcaption>
 </figure>
@@ -3134,7 +3126,7 @@ Status Reporting
 <p>The following sequence diagram summarizes Risk Management scenario:</p>
 <figure id="risk-management">
 <img src="img/risk-management.png">
-<figcaption>Fig. <span class="figno">15</span> <span class="fig-title">
+<figcaption>Fig. <span class="figno">14</span> <span class="fig-title">
 Risk Management
 </span></figcaption>
 </figure>
@@ -3243,7 +3235,7 @@ Risk Management
 <p>The following sequence diagram summarizes Issue Management scenario:</p>
 <figure id="issue-management">
 <img src="img/issue-management.png">
-<figcaption>Fig. <span class="figno">16</span> <span class="fig-title">
+<figcaption>Fig. <span class="figno">15</span> <span class="fig-title">
 Issue Management
 </span></figcaption>
 </figure>
@@ -3348,7 +3340,7 @@ Issue Management
 <p>The following sequence diagram summarizes Plan Change scenario:</p>
 <figure id="plan-change">
 <img src="img/plan-change.png">
-<figcaption>Fig. <span class="figno">17</span> <span class="fig-title">
+<figcaption>Fig. <span class="figno">16</span> <span class="fig-title">
 Plan Change
 </span></figcaption>
 </figure>
