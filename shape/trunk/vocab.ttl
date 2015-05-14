@@ -1,7 +1,7 @@
 # Author: Arthur Ryman, ryman@ca.ibm.com
 #         Shigeaki Matsumoto, s-matsumoto@cw.jp.nec.com
 #
-# Last modified: 2015-01-19
+# Last modified: 2015-05-14
 
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
@@ -10,7 +10,7 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-@prefix : <http://docs.oasis-open.org/oslc_promcode/ns/core#> .
+@prefix : <http://open-services.net/ns/promcode#> .
 
 # prefixes for terms used in the vocabulary
 
@@ -22,8 +22,8 @@
 	oslc:prefix "foaf" ;
 	oslc:prefixBase foaf: .
 
-<#promcode> a oslc:PrefixDefinition ;
-	oslc:prefix "promcode" ;
+<#oslc_promcode> a oslc:PrefixDefinition ;
+	oslc:prefix "oslc_promcode" ;
 	oslc:prefixBase : .
 
 # the vocabulary
@@ -96,12 +96,12 @@ ManagedItemCollection has three concrete subclasses such as Plan, Report and Iss
 	rdfs:label "Target" ;
 	rdfs:comment """A target is value at which an artifact should be achieved by a supplier until the project completes.""" .
 
-:Measure
-	a rdfs:Class ;
-	rdfs:isDefinedBy : ;
-	rdfs:label "Measure" ;
-	rdfs:comment """A measure is an observation of some measurable aspect of an artifact. 
-Note that measure resources refer to Metric resources to specify what is being measured.""" .
+#:Measure
+#	a rdfs:Class ;
+#	rdfs:isDefinedBy : ;
+#	rdfs:label "Measure" ;
+#	rdfs:comment """A measure is an observation of some measurable aspect of an artifact. 
+#Note that measure resources refer to Metric resources to specify what is being measured.""" .
 
 :Plan
 	a rdfs:Class ;
@@ -284,13 +284,13 @@ A measurement measures an artifact.""" ;
 	rdfs:domain :Measurement ;
 	rdfs:range :Artifact .	
 
-:metric
-	a rdf:Property ;
-	rdfs:isDefinedBy : ;
-	rdfs:label "metric" ;
-	rdfs:comment """metric is a relation between Measure and Metric.
-It defines type of size which a Measure refer to. """ ;
-	rdfs:domain :Measure .
+#:metric
+#	a rdf:Property ;
+#	rdfs:isDefinedBy : ;
+#	rdfs:label "metric" ;
+#	rdfs:comment """metric is a relation between Measure and Metric.
+#It defines type of size which a Measure refer to. """ ;
+#	rdfs:domain :Measure .
 	
 :metricOfScopeItemSize
 	a rdf:Property ;
@@ -300,14 +300,14 @@ It defines type of size which a Measure refer to. """ ;
 It defines type of size which all the ScopeItems refer to in a project. """ ;
 	rdfs:domain :Project .
 
-:observes 
-	a rdf:Property ;
-	rdfs:isDefinedBy : ;
-	rdfs:label "observes" ;
-	rdfs:comment """observes is a relation bewteen measurements and measures.
-A measurement observes a measure.""" ;
-	rdfs:domain :Measurement ;
-	rdfs:range :Measure .
+#:observes 
+#	a rdf:Property ;
+#	rdfs:isDefinedBy : ;
+#	rdfs:label "observes" ;
+#	rdfs:comment """observes is a relation bewteen measurements and measures.
+#A measurement observes a measure.""" ;
+#	rdfs:domain :Measurement ;
+#	rdfs:range :Measure .
 
 :plannedEndDate
 	a rdf:Property ;
@@ -403,14 +403,14 @@ The State resources defines set of values which represent state of issue.""" ;
 The State resources defines set of values which represent state of risk.""" ;
 	rdfs:domain :Issue .
 	
-:unitOfMeasure
-	a rdf:Property ;
-	rdfs:isDefinedBy : ;
-	rdfs:label "unitOfMeasure" ;
-	rdfs:comment """unitOfmeasure is a relation between Measure and UnitOfMeasure. 
-It is unit of volume. 
-If acquirer sums up same type of measures in report, the value should be converted according to the unit.""" ;
-	rdfs:domain :Measure .
+#:unitOfMeasure
+#	a rdf:Property ;
+#	rdfs:isDefinedBy : ;
+#	rdfs:label "unitOfMeasure" ;
+#	rdfs:comment """unitOfmeasure is a relation between Measure and UnitOfMeasure. 
+#It is unit of volume. 
+#If acquirer sums up same type of measures in report, the value should be converted according to the unit.""" ;
+#	rdfs:domain :Measure .
 
 :unitOfScopeItemSize
 	a rdf:Property ;
@@ -421,12 +421,12 @@ It is unit of volume.
 It defines volume of size which all the ScopeItems refer to in a project. """ ;
 	rdfs:domain :Project .
 
-:value 
-	a rdf:Property ;
-	rdfs:isDefinedBy : ;
-	rdfs:label "value" ;
-	rdfs:comment """value is a property of measure resources.
-It is either the actual value of a measurement or criteria value of a Target.""" ;
-	rdfs:domain :Measure .
+#:value 
+#	a rdf:Property ;
+#	rdfs:isDefinedBy : ;
+#	rdfs:label "value" ;
+#	rdfs:comment """value is a property of measure resources.
+#It is either the actual value of a measurement or criteria value of a Target.""" ;
+#	rdfs:domain :Measure .
 
 	
