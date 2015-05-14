@@ -160,7 +160,7 @@ ManageItem is a super class which abstracts five kinds of managed entities, that
 
 ### ManagedItemCollection
 
-A managed item collection is a collection of ManagedItems with a specific concern. Any type of ManagedItems, that is, ScopeItems, WorkItems, Artifacts, Issues, or Risks can be collected in a ManagedItemCollection as a snapshot on a specified date. ManagedItemCollection has four concrete subclasses such as Plan, Report, IssueCollection, and RiskCollection. A ManagedItemCollection necessary belongs to a Project. 
+A managed item collection is a collection of ManagedItems with a specific concern. Any type of ManagedItems, that is, ScopeItems, WorkItems, Artifacts, Issues, or Risks can be collected in a ManagedItemCollection as a snapshot on a specified date. ManagedItemCollection has four concrete subclasses such as Plan, Report, IssueCollection, and RiskCollection. A ManagedItemCollection must belong to a Project. 
 
 1. Attributes
 	1. Identifier: String [1]
