@@ -1,8 +1,8 @@
 ﻿# PROMCODE Service Specification
 
-PROMCODE Service is a service to exchange project management data
-defined by the PROMCODE domain model specification described in section
-3.
+PROMCODE services are a set of services to exchange project management data
+defined by the PROMCODE resource definitions described in section
+5.
 
 This section defines service interfaces which PROMCODE service providers
 **MUST**, **SHOULD**, or **MAY** support.
@@ -23,44 +23,44 @@ Core Specification to get further details on each of these requirements.
   [**Requirement**](#sorted_table)   [**Level**](#sorted_table)   [**Meaning**](#sorted_table)
                                                                   
 
-  Unknown properties and content     MUST                         OSLC services MAY ignore unknown content and OSLC clients MUST preserve unknown content
+  Unknown properties and content     MUST                         PROMCODE service providers MAY ignore unknown content and OSLC clients MUST preserve unknown content
                                                                   
 
-  Resource Operations                MUST                         OSLC service MUST support resource operations defined by [LDP](#bib-LDP)
+  Resource Operations                MUST                         PROMCODE service providers MUST support resource operations defined by [LDP](#bib-LDP)
                                                                   
 
-  Resource Paging                    MAY                          OSLC services MAY provide paging for resources defined by Linked Data Platform Paging 1.0 [LDPPaging](#bib-LDPPaging)
+  Resource Paging                    MAY                          PROMCODE service providers MAY provide paging for resources defined by Linked Data Platform Paging 1.0 [LDPPaging](#bib-LDPPaging)
                                                                   
 
-  Delegated UI Dialogs               MAY                          OSLC Services MAY offer delegated UI dialogs (creation and selection) 
+  Delegated UI Dialogs               MAY                          PROMCODE service providers MAY offer delegated UI dialogs (creation and selection) 
                                                                   
 
-  UI Preview                         MAY                          OSLC Services MAY offer UI previews for resources that may be referenced by other resources. UI preview is defined by [OSLCPreview3](#bib-OSLCPreview3)
+  UI Preview                         MAY                          PROMCODE service providers MAY offer UI previews for resources that may be referenced by other resources. UI preview is defined by [OSLCPreview3](#bib-OSLCPreview3)
                                                                   
 
-  HTTP Basic Authentication          MAY                          OSLC Services MAY support Basic Authentication and SHOULD only do so only over HTTPS
+  HTTP Basic Authentication          MAY                          PROMCODE service providers MAY support Basic Authentication and SHOULD only do so only over HTTPS
                                                                   
 
-  OAuth Authentication               MAY                          OSLC Services MAY support OAuth and can indicate the required OAuth URLs via the service provider resource.
+  OAuth Authentication               MAY                          PROMCODE service providers MAY support OAuth and can indicate the required OAuth URLs via the service provider resource.
                                                                   
 
-  Error Responses                    MAY                          OSLC Services MAY provide error responses using Core defined error formats [OSLCVocab3](#bib-OSLCVocab3).
+  Error Responses                    MAY                          PROMCODE service providers MAY provide error responses using Core defined error formats [OSLCVocab3](#bib-OSLCVocab3).
                                                                   
 
-  Turtle Representations             MUST                         OSLC services MUST provide a Turtle representations for HTTP GET requests and SHOULD support Turtle representations on POST and PUT requests.
+  Turtle Representations             MUST                         PROMCODE service providers MUST provide a Turtle representations for HTTP GET requests and SHOULD support Turtle representations on POST and PUT requests.
                                                                   
 
-  JSON-LD Representations            MUST                         OSLC services MUST provide a JSON-LD representation for HTTP GET, POST and PUT requests
+  JSON-LD Representations            MUST                         PROMCODE service providers MUST provide a JSON-LD representation for HTTP GET, POST and PUT requests
 
-  XML Representations                MAY                          OSLC services MAY provide a XML representation for HTTP GET, POST and PUT requests
+  XML Representations                MAY                          PROMCODE service providers MAY provide a XML representation for HTTP GET, POST and PUT requests
 
-  HTML Representations               MAY                          OSLC services MAY provide HTML representations for HTTP GET requests
+  HTML Representations               MAY                          PROMCODE service providers MAY provide HTML representations for HTTP GET requests
                                                                   
   ---------------------------------- ---------------------------- ----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ## Specification Versioning
 
-Service providers that support the resource formats and services in this
+PROMCODE service providers that support the resource formats and services in this
 specification MUST use HTTP response header of OSLC-Core-Version with a
 value of 3.0. Consumers MAY request formats and services defined in this
 document by providing a HTTP request header of OSLC-Core-Version with
@@ -75,7 +75,7 @@ namespace prefix oslc\_promcode.
 
 ## PROMCODE LDP Containers
 
-OSLC PROMCODE service providers **MUST** provide set of LDP containers.
+PROMCODE service providers **MUST** provide set of LDP containers.
 The diagram below illustrates the PROMCODE LDP containers and relationshops
 with PROMCODE resources.
 
@@ -90,7 +90,7 @@ All PROMCODE LDP containers **MUST** be a [LDP Basic Contaiener](http://www.w3.o
 
 ### Project Container Resource
 
-OSLC PROMCODE service providers **MUST** provide a 
+PROMCODE service providers **MUST** provide a 
 [Project Container Resource](#Project_Container_Resource) that can be 
 retrieved at a implementation dependent URI.
 
@@ -98,19 +98,23 @@ The Project Container resource **MUST** be a [LDP Basic Contaiener](http://www.w
 
 ### Creation of Resources
 
-OSLC PROMCODE consumers can create a PROMCODE resource through a corresponding PROMCODE LDP container.
+PROMCODE consumers can create a PROMCODE resource through a corresponding PROMCODE LDP container.
 For example, [Plan](#plan-1) resource can be created by sending an HTTP POST resuest to a PlanContainer resource. 
 The behaviors are described in [LDP](#bib-LDP).
 
 
 ### Query Capabilities
 
-OSLC PROMCODE service providers **MAY** provide query capabilities.
+PROMCODE LDP containers **MAY** provide query capabilities.
 
-OSLC PROMCODE service providers **MAY** include the target URI of a 
+PROMCODE LDP containers **MAY** include the target URI of a 
 Link: <query-URI>; rel="http://open-services.net/ns/core#queryType"
-header on an HTTP response to a Project Container resource.
+header on an HTTP response to a PROMCODE LDP container resource.
 
 ~~~~~{.example}
-Link: <http://example.com/promcode/sparql>; rel="http://open-services.net/ns/core#queryType" 
+Link: <http://example.com/promcode/query>; rel="oslcQuery" ,
+~~~~~
+
+~~~~~{.example}
+Link: <http://example.com/promcode/sparql>; rel="http://open-services.net/ns/core#queryCapability"; type="http://www.w3.org/TR/sparql11-query/" 
 ~~~~~
