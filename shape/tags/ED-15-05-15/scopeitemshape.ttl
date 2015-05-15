@@ -1,0 +1,46 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix oslc: <http://open-services.net/ns/core#> .
+@prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
+@prefix shapebase: <http://open-services.net/ns/promcode/shapes/1.0/> .
+
+@base <http://open-services.net/ns/promcode/shapes/1.0/ScopeItem>.
+
+<> a oslc:ResourceShape ;
+    dcterms:title "Shape resource of a ScopeItem"^^rdf:XMLLiteral ;
+    dcterms:description "Shape resource of a ScopeItem uses ext:extendsShape to ManagedItem." ;
+    oslc:describes oslc_promcode:ScopeItem ;
+    ext:extendsShape shapebase:ManagedItem ;
+    oslc:property
+        <#plannedSize> ,
+        <#actualSize> ,
+        <#isPartOf>
+    .
+
+<#plannedSize> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:plannedSize;
+    dcterms:description "plannedSize is an estimate of the planned size of a scope item. The unit of size is implicit because an acquirer and suppliers preliminarily agree the unit of size." ;
+    oslc:name "plannedSize" ;
+    oslc:occurs oslc:Zero-or-one ;
+    oslc:valueType xsd:decimal
+    .
+
+<#actualSize> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:actualSize;
+    dcterms:description "actualSize is a measurement of the actual size of a scope item. " ;
+    oslc:name "actualSize" ;
+    oslc:occurs oslc:Zero-or-one ;
+    oslc:valueType xsd:decimal
+    .
+
+<#isPartOf> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:isPartOf;
+    dcterms:description "isPartOf is a relation between child ScopeItem and its parent ScopeItem. A ScopeItem may have multiple child ScopeItems." ;
+    oslc:name "isPartOf" ;
+    oslc:occurs oslc:Zero-or-one ;
+    oslc:valueType oslc:Resource ;
+    oslc:valueShape <> ;
+    oslc:range oslc_promcode:ScopeItem
+    .

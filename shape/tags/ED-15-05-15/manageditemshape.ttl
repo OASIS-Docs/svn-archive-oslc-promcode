@@ -1,0 +1,39 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix oslc: <http://open-services.net/ns/core#> .
+@prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
+
+@base <http://open-services.net/ns/promcode/shapes/1.0/shape/ManagedItem>.
+
+<> a oslc:ResourceShape ;
+  dcterms:title "Shape resource of a ManagedItem."^^rdf:XMLLiteral ;
+  dcterms:description "Shape resource of a ManagedItem is a foundamental resource for ext:extendsShape by Artifact, ScopeItem and WorkItem." ;
+  oslc:describes oslc_promcode:ManagedItem ;
+  oslc:property
+    <#dcterms-identifier> ,
+    <#dcterms-title> ,
+    <#dcterms-description>
+.
+
+<#dcterms-identifier> a oslc:Property ;
+    oslc:propertyDefinition dcterms:identifier ;
+    dcterms:description "A unique identifier for a ManagedItem and ManagedItemCollection. ";
+	oslc:name "identifier" ;
+	oslc:valueType xsd:string ;
+	oslc:occurs oslc:Exactly-one .
+
+<#dcterms-title> a oslc:Property ;
+    oslc:propertyDefinition dcterms:title ;
+    dcterms:description "A title string for a ManagedItem and ManagedItemCollection.";
+	oslc:name "title" ;
+	oslc:valueType xsd:string ;
+	oslc:occurs oslc:Zero-or-one .
+
+<#dcterms-description> a oslc:Property ;
+	oslc:propertyDefinition dcterms:description ;
+	dcterms:description "description is a property of ManagedItem to help human to understand the abstract of the item.";
+	oslc:name "description" ;
+	oslc:valueType xsd:string ;
+	oslc:occurs oslc:Zero-or-one .

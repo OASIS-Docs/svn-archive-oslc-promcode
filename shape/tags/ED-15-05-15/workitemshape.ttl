@@ -1,0 +1,83 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix oslc: <http://open-services.net/ns/core#> .
+@prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
+@prefix shapebase: <http://open-services.net/ns/promcode/shapes/1.0/> . 
+
+@base <http://open-services.net/ns/promcode/shapes/1.0/WorkItem>.
+
+<> a oslc:ResourceShape ;
+    dcterms:title "Shape resource of a WorkItem" ;
+    oslc:name "WorkItem" ;
+    oslc:describes oslc_promcode:WorkItem ;
+    ext:extendsShape shapebase:ManagedItem ;
+    oslc:property
+        <#plannedStartDate> ,
+        <#actualStartDate> ,
+        <#plannedEndDate> ,
+        <#actualEndDate> ,
+        <#isPartOf> ,
+        <#requiredBy> ,
+        <#representedBy>    	
+    .
+
+<#plannedStartDate> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:plannedStartDate;
+    dcterms:description "plannedStartDate is a property of WorkItem that defines when the project should be started." ;
+    oslc:name "plannedStartDate" ;
+    oslc:valueType xsd:dateTime ;
+    oslc:occurs oslc:Zero-or-one
+    .
+<#actualStartDate> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:actualStartDate;
+    dcterms:description "actualStartDate is a property of WorkItem that stands for actual start date of the project." ;
+    oslc:name "actualStartDate" ;
+    oslc:valueType xsd:dateTime ;
+    oslc:occurs oslc:Zero-or-one
+    .
+<#plannedEndDate> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:plannedEndDate;
+    dcterms:description "plannedEndDate is a property of WorkItem that defines when the project should be end." ;
+    oslc:name "plannedEndDate" ;
+    oslc:valueType xsd:dateTime ;
+    oslc:occurs oslc:Zero-or-one
+    .
+<#actualEndDate> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:actualEndDate;
+    dcterms:description "actualEndDate is a property of WorkItem that stands for actual end date of the project." ;
+    oslc:name "actualEndDate" ;
+    oslc:valueType xsd:dateTime ;
+    oslc:occurs oslc:Zero-or-one
+    .
+
+<#isPartOf> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:isPartOf;
+    dcterms:description "isPartOf is a relation between a child WorkItem and its parent WorkItem. A WorkItem may have multiple child WorkItems." ;
+    oslc:name "isPartOf" ;
+    oslc:occurs oslc:Zero-or-one ;
+    oslc:valueType oslc:Resource ;
+    oslc:range oslc_promcode:WorkItem;
+    oslc:valueShape <>
+    .
+
+<#requiredBy> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:requiredBy;
+    dcterms:description "requiredBy is a relation between work items and managed items. A work item may be required by a scope item or an artifact." ;
+    oslc:name "requiredBy" ;
+    oslc:occurs oslc:Zero-or-many ;
+    oslc:valueType oslc:Resource ;
+    oslc:range oslc_promcode:ScopeItem, oslc_promcode:Artifact ;
+    oslc:valueShape
+        shapebase:ScopeItem ,
+        shapebase:Artifact
+    .
+
+<#representedBy> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:representedBy;
+    dcterms:description "representedBy is a relation between work items and people. A work item may be represented by a person who acts as the contact for the work item. This person is responsible for the progress of this work item. This person may or may not actually do the required work." ;
+    oslc:name "representedBy" ;
+    oslc:occurs oslc:Zero-or-one;
+    oslc:valueType oslc:AnyResource
+    .

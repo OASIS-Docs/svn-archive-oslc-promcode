@@ -1,0 +1,16 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix oslc: <http://open-services.net/ns/core#> .
+@prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
+@prefix shapebase: <http://open-services.net/ns/promcode/shapes/1.0/> .
+
+@base <http://open-services.net/ns/promcode/shapes/1.0/Plan>.
+
+<> a oslc:ResourceShape ;
+    dcterms:title "Shape resource of a Plan"^^rdf:XMLLiteral ;
+    dcterms:description "Shape resource of a Plan uses ext:extendsShape to ManagedItemCollection." ;
+    oslc:describes oslc_promcode:Plan ;
+    ext:extendsShape shapebase:ManagedItemCollection
+    .
