@@ -36,8 +36,8 @@ and other related project management concepts that arise in contracted delivery 
 In contracted delivery, an acquirer specifies work to be performed by a supplier.
 This is a DRAFT vocabulary. It is under review by the OASIS OSLC PROMCODE Technical Committee.""" ;
 	rdfs:label "OSLC PROMCODE" ;
-	rdfs:seeAlso <https://www.oasis-open.org/apps/org/workgroup/oslc_promcode/> ;
-	dcterms:source <https://www.oasis-open.org/apps/org/workgroup/oslc_promcode/> ;
+	rdfs:seeAlso <https://www.oasis-open.org/apps/org/workgroup/oslc-promcode/> ;
+	dcterms:source <https://www.oasis-open.org/apps/org/workgroup/oslc-promcode/> ;
 	dcterms:license <https://www.oasis-open.org/policies-guidelines/ipr> ;
 	dcterms:dateCopyrighted "2014" .
 	
@@ -48,7 +48,7 @@ This is a DRAFT vocabulary. It is under review by the OASIS OSLC PROMCODE Techni
 	rdfs:subClassOf :ManagedItem ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "Artifact" ;
-	rdfs:comment """An artifact is a work product that is produced in a project.
+	rdfs:comment """An Artifact resource is a work product that is produced in a Project such as design documents, source code, test report, and so on.
 An artifact may be physical or digital.""" .
 
 :Issue
@@ -56,112 +56,118 @@ An artifact may be physical or digital.""" .
 	rdfs:subClassOf :ManagedItem ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "Issue" ;
-	rdfs:comment """An issue is a situation that must be resolved in order to meet the objectives
-of a project. Failure to resolve the situation may result in negative
-consequences for the project, such as a schedule delay.""" .
+	rdfs:comment """An Issue resource is a situation that must be resolved in order to meet the objectives
+of a project. Shared issues between an acquirer and a supplier must be managed.
+Internal issues which can be resolved only by supplier may not be shared.
+Failure to resolve the situation may result in negative
+consequences for the Project, such as a schedule delay.""" .
 
 :IssueCollection
 	a rdfs:Class ;
 	rdfs:subClassOf :ManagedItemCollection ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "IssueCollection" ;
-	rdfs:comment """An issue collection is container of issues.
-Only issue resources can be held by a IssueCollection as a snapshot.
-IssueCollection have all issues which was raised in a project.""" .
+	rdfs:comment """An IssueCollection resource is a collection of shared issues.
+Shared issues of resolved status continue to be included in the collection.
+Only issue resources can be hold in an IssueCollection as a snapshot.
+It may collects all Issues of the Project on a specific date, however, it also may collect Issues of some category, such as status, priority, related ScopeItem, and so on.""" .
 
 :ManagedItem
 	a rdfs:Class ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "ManagedItem" ;
-	rdfs:comment """A managed item is a scope item, work item, artifact, issue, risk or some other entity that is part of a project.
-Managed item resources use rdf:type to specify concrete subclasses.""" .
+	rdfs:comment """A ManageItem resource is a super class which abstracts five kinds of managed entities, that is, ScopeItem, WorkItem, Artifact, Issue, and Risk.""" .
 
 :ManagedItemCollection
 	a rdfs:Class ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "ManagedItemCollection" ;
-	rdfs:comment """A managed item collection is container of managed items. 
-Any combination of subclass such as a scope item, work item or artifact can be held by a ManagedItemCollection as a snapshot. 
-ManagedItemCollection has three concrete subclasses such as Plan, Report and IssueCollection.""" .
+	rdfs:comment """A ManagedItemCollection resource is a collection of ManagedItems with a specific concern. 
+Any type of ManagedItems, that is, ScopeItems, WorkItems, Artifacts, Issues, or Risks can be collected in a ManagedItemCollection as a snapshot on a specified date. 
+ManagedItemCollection has four concrete subclasses such as Plan, Report, IssueCollection, and RiskCollection. A ManagedItemCollection must belong to a Project.""" .
 
 :Measurement
 	a rdfs:Class ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "Measurement" ;
-	rdfs:comment """A measurement measures some aspect of an artifact at some point in time.""" .
+	rdfs:comment """A Measurement resource links between an Artifact and actual measures of it. It also represents the date on which the measures are measured.""" .
 
 :Target
 	a rdfs:Class ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "Target" ;
-	rdfs:comment """A target is value at which an artifact should be achieved by a supplier until the project completes.""" .
+	rdfs:comment """A Target resource links between an Artifact and planned measures which should be achieved by a supplier until the Project completes.""" .
 
-#:Measure
-#	a rdfs:Class ;
-#	rdfs:isDefinedBy : ;
-#	rdfs:label "Measure" ;
-#	rdfs:comment """A measure is an observation of some measurable aspect of an artifact. 
-#Note that measure resources refer to Metric resources to specify what is being measured.""" .
+:Measure
+	a rdfs:Class ;
+	rdfs:isDefinedBy : ;
+	rdfs:label "Measure" ;
+	rdfs:comment """A Measure resource is an observation of some measurable aspect of an Artifact. """ .
 
 :Plan
 	a rdfs:Class ;
 	rdfs:subClassOf :ManagedItemCollection ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "Plan" ;
-	rdfs:comment """A plan is agreed between an acquirer and a supplier at project initiation. 
-A plan consists of scopeitems, workitems, artifacts, targets and measures.""" .
+	rdfs:comment """A Plan resource is a collection, or a snapshot, of ManagedItems which is agreed between the acquirer and suppliers at project initiation. 
+A Plan is a ManagedItemCollection which is typically a collection of planned ScopeItems, WorkItems, and Artifacts together with associated Targets and Measures. 
+However, a Plan may collect any type of ManagedItems.""" .
 
 :Project
 	a rdfs:Class ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "Project" ;
-	rdfs:comment """A project is software development work to achive some business goal.""" .
+	rdfs:comment """A Project resource is a container for information of the whole project such as the name of the project, the descriptions of the project, and progress of the whole project. 
+A Project also specifies the metric and the unit type of size of ScopeItems because they should be unique in a project.""" .
 	
 :Report
 	a rdfs:Class ;
 	rdfs:subClassOf :ManagedItemCollection ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "Report" ;
-	rdfs:comment """A report is submitted by a supplier for project monitoring. 
-A report consists of scopeitems, workitems, artifacts, measurement and measures.""" .
+	rdfs:comment """A Report resource is a collection, or a snapshot, of ManagedItems which is submitted by a supplier for project monitoring. 
+A Report is a ManagedItemCollection which is typically a collection of ScopeItems, WorkItems, and Artifacts together with associated Measurements and Measures. 
+However, a Report may collect any type of ManagedItems. It represents the situation of the Project on a specific date.""" .
 
 :Risk
 	a rdfs:Class ;
 	rdfs:subClassOf :ManagedItem ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "Risk" ;
-	rdfs:comment """A risk is a potentntial problem that must be controlled in order to meet the objectives
-of a project. Failure to control the situation may result in negative
-consequences for the project, such as a schedule delay.""" .
+	rdfs:comment """A Risk resource is a potential problem that must be controlled in order to meet the objectives
+of a Project. 
+Shared risks between an acquirer and a supplier must be managed.
+Internal risks which can be resolved only by supplier may not be shared.
+Failure to control the situation may result in negative
+consequences for the Project, such as a schedule delay.""" .
 
 :RiskCollection
 	a rdfs:Class ;
 	rdfs:subClassOf :ManagedItemCollection ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "RiskCollection" ;
-	rdfs:comment """A risk collection is container of risks.
-Only risk resources can be held by a RiskCollection as a snapshot.
-RiskCollection have all risks which was identified in a project.""" .
+	rdfs:comment """A RiskCollection resource is a collection, or a snapshot of shared risks.
+Shared risks of resolved status continue to be included in the collection.
+Only risk resources can be collected in a RiskCollection.
+It may collect all Risks of the Project on a specific date, however, it also may collect Risks of some category, such as status, priority, related ScopeItem, and so on.""" .
 
 :ScopeItem
 	a rdfs:Class ;
 	rdfs:subClassOf :ManagedItem ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "ScopeItem" ;
-	rdfs:comment """A scope item defines the work to be included in or excluded from a project. 
-It defines the boundaries of the project.""" ;
-	rdfs:seeAlso <http://en.wikipedia.org/wiki/Scope_%28project_management%29> .
+	rdfs:comment """A ScopeItem resource defines the work to be included in or excluded from a project. 
+It defines the boundaries of the project.""" .
 
 :WorkItem
 	a rdfs:Class ;
 	rdfs:subClassOf :ManagedItem ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "WorkItem" ;
-	rdfs:comment """A work item describes work to be performed in a project delivery contract. 
-It adds detail to the description of work that is described by a scope item.
+	rdfs:comment """A WorkItem resource describes an activity to be performed in a software development contract. 
+It adds detail to the description of work that is described by a ScopeItem.
 These details typically include cost, schedule, and resource requirements.
-The set of all work items in a project form a work breakdown structure.""" ;
-	rdfs:seeAlso <http://en.wikipedia.org/wiki/Work_breakdown_structure> .
+The set of all WorkItems in a Project form a work breakdown structure.""" .
 
 # properties
 
@@ -208,7 +214,8 @@ The supplier or the acquirer identifies which snapshot should belong to a projec
 	rdfs:isDefinedBy : ;
 	rdfs:label "collects" ;
 	rdfs:comment """collects is a relation between a ManagedItemCollection and ManagedItems. 
-ManagedItemCollection collects any combination of subclass such as a scope item, work item, artifact or issue.""" ;
+Subclass of ManagedItemCollection such as Plan or Report collects any combination of subclass such as ScopeItem, WorkItem or Artifact.
+On the other hand, IssueCollection collecs only Issue.RiskCollection collects only Risk.""" ;
 	rdfs:domain :ManagedItemCollection ;
 	rdfs:range :ManagedItem .
 	
@@ -260,7 +267,7 @@ Once selected, the measures are traced until project completion.""" ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "identifiedBy" ;
 	rdfs:comment """identifiedBy is a relation between risks and managed items.
-An risk may be identified by one or more managed items.
+A risk may be identified by one or more managed items.
 Note that that property is closely related to dcterms:relation and
 should be regarded as a subproperty of it.""" ;
 	rdfs:domain :Risk ;
@@ -284,13 +291,13 @@ A measurement measures an artifact.""" ;
 	rdfs:domain :Measurement ;
 	rdfs:range :Artifact .	
 
-#:metric
-#	a rdf:Property ;
-#	rdfs:isDefinedBy : ;
-#	rdfs:label "metric" ;
-#	rdfs:comment """metric is a relation between Measure and Metric.
-#It defines type of size which a Measure refer to. """ ;
-#	rdfs:domain :Measure .
+:metric
+	a rdf:Property ;
+	rdfs:isDefinedBy : ;
+	rdfs:label "metric" ;
+	rdfs:comment """metric is a relation between Measure and Metric.
+It defines type of size which a Measure refer to. """ ;
+	rdfs:domain :Measure .
 	
 :metricOfScopeItemSize
 	a rdf:Property ;
@@ -300,14 +307,14 @@ A measurement measures an artifact.""" ;
 It defines type of size which all the ScopeItems refer to in a project. """ ;
 	rdfs:domain :Project .
 
-#:observes 
-#	a rdf:Property ;
-#	rdfs:isDefinedBy : ;
-#	rdfs:label "observes" ;
-#	rdfs:comment """observes is a relation bewteen measurements and measures.
-#A measurement observes a measure.""" ;
-#	rdfs:domain :Measurement ;
-#	rdfs:range :Measure .
+:observes 
+	a rdf:Property ;
+	rdfs:isDefinedBy : ;
+	rdfs:label "observes" ;
+	rdfs:comment """observes is a relation bewteen measurements and measures.
+A measurement observes a measure.""" ;
+	rdfs:domain :Measurement ;
+	rdfs:range :Measure .
 
 :plannedEndDate
 	a rdf:Property ;
@@ -403,14 +410,14 @@ The State resources defines set of values which represent state of issue.""" ;
 The State resources defines set of values which represent state of risk.""" ;
 	rdfs:domain :Issue .
 	
-#:unitOfMeasure
-#	a rdf:Property ;
-#	rdfs:isDefinedBy : ;
-#	rdfs:label "unitOfMeasure" ;
-#	rdfs:comment """unitOfmeasure is a relation between Measure and UnitOfMeasure. 
-#It is unit of volume. 
-#If acquirer sums up same type of measures in report, the value should be converted according to the unit.""" ;
-#	rdfs:domain :Measure .
+:unitOfMeasure
+	a rdf:Property ;
+	rdfs:isDefinedBy : ;
+	rdfs:label "unitOfMeasure" ;
+	rdfs:comment """unitOfMeasure is a relation between Measure and UnitOfMeasure. 
+It is unit of volume. 
+If acquirer sums up same type of measures in report, the value should be converted according to the unit.""" ;
+	rdfs:domain :Measure .
 
 :unitOfScopeItemSize
 	a rdf:Property ;
@@ -421,12 +428,12 @@ It is unit of volume.
 It defines volume of size which all the ScopeItems refer to in a project. """ ;
 	rdfs:domain :Project .
 
-#:value 
-#	a rdf:Property ;
-#	rdfs:isDefinedBy : ;
-#	rdfs:label "value" ;
-#	rdfs:comment """value is a property of measure resources.
-#It is either the actual value of a measurement or criteria value of a Target.""" ;
-#	rdfs:domain :Measure .
+:value 
+	a rdf:Property ;
+	rdfs:isDefinedBy : ;
+	rdfs:label "value" ;
+	rdfs:comment """value is a property of measure resources.
+It is either the actual value of a measurement or criteria value of a Target.""" ;
+	rdfs:domain :Measure .
 
 	
