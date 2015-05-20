@@ -72,6 +72,13 @@ Shared issues of resolved status continue to be included in the collection.
 Only issue resources can be hold in an IssueCollection as a snapshot.
 It may collects all Issues of the Project on a specific date, however, it also may collect Issues of some category, such as status, priority, related ScopeItem, and so on.""" .
 
+:IssueCollectionContainer
+	a rdfs:Class ;
+	rdfs:isDefinedBy : ;
+	rdfs:label "IssueCollectionContainer" ;
+	rdfs:comment """An IssueCollectionContainer resource is a container for an IssueCollection resources. 
+An IssueCollection resource can be created by sending an HTTP POST request to an IssueCollectionContainer resource.""" .
+
 :ManagedItem
 	a rdfs:Class ;
 	rdfs:isDefinedBy : ;
@@ -86,11 +93,26 @@ It may collects all Issues of the Project on a specific date, however, it also m
 Any type of ManagedItems, that is, ScopeItems, WorkItems, Artifacts, Issues, or Risks can be collected in a ManagedItemCollection as a snapshot on a specified date. 
 ManagedItemCollection has four concrete subclasses such as Plan, Report, IssueCollection, and RiskCollection. A ManagedItemCollection must belong to a Project.""" .
 
+:ManagedItemContainer
+	a rdfs:Class ;
+	rdfs:isDefinedBy : ;
+	rdfs:label "ManagedItemContainer" ;
+	rdfs:comment """A ManagedItemContainer resource is a container for subclass of ManagedItem resources. 
+A subclass of ManagedItem resource, such as ScopeItem, WorkItem, Artifact, Issue or Risk, can be created by sending an HTTP POST request to a ManagedItemContainer resource.""" .
+
 :Measurement
 	a rdfs:Class ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "Measurement" ;
 	rdfs:comment """A Measurement resource links between an Artifact and actual measures of it. It also represents the date on which the measures are measured.""" .
+
+:MeasurementContainer
+	a rdfs:Class ;
+	rdfs:isDefinedBy : ;
+	rdfs:label "MeasurementContainer" ;
+	rdfs:comment """A MeasurementContainer resource is a container for Measurement resources. 
+A Measurement resource can be created by sending an HTTP POST request to a MeasurementContainer resource.""" .
+
 
 :Target
 	a rdfs:Class ;
@@ -113,12 +135,26 @@ ManagedItemCollection has four concrete subclasses such as Plan, Report, IssueCo
 A Plan is a ManagedItemCollection which is typically a collection of planned ScopeItems, WorkItems, and Artifacts together with associated Targets and Measures. 
 However, a Plan may collect any type of ManagedItems.""" .
 
+:PlanContainer
+	a rdfs:Class ;
+	rdfs:isDefinedBy : ;
+	rdfs:label "PlanContainer" ;
+	rdfs:comment """A PlanContainer resource is a container for Plan resources. 
+A Plan resource can be created by sending an HTTP POST request to a PlanContainer resource.""" .
+
 :Project
 	a rdfs:Class ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "Project" ;
 	rdfs:comment """A Project resource is a container for information of the whole project such as the name of the project, the descriptions of the project, and progress of the whole project. 
 A Project also specifies the metric and the unit type of size of ScopeItems because they should be unique in a project.""" .
+
+:ProjectContainer
+	a rdfs:Class ;
+	rdfs:isDefinedBy : ;
+	rdfs:label "ProjectContainer" ;
+	rdfs:comment """A ProjectContainer resource is a container for Project resources. 
+A Project resource can be created by sending an HTTP POST request to a ProjectContainer resource.""" .
 	
 :Report
 	a rdfs:Class ;
@@ -128,6 +164,13 @@ A Project also specifies the metric and the unit type of size of ScopeItems beca
 	rdfs:comment """A Report resource is a collection, or a snapshot, of ManagedItems which is submitted by a supplier for project monitoring. 
 A Report is a ManagedItemCollection which is typically a collection of ScopeItems, WorkItems, and Artifacts together with associated Measurements and Measures. 
 However, a Report may collect any type of ManagedItems. It represents the situation of the Project on a specific date.""" .
+
+:ReportContainer
+	a rdfs:Class ;
+	rdfs:isDefinedBy : ;
+	rdfs:label "ReportContainer" ;
+	rdfs:comment """A ReportContainer resource is a container for Report resources. 
+A Report resource can be created by sending an HTTP POST request to a ReportContainer resource.""" .
 
 :Risk
 	a rdfs:Class ;
@@ -150,6 +193,13 @@ consequences for the Project, such as a schedule delay.""" .
 Shared risks of resolved status continue to be included in the collection.
 Only risk resources can be collected in a RiskCollection.
 It may collect all Risks of the Project on a specific date, however, it also may collect Risks of some category, such as status, priority, related ScopeItem, and so on.""" .
+
+:RiskCollectionContainer
+	a rdfs:Class ;
+	rdfs:isDefinedBy : ;
+	rdfs:label "RiskCollectionContainer" ;
+	rdfs:comment """A RiskCollectionContainer resource is a container for RiskCollection resources. 
+A RiskCollection resource can be created by sending an HTTP POST request to a RiskCollectionContainer resource.""" .
 
 :ScopeItem
 	a rdfs:Class ;
