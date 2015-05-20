@@ -171,7 +171,7 @@ aside.example div.example div.example-title {
   
     <h2 property="bibo:subtitle" id="subtitle">OASIS Working Draft</h2>
   
-  <h2 id="x20-may-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-05-20T03:12:15.000Z"><time class="dt-published" datetime="2015-05-20">20 May 2015</time></h2>
+  <h2 id="x20-may-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-05-20T05:37:14.000Z"><time class="dt-published" datetime="2015-05-20">20 May 2015</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -2717,9 +2717,10 @@ Scope of Use Cases
 <h4 id="h4_project-execution-and-control" role="heading" aria-level="3"><span class="secno">6.1.2 </span>Project Execution and Control</h4>
 <p>The PROMCODE specification is applicable for project execution and control process. Before starting a project, project plan and target goal is defined and agreed by stakeholders. After starting the project, the tasks assigned to each project members are executed and monitored by their project managers. The project information is summarized according to predefined project measures. Usually, the acquirer’s project manager collects all suppliers’ report and reviews it periodically. If a problem is found, the acquirer’s project manager plans to fix it. Sometimes, new project goal is introduced during project execution, and initial project plan including project scope, work items and artifacts has to be modified. At the end of the project, all target measurers are achieved and the project is closed.</p>
 <p>In this section, there are 7 scenarios such as project start, status reporting, schedule problem, quality problems, plan change, issue management and risk management. Each scenario explains how to apply PROMCODE format data to exchange between an acquirer and a supplier.</p>
-<section rel="bibo:Chapter" resource="#project-start" typeof="bibo:Chapter" id="project-start" class="level4">
-<h5 id="h5_project-start" role="heading" aria-level="4"><span class="secno">6.1.2.1 </span>Project start</h5>
-<p>Project start scenario is considered as preparation for consecutive scenarios.</p>
+</section>
+<section rel="bibo:Chapter" resource="#project-start" typeof="bibo:Chapter" id="project-start" class="level3">
+<h4 id="h4_project-start" role="heading" aria-level="3"><span class="secno">6.1.3 </span>Project start</h4>
+<p>Project start scenario is considered as preparation for consecutive scenarios. Systems and data flow is described in <a href="#project-start-1">Project start</a></p>
 <p><strong>Preconditions</strong></p>
 <p>An acquire collects project information from suppliers and summarize them in their management form. On the other hand, a supplier uses different type of forms to collect project information from team members. To convert project information from their forms to PROMCODE data format, converting rules named as ‘Mapping rules’ is necessary. The rules specify which data in management form is corresponding to PROMOCDE resources. Some tools generates PROMCODE resources from the ‘Mapping rules’ and the management forms. A PROMCODE consumer retrieves PROMCODE resources from the PROMCODE provider with query function.</p>
 <p>Just before starting a project, an acquirer and a supplier must agree about project overview and plan. The overview includes project duration, unit size of scopes. The plan includes project scopes, target quality of artifact, and supporting working items.</p>
@@ -2730,9 +2731,9 @@ Scope of Use Cases
 <li><p>A supplier registers the “Project ID”, “Project Plan”, and “Mapping Rules” to the PROMCODE Provider.</p></li>
 </ol>
 </section>
-<section rel="bibo:Chapter" resource="#status-reporting" typeof="bibo:Chapter" id="status-reporting" class="level4">
-<h5 id="h5_status-reporting" role="heading" aria-level="4"><span class="secno">6.1.2.2 </span>Status reporting</h5>
-<p>Status reporting scenario is periodical process during project execution.</p>
+<section rel="bibo:Chapter" resource="#status-reporting" typeof="bibo:Chapter" id="status-reporting" class="level3">
+<h4 id="h4_status-reporting" role="heading" aria-level="3"><span class="secno">6.1.4 </span>Status reporting</h4>
+<p>Status reporting scenario is periodical process during project execution. Systems and data flow is described in <a href="#status-reporting-1">Status reporting</a></p>
 <p><strong>Preconditions</strong></p>
 <p>The suppliers agreed to push the “Report” to the PROMCODE Provider on the Web until the specified date and time. The schema of the report is agreed between the acquirer and suppliers.</p>
 <p><strong>Scenario</strong></p>
@@ -2745,9 +2746,9 @@ Scope of Use Cases
 <li><p>The Acquirer reviews the “Report” on the PM tool A.</p></li>
 </ol>
 </section>
-<section rel="bibo:Chapter" resource="#review-and-actions-for-schedule-problems" typeof="bibo:Chapter" id="review-and-actions-for-schedule-problems" class="level4">
-<h5 id="h5_review-and-actions-for-schedule-problems" role="heading" aria-level="4"><span class="secno">6.1.2.3 </span>Review and actions for schedule problems</h5>
-<p>Review and actions for schedule problems scenario is one of the typical event driven process during project execution.</p>
+<section rel="bibo:Chapter" resource="#review-and-actions-for-schedule-problems" typeof="bibo:Chapter" id="review-and-actions-for-schedule-problems" class="level3">
+<h4 id="h4_review-and-actions-for-schedule-problems" role="heading" aria-level="3"><span class="secno">6.1.5 </span>Review and actions for schedule problems</h4>
+<p>Review and actions for schedule problems scenario is one of the typical event driven process during project execution. Systems and data flow is described in <a href="#review-and-actions-for-schedule-problems-1">Review and actions for schedule problems</a></p>
 <p><strong>Preconditions</strong></p>
 <p>Status reporting is periodically executed from suppliers to the acquirer.</p>
 <p><strong>Scenario</strong></p>
@@ -2771,9 +2772,9 @@ Scope of Use Cases
 <li><p>If it is necessary, plan will be changed [See details in “Plan Change” scenario]</p></li>
 </ol>
 </section>
-<section rel="bibo:Chapter" resource="#review-and-actions-for-quality-problems" typeof="bibo:Chapter" id="review-and-actions-for-quality-problems" class="level4">
-<h5 id="h5_review-and-actions-for-quality-problems" role="heading" aria-level="4"><span class="secno">6.1.2.4 </span>Review and actions for quality problems</h5>
-<p>Review and actions for quality problems scenario is one of the typical event driven process during project execution.</p>
+<section rel="bibo:Chapter" resource="#review-and-actions-for-quality-problems" typeof="bibo:Chapter" id="review-and-actions-for-quality-problems" class="level3">
+<h4 id="h4_review-and-actions-for-quality-problems" role="heading" aria-level="3"><span class="secno">6.1.6 </span>Review and actions for quality problems</h4>
+<p>Review and actions for quality problems scenario is one of the typical event driven process during project execution. Systems and data flow is described in <a href="#review-and-actions-for-quality-problems-1">Review and actions for quality problems</a></p>
 <p><strong>Preconditions</strong></p>
 <p>Status reporting is periodically executed from suppliers to the acquirer.</p>
 <p><strong>Scenario</strong></p>
@@ -2794,9 +2795,9 @@ Scope of Use Cases
 <li><p>If it is necessary, actions will be taken place [see details in “Plan Change” scenario]</p></li>
 </ol>
 </section>
-<section rel="bibo:Chapter" resource="#plan-change" typeof="bibo:Chapter" id="plan-change" class="level4">
-<h5 id="h5_plan-change" role="heading" aria-level="4"><span class="secno">6.1.2.5 </span>Plan change</h5>
-<p>Plan change scenario may occur if previous plan seems to be not achievable.</p>
+<section rel="bibo:Chapter" resource="#plan-change" typeof="bibo:Chapter" id="plan-change" class="level3">
+<h4 id="h4_plan-change" role="heading" aria-level="3"><span class="secno">6.1.7 </span>Plan change</h4>
+<p>Plan change scenario may occur if previous plan seems to be not achievable. Systems and data flow is described in <a href="#plan-change-1">Plan change</a></p>
 <p><strong>Preconditions</strong></p>
 <p>All stakeholders of the project agree to change project goal for some reason. Typical reason is schedule delay, quality concern, or change of requirements.</p>
 <p><strong>Scenario</strong></p>
@@ -2809,9 +2810,9 @@ Scope of Use Cases
 <li><p>The Acquirer and Supplier review the ScopeItem revised, and associated WorkItem if necessary</p></li>
 </ol>
 </section>
-<section rel="bibo:Chapter" resource="#risk-management" typeof="bibo:Chapter" id="risk-management" class="level4">
-<h5 id="h5_risk-management" role="heading" aria-level="4"><span class="secno">6.1.2.6 </span>Risk management</h5>
-<p>Risk management scenario is periodical process during project execution.</p>
+<section rel="bibo:Chapter" resource="#risk-management" typeof="bibo:Chapter" id="risk-management" class="level3">
+<h4 id="h4_risk-management" role="heading" aria-level="3"><span class="secno">6.1.8 </span>Risk management</h4>
+<p>Risk management scenario is periodical process during project execution. Systems and data flow is described in <a href="#risk-management-1">Risk management</a></p>
 <p><strong>Preconditions</strong></p>
 <p>Some risks are identified and monitored related to scopes, work items or artifacts in the project. The acquirer creates an instance of “RiskCollection” to manage all the identified risks.</p>
 <p><strong>Scenario</strong></p>
@@ -2824,9 +2825,9 @@ Scope of Use Cases
 <li><p>The Acquirer reviews the “Risks” and decides which risks should be monitored, dealt as issues or closed.</p></li>
 </ol>
 </section>
-<section rel="bibo:Chapter" resource="#issue-management" typeof="bibo:Chapter" id="issue-management" class="level4">
-<h5 id="h5_issue-management" role="heading" aria-level="4"><span class="secno">6.1.2.7 </span>Issue management</h5>
-<p>Issue management scenario is periodical process during project execution.</p>
+<section rel="bibo:Chapter" resource="#issue-management" typeof="bibo:Chapter" id="issue-management" class="level3">
+<h4 id="h4_issue-management" role="heading" aria-level="3"><span class="secno">6.1.9 </span>Issue management</h4>
+<p>Issue management scenario is periodical process during project execution. Systems and data flow is described in <a href="#issue-management-1">Issue management</a></p>
 <p><strong>Preconditions</strong></p>
 <p>Some issues are raised by scope, work items or artifacts in the project. The acquirer creates an instance of “IssueCollection” to manage all the raised issues.</p>
 <p><strong>Scenario</strong></p>
@@ -2838,9 +2839,8 @@ Scope of Use Cases
 <li><p>The Acquirer close issues if the issue is no need to take actions.</p></li>
 </ol>
 </section>
-</section>
 <section rel="bibo:Chapter" resource="#project-closing" typeof="bibo:Chapter" id="project-closing" class="level3">
-<h4 id="h4_project-closing" role="heading" aria-level="3"><span class="secno">6.1.3 </span>Project Closing</h4>
+<h4 id="h4_project-closing" role="heading" aria-level="3"><span class="secno">6.1.10 </span>Project Closing</h4>
 <p>Project closing scenario is considered as accomplishment of the consecutive scenarios.</p>
 <p><strong>Preconditions</strong></p>
 <p>All the target of artifact has been achieved. All the risks and issues are resolved.</p>
