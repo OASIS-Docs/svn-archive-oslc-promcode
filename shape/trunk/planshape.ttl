@@ -9,8 +9,7 @@
 @base <http://open-services.net/ns/promcode/shapes/1.0/Plan>.
 
 <> a oslc:ResourceShape ;
-    dcterms:title "Shape resource of a Plan"^^rdf:XMLLiteral ;
-    dcterms:description "Shape resource of a Plan uses ext:extendsShape to ManagedItemCollection." ;
+    dcterms:title "Shape resource of a Plan which has ext:extendsShape relation to ManagedItemCollection"^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:Plan ;
     ext:extendsShape shapebase:ManagedItemCollection
     .

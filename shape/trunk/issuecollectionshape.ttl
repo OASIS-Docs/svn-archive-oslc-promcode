@@ -10,7 +10,6 @@
 
     <> a oslc:ResourceShape ;
         dcterms:title "Shape resource of an IssueCollection."^^rdf:XMLLiteral ;
-	dcterms:description "Shape resource of IssueCollection uses ext:extendsShape to ManagedItemCollection and only collects promcode#Issue." ;
         oslc:describes oslc_promcode:IssueCollection ;
         ext:extendsShape shapebase:ManagedItemCollection;
 	oslc:property <#collects>

@@ -9,8 +9,7 @@
 @base <http://open-services.net/ns/promcode/shapes/1.0/ScopeItem>.
 
 <> a oslc:ResourceShape ;
-    dcterms:title "Shape resource of a ScopeItem"^^rdf:XMLLiteral ;
-    dcterms:description "Shape resource of a ScopeItem uses ext:extendsShape to ManagedItem." ;
+    dcterms:title "Shape resource of a ScopeItem which has ext:extendsShape relation to ManagedItem."^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:ScopeItem ;
     ext:extendsShape shapebase:ManagedItem ;
     oslc:property

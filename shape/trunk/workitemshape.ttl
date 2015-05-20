@@ -9,7 +9,7 @@
 @base <http://open-services.net/ns/promcode/shapes/1.0/WorkItem>.
 
 <> a oslc:ResourceShape ;
-    dcterms:title "Shape resource of a WorkItem" ;
+    dcterms:title "Shape resource of a WorkItem which has ext:extendsShape relation to ManagedItem" ;
     oslc:name "WorkItem" ;
     oslc:describes oslc_promcode:WorkItem ;
     ext:extendsShape shapebase:ManagedItem ;

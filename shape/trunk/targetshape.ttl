@@ -10,7 +10,7 @@
 @base <http://open-services.net/ns/promcode/shapes/1.0/Target>.
 
 <> a oslc:ResourceShape ;
-    dcterms:title "Shape resource of a Target"^^rdf:XMLLiteral ;
+    dcterms:title "Shape resource of a Target."^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:Target ;
     oslc:property
         <#definedFor> ,

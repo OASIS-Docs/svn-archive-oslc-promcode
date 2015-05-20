@@ -171,7 +171,7 @@ aside.example div.example div.example-title {
   
     <h2 property="bibo:subtitle" id="subtitle">OASIS Working Draft</h2>
   
-  <h2 id="x20-may-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-05-20T05:37:14.000Z"><time class="dt-published" datetime="2015-05-20">20 May 2015</time></h2>
+  <h2 id="x20-may-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-05-20T06:35:35.000Z"><time class="dt-published" datetime="2015-05-20">20 May 2015</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -230,7 +230,6 @@ Abstract here
          https://www.oasis-open.org/standards.</em>
        </p>
        
-
        <p>
          This document was published by the  as a Working Draft.
          
@@ -262,6 +261,7 @@ Abstract here
   
   
 </div>
+
 
 
 <hr>
@@ -343,6 +343,7 @@ for above guidance.</p>
   
 
 <hr><section id="toc"><h2 id="h2_toc" role="heading" aria-level="1" class="introductory">Table of Contents</h2><ul id="respecContents" role="directory" class="toc"><li class="tocline"><a class="tocxref" href="#introduction"><span class="secno">1. </span>Introduction</a><ul class="toc"><li class="tocline"><a class="tocxref" href="#background-and-motivation"><span class="secno">1.1 </span>Background and Motivation</a></li><li class="tocline"><a class="tocxref" href="#problem-and-solution-framework"><span class="secno">1.2 </span>Problem and Solution Framework</a></li><li class="tocline"><a class="tocxref" href="#terminology"><span class="secno">1.3 </span>Terminology</a></li><li class="tocline"><a class="tocxref" href="#normative-references"><span class="secno">1.4 </span>Normative References</a></li><li class="tocline"><a class="tocxref" href="#non-normative-references"><span class="secno">1.5 </span>Non-Normative References</a></li></ul></li><li class="tocline"><a class="tocxref" href="#promcode-architecture"><span class="secno">2. </span>PROMCODE Architecture</a></li><li class="tocline"><a class="tocxref" href="#promcode-domain-model-specification"><span class="secno">3. </span>PROMCODE Domain Model Specification</a><ul class="toc"><li class="tocline"><a class="tocxref" href="#domain-model"><span class="secno">3.1 </span>Domain Model</a><ul class="toc"></ul></li><li class="tocline"><a class="tocxref" href="#samples-of-project-models"><span class="secno">3.2 </span>Samples of Project Models</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a class="tocxref" href="#promcode-service-specification"><span class="secno">4. </span>PROMCODE Service Specification</a><ul class="toc"><li class="tocline"><a class="tocxref" href="#compliance"><span class="secno">4.1 </span>Compliance</a></li><li class="tocline"><a class="tocxref" href="#specification-versioning"><span class="secno">4.2 </span>Specification Versioning</a></li><li class="tocline"><a class="tocxref" href="#namespaces"><span class="secno">4.3 </span>Namespaces</a></li><li class="tocline"><a class="tocxref" href="#promcode-ldp-containers"><span class="secno">4.4 </span>PROMCODE LDP Containers</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a class="tocxref" href="#promcode-resource-definitions"><span class="secno">5. </span>PROMCODE Resource Definitions</a><ul class="toc"><li class="tocline"><a class="tocxref" href="#resource-shape"><span class="secno">5.1 </span>Resource Shape</a><ul class="toc"></ul></li><li class="tocline"><a class="tocxref" href="#vocabulary"><span class="secno">5.2 </span>Vocabulary</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a class="tocxref" href="#use-cases-and-scenarios"><span class="secno">6. </span>Use Cases and Scenarios</a><ul class="toc"><li class="tocline"><a class="tocxref" href="#use-cases"><span class="secno">6.1 </span>Use Cases</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a class="tocxref" href="#systems-and-data-flow-for-scenarios"><span class="secno">7. </span>Systems and Data Flow for Scenarios</a><ul class="toc"><li class="tocline"><a class="tocxref" href="#roles-and-tools"><span class="secno">7.1 </span>Roles and Tools</a></li><li class="tocline"><a class="tocxref" href="#assumption-pre-condition"><span class="secno">7.2 </span>Assumption (Pre-condition)</a></li><li class="tocline"><a class="tocxref" href="#scenarios"><span class="secno">7.3 </span>Scenarios</a><ul class="toc"></ul></li></ul></li></ul></section>
+
 <section rel="bibo:Chapter" resource="#introduction" typeof="bibo:Chapter" id="introduction" class="level1">
 <!--OddPage--><h2 id="h2_introduction" role="heading" aria-level="1"><span class="secno">1. </span>Introduction</h2>
 <section rel="bibo:Chapter" resource="#background-and-motivation" typeof="bibo:Chapter" id="background-and-motivation" class="level2">
@@ -358,6 +359,8 @@ for above guidance.</p>
 Collaborative Software Development
 </span></figcaption>
 </figure>
+
+
 </section>
 <section rel="bibo:Chapter" resource="#terminology" typeof="bibo:Chapter" id="terminology" class="level2">
 <h3 id="h3_terminology" role="heading" aria-level="2"><span class="secno">1.3 </span>Terminology</h3>
@@ -381,6 +384,7 @@ Collaborative Software Development
 Solution Framework
 </span></figcaption>
 </figure>
+
 </section>
 <section rel="bibo:Chapter" resource="#promcode-domain-model-specification" typeof="bibo:Chapter" id="promcode-domain-model-specification" class="level1">
 <!--OddPage--><h2 id="h2_promcode-domain-model-specification" role="heading" aria-level="1"><span class="secno">3. </span>PROMCODE Domain Model Specification</h2>
@@ -395,6 +399,7 @@ PROMCODE Domain Model
 PROMCODE Domain Model
 </span></figcaption>
 </figure>
+
 <p>In this figure, if no multiplicity is shown on an association end, it implies a multiplicity of zero to unlimited (0 .. *). The multiplicity of an attribute is also omitted for simplification. While its default is a multiplicity of zero to one (0 .. 1), there are exceptional cases where the multiplicity is exactly 1 in which it will be explicitly described as such in the following part of this section. Each of the following subsections describes each class in the domain model.</p>
 <section rel="bibo:Chapter" resource="#scopeitem" typeof="bibo:Chapter" id="scopeitem" class="level3">
 <h4 id="h4_scopeitem" role="heading" aria-level="3"><span class="secno">3.1.1 </span>ScopeItem</h4>
@@ -799,198 +804,133 @@ PROMCODE Domain Model
 <caption>
 Table 1 Example of Progress Management Table
 </caption>
-<tbody><tr>
-<th rowspan="2">
+<tbody><tr><th rowspan="2">
 Function
-</th>
-<th rowspan="2" colspan="2">
+</th><th rowspan="2" colspan="2">
 Sub Function
-</th>
-<th colspan="2">
+</th><th colspan="2">
 Analysis
-</th>
-<th colspan="2">
+</th><th colspan="2">
 Design
-</th>
-<th colspan="2">
+</th><th colspan="2">
 Coding
-</th>
-</tr>
-<tr>
-<th>
+</th></tr>
+<tr><th>
 Start
-</th>
-<th>
+</th><th>
 End
-</th>
-<th>
+</th><th>
 Start
-</th>
-<th>
+</th><th>
 End
-</th>
-<th>
+</th><th>
 Start
-</th>
-<th>
+</th><th>
 End
-</th>
-</tr>
-<tr>
-<td rowspan="4">
+</th></tr>
+<tr><td rowspan="4">
 A
-</td>
-<td rowspan="2">
+</td><td rowspan="2">
 A1
-</td>
-<td>
+</td><td>
 Planned
-</td>
-<td>
+</td><td>
 6/4
-</td>
-<td>
+</td><td>
 6/11
-</td>
-<td>
+</td><td>
 6/12
-</td>
-<td>
+</td><td>
 6/19
-</td>
-<td>
+</td><td>
 6/20
-</td>
-<td>
+</td><td>
 6/27
-</td>
-</tr>
-<tr>
-<td>
+</td></tr>
+<tr><td>
 Actual
-</td>
-<td>
+</td><td>
 6/4
-</td>
-<td>
+</td><td>
 6/10
-</td>
-<td>
+</td><td>
 6/11
-</td>
-<td>
+</td><td>
 6/19
-</td>
-<td>
+</td><td>
 6/20
-</td>
-<td>
+</td><td>
 6/26
-</td>
-</tr>
-<tr>
-<td rowspan="2">
+</td></tr>
+<tr><td rowspan="2">
 A2
-</td>
-<td>
+</td><td>
 Planned
-</td>
-<td>
+</td><td>
 6/4
-</td>
-<td>
+</td><td>
 6/11
-</td>
-<td>
+</td><td>
 6/12
-</td>
-<td>
+</td><td>
 6/19
-</td>
-<td>
+</td><td>
 6/20
-</td>
-<td>
+</td><td>
 6/25
-</td>
-</tr>
-<tr>
-<td>
+</td></tr>
+<tr><td>
 Actual
-</td>
-<td>
+</td><td>
 6/4
-</td>
-<td>
+</td><td>
 6/12
-</td>
-<td>
+</td><td>
 6/13
-</td>
-<td>
+</td><td>
 6/20
-</td>
-<td>
+</td><td>
 6/21
-</td>
-<td>
+</td><td>
 6/26
-</td>
-</tr>
-<tr>
-<td rowspan="2">
+</td></tr>
+<tr><td rowspan="2">
 B
-</td>
-<td rowspan="2">
+</td><td rowspan="2">
 B1
-</td>
-<td>
+</td><td>
 Planned
-</td>
-<td>
+</td><td>
 6/4
-</td>
-<td>
+</td><td>
 6/11
-</td>
-<td>
+</td><td>
 6/12
-</td>
-<td>
+</td><td>
 6/19
-</td>
-<td>
+</td><td>
 6/20
-</td>
-<td>
+</td><td>
 6/27
-</td>
-</tr>
-<tr>
-<td>
+</td></tr>
+<tr><td>
 Actual
-</td>
-<td>
+</td><td>
 6/4
-</td>
-<td>
+</td><td>
 6/12
-</td>
-<td>
+</td><td>
 6/13
-</td>
-<td>
+</td><td>
 6/20
-</td>
-<td>
+</td><td>
 6/21
-</td>
-<td>
+</td><td>
 6/28
-</td>
-</tr>
+</td></tr>
 </tbody></table>
 </center>
+
 <p><a class="fig-ref" href="#fig-example-project-model">Fig. <span class="figno">4</span> <span class="fig-title">
 Example of Project Model for Progress Management
 </span></a> illustrates the corresponding project model. Function and Sub Function are subclasses of ScopeItem, and the Analysis, Design, and Coding activities are subclasses of WorkItem. A Function is decomposed into a collection of SubFunctions which have three kinds of required WorkItems for implementation. This structure indicates that all project management data in Table 1 can be represented as instances of the PROMCODE Domain Model classes of ScopeItem and WorkItem.</p>
@@ -1000,6 +940,9 @@ Example of Project Model for Progress Management
 Example of Project Model for Progress Management
 </span></figcaption>
 </figure>
+
+
+
 </section>
 <section rel="bibo:Chapter" resource="#applying-quality-management" typeof="bibo:Chapter" id="applying-quality-management" class="level3">
 <h4 id="h4_applying-quality-management" role="heading" aria-level="3"><span class="secno">3.2.2 </span>Applying Quality Management</h4>
@@ -1009,143 +952,98 @@ Example of Project Model for Progress Management
 <caption>
 Table 2 Example of Quality Management Table
 </caption>
-<tbody><tr>
-<th rowspan="2">
+<tbody><tr><th rowspan="2">
 Requirement
-</th>
-<th rowspan="2">
+</th><th rowspan="2">
 Module
-</th>
-<th colspan="2">
+</th><th colspan="2">
 Line of Code
-</th>
-<th colspan="2">
+</th><th colspan="2">
 #Test Case
-</th>
-<th colspan="2">
+</th><th colspan="2">
 #Defect
-</th>
-</tr>
-<tr>
-<th>
+</th></tr>
+<tr><th>
 Planned
-</th>
-<th>
+</th><th>
 Actual
-</th>
-<th>
+</th><th>
 Planned
-</th>
-<th>
+</th><th>
 Actual
-</th>
-<th>
+</th><th>
 Planned
-</th>
-<th>
+</th><th>
 Actual
-</th>
-</tr>
-<tr>
-<td rowspan="2">
+</th></tr>
+<tr><td rowspan="2">
 R1
-</td>
-<td>
+</td><td>
 M1-1
-</td>
-<td>
+</td><td>
 2,000
-</td>
-<td>
+</td><td>
 2,130
-</td>
-<td>
+</td><td>
 60
-</td>
-<td>
+</td><td>
 62
-</td>
-<td>
+</td><td>
 5
-</td>
-<td>
+</td><td>
 5
-</td>
-</tr>
-<tr>
-<td>
+</td></tr>
+<tr><td>
 M1-2
-</td>
-<td>
+</td><td>
 1,500
-</td>
-<td>
+</td><td>
 1,450
-</td>
-<td>
+</td><td>
 45
-</td>
-<td>
+</td><td>
 43
-</td>
-<td>
+</td><td>
 3
-</td>
-<td>
+</td><td>
 2
-</td>
-</tr>
-<tr>
-<td rowspan="2">
+</td></tr>
+<tr><td rowspan="2">
 R2
-</td>
-<td>
+</td><td>
 M2-1
-</td>
-<td>
+</td><td>
 2,000
-</td>
-<td>
+</td><td>
 1,980
-</td>
-<td>
+</td><td>
 60
-</td>
-<td>
+</td><td>
 65
-</td>
-<td>
+</td><td>
 5
-</td>
-<td>
+</td><td>
 4
-</td>
-</tr>
-<tr>
-<td>
+</td></tr>
+<tr><td>
 M2-2
-</td>
-<td>
+</td><td>
 1,000
-</td>
-<td>
+</td><td>
 950
-</td>
-<td>
+</td><td>
 30
-</td>
-<td>
+</td><td>
 35
-</td>
-<td>
+</td><td>
 2
-</td>
-<td>
+</td><td>
 2
-</td>
-</tr>
+</td></tr>
 </tbody></table>
 </center>
+
+
 <p><a class="fig-ref" href="#fig-example-project-model-quality">Fig. <span class="figno">5</span> <span class="fig-title">
 Example of Project Model for Quality Management
 </span></a> illustrates the corresponding project model. Requirement is a subclass of ScopeItem and Module is a subclass of Artifact. A Requirement is used to group Modules that implement it. The structure indicates that all project management data in Table 2 can be represented as instances of PROMCODE Domain Model classes of ScopeItem, Artifact, and Measure.</p>
@@ -1155,6 +1053,7 @@ Example of Project Model for Quality Management
 Example of Project Model for Quality Management
 </span></figcaption>
 </figure>
+
 </section>
 </section>
 </section>
@@ -1166,12 +1065,7 @@ Example of Project Model for Quality Management
 <h3 id="h3_compliance" role="heading" aria-level="2"><span class="secno">4.1 </span>Compliance</h3>
 <p>This specification is based on OSLC Core Specification Version 3.0. PROMCODE consumers and service providers <em title="MUST" class="rfc2119">MUST</em> be compliant with both the core specification and this PROMCODE specification, and <em title="SHOULD" class="rfc2119">SHOULD</em> follow all the guidelines and recommendations in both these specifications. The following table summarizes the requirements from OSLC Core Specification as well as some additional ones specific to PROMCODE. Note that this specification further restricts some of the requirements for OSLC Core Specification. See further sections in this specification or the OSLC Core Specification to get further details on each of these requirements.</p>
 <table>
-<colgroup>
-<col style="width: 15%">
-<col style="width: 12%">
-<col style="width: 71%">
-</colgroup>
-<tbody>
+<colgroup><col style="width: 15%"><col style="width: 12%"><col style="width: 71%"></colgroup><tbody>
 <tr class="odd">
 <td style="text-align: left;"><a href="#sorted_table"><strong>Requirement</strong></a></td>
 <td style="text-align: left;"><a href="#sorted_table"><strong>Level</strong></a></td>
@@ -1257,6 +1151,7 @@ Example of Project Model for Quality Management
 <code>PROMCODE LDP Containers</code>
 </span></figcaption>
 </figure>
+
 <p>Black boxes are PROMCODE resources and orange boxes are PROMCODE LDP containers.</p>
 <p>All PROMCODE LDP containers <strong><em title="MUST" class="rfc2119">MUST</em></strong> be a <a href="http://www.w3.org/TR/ldp/#ldpbc">LDP Basic Contaiener</a>.</p>
 <section rel="bibo:Chapter" resource="#project-container-resource" typeof="bibo:Chapter" id="project-container-resource" class="level3">
@@ -1279,6 +1174,7 @@ Example of Project Model for Quality Management
 </section>
 <section rel="bibo:Chapter" resource="#promcode-resource-definitions" typeof="bibo:Chapter" id="promcode-resource-definitions" class="level1">
 <!--OddPage--><h2 id="h2_promcode-resource-definitions" role="heading" aria-level="1"><span class="secno">5. </span>PROMCODE Resource Definitions</h2>
+<p>Property value types that are not defined in the following sections, are defined in [OSLC Core][...].</p>
 <section rel="bibo:Chapter" resource="#resource-shape" typeof="bibo:Chapter" id="resource-shape" class="level2">
 <h3 id="h3_resource-shape" role="heading" aria-level="2"><span class="secno">5.1 </span>Resource Shape</h3>
 <section rel="bibo:Chapter" resource="#conventions" typeof="bibo:Chapter" id="conventions" class="level3">
@@ -1295,12 +1191,12 @@ Example of Project Model for Quality Management
 </section>
 <section rel="bibo:Chapter" resource="#artifact-1" typeof="bibo:Chapter" id="artifact-1" class="level3">
 <h4 id="h4_artifact-1" role="heading" aria-level="3"><span class="secno">5.1.2 </span>Artifact</h4>
-<p>An artifact is a work product that is produced in a project. An artifact may be physical or digital.</p>
+<p>An <code>Artifact</code> is a work product that is produced in a project such as design documents, source code, test report, and so on. An <code>Artifact</code> may be physical or digital.</p>
 <ul>
 <li><strong>Name:</strong> <code>Artifact</code></li>
 <li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#Artifact</code></li>
 <li><strong>Summary:</strong> Shape resource of an Artifact.</li>
-<li><strong>Description:</strong> Shape resource of Artifact uses ext:extendsShape to ManagedItem and has properties isPartOf to Artifact, and producedFor to ScopeItem and WorkItem.</li>
+
 </ul>
 
 <b>Artifact Properties</b>
@@ -1324,7 +1220,7 @@ Example of Project Model for Quality Management
   <td>unspecified</td>
   <td>Resource</td>
   <td>WorkItem</td>
-  <td>producedFor is a relation between artifacts and scope items or work items. Artifacts are produced in the course of implementing scope and work items.</td>
+  <td>producedFor is a relation between Artifacts and ScopeItems or WorkItems. Artifacts are produced in the course of implementing ScopeItem and WorkItems.</td>
 </tr>
 
 <tr>
@@ -1333,19 +1229,20 @@ Example of Project Model for Quality Management
   <td>unspecified</td>
   <td>Resource</td>
   <td>Artifact</td>
-  <td>isPartOf is a relation between a child Artifact and its parent Artifact. A Artifact may have multiple child WorkItems</td>
+  <td>isPartOf is a relation between a child Artifact and its parent Artifact. An Artifact may have multiple child WorkItems.</td>
 </tr>
 
 </tbody></table>
 </section>
 <section rel="bibo:Chapter" resource="#issuecollection-1" typeof="bibo:Chapter" id="issuecollection-1" class="level3">
 <h4 id="h4_issuecollection-1" role="heading" aria-level="3"><span class="secno">5.1.3 </span>IssueCollection</h4>
-<p>An issue collection is container of shared issues. Shared issues of resolved status continue to be included in the collection. Only issue resources can be held by an IssueCollection as a snapshot.</p>
+<p>An <code>IssueCollection</code> is a collection, or a snapshot, of issues.</p>
+<p>Only <code>Issue</code>s can be collected in an <code>IssueCollection</code>. It may collects all <code>Issue</code>s of the <code>Project</code> on a specific date, however, it also may collect <code>Issue</code>s of some category, such as status, priority, related <code>ScopeItem</code>, and so on.</p>
 <ul>
 <li><strong>Name:</strong> <code>IssueCollection</code></li>
 <li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#IssueCollection</code></li>
 <li><strong>Summary:</strong> Shape resource of an IssueCollection.</li>
-<li><strong>Description:</strong> Shape resource of IssueCollection uses ext:extendsShape to ManagedItemCollection and only collects promcode#Issue.</li>
+
 </ul>
 
 <b>IssueCollection Properties</b>
@@ -1376,12 +1273,12 @@ Example of Project Model for Quality Management
 </section>
 <section rel="bibo:Chapter" resource="#issue-1" typeof="bibo:Chapter" id="issue-1" class="level3">
 <h4 id="h4_issue-1" role="heading" aria-level="3"><span class="secno">5.1.4 </span>Issue</h4>
-<p>An issue is a situation that must be resolved in order to meet the objectives of a project. Shared issues between an acquirer and a supplier must be managed. Internal issues which can be resolved only by supplier may not be shared. Failure to resolve the situation may result in negative consequences for the project, such as a schedule delay.</p>
+<p>An <code>Issue</code> is a situation that must be resolved in order to meet the objectives of a project. Failure to resolve the situation may result in negative consequences for the project, such as a schedule delay.</p>
 <ul>
 <li><strong>Name:</strong> <code>Issue</code></li>
 <li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#Issue</code></li>
-<li><strong>Summary:</strong> Shape resource of an Issue.</li>
-<li><strong>Description:</strong> Shape resource of an Issue uses ext:extendsShape to ManagedItem.</li>
+<li><strong>Summary:</strong> Shape resource of an Issue which has ext:extendsShape relation to ManagedItem.</li>
+
 </ul>
 
 <b>Issue Properties</b>
@@ -1401,11 +1298,11 @@ Example of Project Model for Quality Management
 
 <tr>
   <td><code>oslc_promcode:stateOfIssue</code></td>
-  <td>exactly-one</td>
+  <td>Zero-or-one</td>
   <td>unspecified</td>
   <td>AnyResource</td>
   <td>N/A</td>
-  <td>stateOfIssue is a relation between Issue and State. The State resources defines set of values which represent state of issue.</td>
+  <td>stateOfIssue is a relation between Issue and State. The State resources defines set of values which represent state of Issue.</td>
 </tr>
 
 <tr>
@@ -1414,7 +1311,8 @@ Example of Project Model for Quality Management
   <td>unspecified</td>
   <td>dateTime</td>
   <td>N/A</td>
-  <td>raisedDate is a property which describes the date of the issue raised on.</td>
+  <td>raisedDate is an optional property of Issue.
+It is the raised date of the Issue.</td>
 </tr>
 
 <tr>
@@ -1423,14 +1321,14 @@ Example of Project Model for Quality Management
   <td>unspecified</td>
   <td>Resource</td>
   <td>ManagedItem</td>
-  <td>raisedBy is a relation between issues and managed items. An issue may be raised by one or more managed items. Note that that property is closely related to dcterms:relation and should be regarded as a subproperty of it.</td>
+  <td>raisedBy is a relation between Issues and ManagedItems. An Issue may be raised by one or more ManagedItems. Note that that property is closely related to dcterms:relation and should be regarded as a subproperty of it.</td>
 </tr>
 
 </tbody></table>
 </section>
 <section rel="bibo:Chapter" resource="#manageditemcollection-1" typeof="bibo:Chapter" id="manageditemcollection-1" class="level3">
 <h4 id="h4_manageditemcollection-1" role="heading" aria-level="3"><span class="secno">5.1.5 </span>ManagedItemCollection</h4>
-<p>A managed item collection is container of managed items. Any combination of subclass such as a scope item, work item or artifact can be held by a ManagedItemCollection as a snapshot. ManagedItemCollection has four concrete subclasses such as Plan, Report, IssueCollection and RiskCollection.</p>
+<p><code>ManagedItemCollection</code> is a super class which abstracts four kinds of collections of managed entities, that is, <code>Plan</code>, <code>Report</code>, <code>RiskCollection</code>, and <code>IssueCollection</code>. A <code>ManagedItemCollection</code> must belong to a <code>Project</code>.</p>
 <ul>
 <li><strong>Name:</strong> <code>ManagedItemCollection</code></li>
 <li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#ManagedItemCollection</code></li>
@@ -1502,12 +1400,12 @@ Example of Project Model for Quality Management
 </section>
 <section rel="bibo:Chapter" resource="#manageditem-1" typeof="bibo:Chapter" id="manageditem-1" class="level3">
 <h4 id="h4_manageditem-1" role="heading" aria-level="3"><span class="secno">5.1.6 </span>ManagedItem</h4>
-<p>A managed item is a scope item, work item, artifact, issue, risk or some other entity that is part of a project. Managed item resources use rdf:type to specify concrete subclasses.</p>
+<p><code>ManageItem</code> is a super class which abstracts five kinds of managed entities, that is, <code>ScopeItem</code>, <code>WorkItem</code>, <code>Artifact</code>, <code>Risk</code>, and <code>Issue</code>.</p>
 <ul>
 <li><strong>Name:</strong> <code>ManagedItem</code></li>
 <li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#ManagedItem</code></li>
 <li><strong>Summary:</strong> Shape resource of a ManagedItem.</li>
-<li><strong>Description:</strong> Shape resource of a ManagedItem is a foundamental resource for ext:extendsShape by Artifact, ScopeItem and WorkItem.</li>
+
 </ul>
 
 <b>ManagedItem Properties</b>
@@ -1556,7 +1454,7 @@ Example of Project Model for Quality Management
 </section>
 <section rel="bibo:Chapter" resource="#measure-1" typeof="bibo:Chapter" id="measure-1" class="level3">
 <h4 id="h4_measure-1" role="heading" aria-level="3"><span class="secno">5.1.7 </span>Measure</h4>
-<p>A measure is an observation of some measurable aspect of an artifact. Note that measure resources refer to Metric resources to specify what is being measured.</p>
+<p>A <code>Measure</code> is an observation of some measurable quality aspect of an <code>Artifact</code>.</p>
 <ul>
 <li><strong>Name:</strong> <code>Measure</code></li>
 <li><strong>URI: </strong> <code>http://open-services.net/ns/ems#Measure</code></li>
@@ -1619,7 +1517,7 @@ Example of Project Model for Quality Management
 </section>
 <section rel="bibo:Chapter" resource="#measurement-1" typeof="bibo:Chapter" id="measurement-1" class="level3">
 <h4 id="h4_measurement-1" role="heading" aria-level="3"><span class="secno">5.1.8 </span>Measurement</h4>
-<p>A measurement measures some aspect of an artifact at some point in time.</p>
+<p>A <code>Measurement</code> links between an <code>Artifact</code> and actual measures of it. It also represents the date on which the measures are measured.</p>
 <ul>
 <li><strong>Name:</strong> <code>Measurement</code></li>
 <li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#Measurement</code></li>
@@ -1673,12 +1571,12 @@ Example of Project Model for Quality Management
 </section>
 <section rel="bibo:Chapter" resource="#plan-1" typeof="bibo:Chapter" id="plan-1" class="level3">
 <h4 id="h4_plan-1" role="heading" aria-level="3"><span class="secno">5.1.9 </span>Plan</h4>
-<p>A plan is agreed between an acquirer and a supplier at project initiation. Plan consists of any combination of ScopeItem, WorkItem, Artifact, Target and Measure.</p>
+<p>A <code>Plan</code> is a <code>ManagedItemCollection</code> which is typically a collection of planned <code>ScopeItems</code>, <code>WorkItems</code>, and <code>Artifacts</code> together with associated <code>Target</code>s and <code>Measure</code>s. However, a <code>Plan</code> may collect any type of <code>ManagedItems</code>.</p>
 <ul>
 <li><strong>Name:</strong> <code>Plan</code></li>
 <li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#Plan</code></li>
-<li><strong>Summary:</strong> Shape resource of a Plan</li>
-<li><strong>Description:</strong> Shape resource of a Plan uses ext:extendsShape to ManagedItemCollection.</li>
+<li><strong>Summary:</strong> Shape resource of a Plan which has ext:extendsShape relation to ManagedItemCollection</li>
+
 </ul>
 
 <b>Plan Properties</b>
@@ -1700,7 +1598,7 @@ Example of Project Model for Quality Management
 </section>
 <section rel="bibo:Chapter" resource="#project-1" typeof="bibo:Chapter" id="project-1" class="level3">
 <h4 id="h4_project-1" role="heading" aria-level="3"><span class="secno">5.1.10 </span>Project</h4>
-<p>A project is software development work to achieve some business goal.</p>
+<p>A <code>Project</code> is a container for information of the whole project such as the name of the project, the descriptions of the project, and progress of the whole project.</p>
 <ul>
 <li><strong>Name:</strong> <code>Project</code></li>
 <li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#Project</code></li>
@@ -1808,12 +1706,13 @@ Example of Project Model for Quality Management
 </section>
 <section rel="bibo:Chapter" resource="#report-1" typeof="bibo:Chapter" id="report-1" class="level3">
 <h4 id="h4_report-1" role="heading" aria-level="3"><span class="secno">5.1.11 </span>Report</h4>
-<p>A report is submitted by a supplier for project monitoring. The Report consists of any combination of ScopeItem, WorkItem, Artifact, Measurement and Measure. The Report is associated to corresponding Plan.</p>
+<p>A <code>Report</code> is a collection, or a snapshot, of managed entities which is submitted by a supplier for project monitoring.</p>
+<p>A <code>Report</code> is a <code>ManagedItemCollection</code> which is typically a collection of <code>ScopeItems</code>, <code>WorkItem</code>s, and <code>Artifact</code>s together with associated <code>Measurement</code>s and <code>Measure</code>s. However, a <code>Report</code> may collect any type of <code>ManagedItem</code>s. It represents the situation of the <code>Project</code> on a specific date.</p>
 <ul>
 <li><strong>Name:</strong> <code>Report</code></li>
 <li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#Report</code></li>
-<li><strong>Summary:</strong> Shape resource of a Report</li>
-<li><strong>Description:</strong> Shape resource of a Report uses ext:extendsShape to ManagedItemCollection.</li>
+<li><strong>Summary:</strong> Shape resource of a Report which has ext:extendsShape relation to ManagedItemCollection.</li>
+
 </ul>
 
 <b>Report Properties</b>
@@ -1844,12 +1743,13 @@ Example of Project Model for Quality Management
 </section>
 <section rel="bibo:Chapter" resource="#riskcollection-1" typeof="bibo:Chapter" id="riskcollection-1" class="level3">
 <h4 id="h4_riskcollection-1" role="heading" aria-level="3"><span class="secno">5.1.12 </span>RiskCollection</h4>
-<p>A risk collection is container of shared risks. Shared risks of resolved status continue to be included in the collection. Only risk resources can be held by a RiskCollection as a snapshot.</p>
+<p>A <code>RiskCollection</code> is a collection, or a snapshot, of <code>Risk</code>s.</p>
+<p>Only <code>Risk</code>s can be collected in a <code>RiskCollection</code>. It may collect all <code>Risk</code>s of the <code>Project</code> on a specific date, however, it also may collect <code>Risk</code>s of some category, such as status, priority, related <code>ScopeItem</code>, and so on.</p>
 <ul>
 <li><strong>Name:</strong> <code>RiskCollection</code></li>
 <li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#RiskCollection</code></li>
-<li><strong>Summary:</strong> Shape resource of an RiskCollection.</li>
-<li><strong>Description:</strong> Shape resource of RiskCollection uses ext:extendsShape to ManagedItemCollection and only collects promcode#Risk.</li>
+<li><strong>Summary:</strong> Shape resource of an RiskCollection which has ext:extendsShape relation to ManagedItemCollection.</li>
+
 </ul>
 
 <b>RiskCollection Properties</b>
@@ -1880,12 +1780,13 @@ Example of Project Model for Quality Management
 </section>
 <section rel="bibo:Chapter" resource="#risk-1" typeof="bibo:Chapter" id="risk-1" class="level3">
 <h4 id="h4_risk-1" role="heading" aria-level="3"><span class="secno">5.1.13 </span>Risk</h4>
-<p>A risk is a potential problem that must be controlled in order to meet the objectives of a project. Shared risks between an acquirer and a supplier must be managed. Internal risks which can be resolved only by supplier may not be shared. Failure to control the situation may result in negative consequences for the project, such as a schedule delay.</p>
+<p>A <code>Risk</code> is a potential problem that must be controlled before it occurs in order to meet the objectives of the <code>Project</code>. Failure to control the situation may result in negative consequences for the <code>Project</code>, such as a schedule delay.</p>
+<p>After a <code>Risk</code> actually occurs, it typically becomes an <code>Issue</code>.</p>
 <ul>
 <li><strong>Name:</strong> <code>Risk</code></li>
 <li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#Risk</code></li>
-<li><strong>Summary:</strong> Shape resource of a Risk.</li>
-<li><strong>Description:</strong> Shape resource of a Risk uses ext:extendsShape to ManagedItem.</li>
+<li><strong>Summary:</strong> Shape resource of a Risk which has ext:extendsShape relation to ManagedItem.</li>
+
 </ul>
 
 <b>Risk Properties</b>
@@ -1934,12 +1835,12 @@ Example of Project Model for Quality Management
 </section>
 <section rel="bibo:Chapter" resource="#scopeitem-1" typeof="bibo:Chapter" id="scopeitem-1" class="level3">
 <h4 id="h4_scopeitem-1" role="heading" aria-level="3"><span class="secno">5.1.14 </span>ScopeItem</h4>
-<p>A ScopeItem defines the work to be included in or excluded from a project. It defines the boundaries of the project.</p>
+<p>A <code>ScopeItem</code> defines the work to be included in or excluded from the <code>Project</code>. It defines the boundaries of the <code>Project</code>.</p>
 <ul>
 <li><strong>Name:</strong> <code>ScopeItem</code></li>
 <li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#ScopeItem</code></li>
-<li><strong>Summary:</strong> Shape resource of a ScopeItem</li>
-<li><strong>Description:</strong> Shape resource of a ScopeItem uses ext:extendsShape to ManagedItem.</li>
+<li><strong>Summary:</strong> Shape resource of a ScopeItem which has ext:extendsShape relation to ManagedItem.</li>
+
 </ul>
 
 <b>ScopeItem Properties</b>
@@ -1988,11 +1889,11 @@ Example of Project Model for Quality Management
 </section>
 <section rel="bibo:Chapter" resource="#target-1" typeof="bibo:Chapter" id="target-1" class="level3">
 <h4 id="h4_target-1" role="heading" aria-level="3"><span class="secno">5.1.15 </span>Target</h4>
-<p>A target is attainment criterion at which an artifact should be achieved by a supplier until the project completes.</p>
+<p>A <code>Target</code> links between an <code>Artifact</code> and planned <code>Measure</code>s which should be achieved by a supplier until the project completes.</p>
 <ul>
 <li><strong>Name:</strong> <code>Target</code></li>
 <li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#Target</code></li>
-<li><strong>Summary:</strong> Shape resource of a Target</li>
+<li><strong>Summary:</strong> Shape resource of a Target.</li>
 
 </ul>
 
@@ -2033,11 +1934,13 @@ Example of Project Model for Quality Management
 </section>
 <section rel="bibo:Chapter" resource="#workitem-1" typeof="bibo:Chapter" id="workitem-1" class="level3">
 <h4 id="h4_workitem-1" role="heading" aria-level="3"><span class="secno">5.1.16 </span>WorkItem</h4>
-<p>A work item describes work to be performed in a project delivery contract. It adds detail to the description of work that is described by a scope item. These details typically include cost, schedule, and resource requirements. The set of all work items in a project form a work breakdown structure.</p>
+<p>A <code>WorkItem</code> describes an activity to be performed in a software development contract. It adds detail to the description of work that is described by a <code>ScopeItem</code>. These details typically include cost, schedule, and resource requirements. The set of all work items in a project form a work breakdown structure.</p>
+<p>A <code>WorkItem</code> is a managed unit of activity required to implement a <code>ScopeItem</code> or to produce an <code>Artifact</code>.</p>
+<p>A <code>WorkItem</code> can be decomposed into finer grained <code>WorkItem</code>s to be used in detailed management. A coarse grained <code>WorkItem</code> is used to aggregate a set of finer grained <code>WorkItem</code>s.</p>
 <ul>
 <li><strong>Name:</strong> <code>WorkItem</code></li>
 <li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#WorkItem</code></li>
-<li><strong>Summary:</strong> Shape resource of a WorkItem</li>
+<li><strong>Summary:</strong> Shape resource of a WorkItem which has ext:extendsShape relation to ManagedItem</li>
 
 </ul>
 
@@ -2711,6 +2614,7 @@ Its value is a date-time.</p>
 Scope of Use Cases
 </span></figcaption>
 </figure>
+
 <p>In the project execution phase, there are 4 use cases such as project start, status reporting, status aggregation and project closing.</p>
 </section>
 <section rel="bibo:Chapter" resource="#project-execution-and-control" typeof="bibo:Chapter" id="project-execution-and-control" class="level3">
@@ -2904,9 +2808,9 @@ Scope of Use Cases
 <ul>
 <li>Define own status values for Issue and Rick resources
 <ul>
-<li><a href="http://example.com/project/status#open" class="uri">http://example.com/project/status#open</a></li>
-<li><a href="http://example.com/project/status#inprogress" class="uri">http://example.com/project/status#inprogress</a></li>
-<li><a href="http://example.com/project/status#closed" class="uri">http://example.com/project/status#closed</a></li>
+<li><a href="http://example.com/project/status#open">http://example.com/project/status#open</a></li>
+<li><a href="http://example.com/project/status#inprogress">http://example.com/project/status#inprogress</a></li>
+<li><a href="http://example.com/project/status#closed">http://example.com/project/status#closed</a></li>
 </ul></li>
 </ul>
 </section>
@@ -2964,6 +2868,7 @@ Scope of Use Cases
 <code>data.xls</code>
 </span></figcaption>
 </figure>
+
 <ol start="11" type="1">
 <li><p>Acquirer sends the planX URL and the <code>data.xml</code> to Excel Adapter through its Web UI.</p></li>
 <li><p>Excel Adapter submits HTTP GET request to the PROMCODE Server and retrieves the planX resource and the associated projX resource. Excel Adapter then extracts the MangedItem Container.</p></li>
@@ -3059,6 +2964,8 @@ Scope of Use Cases
 Project start with PROMCODE with Excel
 </span></figcaption>
 </figure>
+
+
 </section>
 </section>
 <section rel="bibo:Chapter" resource="#status-reporting-1" typeof="bibo:Chapter" id="status-reporting-1" class="level3">
@@ -3172,6 +3079,7 @@ Project start with PROMCODE with Excel
 Status Reporting
 </span></figcaption>
 </figure>
+
 </section>
 </section>
 <section rel="bibo:Chapter" resource="#review-and-actions-for-schedule-problems-1" typeof="bibo:Chapter" id="review-and-actions-for-schedule-problems-1" class="level3">
@@ -3296,6 +3204,7 @@ Status Reporting
 Risk Management
 </span></figcaption>
 </figure>
+
 </section>
 </section>
 <section rel="bibo:Chapter" resource="#issue-management-1" typeof="bibo:Chapter" id="issue-management-1" class="level3">
@@ -3404,6 +3313,8 @@ Risk Management
 Issue Management
 </span></figcaption>
 </figure>
+
+
 </section>
 </section>
 <section rel="bibo:Chapter" resource="#plan-change-1" typeof="bibo:Chapter" id="plan-change-1" class="level3">
@@ -3506,6 +3417,10 @@ Issue Management
 Plan Change
 </span></figcaption>
 </figure>
+
+
+
+
 </section>
 </section>
 </section>

@@ -9,7 +9,6 @@
 
 <> a oslc:ResourceShape ;
   dcterms:title "Shape resource of a ManagedItem."^^rdf:XMLLiteral ;
-  dcterms:description "Shape resource of a ManagedItem is a foundamental resource for ext:extendsShape by Artifact, ScopeItem and WorkItem." ;
   oslc:describes oslc_promcode:ManagedItem ;
   oslc:property
     <#dcterms-identifier> ,

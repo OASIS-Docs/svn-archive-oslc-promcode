@@ -9,8 +9,7 @@
 @base <http://open-services.net/ns/promcode/shapes/1.0/Report>.
 
     <> a oslc:ResourceShape ;
-        dcterms:title "Shape resource of a Report"^^rdf:XMLLiteral ;
-	dcterms:description "Shape resource of a Report uses ext:extendsShape to ManagedItemCollection." ;
+        dcterms:title "Shape resource of a Report which has ext:extendsShape relation to ManagedItemCollection."^^rdf:XMLLiteral ;
         oslc:describes oslc_promcode:Report ;
         ext:extendsShape shapebase:ManagedItemCollection;
 	oslc:property <#correspondsTo>

@@ -1,8 +1,10 @@
 # PROMCODE Resource Definitions
+Property value types that are not defined in the following sections, are defined in [OSLC Core][...].
 
 ## Resource Shape
 
 ### Conventions
+
 In this section, Resource Shape is represented in RDF+Turtle format. The following common URI prefixes are used throughout this section.
 
 ~~~~~{.example}
@@ -18,7 +20,7 @@ In this section, Resource Shape is represented in RDF+Turtle format. The followi
 
 
 ### Artifact
-An artifact is a work product that is produced in a project. An artifact may be physical or digital.
+An `Artifact` is a work product that is produced in a project such as design documents, source code, test report, and so on. An `Artifact` may be physical or digital.
 
 <div title='Shape of Artifact' 
  data-include='./artifactshape.ttl' 
@@ -30,8 +32,9 @@ An artifact is a work product that is produced in a project. An artifact may be 
 
 
 ### IssueCollection
+An `IssueCollection` is a collection, or a snapshot, of issues.
 
-An issue collection is container of shared issues. Shared issues of resolved status continue to be included in the collection. Only issue resources can be held by an IssueCollection as a snapshot.
+Only `Issue`s can be collected in an `IssueCollection`. It may collects all `Issue`s of the `Project` on a specific date, however, it also may collect `Issue`s of some category, such as status, priority, related `ScopeItem`, and so on.
 
 <div title='Shape of IssueCollection' 
  data-include='./issuecollectionshape.ttl' 
@@ -43,7 +46,7 @@ An issue collection is container of shared issues. Shared issues of resolved sta
 
 ### Issue
 
-An issue is a situation that must be resolved in order to meet the objectives of a project. Shared issues between an acquirer and a supplier must be managed. Internal issues which can be resolved only by supplier may not be shared. Failure to resolve the situation may result in negative consequences for the project, such as a schedule delay.
+An `Issue` is a situation that must be resolved in order to meet the objectives of a project. Failure to resolve the situation may result in negative consequences for the project, such as a schedule delay.
 
 <div title='Shape of Issue' 
  data-include='./issueshape.ttl' 
@@ -54,7 +57,7 @@ An issue is a situation that must be resolved in order to meet the objectives of
 
 ### ManagedItemCollection
 
-A managed item collection is container of managed items. Any combination of subclass such as a scope item, work item or artifact can be held by a ManagedItemCollection as a snapshot. ManagedItemCollection has four concrete subclasses such as Plan, Report, IssueCollection and RiskCollection.
+`ManagedItemCollection` is a super class which abstracts four kinds of collections of managed entities, that is, `Plan`, `Report`, `RiskCollection`, and `IssueCollection`. A `ManagedItemCollection` must belong to a `Project`.
 
 <div title='Shape of ManagedItemCollection' 
  data-include='./manageditemcollectionshape.ttl' 
@@ -65,7 +68,7 @@ A managed item collection is container of managed items. Any combination of subc
 
 ### ManagedItem
 
-A managed item is a scope item, work item, artifact, issue, risk or some other entity that is part of a project. Managed item resources use rdf:type to specify concrete subclasses.
+`ManageItem` is a super class which abstracts five kinds of managed entities, that is, `ScopeItem`, `WorkItem`, `Artifact`, `Risk`, and `Issue`.
 
 <div title='Shape of ManagedItem' 
  data-include='./manageditemshape.ttl' 
@@ -76,7 +79,7 @@ A managed item is a scope item, work item, artifact, issue, risk or some other e
 
 ### Measure
 
-A measure is an observation of some measurable aspect of an artifact. Note that measure resources refer to Metric resources to specify what is being measured.
+A `Measure` is an observation of some measurable quality aspect of an `Artifact`.
 
 <div title='Shape of Measure' 
  data-include='./measureshape.ttl' 
@@ -86,7 +89,7 @@ A measure is an observation of some measurable aspect of an artifact. Note that 
  data-include-format='html'></div> 
 
 ### Measurement
-A measurement measures some aspect of an artifact at some point in time. 
+A `Measurement` links between an `Artifact` and actual measures of it. It also represents the date on which the measures are measured.
 
 <div title='Shape of Measurement' 
  data-include='./measurementshape.ttl' 
@@ -96,7 +99,7 @@ A measurement measures some aspect of an artifact at some point in time.
  data-include-format='html'></div> 
 
 ### Plan
-A plan is agreed between an acquirer and a supplier at project initiation. Plan consists of any combination of ScopeItem, WorkItem, Artifact, Target and Measure.
+A `Plan` is a `ManagedItemCollection` which is typically a collection of planned `ScopeItems`, `WorkItems`, and `Artifacts` together with associated `Target`s and `Measure`s. However, a `Plan` may collect any type of `ManagedItems`.
 
 <div title='Shape of Plan' 
  data-include='./planshape.ttl' 
@@ -106,7 +109,7 @@ A plan is agreed between an acquirer and a supplier at project initiation. Plan 
  data-include-format='html'></div> 
 
 ### Project
-A project is software development work to achieve some business goal.
+A `Project` is a container for information of the whole project such as the name of the project, the descriptions of the project, and progress of the whole project.
 
 <div title='Shape of Project' 
  data-include='./projectshape.ttl' 
@@ -116,7 +119,9 @@ A project is software development work to achieve some business goal.
  data-include-format='html'></div> 
 
 ### Report
-A report is submitted by a supplier for project monitoring. The Report consists of any combination of ScopeItem, WorkItem, Artifact, Measurement and Measure. The Report is associated to corresponding Plan.
+A `Report` is a collection, or a snapshot, of managed entities which is submitted by a supplier for project monitoring.
+
+A `Report` is a `ManagedItemCollection` which is typically a collection of `ScopeItems`, `WorkItem`s, and `Artifact`s together with associated `Measurement`s and `Measure`s. However, a `Report` may collect any type of `ManagedItem`s. It represents the situation of the `Project` on a specific date. 
 
 <div title='Shape of Report' 
  data-include='./reportshape.ttl' 
@@ -126,7 +131,9 @@ A report is submitted by a supplier for project monitoring. The Report consists 
  data-include-format='html'></div> 
 
 ### RiskCollection
-A risk collection is container of shared risks. Shared risks of resolved status continue to be included in the collection. Only risk resources can be held by a RiskCollection as a snapshot.
+A `RiskCollection` is a collection, or a snapshot, of `Risk`s.
+
+Only `Risk`s can be collected in a `RiskCollection`. It may collect all `Risk`s of the `Project` on a specific date, however, it also may collect `Risk`s of some category, such as status, priority, related `ScopeItem`, and so on.
 
 <div title='Shape of RiskCollection' 
  data-include='./riskcollectionshape.ttl' 
@@ -136,7 +143,10 @@ A risk collection is container of shared risks. Shared risks of resolved status 
  data-include-format='html'></div> 
 
 ### Risk
-A risk is a potential problem that must be controlled in order to meet the objectives of a project. Shared risks between an acquirer and a supplier must be managed. Internal risks which can be resolved only by supplier may not be shared. Failure to control the situation may result in negative consequences for the project, such as a schedule delay.
+A `Risk` is a potential problem that must be controlled before it occurs in order to meet the objectives of the `Project`.
+Failure to control the situation may result in negative consequences for the `Project`, such as a schedule delay.
+
+After a `Risk` actually occurs, it typically becomes an `Issue`.
 
 <div title='Shape of Risk' 
  data-include='./riskshape.ttl' 
@@ -146,7 +156,8 @@ A risk is a potential problem that must be controlled in order to meet the objec
  data-include-format='html'></div> 
 
 ### ScopeItem
-A ScopeItem defines the work to be included in or excluded from a project. It defines the boundaries of the project.
+A `ScopeItem` defines the work to be included in or excluded from the `Project`.
+It defines the boundaries of the `Project`.
 
 <div title='Shape of ScopeItem' 
  data-include='./scopeitemshape.ttl' 
@@ -157,7 +168,7 @@ A ScopeItem defines the work to be included in or excluded from a project. It de
 
 ### Target
 
-A target is attainment criterion at which an artifact should be achieved by a supplier until the project completes.
+A `Target` links between an `Artifact` and planned `Measure`s which should be achieved by a supplier until the project completes.
 
 <div title='Shape of Target' 
  data-include='./targetshape.ttl' 
@@ -167,7 +178,19 @@ A target is attainment criterion at which an artifact should be achieved by a su
  data-include-format='html'></div> 
 
 ### WorkItem
-A work item describes work to be performed in a project delivery contract. It adds detail to the description of work that is described by a scope item. These details typically include cost, schedule, and resource requirements. The set of all work items in a project form a work breakdown structure.
+
+A `WorkItem` describes an activity to be performed in a software
+development contract. It adds detail to the description of work that
+is described by a `ScopeItem`. These details typically include cost,
+schedule, and resource requirements. The set of all work items in a
+project form a work breakdown structure.
+
+A `WorkItem` is a managed unit of activity required to implement a
+`ScopeItem` or to produce an `Artifact`.
+
+A `WorkItem` can be decomposed into finer grained `WorkItem`s to be
+used in detailed management. A coarse grained `WorkItem` is used to
+aggregate a set of finer grained `WorkItem`s.
 
 <div title='Shape of WorkItem' 
  data-include='./workitemshape.ttl' 

@@ -8,8 +8,7 @@
 @base <http://open-services.net/ns/promcode/shapes/1.0/Risk>.
 
 <> a oslc:ResourceShape ;
-    dcterms:title "Shape resource of a Risk."^^rdf:XMLLiteral ;
-    dcterms:description "Shape resource of a Risk uses ext:extendsShape to ManagedItem." ;
+    dcterms:title "Shape resource of a Risk which has ext:extendsShape relation to ManagedItem."^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:Risk ;
     ext:extendsShape shapebase:ManagedItem ;
     oslc:property  <#identifiedBy>, <#identifiedDate>, <#stateOfRisk>
