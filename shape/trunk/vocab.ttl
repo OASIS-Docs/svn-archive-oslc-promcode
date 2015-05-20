@@ -225,37 +225,37 @@ The set of all WorkItems in a Project form a work breakdown structure.""" .
 	a rdf:Property ;
 	rdfs:IsDefinedBy : ;
 	rdfs:label "actualEndDate" ;
-	rdfs:comment """actualEndDate is either a property of WorkItem or Project.
+	rdfs:comment """actualEndDate is either a property of a WorkItem or a Project.
 It is the actual end date of the work item or the project.
 Its value is a date-time.""" ;
-	rdfs:domain :WorkItem ;
-	rdfs:domain :Project ; .
+	rdfs:domain :Project ;
+	rdfs:domain :WorkItem ; .
 
 :actualSize
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "actualSize" ;
-	rdfs:comment """actualSize is a measurement of the actual size of a scope item.
-The unit of size is implicit because an acquirer and suppliers preliminarily agree the unit of size.""" ;
+	rdfs:comment """actualSize is actual development scale for a ScopItem.""" ;
 	rdfs:domain :ScopeItem .				
 	
 :actualStartDate
 	a rdf:Property ;
 	rdfs:IsDefinedBy : ;
 	rdfs:label "actualStartDate" ;
-	rdfs:comment """actualStartDate is  either a property of WorkItem or Project.
-It is the actual start date of the work item or the project.
+	rdfs:comment """actualStartDate is  either a property of a WorkItem or a Project.
+It is the actual start date of the WorkItem or the Project.
 Its value is a date-time.""" ;
-	rdfs:domain :WorkItem .
+	rdfs:domain :Project ;
+	rdfs:domain :WorkItem ; .
 
 :belongsTo
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "belongsTo" ;
-	rdfs:comment """belongsTo is a relation between ManagedItemCollections and a project. 
+	rdfs:comment """belongsTo is a relation between ManagedItemCollections and a Project. 
 A project has several snapshots until completion. 
 Sometimes a supplier or an acquirer operates several projects in parallel. 
-The supplier or the acquirer identifies which snapshot should belong to a project. """ ;
+The supplier or the acquirer identifies which snapshot should belong to a Project. """ ;
 	rdfs:domain :ManagedItemCollection ;
 	rdfs:range :Project .
 	
@@ -275,8 +275,8 @@ On the other hand, IssueCollection collecs only Issue.RiskCollection collects on
 	rdfs:isDefinedBy : ;
 	rdfs:label "correspondsTo" ;
 	rdfs:comment """correspondsTo is a relation between a Plan and Reports. 
-Report is submitted to the corresponding plan.
-If plan is changed, the report is submitted to the new plan""" ;
+Report is submitted to the corresponding Plan.
+If the Plan is changed, a Report is submitted to the new Plan""" ;
 	rdfs:domain :Report ;
 	rdfs:range :Plan .
 
@@ -284,9 +284,9 @@ If plan is changed, the report is submitted to the new plan""" ;
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "date" ;
-	rdfs:comment """date is either a property of Measurements or a property of ManagementItemCollection.
-It is the date on which the measurement was made when it is used in Measurements.
-It is the date on which the collection is held when it is used in ManagedItemCollection.""" ;
+	rdfs:comment """date is either a property of Measurements or ManagementItemCollection.
+It is the date on which an Artifact is measured in case of Measurements.
+It is the date on which ManagedItemCollection collects ManagedItems.""" ;
 	rdfs:domain :Measurement ;	
 	rdfs:domain :ManagedItemCollection .	
 
@@ -316,10 +316,8 @@ Once selected, the measures are traced until project completion.""" ;
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "identifiedBy" ;
-	rdfs:comment """identifiedBy is a relation between risks and managed items.
-A risk may be identified by one or more managed items.
-Note that that property is closely related to dcterms:relation and
-should be regarded as a subproperty of it.""" ;
+	rdfs:comment """identifiedBy is a relation between a Risk and ManagedItems.
+A Risk may be identified by one or more ManagedItems.""" ;
 	rdfs:domain :Risk ;
 	rdfs:range :ManagedItem .
 
@@ -327,8 +325,8 @@ should be regarded as a subproperty of it.""" ;
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "identifiedDate" ;
-	rdfs:comment """identifiedDate is an optional property of Risk.
-It is the identified date of the risk.
+	rdfs:comment """identifiedDate is an optional property of a Risk.
+It is the identified date of the Risk.
 Its value is a date-time.""" ;
 	rdfs:domain :Issue .
 
@@ -336,8 +334,8 @@ Its value is a date-time.""" ;
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "measures" ;
-	rdfs:comment """measures is a relation between measurements and artifacts.
-A measurement measures an artifact.""" ;
+	rdfs:comment """measures is a relation between a Measurements and an Artifact.
+A Measurement measures an Artifact.""" ;
 	rdfs:domain :Measurement ;
 	rdfs:range :Artifact .	
 
@@ -345,24 +343,24 @@ A measurement measures an artifact.""" ;
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "metric" ;
-	rdfs:comment """metric is a relation between Measure and Metric.
-It defines type of size which a Measure refer to. """ ;
+	rdfs:comment """metric is a relation between a Measure and a Metric.
+It defines type of size of Measure. """ ;
 	rdfs:domain :Measure .
 	
 :metricOfScopeItemSize
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "metricOfScopeItemSize" ;
-	rdfs:comment """metricOfScopeItemSize is a relation between Project and Metric.
-It defines type of size which all the ScopeItems refer to in a project. """ ;
+	rdfs:comment """metricOfScopeItemSize is a relation between a Project and a Metric.
+It defines type of size which all the ScopeItems in the project refer to. """ ;
 	rdfs:domain :Project .
 
 :observes 
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "observes" ;
-	rdfs:comment """observes is a relation bewteen measurements and measures.
-A measurement observes a measure.""" ;
+	rdfs:comment """observes is a relation bewteen a Measurements and Measures.
+A measurement observes zero or many Measures.""" ;
 	rdfs:domain :Measurement ;
 	rdfs:range :Measure .
 
@@ -370,8 +368,8 @@ A measurement observes a measure.""" ;
 	a rdf:Property ;
 	rdfs:IsDefinedBy : ;
 	rdfs:label "plannedEndDate" ;
-	rdfs:comment """plannedEndDate is  either a property of WorkItem or Project.
-It is the planned end date of the work item or the project.
+	rdfs:comment """plannedEndDate is  either a property of a WorkItem or a Project.
+It is the planned end date of the WorkItem or the Project.
 Its value is a date-time.""" ;
 	rdfs:domain :WorkItem .
 
@@ -379,8 +377,7 @@ Its value is a date-time.""" ;
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "plannedSize" ;
-	rdfs:comment """plannedSize is an estimate of the planned size of a scope item.
-The unit of size is implicit because an acquirer and suppliers preliminarily agree the unit of size.""" ;
+	rdfs:comment """plannedSize is estimated development scale for a ScopItem.""" ;
 	rdfs:domain :ScopeItem .
 
 :plannedStartDate
@@ -388,7 +385,7 @@ The unit of size is implicit because an acquirer and suppliers preliminarily agr
 	rdfs:IsDefinedBy : ;
 	rdfs:label "plannedStartDate" ;
 	rdfs:comment """plannedStartDate is either a property of WorkItem or Project.
-It is the planned start date of the work item or the project.
+It is the planned start date of the WorkItem or the Project.
 Its value is a date-time.""" ;
 	rdfs:domain :WorkItem .
 	
@@ -396,8 +393,8 @@ Its value is a date-time.""" ;
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "producedFor" ;
-	rdfs:comment """producedFor is a relation between artifacts and scope items or work items.
-Artifacts are produced in the course of implementing scope and work items. """ ;
+	rdfs:comment """producedFor is a relation between an Artifact and a ScopeItem or WorkItems.
+Artifacts are produced in the course of implementing scope or doing work items. """ ;
 	rdfs:domain :Artifact ;
 	rdfs:range :ScopeItem ;
 	rdfs:range :WorkItem .
@@ -406,10 +403,8 @@ Artifacts are produced in the course of implementing scope and work items. """ ;
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "raisedBy" ;
-	rdfs:comment """raisedBy is a relation between issues and managed items.
-An issue may be raised by one or more managed items.
-Note that that property is closely related to dcterms:relation and
-should be regarded as a subproperty of it.""" ;
+	rdfs:comment """raisedBy is a relation between an Issue and ManagedItems.
+An Issue may be raised by one or more ManagedItems.""" ;
 	rdfs:domain :Issue ;
 	rdfs:range :ManagedItem .
 
@@ -417,8 +412,8 @@ should be regarded as a subproperty of it.""" ;
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "raisedDate" ;
-	rdfs:comment """raisedDate is an optional property of Issue.
-It is the raised date of the issue.
+	rdfs:comment """raisedDate is an optional property of an Issue.
+It is the raised date of the Issue.
 Its value is a date-time.""" ;
 	rdfs:domain :Issue .
 
@@ -427,9 +422,9 @@ Its value is a date-time.""" ;
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "representedBy" ;
-	rdfs:comment """representedBy is a relation between work items and people.
-A work item may be represented by a person who acts as the contact for the work item.
-This person is responsible for the progress of this work item.
+	rdfs:comment """representedBy is a relation between a WorkItem and person in charge.
+A work item may be represented by a person who acts as the contact for the WorkItem.
+This person is responsible for the progress of the WorkItem.
 This person may or may not actually do the required work.""" ;
 	rdfs:domain :WorkItem ;
 	rdfs:range foaf:Person .
@@ -438,8 +433,10 @@ This person may or may not actually do the required work.""" ;
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "requiredBy" ;
-	rdfs:comment """requiredBy is a relation between work items and managed items.
-A work item may be required by a scope item or an artifact.""" ;
+	rdfs:comment """requiredBy is a relation either between a WorkItem and an Artifact, or between a WorkItem and a ScopeItem.
+A WorkItem, such as reviewing design, is required by producing Artifacts such as reviewing record.
+The WorkItem is required by implementing Scopes.
+""" ;
 	rdfs:domain :WorkItem ;
 	rdfs:range :Artifact ;
 	rdfs:range :ScopeItem .
@@ -448,23 +445,23 @@ A work item may be required by a scope item or an artifact.""" ;
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "stateOfIssue" ;
-	rdfs:comment """stateOfIssue is a relation between Issue and State.
-The State resources defines set of values which represent state of issue.""" ;
+	rdfs:comment """stateOfIssue is a relation between an Issue and a State.
+The State resources defines set of values which represent state of the Issue.""" ;
 	rdfs:domain :Issue .
 
 :stateOfRisk
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "stateOfRisk" ;
-	rdfs:comment """stateOfRisk is a relation between Risk and State.
-The State resources defines set of values which represent state of risk.""" ;
+	rdfs:comment """stateOfRisk is a relation between a Risk and a State.
+The State resources defines set of values which represent state of the Risk.""" ;
 	rdfs:domain :Issue .
 	
 :unitOfMeasure
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "unitOfMeasure" ;
-	rdfs:comment """unitOfMeasure is a relation between Measure and UnitOfMeasure. 
+	rdfs:comment """unitOfMeasure is a relation between a Measure and a UnitOfMeasure. 
 It is unit of volume. 
 If acquirer sums up same type of measures in report, the value should be converted according to the unit.""" ;
 	rdfs:domain :Measure .
@@ -473,17 +470,17 @@ If acquirer sums up same type of measures in report, the value should be convert
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "unitOfScopeItemSize" ;
-	rdfs:comment """unitOfScopeItemSize is a relation between Project and UnitOfMeasure. 
+	rdfs:comment """unitOfScopeItemSize is a relation between a Project and a UnitOfMeasure. 
 It is unit of volume. 
-It defines volume of size which all the ScopeItems refer to in a project. """ ;
+It defines volume of size which all the ScopeItems in the Project refer to. """ ;
 	rdfs:domain :Project .
 
 :value 
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "value" ;
-	rdfs:comment """value is a property of measure resources.
-It is either the actual value of a measurement or criteria value of a Target.""" ;
+	rdfs:comment """value is a property of a Measure.
+It is either the actual value of a Measurement or criteria value of a Target.""" ;
 	rdfs:domain :Measure .
 
 	
