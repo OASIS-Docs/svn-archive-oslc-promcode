@@ -41,16 +41,16 @@ used and on how large each ScopeItem is. A change of some ScopeItem or
 its estimated size needs another agreement.
 A ScopeItem can be decomposed into finer grained ScopeItems to be used in detailed management. In that case, a coarse grained ScopeItem may be used to aggregate a set of finer grained ScopeItems.
 
-1. Super Class
+- Super Class
     - ManagedItem
-1. Attributes
-    1. plannedSize: Decimal [0 .. 1]
-		- An estimated size agreed by both acquirer and supplier. The metric and unit of size should be preliminarily agreed between the acquirer and suppliers. They can be specified as metricOfScopeItemSize and unitOfScopeItemSize of a Project if necessary.
-	1. actualSize: Decimal [0 .. 1]
-		- An actual size agreed by both acquirer and supplier.
-1. Links
-	1. isPartOf: ScopeItem [0 .. 1]
-		- An ancestor of this ScopeItem.
+- Attributes
+    - plannedSize: Decimal [0 .. 1]
+        - An estimated size agreed by both acquirer and supplier. The metric and unit of size should be preliminarily agreed between the acquirer and suppliers. They can be specified as metricOfScopeItemSize and unitOfScopeItemSize of a Project if necessary.
+    - actualSize: Decimal [0 .. 1]
+        - An actual size agreed by both acquirer and supplier.
+- Links
+    - isPartOf: ScopeItem [0 .. 1]
+        - An ancestor of this ScopeItem.
 
 
 
@@ -65,26 +65,26 @@ Progress of a WorkItem is managed by comparing planned and actual dates on which
 
 A WorkItem can be decomposed into finer grained WorkItems to be used in detailed management. A coarse grained WorkItem is used to aggregate a set of finer grained WorkItems.
 
-1. Super Class
-	- ManagedItem
-1. Attributes
-	1. plannedStartDate: DateTime [0 .. 1]
-		- A planned date to start this WorkItem.
-	1. actualStartDate: DateTime [0 .. 1]
-		- An actual date to start this WorkItem.
-	1. plannedEndDate: DateTime [0 .. 1]
-		- A planned date to end this WorkItem.
-	1. actualEndDate: DateTime [0 .. 1]
-		- An actual date to end this WorkItem.
-1. Links
-	1. representedBy: Person [0 .. 1]
-		- A person responsible for the progress of this WorkItem who may or may not actually do this WorkItem.
-	1. isPartOf: WorkItem [0 .. 1]
-		- An ancestor of this WorkItem.
-	1. requiredBy: ScopeItem [0 .. 1]
-		- A ScopeItem such that this WorkItem is required to implement it.
-	1. requiredBy: Artifact [*]
-		- Artifacts such that this WorkItem is required to produce them. For example, producing specification documents requires interviewing users, writing the initial version, reviewing, reflecting the review comments, approving, and so on.
+- Super Class
+    - ManagedItem
+- Attributes
+    - plannedStartDate: DateTime [0 .. 1]
+        - A planned date to start this WorkItem.
+    - actualStartDate: DateTime [0 .. 1]
+        - An actual date to start this WorkItem.
+    - plannedEndDate: DateTime [0 .. 1]
+        - A planned date to end this WorkItem.
+    - actualEndDate: DateTime [0 .. 1]
+        - An actual date to end this WorkItem.
+- Links
+    - representedBy: Person [0 .. 1]
+        - A person responsible for the progress of this WorkItem who may or may not actually do this WorkItem.
+    - isPartOf: WorkItem [0 .. 1]
+        - An ancestor of this WorkItem.
+    - requiredBy: ScopeItem [0 .. 1]
+        - A ScopeItem such that this WorkItem is required to implement it.
+    - requiredBy: Artifact [*]
+        - Artifacts such that this WorkItem is required to produce them. For example, producing specification documents requires interviewing users, writing the initial version, reviewing, reflecting the review comments, approving, and so on.
 
 
 
@@ -98,15 +98,15 @@ An Artifact can be measured using some measure, and their measured values may va
 
 An Artifact can be decomposed into finer grained Artifacts to be used in detailed management. A coarse grained Artifact may be used to aggregate a set of finer grained Artifacts.
 
-1. Super Class
-	- ManagedItem
-1. Links
-	1. isPartOf: Artifact [0 ..1]
-		- An ancestor of this Artifact.
-	1. producedFor: WorkItem [*]
-		- WorkItems which require to produce this Artifact.
-	1. producedFor: ScopeItem [*]
-		- ScopeItems which require to produce this Artifact.
+- Super Class
+    - ManagedItem
+- Links
+    - isPartOf: Artifact [0 ..1]
+        - An ancestor of this Artifact.
+    - producedFor: WorkItem [*]
+        - WorkItems which require to produce this Artifact.
+    - producedFor: ScopeItem [*]
+        - ScopeItems which require to produce this Artifact.
 
 
 
@@ -117,16 +117,16 @@ Failure to control the situation may result in negative consequences for the pro
 
 After a Risk actually occurs, it typically becomes an Issue.
 
-1. Super Class
-	- ManagedItem
-1. Attributes
-	1. identifiedDate: DateTime [0 .. 1]
-		- An identified date of this Risk.
-1. Links
-	1. identifiedBy: ManagedItem [*]
-		- ManagedItems which identify this Risk. A Risk may be identified by one or more ManagedItems.
-	1. stateOfRisk: State [0 .. 1]
-		- A state of this Risk.
+- Super Class
+    - ManagedItem
+- Attributes
+    - identifiedDate: DateTime [0 .. 1]
+        - An identified date of this Risk.
+- Links
+    - identifiedBy: ManagedItem [*]
+        - ManagedItems which identify this Risk. A Risk may be identified by one or more ManagedItems.
+    - stateOfRisk: State [0 .. 1]
+        - A state of this Risk.
 
 
 
@@ -134,16 +134,16 @@ After a Risk actually occurs, it typically becomes an Issue.
 
 An issue is a situation that must be resolved in order to meet the objectives of a project. Failure to resolve the situation may result in negative consequences for the project, such as a schedule delay.
 
-1. Super Class
-	- ManagedItem
-1. Attributes
-	1. raisedDate: DateTime [0 .. 1]
-		- A raised date of this Issue.
-1. Links
-	1. raisedBy: ManagedItem [*]
-		- ManagedItems which raise this Issue. An issue may be raised by one or more ManagedItems.
-	1. stateOfIssue: State [0 .. 1]
-		- A state of this Issue.
+- Super Class
+    - ManagedItem
+- Attributes
+    - raisedDate: DateTime [0 .. 1]
+        - A raised date of this Issue.
+- Links
+    - raisedBy: ManagedItem [*]
+        - ManagedItems which raise this Issue. An issue may be raised by one or more ManagedItems.
+    - stateOfIssue: State [0 .. 1]
+        - A state of this Issue.
 
 
 
@@ -151,13 +151,13 @@ An issue is a situation that must be resolved in order to meet the objectives of
 
 ManageItem is a super class which abstracts five kinds of managed entities, that is, ScopeItem, WorkItem, Artifact, Risk, and Issue.
 
-1. Attributes
-	1. Identifier: String [1]
-		- An identifier of this ManagedItem.
-	1. Title: String [0 .. 1]
-		- A name of this ManagedItem.
-	1. Description: String [0 ..  1]
-		- A text which describes of this ManagedItem.
+- Attributes
+    - Identifier: String [1]
+        - An identifier of this ManagedItem.
+    - Title: String [0 .. 1]
+        - A name of this ManagedItem.
+    - Description: String [0 ..  1]
+        - A text which describes of this ManagedItem.
 
 
 
@@ -167,8 +167,8 @@ A plan is a collection, or a snapshot, of managed entities which is agreed betwe
 
 A Plan is a ManagedItemCollection which is typically a collection of planned ScopeItems, WorkItems, and Artifacts together with associated Targets and Measures. However, a Plan may collect any type of ManagedItems.
 
-1. Super Class
-	- ManagedItemCollection
+- Super Class
+    - ManagedItemCollection
 
 
 
@@ -179,11 +179,11 @@ A report is a collection, or a snapshot, of managed entities which is submitted 
 
 A Report is a ManagedItemCollection which is typically a collection of ScopeItems, WorkItems, and Artifacts together with associated Measurements and Measures. However, a Report may collect any type of ManagedItems. It represents the situation of the Project on a specific date. 
 
-1. Super Class
-	- ManagedItemCollection
-1. Links
-	1. correspondsTo: Plan [0 .. 1]
-		- A Plan of this Report. A Report is submitted to the corresponding Plan. If the Pan is changed, the Report is submitted to the new Pan
+- Super Class
+    - ManagedItemCollection
+- Links
+    - correspondsTo: Plan [0 .. 1]
+        - A Plan of this Report. A Report is submitted to the corresponding Plan. If the Pan is changed, the Report is submitted to the new Pan
 
 
 
@@ -193,38 +193,38 @@ A risk collection is a collection, or a snapshot, of risks.
 
 Only Risks can be collected in a RiskCollection. It may collect all Risks of the Project on a specific date, however, it also may collect Risks of some category, such as status, priority, related ScopeItem, and so on.
 
-1. Super Class
-	- ManagedItemCollection
+- Super Class
+    - ManagedItemCollection
 
 
 
 ### IssueCollection
 
-An issue collection is a collecton, or a snapshot, of issues. 
+An issue collection is a collection, or a snapshot, of issues. 
 
 Only Issues can be collected in an IssueCollection. It may collects all Issues of the Project on a specific date, however, it also may collect Issues of some category, such as status, priority, related ScopeItem, and so on.
 
-1. Super Class
-	- ManagedItemCollection
+- Super Class
+    - ManagedItemCollection
 
 
 
 ### ManagedItemCollection
 
-ManageItemCollection is a super class which abstracts four kinds of collections of managed entities, that is, Plan, Report, RiskCollection, and IssueCollection. A ManagedItemCollection must belong to a Project. 
+ManagedItemCollection is a super class which abstracts four kinds of collections of managed entities, that is, Plan, Report, RiskCollection, and IssueCollection. A ManagedItemCollection must belong to a Project. 
 
-1. Attributes
-	1. Identifier: String [1]
-		- An identifier of this ManagedItemCollection.
-	1. Title: String [0 .. 1]
-		- A name of this ManagedItemCollection.
-	1. date: DateTime [0 ..  1]
-		- A date on which this ManagedItemCollection collects ManagedItems.
-1. Links
-	1. collects: ManagedItem [*]
-		- ManagedItems included in this ManagedItemCollection. A ManagedItemCollection collects any type of ManagedItems such as ScopeItems, WorkItems, Artifacts, Risks, or Issues.
-	1. belongsTo: Project [1]
-		- A Project which this ManagedItemCollection belongs to. A Project has several snapshots until completion. Sometimes a supplier or an acquirer operates several Projects in parallel. The supplier or the acquirer identifies which snapshot should belong to a Project.
+- Attributes
+    - Identifier: String [1]
+        - An identifier of this ManagedItemCollection.
+    - Title: String [0 .. 1]
+        - A name of this ManagedItemCollection.
+    - date: DateTime [0 ..  1]
+        - A date on which this ManagedItemCollection collects ManagedItems.
+- Links
+    - collects: ManagedItem [*]
+        - ManagedItems included in this ManagedItemCollection. A ManagedItemCollection collects any type of ManagedItems such as ScopeItems, WorkItems, Artifacts, Risks, or Issues.
+    - belongsTo: Project [1]
+        - A Project which this ManagedItemCollection belongs to. A Project has several snapshots until completion. Sometimes a supplier or an acquirer operates several Projects in parallel. The supplier or the acquirer identifies which snapshot should belong to a Project.
 
 
 
@@ -236,16 +236,16 @@ A Measure has a metric such as “number of lines of codes (LOC)”, “number o
 
 It also has a unit type which designate what is the unit of the numbered value, for example, whether “1” means one line or one kilo lines. A Measure must be determined by one Target or observed by one Measurement.
 
-1. Attributes
-	1. title: String [0 .. 1]
-		- A name of this Measure.
-	1. value: Decimal [1]
-		- A value of this Measure..
-1. Links
-	1. metric: Metric [0 .. 1]
-		- A metric of this Measure.
-	1. unitOfMeasure: UnitOfMeasure [0 .. 1]
-		- A unit type of this Measure.
+- Attributes
+    - title: String [0 .. 1]
+        - A name of this Measure.
+    - value: Decimal [1]
+        - A value of this Measure.
+- Links
+    - metric: Metric [0 .. 1]
+        - A metric of this Measure.
+    - unitOfMeasure: UnitOfMeasure [0 .. 1]
+        - A unit type of this Measure.
 
 
 
@@ -253,14 +253,14 @@ It also has a unit type which designate what is the unit of the numbered value, 
 
 A measurement links between an artifact and actual measures of it. It also represents the date on which the measures are measured.
 
-1. Attributes
-	- Date: DateTime [1]
-		- A date on which an Artifact is measured.
-1. Links
-	1. observes: Measure [*]
-		- Measures measured by this Measurement. One Measurement can measure zero or more Measures.
-	1. measures: Artifact [1]
-		- An Artifact measured by this Measurement.
+- Attributes
+    - Date: DateTime [1]
+        - A date on which an Artifact is measured.
+- Links
+    - observes: Measure [*]
+        - Measures measured by this Measurement. One Measurement can measure zero or more Measures.
+    - measures: Artifact [1]
+        - An Artifact measured by this Measurement.
 
 
 
@@ -268,11 +268,11 @@ A measurement links between an artifact and actual measures of it. It also repre
 
 A target links between an artifact and planned measures which should be achieved by a supplier until the project completes.
 
-1. Links
-	1. determines: Measure [*]
-		- Measures planned by this Target. Before project execution, the acquirer and the supplier determine which type of measure should be used. Once selected, the measures are traced until project completion. One Target can plan zero or more Measures.
-	1. definedFor: Artifact [1]
-		- An Artifact for which this Target is defined. Before project execution, the acquirer and the supplier define a criterion for an Artifact. The criterion may relate quality assurance. The supplier makes effort to achieve the criteria until project completion. Some Artifact may define no criterion.
+- Links
+    - determines: Measure [*]
+        - Measures planned by this Target. Before project execution, the acquirer and the supplier determine which type of measure should be used. Once selected, the measures are traced until project completion. One Target can plan zero or more Measures.
+    - definedFor: Artifact [1]
+        - An Artifact for which this Target is defined. Before project execution, the acquirer and the supplier define a criterion for an Artifact. The criterion may relate quality assurance. The supplier makes effort to achieve the criteria until project completion. Some Artifact may define no criterion.
 
 
 
@@ -282,26 +282,26 @@ A project is a container for information of the whole project such as the name o
 
 A Project also specifies the Metric and the unit type of size of ScopeItems because they should be unique in a project.
 
-1. Attributes
-	1. identifier: String [1]
-		- An identifier of this Project.
-	1. title: String [0 .. 1]
-		- A name of this Project.
-	1. description: String [0 .. 1]
-		- A text which describes of this Project.
-	1. plannedStartDate: DateTime [0 .. 1]
-		- A planned date to start this Project.
-	1. actualStartDate: DateTime [0 .. 1]
-		- An actual date to start this Project.
-	1. plannedEndDate: DateTime [0 .. 1]
-		- A planned date to end this Project.
-	1. actualEndDate: DateTime [0 .. 1]
-		- An actual date to end this Project.
-1. Links
-	1. metricOfScopeItemSize: Metric [0 .. 1]
-		- A metric of size of ScopeItems in this Project.
-	1. unitOfScopeItemSize: UnitOfMeasure [0 .. 1]
-		- A unit type of size of ScopeItems in this Project.
+- Attributes
+    - identifier: String [1]
+        - An identifier of this Project.
+    - title: String [0 .. 1]
+        - A name of this Project.
+    - description: String [0 .. 1]
+        - A text which describes of this Project.
+    - plannedStartDate: DateTime [0 .. 1]
+        - A planned date to start this Project.
+    - actualStartDate: DateTime [0 .. 1]
+        - An actual date to start this Project.
+    - plannedEndDate: DateTime [0 .. 1]
+        - A planned date to end this Project.
+    - actualEndDate: DateTime [0 .. 1]
+        - An actual date to end this Project.
+- Links
+    - metricOfScopeItemSize: Metric [0 .. 1]
+        - A metric of size of ScopeItems in this Project.
+    - unitOfScopeItemSize: UnitOfMeasure [0 .. 1]
+        - A unit type of size of ScopeItems in this Project.
 
 
 
