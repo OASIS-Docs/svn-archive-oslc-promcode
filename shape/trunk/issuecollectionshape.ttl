@@ -8,18 +8,18 @@
 
 @base <http://open-services.net/ns/promcode/shapes/1.0/IssueCollection>.
 
-    <> a oslc:ResourceShape ;
-        dcterms:title "Shape resource of an IssueCollection."^^rdf:XMLLiteral ;
-        oslc:describes oslc_promcode:IssueCollection ;
-        ext:extendsShape shapebase:ManagedItemCollection;
-	oslc:property <#collects>
-        .
-    <#collects> a oslc:Property ;
-        oslc:propertyDefinition oslc_promcode:collects ;
-	dcterms:description "collects is a relation between IssueCollection and Issue. Issues are usually managed differently to other ManagedItems." ;
-        oslc:name "collects" ;
-        oslc:occurs oslc:Zero-or-many ;
-        oslc:valueType oslc:AnyResource ;
-        oslc:range oslc_promcode:Issue ;
-        oslc:valueShape shapebase:Issue
-        .
+<> a oslc:ResourceShape ;
+    dcterms:title "Shape resource of an IssueCollection."^^rdf:XMLLiteral ;
+    oslc:describes oslc_promcode:IssueCollection ;
+    ext:extendsShape shapebase:ManagedItemCollection;
+    oslc:property <#collects>
+    .
+<#collects> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:collects ;
+    dcterms:description "collects is a relation between IssueCollection and Issue. IssueCollection collects only Issues." ;
+    oslc:name "collects" ;
+    oslc:occurs oslc:Zero-or-many ;
+    oslc:valueType oslc:AnyResource ;
+    oslc:range oslc_promcode:Issue ;
+    oslc:valueShape shapebase:Issue
+    .

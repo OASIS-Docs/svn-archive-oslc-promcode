@@ -9,28 +9,28 @@
 @base <http://open-services.net/ns/promcode/shapes/1.0/Artifact>.
 
 <> a oslc:ResourceShape ;
-dcterms:title "Shape resource of an Artifact."^^rdf:XMLLiteral ;
-oslc:describes oslc_promcode:Artifact ;
-ext:extendsShape shapebase:ManagedItem ;
-oslc:property <#isPartOf>, <#producedFor>
-.
+    dcterms:title "Shape resource of an Artifact."^^rdf:XMLLiteral ;
+    oslc:describes oslc_promcode:Artifact ;
+    ext:extendsShape shapebase:ManagedItem ;
+    oslc:property <#isPartOf>, <#producedFor>
+    .
 
 <#isPartOf> a oslc:Property ;
-oslc:propertyDefinition oslc_promcode:isPartOf;
-dcterms:description "isPartOf is a relation between a child Artifact and its parent Artifact. An Artifact may have multiple child WorkItems.";
-oslc:name "isPartOf" ;
-oslc:occurs oslc:Zero-or-one ;
-oslc:valueType oslc:Resource ;
-oslc:range oslc_promcode:Artifact ;
-oslc:valueShape <>
-.
+    oslc:propertyDefinition dcterms:isPartOf;
+    dcterms:description "isPartOf is a relation between a child Artifact and its parent Artifact. An Artifact may have multiple child WorkItems.";
+    oslc:name "isPartOf" ;
+    oslc:occurs oslc:Zero-or-one ;
+    oslc:valueType oslc:Resource ;
+    oslc:range oslc_promcode:Artifact ;
+    oslc:valueShape <>
+    .
 
 <#producedFor> a oslc:Property ;
-oslc:propertyDefinition oslc_promcode:producedFor;
-dcterms:description "producedFor is a relation between Artifacts and ScopeItems or WorkItems. Artifacts are produced in the course of implementing ScopeItem and WorkItems." ;
-oslc:name "producedFor" ;
-oslc:occurs oslc:Zeor-or-many ;
-oslc:valueType oslc:Resource ;
-oslc:range oslc_promcode:ScopeItem, oslc_promcode:WorkItem ;
-oslc:valueShape shapebase:ScopeItem, shapebase:WorkItem
-.
+    oslc:propertyDefinition oslc_promcode:producedFor;
+    dcterms:description "producedFor is a relation between an Artifact and a ScopeItem or WorkItems. Artifacts are produced in the course of implementing scope or doing work items." ;
+    oslc:name "producedFor" ;
+    oslc:occurs oslc:Zeor-or-many ;
+    oslc:valueType oslc:Resource ;
+    oslc:range oslc_promcode:ScopeItem, oslc_promcode:WorkItem ;
+    oslc:valueShape shapebase:ScopeItem, shapebase:WorkItem
+    .

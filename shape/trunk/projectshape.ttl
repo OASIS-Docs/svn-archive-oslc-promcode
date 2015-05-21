@@ -12,75 +12,75 @@
     dcterms:title "Shape resource of a Project"^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:Project ;
     oslc:property
-        <#typeOfScopeItemSize> ,
-        <#unitOfScopeItemSize> ,
-        <#dcterms-identifier> ,
-	<#dcterms-title> ,
-	<#dcterms-description> ,
-	<#plannedStartDate> ,
-	<#actualStartDate> ,
-	<#plannedEndDate> ,
-	<#actualEndDate>
-.
+<#metricOfScopeItemSize> ,
+<#unitOfScopeItemSize> ,
+<#dcterms-identifier> ,
+<#dcterms-title> ,
+<#dcterms-description> ,
+<#plannedStartDate> ,
+<#actualStartDate> ,
+<#plannedEndDate> ,
+<#actualEndDate>
+    .
 <#dcterms-identifier> a oslc:Property ;
-	oslc:propertyDefinition dcterms:identifier;
-	dcterms:description "A unique identifier for a Project." ;
-	oslc:name "identifier";
-	oslc:occurs oslc:Exactly-one;
-	oslc:valueType xsd:string
-	.
+    oslc:propertyDefinition dcterms:identifier;
+    dcterms:description "A unique identifier for a Project." ;
+    oslc:name "identifier";
+    oslc:occurs oslc:Exactly-one;
+    oslc:valueType xsd:string
+    .
 <#dcterms-title> a oslc:Property ;
-	oslc:propertyDefinition dcterms:title;
-	dcterms:description "A title string for a Project." ;
-	oslc:name "title";
-	oslc:occurs oslc:Zero-or-one;
-	oslc:valueType xsd:string
-	.
+    oslc:propertyDefinition dcterms:title;
+    dcterms:description "A title string for a Project." ;
+    oslc:name "title";
+    oslc:occurs oslc:Zero-or-one;
+    oslc:valueType xsd:string
+    .
 <#dcterms-description> a oslc:Property ;
-	oslc:propertyDefinition dcterms:description;
-	dcterms:description "description is a property of Projects to help human to understand the abstract of the Project." ;
-	oslc:name "description";
-	oslc:occurs oslc:Zero-or-one;
-	oslc:valueType xsd:string
-	.
+    oslc:propertyDefinition dcterms:description;
+    dcterms:description "description is a property of Projects to help human to understand the abstract of the Project." ;
+    oslc:name "description";
+    oslc:occurs oslc:Zero-or-one;
+    oslc:valueType xsd:string
+    .
 <#plannedStartDate> a oslc:Property ;
-	oslc:propertyDefinition oslc_promcode:plannedStartDate;
-	dcterms:description "plannedStartDate is a property of Project that defines when the project should be started." ;
-	oslc:name "plannedStartDate";
-	oslc:occurs oslc:Zero-or-one;
-	oslc:valueType xsd:dateTime
-	.
+    oslc:propertyDefinition oslc_promcode:plannedStartDate;
+    dcterms:description "plannedStartDate is a property of Project. It is the planned start date of the project. Its value is a date-time.";
+    oslc:name "plannedStartDate";
+    oslc:occurs oslc:Zero-or-one;
+    oslc:valueType xsd:dateTime
+    .
 <#actualStartDate> a oslc:Property ;
-	oslc:propertyDefinition oslc_promcode:actualStartDate;
-	dcterms:description "actualStartDate is a property of Project that stands for actual start date of the project." ;
-	oslc:name "actualStartDate";
-	oslc:occurs oslc:Zero-or-one;
-	oslc:valueType xsd:dateTime
-	.
+    oslc:propertyDefinition oslc_promcode:actualStartDate;
+    dcterms:description "actualStartDate is a property of Project. It is the actual start date of the project. Its value is a date-time." ;
+    oslc:name "actualStartDate";
+    oslc:occurs oslc:Zero-or-one;
+    oslc:valueType xsd:dateTime
+    .
 <#plannedEndDate> a oslc:Property ;
-	oslc:propertyDefinition oslc_promcode:plannedEndDate;
-	dcterms:description "plannedEndDate is a property of Project that defines when the project should be end." ;
-	oslc:name "plannedEndDate";
-	oslc:occurs oslc:Zero-or-one;
-	oslc:valueType xsd:dateTime
-	.
+    oslc:propertyDefinition oslc_promcode:plannedEndDate;
+    dcterms:description "plannedEndDate is a property of a Project. It is the planned end date of the project. Its value is a date-time." ;
+    oslc:name "plannedEndDate";
+    oslc:occurs oslc:Zero-or-one;
+    oslc:valueType xsd:dateTime
+    .
 <#actualEndDate> a oslc:Property ;
-	oslc:propertyDefinition oslc_promcode:actualEndDate;
-	dcterms:description "actualEndDate is a property of Project that stands for actual end date of the project." ;
-	oslc:name "actualEndDate";
-	oslc:occurs oslc:Zero-or-one;
-	oslc:valueType xsd:dateTime
-	.
-<#typeOfScopeItemSize> a oslc:Property ;
-    oslc:propertyDefinition oslc_promcode:typeOfScopeItemSize;
-    dcterms:description "typeOfScopeItemSize is a relation between Project and MeasureType. It defines type of size which all the ScopeItems refer to in a project." ;
-    oslc:name "typeOfScopeItemSize";
+    oslc:propertyDefinition oslc_promcode:actualEndDate;
+    dcterms:description "actualEndDate is a property of Project that stands for actual end date of the project. Its value is a date-time." ;
+    oslc:name "actualEndDate";
+    oslc:occurs oslc:Zero-or-one;
+    oslc:valueType xsd:dateTime
+    .
+<#metricOfScopeItemSize> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:metricOfScopeItemSize;
+    dcterms:description "metricOfScopeItemSize is a relation between a Project and a Metric. It defines a metric of size which all the ScopeItems in the project refer to." ;
+    oslc:name "metricOfScopeItemSize";
     oslc:occurs oslc:Zero-or-one;
     oslc:valueType oslc:Resource
     .
 <#unitOfScopeItemSize> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:unitOfScopeItemSize;
-    dcterms:description "unitOfScopeItemSize is a relation between Project and UnitType. It is unit of volume. It defines volume of size which all the ScopeItems refer to in a project. " ;
+    dcterms:description "unitOfScopeItemSize is a relation between a Project and a UnitOfMeasure. It is unit of volume. It defines volume of size which all the ScopeItems in the Project refer to. " ;
     oslc:name "unitOfScopeItemSize";
     oslc:occurs oslc:Zero-or-one;
     oslc:valueType oslc:Resource

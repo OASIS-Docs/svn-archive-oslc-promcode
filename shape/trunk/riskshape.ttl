@@ -16,7 +16,7 @@
 
 <#identifiedBy> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:identifiedBy;
-    dcterms:description "identifiedBy is a relation between risks and managed items. A risk may be identified by one or more managed items. Note that the property is closely related to dcterms:relation and should be regarded as a subproperty of it." ;
+    dcterms:description "identifiedBy is a relation between a Risk and ManagedItems. A Risk may be identified by one or more ManagedItems." ;
     oslc:name "identifiedBy" ;
     oslc:occurs oslc:Zero-or-many ;
     oslc:valueType oslc:Resource ;
@@ -26,7 +26,7 @@
 
 <#identifiedDate> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:identifiedDate;
-    dcterms:description "identifiedDate is a property which describes the date of the risk identified on." ;
+    dcterms:description "identifiedDate is an optional property of a Risk. It is the identified date of the Risk" ;
     oslc:name "identifiedDate";
     oslc:occurs oslc:Zero-or-one;
     oslc:valueType xsd:dateTime
@@ -34,7 +34,7 @@
 
 <#stateOfRisk> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:stateOfRisk;
-    dcterms:description "stateOfRisk is a relation between Risk and State. The State resource defines set of values which represent state of risk." ;
+    dcterms:description "stateOfRisk is a relation between a Risk and a State. The State resources defines set of values which represent state of the Risk." ;
     oslc:name "stateOfRisk";
     oslc:occurs oslc:exactly-one;
     oslc:valueType oslc:AnyResource

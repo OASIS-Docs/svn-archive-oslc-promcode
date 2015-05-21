@@ -20,7 +20,7 @@
 
 <#plannedSize> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:plannedSize;
-    dcterms:description "plannedSize is an estimate of the planned size of a scope item. The unit of size is implicit because an acquirer and suppliers preliminarily agree the unit of size." ;
+    dcterms:description "plannedSize is a property stands for estimated development scale for a ScopItem." ;
     oslc:name "plannedSize" ;
     oslc:occurs oslc:Zero-or-one ;
     oslc:valueType xsd:decimal
@@ -28,7 +28,7 @@
 
 <#actualSize> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:actualSize;
-    dcterms:description "actualSize is a measurement of the actual size of a scope item. " ;
+    dcterms:description "actualSize is a property stands for actual development scale for a ScopItem." ;
     oslc:name "actualSize" ;
     oslc:occurs oslc:Zero-or-one ;
     oslc:valueType xsd:decimal

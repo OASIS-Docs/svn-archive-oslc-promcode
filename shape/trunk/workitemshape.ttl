@@ -25,28 +25,28 @@
 
 <#plannedStartDate> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:plannedStartDate;
-    dcterms:description "plannedStartDate is a property of WorkItem that defines when the project should be started." ;
+    dcterms:description "plannedStartDate is a property of WorkItem. It is the planned start date of the work item. Its value is a date-time." ;
     oslc:name "plannedStartDate" ;
     oslc:valueType xsd:dateTime ;
     oslc:occurs oslc:Zero-or-one
     .
 <#actualStartDate> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:actualStartDate;
-    dcterms:description "actualStartDate is a property of WorkItem that stands for actual start date of the project." ;
+    dcterms:description "actualStartDate is a property of a WorkItem. It is the actual start date of the work item. Its value is a date-time.";
     oslc:name "actualStartDate" ;
     oslc:valueType xsd:dateTime ;
     oslc:occurs oslc:Zero-or-one
     .
 <#plannedEndDate> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:plannedEndDate;
-    dcterms:description "plannedEndDate is a property of WorkItem that defines when the project should be end." ;
+    dcterms:description "plannedEndDate plannedStartDate is a property of WorkItem. It is the planned end date of the work item. Its value is a date-time." ;
     oslc:name "plannedEndDate" ;
     oslc:valueType xsd:dateTime ;
     oslc:occurs oslc:Zero-or-one
     .
 <#actualEndDate> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:actualEndDate;
-    dcterms:description "actualEndDate is a property of WorkItem that stands for actual end date of the project." ;
+    dcterms:description "actualStartDate is a property of a WorkItem. It is the actual end date of the work item. Its value is a date-time." ;
     oslc:name "actualEndDate" ;
     oslc:valueType xsd:dateTime ;
     oslc:occurs oslc:Zero-or-one

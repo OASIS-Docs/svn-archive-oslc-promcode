@@ -8,18 +8,18 @@
 
 @base <http://open-services.net/ns/promcode/shapes/1.0/Report>.
 
-    <> a oslc:ResourceShape ;
-        dcterms:title "Shape resource of a Report which has ext:extendsShape relation to ManagedItemCollection."^^rdf:XMLLiteral ;
-        oslc:describes oslc_promcode:Report ;
-        ext:extendsShape shapebase:ManagedItemCollection;
-	oslc:property <#correspondsTo>
-        .
-    <#correspondsTo> a oslc:Property ;
-        oslc:propertyDefinition oslc_promcode:correspondsTo ;
-	dcterms:description "correspondsTo is a relation between a Plan and Reports. Report is submitted to the corresponding plan. If plan is changed, the report is submitted to the new plan." ;
-        oslc:name "correspondsTo" ;
-        oslc:occurs oslc:Exactly-one ;
-        oslc:valueType oslc:AnyResource ;
-        oslc:range oslc_promcode:Plan ;
-        oslc:valueShape shapebase:Plan
-        .
+<> a oslc:ResourceShape ;
+    dcterms:title "Shape resource of a Report which has ext:extendsShape relation to ManagedItemCollection."^^rdf:XMLLiteral ;
+    oslc:describes oslc_promcode:Report ;
+    ext:extendsShape shapebase:ManagedItemCollection;
+    oslc:property <#correspondsTo>
+    .
+<#correspondsTo> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:correspondsTo ;
+    dcterms:description "correspondsTo is a relation between a Report and a Plan. A Report has at most one correspondsTo relation to the corresponding Plan. If the Plan is changed, a Report is submitted to the new Plan" ;
+    oslc:name "correspondsTo" ;
+    oslc:occurs oslc:Zero-or-one;
+    oslc:valueType oslc:AnyResource ;
+    oslc:range oslc_promcode:Plan ;
+    oslc:valueShape shapebase:Plan
+    .

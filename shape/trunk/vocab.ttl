@@ -235,7 +235,7 @@ Its value is a date-time.""" ;
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "actualSize" ;
-	rdfs:comment """actualSize is actual development scale for a ScopItem.""" ;
+	rdfs:comment """actualSize is a property actual development scale for a ScopItem.""" ;
 	rdfs:domain :ScopeItem .				
 	
 :actualStartDate
@@ -243,7 +243,7 @@ Its value is a date-time.""" ;
 	rdfs:IsDefinedBy : ;
 	rdfs:label "actualStartDate" ;
 	rdfs:comment """actualStartDate is  either a property of a WorkItem or a Project.
-It is the actual start date of the WorkItem or the Project.
+It is the actual start date of the work item or the project.
 Its value is a date-time.""" ;
 	rdfs:domain :Project ;
 	rdfs:domain :WorkItem ; .
@@ -265,7 +265,7 @@ The supplier or the acquirer identifies which snapshot should belong to a Projec
 	rdfs:label "collects" ;
 	rdfs:comment """collects is a relation between a ManagedItemCollection and ManagedItems. 
 Subclass of ManagedItemCollection such as Plan or Report collects any combination of subclass such as ScopeItem, WorkItem or Artifact.
-On the other hand, IssueCollection collecs only Issue.RiskCollection collects only Risk.""" ;
+On the other hand, IssueCollection collecs only Issues. RiskCollection collects only Risks.""" ;
 	rdfs:domain :ManagedItemCollection ;
 	rdfs:range :ManagedItem .
 	
@@ -274,8 +274,8 @@ On the other hand, IssueCollection collecs only Issue.RiskCollection collects on
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "correspondsTo" ;
-	rdfs:comment """correspondsTo is a relation between a Plan and Reports. 
-Report is submitted to the corresponding Plan.
+	rdfs:comment """correspondsTo is a relation between a Plan and a Report. 
+A Report has at most one correspondsTo relation to the corresponding Plan. 
 If the Plan is changed, a Report is submitted to the new Plan""" ;
 	rdfs:domain :Report ;
 	rdfs:range :Plan .
@@ -298,7 +298,7 @@ It is the date on which ManagedItemCollection collects ManagedItems.""" ;
 Before project execution, an acquirer and a supplier define a criterion for an artifact. 
 The criterion may relate quality assurance. 
 The supplier makes effort to achieve the criteria until project completion. 
-Some artifact may define no criterion. """;
+Some artifacts may have no criterion. """;
 	rdfs:domain :Target ;
 	rdfs:range :Artifact .
 
@@ -307,8 +307,8 @@ Some artifact may define no criterion. """;
 	rdfs:isDefinedBy : ;
 	rdfs:label "determines" ;
 	rdfs:comment """determins is a relation between a Target and Measures. 
-Before project execution, an acquirer and a supplier determine which type of measure should be used. 
-Once selected, the measures are traced until project completion.""" ;
+Before project execution, an acquirer and a supplier determine what type of measure should be used for each target artifact. 
+Once selected, these measures are traced until project completion.""" ;
 	rdfs:domain :Target ;
 	rdfs:range :Measure .
 
@@ -352,15 +352,15 @@ It defines type of size of Measure. """ ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "metricOfScopeItemSize" ;
 	rdfs:comment """metricOfScopeItemSize is a relation between a Project and a Metric.
-It defines type of size which all the ScopeItems in the project refer to. """ ;
+It defines metric of size which all the ScopeItems in the project refer to. """ ;
 	rdfs:domain :Project .
 
 :observes 
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "observes" ;
-	rdfs:comment """observes is a relation bewteen a Measurements and Measures.
-A measurement observes zero or many Measures.""" ;
+	rdfs:comment """observes is a relation bewteen a Measurement and a Measure.
+One Measurement observes zero or many Measures.""" ;
 	rdfs:domain :Measurement ;
 	rdfs:range :Measure .
 
@@ -369,7 +369,7 @@ A measurement observes zero or many Measures.""" ;
 	rdfs:IsDefinedBy : ;
 	rdfs:label "plannedEndDate" ;
 	rdfs:comment """plannedEndDate is  either a property of a WorkItem or a Project.
-It is the planned end date of the WorkItem or the Project.
+It is the planned end date of the work item or the project.
 Its value is a date-time.""" ;
 	rdfs:domain :WorkItem .
 
@@ -377,7 +377,7 @@ Its value is a date-time.""" ;
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "plannedSize" ;
-	rdfs:comment """plannedSize is estimated development scale for a ScopItem.""" ;
+	rdfs:comment """plannedSize is a property stands for estimated development scale for a ScopItem.""" ;
 	rdfs:domain :ScopeItem .
 
 :plannedStartDate
@@ -385,7 +385,7 @@ Its value is a date-time.""" ;
 	rdfs:IsDefinedBy : ;
 	rdfs:label "plannedStartDate" ;
 	rdfs:comment """plannedStartDate is either a property of WorkItem or Project.
-It is the planned start date of the WorkItem or the Project.
+It is the planned start date of the work item or the project.
 Its value is a date-time.""" ;
 	rdfs:domain :WorkItem .
 	

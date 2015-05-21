@@ -16,7 +16,7 @@
 
 <#raisedBy> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:raisedBy;
-    dcterms:description "raisedBy is a relation between Issues and ManagedItems. An Issue may be raised by one or more ManagedItems. Note that that property is closely related to dcterms:relation and should be regarded as a subproperty of it." ;
+    dcterms:description "raisedBy is a relation between an Issue and ManagedItems. An Issue may be raised by one or more ManagedItems." ;
     oslc:name "raisedBy" ;
     oslc:occurs oslc:Zero-or-many ;
     oslc:valueType oslc:Resource ;
@@ -26,8 +26,7 @@
 
 <#raisedDate> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:raisedDate;
-    dcterms:description "raisedDate is an optional property of Issue.
-It is the raised date of the Issue." ;
+    dcterms:description "raisedDate is an optional property of an Issue. It is the raised date of the Issue.Its value is a date-time." ;
     oslc:name "raisedDate";
     oslc:occurs oslc:Zero-or-one;
     oslc:valueType xsd:dateTime
@@ -35,7 +34,7 @@ It is the raised date of the Issue." ;
 
 <#stateOfIssue> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:stateOfIssue;
-    dcterms:description "stateOfIssue is a relation between Issue and State. The State resources defines set of values which represent state of Issue." ;
+    dcterms:description "stateOfIssue is a relation between an Issue and a State. The State resources defines set of values which represent state of the Issue." ;
     oslc:name "stateOfIssue";
     oslc:occurs oslc:Zero-or-one;
     oslc:valueType oslc:AnyResource

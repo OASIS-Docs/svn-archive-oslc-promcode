@@ -15,7 +15,7 @@
     oslc:property
         <#dcterms-date> ,
         <#measures> ,
-        <#ems-observes>
+        <#observes>
     .
 <#dcterms-date> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:date ;
@@ -34,12 +34,13 @@
     oslc:valueShape shapebase:Artifact
     .
 
-<#ems-observes> a oslc:Property ;
-    oslc:propertyDefinition ems:observes;
-    dcterms:description " observes is a relation between measurements and measures. A measurement observes a measure. Note that property is related to similar properties in the OSLC EMS specification" ;
+<#observes> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:observes;
+    dcterms:description "observes is a relation bewteen a Measurement and a Measure.
+One Measurement observes zero or many Measures." ;
     oslc:name "observes";
     oslc:occurs oslc:Zero-or-many;
     oslc:valueType oslc:Resource;
-    oslc:range ems:Measure;
+    oslc:range oslc_promcode:Measure;
     oslc:valueShape shapebase:Measure
     .

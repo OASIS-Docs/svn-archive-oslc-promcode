@@ -171,7 +171,7 @@ aside.example div.example div.example-title {
   
     <h2 property="bibo:subtitle" id="subtitle">OASIS Working Draft</h2>
   
-  <h2 id="x20-may-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-05-20T09:25:59.000Z"><time class="dt-published" datetime="2015-05-20">20 May 2015</time></h2>
+  <h2 id="x21-may-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-05-21T05:42:11.000Z"><time class="dt-published" datetime="2015-05-21">21 May 2015</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -230,7 +230,6 @@ Abstract here
          https://www.oasis-open.org/standards.</em>
        </p>
        
-
        <p>
          This document was published by the  as a Working Draft.
          
@@ -262,6 +261,7 @@ Abstract here
   
   
 </div>
+
 
 
 <hr>
@@ -343,6 +343,7 @@ for above guidance.</p>
   
 
 <hr><section id="toc"><h2 id="h2_toc" role="heading" aria-level="1" class="introductory">Table of Contents</h2><ul id="respecContents" role="directory" class="toc"><li class="tocline"><a class="tocxref" href="#introduction"><span class="secno">1. </span>Introduction</a><ul class="toc"><li class="tocline"><a class="tocxref" href="#background-and-motivation"><span class="secno">1.1 </span>Background and Motivation</a></li><li class="tocline"><a class="tocxref" href="#problem-and-solution-framework"><span class="secno">1.2 </span>Problem and Solution Framework</a></li><li class="tocline"><a class="tocxref" href="#terminology"><span class="secno">1.3 </span>Terminology</a></li><li class="tocline"><a class="tocxref" href="#normative-references"><span class="secno">1.4 </span>Normative References</a></li><li class="tocline"><a class="tocxref" href="#non-normative-references"><span class="secno">1.5 </span>Non-Normative References</a></li></ul></li><li class="tocline"><a class="tocxref" href="#promcode-architecture"><span class="secno">2. </span>PROMCODE Architecture</a></li><li class="tocline"><a class="tocxref" href="#promcode-domain-model-specification"><span class="secno">3. </span>PROMCODE Domain Model Specification</a><ul class="toc"><li class="tocline"><a class="tocxref" href="#domain-model"><span class="secno">3.1 </span>Domain Model</a><ul class="toc"></ul></li><li class="tocline"><a class="tocxref" href="#samples-of-project-models"><span class="secno">3.2 </span>Samples of Project Models</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a class="tocxref" href="#promcode-service-specification"><span class="secno">4. </span>PROMCODE Service Specification</a><ul class="toc"><li class="tocline"><a class="tocxref" href="#compliance"><span class="secno">4.1 </span>Compliance</a></li><li class="tocline"><a class="tocxref" href="#specification-versioning"><span class="secno">4.2 </span>Specification Versioning</a></li><li class="tocline"><a class="tocxref" href="#namespaces"><span class="secno">4.3 </span>Namespaces</a></li><li class="tocline"><a class="tocxref" href="#promcode-ldp-containers"><span class="secno">4.4 </span>PROMCODE LDP Containers</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a class="tocxref" href="#promcode-resource-definitions"><span class="secno">5. </span>PROMCODE Resource Definitions</a><ul class="toc"><li class="tocline"><a class="tocxref" href="#resource-shape"><span class="secno">5.1 </span>Resource Shape</a><ul class="toc"></ul></li><li class="tocline"><a class="tocxref" href="#vocabulary"><span class="secno">5.2 </span>Vocabulary</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a class="tocxref" href="#use-cases-and-scenarios"><span class="secno">6. </span>Use Cases and Scenarios</a><ul class="toc"><li class="tocline"><a class="tocxref" href="#use-cases"><span class="secno">6.1 </span>Use Cases</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a class="tocxref" href="#systems-and-data-flow-for-scenarios"><span class="secno">7. </span>Systems and Data Flow for Scenarios</a><ul class="toc"><li class="tocline"><a class="tocxref" href="#roles-and-tools"><span class="secno">7.1 </span>Roles and Tools</a></li><li class="tocline"><a class="tocxref" href="#assumption-pre-condition"><span class="secno">7.2 </span>Assumption (Pre-condition)</a></li><li class="tocline"><a class="tocxref" href="#scenarios"><span class="secno">7.3 </span>Scenarios</a><ul class="toc"></ul></li></ul></li></ul></section>
+
 <section rel="bibo:Chapter" resource="#introduction" typeof="bibo:Chapter" id="introduction" class="level1">
 <!--OddPage--><h2 id="h2_introduction" role="heading" aria-level="1"><span class="secno">1. </span>Introduction</h2>
 <section rel="bibo:Chapter" resource="#background-and-motivation" typeof="bibo:Chapter" id="background-and-motivation" class="level2">
@@ -358,6 +359,8 @@ for above guidance.</p>
 Collaborative Software Development
 </span></figcaption>
 </figure>
+
+
 </section>
 <section rel="bibo:Chapter" resource="#terminology" typeof="bibo:Chapter" id="terminology" class="level2">
 <h3 id="h3_terminology" role="heading" aria-level="2"><span class="secno">1.3 </span>Terminology</h3>
@@ -381,6 +384,7 @@ Collaborative Software Development
 Solution Framework
 </span></figcaption>
 </figure>
+
 </section>
 <section rel="bibo:Chapter" resource="#promcode-domain-model-specification" typeof="bibo:Chapter" id="promcode-domain-model-specification" class="level1">
 <!--OddPage--><h2 id="h2_promcode-domain-model-specification" role="heading" aria-level="1"><span class="secno">3. </span>PROMCODE Domain Model Specification</h2>
@@ -395,6 +399,7 @@ PROMCODE Domain Model
 PROMCODE Domain Model
 </span></figcaption>
 </figure>
+
 <p>In this figure, if no multiplicity is shown on an association end, it implies a multiplicity of zero to unlimited (0 .. *). The multiplicity of an attribute is also omitted for simplification. While its default is a multiplicity of zero to one (0 .. 1), there are exceptional cases where the multiplicity is exactly 1 in which it will be explicitly described as such in the following part of this section. Each of the following subsections describes each class in the domain model.</p>
 <section rel="bibo:Chapter" resource="#scopeitem" typeof="bibo:Chapter" id="scopeitem" class="level3">
 <h4 id="h4_scopeitem" role="heading" aria-level="3"><span class="secno">3.1.1 </span>ScopeItem</h4>
@@ -799,198 +804,133 @@ PROMCODE Domain Model
 <caption>
 Table 1 Example of Progress Management Table
 </caption>
-<tbody><tr>
-<th rowspan="2">
+<tbody><tr><th rowspan="2">
 Function
-</th>
-<th rowspan="2" colspan="2">
+</th><th rowspan="2" colspan="2">
 Sub Function
-</th>
-<th colspan="2">
+</th><th colspan="2">
 Analysis
-</th>
-<th colspan="2">
+</th><th colspan="2">
 Design
-</th>
-<th colspan="2">
+</th><th colspan="2">
 Coding
-</th>
-</tr>
-<tr>
-<th>
+</th></tr>
+<tr><th>
 Start
-</th>
-<th>
+</th><th>
 End
-</th>
-<th>
+</th><th>
 Start
-</th>
-<th>
+</th><th>
 End
-</th>
-<th>
+</th><th>
 Start
-</th>
-<th>
+</th><th>
 End
-</th>
-</tr>
-<tr>
-<td rowspan="4">
+</th></tr>
+<tr><td rowspan="4">
 A
-</td>
-<td rowspan="2">
+</td><td rowspan="2">
 A1
-</td>
-<td>
+</td><td>
 Planned
-</td>
-<td>
+</td><td>
 6/4
-</td>
-<td>
+</td><td>
 6/11
-</td>
-<td>
+</td><td>
 6/12
-</td>
-<td>
+</td><td>
 6/19
-</td>
-<td>
+</td><td>
 6/20
-</td>
-<td>
+</td><td>
 6/27
-</td>
-</tr>
-<tr>
-<td>
+</td></tr>
+<tr><td>
 Actual
-</td>
-<td>
+</td><td>
 6/4
-</td>
-<td>
+</td><td>
 6/10
-</td>
-<td>
+</td><td>
 6/11
-</td>
-<td>
+</td><td>
 6/19
-</td>
-<td>
+</td><td>
 6/20
-</td>
-<td>
+</td><td>
 6/26
-</td>
-</tr>
-<tr>
-<td rowspan="2">
+</td></tr>
+<tr><td rowspan="2">
 A2
-</td>
-<td>
+</td><td>
 Planned
-</td>
-<td>
+</td><td>
 6/4
-</td>
-<td>
+</td><td>
 6/11
-</td>
-<td>
+</td><td>
 6/12
-</td>
-<td>
+</td><td>
 6/19
-</td>
-<td>
+</td><td>
 6/20
-</td>
-<td>
+</td><td>
 6/25
-</td>
-</tr>
-<tr>
-<td>
+</td></tr>
+<tr><td>
 Actual
-</td>
-<td>
+</td><td>
 6/4
-</td>
-<td>
+</td><td>
 6/12
-</td>
-<td>
+</td><td>
 6/13
-</td>
-<td>
+</td><td>
 6/20
-</td>
-<td>
+</td><td>
 6/21
-</td>
-<td>
+</td><td>
 6/26
-</td>
-</tr>
-<tr>
-<td rowspan="2">
+</td></tr>
+<tr><td rowspan="2">
 B
-</td>
-<td rowspan="2">
+</td><td rowspan="2">
 B1
-</td>
-<td>
+</td><td>
 Planned
-</td>
-<td>
+</td><td>
 6/4
-</td>
-<td>
+</td><td>
 6/11
-</td>
-<td>
+</td><td>
 6/12
-</td>
-<td>
+</td><td>
 6/19
-</td>
-<td>
+</td><td>
 6/20
-</td>
-<td>
+</td><td>
 6/27
-</td>
-</tr>
-<tr>
-<td>
+</td></tr>
+<tr><td>
 Actual
-</td>
-<td>
+</td><td>
 6/4
-</td>
-<td>
+</td><td>
 6/12
-</td>
-<td>
+</td><td>
 6/13
-</td>
-<td>
+</td><td>
 6/20
-</td>
-<td>
+</td><td>
 6/21
-</td>
-<td>
+</td><td>
 6/28
-</td>
-</tr>
+</td></tr>
 </tbody></table>
 </center>
+
 <p><a class="fig-ref" href="#fig-example-project-model">Fig. <span class="figno">4</span> <span class="fig-title">
 Example of Project Model for Progress Management
 </span></a> illustrates the corresponding project model. Function and Sub Function are subclasses of ScopeItem, and the Analysis, Design, and Coding activities are subclasses of WorkItem. A Function is decomposed into a collection of SubFunctions which have three kinds of required WorkItems for implementation. This structure indicates that all project management data in Table 1 can be represented as instances of the PROMCODE Domain Model classes of ScopeItem and WorkItem.</p>
@@ -1000,6 +940,9 @@ Example of Project Model for Progress Management
 Example of Project Model for Progress Management
 </span></figcaption>
 </figure>
+
+
+
 </section>
 <section rel="bibo:Chapter" resource="#applying-quality-management" typeof="bibo:Chapter" id="applying-quality-management" class="level3">
 <h4 id="h4_applying-quality-management" role="heading" aria-level="3"><span class="secno">3.2.2 </span>Applying Quality Management</h4>
@@ -1009,143 +952,98 @@ Example of Project Model for Progress Management
 <caption>
 Table 2 Example of Quality Management Table
 </caption>
-<tbody><tr>
-<th rowspan="2">
+<tbody><tr><th rowspan="2">
 Requirement
-</th>
-<th rowspan="2">
+</th><th rowspan="2">
 Module
-</th>
-<th colspan="2">
+</th><th colspan="2">
 Line of Code
-</th>
-<th colspan="2">
+</th><th colspan="2">
 #Test Case
-</th>
-<th colspan="2">
+</th><th colspan="2">
 #Defect
-</th>
-</tr>
-<tr>
-<th>
+</th></tr>
+<tr><th>
 Planned
-</th>
-<th>
+</th><th>
 Actual
-</th>
-<th>
+</th><th>
 Planned
-</th>
-<th>
+</th><th>
 Actual
-</th>
-<th>
+</th><th>
 Planned
-</th>
-<th>
+</th><th>
 Actual
-</th>
-</tr>
-<tr>
-<td rowspan="2">
+</th></tr>
+<tr><td rowspan="2">
 R1
-</td>
-<td>
+</td><td>
 M1-1
-</td>
-<td>
+</td><td>
 2,000
-</td>
-<td>
+</td><td>
 2,130
-</td>
-<td>
+</td><td>
 60
-</td>
-<td>
+</td><td>
 62
-</td>
-<td>
+</td><td>
 5
-</td>
-<td>
+</td><td>
 5
-</td>
-</tr>
-<tr>
-<td>
+</td></tr>
+<tr><td>
 M1-2
-</td>
-<td>
+</td><td>
 1,500
-</td>
-<td>
+</td><td>
 1,450
-</td>
-<td>
+</td><td>
 45
-</td>
-<td>
+</td><td>
 43
-</td>
-<td>
+</td><td>
 3
-</td>
-<td>
+</td><td>
 2
-</td>
-</tr>
-<tr>
-<td rowspan="2">
+</td></tr>
+<tr><td rowspan="2">
 R2
-</td>
-<td>
+</td><td>
 M2-1
-</td>
-<td>
+</td><td>
 2,000
-</td>
-<td>
+</td><td>
 1,980
-</td>
-<td>
+</td><td>
 60
-</td>
-<td>
+</td><td>
 65
-</td>
-<td>
+</td><td>
 5
-</td>
-<td>
+</td><td>
 4
-</td>
-</tr>
-<tr>
-<td>
+</td></tr>
+<tr><td>
 M2-2
-</td>
-<td>
+</td><td>
 1,000
-</td>
-<td>
+</td><td>
 950
-</td>
-<td>
+</td><td>
 30
-</td>
-<td>
+</td><td>
 35
-</td>
-<td>
+</td><td>
 2
-</td>
-<td>
+</td><td>
 2
-</td>
-</tr>
+</td></tr>
 </tbody></table>
 </center>
+
+
 <p><a class="fig-ref" href="#fig-example-project-model-quality">Fig. <span class="figno">5</span> <span class="fig-title">
 Example of Project Model for Quality Management
 </span></a> illustrates the corresponding project model. Requirement is a subclass of ScopeItem and Module is a subclass of Artifact. A Requirement is used to group Modules that implement it. The structure indicates that all project management data in Table 2 can be represented as instances of PROMCODE Domain Model classes of ScopeItem, Artifact, and Measure.</p>
@@ -1155,6 +1053,7 @@ Example of Project Model for Quality Management
 Example of Project Model for Quality Management
 </span></figcaption>
 </figure>
+
 </section>
 </section>
 </section>
@@ -1166,12 +1065,7 @@ Example of Project Model for Quality Management
 <h3 id="h3_compliance" role="heading" aria-level="2"><span class="secno">4.1 </span>Compliance</h3>
 <p>This specification is based on OSLC Core Specification Version 3.0. PROMCODE consumers and service providers <em title="MUST" class="rfc2119">MUST</em> be compliant with both the core specification and this PROMCODE specification, and <em title="SHOULD" class="rfc2119">SHOULD</em> follow all the guidelines and recommendations in both these specifications. The following table summarizes the requirements from OSLC Core Specification as well as some additional ones specific to PROMCODE. Note that this specification further restricts some of the requirements for OSLC Core Specification. See further sections in this specification or the OSLC Core Specification to get further details on each of these requirements.</p>
 <table>
-<colgroup>
-<col style="width: 15%">
-<col style="width: 12%">
-<col style="width: 71%">
-</colgroup>
-<tbody>
+<colgroup><col style="width: 15%"><col style="width: 12%"><col style="width: 71%"></colgroup><tbody>
 <tr class="odd">
 <td style="text-align: left;"><a href="#sorted_table"><strong>Requirement</strong></a></td>
 <td style="text-align: left;"><a href="#sorted_table"><strong>Level</strong></a></td>
@@ -1257,6 +1151,7 @@ Example of Project Model for Quality Management
 <code>PROMCODE LDP Containers</code>
 </span></figcaption>
 </figure>
+
 <p>Black boxes are PROMCODE resources and orange boxes are PROMCODE LDP containers.</p>
 <p>All PROMCODE LDP containers <strong><em title="MUST" class="rfc2119">MUST</em></strong> be a <a href="http://www.w3.org/TR/ldp/#ldpbc">LDP Basic Contaiener</a>.</p>
 <section rel="bibo:Chapter" resource="#project-container-resource" typeof="bibo:Chapter" id="project-container-resource" class="level3">
@@ -1325,11 +1220,11 @@ Example of Project Model for Quality Management
   <td>unspecified</td>
   <td>Resource</td>
   <td>WorkItem</td>
-  <td>producedFor is a relation between Artifacts and ScopeItems or WorkItems. Artifacts are produced in the course of implementing ScopeItem and WorkItems.</td>
+  <td>producedFor is a relation between an Artifact and a ScopeItem or WorkItems. Artifacts are produced in the course of implementing scope or doing work items.</td>
 </tr>
 
 <tr>
-  <td><code>oslc_promcode:isPartOf</code></td>
+  <td><code>dcterms:isPartOf</code></td>
   <td>Zero-or-one</td>
   <td>unspecified</td>
   <td>Resource</td>
@@ -1371,7 +1266,7 @@ Example of Project Model for Quality Management
   <td>unspecified</td>
   <td>AnyResource</td>
   <td>Issue</td>
-  <td>collects is a relation between IssueCollection and Issue. Issues are usually managed differently to other ManagedItems.</td>
+  <td>collects is a relation between IssueCollection and Issue. IssueCollection collects only Issues.</td>
 </tr>
 
 </tbody></table>
@@ -1407,7 +1302,7 @@ Example of Project Model for Quality Management
   <td>unspecified</td>
   <td>AnyResource</td>
   <td>N/A</td>
-  <td>stateOfIssue is a relation between Issue and State. The State resources defines set of values which represent state of Issue.</td>
+  <td>stateOfIssue is a relation between an Issue and a State. The State resources defines set of values which represent state of the Issue.</td>
 </tr>
 
 <tr>
@@ -1416,8 +1311,7 @@ Example of Project Model for Quality Management
   <td>unspecified</td>
   <td>dateTime</td>
   <td>N/A</td>
-  <td>raisedDate is an optional property of Issue.
-It is the raised date of the Issue.</td>
+  <td>raisedDate is an optional property of an Issue. It is the raised date of the Issue.Its value is a date-time.</td>
 </tr>
 
 <tr>
@@ -1426,7 +1320,7 @@ It is the raised date of the Issue.</td>
   <td>unspecified</td>
   <td>Resource</td>
   <td>ManagedItem</td>
-  <td>raisedBy is a relation between Issues and ManagedItems. An Issue may be raised by one or more ManagedItems. Note that that property is closely related to dcterms:relation and should be regarded as a subproperty of it.</td>
+  <td>raisedBy is a relation between an Issue and ManagedItems. An Issue may be raised by one or more ManagedItems.</td>
 </tr>
 
 </tbody></table>
@@ -1461,8 +1355,8 @@ It is the raised date of the Issue.</td>
   <td>Zero-or-many</td>
   <td>unspecified</td>
   <td>AnyResource</td>
-  <td>WorkItem</td>
-  <td>collects is a relation between a ManagedItemCollection and ManagedItems. ManagedItemCollection only collects any combination of subclass such as a scope item, work item, artifact or issue.</td>
+  <td>Issues</td>
+  <td>ManagedItems included in this ManagedItemCollection. A ManagedItemCollection collects any type of ManagedItems such as ScopeItems, WorkItems, Artifacts, Risks, or Issues.</td>
 </tr>
 
 <tr>
@@ -1471,7 +1365,7 @@ It is the raised date of the Issue.</td>
   <td>unspecified</td>
   <td>AnyResource</td>
   <td>Project</td>
-  <td>belongsTo is a relation between ManagedItemCollections and a project. A project has several snapshots until completion. Sometimes a supplier or an acquirer operates several projects in parallel. The supplier or the acquirer identifies which snapshot should belong to a project. </td>
+  <td>belongsTo is a relation between ManagedItemCollections and a Project. A project has several snapshots until completion. Sometimes a supplier or an acquirer operates several projects in parallel. The supplier or the acquirer identifies which snapshot should belong to a Project. </td>
 </tr>
 
 <tr>
@@ -1480,7 +1374,7 @@ It is the raised date of the Issue.</td>
   <td>unspecified</td>
   <td>dateTime</td>
   <td>N/A</td>
-  <td>date is either a property of Measurements or a property of ManagementItemCollection. It is the date on which the measurement was made when it is used in Measurements. It is the date on which the collection is held when it is used in ManagedItemCollection.</td>
+  <td>A date on which this ManagedItemCollection collects ManagedItems.</td>
 </tr>
 
 <tr>
@@ -1489,7 +1383,7 @@ It is the raised date of the Issue.</td>
   <td>unspecified</td>
   <td>string</td>
   <td>N/A</td>
-  <td>A title string for a ManagedItemCollection.</td>
+  <td>A name of this ManagedItemCollection.</td>
 </tr>
 
 <tr>
@@ -1498,7 +1392,7 @@ It is the raised date of the Issue.</td>
   <td>unspecified</td>
   <td>string</td>
   <td>N/A</td>
-  <td>A unique idetifier for a ManagedItemCollection.</td>
+  <td>An idetifier for a ManagedItemCollection.</td>
 </tr>
 
 </tbody></table>
@@ -1583,30 +1477,30 @@ It is the raised date of the Issue.</td>
 <tbody>
 
 <tr>
-  <td><code>ems:metric</code></td>
+  <td><code>oslc_promcode:metric</code></td>
   <td>Zero-or-one</td>
   <td>unspecified</td>
   <td>Resource</td>
   <td>N/A</td>
-  <td>metric is a relation between Measure and Metric. It defines type of size which a Measure refer to.</td>
+  <td>metric is a relation between a Measure and a Metric. It defines type of size of Measure.</td>
 </tr>
 
 <tr>
-  <td><code>ems:unitOfMeasure</code></td>
+  <td><code>oslc_promcode:unitOfMeasure</code></td>
   <td>Zero-or-one</td>
   <td>unspecified</td>
   <td>Resource</td>
   <td>N/A</td>
-  <td>unitOfMeasure is a property of measure resources. It is unit of volume. If acquirer sums up same type of measures in report, the value should be converted according to the unit.</td>
+  <td>unitOfMeasure is a relation between a Measure and a UnitOfMeasure. It is unit of volume. If acquirer sums up same type of measures in report, the value should be converted according to the unit.</td>
 </tr>
 
 <tr>
-  <td><code>ems:numericValue</code></td>
+  <td><code>oslc_promcode:value</code></td>
   <td>Exactly-one</td>
   <td>unspecified</td>
   <td>decimal</td>
   <td>N/A</td>
-  <td>numericValue is a property of measure resources. It is either the actual value of a measurement or criteria value of a MeasurementCriteria.</td>
+  <td>value is a property of a Measure. It is either the actual value of a Measurement or criteria value of a Target.</td>
 </tr>
 
 <tr>
@@ -1615,7 +1509,7 @@ It is the raised date of the Issue.</td>
   <td>unspecified</td>
   <td>string</td>
   <td>N/A</td>
-  <td>title is a property of measure resources to distinguish each other for human. It should be simple but descriptive.</td>
+  <td>A name of this Measure.</td>
 </tr>
 
 </tbody></table>
@@ -1646,12 +1540,13 @@ It is the raised date of the Issue.</td>
 <tbody>
 
 <tr>
-  <td><code>ems:observes</code></td>
+  <td><code>oslc_promcode:observes</code></td>
   <td>Zero-or-many</td>
   <td>unspecified</td>
   <td>Resource</td>
   <td>Measure</td>
-  <td> observes is a relation between measurements and measures. A measurement observes a measure. Note that property is related to similar properties in the OSLC EMS specification</td>
+  <td>observes is a relation bewteen a Measurement and a Measure.
+One Measurement observes zero or many Measures.</td>
 </tr>
 
 <tr>
@@ -1732,7 +1627,7 @@ It is the raised date of the Issue.</td>
   <td>unspecified</td>
   <td>dateTime</td>
   <td>N/A</td>
-  <td>actualEndDate is a property of Project that stands for actual end date of the project.</td>
+  <td>actualEndDate is a property of Project that stands for actual end date of the project. Its value is a date-time.</td>
 </tr>
 
 <tr>
@@ -1741,7 +1636,7 @@ It is the raised date of the Issue.</td>
   <td>unspecified</td>
   <td>dateTime</td>
   <td>N/A</td>
-  <td>plannedEndDate is a property of Project that defines when the project should be end.</td>
+  <td>plannedEndDate is a property of a Project. It is the planned end date of the project. Its value is a date-time.</td>
 </tr>
 
 <tr>
@@ -1750,7 +1645,7 @@ It is the raised date of the Issue.</td>
   <td>unspecified</td>
   <td>dateTime</td>
   <td>N/A</td>
-  <td>actualStartDate is a property of Project that stands for actual start date of the project.</td>
+  <td>actualStartDate is a property of Project. It is the actual start date of the project. Its value is a date-time.</td>
 </tr>
 
 <tr>
@@ -1759,7 +1654,7 @@ It is the raised date of the Issue.</td>
   <td>unspecified</td>
   <td>dateTime</td>
   <td>N/A</td>
-  <td>plannedStartDate is a property of Project that defines when the project should be started.</td>
+  <td>plannedStartDate is a property of Project. It is the planned start date of the project. Its value is a date-time.</td>
 </tr>
 
 <tr>
@@ -1795,16 +1690,16 @@ It is the raised date of the Issue.</td>
   <td>unspecified</td>
   <td>Resource</td>
   <td>N/A</td>
-  <td>unitOfScopeItemSize is a relation between Project and UnitType. It is unit of volume. It defines volume of size which all the ScopeItems refer to in a project. </td>
+  <td>unitOfScopeItemSize is a relation between a Project and a UnitOfMeasure. It is unit of volume. It defines volume of size which all the ScopeItems in the Project refer to. </td>
 </tr>
 
 <tr>
-  <td><code>oslc_promcode:typeOfScopeItemSize</code></td>
+  <td><code>oslc_promcode:metricOfScopeItemSize</code></td>
   <td>Zero-or-one</td>
   <td>unspecified</td>
   <td>Resource</td>
   <td>N/A</td>
-  <td>typeOfScopeItemSize is a relation between Project and MeasureType. It defines type of size which all the ScopeItems refer to in a project.</td>
+  <td>metricOfScopeItemSize is a relation between a Project and a Metric. It defines a metric of size which all the ScopeItems in the project refer to.</td>
 </tr>
 
 </tbody></table>
@@ -1837,11 +1732,11 @@ It is the raised date of the Issue.</td>
 
 <tr>
   <td><code>oslc_promcode:correspondsTo</code></td>
-  <td>Exactly-one</td>
+  <td>Zero-or-one</td>
   <td>unspecified</td>
   <td>AnyResource</td>
   <td>Plan</td>
-  <td>correspondsTo is a relation between a Plan and Reports. Report is submitted to the corresponding plan. If plan is changed, the report is submitted to the new plan.</td>
+  <td>correspondsTo is a relation between a Report and a Plan. A Report has at most one correspondsTo relation to the corresponding Plan. If the Plan is changed, a Report is submitted to the new Plan</td>
 </tr>
 
 </tbody></table>
@@ -1878,7 +1773,7 @@ It is the raised date of the Issue.</td>
   <td>unspecified</td>
   <td>AnyResource</td>
   <td>Risk</td>
-  <td>collects is a relation between RiskCollection and Risk. Risks are usually managed differently to other ManagedItems.</td>
+  <td>collects is a relation between RiskCollection and Risk. RiskCollection collects only Risks.</td>
 </tr>
 
 </tbody></table>
@@ -1915,7 +1810,7 @@ It is the raised date of the Issue.</td>
   <td>unspecified</td>
   <td>AnyResource</td>
   <td>N/A</td>
-  <td>stateOfRisk is a relation between Risk and State. The State resource defines set of values which represent state of risk.</td>
+  <td>stateOfRisk is a relation between a Risk and a State. The State resources defines set of values which represent state of the Risk.</td>
 </tr>
 
 <tr>
@@ -1924,7 +1819,7 @@ It is the raised date of the Issue.</td>
   <td>unspecified</td>
   <td>dateTime</td>
   <td>N/A</td>
-  <td>identifiedDate is a property which describes the date of the risk identified on.</td>
+  <td>identifiedDate is an optional property of a Risk. It is the identified date of the Risk</td>
 </tr>
 
 <tr>
@@ -1933,7 +1828,7 @@ It is the raised date of the Issue.</td>
   <td>unspecified</td>
   <td>Resource</td>
   <td>ManagedItem</td>
-  <td>identifiedBy is a relation between risks and managed items. A risk may be identified by one or more managed items. Note that the property is closely related to dcterms:relation and should be regarded as a subproperty of it.</td>
+  <td>identifiedBy is a relation between a Risk and ManagedItems. A Risk may be identified by one or more ManagedItems.</td>
 </tr>
 
 </tbody></table>
@@ -1978,7 +1873,7 @@ It is the raised date of the Issue.</td>
   <td>unspecified</td>
   <td>decimal</td>
   <td>N/A</td>
-  <td>actualSize is a measurement of the actual size of a scope item. </td>
+  <td>actualSize is a property stands for actual development scale for a ScopItem.</td>
 </tr>
 
 <tr>
@@ -1987,7 +1882,7 @@ It is the raised date of the Issue.</td>
   <td>unspecified</td>
   <td>decimal</td>
   <td>N/A</td>
-  <td>plannedSize is an estimate of the planned size of a scope item. The unit of size is implicit because an acquirer and suppliers preliminarily agree the unit of size.</td>
+  <td>plannedSize is a property stands for estimated development scale for a ScopItem.</td>
 </tr>
 
 </tbody></table>
@@ -2023,7 +1918,7 @@ It is the raised date of the Issue.</td>
   <td>unspecified</td>
   <td>Resource</td>
   <td>Measure</td>
-  <td>determines is a relation between a Target and Measures. Before project execution, an acquirer and a supplier determine which type of measure should be used. Once selected, the measures are traced until project completion.</td>
+  <td>determins is a relation between a Target and a Measure. Before project execution, an acquirer and a supplier determine what type of measure should be used. Once selected, these measures are traced until project completion.</td>
 </tr>
 
 <tr>
@@ -2032,7 +1927,7 @@ It is the raised date of the Issue.</td>
   <td>unspecified</td>
   <td>Resource</td>
   <td>Artifact</td>
-  <td>definedFor is a relation between a Target and an Artifact. Before project execution, an acquirer and a supplier define a criterion for an artifact. The criterion may relate quality assurance. The supplier makes effort to achieve the criteria until project completion. Some artifact may define no criterion.</td>
+  <td>definedFor is a relation between a Target and an Artifact. Before project execution, an acquirer and a supplier define a criterion for an artifact. The criterion may relate quality assurance. The supplier makes effort to achieve the criteria until project completion. Some artifacts may have no criterion. </td>
 </tr>
 
 </tbody></table>
@@ -2097,7 +1992,7 @@ It is the raised date of the Issue.</td>
   <td>unspecified</td>
   <td>dateTime</td>
   <td>N/A</td>
-  <td>actualEndDate is a property of WorkItem that stands for actual end date of the project.</td>
+  <td>actualStartDate is a property of a WorkItem. It is the actual end date of the work item. Its value is a date-time.</td>
 </tr>
 
 <tr>
@@ -2106,7 +2001,7 @@ It is the raised date of the Issue.</td>
   <td>unspecified</td>
   <td>dateTime</td>
   <td>N/A</td>
-  <td>plannedEndDate is a property of WorkItem that defines when the project should be end.</td>
+  <td>plannedEndDate plannedStartDate is a property of WorkItem. It is the planned end date of the work item. Its value is a date-time.</td>
 </tr>
 
 <tr>
@@ -2115,7 +2010,7 @@ It is the raised date of the Issue.</td>
   <td>unspecified</td>
   <td>dateTime</td>
   <td>N/A</td>
-  <td>actualStartDate is a property of WorkItem that stands for actual start date of the project.</td>
+  <td>actualStartDate is a property of a WorkItem. It is the actual start date of the work item. Its value is a date-time.</td>
 </tr>
 
 <tr>
@@ -2124,7 +2019,7 @@ It is the raised date of the Issue.</td>
   <td>unspecified</td>
   <td>dateTime</td>
   <td>N/A</td>
-  <td>plannedStartDate is a property of WorkItem that defines when the project should be started.</td>
+  <td>plannedStartDate is a property of WorkItem. It is the planned start date of the work item. Its value is a date-time.</td>
 </tr>
 
 </tbody></table>
@@ -2506,7 +2401,7 @@ Artifacts are produced in the course of implementing scope or doing work items. 
 <verbatim>http://open-services.net/ns/promcode#plannedStartDate</verbatim>
 <em>plannedStartDate</em> is an RDF property.</p>
 <p>plannedStartDate is either a property of WorkItem or Project.
-It is the planned start date of the WorkItem or the Project.
+It is the planned start date of the work item or the project.
 Its value is a date-time.</p>
 
 </section>
@@ -2516,7 +2411,7 @@ Its value is a date-time.</p>
 <p>
 <verbatim>http://open-services.net/ns/promcode#plannedSize</verbatim>
 <em>plannedSize</em> is an RDF property.</p>
-<p>plannedSize is estimated development scale for a ScopItem.</p>
+<p>plannedSize is a property stands for estimated development scale for a ScopItem.</p>
 
 </section>
 
@@ -2526,7 +2421,7 @@ Its value is a date-time.</p>
 <verbatim>http://open-services.net/ns/promcode#plannedEndDate</verbatim>
 <em>plannedEndDate</em> is an RDF property.</p>
 <p>plannedEndDate is  either a property of a WorkItem or a Project.
-It is the planned end date of the WorkItem or the Project.
+It is the planned end date of the work item or the project.
 Its value is a date-time.</p>
 
 </section>
@@ -2536,8 +2431,8 @@ Its value is a date-time.</p>
 <p>
 <verbatim>http://open-services.net/ns/promcode#observes</verbatim>
 <em>observes</em> is an RDF property.</p>
-<p>observes is a relation bewteen a Measurements and Measures.
-A measurement observes zero or many Measures.</p>
+<p>observes is a relation bewteen a Measurement and a Measure.
+One Measurement observes zero or many Measures.</p>
 
 </section>
 
@@ -2547,7 +2442,7 @@ A measurement observes zero or many Measures.</p>
 <verbatim>http://open-services.net/ns/promcode#metricOfScopeItemSize</verbatim>
 <em>metricOfScopeItemSize</em> is an RDF property.</p>
 <p>metricOfScopeItemSize is a relation between a Project and a Metric.
-It defines type of size which all the ScopeItems in the project refer to. </p>
+It defines metric of size which all the ScopeItems in the project refer to. </p>
 
 </section>
 
@@ -2598,8 +2493,8 @@ A Risk may be identified by one or more ManagedItems.</p>
 <verbatim>http://open-services.net/ns/promcode#determines</verbatim>
 <em>determines</em> is an RDF property.</p>
 <p>determins is a relation between a Target and Measures. 
-Before project execution, an acquirer and a supplier determine which type of measure should be used. 
-Once selected, the measures are traced until project completion.</p>
+Before project execution, an acquirer and a supplier determine what type of measure should be used for each target artifact. 
+Once selected, these measures are traced until project completion.</p>
 
 </section>
 
@@ -2612,7 +2507,7 @@ Once selected, the measures are traced until project completion.</p>
 Before project execution, an acquirer and a supplier define a criterion for an artifact. 
 The criterion may relate quality assurance. 
 The supplier makes effort to achieve the criteria until project completion. 
-Some artifact may define no criterion. </p>
+Some artifacts may have no criterion. </p>
 
 </section>
 
@@ -2632,8 +2527,8 @@ It is the date on which ManagedItemCollection collects ManagedItems.</p>
 <p>
 <verbatim>http://open-services.net/ns/promcode#correspondsTo</verbatim>
 <em>correspondsTo</em> is an RDF property.</p>
-<p>correspondsTo is a relation between a Plan and Reports. 
-Report is submitted to the corresponding Plan.
+<p>correspondsTo is a relation between a Plan and a Report. 
+A Report has at most one correspondsTo relation to the corresponding Plan. 
 If the Plan is changed, a Report is submitted to the new Plan</p>
 
 </section>
@@ -2645,7 +2540,7 @@ If the Plan is changed, a Report is submitted to the new Plan</p>
 <em>collects</em> is an RDF property.</p>
 <p>collects is a relation between a ManagedItemCollection and ManagedItems. 
 Subclass of ManagedItemCollection such as Plan or Report collects any combination of subclass such as ScopeItem, WorkItem or Artifact.
-On the other hand, IssueCollection collecs only Issue.RiskCollection collects only Risk.</p>
+On the other hand, IssueCollection collecs only Issues. RiskCollection collects only Risks.</p>
 
 </section>
 
@@ -2667,7 +2562,7 @@ The supplier or the acquirer identifies which snapshot should belong to a Projec
 <verbatim>http://open-services.net/ns/promcode#actualStartDate</verbatim>
 <em>actualStartDate</em> is an RDF property.</p>
 <p>actualStartDate is  either a property of a WorkItem or a Project.
-It is the actual start date of the WorkItem or the Project.
+It is the actual start date of the work item or the project.
 Its value is a date-time.</p>
 
 </section>
@@ -2677,7 +2572,7 @@ Its value is a date-time.</p>
 <p>
 <verbatim>http://open-services.net/ns/promcode#actualSize</verbatim>
 <em>actualSize</em> is an RDF property.</p>
-<p>actualSize is actual development scale for a ScopItem.</p>
+<p>actualSize is a property actual development scale for a ScopItem.</p>
 
 </section>
 
@@ -2715,6 +2610,7 @@ Its value is a date-time.</p>
 Scope of Use Cases
 </span></figcaption>
 </figure>
+
 <p>In the project execution phase, there are 4 use cases such as project start, status reporting, status aggregation and project closing.</p>
 </section>
 <section rel="bibo:Chapter" resource="#project-execution-and-control" typeof="bibo:Chapter" id="project-execution-and-control" class="level3">
@@ -2908,9 +2804,9 @@ Scope of Use Cases
 <ul>
 <li>Define own status values for Issue and Rick resources
 <ul>
-<li><a href="http://example.com/project/status#open" class="uri">http://example.com/project/status#open</a></li>
-<li><a href="http://example.com/project/status#inprogress" class="uri">http://example.com/project/status#inprogress</a></li>
-<li><a href="http://example.com/project/status#closed" class="uri">http://example.com/project/status#closed</a></li>
+<li><a href="http://example.com/project/status#open">http://example.com/project/status#open</a></li>
+<li><a href="http://example.com/project/status#inprogress">http://example.com/project/status#inprogress</a></li>
+<li><a href="http://example.com/project/status#closed">http://example.com/project/status#closed</a></li>
 </ul></li>
 </ul>
 </section>
@@ -2968,6 +2864,7 @@ Scope of Use Cases
 <code>data.xls</code>
 </span></figcaption>
 </figure>
+
 <ol start="11" type="1">
 <li><p>Acquirer sends the planX URL and the <code>data.xml</code> to Excel Adapter through its Web UI.</p></li>
 <li><p>Excel Adapter submits HTTP GET request to the PROMCODE Server and retrieves the planX resource and the associated projX resource. Excel Adapter then extracts the MangedItem Container.</p></li>
@@ -3063,6 +2960,8 @@ Scope of Use Cases
 Project start with PROMCODE with Excel
 </span></figcaption>
 </figure>
+
+
 </section>
 </section>
 <section rel="bibo:Chapter" resource="#status-reporting-1" typeof="bibo:Chapter" id="status-reporting-1" class="level3">
@@ -3176,6 +3075,7 @@ Project start with PROMCODE with Excel
 Status Reporting
 </span></figcaption>
 </figure>
+
 </section>
 </section>
 <section rel="bibo:Chapter" resource="#review-and-actions-for-schedule-problems-1" typeof="bibo:Chapter" id="review-and-actions-for-schedule-problems-1" class="level3">
@@ -3300,6 +3200,7 @@ Status Reporting
 Risk Management
 </span></figcaption>
 </figure>
+
 </section>
 </section>
 <section rel="bibo:Chapter" resource="#issue-management-1" typeof="bibo:Chapter" id="issue-management-1" class="level3">
@@ -3408,6 +3309,8 @@ Risk Management
 Issue Management
 </span></figcaption>
 </figure>
+
+
 </section>
 </section>
 <section rel="bibo:Chapter" resource="#plan-change-1" typeof="bibo:Chapter" id="plan-change-1" class="level3">
@@ -3510,6 +3413,10 @@ Issue Management
 Plan Change
 </span></figcaption>
 </figure>
+
+
+
+
 </section>
 </section>
 </section>
