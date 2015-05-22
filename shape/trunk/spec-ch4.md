@@ -86,7 +86,7 @@ with PROMCODE resources.
 
 Black boxes are PROMCODE resources and orange boxes are PROMCODE LDP containers.
 
-All PROMCODE LDP containers **MUST** be a [LDP Basic Contaiener](http://www.w3.org/TR/ldp/#ldpbc).
+All PROMCODE LDP containers **MUST** be a [LDP Basic Container](http://www.w3.org/TR/ldp/#ldpbc).
 
 ### Project Container Resource
 

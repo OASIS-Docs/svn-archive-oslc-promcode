@@ -13,9 +13,9 @@ In this section, Resource Shape is represented in RDF+Turtle format. The followi
     @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
     @prefix oslc: <http://open-services.net/ns/core#> .
     @prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
-    @prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
-    @prefix shapebase <http://open-services.net/ns/promcode/shapes/1.0/> .
     @prefix ems: <http://open-services.net/ns/ems#> .
+	@prefix ldp: <http://www.w3.org/ns/ldp#> .
+	@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 ~~~~~
 
 
@@ -29,6 +29,19 @@ An `Artifact` is a work product that is produced in a project such as design doc
  data-include-replace='true' 
  data-include-format='html'></div> 
 
+### IssueCollectionContainer
+
+An `IssueCollectionContainer` resource is a container for an
+`IssueCollection` resources. An `IssueCollection` resource can be
+created by sending an `HTTP POST` request to an
+`IssueCollectionContainer` resource.
+
+<div title='Shape of IssueCollectionContainer' 
+ data-include='./issuecollectioncontainershape.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 
 
 
 ### IssueCollection
@@ -66,12 +79,50 @@ An `Issue` is a situation that must be resolved in order to meet the objectives 
  data-include-replace='true' 
  data-include-format='html'></div> 
 
+### ManagedItemContainer
+
+A `ManagedItemContainer` resource is a container for subclass of
+`ManagedItem` resources. A subclass of `ManagedItem` resource, such as
+`ScopeItem`, `WorkItem`, `Artifact`, `Issue` or `Risk`, can be created
+by sending an `HTTP POST` request to a `ManagedItemContainer`
+resource.
+
+<div title='Shape of ManagedItemContainer' 
+ data-include='./manageditemcontainershape.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 
+
 ### ManagedItem
 
 `ManageItem` is a super class which abstracts five kinds of managed entities, that is, `ScopeItem`, `WorkItem`, `Artifact`, `Risk`, and `Issue`.
 
 <div title='Shape of ManagedItem' 
  data-include='./manageditemshape.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 
+
+### MeasurementContainer
+
+A `MeasurementContainer` resource is a container for `Measurement`
+resources. A `Measurement` resource can be created by sending an `HTTP
+POST` request to a `MeasurementContainer` resource.
+
+<div title='Shape of MeasurementContainer' 
+ data-include='./measurementcontainershape.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 
+
+### Measurement
+A `Measurement` links between an `Artifact` and actual measures of it. It also represents the date on which the measures are measured.
+
+<div title='Shape of Measurement' 
+ data-include='./measurementshape.ttl' 
  data-oninclude='shapeToSpec' 
  data-include-sync='true' 
  data-include-replace='true' 
@@ -88,11 +139,14 @@ A `Measure` is an observation of some measurable quality aspect of an `Artifact`
  data-include-replace='true' 
  data-include-format='html'></div> 
 
-### Measurement
-A `Measurement` links between an `Artifact` and actual measures of it. It also represents the date on which the measures are measured.
+### PlanContainer
 
-<div title='Shape of Measurement' 
- data-include='./measurementshape.ttl' 
+A `PlanContainer` resource is a container for `Plan` resources. A
+`Plan` resource can be created by sending an `HTTP POST` request to a
+`PlanContainer` resource.
+
+<div title='Shape of PlanContainer' 
+ data-include='./plancontainershape.ttl' 
  data-oninclude='shapeToSpec' 
  data-include-sync='true' 
  data-include-replace='true' 
@@ -108,6 +162,19 @@ A `Plan` is a `ManagedItemCollection` which is typically a collection of planned
  data-include-replace='true' 
  data-include-format='html'></div> 
 
+### ProjectContainer
+
+A `ProjectContainer` resource is a container for `Project`
+resources. A `Project` resource can be created by sending an `HTTP
+POST` request to a `ProjectContainer` resource.
+
+<div title='Shape of ProjectContainer' 
+ data-include='./projectcontainershape.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 
+
 ### Project
 A `Project` is a container for information of the whole project such as the name of the project, the descriptions of the project, and progress of the whole project.
 
@@ -118,7 +185,21 @@ A `Project` is a container for information of the whole project such as the name
  data-include-replace='true' 
  data-include-format='html'></div> 
 
+### ReportContainer
+
+A `ReportContainer` resource is a container for `Report` resources. A
+`Report` resource can be created by sending an `HTTP POST` request to
+a `ReportContainer` resource.
+
+<div title='Shape of ReportContainer' 
+ data-include='./reportcontainershape.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 
+
 ### Report
+
 A `Report` is a collection, or a snapshot, of managed entities which is submitted by a supplier for project monitoring.
 
 A `Report` is a `ManagedItemCollection` which is typically a collection of `ScopeItems`, `WorkItem`s, and `Artifact`s together with associated `Measurement`s and `Measure`s. However, a `Report` may collect any type of `ManagedItem`s. It represents the situation of the `Project` on a specific date. 
@@ -129,6 +210,21 @@ A `Report` is a `ManagedItemCollection` which is typically a collection of `Scop
  data-include-sync='true' 
  data-include-replace='true' 
  data-include-format='html'></div> 
+
+### RiskCollectionContainer
+
+A `RiskCollectionContainer` resource is a container for
+`RiskCollection` resources. A `RiskCollection` resource can be created
+by sending an `HTTP POST` request to a `RiskCollectionContainer`
+resource.
+
+<div title='Shape of RiskCollectionContainer' 
+ data-include='./riskcollectioncontainershape.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 
+
 
 ### RiskCollection
 A `RiskCollection` is a collection, or a snapshot, of `Risk`s.
