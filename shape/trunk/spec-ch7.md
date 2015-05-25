@@ -121,28 +121,28 @@ plan resource in PROMCODE server through PROMCODE Server Web UI.
 Listing of Project resource
 
 ~~~~~{.example}
-<?xml version="1.0"?>
-<oslc_promcode:Project xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-   xmlns:dcterms="http://purl.org/dc/terms/" xmlns:oslc_promcode="http://open-services.net/ns/promcode#"
-   rdf:about="http://example.com/pm/projects/100">
-   <dcterms:identifier>100</dcterms:identifier>
-   <dcterms:title>projX</dcterms:title>
-   <oslc_promcode:metrixOfScopeItemSize resource=”http://open-services.net/ns/ems/metric#Effort” />
-   <oslc_promcode:unitOfScopeItemSize resource=”http://open-services.net/ns/ems/unit#PersonMonth” />
-</oslc_promcode:Project>
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix promcode: <http://open-services.net/ns/promcode#> .
+
+<http://example.com/pm/projects/100>
+  a promcode:Project ;
+  dcterms:identifier "100" ;
+  dcterms:title "projX" ;
+  promcode:metrixOfScopeItemSize <http://open-services.net/ns/ems/metric#Effort> ;
+  promcode:unitOfScopeItemSize <http://open-services.net/ns/ems/unit#PersonMonth> .
 ~~~~~
 
 Listing of Plan resource
 
 ~~~~~{.example}
-<?xml version="1.0"?>
-<oslc_promcode:Plan xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-   xmlns:dcterms="http://purl.org/dc/terms/" xmlns:oslc_promcode="http://open-services.net/ns/promcode#"
-   rdf:about="http://example.com/pm/plans/200">
-   <dcterms:identifier>200</dcterms:identifier>
-   <dcterms:title>planX</dcterms:title>
-   <oslc_promcode:belongsTo>http://example.com/pm/projects/100</oslc_promcode:belongsTo>
-</oslc_promcode:Plan>
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix promcode: <http://open-services.net/ns/promcode#> .
+
+<http://example.com/pm/plans/200>
+  a promcode:Plan ;
+  dcterms:identifier "200" ;
+  dcterms:title "planX" ;
+  promcode:belongsTo "http://example.com/pm/projects/100" .
 ~~~~~
 
 The next step is to fill scope items for the plan.
@@ -174,96 +174,94 @@ through its Web UI.
 Listing of ScopeItem resource
 
 ~~~~~{.example}
-<?xml version="1.0"?>
-<oslc_promcode:ScopeItem xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-   xmlns:dcterms="http://purl.org/dc/terms/" xmlns:oslc_promcode="http://open-services.net/ns/promcode#"
-   rdf:about="http://example.com/pm/scopeitems/1010">
-   <dcterms:identifier>1010</dcterms:identifier >
-   <dcterms:title>Make Reservation UI</dcterms:title>
-   <oslc_promcode:plannedSize>20</oslc_promcode:plannedSize>
-</oslc_promcode:ScopeItem>
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix promcode: <http://open-services.net/ns/promcode#> .
+
+<http://example.com/pm/scopeitems/1010>
+  a promcode:ScopeItem ;
+  dcterms:identifier "1010" ;
+  dcterms:title "Make Reservation UI" ;
+  promcode:plannedSize "20" .
 ~~~~~
 
 Listing of Artifact resource
 
 ~~~~~{.example}
-<?xml version="1.0"?>
-<oslc_promcode:Artifact xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-   xmlns:dcterms="http://purl.org/dc/terms/" xmlns:oslc_promcode="http://open-services.net/ns/promcode#"
-   rdf:about="http://example.com/pm/artifacts/2010">
-   <dcterms:identifier>2010</dcterms:identifier >
-   <dcterms:title>Make Reservation UI Source Code</dcterms:title>
-<oslc_promcode:producedFor>http://example.com/pm/scopeitem/1010</oslc_promcode:producedFor>
-</oslc_promcode:Artifact>
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix promcode: <http://open-services.net/ns/promcode#> .
+
+<http://example.com/pm/artifacts/2010>
+  a promcode:Artifact ;
+  dcterms:identifier "2010" ;
+  dcterms:title "Make Reservation UI Source Code" ;
+  promcode:producedFor "http://example.com/pm/scopeitem/1010" .
 ~~~~~
 
 Listing of WorkItem resource
 
 ~~~~~{.example}
-<?xml version="1.0"?>
-<oslc_promcode:WorkItem xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-   xmlns:dcterms="http://purl.org/dc/terms/" xmlns:oslc_promcode="http://open-services.net/ns/promcode#"
-   rdf:about="http://example.com/pm/workitems/3010">
-   <dcterms:identifier>3010</dcterms:identifier >
-   <dcterms:title>Implement Make Reservation UI</dcterms:title>
-   <oslc_promcode:planedStartDate>2015-01-05</oslc_promcode: planedStartDate >
-   <oslc_promcode:planedEndDate>2015-03-31</oslc_promcode: planedEndDate >
-<oslc_promcode:requiredBy>http://example.com/pm/artifact/2010</oslc_promcode:requiredBy>
-</oslc_promcode:WorkItem >
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix promcode: <http://open-services.net/ns/promcode#> .
+
+<http://example.com/pm/workitems/3010>
+  a promcode:WorkItem ;
+  dcterms:identifier "3010" ;
+  dcterms:title "Implement Make Reservation UI" ;
+  promcode:planedStartDate "2015-01-05" ;
+  promcode:planedEndDate "2015-03-31" ;
+  promcode:requiredBy "http://example.com/pm/artifact/2010" .
 ~~~~~
 
 Listing of Measure resource for code size
 
 ~~~~~{.example}
-<?xml version="1.0"?>
-<oslc_promcode:Meaure xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-   xmlns:dcterms="http://purl.org/dc/terms/" xmlns:oslc_promcode="http://open-services.net/ns/promcode#"
-   rdf:about="http://example.com/pm/measures/6100">
-   <dcterms:title>Code size (kloc)</dcterms:title>
-   <oslc_promcode:value>10</oslc_promcode:value>
-   <oslc_promcode:metricOfMeasure resource=”http://open-services.net/ns/ems/metric#Sloc” />
-   <oslc_promcode:unitOfMeasure resource=”http://open-services.net/ns/ems/unit#Loc” />
-</oslc_promcode:Measure>
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix promcode: <http://open-services.net/ns/promcode#> .
+
+<http://example.com/pm/measures/6100>
+  a promcode:Measure ;
+  dcterms:title "Code size (kloc)" ;
+  promcode:value "10" ;
+  promcode:metricOfMeasure <http://open-services.net/ns/ems/metric#Sloc> ;
+  promcode:unitOfMeasure <http://open-services.net/ns/ems/unit#Loc> .
 ~~~~~
 Listing of Measure resource for number of defects
 
 ~~~~~{.example}
-<?xml version="1.0"?>
-<oslc_promcode:Meaure xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-   xmlns:dcterms="http://purl.org/dc/terms/" xmlns:oslc_promcode="http://open-services.net/ns/promcode#"
-   rdf:about="http://example.com/pm/measures/6200">
-   <dcterms:title>Number of defects</dcterms:title>
-   <oslc_promcode:value>10</oslc_promcode:value>
-   <oslc_promcode:metricOfMeasure resource=”http://open-services.net/ns/ems/metric#Defects” />
-   <oslc_promcode:unitOfMeasure resource=”http://open-services.net/ns/ems/unit#Defect” />
-</oslc_promcode:Measure>
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix promcode: <http://open-services.net/ns/promcode#> .
+
+<http://example.com/pm/measures/6200>
+  a promcode:Measure ;
+  dcterms:title "Number of defects" ;
+  promcode:value "10" ;
+  promcode:metricOfMeasure <http://open-services.net/ns/ems/metric#Defects> ;
+  promcode:unitOfMeasure <http://open-services.net/ns/ems/unit#Defect> .
 ~~~~~
 
 Listing of Target resource
 
 ~~~~~{.example}
-<?xml version="1.0"?>
-<oslc_promcode:Target xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-   xmlns:dcterms="http://purl.org/dc/terms/" xmlns:oslc_promcode="http://open-services.net/ns/promcode#"
-   rdf:about="http://example.com/pm/targets/4000">
-   <oslc_promcode:definedFor>http://example.com/pm/artifacts/2010</oslc_promcode:definedFor>
-   <oslc_promcode:determins>http://example.com/pm/measures/6100</oslc_promcode:determins>
-   <oslc_promcode:determins>http://example.com/pm/measures/6200</oslc_promcode:determins>
-</oslc_promcode:Target>
+@prefix promcode: <http://open-services.net/ns/promcode#> .
+
+<http://example.com/pm/targets/4000>
+  a promcode:Target ;
+  promcode:definedFor "http://example.com/pm/artifacts/2010" ;
+  promcode:determins "http://example.com/pm/measures/6100", "http://example.com/pm/measures/6200" .
 ~~~~~
 
 Listing of updated Plan resource
 
 ~~~~~{.example}
-<?xml version="1.0"?>
-<oslc_promcode:Plan xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-   xmlns:dcterms="http://purl.org/dc/terms/" xmlns:oslc_promcode="http://open-services.net/ns/promcode#"
-   rdf:about="http://example.com/pm/plans/200">
-   <dcterms:identifier>200</dcterms:identifier>
-   <dcterms:title>planX</dcterms:title>
-   <oslc_promcode:belongsTo>http://example.com/pm/projects/100</oslc_promcode:belongsTo >
-   <oslc_promcode:collects>http://example.com/pm/scopeitems/1010</oslc_promcode:collects >
-</ oslc_promcode:Plan>
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix promcode: <http://open-services.net/ns/promcode#> .
+
+<http://example.com/pm/plans/200>
+  a promcode:Plan ;
+  dcterms:identifier "200" ;
+  dcterms:title "planX" ;
+  promcode:belongsTo "http://example.com/pm/projects/100" ;
+  promcode:collects "http://example.com/pm/scopeitems/1010" .
 ~~~~~
 
 16.  Excel Adapter’s Web UI displays list of SopeItem resources.
@@ -330,28 +328,28 @@ Next, Supplier publishes the report reportX to the PROMCODE server.
 Listing of Measure resource for code size
 
 ~~~~~{.example}
-<?xml version="1.0"?>
-<oslc_promcode:Meaure xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-   xmlns:dcterms="http://purl.org/dc/terms/" xmlns:oslc_promcode="http://open-services.net/ns/promcode#"
-   rdf:about="http://example.com/pm/measures/6101">
-   <dcterms:title>Code size (kloc)</dcterms:title>
-   <oslc_promcode:value >15</oslc_promcode:value>
-   <oslc_promcode:metricOfMeasure resource=”http://open-services.net/ns/ems/metric#Sloc” />
-   <oslc_promcode:unitOfMeasure resource=”http://open-services.net/ns/ems/unit#Loc” />
-</oslc_promcode:Measure>
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix promcode: <http://open-services.net/ns/promcode#> .
+
+<http://example.com/pm/measures/6101>
+  a promcode:Measure ;
+  dcterms:title "Code size (kloc)" ;
+  promcode:value "15" ;
+  promcode:metricOfMeasure <http://open-services.net/ns/ems/metric#Sloc> ;
+  promcode:unitOfMeasure <http://open-services.net/ns/ems/unit#Loc> .
 ~~~~~
 
 Listing of Measurement resource
 
 ~~~~~{.example}
-<?xml version="1.0"?>
-<oslc_promcode:Measurement xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-   xmlns:dcterms="http://purl.org/dc/terms/" xmlns:oslc_promcode="http://open-services.net/ns/promcode#"
-   rdf:about="http://example.com/pm/measurements/5010">
-   <dcterms:date>2015-03-15</dcterms:date>
-   <oslc_promcode:observes>http://example.com/pm/artifacts/2010</oslc_promcode:observes>
-   <oslc_promcode:determins>http://example.com/pm/measures/6101</oslc_promcode:determins>
-</oslc_promcode:Mreasurement>
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix promcode: <http://open-services.net/ns/promcode#> .
+
+<http://example.com/pm/measurements/5010>
+  a promcode:Measurement ;
+  dcterms:date "2015-03-15" ;
+  promcode:observes "http://example.com/pm/artifacts/2010" ;
+  promcode:determins "http://example.com/pm/measures/6101" .
 
 ~~~~~
 
@@ -360,31 +358,31 @@ Listing of Measurement resource
 Listing of ScopeItem resource
 
 ~~~~~{.example}
-<?xml version="1.0"?>
-<oslc_promcode:ScopeItem xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-   xmlns:dcterms="http://purl.org/dc/terms/" xmlns:oslc_promcode="http://open-services.net/ns/promcode#"
-   rdf:about="http://example.com/pm/scopeitems/1010">
-   <dcterms:identifier>1010</dcterms:identifier>
-   <dcterms:title>Reservation System</dcterms:title>
-   <oslc_promcode:plannedSize>20</oslc_promcode:plannedSize>
-   <oslc_promcode:actualSize>25</oslc_promcode:actualSize>
-</oslc_promcode:ScopeItem>
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix promcode: <http://open-services.net/ns/promcode#> .
+
+<http://example.com/pm/scopeitems/1010>
+  a promcode:ScopeItem ;
+  dcterms:identifier "1010" ;
+  dcterms:title "Reservation System" ;
+  promcode:plannedSize "20" ;
+  promcode:actualSize "25" .
 ~~~~~
 
 Listing of WorkItem resource
 
 ~~~~~{.example}
-<?xml version="1.0"?>
-<oslc_promcode:WorkItem xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-   xmlns:dcterms="http://purl.org/dc/terms/" xmlns:oslc_promcode="http://open-services.net/ns/promcode#"
-   rdf:about="http://example.com/pm/workitems/3010">
-   <dcterms:identifier>3010</dcterms:identifer>
-   <dcterms:title>Implement Reservation System</dcterms:title>
-   <oslc_promcode:planedStartDate>2015-01-05</oslc_promcode: planedStartDate >
-   <oslc_promcode:actualStartDate>2015-01-05</oslc_promcode:actualStartDate >
-   <oslc_promcode:planedEndDate>2015-03-31</oslc_promcode: planedEndDate >
-<oslc_promcode:requiredBy>http://example.com/pm/artifact/2010</oslc_promcode:requiredBy>
-</oslc_promcode:WorkItem >
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix promcode: <http://open-services.net/ns/promcode#> .
+
+<http://example.com/pm/workitems/3010>
+  a promcode:WorkItem ;
+  dcterms:identifier "3010" ;
+  dcterms:title "Implement Reservation System" ;
+  promcode:planedStartDate "2015-01-05" ;
+  promcode:actualStartDate "2015-01-05" ;
+  promcode:planedEndDate "2015-03-31" ;
+  promcode:requiredBy "http://example.com/pm/artifact/2010" .
 ~~~~~
 
 12. Excel Client creates a content of Report resource for reportX in RDF.
@@ -395,15 +393,15 @@ Listing of WorkItem resource
 Listing of Report resource
 
 ~~~~~{.example}
-<?xml version="1.0"?>
-<oslc_promcode:Report xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-   xmlns:dcterms="http://purl.org/dc/terms/" xmlns:oslc_promcode="http://open-services.net/ns/promcode#"
-   rdf:about="http://example.com/pm/reports/300">
-   <dcterms:identifier>300</dcterms:identifier>
-   <dcterms:title>reportX</dcterms:title>
-   <dcterms:date>2015-03-15</dcterms:date>
-   <oslc_promcode:belongsTo> http://example.com/pm/projects/100</oslc_promcode:belongsTo >
-</oslc_promcode:Report>
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix promcode: <http://open-services.net/ns/promcode#> .
+
+<http://example.com/pm/reports/300>
+  a promcode:Report ;
+  dcterms:identifier "300" ;
+  dcterms:title "reportX" ;
+  dcterms:date "2015-03-15" ;
+  promcode:belongsTo " http://example.com/pm/projects/100" .
 ~~~~~
 
 14. PROMCODE server returns the URL of ReportX.
@@ -475,14 +473,14 @@ Next, Acquirer registers a RiskCollection resource that is a placeholder of risk
 Listing of RiskCollection resource
 
 ~~~~~{.example}
-<?xml version="1.0"?>
-<oslc_promcode:RiskCollection xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-   xmlns:dcterms="http://purl.org/dc/terms/" xmlns:oslc_promcode="http://open-services.net/ns/promcode#"
-   rdf:about="http://example.com/pm/riskcollections/800">
-   <dcterms:identifier>800</dcterms:identifier>
-   <dcterms:title>riskCollectionX</dcterms:title>
-   <oslc_promcode:belongsTo> http://example.com/pm/projects/100</oslc_promcode:belongsTo>
-</oslc_promcode:RiskCollection>
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix promcode: <http://open-services.net/ns/promcode#> .
+
+<http://example.com/pm/riskcollections/800>
+  a promcode:RiskCollection ;
+  dcterms:identifier "800" ;
+  dcterms:title "riskCollectionX" ;
+  promcode:belongsTo " http://example.com/pm/projects/100" .
 ~~~~~
 
 9. PROMCODE Server returns the URL of riskCollectionX resource to PROMCODE Server Web UI.
@@ -507,16 +505,16 @@ Supplier already identifies possible risks during project execution, then suppli
 Listing of Risk resource
 
 ~~~~~{.example}
-<?xml version="1.0"?>
-<oslc_promcode:Risk xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-   xmlns:dcterms="http://purl.org/dc/terms/" xmlns:oslc_promcode="http://open-services.net/ns/promcode#"
-   rdf:about="http://example.com/pm/risks/8000">
-   <dcterms:identifier>8000</dcterms:identifier>
-   <dcterms:title>Work load for Make Reservation UI may exceed estimation</dcterms:title>
-   <oslc_promcode:raisedDate>2015-03-15</oslc_promcode:raisedDate>
-   <oslc_promcode:identifiedFor>http://example.com/pm/scopeitem/1010</oslc_promcode:identifiedFor>
-   <oslc_promcode:stateOfRisk resource=” http://example.com/project/status#open” />
-</oslc_promcode:Risk>
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix promcode: <http://open-services.net/ns/promcode#> .
+
+<http://example.com/pm/risks/8000>
+  a promcode:Risk ;
+  dcterms:identifier "8000" ;
+  dcterms:title "Work load for Make Reservation UI may exceed estimation" ;
+  promcode:raisedDate "2015-03-15" ;
+  promcode:identifiedFor "http://example.com/pm/scopeitem/1010" ;
+  promcode:stateOfRisk <http://example.com/project/status#open> .
 ~~~~~
 
 16. PROMCODE Server Web UI submits HTTP PUT request to PROMCODE Server to update the riskCollectionX to have the riskX.
@@ -524,15 +522,15 @@ Listing of Risk resource
 Listing of RiskCollection resource
 
 ~~~~~{.example}
-<?xml version="1.0"?>
-<oslc_promcode:RiskCollection xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-   xmlns:dcterms="http://purl.org/dc/terms/" xmlns:oslc_promcode="http://open-services.net/ns/promcode#"
-   rdf:about="http://example.com/pm/riskcollections/800">
-   <dcterms:identifier>800</dcterms:identifier>
-   <dcterms:title>riskCollectionX</dcterms:title>
-   <oslc_promcode:belongsTo> http://example.com/pm/projects/100</oslc_promcode:belongsTo>
-   <oslc_promcode:collects> http://example.com/pm/risks/8000</oslc_promcode:collects>
-</oslc_promcode:RiskCollection>
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix promcode: <http://open-services.net/ns/promcode#> .
+
+<http://example.com/pm/riskcollections/800>
+  a promcode:RiskCollection ;
+  dcterms:identifier "800" ;
+  dcterms:title "riskCollectionX" ;
+  promcode:belongsTo " http://example.com/pm/projects/100" ;
+  promcode:collects " http://example.com/pm/risks/8000" .
 ~~~~~
 
 17. PROMCODE Server returns the URL of riskX to PROMCODE server Web UI.
@@ -566,16 +564,16 @@ Acquirer then closes the riskX.
 Listing of Risk resource
 
 ~~~~~{.example}
-<?xml version="1.0"?>
-<oslc_promcode:Risk xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-   xmlns:dcterms="http://purl.org/dc/terms/" xmlns:oslc_promcode="http://open-services.net/ns/promcode#"
-   rdf:about="http://example.com/pm/risks/8000">
-   <dcterms:identifier>8000</dcterms:identifier>
-   <dcterms:title>Work load for Make Reservation may exceed estimation</dcterms:title>
-   <oslc_promcode:raisedDate>2015-03-31</oslc_promcode:raisedDate>
-   <oslc_promcode:identifiedFor>http://example.com/pm/scopeitem/1010</oslc_promcode:identifiedFor>
-   <oslc_promcode:stateOfRisk resource=” http://example.com/project/status#closed” />
-</oslc_promcode:Risk>
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix promcode: <http://open-services.net/ns/promcode#> .
+
+<http://example.com/pm/risks/8000>
+  a promcode:Risk ;
+  dcterms:identifier "8000" ;
+  dcterms:title "Work load for Make Reservation may exceed estimation" ;
+  promcode:raisedDate "2015-03-31" ;
+  promcode:identifiedFor "http://example.com/pm/scopeitem/1010" ;
+  promcode:stateOfRisk <http://example.com/project/status#closed> .
 ~~~~~
 
 29. PROMCODE server returns the closed riskX resource to PROMCODE Server Web UI.
@@ -609,14 +607,14 @@ First, Acquirer registers an IssueCollection resource that is a placeholder of i
 Listing of IssueCollection resource
 
 ~~~~~{.example}
-<?xml version="1.0"?>
-<oslc_promcode:IssueCollection xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-   xmlns:dcterms="http://purl.org/dc/terms/" xmlns:oslc_promcode="http://open-services.net/ns/promcode#"
-   rdf:about="http://example.com/pm/issuecollections/710">
-   <dcterms:identifier>710</dcterms:identifier>
-   <dcterms:title>issueCollectionX</dcterms:title>
-   <oslc_promcode:belongsTo> http://example.com/pm/projects/100</oslc_promcode:belongsTo>
-</oslc_promcode:IssueCollection>
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix promcode: <http://open-services.net/ns/promcode#> .
+
+<http://example.com/pm/issuecollections/710>
+  a promcode:IssueCollection ;
+  dcterms:identifier "710" ;
+  dcterms:title "issueCollectionX" ;
+  promcode:belongsTo " http://example.com/pm/projects/100" .
 ~~~~~
 
 4.  PROMCODE Server returns the URL of issueCollectionX resource to PROMCODE Server Web UI.
@@ -641,16 +639,16 @@ Supplier already identifies possible issues during the project execution, then s
 Listing of Issue resource
 
 ~~~~~{.example}
-<?xml version="1.0"?>
-<oslc_promcode:Issue xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-   xmlns:dcterms="http://purl.org/dc/terms/" xmlns:oslc_promcode="http://open-services.net/ns/promcode#"
-   rdf:about="http://example.com/pm/issues/7010">
-   <dcterms:identifier>7010</dcterms:identifier>
-   <dcterms:title>Estimation for Make Reservation UI needs to be updated</dcterms:title>
-   <oslc_promcode:raisedDate>2015-03-15</oslc_promcode:raisedDate>
-<oslc_promcode:raisedFor>http://example.com/pm/scopeitem/1010</oslc_promcode:raisedFor>
-   <oslc_promcode:stateOfIssue resource="http://example.com/project/status#open" />
-</oslc_promcode:Issue>
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix promcode: <http://open-services.net/ns/promcode#> .
+
+<http://example.com/pm/issues/7010>
+  a promcode:Issue ;
+  dcterms:identifier "7010" ;
+  dcterms:title "Estimation for Make Reservation UI needs to be updated" ;
+  promcode:raisedDate "2015-03-15" ;
+  promcode:raisedFor "http://example.com/pm/scopeitem/1010" ;
+  promcode:stateOfIssue <http://example.com/project/status#open> .
 ~~~~~
 
 11.  PROMCODE Server Web UI submits HTTP PUT request to PROMCODE server to update the issueCollectionX to have the issueX.
@@ -658,15 +656,15 @@ Listing of Issue resource
 Listing of IssueCollection resource
 
 ~~~~~{.example}
-<?xml version="1.0"?>
-<oslc_promcode:IssueCollection xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-   xmlns:dcterms="http://purl.org/dc/terms/" xmlns:oslc_promcode="http://open-services.net/ns/promcode#"
-   rdf:about="http://example.com/pm/issuecollections/710">
-   <dcterms:identifier>710</dcterms:identifier>
-   <dcterms:title>issueCollectionX</dcterms:title>
-   <oslc_promcode:belongsTo> http://example.com/pm/projects/100</oslc_promcode:belongsTo>
-   <oslc_promcode:collects> http://example.com/pm/issues/7010</oslc_promcode:collects>
-</oslc_promcode:IssueCollection>
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix promcode: <http://open-services.net/ns/promcode#> .
+
+<http://example.com/pm/issuecollections/710>
+  a promcode:IssueCollection ;
+  dcterms:identifier "710" ;
+  dcterms:title "issueCollectionX" ;
+  promcode:belongsTo " http://example.com/pm/projects/100" ;
+  promcode:collects " http://example.com/pm/issues/7010" .
 ~~~~~
 
 12.  PROMCODE Server returns the URL of issueX to PROMCODE Server Web UI.
@@ -700,16 +698,16 @@ Acquirer then closes the issueX
 Listing of Issue resource
 
 ~~~~~{.example}
-<?xml version="1.0"?>
-<oslc_promcode:Issue xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-   xmlns:dcterms="http://purl.org/dc/terms/" xmlns:oslc_promcode="http://open-services.net/ns/promcode#"
-   rdf:about="http://example.com/pm/issues/7010">
-   <dcterms:identifier>7010</dcterms:identifier>
-   <dcterms:title>Estimation for Make Reservation UI needs to be updated</dcterms:title>
-   <oslc_promcode:raisedDate>2015-03-15</oslc_promcode:raisedDate>
-<oslc_promcode:raisedFor>http://example.com/pm/scopeitem/1010</oslc_promcode:raisedFor>
-   <oslc_promcode:stateOfIssue resource="http://example.com/project/status#closed" />
-</oslc_promcode:Issue>
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix promcode: <http://open-services.net/ns/promcode#> .
+
+<http://example.com/pm/issues/7010>
+  a promcode:Issue ;
+  dcterms:identifier "7010" ;
+  dcterms:title "Estimation for Make Reservation UI needs to be updated" ;
+  promcode:raisedDate "2015-03-15" ;
+  promcode:raisedFor "http://example.com/pm/scopeitem/1010" ;
+  promcode:stateOfIssue <http://example.com/project/status#closed> .
 ~~~~~
 
 23.	PROMCODE Server returns the closed issueX resource to PROMCODE Server Web UI.
@@ -757,15 +755,15 @@ Next, Acquirer publishes the plan to the PROMCODE server.
 Listing of ScopeItem resource
 
 ~~~~~{.example}
-<?xml version="1.0"?>
-<oslc_promcode:ScopeItem xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-   xmlns:dcterms="http://purl.org/dc/terms/" xmlns:oslc_promcode="http://open-services.net/ns/promcode#"
-   rdf:about="http://example.com/pm/scopeitems/1010">
-   <dcterms:identifier>1010</dcterms:identifier>
-   <dcterms:title>Reservation System</dcterms:title>
-   <oslc_promcode:plannedSize>25</oslc_promcode:plannedSize>
-   <oslc_promcode:actualSize>25</oslc_promcode:actualSize>
-</oslc_promcode:ScopeItem>
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix promcode: <http://open-services.net/ns/promcode#> .
+
+<http://example.com/pm/scopeitems/1010>
+  a promcode:ScopeItem ;
+  dcterms:identifier "1010" ;
+  dcterms:title "Reservation System" ;
+  promcode:plannedSize "25" ;
+  promcode:actualSize "25" .
 ~~~~~
 
 9.  Excel Client creates a content of Measure resource in RDF, as a subresource of the Target resource.
@@ -773,15 +771,15 @@ Listing of ScopeItem resource
 Listing of Measure resource for code size
 
 ~~~~~{.example}
-<?xml version="1.0"?>
-<oslc_promcode:Measure xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-   xmlns:dcterms="http://purl.org/dc/terms/" xmlns:oslc_promcode="http://open-services.net/ns/promcode#"
-   rdf:about="http://example.com/pm/measures/6102">
-   <dcterms:title>Code size (kloc)</dcterms:title>
-   <oslc_promcode:value >15</oslc_promcode:value>
-   <oslc_promcode:metricOfMeasure resource="http://open-services.net/ns/ems/metric#Sloc" />
-   <oslc_promcode:unitOfMeasure resource="http://open-services.net/ns/ems/unit#Loc" />
-</oslc_promcode:Measure>
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix promcode: <http://open-services.net/ns/promcode#> .
+
+<http://example.com/pm/measures/6102>
+  a promcode:Measure ;
+  dcterms:title "Code size (kloc)" ;
+  promcode:value "15" ;
+  promcode:metricOfMeasure <http://open-services.net/ns/ems/metric#Sloc> ;
+  promcode:unitOfMeasure <http://open-services.net/ns/ems/unit#Loc> .
 ~~~~~
 
 10.  Excel Client submit HTTP PUT request to the PROMCODE server to update Target resource.
@@ -789,14 +787,12 @@ Listing of Measure resource for code size
 Listing of Target resource
 
 ~~~~~{.example}
-<?xml version="1.0"?>
-<oslc_promcode:Target xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-   xmlns:dcterms="http://purl.org/dc/terms/" xmlns:oslc_promcode="http://open-services.net/ns/promcode#"
-   rdf:about="http://example.com/pm/targets/4000">
-   <oslc_promcode:definedFor>http://example.com/pm/artifacts/2010</oslc_promcode:definedFor>
-   <oslc_promcode:determins>http://example.com/pm/measures/6102</oslc_promcode:determins>
-   <oslc_promcode:determins>http://example.com/pm/measures/6200</oslc_promcode:determins>
-</oslc_promcode:Target>
+@prefix promcode: <http://open-services.net/ns/promcode#> .
+
+<http://example.com/pm/targets/4000>
+  a promcode:Target ;
+  promcode:definedFor "http://example.com/pm/artifacts/2010" ;
+  promcode:determins "http://example.com/pm/measures/6102", "http://example.com/pm/measures/6200" .
 ~~~~~
 
 11.  Excel Client creates a content of Plan resource for planX-2 in RDF.
@@ -807,15 +803,15 @@ Listing of Target resource
 Listing of updated Plan resource 
 
 ~~~~~{.example}
-<?xml version="1.0"?>
-<oslc_promcode:Plan xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-   xmlns:dcterms="http://purl.org/dc/terms/" xmlns:oslc_promcode="http://open-services.net/ns/promcode#"
-   rdf:about="http://example.com/pm/plans/201">
-   <dcterms:identifier>201</dcterms:identifier>
-   <dcterms:title>planX-2</dcterms:title>
-   <oslc_promcode:belongsTo>http://example.com/pm/projects/100</oslc_promcode:belongsTo >
-   <oslc_promcode:collects>http://example.com/pm/scopeitems/1010</oslc_promcode:collects >
-</oslc_promcode:Plan>
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix promcode: <http://open-services.net/ns/promcode#> .
+
+<http://example.com/pm/plans/201>
+  a promcode:Plan> ;
+  dcterms:identifier "201" ;
+  dcterms:title "planX-2" ;
+  promcode:belongsTo "http://example.com/pm/projects/100" ;
+  promcode:collects "http://example.com/pm/scopeitems/1010" .
 ~~~~~
 
 13.  PROMCODE Server returns the URL of planX-2.
