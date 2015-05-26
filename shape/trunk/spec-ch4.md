@@ -71,7 +71,8 @@ value of 1.0.
 In addition to the namespace URIs and namespace prefixes oslc, rdf,
 dcterms and foaf defined in the Core Specification, PROMCODE defines the
 namespace URI of http://open-services.net/ns/promcode\# with a preferred
-namespace prefix oslc\_promcode.
+namespace prefix oslc\_promcode. 
+Prefix promcode is used in this specification.
 
 ## PROMCODE LDP Containers
 
