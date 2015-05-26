@@ -61,10 +61,10 @@ Core Specification to get further details on each of these requirements.
 ## Specification Versioning
 
 PROMCODE service providers that support the resource formats and services in this
-specification MUST use HTTP response header of OSLC-Core-Version with a
-value of 3.0. Consumers MAY request formats and services defined in this
-document by providing a HTTP request header of OSLC-Core-Version with
-value of 3.0. 
+specification MUST use HTTP response header of OSLC-PROMCODE-Version with a
+value of 1.0. Consumers MAY request formats and services defined in this
+document by providing a HTTP request header of OSLC-PROMCODE-Version with
+value of 1.0. 
 
 ## Namespaces
 
