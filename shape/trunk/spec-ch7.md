@@ -155,13 +155,13 @@ The next step is to fill scope items for the plan.
 <figcaption>`data.xls`</figcaption>
 </figure>
 
-11.  Acquirer sends the planX URL and the  `data.xml` to Excel Adapter
+11.  Acquirer sends the planX URL and the  `data.xls` to Excel Adapter
 through its Web UI. 
 
 12.  Excel Adapter submits HTTP GET request to the PROMCODE Server and retrieves the planX resource and 
     the associated projX resource. Excel Adapter then extracts the MangedItem Container.
 
-13.  Excel Adapter parses the `data.xml` and converts to contens of ScopeItem, WorkItem, Artifact resources in RDF.
+13.  Excel Adapter parses the `data.xls` and converts to contens of ScopeItem, WorkItem, Artifact resources in RDF.
      Excel Adapter creates a content of Target resource as a subresource of the Artifact in RDF.
      Excel Adapter also creates a content of Measure resource as a subresource of the Target in RDF.
 
