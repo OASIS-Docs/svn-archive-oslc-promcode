@@ -142,7 +142,7 @@ Listing of Plan resource
   a promcode:Plan ;
   dcterms:identifier "200" ;
   dcterms:title "planX" ;
-  promcode:belongsTo "http://example.com/pm/projects/100" .
+  promcode:belongsTo <http://example.com/pm/projects/100> .
 ~~~~~
 
 The next step is to fill scope items for the plan.
@@ -194,7 +194,7 @@ Listing of Artifact resource
   a promcode:Artifact ;
   dcterms:identifier "2010" ;
   dcterms:title "Make Reservation UI Source Code" ;
-  promcode:producedFor "http://example.com/pm/scopeitem/1010" .
+  promcode:producedFor <http://example.com/pm/scopeitem/1010> .
 ~~~~~
 
 Listing of WorkItem resource
@@ -209,7 +209,7 @@ Listing of WorkItem resource
   dcterms:title "Implement Make Reservation UI" ;
   promcode:planedStartDate "2015-01-05" ;
   promcode:planedEndDate "2015-03-31" ;
-  promcode:requiredBy "http://example.com/pm/artifact/2010" .
+  promcode:requiredBy <http://example.com/pm/artifact/2010> .
 ~~~~~
 
 Listing of Measure resource for code size
@@ -246,8 +246,8 @@ Listing of Target resource
 
 <http://example.com/pm/targets/4000>
   a promcode:Target ;
-  promcode:definedFor "http://example.com/pm/artifacts/2010" ;
-  promcode:determins "http://example.com/pm/measures/6100", "http://example.com/pm/measures/6200" .
+  promcode:definedFor <http://example.com/pm/artifacts/2010> ;
+  promcode:determins <http://example.com/pm/measures/6100>, <http://example.com/pm/measures/6200> .
 ~~~~~
 
 Listing of updated Plan resource
@@ -260,8 +260,8 @@ Listing of updated Plan resource
   a promcode:Plan ;
   dcterms:identifier "200" ;
   dcterms:title "planX" ;
-  promcode:belongsTo "http://example.com/pm/projects/100" ;
-  promcode:collects "http://example.com/pm/scopeitems/1010" .
+  promcode:belongsTo <http://example.com/pm/projects/100> ;
+  promcode:collects <http://example.com/pm/scopeitems/1010> .
 ~~~~~
 
 16.  Excel Adapter’s Web UI displays list of SopeItem resources.
@@ -348,8 +348,8 @@ Listing of Measurement resource
 <http://example.com/pm/measurements/5010>
   a promcode:Measurement ;
   dcterms:date "2015-03-15" ;
-  promcode:observes "http://example.com/pm/artifacts/2010" ;
-  promcode:determins "http://example.com/pm/measures/6101" .
+  promcode:observes <http://example.com/pm/artifacts/2010> ;
+  promcode:determins <http://example.com/pm/measures/6101> .
 
 ~~~~~
 
@@ -382,7 +382,7 @@ Listing of WorkItem resource
   promcode:planedStartDate "2015-01-05" ;
   promcode:actualStartDate "2015-01-05" ;
   promcode:planedEndDate "2015-03-31" ;
-  promcode:requiredBy "http://example.com/pm/artifact/2010" .
+  promcode:requiredBy <http://example.com/pm/artifact/2010> .
 ~~~~~
 
 12. Excel Client creates a content of Report resource for reportX in RDF.
@@ -401,7 +401,7 @@ Listing of Report resource
   dcterms:identifier "300" ;
   dcterms:title "reportX" ;
   dcterms:date "2015-03-15" ;
-  promcode:belongsTo " http://example.com/pm/projects/100" .
+  promcode:belongsTo <http://example.com/pm/projects/100> .
 ~~~~~
 
 14. PROMCODE server returns the URL of ReportX.
@@ -480,7 +480,7 @@ Listing of RiskCollection resource
   a promcode:RiskCollection ;
   dcterms:identifier "800" ;
   dcterms:title "riskCollectionX" ;
-  promcode:belongsTo " http://example.com/pm/projects/100" .
+  promcode:belongsTo <http://example.com/pm/projects/100> .
 ~~~~~
 
 9. PROMCODE Server returns the URL of riskCollectionX resource to PROMCODE Server Web UI.
@@ -513,7 +513,7 @@ Listing of Risk resource
   dcterms:identifier "8000" ;
   dcterms:title "Work load for Make Reservation UI may exceed estimation" ;
   promcode:raisedDate "2015-03-15" ;
-  promcode:identifiedFor "http://example.com/pm/scopeitem/1010" ;
+  promcode:identifiedFor <http://example.com/pm/scopeitem/1010> ;
   promcode:stateOfRisk <http://example.com/project/status#open> .
 ~~~~~
 
@@ -529,8 +529,8 @@ Listing of RiskCollection resource
   a promcode:RiskCollection ;
   dcterms:identifier "800" ;
   dcterms:title "riskCollectionX" ;
-  promcode:belongsTo " http://example.com/pm/projects/100" ;
-  promcode:collects " http://example.com/pm/risks/8000" .
+  promcode:belongsTo <http://example.com/pm/projects/100> ;
+  promcode:collects <http://example.com/pm/risks/8000> .
 ~~~~~
 
 17. PROMCODE Server returns the URL of riskX to PROMCODE server Web UI.
@@ -572,7 +572,7 @@ Listing of Risk resource
   dcterms:identifier "8000" ;
   dcterms:title "Work load for Make Reservation may exceed estimation" ;
   promcode:raisedDate "2015-03-31" ;
-  promcode:identifiedFor "http://example.com/pm/scopeitem/1010" ;
+  promcode:identifiedFor <http://example.com/pm/scopeitem/1010> ;
   promcode:stateOfRisk <http://example.com/project/status#closed> .
 ~~~~~
 
@@ -614,7 +614,7 @@ Listing of IssueCollection resource
   a promcode:IssueCollection ;
   dcterms:identifier "710" ;
   dcterms:title "issueCollectionX" ;
-  promcode:belongsTo " http://example.com/pm/projects/100" .
+  promcode:belongsTo <http://example.com/pm/projects/100> .
 ~~~~~
 
 4.  PROMCODE Server returns the URL of issueCollectionX resource to PROMCODE Server Web UI.
@@ -647,7 +647,7 @@ Listing of Issue resource
   dcterms:identifier "7010" ;
   dcterms:title "Estimation for Make Reservation UI needs to be updated" ;
   promcode:raisedDate "2015-03-15" ;
-  promcode:raisedFor "http://example.com/pm/scopeitem/1010" ;
+  promcode:raisedFor <http://example.com/pm/scopeitem/1010> ;
   promcode:stateOfIssue <http://example.com/project/status#open> .
 ~~~~~
 
@@ -663,8 +663,8 @@ Listing of IssueCollection resource
   a promcode:IssueCollection ;
   dcterms:identifier "710" ;
   dcterms:title "issueCollectionX" ;
-  promcode:belongsTo " http://example.com/pm/projects/100" ;
-  promcode:collects " http://example.com/pm/issues/7010" .
+  promcode:belongsTo <http://example.com/pm/projects/100> ;
+  promcode:collects <http://example.com/pm/issues/7010> .
 ~~~~~
 
 12.  PROMCODE Server returns the URL of issueX to PROMCODE Server Web UI.
@@ -706,7 +706,7 @@ Listing of Issue resource
   dcterms:identifier "7010" ;
   dcterms:title "Estimation for Make Reservation UI needs to be updated" ;
   promcode:raisedDate "2015-03-15" ;
-  promcode:raisedFor "http://example.com/pm/scopeitem/1010" ;
+  promcode:raisedFor <http://example.com/pm/scopeitem/1010> ;
   promcode:stateOfIssue <http://example.com/project/status#closed> .
 ~~~~~
 
@@ -791,8 +791,8 @@ Listing of Target resource
 
 <http://example.com/pm/targets/4000>
   a promcode:Target ;
-  promcode:definedFor "http://example.com/pm/artifacts/2010" ;
-  promcode:determins "http://example.com/pm/measures/6102", "http://example.com/pm/measures/6200" .
+  promcode:definedFor <http://example.com/pm/artifacts/2010> ;
+  promcode:determins <http://example.com/pm/measures/6102>, <http://example.com/pm/measures/6200> .
 ~~~~~
 
 11.  Excel Client creates a content of Plan resource for planX-2 in RDF.
@@ -810,8 +810,8 @@ Listing of updated Plan resource
   a promcode:Plan> ;
   dcterms:identifier "201" ;
   dcterms:title "planX-2" ;
-  promcode:belongsTo "http://example.com/pm/projects/100" ;
-  promcode:collects "http://example.com/pm/scopeitems/1010" .
+  promcode:belongsTo <http://example.com/pm/projects/100> ;
+  promcode:collects <http://example.com/pm/scopeitems/1010> .
 ~~~~~
 
 13.  PROMCODE Server returns the URL of planX-2.
