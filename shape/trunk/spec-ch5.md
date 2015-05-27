@@ -18,62 +18,24 @@ In this section, Resource Shape is represented in RDF+Turtle format. The followi
 	@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 ~~~~~
 
+### ProjectContainer
 
-### Artifact
-An `Artifact` is a work product that is produced in a project such as design documents, source code, test report, and so on. An `Artifact` may be physical or digital.
+A `ProjectContainer` resource is a container for `Project`
+resources. A `Project` resource can be created by sending an `HTTP
+POST` request to a `ProjectContainer` resource.
 
-<div title='Shape of Artifact' 
- data-include='./artifactshape.ttl' 
+<div title='Shape of ProjectContainer' 
+ data-include='./projectcontainershape.ttl' 
  data-oninclude='shapeToSpec' 
  data-include-sync='true' 
  data-include-replace='true' 
  data-include-format='html'></div> 
 
-### IssueCollectionContainer
+### Project
+A `Project` is a container for information of the whole project such as the name of the project, the descriptions of the project, and progress of the whole project.
 
-An `IssueCollectionContainer` resource is a container for an
-`IssueCollection` resources. An `IssueCollection` resource can be
-created by sending an `HTTP POST` request to an
-`IssueCollectionContainer` resource.
-
-<div title='Shape of IssueCollectionContainer' 
- data-include='./issuecollectioncontainershape.ttl' 
- data-oninclude='shapeToSpec' 
- data-include-sync='true' 
- data-include-replace='true' 
- data-include-format='html'></div> 
-
-
-### IssueCollection
-An `IssueCollection` is a collection, or a snapshot, of issues.
-
-Only `Issue`s can be collected in an `IssueCollection`. It may collects all `Issue`s of the `Project` on a specific date, however, it also may collect `Issue`s of some category, such as status, priority, related `ScopeItem`, and so on.
-
-<div title='Shape of IssueCollection' 
- data-include='./issuecollectionshape.ttl' 
- data-oninclude='shapeToSpec' 
- data-include-sync='true' 
- data-include-replace='true' 
- data-include-format='html'></div> 
-
-
-### Issue
-
-An `Issue` is a situation that must be resolved in order to meet the objectives of a project. Failure to resolve the situation may result in negative consequences for the project, such as a schedule delay.
-
-<div title='Shape of Issue' 
- data-include='./issueshape.ttl' 
- data-oninclude='shapeToSpec' 
- data-include-sync='true' 
- data-include-replace='true' 
- data-include-format='html'></div> 
-
-### ManagedItemCollection
-
-`ManagedItemCollection` is a super class which abstracts four kinds of collections of managed entities, that is, `Plan`, `Report`, `RiskCollection`, and `IssueCollection`. A `ManagedItemCollection` must belong to a `Project`.
-
-<div title='Shape of ManagedItemCollection' 
- data-include='./manageditemcollectionshape.ttl' 
+<div title='Shape of Project' 
+ data-include='./projectshape.ttl' 
  data-oninclude='shapeToSpec' 
  data-include-sync='true' 
  data-include-replace='true' 
@@ -105,24 +67,57 @@ resource.
  data-include-replace='true' 
  data-include-format='html'></div> 
 
-### MeasurementContainer
+### ScopeItem
 
-A `MeasurementContainer` resource is a container for `Measurement`
-resources. A `Measurement` resource can be created by sending an `HTTP
-POST` request to a `MeasurementContainer` resource.
+A `ScopeItem` defines the work to be included in or excluded from the `Project`.
+It defines the boundaries of the `Project`.
 
-<div title='Shape of MeasurementContainer' 
- data-include='./measurementcontainershape.ttl' 
+<div title='Shape of ScopeItem' 
+ data-include='./scopeitemshape.ttl' 
  data-oninclude='shapeToSpec' 
  data-include-sync='true' 
  data-include-replace='true' 
  data-include-format='html'></div> 
 
-### Measurement
-A `Measurement` links between an `Artifact` and actual measures of it. It also represents the date on which the measures are measured.
+### WorkItem
 
-<div title='Shape of Measurement' 
- data-include='./measurementshape.ttl' 
+A `WorkItem` describes an activity to be performed in a software
+development contract. It adds detail to the description of work that
+is described by a `ScopeItem`. These details typically include cost,
+schedule, and resource requirements. The set of all work items in a
+project form a work breakdown structure.
+
+A `WorkItem` is a managed unit of activity required to implement a
+`ScopeItem` or to produce an `Artifact`.
+
+A `WorkItem` can be decomposed into finer grained `WorkItem`s to be
+used in detailed management. A coarse grained `WorkItem` is used to
+aggregate a set of finer grained `WorkItem`s.
+
+<div title='Shape of WorkItem' 
+ data-include='./workitemshape.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 
+
+### Artifact
+
+An `Artifact` is a work product that is produced in a project such as design documents, source code, test report, and so on. An `Artifact` may be physical or digital.
+
+<div title='Shape of Artifact' 
+ data-include='./artifactshape.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 
+
+### Target
+
+A `Target` links between an `Artifact` and planned `Measure`s which should be achieved by a supplier until the project completes.
+
+<div title='Shape of Target' 
+ data-include='./targetshape.ttl' 
  data-oninclude='shapeToSpec' 
  data-include-sync='true' 
  data-include-replace='true' 
@@ -134,6 +129,93 @@ A `Measure` is an observation of some measurable quality aspect of an `Artifact`
 
 <div title='Shape of Measure' 
  data-include='./measureshape.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 
+
+### Risk
+A `Risk` is a potential problem that must be controlled before it occurs in order to meet the objectives of the `Project`.
+Failure to control the situation may result in negative consequences for the `Project`, such as a schedule delay.
+
+After a `Risk` actually occurs, it typically becomes an `Issue`.
+
+<div title='Shape of Risk' 
+ data-include='./riskshape.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 
+
+### Issue
+
+An `Issue` is a situation that must be resolved in order to meet the objectives of a project. Failure to resolve the situation may result in negative consequences for the project, such as a schedule delay.
+
+<div title='Shape of Issue' 
+ data-include='./issueshape.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 
+
+### RiskCollectionContainer
+
+A `RiskCollectionContainer` resource is a container for
+`RiskCollection` resources. A `RiskCollection` resource can be created
+by sending an `HTTP POST` request to a `RiskCollectionContainer`
+resource.
+
+<div title='Shape of RiskCollectionContainer' 
+ data-include='./riskcollectioncontainershape.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 
+
+### ManagedItemCollection
+
+`ManagedItemCollection` is a super class which abstracts four kinds of collections of managed entities, that is, `Plan`, `Report`, `RiskCollection`, and `IssueCollection`. A `ManagedItemCollection` must belong to a `Project`.
+
+<div title='Shape of ManagedItemCollection' 
+ data-include='./manageditemcollectionshape.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 
+
+### RiskCollection
+A `RiskCollection` is a collection, or a snapshot, of `Risk`s.
+
+Only `Risk`s can be collected in a `RiskCollection`. It may collect all `Risk`s of the `Project` on a specific date, however, it also may collect `Risk`s of some category, such as status, priority, related `ScopeItem`, and so on.
+
+<div title='Shape of RiskCollection' 
+ data-include='./riskcollectionshape.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 
+
+### IssueCollectionContainer
+
+An `IssueCollectionContainer` resource is a container for an
+`IssueCollection` resources. An `IssueCollection` resource can be
+created by sending an `HTTP POST` request to an
+`IssueCollectionContainer` resource.
+
+<div title='Shape of IssueCollectionContainer' 
+ data-include='./issuecollectioncontainershape.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 
+
+### IssueCollection
+An `IssueCollection` is a collection, or a snapshot, of issues.
+
+Only `Issue`s can be collected in an `IssueCollection`. It may collects all `Issue`s of the `Project` on a specific date, however, it also may collect `Issue`s of some category, such as status, priority, related `ScopeItem`, and so on.
+
+<div title='Shape of IssueCollection' 
+ data-include='./issuecollectionshape.ttl' 
  data-oninclude='shapeToSpec' 
  data-include-sync='true' 
  data-include-replace='true' 
@@ -157,29 +239,6 @@ A `Plan` is a `ManagedItemCollection` which is typically a collection of planned
 
 <div title='Shape of Plan' 
  data-include='./planshape.ttl' 
- data-oninclude='shapeToSpec' 
- data-include-sync='true' 
- data-include-replace='true' 
- data-include-format='html'></div> 
-
-### ProjectContainer
-
-A `ProjectContainer` resource is a container for `Project`
-resources. A `Project` resource can be created by sending an `HTTP
-POST` request to a `ProjectContainer` resource.
-
-<div title='Shape of ProjectContainer' 
- data-include='./projectcontainershape.ttl' 
- data-oninclude='shapeToSpec' 
- data-include-sync='true' 
- data-include-replace='true' 
- data-include-format='html'></div> 
-
-### Project
-A `Project` is a container for information of the whole project such as the name of the project, the descriptions of the project, and progress of the whole project.
-
-<div title='Shape of Project' 
- data-include='./projectshape.ttl' 
  data-oninclude='shapeToSpec' 
  data-include-sync='true' 
  data-include-replace='true' 
@@ -211,91 +270,28 @@ A `Report` is a `ManagedItemCollection` which is typically a collection of `Scop
  data-include-replace='true' 
  data-include-format='html'></div> 
 
-### RiskCollectionContainer
+### MeasurementContainer
 
-A `RiskCollectionContainer` resource is a container for
-`RiskCollection` resources. A `RiskCollection` resource can be created
-by sending an `HTTP POST` request to a `RiskCollectionContainer`
-resource.
+A `MeasurementContainer` resource is a container for `Measurement`
+resources. A `Measurement` resource can be created by sending an `HTTP
+POST` request to a `MeasurementContainer` resource.
 
-<div title='Shape of RiskCollectionContainer' 
- data-include='./riskcollectioncontainershape.ttl' 
+<div title='Shape of MeasurementContainer' 
+ data-include='./measurementcontainershape.ttl' 
  data-oninclude='shapeToSpec' 
  data-include-sync='true' 
  data-include-replace='true' 
  data-include-format='html'></div> 
 
+### Measurement
+A `Measurement` links between an `Artifact` and actual measures of it. It also represents the date on which the measures are measured.
 
-### RiskCollection
-A `RiskCollection` is a collection, or a snapshot, of `Risk`s.
-
-Only `Risk`s can be collected in a `RiskCollection`. It may collect all `Risk`s of the `Project` on a specific date, however, it also may collect `Risk`s of some category, such as status, priority, related `ScopeItem`, and so on.
-
-<div title='Shape of RiskCollection' 
- data-include='./riskcollectionshape.ttl' 
+<div title='Shape of Measurement' 
+ data-include='./measurementshape.ttl' 
  data-oninclude='shapeToSpec' 
  data-include-sync='true' 
  data-include-replace='true' 
  data-include-format='html'></div> 
-
-### Risk
-A `Risk` is a potential problem that must be controlled before it occurs in order to meet the objectives of the `Project`.
-Failure to control the situation may result in negative consequences for the `Project`, such as a schedule delay.
-
-After a `Risk` actually occurs, it typically becomes an `Issue`.
-
-<div title='Shape of Risk' 
- data-include='./riskshape.ttl' 
- data-oninclude='shapeToSpec' 
- data-include-sync='true' 
- data-include-replace='true' 
- data-include-format='html'></div> 
-
-### ScopeItem
-A `ScopeItem` defines the work to be included in or excluded from the `Project`.
-It defines the boundaries of the `Project`.
-
-<div title='Shape of ScopeItem' 
- data-include='./scopeitemshape.ttl' 
- data-oninclude='shapeToSpec' 
- data-include-sync='true' 
- data-include-replace='true' 
- data-include-format='html'></div> 
-
-### Target
-
-A `Target` links between an `Artifact` and planned `Measure`s which should be achieved by a supplier until the project completes.
-
-<div title='Shape of Target' 
- data-include='./targetshape.ttl' 
- data-oninclude='shapeToSpec' 
- data-include-sync='true' 
- data-include-replace='true' 
- data-include-format='html'></div> 
-
-### WorkItem
-
-A `WorkItem` describes an activity to be performed in a software
-development contract. It adds detail to the description of work that
-is described by a `ScopeItem`. These details typically include cost,
-schedule, and resource requirements. The set of all work items in a
-project form a work breakdown structure.
-
-A `WorkItem` is a managed unit of activity required to implement a
-`ScopeItem` or to produce an `Artifact`.
-
-A `WorkItem` can be decomposed into finer grained `WorkItem`s to be
-used in detailed management. A coarse grained `WorkItem` is used to
-aggregate a set of finer grained `WorkItem`s.
-
-<div title='Shape of WorkItem' 
- data-include='./workitemshape.ttl' 
- data-oninclude='shapeToSpec' 
- data-include-sync='true' 
- data-include-replace='true' 
- data-include-format='html'></div> 
-
-
 
 ## Vocabulary
 

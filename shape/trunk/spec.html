@@ -171,7 +171,7 @@ aside.example div.example div.example-title {
   
     <h2 property="bibo:subtitle" id="subtitle">OASIS Working Draft</h2>
   
-  <h2 id="x26-may-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-05-26T05:34:54.000Z"><time class="dt-published" datetime="2015-05-26">26 May 2015</time></h2>
+  <h2 id="x27-may-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-05-27T07:53:45.000Z"><time class="dt-published" datetime="2015-05-27">27 May 2015</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -1136,11 +1136,11 @@ Example of Project Model for Quality Management
 </section>
 <section rel="bibo:Chapter" resource="#specification-versioning" typeof="bibo:Chapter" id="specification-versioning" class="level2">
 <h3 id="h3_specification-versioning" role="heading" aria-level="2"><span class="secno">4.2 </span>Specification Versioning</h3>
-<p>PROMCODE service providers that support the resource formats and services in this specification <em title="MUST" class="rfc2119">MUST</em> use HTTP response header of OSLC-Core-Version with a value of 3.0. Consumers <em title="MAY" class="rfc2119">MAY</em> request formats and services defined in this document by providing a HTTP request header of OSLC-Core-Version with value of 3.0.</p>
+<p>PROMCODE service providers that support the resource formats and services in this specification <em title="MUST" class="rfc2119">MUST</em> use HTTP response header of OSLC-PROMCODE-Version with a value of 1.0. Consumers <em title="MAY" class="rfc2119">MAY</em> request formats and services defined in this document by providing a HTTP request header of OSLC-PROMCODE-Version with value of 1.0.</p>
 </section>
 <section rel="bibo:Chapter" resource="#namespaces" typeof="bibo:Chapter" id="namespaces" class="level2">
 <h3 id="h3_namespaces" role="heading" aria-level="2"><span class="secno">4.3 </span>Namespaces</h3>
-<p>In addition to the namespace URIs and namespace prefixes oslc, rdf, dcterms and foaf defined in the Core Specification, PROMCODE defines the namespace URI of http://open-services.net/ns/promcode# with a preferred namespace prefix oslc_promcode.</p>
+<p>In addition to the namespace URIs and namespace prefixes oslc, rdf, dcterms and foaf defined in the Core Specification, PROMCODE defines the namespace URI of http://open-services.net/ns/promcode# with a preferred namespace prefix oslc_promcode. Prefix promcode is used in this specification.</p>
 </section>
 <section rel="bibo:Chapter" resource="#promcode-ldp-containers" typeof="bibo:Chapter" id="promcode-ldp-containers" class="level2">
 <h3 id="h3_promcode-ldp-containers" role="heading" aria-level="2"><span class="secno">4.4 </span>PROMCODE LDP Containers</h3>
@@ -1189,559 +1189,8 @@ Example of Project Model for Quality Management
     @prefix ldp: &lt;http://www.w3.org/ns/ldp#&gt; .
     @prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .</code></pre></div>
 </section>
-<section rel="bibo:Chapter" resource="#artifact-1" typeof="bibo:Chapter" id="artifact-1" class="level3">
-<h4 id="h4_artifact-1" role="heading" aria-level="3"><span class="secno">5.1.2 </span>Artifact</h4>
-<p>An <code>Artifact</code> is a work product that is produced in a project such as design documents, source code, test report, and so on. An <code>Artifact</code> may be physical or digital.</p>
-<ul>
-<li><strong>Name:</strong> <code>Artifact</code></li>
-<li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#Artifact</code></li>
-<li><strong>Summary:</strong> Shape resource of an Artifact.</li>
-
-</ul>
-
-<b>Artifact Properties</b>
-
-<table class="simple">
-<thead>
-<tr>
-  <th><em>Prefixed Name</em></th>
-  <th><em>Occurs</em></th>
-  <th><em>Read-only</em></th>
-  <th><em>Value-type</em></th>
-  <th><em>Range</em></th>
-  <th><em>Description</em></th>
-</tr>
-</thead>
-<tbody>
-
-<tr>
-  <td><code>oslc_promcode:producedFor</code></td>
-  <td>Zeor-or-many</td>
-  <td>unspecified</td>
-  <td>Resource</td>
-  <td>WorkItem</td>
-  <td>producedFor is a relation between an Artifact and a ScopeItem or WorkItems. Artifacts are produced in the course of implementing scope or doing work items.</td>
-</tr>
-
-<tr>
-  <td><code>dcterms:isPartOf</code></td>
-  <td>Zero-or-one</td>
-  <td>unspecified</td>
-  <td>Resource</td>
-  <td>Artifact</td>
-  <td>isPartOf is a relation between a child Artifact and its parent Artifact. An Artifact may have multiple child WorkItems.</td>
-</tr>
-
-</tbody></table>
-</section>
-<section rel="bibo:Chapter" resource="#issuecollectioncontainer" typeof="bibo:Chapter" id="issuecollectioncontainer" class="level3">
-<h4 id="h4_issuecollectioncontainer" role="heading" aria-level="3"><span class="secno">5.1.3 </span>IssueCollectionContainer</h4>
-<p>An <code>IssueCollectionContainer</code> resource is a container for an <code>IssueCollection</code> resources. An <code>IssueCollection</code> resource can be created by sending an <code>HTTP POST</code> request to an <code>IssueCollectionContainer</code> resource.</p>
-<ul>
-<li><strong>Name:</strong> <code>IssueCollection</code></li>
-<li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#IssueCollection</code></li>
-<li><strong>Summary:</strong> Shape resource of an IssueCollection.</li>
-
-</ul>
-
-<b>IssueCollection Properties</b>
-
-<table class="simple">
-<thead>
-<tr>
-  <th><em>Prefixed Name</em></th>
-  <th><em>Occurs</em></th>
-  <th><em>Read-only</em></th>
-  <th><em>Value-type</em></th>
-  <th><em>Range</em></th>
-  <th><em>Description</em></th>
-</tr>
-</thead>
-<tbody>
-
-<tr>
-  <td><code>ldp:contains</code></td>
-  <td>Zero-or-many</td>
-  <td>unspecified</td>
-  <td>AnyResource</td>
-  <td>IssueCollection</td>
-  <td>contains is a relation between an IssueCollectionContainer and an IssueCollection.</td>
-</tr>
-
-</tbody></table>
-</section>
-<section rel="bibo:Chapter" resource="#issuecollection-1" typeof="bibo:Chapter" id="issuecollection-1" class="level3">
-<h4 id="h4_issuecollection-1" role="heading" aria-level="3"><span class="secno">5.1.4 </span>IssueCollection</h4>
-<p>An <code>IssueCollection</code> is a collection, or a snapshot, of issues.</p>
-<p>Only <code>Issue</code>s can be collected in an <code>IssueCollection</code>. It may collects all <code>Issue</code>s of the <code>Project</code> on a specific date, however, it also may collect <code>Issue</code>s of some category, such as status, priority, related <code>ScopeItem</code>, and so on.</p>
-<ul>
-<li><strong>Name:</strong> <code>IssueCollection</code></li>
-<li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#IssueCollection</code></li>
-<li><strong>Summary:</strong> Shape resource of an IssueCollection.</li>
-
-</ul>
-
-<b>IssueCollection Properties</b>
-
-<table class="simple">
-<thead>
-<tr>
-  <th><em>Prefixed Name</em></th>
-  <th><em>Occurs</em></th>
-  <th><em>Read-only</em></th>
-  <th><em>Value-type</em></th>
-  <th><em>Range</em></th>
-  <th><em>Description</em></th>
-</tr>
-</thead>
-<tbody>
-
-<tr>
-  <td><code>oslc_promcode:collects</code></td>
-  <td>Zero-or-many</td>
-  <td>unspecified</td>
-  <td>AnyResource</td>
-  <td>Issue</td>
-  <td>collects is a relation between IssueCollection and Issue. IssueCollection collects only Issues.</td>
-</tr>
-
-</tbody></table>
-</section>
-<section rel="bibo:Chapter" resource="#issue-1" typeof="bibo:Chapter" id="issue-1" class="level3">
-<h4 id="h4_issue-1" role="heading" aria-level="3"><span class="secno">5.1.5 </span>Issue</h4>
-<p>An <code>Issue</code> is a situation that must be resolved in order to meet the objectives of a project. Failure to resolve the situation may result in negative consequences for the project, such as a schedule delay.</p>
-<ul>
-<li><strong>Name:</strong> <code>Issue</code></li>
-<li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#Issue</code></li>
-<li><strong>Summary:</strong> Shape resource of an Issue which has ext:extendsShape relation to ManagedItem.</li>
-
-</ul>
-
-<b>Issue Properties</b>
-
-<table class="simple">
-<thead>
-<tr>
-  <th><em>Prefixed Name</em></th>
-  <th><em>Occurs</em></th>
-  <th><em>Read-only</em></th>
-  <th><em>Value-type</em></th>
-  <th><em>Range</em></th>
-  <th><em>Description</em></th>
-</tr>
-</thead>
-<tbody>
-
-<tr>
-  <td><code>oslc_promcode:stateOfIssue</code></td>
-  <td>Zero-or-one</td>
-  <td>unspecified</td>
-  <td>AnyResource</td>
-  <td>N/A</td>
-  <td>stateOfIssue is a relation between an Issue and a State. The State resources defines set of values which represent state of the Issue.</td>
-</tr>
-
-<tr>
-  <td><code>oslc_promcode:raisedDate</code></td>
-  <td>Zero-or-one</td>
-  <td>unspecified</td>
-  <td>dateTime</td>
-  <td>N/A</td>
-  <td>raisedDate is an optional property of an Issue. It is the raised date of the Issue.Its value is a date-time.</td>
-</tr>
-
-<tr>
-  <td><code>oslc_promcode:raisedBy</code></td>
-  <td>Zero-or-many</td>
-  <td>unspecified</td>
-  <td>Resource</td>
-  <td>ManagedItem</td>
-  <td>raisedBy is a relation between an Issue and ManagedItems. An Issue may be raised by one or more ManagedItems.</td>
-</tr>
-
-</tbody></table>
-</section>
-<section rel="bibo:Chapter" resource="#manageditemcollection-1" typeof="bibo:Chapter" id="manageditemcollection-1" class="level3">
-<h4 id="h4_manageditemcollection-1" role="heading" aria-level="3"><span class="secno">5.1.6 </span>ManagedItemCollection</h4>
-<p><code>ManagedItemCollection</code> is a super class which abstracts four kinds of collections of managed entities, that is, <code>Plan</code>, <code>Report</code>, <code>RiskCollection</code>, and <code>IssueCollection</code>. A <code>ManagedItemCollection</code> must belong to a <code>Project</code>.</p>
-<ul>
-<li><strong>Name:</strong> <code>ManagedItemCollection</code></li>
-<li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#ManagedItemCollection</code></li>
-<li><strong>Summary:</strong> Shape resource of a ManagedItemCollection.</li>
-
-</ul>
-
-<b>ManagedItemCollection Properties</b>
-
-<table class="simple">
-<thead>
-<tr>
-  <th><em>Prefixed Name</em></th>
-  <th><em>Occurs</em></th>
-  <th><em>Read-only</em></th>
-  <th><em>Value-type</em></th>
-  <th><em>Range</em></th>
-  <th><em>Description</em></th>
-</tr>
-</thead>
-<tbody>
-
-<tr>
-  <td><code>oslc_promcode:collects</code></td>
-  <td>Zero-or-many</td>
-  <td>unspecified</td>
-  <td>AnyResource</td>
-  <td>Issues</td>
-  <td>ManagedItems included in this ManagedItemCollection. A ManagedItemCollection collects any type of ManagedItems such as ScopeItems, WorkItems, Artifacts, Risks, or Issues.</td>
-</tr>
-
-<tr>
-  <td><code>oslc_promcode:belongsTo</code></td>
-  <td>Exactly-one</td>
-  <td>unspecified</td>
-  <td>AnyResource</td>
-  <td>Project</td>
-  <td>belongsTo is a relation between ManagedItemCollections and a Project. A project has several snapshots until completion. Sometimes a supplier or an acquirer operates several projects in parallel. The supplier or the acquirer identifies which snapshot should belong to a Project. </td>
-</tr>
-
-<tr>
-  <td><code>dcterms:date</code></td>
-  <td>Zero-or-one</td>
-  <td>unspecified</td>
-  <td>dateTime</td>
-  <td>N/A</td>
-  <td>A date on which this ManagedItemCollection collects ManagedItems.</td>
-</tr>
-
-<tr>
-  <td><code>dcterms:title</code></td>
-  <td>Zero-or-one</td>
-  <td>unspecified</td>
-  <td>string</td>
-  <td>N/A</td>
-  <td>A name of this ManagedItemCollection.</td>
-</tr>
-
-<tr>
-  <td><code>dcterms:identifier</code></td>
-  <td>Exactly-one</td>
-  <td>unspecified</td>
-  <td>string</td>
-  <td>N/A</td>
-  <td>An idetifier for a ManagedItemCollection.</td>
-</tr>
-
-</tbody></table>
-</section>
-<section rel="bibo:Chapter" resource="#manageditemcontainer" typeof="bibo:Chapter" id="manageditemcontainer" class="level3">
-<h4 id="h4_manageditemcontainer" role="heading" aria-level="3"><span class="secno">5.1.7 </span>ManagedItemContainer</h4>
-<p>A <code>ManagedItemContainer</code> resource is a container for subclass of <code>ManagedItem</code> resources. A subclass of <code>ManagedItem</code> resource, such as <code>ScopeItem</code>, <code>WorkItem</code>, <code>Artifact</code>, <code>Issue</code> or <code>Risk</code>, can be created by sending an <code>HTTP POST</code> request to a <code>ManagedItemContainer</code> resource.</p>
-<ul>
-<li><strong>Name:</strong> <code>ManagedItemContainer</code></li>
-<li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#ManagedItemContainer</code></li>
-<li><strong>Summary:</strong> Shape resource of a ManagedItemContainer.</li>
-
-</ul>
-
-<b>ManagedItemContainer Properties</b>
-
-<table class="simple">
-<thead>
-<tr>
-  <th><em>Prefixed Name</em></th>
-  <th><em>Occurs</em></th>
-  <th><em>Read-only</em></th>
-  <th><em>Value-type</em></th>
-  <th><em>Range</em></th>
-  <th><em>Description</em></th>
-</tr>
-</thead>
-<tbody>
-
-<tr>
-  <td><code>ldp:contains</code></td>
-  <td>Zero-or-many</td>
-  <td>unspecified</td>
-  <td>AnyResource</td>
-  <td>Issues</td>
-  <td>contains is a relation between a ManagedItemContainer and one of subclass resources of ManagedItem, such as ScopeItem, WorkItem, Artifact, Risk, or Issues.</td>
-</tr>
-
-</tbody></table>
-</section>
-<section rel="bibo:Chapter" resource="#manageditem-1" typeof="bibo:Chapter" id="manageditem-1" class="level3">
-<h4 id="h4_manageditem-1" role="heading" aria-level="3"><span class="secno">5.1.8 </span>ManagedItem</h4>
-<p><code>ManageItem</code> is a super class which abstracts five kinds of managed entities, that is, <code>ScopeItem</code>, <code>WorkItem</code>, <code>Artifact</code>, <code>Risk</code>, and <code>Issue</code>.</p>
-<ul>
-<li><strong>Name:</strong> <code>ManagedItem</code></li>
-<li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#ManagedItem</code></li>
-<li><strong>Summary:</strong> Shape resource of a ManagedItem.</li>
-
-</ul>
-
-<b>ManagedItem Properties</b>
-
-<table class="simple">
-<thead>
-<tr>
-  <th><em>Prefixed Name</em></th>
-  <th><em>Occurs</em></th>
-  <th><em>Read-only</em></th>
-  <th><em>Value-type</em></th>
-  <th><em>Range</em></th>
-  <th><em>Description</em></th>
-</tr>
-</thead>
-<tbody>
-
-<tr>
-  <td><code>dcterms:description</code></td>
-  <td>Zero-or-one</td>
-  <td>unspecified</td>
-  <td>string</td>
-  <td>N/A</td>
-  <td>description is a property of ManagedItem to help human to understand the abstract of the item.</td>
-</tr>
-
-<tr>
-  <td><code>dcterms:title</code></td>
-  <td>Zero-or-one</td>
-  <td>unspecified</td>
-  <td>string</td>
-  <td>N/A</td>
-  <td>A title string for a ManagedItem and ManagedItemCollection.</td>
-</tr>
-
-<tr>
-  <td><code>dcterms:identifier</code></td>
-  <td>Exactly-one</td>
-  <td>unspecified</td>
-  <td>string</td>
-  <td>N/A</td>
-  <td>A unique identifier for a ManagedItem and ManagedItemCollection. </td>
-</tr>
-
-</tbody></table>
-</section>
-<section rel="bibo:Chapter" resource="#measurementcontainer" typeof="bibo:Chapter" id="measurementcontainer" class="level3">
-<h4 id="h4_measurementcontainer" role="heading" aria-level="3"><span class="secno">5.1.9 </span>MeasurementContainer</h4>
-<p>A <code>MeasurementContainer</code> resource is a container for <code>Measurement</code> resources. A <code>Measurement</code> resource can be created by sending an <code>HTTP POST</code> request to a <code>MeasurementContainer</code> resource.</p>
-<ul>
-<li><strong>Name:</strong> <code>MeasurementContainer</code></li>
-<li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#MeasurementContainer</code></li>
-<li><strong>Summary:</strong> Shape resource of a MeasurementContainer.</li>
-
-</ul>
-
-<b>MeasurementContainer Properties</b>
-
-<table class="simple">
-<thead>
-<tr>
-  <th><em>Prefixed Name</em></th>
-  <th><em>Occurs</em></th>
-  <th><em>Read-only</em></th>
-  <th><em>Value-type</em></th>
-  <th><em>Range</em></th>
-  <th><em>Description</em></th>
-</tr>
-</thead>
-<tbody>
-
-<tr>
-  <td><code>ldp:contains</code></td>
-  <td>Zero-or-many</td>
-  <td>unspecified</td>
-  <td>AnyResource</td>
-  <td>Measurement</td>
-  <td>contains is a relation between a MeasurementContainer and a Measurement.</td>
-</tr>
-
-</tbody></table>
-</section>
-<section rel="bibo:Chapter" resource="#measurement-1" typeof="bibo:Chapter" id="measurement-1" class="level3">
-<h4 id="h4_measurement-1" role="heading" aria-level="3"><span class="secno">5.1.10 </span>Measurement</h4>
-<p>A <code>Measurement</code> links between an <code>Artifact</code> and actual measures of it. It also represents the date on which the measures are measured.</p>
-<ul>
-<li><strong>Name:</strong> <code>Measurement</code></li>
-<li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#Measurement</code></li>
-<li><strong>Summary:</strong> Shape resource of a Measurement</li>
-
-</ul>
-
-<b>Measurement Properties</b>
-
-<table class="simple">
-<thead>
-<tr>
-  <th><em>Prefixed Name</em></th>
-  <th><em>Occurs</em></th>
-  <th><em>Read-only</em></th>
-  <th><em>Value-type</em></th>
-  <th><em>Range</em></th>
-  <th><em>Description</em></th>
-</tr>
-</thead>
-<tbody>
-
-<tr>
-  <td><code>oslc_promcode:observes</code></td>
-  <td>Zero-or-many</td>
-  <td>unspecified</td>
-  <td>Resource</td>
-  <td>Measure</td>
-  <td>observes is a relation bewteen a Measurement and a Measure.
-One Measurement observes zero or many Measures.</td>
-</tr>
-
-<tr>
-  <td><code>oslc_promcode:measures</code></td>
-  <td>Exactly-one</td>
-  <td>unspecified</td>
-  <td>Resource</td>
-  <td>Artifact</td>
-  <td>measures is a relation between measurements and artifacts. A measurement measures an artifact.</td>
-</tr>
-
-<tr>
-  <td><code>oslc_promcode:date</code></td>
-  <td>Exactly-one</td>
-  <td>unspecified</td>
-  <td>dataTime</td>
-  <td>N/A</td>
-  <td>date is either a property of Measurements or a property of ManagementItemCollection. It is the date on which the measurement was made when it is used in Measurements. It is the date on which the collection is held when it is used in ManagedItemCollection. </td>
-</tr>
-
-</tbody></table>
-</section>
-<section rel="bibo:Chapter" resource="#measure-1" typeof="bibo:Chapter" id="measure-1" class="level3">
-<h4 id="h4_measure-1" role="heading" aria-level="3"><span class="secno">5.1.11 </span>Measure</h4>
-<p>A <code>Measure</code> is an observation of some measurable quality aspect of an <code>Artifact</code>.</p>
-<ul>
-<li><strong>Name:</strong> <code>Measure</code></li>
-<li><strong>URI: </strong> <code>http://open-services.net/ns/ems#Measure</code></li>
-<li><strong>Summary:</strong> Shape resource of a Measure</li>
-
-</ul>
-
-<b>Measure Properties</b>
-
-<table class="simple">
-<thead>
-<tr>
-  <th><em>Prefixed Name</em></th>
-  <th><em>Occurs</em></th>
-  <th><em>Read-only</em></th>
-  <th><em>Value-type</em></th>
-  <th><em>Range</em></th>
-  <th><em>Description</em></th>
-</tr>
-</thead>
-<tbody>
-
-<tr>
-  <td><code>oslc_promcode:metric</code></td>
-  <td>Zero-or-one</td>
-  <td>unspecified</td>
-  <td>Resource</td>
-  <td>N/A</td>
-  <td>metric is a relation between a Measure and a Metric. It defines type of size of Measure.</td>
-</tr>
-
-<tr>
-  <td><code>oslc_promcode:unitOfMeasure</code></td>
-  <td>Zero-or-one</td>
-  <td>unspecified</td>
-  <td>Resource</td>
-  <td>N/A</td>
-  <td>unitOfMeasure is a relation between a Measure and a UnitOfMeasure. It is unit of volume. If acquirer sums up same type of measures in report, the value should be converted according to the unit.</td>
-</tr>
-
-<tr>
-  <td><code>oslc_promcode:value</code></td>
-  <td>Exactly-one</td>
-  <td>unspecified</td>
-  <td>decimal</td>
-  <td>N/A</td>
-  <td>value is a property of a Measure. It is either the actual value of a Measurement or criteria value of a Target.</td>
-</tr>
-
-<tr>
-  <td><code>dcterms:title</code></td>
-  <td>Zero-or-one</td>
-  <td>unspecified</td>
-  <td>string</td>
-  <td>N/A</td>
-  <td>A name of this Measure.</td>
-</tr>
-
-</tbody></table>
-</section>
-<section rel="bibo:Chapter" resource="#plancontainer" typeof="bibo:Chapter" id="plancontainer" class="level3">
-<h4 id="h4_plancontainer" role="heading" aria-level="3"><span class="secno">5.1.12 </span>PlanContainer</h4>
-<p>A <code>PlanContainer</code> resource is a container for <code>Plan</code> resources. A <code>Plan</code> resource can be created by sending an <code>HTTP POST</code> request to a <code>PlanContainer</code> resource.</p>
-<ul>
-<li><strong>Name:</strong> <code>PlanContainer</code></li>
-<li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#PlanContainer</code></li>
-<li><strong>Summary:</strong> Shape resource of a ManagedItemContainer.</li>
-
-</ul>
-
-<b>PlanContainer Properties</b>
-
-<table class="simple">
-<thead>
-<tr>
-  <th><em>Prefixed Name</em></th>
-  <th><em>Occurs</em></th>
-  <th><em>Read-only</em></th>
-  <th><em>Value-type</em></th>
-  <th><em>Range</em></th>
-  <th><em>Description</em></th>
-</tr>
-</thead>
-<tbody>
-
-<tr>
-  <td><code>ldp:contains</code></td>
-  <td>Zero-or-many</td>
-  <td>unspecified</td>
-  <td>AnyResource</td>
-  <td>Plan</td>
-  <td>contains is a relation between a PlanContainer and a Plan.</td>
-</tr>
-
-</tbody></table>
-</section>
-<section rel="bibo:Chapter" resource="#plan-1" typeof="bibo:Chapter" id="plan-1" class="level3">
-<h4 id="h4_plan-1" role="heading" aria-level="3"><span class="secno">5.1.13 </span>Plan</h4>
-<p>A <code>Plan</code> is a <code>ManagedItemCollection</code> which is typically a collection of planned <code>ScopeItems</code>, <code>WorkItems</code>, and <code>Artifacts</code> together with associated <code>Target</code>s and <code>Measure</code>s. However, a <code>Plan</code> may collect any type of <code>ManagedItems</code>.</p>
-<ul>
-<li><strong>Name:</strong> <code>Plan</code></li>
-<li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#Plan</code></li>
-<li><strong>Summary:</strong> Shape resource of a Plan which has ext:extendsShape relation to ManagedItemCollection</li>
-
-</ul>
-
-<b>Plan Properties</b>
-
-<table class="simple">
-<thead>
-<tr>
-  <th><em>Prefixed Name</em></th>
-  <th><em>Occurs</em></th>
-  <th><em>Read-only</em></th>
-  <th><em>Value-type</em></th>
-  <th><em>Range</em></th>
-  <th><em>Description</em></th>
-</tr>
-</thead>
-<tbody>
-
-</tbody></table>
-</section>
 <section rel="bibo:Chapter" resource="#projectcontainer" typeof="bibo:Chapter" id="projectcontainer" class="level3">
-<h4 id="h4_projectcontainer" role="heading" aria-level="3"><span class="secno">5.1.14 </span>ProjectContainer</h4>
+<h4 id="h4_projectcontainer" role="heading" aria-level="3"><span class="secno">5.1.2 </span>ProjectContainer</h4>
 <p>A <code>ProjectContainer</code> resource is a container for <code>Project</code> resources. A <code>Project</code> resource can be created by sending an <code>HTTP POST</code> request to a <code>ProjectContainer</code> resource.</p>
 <ul>
 <li><strong>Name:</strong> <code>ProjectContainer</code></li>
@@ -1777,7 +1226,7 @@ One Measurement observes zero or many Measures.</td>
 </tbody></table>
 </section>
 <section rel="bibo:Chapter" resource="#project-1" typeof="bibo:Chapter" id="project-1" class="level3">
-<h4 id="h4_project-1" role="heading" aria-level="3"><span class="secno">5.1.15 </span>Project</h4>
+<h4 id="h4_project-1" role="heading" aria-level="3"><span class="secno">5.1.3 </span>Project</h4>
 <p>A <code>Project</code> is a container for information of the whole project such as the name of the project, the descriptions of the project, and progress of the whole project.</p>
 <ul>
 <li><strong>Name:</strong> <code>Project</code></li>
@@ -1884,17 +1333,17 @@ One Measurement observes zero or many Measures.</td>
 
 </tbody></table>
 </section>
-<section rel="bibo:Chapter" resource="#reportcontainer" typeof="bibo:Chapter" id="reportcontainer" class="level3">
-<h4 id="h4_reportcontainer" role="heading" aria-level="3"><span class="secno">5.1.16 </span>ReportContainer</h4>
-<p>A <code>ReportContainer</code> resource is a container for <code>Report</code> resources. A <code>Report</code> resource can be created by sending an <code>HTTP POST</code> request to a <code>ReportContainer</code> resource.</p>
+<section rel="bibo:Chapter" resource="#manageditemcontainer" typeof="bibo:Chapter" id="manageditemcontainer" class="level3">
+<h4 id="h4_manageditemcontainer" role="heading" aria-level="3"><span class="secno">5.1.4 </span>ManagedItemContainer</h4>
+<p>A <code>ManagedItemContainer</code> resource is a container for subclass of <code>ManagedItem</code> resources. A subclass of <code>ManagedItem</code> resource, such as <code>ScopeItem</code>, <code>WorkItem</code>, <code>Artifact</code>, <code>Issue</code> or <code>Risk</code>, can be created by sending an <code>HTTP POST</code> request to a <code>ManagedItemContainer</code> resource.</p>
 <ul>
-<li><strong>Name:</strong> <code>ReportContainer</code></li>
-<li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#ReportContainer</code></li>
-<li><strong>Summary:</strong> Shape resource of a ReportContainer.</li>
+<li><strong>Name:</strong> <code>ManagedItemContainer</code></li>
+<li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#ManagedItemContainer</code></li>
+<li><strong>Summary:</strong> Shape resource of a ManagedItemContainer.</li>
 
 </ul>
 
-<b>ReportContainer Properties</b>
+<b>ManagedItemContainer Properties</b>
 
 <table class="simple">
 <thead>
@@ -1914,24 +1363,23 @@ One Measurement observes zero or many Measures.</td>
   <td>Zero-or-many</td>
   <td>unspecified</td>
   <td>AnyResource</td>
-  <td>Report</td>
-  <td>contains is a relation between a ReportContainer and a Report.</td>
+  <td>Issues</td>
+  <td>contains is a relation between a ManagedItemContainer and one of subclass resources of ManagedItem, such as ScopeItem, WorkItem, Artifact, Risk, or Issues.</td>
 </tr>
 
 </tbody></table>
 </section>
-<section rel="bibo:Chapter" resource="#report-1" typeof="bibo:Chapter" id="report-1" class="level3">
-<h4 id="h4_report-1" role="heading" aria-level="3"><span class="secno">5.1.17 </span>Report</h4>
-<p>A <code>Report</code> is a collection, or a snapshot, of managed entities which is submitted by a supplier for project monitoring.</p>
-<p>A <code>Report</code> is a <code>ManagedItemCollection</code> which is typically a collection of <code>ScopeItems</code>, <code>WorkItem</code>s, and <code>Artifact</code>s together with associated <code>Measurement</code>s and <code>Measure</code>s. However, a <code>Report</code> may collect any type of <code>ManagedItem</code>s. It represents the situation of the <code>Project</code> on a specific date.</p>
+<section rel="bibo:Chapter" resource="#manageditem-1" typeof="bibo:Chapter" id="manageditem-1" class="level3">
+<h4 id="h4_manageditem-1" role="heading" aria-level="3"><span class="secno">5.1.5 </span>ManagedItem</h4>
+<p><code>ManageItem</code> is a super class which abstracts five kinds of managed entities, that is, <code>ScopeItem</code>, <code>WorkItem</code>, <code>Artifact</code>, <code>Risk</code>, and <code>Issue</code>.</p>
 <ul>
-<li><strong>Name:</strong> <code>Report</code></li>
-<li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#Report</code></li>
-<li><strong>Summary:</strong> Shape resource of a Report which has ext:extendsShape relation to ManagedItemCollection.</li>
+<li><strong>Name:</strong> <code>ManagedItem</code></li>
+<li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#ManagedItem</code></li>
+<li><strong>Summary:</strong> Shape resource of a ManagedItem.</li>
 
 </ul>
 
-<b>Report Properties</b>
+<b>ManagedItem Properties</b>
 
 <table class="simple">
 <thead>
@@ -1947,146 +1395,36 @@ One Measurement observes zero or many Measures.</td>
 <tbody>
 
 <tr>
-  <td><code>oslc_promcode:correspondsTo</code></td>
+  <td><code>dcterms:description</code></td>
   <td>Zero-or-one</td>
   <td>unspecified</td>
-  <td>AnyResource</td>
-  <td>Plan</td>
-  <td>correspondsTo is a relation between a Report and a Plan. A Report has at most one correspondsTo relation to the corresponding Plan. If the Plan is changed, a Report is submitted to the new Plan</td>
-</tr>
-
-</tbody></table>
-</section>
-<section rel="bibo:Chapter" resource="#riskcollectioncontainer" typeof="bibo:Chapter" id="riskcollectioncontainer" class="level3">
-<h4 id="h4_riskcollectioncontainer" role="heading" aria-level="3"><span class="secno">5.1.18 </span>RiskCollectionContainer</h4>
-<p>A <code>RiskCollectionContainer</code> resource is a container for <code>RiskCollection</code> resources. A <code>RiskCollection</code> resource can be created by sending an <code>HTTP POST</code> request to a <code>RiskCollectionContainer</code> resource.</p>
-<ul>
-<li><strong>Name:</strong> <code>RiskCollectionContainer</code></li>
-<li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#RiskCollectionContainer</code></li>
-<li><strong>Summary:</strong> Shape resource of a RiskCollectionContainer.</li>
-
-</ul>
-
-<b>RiskCollectionContainer Properties</b>
-
-<table class="simple">
-<thead>
-<tr>
-  <th><em>Prefixed Name</em></th>
-  <th><em>Occurs</em></th>
-  <th><em>Read-only</em></th>
-  <th><em>Value-type</em></th>
-  <th><em>Range</em></th>
-  <th><em>Description</em></th>
-</tr>
-</thead>
-<tbody>
-
-<tr>
-  <td><code>ldp:contains</code></td>
-  <td>Zero-or-many</td>
-  <td>unspecified</td>
-  <td>AnyResource</td>
-  <td>RiskCollection</td>
-  <td>contains is a relation between a RiskCollectionContainer and a RiskCollection.</td>
-</tr>
-
-</tbody></table>
-</section>
-<section rel="bibo:Chapter" resource="#riskcollection-1" typeof="bibo:Chapter" id="riskcollection-1" class="level3">
-<h4 id="h4_riskcollection-1" role="heading" aria-level="3"><span class="secno">5.1.19 </span>RiskCollection</h4>
-<p>A <code>RiskCollection</code> is a collection, or a snapshot, of <code>Risk</code>s.</p>
-<p>Only <code>Risk</code>s can be collected in a <code>RiskCollection</code>. It may collect all <code>Risk</code>s of the <code>Project</code> on a specific date, however, it also may collect <code>Risk</code>s of some category, such as status, priority, related <code>ScopeItem</code>, and so on.</p>
-<ul>
-<li><strong>Name:</strong> <code>RiskCollection</code></li>
-<li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#RiskCollection</code></li>
-<li><strong>Summary:</strong> Shape resource of an RiskCollection which has ext:extendsShape relation to ManagedItemCollection.</li>
-
-</ul>
-
-<b>RiskCollection Properties</b>
-
-<table class="simple">
-<thead>
-<tr>
-  <th><em>Prefixed Name</em></th>
-  <th><em>Occurs</em></th>
-  <th><em>Read-only</em></th>
-  <th><em>Value-type</em></th>
-  <th><em>Range</em></th>
-  <th><em>Description</em></th>
-</tr>
-</thead>
-<tbody>
-
-<tr>
-  <td><code>oslc_promcode:collects</code></td>
-  <td>Zero-or-many</td>
-  <td>unspecified</td>
-  <td>AnyResource</td>
-  <td>Risk</td>
-  <td>collects is a relation between RiskCollection and Risk. RiskCollection collects only Risks.</td>
-</tr>
-
-</tbody></table>
-</section>
-<section rel="bibo:Chapter" resource="#risk-1" typeof="bibo:Chapter" id="risk-1" class="level3">
-<h4 id="h4_risk-1" role="heading" aria-level="3"><span class="secno">5.1.20 </span>Risk</h4>
-<p>A <code>Risk</code> is a potential problem that must be controlled before it occurs in order to meet the objectives of the <code>Project</code>. Failure to control the situation may result in negative consequences for the <code>Project</code>, such as a schedule delay.</p>
-<p>After a <code>Risk</code> actually occurs, it typically becomes an <code>Issue</code>.</p>
-<ul>
-<li><strong>Name:</strong> <code>Risk</code></li>
-<li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#Risk</code></li>
-<li><strong>Summary:</strong> Shape resource of a Risk which has ext:extendsShape relation to ManagedItem.</li>
-
-</ul>
-
-<b>Risk Properties</b>
-
-<table class="simple">
-<thead>
-<tr>
-  <th><em>Prefixed Name</em></th>
-  <th><em>Occurs</em></th>
-  <th><em>Read-only</em></th>
-  <th><em>Value-type</em></th>
-  <th><em>Range</em></th>
-  <th><em>Description</em></th>
-</tr>
-</thead>
-<tbody>
-
-<tr>
-  <td><code>oslc_promcode:stateOfRisk</code></td>
-  <td>exactly-one</td>
-  <td>unspecified</td>
-  <td>AnyResource</td>
+  <td>string</td>
   <td>N/A</td>
-  <td>stateOfRisk is a relation between a Risk and a State. The State resources defines set of values which represent state of the Risk.</td>
+  <td>description is a property of ManagedItem to help human to understand the abstract of the item.</td>
 </tr>
 
 <tr>
-  <td><code>oslc_promcode:identifiedDate</code></td>
+  <td><code>dcterms:title</code></td>
   <td>Zero-or-one</td>
   <td>unspecified</td>
-  <td>dateTime</td>
+  <td>string</td>
   <td>N/A</td>
-  <td>identifiedDate is an optional property of a Risk. It is the identified date of the Risk</td>
+  <td>A title string for a ManagedItem and ManagedItemCollection.</td>
 </tr>
 
 <tr>
-  <td><code>oslc_promcode:identifiedBy</code></td>
-  <td>Zero-or-many</td>
+  <td><code>dcterms:identifier</code></td>
+  <td>Exactly-one</td>
   <td>unspecified</td>
-  <td>Resource</td>
-  <td>ManagedItem</td>
-  <td>identifiedBy is a relation between a Risk and ManagedItems. A Risk may be identified by one or more ManagedItems.</td>
+  <td>string</td>
+  <td>N/A</td>
+  <td>A unique identifier for a ManagedItem and ManagedItemCollection. </td>
 </tr>
 
 </tbody></table>
 </section>
 <section rel="bibo:Chapter" resource="#scopeitem-1" typeof="bibo:Chapter" id="scopeitem-1" class="level3">
-<h4 id="h4_scopeitem-1" role="heading" aria-level="3"><span class="secno">5.1.21 </span>ScopeItem</h4>
+<h4 id="h4_scopeitem-1" role="heading" aria-level="3"><span class="secno">5.1.6 </span>ScopeItem</h4>
 <p>A <code>ScopeItem</code> defines the work to be included in or excluded from the <code>Project</code>. It defines the boundaries of the <code>Project</code>.</p>
 <ul>
 <li><strong>Name:</strong> <code>ScopeItem</code></li>
@@ -2139,53 +1477,8 @@ One Measurement observes zero or many Measures.</td>
 
 </tbody></table>
 </section>
-<section rel="bibo:Chapter" resource="#target-1" typeof="bibo:Chapter" id="target-1" class="level3">
-<h4 id="h4_target-1" role="heading" aria-level="3"><span class="secno">5.1.22 </span>Target</h4>
-<p>A <code>Target</code> links between an <code>Artifact</code> and planned <code>Measure</code>s which should be achieved by a supplier until the project completes.</p>
-<ul>
-<li><strong>Name:</strong> <code>Target</code></li>
-<li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#Target</code></li>
-<li><strong>Summary:</strong> Shape resource of a Target.</li>
-
-</ul>
-
-<b>Target Properties</b>
-
-<table class="simple">
-<thead>
-<tr>
-  <th><em>Prefixed Name</em></th>
-  <th><em>Occurs</em></th>
-  <th><em>Read-only</em></th>
-  <th><em>Value-type</em></th>
-  <th><em>Range</em></th>
-  <th><em>Description</em></th>
-</tr>
-</thead>
-<tbody>
-
-<tr>
-  <td><code>oslc_promcode:determines</code></td>
-  <td>Zero-or-many</td>
-  <td>unspecified</td>
-  <td>Resource</td>
-  <td>Measure</td>
-  <td>determins is a relation between a Target and a Measure. Before project execution, an acquirer and a supplier determine what type of measure should be used. Once selected, these measures are traced until project completion.</td>
-</tr>
-
-<tr>
-  <td><code>oslc_promcode:definedFor</code></td>
-  <td>Exactly-one</td>
-  <td>unspecified</td>
-  <td>Resource</td>
-  <td>Artifact</td>
-  <td>definedFor is a relation between a Target and an Artifact. Before project execution, an acquirer and a supplier define a criterion for an artifact. The criterion may relate quality assurance. The supplier makes effort to achieve the criteria until project completion. Some artifacts may have no criterion. </td>
-</tr>
-
-</tbody></table>
-</section>
 <section rel="bibo:Chapter" resource="#workitem-1" typeof="bibo:Chapter" id="workitem-1" class="level3">
-<h4 id="h4_workitem-1" role="heading" aria-level="3"><span class="secno">5.1.23 </span>WorkItem</h4>
+<h4 id="h4_workitem-1" role="heading" aria-level="3"><span class="secno">5.1.7 </span>WorkItem</h4>
 <p>A <code>WorkItem</code> describes an activity to be performed in a software development contract. It adds detail to the description of work that is described by a <code>ScopeItem</code>. These details typically include cost, schedule, and resource requirements. The set of all work items in a project form a work breakdown structure.</p>
 <p>A <code>WorkItem</code> is a managed unit of activity required to implement a <code>ScopeItem</code> or to produce an <code>Artifact</code>.</p>
 <p>A <code>WorkItem</code> can be decomposed into finer grained <code>WorkItem</code>s to be used in detailed management. A coarse grained <code>WorkItem</code> is used to aggregate a set of finer grained <code>WorkItem</code>s.</p>
@@ -2272,6 +1565,713 @@ One Measurement observes zero or many Measures.</td>
   <td>dateTime</td>
   <td>N/A</td>
   <td>plannedStartDate is a property of WorkItem. It is the planned start date of the work item. Its value is a date-time.</td>
+</tr>
+
+</tbody></table>
+</section>
+<section rel="bibo:Chapter" resource="#artifact-1" typeof="bibo:Chapter" id="artifact-1" class="level3">
+<h4 id="h4_artifact-1" role="heading" aria-level="3"><span class="secno">5.1.8 </span>Artifact</h4>
+<p>An <code>Artifact</code> is a work product that is produced in a project such as design documents, source code, test report, and so on. An <code>Artifact</code> may be physical or digital.</p>
+<ul>
+<li><strong>Name:</strong> <code>Artifact</code></li>
+<li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#Artifact</code></li>
+<li><strong>Summary:</strong> Shape resource of an Artifact.</li>
+
+</ul>
+
+<b>Artifact Properties</b>
+
+<table class="simple">
+<thead>
+<tr>
+  <th><em>Prefixed Name</em></th>
+  <th><em>Occurs</em></th>
+  <th><em>Read-only</em></th>
+  <th><em>Value-type</em></th>
+  <th><em>Range</em></th>
+  <th><em>Description</em></th>
+</tr>
+</thead>
+<tbody>
+
+<tr>
+  <td><code>oslc_promcode:producedFor</code></td>
+  <td>Zeor-or-many</td>
+  <td>unspecified</td>
+  <td>Resource</td>
+  <td>WorkItem</td>
+  <td>producedFor is a relation between an Artifact and a ScopeItem or WorkItems. Artifacts are produced in the course of implementing scope or doing work items.</td>
+</tr>
+
+<tr>
+  <td><code>dcterms:isPartOf</code></td>
+  <td>Zero-or-one</td>
+  <td>unspecified</td>
+  <td>Resource</td>
+  <td>Artifact</td>
+  <td>isPartOf is a relation between a child Artifact and its parent Artifact. An Artifact may have multiple child WorkItems.</td>
+</tr>
+
+</tbody></table>
+</section>
+<section rel="bibo:Chapter" resource="#target-1" typeof="bibo:Chapter" id="target-1" class="level3">
+<h4 id="h4_target-1" role="heading" aria-level="3"><span class="secno">5.1.9 </span>Target</h4>
+<p>A <code>Target</code> links between an <code>Artifact</code> and planned <code>Measure</code>s which should be achieved by a supplier until the project completes.</p>
+<ul>
+<li><strong>Name:</strong> <code>Target</code></li>
+<li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#Target</code></li>
+<li><strong>Summary:</strong> Shape resource of a Target.</li>
+
+</ul>
+
+<b>Target Properties</b>
+
+<table class="simple">
+<thead>
+<tr>
+  <th><em>Prefixed Name</em></th>
+  <th><em>Occurs</em></th>
+  <th><em>Read-only</em></th>
+  <th><em>Value-type</em></th>
+  <th><em>Range</em></th>
+  <th><em>Description</em></th>
+</tr>
+</thead>
+<tbody>
+
+<tr>
+  <td><code>oslc_promcode:determines</code></td>
+  <td>Zero-or-many</td>
+  <td>unspecified</td>
+  <td>Resource</td>
+  <td>Measure</td>
+  <td>determins is a relation between a Target and a Measure. Before project execution, an acquirer and a supplier determine what type of measure should be used. Once selected, these measures are traced until project completion.</td>
+</tr>
+
+<tr>
+  <td><code>oslc_promcode:definedFor</code></td>
+  <td>Exactly-one</td>
+  <td>unspecified</td>
+  <td>Resource</td>
+  <td>Artifact</td>
+  <td>definedFor is a relation between a Target and an Artifact. Before project execution, an acquirer and a supplier define a criterion for an artifact. The criterion may relate quality assurance. The supplier makes effort to achieve the criteria until project completion. Some artifacts may have no criterion. </td>
+</tr>
+
+</tbody></table>
+</section>
+<section rel="bibo:Chapter" resource="#measure-1" typeof="bibo:Chapter" id="measure-1" class="level3">
+<h4 id="h4_measure-1" role="heading" aria-level="3"><span class="secno">5.1.10 </span>Measure</h4>
+<p>A <code>Measure</code> is an observation of some measurable quality aspect of an <code>Artifact</code>.</p>
+<ul>
+<li><strong>Name:</strong> <code>Measure</code></li>
+<li><strong>URI: </strong> <code>http://open-services.net/ns/ems#Measure</code></li>
+<li><strong>Summary:</strong> Shape resource of a Measure</li>
+
+</ul>
+
+<b>Measure Properties</b>
+
+<table class="simple">
+<thead>
+<tr>
+  <th><em>Prefixed Name</em></th>
+  <th><em>Occurs</em></th>
+  <th><em>Read-only</em></th>
+  <th><em>Value-type</em></th>
+  <th><em>Range</em></th>
+  <th><em>Description</em></th>
+</tr>
+</thead>
+<tbody>
+
+<tr>
+  <td><code>oslc_promcode:metric</code></td>
+  <td>Zero-or-one</td>
+  <td>unspecified</td>
+  <td>Resource</td>
+  <td>N/A</td>
+  <td>metric is a relation between a Measure and a Metric. It defines type of size of Measure.</td>
+</tr>
+
+<tr>
+  <td><code>oslc_promcode:unitOfMeasure</code></td>
+  <td>Zero-or-one</td>
+  <td>unspecified</td>
+  <td>Resource</td>
+  <td>N/A</td>
+  <td>unitOfMeasure is a relation between a Measure and a UnitOfMeasure. It is unit of volume. If acquirer sums up same type of measures in report, the value should be converted according to the unit.</td>
+</tr>
+
+<tr>
+  <td><code>oslc_promcode:value</code></td>
+  <td>Exactly-one</td>
+  <td>unspecified</td>
+  <td>decimal</td>
+  <td>N/A</td>
+  <td>value is a property of a Measure. It is either the actual value of a Measurement or criteria value of a Target.</td>
+</tr>
+
+<tr>
+  <td><code>dcterms:title</code></td>
+  <td>Zero-or-one</td>
+  <td>unspecified</td>
+  <td>string</td>
+  <td>N/A</td>
+  <td>A name of this Measure.</td>
+</tr>
+
+</tbody></table>
+</section>
+<section rel="bibo:Chapter" resource="#risk-1" typeof="bibo:Chapter" id="risk-1" class="level3">
+<h4 id="h4_risk-1" role="heading" aria-level="3"><span class="secno">5.1.11 </span>Risk</h4>
+<p>A <code>Risk</code> is a potential problem that must be controlled before it occurs in order to meet the objectives of the <code>Project</code>. Failure to control the situation may result in negative consequences for the <code>Project</code>, such as a schedule delay.</p>
+<p>After a <code>Risk</code> actually occurs, it typically becomes an <code>Issue</code>.</p>
+<ul>
+<li><strong>Name:</strong> <code>Risk</code></li>
+<li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#Risk</code></li>
+<li><strong>Summary:</strong> Shape resource of a Risk which has ext:extendsShape relation to ManagedItem.</li>
+
+</ul>
+
+<b>Risk Properties</b>
+
+<table class="simple">
+<thead>
+<tr>
+  <th><em>Prefixed Name</em></th>
+  <th><em>Occurs</em></th>
+  <th><em>Read-only</em></th>
+  <th><em>Value-type</em></th>
+  <th><em>Range</em></th>
+  <th><em>Description</em></th>
+</tr>
+</thead>
+<tbody>
+
+<tr>
+  <td><code>oslc_promcode:stateOfRisk</code></td>
+  <td>exactly-one</td>
+  <td>unspecified</td>
+  <td>AnyResource</td>
+  <td>N/A</td>
+  <td>stateOfRisk is a relation between a Risk and a State. The State resources defines set of values which represent state of the Risk.</td>
+</tr>
+
+<tr>
+  <td><code>oslc_promcode:identifiedDate</code></td>
+  <td>Zero-or-one</td>
+  <td>unspecified</td>
+  <td>dateTime</td>
+  <td>N/A</td>
+  <td>identifiedDate is an optional property of a Risk. It is the identified date of the Risk</td>
+</tr>
+
+<tr>
+  <td><code>oslc_promcode:identifiedBy</code></td>
+  <td>Zero-or-many</td>
+  <td>unspecified</td>
+  <td>Resource</td>
+  <td>ManagedItem</td>
+  <td>identifiedBy is a relation between a Risk and ManagedItems. A Risk may be identified by one or more ManagedItems.</td>
+</tr>
+
+</tbody></table>
+</section>
+<section rel="bibo:Chapter" resource="#issue-1" typeof="bibo:Chapter" id="issue-1" class="level3">
+<h4 id="h4_issue-1" role="heading" aria-level="3"><span class="secno">5.1.12 </span>Issue</h4>
+<p>An <code>Issue</code> is a situation that must be resolved in order to meet the objectives of a project. Failure to resolve the situation may result in negative consequences for the project, such as a schedule delay.</p>
+<ul>
+<li><strong>Name:</strong> <code>Issue</code></li>
+<li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#Issue</code></li>
+<li><strong>Summary:</strong> Shape resource of an Issue which has ext:extendsShape relation to ManagedItem.</li>
+
+</ul>
+
+<b>Issue Properties</b>
+
+<table class="simple">
+<thead>
+<tr>
+  <th><em>Prefixed Name</em></th>
+  <th><em>Occurs</em></th>
+  <th><em>Read-only</em></th>
+  <th><em>Value-type</em></th>
+  <th><em>Range</em></th>
+  <th><em>Description</em></th>
+</tr>
+</thead>
+<tbody>
+
+<tr>
+  <td><code>oslc_promcode:stateOfIssue</code></td>
+  <td>Zero-or-one</td>
+  <td>unspecified</td>
+  <td>AnyResource</td>
+  <td>N/A</td>
+  <td>stateOfIssue is a relation between an Issue and a State. The State resources defines set of values which represent state of the Issue.</td>
+</tr>
+
+<tr>
+  <td><code>oslc_promcode:raisedDate</code></td>
+  <td>Zero-or-one</td>
+  <td>unspecified</td>
+  <td>dateTime</td>
+  <td>N/A</td>
+  <td>raisedDate is an optional property of an Issue. It is the raised date of the Issue.Its value is a date-time.</td>
+</tr>
+
+<tr>
+  <td><code>oslc_promcode:raisedBy</code></td>
+  <td>Zero-or-many</td>
+  <td>unspecified</td>
+  <td>Resource</td>
+  <td>ManagedItem</td>
+  <td>raisedBy is a relation between an Issue and ManagedItems. An Issue may be raised by one or more ManagedItems.</td>
+</tr>
+
+</tbody></table>
+</section>
+<section rel="bibo:Chapter" resource="#riskcollectioncontainer" typeof="bibo:Chapter" id="riskcollectioncontainer" class="level3">
+<h4 id="h4_riskcollectioncontainer" role="heading" aria-level="3"><span class="secno">5.1.13 </span>RiskCollectionContainer</h4>
+<p>A <code>RiskCollectionContainer</code> resource is a container for <code>RiskCollection</code> resources. A <code>RiskCollection</code> resource can be created by sending an <code>HTTP POST</code> request to a <code>RiskCollectionContainer</code> resource.</p>
+<ul>
+<li><strong>Name:</strong> <code>RiskCollectionContainer</code></li>
+<li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#RiskCollectionContainer</code></li>
+<li><strong>Summary:</strong> Shape resource of a RiskCollectionContainer.</li>
+
+</ul>
+
+<b>RiskCollectionContainer Properties</b>
+
+<table class="simple">
+<thead>
+<tr>
+  <th><em>Prefixed Name</em></th>
+  <th><em>Occurs</em></th>
+  <th><em>Read-only</em></th>
+  <th><em>Value-type</em></th>
+  <th><em>Range</em></th>
+  <th><em>Description</em></th>
+</tr>
+</thead>
+<tbody>
+
+<tr>
+  <td><code>ldp:contains</code></td>
+  <td>Zero-or-many</td>
+  <td>unspecified</td>
+  <td>AnyResource</td>
+  <td>RiskCollection</td>
+  <td>contains is a relation between a RiskCollectionContainer and a RiskCollection.</td>
+</tr>
+
+</tbody></table>
+</section>
+<section rel="bibo:Chapter" resource="#manageditemcollection-1" typeof="bibo:Chapter" id="manageditemcollection-1" class="level3">
+<h4 id="h4_manageditemcollection-1" role="heading" aria-level="3"><span class="secno">5.1.14 </span>ManagedItemCollection</h4>
+<p><code>ManagedItemCollection</code> is a super class which abstracts four kinds of collections of managed entities, that is, <code>Plan</code>, <code>Report</code>, <code>RiskCollection</code>, and <code>IssueCollection</code>. A <code>ManagedItemCollection</code> must belong to a <code>Project</code>.</p>
+<ul>
+<li><strong>Name:</strong> <code>ManagedItemCollection</code></li>
+<li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#ManagedItemCollection</code></li>
+<li><strong>Summary:</strong> Shape resource of a ManagedItemCollection.</li>
+
+</ul>
+
+<b>ManagedItemCollection Properties</b>
+
+<table class="simple">
+<thead>
+<tr>
+  <th><em>Prefixed Name</em></th>
+  <th><em>Occurs</em></th>
+  <th><em>Read-only</em></th>
+  <th><em>Value-type</em></th>
+  <th><em>Range</em></th>
+  <th><em>Description</em></th>
+</tr>
+</thead>
+<tbody>
+
+<tr>
+  <td><code>oslc_promcode:collects</code></td>
+  <td>Zero-or-many</td>
+  <td>unspecified</td>
+  <td>AnyResource</td>
+  <td>Issues</td>
+  <td>ManagedItems included in this ManagedItemCollection. A ManagedItemCollection collects any type of ManagedItems such as ScopeItems, WorkItems, Artifacts, Risks, or Issues.</td>
+</tr>
+
+<tr>
+  <td><code>oslc_promcode:belongsTo</code></td>
+  <td>Exactly-one</td>
+  <td>unspecified</td>
+  <td>AnyResource</td>
+  <td>Project</td>
+  <td>belongsTo is a relation between ManagedItemCollections and a Project. A project has several snapshots until completion. Sometimes a supplier or an acquirer operates several projects in parallel. The supplier or the acquirer identifies which snapshot should belong to a Project. </td>
+</tr>
+
+<tr>
+  <td><code>dcterms:date</code></td>
+  <td>Zero-or-one</td>
+  <td>unspecified</td>
+  <td>dateTime</td>
+  <td>N/A</td>
+  <td>A date on which this ManagedItemCollection collects ManagedItems.</td>
+</tr>
+
+<tr>
+  <td><code>dcterms:title</code></td>
+  <td>Zero-or-one</td>
+  <td>unspecified</td>
+  <td>string</td>
+  <td>N/A</td>
+  <td>A name of this ManagedItemCollection.</td>
+</tr>
+
+<tr>
+  <td><code>dcterms:identifier</code></td>
+  <td>Exactly-one</td>
+  <td>unspecified</td>
+  <td>string</td>
+  <td>N/A</td>
+  <td>An idetifier for a ManagedItemCollection.</td>
+</tr>
+
+</tbody></table>
+</section>
+<section rel="bibo:Chapter" resource="#riskcollection-1" typeof="bibo:Chapter" id="riskcollection-1" class="level3">
+<h4 id="h4_riskcollection-1" role="heading" aria-level="3"><span class="secno">5.1.15 </span>RiskCollection</h4>
+<p>A <code>RiskCollection</code> is a collection, or a snapshot, of <code>Risk</code>s.</p>
+<p>Only <code>Risk</code>s can be collected in a <code>RiskCollection</code>. It may collect all <code>Risk</code>s of the <code>Project</code> on a specific date, however, it also may collect <code>Risk</code>s of some category, such as status, priority, related <code>ScopeItem</code>, and so on.</p>
+<ul>
+<li><strong>Name:</strong> <code>RiskCollection</code></li>
+<li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#RiskCollection</code></li>
+<li><strong>Summary:</strong> Shape resource of an RiskCollection which has ext:extendsShape relation to ManagedItemCollection.</li>
+
+</ul>
+
+<b>RiskCollection Properties</b>
+
+<table class="simple">
+<thead>
+<tr>
+  <th><em>Prefixed Name</em></th>
+  <th><em>Occurs</em></th>
+  <th><em>Read-only</em></th>
+  <th><em>Value-type</em></th>
+  <th><em>Range</em></th>
+  <th><em>Description</em></th>
+</tr>
+</thead>
+<tbody>
+
+<tr>
+  <td><code>oslc_promcode:collects</code></td>
+  <td>Zero-or-many</td>
+  <td>unspecified</td>
+  <td>AnyResource</td>
+  <td>Risk</td>
+  <td>collects is a relation between RiskCollection and Risk. RiskCollection collects only Risks.</td>
+</tr>
+
+</tbody></table>
+</section>
+<section rel="bibo:Chapter" resource="#issuecollectioncontainer" typeof="bibo:Chapter" id="issuecollectioncontainer" class="level3">
+<h4 id="h4_issuecollectioncontainer" role="heading" aria-level="3"><span class="secno">5.1.16 </span>IssueCollectionContainer</h4>
+<p>An <code>IssueCollectionContainer</code> resource is a container for an <code>IssueCollection</code> resources. An <code>IssueCollection</code> resource can be created by sending an <code>HTTP POST</code> request to an <code>IssueCollectionContainer</code> resource.</p>
+<ul>
+<li><strong>Name:</strong> <code>IssueCollection</code></li>
+<li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#IssueCollection</code></li>
+<li><strong>Summary:</strong> Shape resource of an IssueCollection.</li>
+
+</ul>
+
+<b>IssueCollection Properties</b>
+
+<table class="simple">
+<thead>
+<tr>
+  <th><em>Prefixed Name</em></th>
+  <th><em>Occurs</em></th>
+  <th><em>Read-only</em></th>
+  <th><em>Value-type</em></th>
+  <th><em>Range</em></th>
+  <th><em>Description</em></th>
+</tr>
+</thead>
+<tbody>
+
+<tr>
+  <td><code>ldp:contains</code></td>
+  <td>Zero-or-many</td>
+  <td>unspecified</td>
+  <td>AnyResource</td>
+  <td>IssueCollection</td>
+  <td>contains is a relation between an IssueCollectionContainer and an IssueCollection.</td>
+</tr>
+
+</tbody></table>
+</section>
+<section rel="bibo:Chapter" resource="#issuecollection-1" typeof="bibo:Chapter" id="issuecollection-1" class="level3">
+<h4 id="h4_issuecollection-1" role="heading" aria-level="3"><span class="secno">5.1.17 </span>IssueCollection</h4>
+<p>An <code>IssueCollection</code> is a collection, or a snapshot, of issues.</p>
+<p>Only <code>Issue</code>s can be collected in an <code>IssueCollection</code>. It may collects all <code>Issue</code>s of the <code>Project</code> on a specific date, however, it also may collect <code>Issue</code>s of some category, such as status, priority, related <code>ScopeItem</code>, and so on.</p>
+<ul>
+<li><strong>Name:</strong> <code>IssueCollection</code></li>
+<li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#IssueCollection</code></li>
+<li><strong>Summary:</strong> Shape resource of an IssueCollection.</li>
+
+</ul>
+
+<b>IssueCollection Properties</b>
+
+<table class="simple">
+<thead>
+<tr>
+  <th><em>Prefixed Name</em></th>
+  <th><em>Occurs</em></th>
+  <th><em>Read-only</em></th>
+  <th><em>Value-type</em></th>
+  <th><em>Range</em></th>
+  <th><em>Description</em></th>
+</tr>
+</thead>
+<tbody>
+
+<tr>
+  <td><code>oslc_promcode:collects</code></td>
+  <td>Zero-or-many</td>
+  <td>unspecified</td>
+  <td>AnyResource</td>
+  <td>Issue</td>
+  <td>collects is a relation between IssueCollection and Issue. IssueCollection collects only Issues.</td>
+</tr>
+
+</tbody></table>
+</section>
+<section rel="bibo:Chapter" resource="#plancontainer" typeof="bibo:Chapter" id="plancontainer" class="level3">
+<h4 id="h4_plancontainer" role="heading" aria-level="3"><span class="secno">5.1.18 </span>PlanContainer</h4>
+<p>A <code>PlanContainer</code> resource is a container for <code>Plan</code> resources. A <code>Plan</code> resource can be created by sending an <code>HTTP POST</code> request to a <code>PlanContainer</code> resource.</p>
+<ul>
+<li><strong>Name:</strong> <code>PlanContainer</code></li>
+<li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#PlanContainer</code></li>
+<li><strong>Summary:</strong> Shape resource of a ManagedItemContainer.</li>
+
+</ul>
+
+<b>PlanContainer Properties</b>
+
+<table class="simple">
+<thead>
+<tr>
+  <th><em>Prefixed Name</em></th>
+  <th><em>Occurs</em></th>
+  <th><em>Read-only</em></th>
+  <th><em>Value-type</em></th>
+  <th><em>Range</em></th>
+  <th><em>Description</em></th>
+</tr>
+</thead>
+<tbody>
+
+<tr>
+  <td><code>ldp:contains</code></td>
+  <td>Zero-or-many</td>
+  <td>unspecified</td>
+  <td>AnyResource</td>
+  <td>Plan</td>
+  <td>contains is a relation between a PlanContainer and a Plan.</td>
+</tr>
+
+</tbody></table>
+</section>
+<section rel="bibo:Chapter" resource="#plan-1" typeof="bibo:Chapter" id="plan-1" class="level3">
+<h4 id="h4_plan-1" role="heading" aria-level="3"><span class="secno">5.1.19 </span>Plan</h4>
+<p>A <code>Plan</code> is a <code>ManagedItemCollection</code> which is typically a collection of planned <code>ScopeItems</code>, <code>WorkItems</code>, and <code>Artifacts</code> together with associated <code>Target</code>s and <code>Measure</code>s. However, a <code>Plan</code> may collect any type of <code>ManagedItems</code>.</p>
+<ul>
+<li><strong>Name:</strong> <code>Plan</code></li>
+<li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#Plan</code></li>
+<li><strong>Summary:</strong> Shape resource of a Plan which has ext:extendsShape relation to ManagedItemCollection</li>
+
+</ul>
+
+<b>Plan Properties</b>
+
+<table class="simple">
+<thead>
+<tr>
+  <th><em>Prefixed Name</em></th>
+  <th><em>Occurs</em></th>
+  <th><em>Read-only</em></th>
+  <th><em>Value-type</em></th>
+  <th><em>Range</em></th>
+  <th><em>Description</em></th>
+</tr>
+</thead>
+<tbody>
+
+</tbody></table>
+</section>
+<section rel="bibo:Chapter" resource="#reportcontainer" typeof="bibo:Chapter" id="reportcontainer" class="level3">
+<h4 id="h4_reportcontainer" role="heading" aria-level="3"><span class="secno">5.1.20 </span>ReportContainer</h4>
+<p>A <code>ReportContainer</code> resource is a container for <code>Report</code> resources. A <code>Report</code> resource can be created by sending an <code>HTTP POST</code> request to a <code>ReportContainer</code> resource.</p>
+<ul>
+<li><strong>Name:</strong> <code>ReportContainer</code></li>
+<li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#ReportContainer</code></li>
+<li><strong>Summary:</strong> Shape resource of a ReportContainer.</li>
+
+</ul>
+
+<b>ReportContainer Properties</b>
+
+<table class="simple">
+<thead>
+<tr>
+  <th><em>Prefixed Name</em></th>
+  <th><em>Occurs</em></th>
+  <th><em>Read-only</em></th>
+  <th><em>Value-type</em></th>
+  <th><em>Range</em></th>
+  <th><em>Description</em></th>
+</tr>
+</thead>
+<tbody>
+
+<tr>
+  <td><code>ldp:contains</code></td>
+  <td>Zero-or-many</td>
+  <td>unspecified</td>
+  <td>AnyResource</td>
+  <td>Report</td>
+  <td>contains is a relation between a ReportContainer and a Report.</td>
+</tr>
+
+</tbody></table>
+</section>
+<section rel="bibo:Chapter" resource="#report-1" typeof="bibo:Chapter" id="report-1" class="level3">
+<h4 id="h4_report-1" role="heading" aria-level="3"><span class="secno">5.1.21 </span>Report</h4>
+<p>A <code>Report</code> is a collection, or a snapshot, of managed entities which is submitted by a supplier for project monitoring.</p>
+<p>A <code>Report</code> is a <code>ManagedItemCollection</code> which is typically a collection of <code>ScopeItems</code>, <code>WorkItem</code>s, and <code>Artifact</code>s together with associated <code>Measurement</code>s and <code>Measure</code>s. However, a <code>Report</code> may collect any type of <code>ManagedItem</code>s. It represents the situation of the <code>Project</code> on a specific date.</p>
+<ul>
+<li><strong>Name:</strong> <code>Report</code></li>
+<li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#Report</code></li>
+<li><strong>Summary:</strong> Shape resource of a Report which has ext:extendsShape relation to ManagedItemCollection.</li>
+
+</ul>
+
+<b>Report Properties</b>
+
+<table class="simple">
+<thead>
+<tr>
+  <th><em>Prefixed Name</em></th>
+  <th><em>Occurs</em></th>
+  <th><em>Read-only</em></th>
+  <th><em>Value-type</em></th>
+  <th><em>Range</em></th>
+  <th><em>Description</em></th>
+</tr>
+</thead>
+<tbody>
+
+<tr>
+  <td><code>oslc_promcode:correspondsTo</code></td>
+  <td>Zero-or-one</td>
+  <td>unspecified</td>
+  <td>AnyResource</td>
+  <td>Plan</td>
+  <td>correspondsTo is a relation between a Report and a Plan. A Report has at most one correspondsTo relation to the corresponding Plan. If the Plan is changed, a Report is submitted to the new Plan</td>
+</tr>
+
+</tbody></table>
+</section>
+<section rel="bibo:Chapter" resource="#measurementcontainer" typeof="bibo:Chapter" id="measurementcontainer" class="level3">
+<h4 id="h4_measurementcontainer" role="heading" aria-level="3"><span class="secno">5.1.22 </span>MeasurementContainer</h4>
+<p>A <code>MeasurementContainer</code> resource is a container for <code>Measurement</code> resources. A <code>Measurement</code> resource can be created by sending an <code>HTTP POST</code> request to a <code>MeasurementContainer</code> resource.</p>
+<ul>
+<li><strong>Name:</strong> <code>MeasurementContainer</code></li>
+<li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#MeasurementContainer</code></li>
+<li><strong>Summary:</strong> Shape resource of a MeasurementContainer.</li>
+
+</ul>
+
+<b>MeasurementContainer Properties</b>
+
+<table class="simple">
+<thead>
+<tr>
+  <th><em>Prefixed Name</em></th>
+  <th><em>Occurs</em></th>
+  <th><em>Read-only</em></th>
+  <th><em>Value-type</em></th>
+  <th><em>Range</em></th>
+  <th><em>Description</em></th>
+</tr>
+</thead>
+<tbody>
+
+<tr>
+  <td><code>ldp:contains</code></td>
+  <td>Zero-or-many</td>
+  <td>unspecified</td>
+  <td>AnyResource</td>
+  <td>Measurement</td>
+  <td>contains is a relation between a MeasurementContainer and a Measurement.</td>
+</tr>
+
+</tbody></table>
+</section>
+<section rel="bibo:Chapter" resource="#measurement-1" typeof="bibo:Chapter" id="measurement-1" class="level3">
+<h4 id="h4_measurement-1" role="heading" aria-level="3"><span class="secno">5.1.23 </span>Measurement</h4>
+<p>A <code>Measurement</code> links between an <code>Artifact</code> and actual measures of it. It also represents the date on which the measures are measured.</p>
+<ul>
+<li><strong>Name:</strong> <code>Measurement</code></li>
+<li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#Measurement</code></li>
+<li><strong>Summary:</strong> Shape resource of a Measurement</li>
+
+</ul>
+
+<b>Measurement Properties</b>
+
+<table class="simple">
+<thead>
+<tr>
+  <th><em>Prefixed Name</em></th>
+  <th><em>Occurs</em></th>
+  <th><em>Read-only</em></th>
+  <th><em>Value-type</em></th>
+  <th><em>Range</em></th>
+  <th><em>Description</em></th>
+</tr>
+</thead>
+<tbody>
+
+<tr>
+  <td><code>oslc_promcode:observes</code></td>
+  <td>Zero-or-many</td>
+  <td>unspecified</td>
+  <td>Resource</td>
+  <td>Measure</td>
+  <td>observes is a relation bewteen a Measurement and a Measure.
+One Measurement observes zero or many Measures.</td>
+</tr>
+
+<tr>
+  <td><code>oslc_promcode:measures</code></td>
+  <td>Exactly-one</td>
+  <td>unspecified</td>
+  <td>Resource</td>
+  <td>Artifact</td>
+  <td>measures is a relation between measurements and artifacts. A measurement measures an artifact.</td>
+</tr>
+
+<tr>
+  <td><code>oslc_promcode:date</code></td>
+  <td>Exactly-one</td>
+  <td>unspecified</td>
+  <td>dataTime</td>
+  <td>N/A</td>
+  <td>date is either a property of Measurements or a property of ManagementItemCollection. It is the date on which the measurement was made when it is used in Measurements. It is the date on which the collection is held when it is used in ManagedItemCollection. </td>
 </tr>
 
 </tbody></table>
@@ -3118,9 +3118,9 @@ Scope of Use Cases
 </figure>
 
 <ol start="11" type="1">
-<li><p>Acquirer sends the planX URL and the <code>data.xml</code> to Excel Adapter through its Web UI.</p></li>
+<li><p>Acquirer sends the planX URL and the <code>data.xls</code> to Excel Adapter through its Web UI.</p></li>
 <li><p>Excel Adapter submits HTTP GET request to the PROMCODE Server and retrieves the planX resource and the associated projX resource. Excel Adapter then extracts the MangedItem Container.</p></li>
-<li><p>Excel Adapter parses the <code>data.xml</code> and converts to contens of ScopeItem, WorkItem, Artifact resources in RDF. Excel Adapter creates a content of Target resource as a subresource of the Artifact in RDF. Excel Adapter also creates a content of Measure resource as a subresource of the Target in RDF.</p></li>
+<li><p>Excel Adapter parses the <code>data.xls</code> and converts to contens of ScopeItem, WorkItem, Artifact resources in RDF. Excel Adapter creates a content of Target resource as a subresource of the Artifact in RDF. Excel Adapter also creates a content of Measure resource as a subresource of the Target in RDF.</p></li>
 <li><p>Excel Adapter submits HTTP POST request that includes the contents of the ScopeItem, WorkItem, Artifact resources, to the ManagedItem Container.</p></li>
 <li><p>PROMCODE Server creates new ScopeItem, WorkItem, Artifact resources, and returns the URLs to Excel Adapter.</p></li>
 </ol>
