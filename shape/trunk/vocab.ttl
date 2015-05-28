@@ -229,7 +229,7 @@ The set of all WorkItems in a Project form a work breakdown structure.""" .
 It is the actual end date of the work item or the project.
 Its value is a date-time.""" ;
 	rdfs:domain :Project ;
-	rdfs:domain :WorkItem ; .
+	rdfs:domain :WorkItem .
 
 :actualSize
 	a rdf:Property ;
@@ -246,7 +246,7 @@ Its value is a date-time.""" ;
 It is the actual start date of the work item or the project.
 Its value is a date-time.""" ;
 	rdfs:domain :Project ;
-	rdfs:domain :WorkItem ; .
+	rdfs:domain :WorkItem .
 
 :belongsTo
 	a rdf:Property ;

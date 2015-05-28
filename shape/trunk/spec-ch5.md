@@ -293,11 +293,3 @@ A `Measurement` links between an `Artifact` and actual measures of it. It also r
  data-include-replace='true' 
  data-include-format='html'></div> 
 
-## Vocabulary
-
-<div title='RDF Vocabulary for Template'
- data-include='./vocab.ttl'
- data-oninclude='vocabToSpec'
- data-include-sync='true'
- data-include-replace='true'
- data-include-format='html'></div>
