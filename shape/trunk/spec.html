@@ -171,7 +171,7 @@ aside.example div.example div.example-title {
   
     <h2 property="bibo:subtitle" id="subtitle">OASIS Working Draft</h2>
   
-  <h2 id="x27-may-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-05-27T07:53:45.000Z"><time class="dt-published" datetime="2015-05-27">27 May 2015</time></h2>
+  <h2 id="x28-may-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-05-28T02:33:07.000Z"><time class="dt-published" datetime="2015-05-28">28 May 2015</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -230,6 +230,7 @@ Abstract here
          https://www.oasis-open.org/standards.</em>
        </p>
        
+
        <p>
          This document was published by the  as a Working Draft.
          
@@ -261,7 +262,6 @@ Abstract here
   
   
 </div>
-
 
 
 <hr>
@@ -343,7 +343,6 @@ for above guidance.</p>
   
 
 <hr><section id="toc"><h2 id="h2_toc" role="heading" aria-level="1" class="introductory">Table of Contents</h2><ul id="respecContents" role="directory" class="toc"><li class="tocline"><a class="tocxref" href="#introduction"><span class="secno">1. </span>Introduction</a><ul class="toc"><li class="tocline"><a class="tocxref" href="#background-and-motivation"><span class="secno">1.1 </span>Background and Motivation</a></li><li class="tocline"><a class="tocxref" href="#problem-and-solution-framework"><span class="secno">1.2 </span>Problem and Solution Framework</a></li><li class="tocline"><a class="tocxref" href="#terminology"><span class="secno">1.3 </span>Terminology</a></li><li class="tocline"><a class="tocxref" href="#normative-references"><span class="secno">1.4 </span>Normative References</a></li><li class="tocline"><a class="tocxref" href="#non-normative-references"><span class="secno">1.5 </span>Non-Normative References</a></li></ul></li><li class="tocline"><a class="tocxref" href="#promcode-architecture"><span class="secno">2. </span>PROMCODE Architecture</a></li><li class="tocline"><a class="tocxref" href="#promcode-domain-model-specification"><span class="secno">3. </span>PROMCODE Domain Model Specification</a><ul class="toc"><li class="tocline"><a class="tocxref" href="#domain-model"><span class="secno">3.1 </span>Domain Model</a><ul class="toc"></ul></li><li class="tocline"><a class="tocxref" href="#samples-of-project-models"><span class="secno">3.2 </span>Samples of Project Models</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a class="tocxref" href="#promcode-service-specification"><span class="secno">4. </span>PROMCODE Service Specification</a><ul class="toc"><li class="tocline"><a class="tocxref" href="#compliance"><span class="secno">4.1 </span>Compliance</a></li><li class="tocline"><a class="tocxref" href="#specification-versioning"><span class="secno">4.2 </span>Specification Versioning</a></li><li class="tocline"><a class="tocxref" href="#namespaces"><span class="secno">4.3 </span>Namespaces</a></li><li class="tocline"><a class="tocxref" href="#promcode-ldp-containers"><span class="secno">4.4 </span>PROMCODE LDP Containers</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a class="tocxref" href="#promcode-resource-definitions"><span class="secno">5. </span>PROMCODE Resource Definitions</a><ul class="toc"><li class="tocline"><a class="tocxref" href="#resource-shape"><span class="secno">5.1 </span>Resource Shape</a><ul class="toc"></ul></li><li class="tocline"><a class="tocxref" href="#vocabulary"><span class="secno">5.2 </span>Vocabulary</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a class="tocxref" href="#use-cases-and-scenarios"><span class="secno">6. </span>Use Cases and Scenarios</a><ul class="toc"><li class="tocline"><a class="tocxref" href="#use-cases"><span class="secno">6.1 </span>Use Cases</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a class="tocxref" href="#systems-and-data-flow-for-scenarios"><span class="secno">7. </span>Systems and Data Flow for Scenarios</a><ul class="toc"><li class="tocline"><a class="tocxref" href="#roles-and-tools"><span class="secno">7.1 </span>Roles and Tools</a></li><li class="tocline"><a class="tocxref" href="#assumption-pre-condition"><span class="secno">7.2 </span>Assumption (Pre-condition)</a></li><li class="tocline"><a class="tocxref" href="#scenarios"><span class="secno">7.3 </span>Scenarios</a><ul class="toc"></ul></li></ul></li></ul></section>
-
 <section rel="bibo:Chapter" resource="#introduction" typeof="bibo:Chapter" id="introduction" class="level1">
 <!--OddPage--><h2 id="h2_introduction" role="heading" aria-level="1"><span class="secno">1. </span>Introduction</h2>
 <section rel="bibo:Chapter" resource="#background-and-motivation" typeof="bibo:Chapter" id="background-and-motivation" class="level2">
@@ -359,8 +358,6 @@ for above guidance.</p>
 Collaborative Software Development
 </span></figcaption>
 </figure>
-
-
 </section>
 <section rel="bibo:Chapter" resource="#terminology" typeof="bibo:Chapter" id="terminology" class="level2">
 <h3 id="h3_terminology" role="heading" aria-level="2"><span class="secno">1.3 </span>Terminology</h3>
@@ -384,7 +381,6 @@ Collaborative Software Development
 Solution Framework
 </span></figcaption>
 </figure>
-
 </section>
 <section rel="bibo:Chapter" resource="#promcode-domain-model-specification" typeof="bibo:Chapter" id="promcode-domain-model-specification" class="level1">
 <!--OddPage--><h2 id="h2_promcode-domain-model-specification" role="heading" aria-level="1"><span class="secno">3. </span>PROMCODE Domain Model Specification</h2>
@@ -399,7 +395,6 @@ PROMCODE Domain Model
 PROMCODE Domain Model
 </span></figcaption>
 </figure>
-
 <p>In this figure, if no multiplicity is shown on an association end, it implies a multiplicity of zero to unlimited (0 .. *). The multiplicity of an attribute is also omitted for simplification. While its default is a multiplicity of zero to one (0 .. 1), there are exceptional cases where the multiplicity is exactly 1 in which it will be explicitly described as such in the following part of this section. Each of the following subsections describes each class in the domain model.</p>
 <section rel="bibo:Chapter" resource="#scopeitem" typeof="bibo:Chapter" id="scopeitem" class="level3">
 <h4 id="h4_scopeitem" role="heading" aria-level="3"><span class="secno">3.1.1 </span>ScopeItem</h4>
@@ -804,133 +799,198 @@ PROMCODE Domain Model
 <caption>
 Table 1 Example of Progress Management Table
 </caption>
-<tbody><tr><th rowspan="2">
+<tbody><tr>
+<th rowspan="2">
 Function
-</th><th rowspan="2" colspan="2">
+</th>
+<th rowspan="2" colspan="2">
 Sub Function
-</th><th colspan="2">
+</th>
+<th colspan="2">
 Analysis
-</th><th colspan="2">
+</th>
+<th colspan="2">
 Design
-</th><th colspan="2">
+</th>
+<th colspan="2">
 Coding
-</th></tr>
-<tr><th>
+</th>
+</tr>
+<tr>
+<th>
 Start
-</th><th>
+</th>
+<th>
 End
-</th><th>
+</th>
+<th>
 Start
-</th><th>
+</th>
+<th>
 End
-</th><th>
+</th>
+<th>
 Start
-</th><th>
+</th>
+<th>
 End
-</th></tr>
-<tr><td rowspan="4">
+</th>
+</tr>
+<tr>
+<td rowspan="4">
 A
-</td><td rowspan="2">
+</td>
+<td rowspan="2">
 A1
-</td><td>
+</td>
+<td>
 Planned
-</td><td>
+</td>
+<td>
 6/4
-</td><td>
+</td>
+<td>
 6/11
-</td><td>
+</td>
+<td>
 6/12
-</td><td>
+</td>
+<td>
 6/19
-</td><td>
+</td>
+<td>
 6/20
-</td><td>
+</td>
+<td>
 6/27
-</td></tr>
-<tr><td>
+</td>
+</tr>
+<tr>
+<td>
 Actual
-</td><td>
+</td>
+<td>
 6/4
-</td><td>
+</td>
+<td>
 6/10
-</td><td>
+</td>
+<td>
 6/11
-</td><td>
+</td>
+<td>
 6/19
-</td><td>
+</td>
+<td>
 6/20
-</td><td>
+</td>
+<td>
 6/26
-</td></tr>
-<tr><td rowspan="2">
+</td>
+</tr>
+<tr>
+<td rowspan="2">
 A2
-</td><td>
+</td>
+<td>
 Planned
-</td><td>
+</td>
+<td>
 6/4
-</td><td>
+</td>
+<td>
 6/11
-</td><td>
+</td>
+<td>
 6/12
-</td><td>
+</td>
+<td>
 6/19
-</td><td>
+</td>
+<td>
 6/20
-</td><td>
+</td>
+<td>
 6/25
-</td></tr>
-<tr><td>
+</td>
+</tr>
+<tr>
+<td>
 Actual
-</td><td>
+</td>
+<td>
 6/4
-</td><td>
+</td>
+<td>
 6/12
-</td><td>
+</td>
+<td>
 6/13
-</td><td>
+</td>
+<td>
 6/20
-</td><td>
+</td>
+<td>
 6/21
-</td><td>
+</td>
+<td>
 6/26
-</td></tr>
-<tr><td rowspan="2">
+</td>
+</tr>
+<tr>
+<td rowspan="2">
 B
-</td><td rowspan="2">
+</td>
+<td rowspan="2">
 B1
-</td><td>
+</td>
+<td>
 Planned
-</td><td>
+</td>
+<td>
 6/4
-</td><td>
+</td>
+<td>
 6/11
-</td><td>
+</td>
+<td>
 6/12
-</td><td>
+</td>
+<td>
 6/19
-</td><td>
+</td>
+<td>
 6/20
-</td><td>
+</td>
+<td>
 6/27
-</td></tr>
-<tr><td>
+</td>
+</tr>
+<tr>
+<td>
 Actual
-</td><td>
+</td>
+<td>
 6/4
-</td><td>
+</td>
+<td>
 6/12
-</td><td>
+</td>
+<td>
 6/13
-</td><td>
+</td>
+<td>
 6/20
-</td><td>
+</td>
+<td>
 6/21
-</td><td>
+</td>
+<td>
 6/28
-</td></tr>
+</td>
+</tr>
 </tbody></table>
 </center>
-
 <p><a class="fig-ref" href="#fig-example-project-model">Fig. <span class="figno">4</span> <span class="fig-title">
 Example of Project Model for Progress Management
 </span></a> illustrates the corresponding project model. Function and Sub Function are subclasses of ScopeItem, and the Analysis, Design, and Coding activities are subclasses of WorkItem. A Function is decomposed into a collection of SubFunctions which have three kinds of required WorkItems for implementation. This structure indicates that all project management data in Table 1 can be represented as instances of the PROMCODE Domain Model classes of ScopeItem and WorkItem.</p>
@@ -940,9 +1000,6 @@ Example of Project Model for Progress Management
 Example of Project Model for Progress Management
 </span></figcaption>
 </figure>
-
-
-
 </section>
 <section rel="bibo:Chapter" resource="#applying-quality-management" typeof="bibo:Chapter" id="applying-quality-management" class="level3">
 <h4 id="h4_applying-quality-management" role="heading" aria-level="3"><span class="secno">3.2.2 </span>Applying Quality Management</h4>
@@ -952,98 +1009,143 @@ Example of Project Model for Progress Management
 <caption>
 Table 2 Example of Quality Management Table
 </caption>
-<tbody><tr><th rowspan="2">
+<tbody><tr>
+<th rowspan="2">
 Requirement
-</th><th rowspan="2">
+</th>
+<th rowspan="2">
 Module
-</th><th colspan="2">
+</th>
+<th colspan="2">
 Line of Code
-</th><th colspan="2">
+</th>
+<th colspan="2">
 #Test Case
-</th><th colspan="2">
+</th>
+<th colspan="2">
 #Defect
-</th></tr>
-<tr><th>
+</th>
+</tr>
+<tr>
+<th>
 Planned
-</th><th>
+</th>
+<th>
 Actual
-</th><th>
+</th>
+<th>
 Planned
-</th><th>
+</th>
+<th>
 Actual
-</th><th>
+</th>
+<th>
 Planned
-</th><th>
+</th>
+<th>
 Actual
-</th></tr>
-<tr><td rowspan="2">
+</th>
+</tr>
+<tr>
+<td rowspan="2">
 R1
-</td><td>
+</td>
+<td>
 M1-1
-</td><td>
+</td>
+<td>
 2,000
-</td><td>
+</td>
+<td>
 2,130
-</td><td>
+</td>
+<td>
 60
-</td><td>
+</td>
+<td>
 62
-</td><td>
+</td>
+<td>
 5
-</td><td>
+</td>
+<td>
 5
-</td></tr>
-<tr><td>
+</td>
+</tr>
+<tr>
+<td>
 M1-2
-</td><td>
+</td>
+<td>
 1,500
-</td><td>
+</td>
+<td>
 1,450
-</td><td>
+</td>
+<td>
 45
-</td><td>
+</td>
+<td>
 43
-</td><td>
+</td>
+<td>
 3
-</td><td>
+</td>
+<td>
 2
-</td></tr>
-<tr><td rowspan="2">
+</td>
+</tr>
+<tr>
+<td rowspan="2">
 R2
-</td><td>
+</td>
+<td>
 M2-1
-</td><td>
+</td>
+<td>
 2,000
-</td><td>
+</td>
+<td>
 1,980
-</td><td>
+</td>
+<td>
 60
-</td><td>
+</td>
+<td>
 65
-</td><td>
+</td>
+<td>
 5
-</td><td>
+</td>
+<td>
 4
-</td></tr>
-<tr><td>
+</td>
+</tr>
+<tr>
+<td>
 M2-2
-</td><td>
+</td>
+<td>
 1,000
-</td><td>
+</td>
+<td>
 950
-</td><td>
+</td>
+<td>
 30
-</td><td>
+</td>
+<td>
 35
-</td><td>
+</td>
+<td>
 2
-</td><td>
+</td>
+<td>
 2
-</td></tr>
+</td>
+</tr>
 </tbody></table>
 </center>
-
-
 <p><a class="fig-ref" href="#fig-example-project-model-quality">Fig. <span class="figno">5</span> <span class="fig-title">
 Example of Project Model for Quality Management
 </span></a> illustrates the corresponding project model. Requirement is a subclass of ScopeItem and Module is a subclass of Artifact. A Requirement is used to group Modules that implement it. The structure indicates that all project management data in Table 2 can be represented as instances of PROMCODE Domain Model classes of ScopeItem, Artifact, and Measure.</p>
@@ -1053,7 +1155,6 @@ Example of Project Model for Quality Management
 Example of Project Model for Quality Management
 </span></figcaption>
 </figure>
-
 </section>
 </section>
 </section>
@@ -1065,7 +1166,12 @@ Example of Project Model for Quality Management
 <h3 id="h3_compliance" role="heading" aria-level="2"><span class="secno">4.1 </span>Compliance</h3>
 <p>This specification is based on OSLC Core Specification Version 3.0. PROMCODE consumers and service providers <em title="MUST" class="rfc2119">MUST</em> be compliant with both the core specification and this PROMCODE specification, and <em title="SHOULD" class="rfc2119">SHOULD</em> follow all the guidelines and recommendations in both these specifications. The following table summarizes the requirements from OSLC Core Specification as well as some additional ones specific to PROMCODE. Note that this specification further restricts some of the requirements for OSLC Core Specification. See further sections in this specification or the OSLC Core Specification to get further details on each of these requirements.</p>
 <table>
-<colgroup><col style="width: 15%"><col style="width: 12%"><col style="width: 71%"></colgroup><tbody>
+<colgroup>
+<col style="width: 15%">
+<col style="width: 12%">
+<col style="width: 71%">
+</colgroup>
+<tbody>
 <tr class="odd">
 <td style="text-align: left;"><a href="#sorted_table"><strong>Requirement</strong></a></td>
 <td style="text-align: left;"><a href="#sorted_table"><strong>Level</strong></a></td>
@@ -1151,7 +1257,6 @@ Example of Project Model for Quality Management
 <code>PROMCODE LDP Containers</code>
 </span></figcaption>
 </figure>
-
 <p>Black boxes are PROMCODE resources and orange boxes are PROMCODE LDP containers.</p>
 <p>All PROMCODE LDP containers <strong><em title="MUST" class="rfc2119">MUST</em></strong> be a <a href="http://www.w3.org/TR/ldp/#ldpbc">LDP Basic Container</a>.</p>
 <section rel="bibo:Chapter" resource="#project-container-resource" typeof="bibo:Chapter" id="project-container-resource" class="level3">
@@ -2862,45 +2967,53 @@ Its value is a date-time.</p>
 Scope of Use Cases
 </span></figcaption>
 </figure>
-
 <p>In the project execution phase, there are 4 use cases such as project start, status reporting, status aggregation and project closing.</p>
 </section>
 <section rel="bibo:Chapter" resource="#project-execution-and-control" typeof="bibo:Chapter" id="project-execution-and-control" class="level3">
 <h4 id="h4_project-execution-and-control" role="heading" aria-level="3"><span class="secno">6.1.2 </span>Project Execution and Control</h4>
 <p>The PROMCODE specification is applicable for project execution and control process. Before starting a project, project plan and target goal is defined and agreed by stakeholders. After starting the project, the tasks assigned to each project members are executed and monitored by their project managers. The project information is summarized according to predefined project measures. Usually, the acquirer’s project manager collects all suppliers’ report and reviews it periodically. If a problem is found, the acquirer’s project manager plans to fix it. Sometimes, new project goal is introduced during project execution, and initial project plan including project scope, work items and artifacts has to be modified. At the end of the project, all target measurers are achieved and the project is closed.</p>
 <p>In this section, there are 7 scenarios such as project start, status reporting, schedule problem, quality problems, plan change, issue management and risk management. Each scenario explains how to apply PROMCODE format data to exchange between an acquirer and a supplier.</p>
+<p>We use the following terms to describe use case scenarios.</p>
+<ul>
+<li>Acquirer: A person in an acquirer organization.</li>
+<li>Supplier: A person in a supplier organization.</li>
+<li>PROMCODE server: The server which can generate PROMCODE resources, preserve them and publish the resource URLs.</li>
+<li>Management tool: The tool which can exchange project information through PROMCODE server.</li>
+</ul>
 </section>
 <section rel="bibo:Chapter" resource="#project-start" typeof="bibo:Chapter" id="project-start" class="level3">
 <h4 id="h4_project-start" role="heading" aria-level="3"><span class="secno">6.1.3 </span>Project start</h4>
 <p>Project start scenario is considered as preparation for consecutive scenarios. Systems and data flow is described in <a href="#project-start-1">Project start</a></p>
 <p><strong>Preconditions</strong></p>
-<p>An acquire collects project information from suppliers and summarize them in their management form. On the other hand, a supplier uses different type of forms to collect project information from team members. To convert project information from their forms to PROMCODE data format, converting rules named as ‘Mapping rules’ is necessary. The rules specify which data in management form is corresponding to PROMOCDE resources. Some tools generates PROMCODE resources from the ‘Mapping rules’ and the management forms. A PROMCODE consumer retrieves PROMCODE resources from the PROMCODE provider with query function.</p>
-<p>Just before starting a project, an acquirer and a supplier must agree about project overview and plan. The overview includes project duration, unit size of scopes. The plan includes project scopes, target quality of artifact, and supporting working items.</p>
+<p>An acquire collects project information from suppliers and summarize them in their management tool 'A'. On the other hand, a supplier uses different type of management tool 'S' to collect project information from team members. Each tool can convert project information to PROMCODE data format. These tools also submit or retrieve PROMCODE resources from PROMCODE server.</p>
+<p>Just before starting a project, an acquirer and a supplier must agree about project overview, plan and additional rules. The overview includes project duration, unit size of scopes. The plan includes project scopes, supporting work items, artifacts and target quality of the artifacts. The additional rules include status variation for issue and risk.</p>
 <p><strong>Scenario</strong></p>
 <ol type="1">
-<li><p>An acquirer registers “Project ID”, “Project plan” and “Mapping Rules” to the PROMCODE Consumer.</p></li>
-<li><p>The acquirer generates a data in the PROMCODE model with the PROMCODE Consumer and stores it to a DB.</p></li>
-<li><p>A supplier registers the “Project ID”, “Project Plan”, and “Mapping Rules” to the PROMCODE Provider.</p></li>
+<li><p>An acquirer fills project information in the management tool 'A' and submits it to the PROMCODE server.</p></li>
+<li><p>The service generates PROMCODE data and publishes a URL. The acquirer notifies the URL to the supplier.</p></li>
+<li><p>A supplier set the URL to their management tool 'S'.</p></li>
+<li><p>The management tool 'S' retrieves the project information through PROMCODE server.</p></li>
 </ol>
 </section>
 <section rel="bibo:Chapter" resource="#status-reporting" typeof="bibo:Chapter" id="status-reporting" class="level3">
 <h4 id="h4_status-reporting" role="heading" aria-level="3"><span class="secno">6.1.4 </span>Status reporting</h4>
-<p>Status reporting scenario is periodical process during project execution. Systems and data flow is described in <a href="#status-reporting-1">Status reporting</a></p>
+<p>Status reporting scenario is periodical process during project execution. Systems and data flow is described in <a href="#status-reporting-1">Status reporting</a>.</p>
 <p><strong>Preconditions</strong></p>
-<p>The suppliers agreed to push the “Report” to the PROMCODE Provider on the Web until the specified date and time. The schema of the report is agreed between the acquirer and suppliers.</p>
+<p>The suppliers agreed to report to the acquirer until the specified date and time. The PROMCODE service intermediates reporting information from the supplier to the acquirer. The supplier and acquirer use their own management tool.</p>
 <p><strong>Scenario</strong></p>
 <ol type="1">
-<li><p>A supplier registers its “Report” data to the PM tool S1. The “Report” resouces includes set of their assigned “ScopeItem” resources. The “WorkItem” resources, “Artifact” resources with “Measurement” and “Measures” resources are also included in the report.</p></li>
-<li><p>The supplier converts the “Report” from the PM tool S1 to the PROMCODE resources.</p></li>
-<li><p>The supplier pushes the “Report” in the PROMCODE schema to the PROMCODE Provider on the Web.</p></li>
-<li><p>The Acquirer, a PROMCODE Consumer, pulls the collection of “Reports” from the PROMCODE Providers.</p></li>
-<li><p>The Acquirer converts the collection of the “Reports” in the PROMCODE resources to the PM tool A.</p></li>
-<li><p>The Acquirer reviews the “Report” on the PM tool A.</p></li>
+<li><p>A supplier fills its progress in the management tool 'S' as their periodical report.</p></li>
+<li><p>The tool generates "Report" resources from the progress information.</p></li>
+<li><p>The tool pushes the “Report" resource to the PROMCODE server.</p></li>
+<li><p>The PROMCODE server accepts the "Report" resource and publishes its URL.</p></li>
+<li><p>The supplier notifies the URL to the acquirer.</p></li>
+<li><p>The acquirer sets the URL to their management tool 'A'.</p></li>
+<li><p>The management tool 'A' retrieves the report from PROMCODE server.</p></li>
 </ol>
 </section>
 <section rel="bibo:Chapter" resource="#review-and-actions-for-schedule-problems" typeof="bibo:Chapter" id="review-and-actions-for-schedule-problems" class="level3">
 <h4 id="h4_review-and-actions-for-schedule-problems" role="heading" aria-level="3"><span class="secno">6.1.5 </span>Review and actions for schedule problems</h4>
-<p>Review and actions for schedule problems scenario is one of the typical event driven process during project execution. Systems and data flow is described in <a href="#review-and-actions-for-schedule-problems-1">Review and actions for schedule problems</a></p>
+<p>Review and actions for schedule problems scenario is one of the typical event driven process during project execution. Systems and data flow is described in <a href="#review-and-actions-for-schedule-problems-1">Review and actions for schedule problems</a>.</p>
 <p><strong>Preconditions</strong></p>
 <p>Status reporting is periodically executed from suppliers to the acquirer.</p>
 <p><strong>Scenario</strong></p>
@@ -2910,18 +3023,18 @@ Scope of Use Cases
 <li><p>Condition 1: No progress from the previous report</p></li>
 <li><p>Condition 2: Risk of not meeting a schedule emerges with the current pace of progress.(May use past data on productivity to project risk.)</p></li>
 </ul></li>
-<li><p>PM-A interacts with PM-S on further update.</p>
+<li><p>The acquirer interacts with each supplier on further update.</p>
 <ul>
 <li><p>Reasons for delay</p></li>
-<li><p>Outlook of meeting a schedule.</p></li>
+<li><p>Outlook of meeting a schedule</p></li>
 </ul></li>
-<li><p>Based on the interaction, PM-A takes one of the following actions.</p>
+<li><p>Based on the interaction, the acquirer takes one of the following actions.</p>
 <ol type="1">
 <li><p>No formal action, but with notice on the situation to monitor.</p></li>
 <li><p>Raise an issue on the situation and create actions.</p></li>
 <li><p>Escalate to stakeholders for possible plan change.</p></li>
 </ol></li>
-<li><p>If it is necessary, plan will be changed [See details in “Plan Change” scenario]</p></li>
+<li><p>If it is necessary, plan will be changed. See details in <a class="fig-ref" href="#plan-change">Plan Change</a> scenario.</p></li>
 </ol>
 </section>
 <section rel="bibo:Chapter" resource="#review-and-actions-for-quality-problems" typeof="bibo:Chapter" id="review-and-actions-for-quality-problems" class="level3">
@@ -2931,64 +3044,64 @@ Scope of Use Cases
 <p>Status reporting is periodically executed from suppliers to the acquirer.</p>
 <p><strong>Scenario</strong></p>
 <ol type="1">
-<li><p>PM-A compares previous report and current report and highlights the difference.</p></li>
+<li><p>The acquirer compares previous report and current report and highlights the difference.</p></li>
 <li><p>Reviews the difference and raises a concern if the progress is not sufficient and there is a risk of not meeting quality goal.</p></li>
-<li><p>PM-A interacts with PM-S on further update.</p>
+<li><p>The acquirer interacts with the supplier on further update.</p>
 <ol type="1">
 <li><p>Reasons of the current problem</p></li>
 <li><p>Outlook of meeting a goal</p></li>
 <li><p>Assess the impact to the overall project.</p></li>
 </ol></li>
-<li><p>Based on the interaction, PM-A takes one of the following actions.</p>
+<li><p>Based on the interaction, the acquirer takes one of the following actions.</p>
 <ol type="1">
 <li><p>Raise an issue on the situation and create actions</p></li>
 <li><p>Escalate to stakeholders for possible plan change.</p></li>
 </ol></li>
-<li><p>If it is necessary, actions will be taken place [see details in “Plan Change” scenario]</p></li>
+<li><p>If it is necessary, actions will be taken place. See details in <a class="fig-ref" href="#plan-change">Plan Change</a> scenario.</p></li>
 </ol>
 </section>
 <section rel="bibo:Chapter" resource="#plan-change" typeof="bibo:Chapter" id="plan-change" class="level3">
 <h4 id="h4_plan-change" role="heading" aria-level="3"><span class="secno">6.1.7 </span>Plan change</h4>
-<p>Plan change scenario may occur if previous plan seems to be not achievable. Systems and data flow is described in <a href="#plan-change-1">Plan change</a></p>
+<p>Plan change scenario may occur if previous plan seems not to be achievable. Systems and data flow is described in <a href="#plan-change-1">Plan change</a></p>
 <p><strong>Preconditions</strong></p>
 <p>All stakeholders of the project agree to change project goal for some reason. Typical reason is schedule delay, quality concern, or change of requirements.</p>
 <p><strong>Scenario</strong></p>
 <ol type="1">
-<li><p>The Acquirer determines to change the ScopeItem</p></li>
-<li><p>The Acquirer notifies the changes of ScopeItem and associated new plan to appropriate Suppliers.</p></li>
-<li><p>The Supplier reviews the new ScopeItem and associated new plan, and notifies its agreement to the Acquirer.</p></li>
-<li><p>The Acquirer and Supplier get agreed.</p></li>
-<li><p>The Acquirer set the new plan to the “plan”.</p></li>
-<li><p>The Acquirer and Supplier review the ScopeItem revised, and associated WorkItem if necessary</p></li>
+<li><p>The acquirer determines to change current plan.</p></li>
+<li><p>The acquirer notifies the changes of the plan to appropriate suppliers.</p></li>
+<li><p>Each supplier reviews the new plan. The acquirer gets comment for it, and updates it if necessary.</p></li>
+<li><p>The acquirer and all the suppliers get agreed.</p></li>
+<li><p>The acquirer sets the new plan to the PROMCODE Service.</p></li>
+<li><p>Each supplier gets the new plan from the PROMCODE Service.</p></li>
 </ol>
 </section>
 <section rel="bibo:Chapter" resource="#risk-management" typeof="bibo:Chapter" id="risk-management" class="level3">
 <h4 id="h4_risk-management" role="heading" aria-level="3"><span class="secno">6.1.8 </span>Risk management</h4>
 <p>Risk management scenario is periodical process during project execution. Systems and data flow is described in <a href="#risk-management-1">Risk management</a></p>
 <p><strong>Preconditions</strong></p>
-<p>Some risks are identified and monitored related to scopes, work items or artifacts in the project. The acquirer creates an instance of “RiskCollection” to manage all the identified risks.</p>
+<p>Some risks are identified and monitored related to scopes, work items or artifacts in the project. The acquirer creates a collection of risks to manage all the identified risks.</p>
 <p><strong>Scenario</strong></p>
 <ol type="1">
-<li><p>An acquirer evaluates potential risks, such as cost overrun, schedule delay, shortage of skills via the project.</p></li>
+<li><p>The acquirer evaluates potential risks, such as cost overrun, schedule delay or shortage of skills via the project.</p></li>
 <li><p>The acquirer asks a supplier to register qualitative and quantitative aspect of risks in the project.</p></li>
-<li><p>The Supplier registers a “Risk(s)” to the PROMCODE Provider.</p></li>
-<li><p>The PROMCODE provider notifies the registration of the “Risk(s)” to the Acquirer.</p></li>
-<li><p>The Acquirer, a PROMCODE Consumer, pulls the published “Risk(s)” from the PROMCODE Provider.</p></li>
-<li><p>The Acquirer reviews the “Risks” and decides which risks should be monitored, dealt as issues or closed.</p></li>
+<li><p>The supplier registers risk to the PROMCODE server.</p></li>
+<li><p>The supplier notifies the registration of the risks to the acquirer.</p></li>
+<li><p>The acquirer pulls the published risks from the PROMCODE server.</p></li>
+<li><p>The Acquirer reviews the risks and decides which risks should be monitored, dealt as issues or closed.</p></li>
 </ol>
 </section>
 <section rel="bibo:Chapter" resource="#issue-management" typeof="bibo:Chapter" id="issue-management" class="level3">
 <h4 id="h4_issue-management" role="heading" aria-level="3"><span class="secno">6.1.9 </span>Issue management</h4>
 <p>Issue management scenario is periodical process during project execution. Systems and data flow is described in <a href="#issue-management-1">Issue management</a></p>
 <p><strong>Preconditions</strong></p>
-<p>Some issues are raised by scope, work items or artifacts in the project. The acquirer creates an instance of “IssueCollection” to manage all the raised issues.</p>
+<p>Some issues are raised by scope, work items or artifacts in the project. The acquirer creates a collection of issues to manage all the raised issues.</p>
 <p><strong>Scenario</strong></p>
 <ol type="1">
-<li><p>A Supplier registers an “Issue(s)” to the PROMCODE Provider.</p></li>
-<li><p>The PROMCODE provider notifies the registration of the “Issue(s)” to the Acquirer.</p></li>
-<li><p>The Acquirer, a PROMCODE Consumer, pulls the published “Issue(s)” from the PROMCODE Provider.</p></li>
-<li><p>The Acquirer reviews the “Issues” and decides plan change to fix them.</p></li>
-<li><p>The Acquirer close issues if the issue is no need to take actions.</p></li>
+<li><p>The supplier registers issues to the PROMCODE server.</p></li>
+<li><p>The supplier notifies the registration of the issues to the acquirer.</p></li>
+<li><p>The acquirer pulls the published issues from the PROMCODE server.</p></li>
+<li><p>The acquirer reviews the issues and decides plan change to fix them.</p></li>
+<li><p>The acquirer close issues if the issue is no need to take actions.</p></li>
 </ol>
 </section>
 <section rel="bibo:Chapter" resource="#project-closing" typeof="bibo:Chapter" id="project-closing" class="level3">
@@ -2998,9 +3111,9 @@ Scope of Use Cases
 <p>All the target of artifact has been achieved. All the risks and issues are resolved.</p>
 <p><strong>Scenario</strong></p>
 <ol type="1">
-<li><p>A supplier registers “actual end date” and “actual size of scope” of the project to the PROMCODE Provider.</p></li>
-<li><p>The PROMCODE provider notifies the registration of the data to an Acquirer.</p></li>
-<li><p>The acquirer, a PROMCODE Consumer, pulls the published actual data from PROMCODE Provider.</p></li>
+<li><p>A supplier registers actual end date and actual size of scope of the project to the PROMCODE server.</p></li>
+<li><p>The supplier notifies the registration of the data to the acquirer.</p></li>
+<li><p>The acquirer pulls the published actual data from PROMCODE server.</p></li>
 <li><p>The acquirer preserves the whole project data for future works such as project analysis.</p></li>
 </ol>
 </section>
@@ -3056,9 +3169,9 @@ Scope of Use Cases
 <ul>
 <li>Define own status values for Issue and Rick resources
 <ul>
-<li><a href="http://example.com/project/status#open">http://example.com/project/status#open</a></li>
-<li><a href="http://example.com/project/status#inprogress">http://example.com/project/status#inprogress</a></li>
-<li><a href="http://example.com/project/status#closed">http://example.com/project/status#closed</a></li>
+<li><a href="http://example.com/project/status#open" class="uri">http://example.com/project/status#open</a></li>
+<li><a href="http://example.com/project/status#inprogress" class="uri">http://example.com/project/status#inprogress</a></li>
+<li><a href="http://example.com/project/status#closed" class="uri">http://example.com/project/status#closed</a></li>
 </ul></li>
 </ul>
 </section>
@@ -3116,7 +3229,6 @@ Scope of Use Cases
 <code>data.xls</code>
 </span></figcaption>
 </figure>
-
 <ol start="11" type="1">
 <li><p>Acquirer sends the planX URL and the <code>data.xls</code> to Excel Adapter through its Web UI.</p></li>
 <li><p>Excel Adapter submits HTTP GET request to the PROMCODE Server and retrieves the planX resource and the associated projX resource. Excel Adapter then extracts the MangedItem Container.</p></li>
@@ -3210,8 +3322,6 @@ Scope of Use Cases
 Project start with PROMCODE with Excel
 </span></figcaption>
 </figure>
-
-
 </section>
 </section>
 <section rel="bibo:Chapter" resource="#status-reporting-1" typeof="bibo:Chapter" id="status-reporting-1" class="level3">
@@ -3325,7 +3435,6 @@ Project start with PROMCODE with Excel
 Status Reporting
 </span></figcaption>
 </figure>
-
 </section>
 </section>
 <section rel="bibo:Chapter" resource="#review-and-actions-for-schedule-problems-1" typeof="bibo:Chapter" id="review-and-actions-for-schedule-problems-1" class="level3">
@@ -3450,7 +3559,6 @@ Status Reporting
 Risk Management
 </span></figcaption>
 </figure>
-
 </section>
 </section>
 <section rel="bibo:Chapter" resource="#issue-management-1" typeof="bibo:Chapter" id="issue-management-1" class="level3">
@@ -3559,8 +3667,6 @@ Risk Management
 Issue Management
 </span></figcaption>
 </figure>
-
-
 </section>
 </section>
 <section rel="bibo:Chapter" resource="#plan-change-1" typeof="bibo:Chapter" id="plan-change-1" class="level3">
@@ -3661,10 +3767,6 @@ Issue Management
 Plan Change
 </span></figcaption>
 </figure>
-
-
-
-
 </section>
 </section>
 </section>
