@@ -171,7 +171,7 @@ aside.example div.example div.example-title {
   
     <h2 property="bibo:subtitle" id="subtitle">OASIS Working Draft</h2>
   
-  <h2 id="x28-may-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-05-28T09:15:45.000Z"><time class="dt-published" datetime="2015-05-28">28 May 2015</time></h2>
+  <h2 id="x01-june-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-06-01T09:58:05.000Z"><time class="dt-published" datetime="2015-06-01">01 June 2015</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -1267,6 +1267,7 @@ Example of Project Model for Quality Management
 <section rel="bibo:Chapter" resource="#creation-of-resources" typeof="bibo:Chapter" id="creation-of-resources" class="level3">
 <h4 id="h4_creation-of-resources" role="heading" aria-level="3"><span class="secno">4.4.2 </span>Creation of Resources</h4>
 <p>PROMCODE consumers can create a PROMCODE resource through a corresponding PROMCODE LDP container. For example, <a href="#plan-1">Plan</a> resource can be created by sending an HTTP POST resuest to a PlanContainer resource. The behaviors are described in <a href="#bib-LDP">LDP</a>.</p>
+<p>To create Target and Measure resources, create an Artifact in RDF which has a Target and associated Measures, then submit HTTP POST request to ManagedItemContainer.</p>
 </section>
 <section rel="bibo:Chapter" resource="#query-capabilities" typeof="bibo:Chapter" id="query-capabilities" class="level3">
 <h4 id="h4_query-capabilities" role="heading" aria-level="3"><span class="secno">4.4.3 </span>Query Capabilities</h4>

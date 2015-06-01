@@ -103,6 +103,7 @@ PROMCODE consumers can create a PROMCODE resource through a corresponding PROMCO
 For example, [Plan](#plan-1) resource can be created by sending an HTTP POST resuest to a PlanContainer resource. 
 The behaviors are described in [LDP](#bib-LDP).
 
+To create Target and Measure resources, create an Artifact in RDF which has a Target and associated Measures, then submit HTTP POST request to ManagedItemContainer.
 
 ### Query Capabilities
 
