@@ -171,7 +171,7 @@ aside.example div.example div.example-title {
   
     <h2 property="bibo:subtitle" id="subtitle">OASIS Working Draft</h2>
   
-  <h2 id="x01-june-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-06-01T09:58:05.000Z"><time class="dt-published" datetime="2015-06-01">01 June 2015</time></h2>
+  <h2 id="x08-june-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-06-08T00:53:31.000Z"><time class="dt-published" datetime="2015-06-08">08 June 2015</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -230,7 +230,6 @@ Abstract here
          https://www.oasis-open.org/standards.</em>
        </p>
        
-
        <p>
          This document was published by the  as a Working Draft.
          
@@ -262,6 +261,7 @@ Abstract here
   
   
 </div>
+
 
 
 <hr>
@@ -343,6 +343,7 @@ for above guidance.</p>
   
 
 <hr><section id="toc"><h2 id="h2_toc" role="heading" aria-level="1" class="introductory">Table of Contents</h2><ul id="respecContents" role="directory" class="toc"><li class="tocline"><a class="tocxref" href="#introduction"><span class="secno">1. </span>Introduction</a><ul class="toc"><li class="tocline"><a class="tocxref" href="#background-and-motivation"><span class="secno">1.1 </span>Background and Motivation</a></li><li class="tocline"><a class="tocxref" href="#problem-and-solution-framework"><span class="secno">1.2 </span>Problem and Solution Framework</a></li><li class="tocline"><a class="tocxref" href="#terminology"><span class="secno">1.3 </span>Terminology</a></li><li class="tocline"><a class="tocxref" href="#normative-references"><span class="secno">1.4 </span>Normative References</a></li><li class="tocline"><a class="tocxref" href="#non-normative-references"><span class="secno">1.5 </span>Non-Normative References</a></li></ul></li><li class="tocline"><a class="tocxref" href="#promcode-architecture"><span class="secno">2. </span>PROMCODE Architecture</a></li><li class="tocline"><a class="tocxref" href="#promcode-domain-model-specification"><span class="secno">3. </span>PROMCODE Domain Model Specification</a><ul class="toc"><li class="tocline"><a class="tocxref" href="#domain-model"><span class="secno">3.1 </span>Domain Model</a><ul class="toc"></ul></li><li class="tocline"><a class="tocxref" href="#samples-of-project-models"><span class="secno">3.2 </span>Samples of Project Models</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a class="tocxref" href="#promcode-service-specification"><span class="secno">4. </span>PROMCODE Service Specification</a><ul class="toc"><li class="tocline"><a class="tocxref" href="#compliance"><span class="secno">4.1 </span>Compliance</a></li><li class="tocline"><a class="tocxref" href="#specification-versioning"><span class="secno">4.2 </span>Specification Versioning</a></li><li class="tocline"><a class="tocxref" href="#namespaces"><span class="secno">4.3 </span>Namespaces</a></li><li class="tocline"><a class="tocxref" href="#promcode-ldp-containers"><span class="secno">4.4 </span>PROMCODE LDP Containers</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a class="tocxref" href="#promcode-resource-definitions"><span class="secno">5. </span>PROMCODE Resource Definitions</a><ul class="toc"><li class="tocline"><a class="tocxref" href="#resource-shape"><span class="secno">5.1 </span>Resource Shape</a><ul class="toc"></ul></li><li class="tocline"><a class="tocxref" href="#vocabulary"><span class="secno">5.2 </span>Vocabulary</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a class="tocxref" href="#use-cases-and-scenarios"><span class="secno">6. </span>Use Cases and Scenarios</a><ul class="toc"><li class="tocline"><a class="tocxref" href="#use-cases"><span class="secno">6.1 </span>Use Cases</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a class="tocxref" href="#systems-and-data-flow-for-scenarios"><span class="secno">7. </span>Systems and Data Flow for Scenarios</a><ul class="toc"><li class="tocline"><a class="tocxref" href="#roles-and-tools"><span class="secno">7.1 </span>Roles and Tools</a></li><li class="tocline"><a class="tocxref" href="#assumption-pre-condition"><span class="secno">7.2 </span>Assumption (Pre-condition)</a></li><li class="tocline"><a class="tocxref" href="#scenarios"><span class="secno">7.3 </span>Scenarios</a><ul class="toc"></ul></li></ul></li></ul></section>
+
 <section rel="bibo:Chapter" resource="#introduction" typeof="bibo:Chapter" id="introduction" class="level1">
 <!--OddPage--><h2 id="h2_introduction" role="heading" aria-level="1"><span class="secno">1. </span>Introduction</h2>
 <section rel="bibo:Chapter" resource="#background-and-motivation" typeof="bibo:Chapter" id="background-and-motivation" class="level2">
@@ -358,6 +359,8 @@ for above guidance.</p>
 Collaborative Software Development
 </span></figcaption>
 </figure>
+
+
 </section>
 <section rel="bibo:Chapter" resource="#terminology" typeof="bibo:Chapter" id="terminology" class="level2">
 <h3 id="h3_terminology" role="heading" aria-level="2"><span class="secno">1.3 </span>Terminology</h3>
@@ -381,6 +384,7 @@ Collaborative Software Development
 Solution Framework
 </span></figcaption>
 </figure>
+
 </section>
 <section rel="bibo:Chapter" resource="#promcode-domain-model-specification" typeof="bibo:Chapter" id="promcode-domain-model-specification" class="level1">
 <!--OddPage--><h2 id="h2_promcode-domain-model-specification" role="heading" aria-level="1"><span class="secno">3. </span>PROMCODE Domain Model Specification</h2>
@@ -395,6 +399,7 @@ PROMCODE Domain Model
 PROMCODE Domain Model
 </span></figcaption>
 </figure>
+
 <p>In this figure, if no multiplicity is shown on an association end, it implies a multiplicity of zero to unlimited (0 .. *). The multiplicity of an attribute is also omitted for simplification. While its default is a multiplicity of zero to one (0 .. 1), there are exceptional cases where the multiplicity is exactly 1 in which it will be explicitly described as such in the following part of this section. Each of the following subsections describes each class in the domain model.</p>
 <section rel="bibo:Chapter" resource="#scopeitem" typeof="bibo:Chapter" id="scopeitem" class="level3">
 <h4 id="h4_scopeitem" role="heading" aria-level="3"><span class="secno">3.1.1 </span>ScopeItem</h4>
@@ -799,198 +804,133 @@ PROMCODE Domain Model
 <caption>
 Table 1 Example of Progress Management Table
 </caption>
-<tbody><tr>
-<th rowspan="2">
+<tbody><tr><th rowspan="2">
 Function
-</th>
-<th rowspan="2" colspan="2">
+</th><th rowspan="2" colspan="2">
 Sub Function
-</th>
-<th colspan="2">
+</th><th colspan="2">
 Analysis
-</th>
-<th colspan="2">
+</th><th colspan="2">
 Design
-</th>
-<th colspan="2">
+</th><th colspan="2">
 Coding
-</th>
-</tr>
-<tr>
-<th>
+</th></tr>
+<tr><th>
 Start
-</th>
-<th>
+</th><th>
 End
-</th>
-<th>
+</th><th>
 Start
-</th>
-<th>
+</th><th>
 End
-</th>
-<th>
+</th><th>
 Start
-</th>
-<th>
+</th><th>
 End
-</th>
-</tr>
-<tr>
-<td rowspan="4">
+</th></tr>
+<tr><td rowspan="4">
 A
-</td>
-<td rowspan="2">
+</td><td rowspan="2">
 A1
-</td>
-<td>
+</td><td>
 Planned
-</td>
-<td>
+</td><td>
 6/4
-</td>
-<td>
+</td><td>
 6/11
-</td>
-<td>
+</td><td>
 6/12
-</td>
-<td>
+</td><td>
 6/19
-</td>
-<td>
+</td><td>
 6/20
-</td>
-<td>
+</td><td>
 6/27
-</td>
-</tr>
-<tr>
-<td>
+</td></tr>
+<tr><td>
 Actual
-</td>
-<td>
+</td><td>
 6/4
-</td>
-<td>
+</td><td>
 6/10
-</td>
-<td>
+</td><td>
 6/11
-</td>
-<td>
+</td><td>
 6/19
-</td>
-<td>
+</td><td>
 6/20
-</td>
-<td>
+</td><td>
 6/26
-</td>
-</tr>
-<tr>
-<td rowspan="2">
+</td></tr>
+<tr><td rowspan="2">
 A2
-</td>
-<td>
+</td><td>
 Planned
-</td>
-<td>
+</td><td>
 6/4
-</td>
-<td>
+</td><td>
 6/11
-</td>
-<td>
+</td><td>
 6/12
-</td>
-<td>
+</td><td>
 6/19
-</td>
-<td>
+</td><td>
 6/20
-</td>
-<td>
+</td><td>
 6/25
-</td>
-</tr>
-<tr>
-<td>
+</td></tr>
+<tr><td>
 Actual
-</td>
-<td>
+</td><td>
 6/4
-</td>
-<td>
+</td><td>
 6/12
-</td>
-<td>
+</td><td>
 6/13
-</td>
-<td>
+</td><td>
 6/20
-</td>
-<td>
+</td><td>
 6/21
-</td>
-<td>
+</td><td>
 6/26
-</td>
-</tr>
-<tr>
-<td rowspan="2">
+</td></tr>
+<tr><td rowspan="2">
 B
-</td>
-<td rowspan="2">
+</td><td rowspan="2">
 B1
-</td>
-<td>
+</td><td>
 Planned
-</td>
-<td>
+</td><td>
 6/4
-</td>
-<td>
+</td><td>
 6/11
-</td>
-<td>
+</td><td>
 6/12
-</td>
-<td>
+</td><td>
 6/19
-</td>
-<td>
+</td><td>
 6/20
-</td>
-<td>
+</td><td>
 6/27
-</td>
-</tr>
-<tr>
-<td>
+</td></tr>
+<tr><td>
 Actual
-</td>
-<td>
+</td><td>
 6/4
-</td>
-<td>
+</td><td>
 6/12
-</td>
-<td>
+</td><td>
 6/13
-</td>
-<td>
+</td><td>
 6/20
-</td>
-<td>
+</td><td>
 6/21
-</td>
-<td>
+</td><td>
 6/28
-</td>
-</tr>
+</td></tr>
 </tbody></table>
 </center>
+
 <p><a class="fig-ref" href="#fig-example-project-model">Fig. <span class="figno">4</span> <span class="fig-title">
 Example of Project Model for Progress Management
 </span></a> illustrates the corresponding project model. Function and Sub Function are subclasses of ScopeItem, and the Analysis, Design, and Coding activities are subclasses of WorkItem. A Function is decomposed into a collection of SubFunctions which have three kinds of required WorkItems for implementation. This structure indicates that all project management data in Table 1 can be represented as instances of the PROMCODE Domain Model classes of ScopeItem and WorkItem.</p>
@@ -1000,6 +940,9 @@ Example of Project Model for Progress Management
 Example of Project Model for Progress Management
 </span></figcaption>
 </figure>
+
+
+
 </section>
 <section rel="bibo:Chapter" resource="#applying-quality-management" typeof="bibo:Chapter" id="applying-quality-management" class="level3">
 <h4 id="h4_applying-quality-management" role="heading" aria-level="3"><span class="secno">3.2.2 </span>Applying Quality Management</h4>
@@ -1009,143 +952,98 @@ Example of Project Model for Progress Management
 <caption>
 Table 2 Example of Quality Management Table
 </caption>
-<tbody><tr>
-<th rowspan="2">
+<tbody><tr><th rowspan="2">
 Requirement
-</th>
-<th rowspan="2">
+</th><th rowspan="2">
 Module
-</th>
-<th colspan="2">
+</th><th colspan="2">
 Line of Code
-</th>
-<th colspan="2">
+</th><th colspan="2">
 #Test Case
-</th>
-<th colspan="2">
+</th><th colspan="2">
 #Defect
-</th>
-</tr>
-<tr>
-<th>
+</th></tr>
+<tr><th>
 Planned
-</th>
-<th>
+</th><th>
 Actual
-</th>
-<th>
+</th><th>
 Planned
-</th>
-<th>
+</th><th>
 Actual
-</th>
-<th>
+</th><th>
 Planned
-</th>
-<th>
+</th><th>
 Actual
-</th>
-</tr>
-<tr>
-<td rowspan="2">
+</th></tr>
+<tr><td rowspan="2">
 R1
-</td>
-<td>
+</td><td>
 M1-1
-</td>
-<td>
+</td><td>
 2,000
-</td>
-<td>
+</td><td>
 2,130
-</td>
-<td>
+</td><td>
 60
-</td>
-<td>
+</td><td>
 62
-</td>
-<td>
+</td><td>
 5
-</td>
-<td>
+</td><td>
 5
-</td>
-</tr>
-<tr>
-<td>
+</td></tr>
+<tr><td>
 M1-2
-</td>
-<td>
+</td><td>
 1,500
-</td>
-<td>
+</td><td>
 1,450
-</td>
-<td>
+</td><td>
 45
-</td>
-<td>
+</td><td>
 43
-</td>
-<td>
+</td><td>
 3
-</td>
-<td>
+</td><td>
 2
-</td>
-</tr>
-<tr>
-<td rowspan="2">
+</td></tr>
+<tr><td rowspan="2">
 R2
-</td>
-<td>
+</td><td>
 M2-1
-</td>
-<td>
+</td><td>
 2,000
-</td>
-<td>
+</td><td>
 1,980
-</td>
-<td>
+</td><td>
 60
-</td>
-<td>
+</td><td>
 65
-</td>
-<td>
+</td><td>
 5
-</td>
-<td>
+</td><td>
 4
-</td>
-</tr>
-<tr>
-<td>
+</td></tr>
+<tr><td>
 M2-2
-</td>
-<td>
+</td><td>
 1,000
-</td>
-<td>
+</td><td>
 950
-</td>
-<td>
+</td><td>
 30
-</td>
-<td>
+</td><td>
 35
-</td>
-<td>
+</td><td>
 2
-</td>
-<td>
+</td><td>
 2
-</td>
-</tr>
+</td></tr>
 </tbody></table>
 </center>
+
+
 <p><a class="fig-ref" href="#fig-example-project-model-quality">Fig. <span class="figno">5</span> <span class="fig-title">
 Example of Project Model for Quality Management
 </span></a> illustrates the corresponding project model. Requirement is a subclass of ScopeItem and Module is a subclass of Artifact. A Requirement is used to group Modules that implement it. The structure indicates that all project management data in Table 2 can be represented as instances of PROMCODE Domain Model classes of ScopeItem, Artifact, and Measure.</p>
@@ -1155,6 +1053,7 @@ Example of Project Model for Quality Management
 Example of Project Model for Quality Management
 </span></figcaption>
 </figure>
+
 </section>
 </section>
 </section>
@@ -1166,12 +1065,7 @@ Example of Project Model for Quality Management
 <h3 id="h3_compliance" role="heading" aria-level="2"><span class="secno">4.1 </span>Compliance</h3>
 <p>This specification is based on OSLC Core Specification Version 3.0. PROMCODE consumers and service providers <em title="MUST" class="rfc2119">MUST</em> be compliant with both the core specification and this PROMCODE specification, and <em title="SHOULD" class="rfc2119">SHOULD</em> follow all the guidelines and recommendations in both these specifications. The following table summarizes the requirements from OSLC Core Specification as well as some additional ones specific to PROMCODE. Note that this specification further restricts some of the requirements for OSLC Core Specification. See further sections in this specification or the OSLC Core Specification to get further details on each of these requirements.</p>
 <table>
-<colgroup>
-<col style="width: 15%">
-<col style="width: 12%">
-<col style="width: 71%">
-</colgroup>
-<tbody>
+<colgroup><col style="width: 15%"><col style="width: 12%"><col style="width: 71%"></colgroup><tbody>
 <tr class="odd">
 <td style="text-align: left;"><a href="#sorted_table"><strong>Requirement</strong></a></td>
 <td style="text-align: left;"><a href="#sorted_table"><strong>Level</strong></a></td>
@@ -1257,6 +1151,7 @@ Example of Project Model for Quality Management
 <code>PROMCODE LDP Containers</code>
 </span></figcaption>
 </figure>
+
 <p>Black boxes are PROMCODE resources and orange boxes are PROMCODE LDP containers.</p>
 <p>All PROMCODE LDP containers <strong><em title="MUST" class="rfc2119">MUST</em></strong> be a <a href="http://www.w3.org/TR/ldp/#ldpbc">LDP Basic Container</a>.</p>
 <section rel="bibo:Chapter" resource="#project-container-resource" typeof="bibo:Chapter" id="project-container-resource" class="level3">
@@ -1357,6 +1252,33 @@ Example of Project Model for Quality Management
 <tbody>
 
 <tr>
+  <td><code>dcterms:description</code></td>
+  <td>Zero-or-one</td>
+  <td>unspecified</td>
+  <td>string</td>
+  <td>N/A</td>
+  <td>description is a property of Projects to help human to understand the abstract of the Project.</td>
+</tr>
+
+<tr>
+  <td><code>dcterms:title</code></td>
+  <td>Zero-or-one</td>
+  <td>unspecified</td>
+  <td>string</td>
+  <td>N/A</td>
+  <td>A title string for a Project.</td>
+</tr>
+
+<tr>
+  <td><code>dcterms:identifier</code></td>
+  <td>Exactly-one</td>
+  <td>unspecified</td>
+  <td>string</td>
+  <td>N/A</td>
+  <td>A unique identifier for a Project.</td>
+</tr>
+
+<tr>
   <td><code>oslc_promcode:actualEndDate</code></td>
   <td>Zero-or-one</td>
   <td>unspecified</td>
@@ -1393,33 +1315,6 @@ Example of Project Model for Quality Management
 </tr>
 
 <tr>
-  <td><code>dcterms:description</code></td>
-  <td>Zero-or-one</td>
-  <td>unspecified</td>
-  <td>string</td>
-  <td>N/A</td>
-  <td>description is a property of Projects to help human to understand the abstract of the Project.</td>
-</tr>
-
-<tr>
-  <td><code>dcterms:title</code></td>
-  <td>Zero-or-one</td>
-  <td>unspecified</td>
-  <td>string</td>
-  <td>N/A</td>
-  <td>A title string for a Project.</td>
-</tr>
-
-<tr>
-  <td><code>dcterms:identifier</code></td>
-  <td>Exactly-one</td>
-  <td>unspecified</td>
-  <td>string</td>
-  <td>N/A</td>
-  <td>A unique identifier for a Project.</td>
-</tr>
-
-<tr>
   <td><code>oslc_promcode:unitOfScopeItemSize</code></td>
   <td>Zero-or-one</td>
   <td>unspecified</td>
@@ -1435,6 +1330,51 @@ Example of Project Model for Quality Management
   <td>Resource</td>
   <td>N/A</td>
   <td>metricOfScopeItemSize is a relation between a Project and a Metric. It defines a metric of size which all the ScopeItems in the project refer to.</td>
+</tr>
+
+<tr>
+  <td><code>oslc_promcode:issueCollectionContainer</code></td>
+  <td>Exactly-one</td>
+  <td>unspecified</td>
+  <td>Resource</td>
+  <td>IssueCollectionContainer</td>
+  <td>issueCollectionContainer is a relation between a Project and IssueCollectionContainer.</td>
+</tr>
+
+<tr>
+  <td><code>oslc_promcode:riskCollectionContainer</code></td>
+  <td>Exactly-one</td>
+  <td>unspecified</td>
+  <td>Resource</td>
+  <td>RiskCollectionContainer</td>
+  <td>riskCollectionContainer is a relation between a Project and RiskCollectionContainer.</td>
+</tr>
+
+<tr>
+  <td><code>oslc_promcode:managedItemContainer</code></td>
+  <td>Exactly-one</td>
+  <td>unspecified</td>
+  <td>Resource</td>
+  <td>ManagedItemContainer</td>
+  <td>managedItemContainer is a relation between a Project and ManagedItemContainer.</td>
+</tr>
+
+<tr>
+  <td><code>oslc_promcode:reportContainer</code></td>
+  <td>Exactly-one</td>
+  <td>unspecified</td>
+  <td>Resource</td>
+  <td>ReportContainer</td>
+  <td>reportContainer is a relation between a Project and Report.</td>
+</tr>
+
+<tr>
+  <td><code>oslc_promcode:planContainer</code></td>
+  <td>Exactly-one</td>
+  <td>unspecified</td>
+  <td>Resource</td>
+  <td>PlanContainer</td>
+  <td>planContainer is a relation between a Project and PlanContainer.</td>
 </tr>
 
 </tbody></table>
@@ -1701,6 +1641,15 @@ Example of Project Model for Quality Management
 <tbody>
 
 <tr>
+  <td><code>dcterms:isPartOf</code></td>
+  <td>Zero-or-one</td>
+  <td>unspecified</td>
+  <td>Resource</td>
+  <td>Artifact</td>
+  <td>isPartOf is a relation between a child Artifact and its parent Artifact. An Artifact may have multiple child WorkItems.</td>
+</tr>
+
+<tr>
   <td><code>oslc_promcode:producedFor</code></td>
   <td>Zeor-or-many</td>
   <td>unspecified</td>
@@ -1710,12 +1659,12 @@ Example of Project Model for Quality Management
 </tr>
 
 <tr>
-  <td><code>dcterms:isPartOf</code></td>
-  <td>Zero-or-one</td>
+  <td><code>oslc_promcode:measurementContainer</code></td>
+  <td>Exactly-one</td>
   <td>unspecified</td>
   <td>Resource</td>
-  <td>Artifact</td>
-  <td>isPartOf is a relation between a child Artifact and its parent Artifact. An Artifact may have multiple child WorkItems.</td>
+  <td>MeasurementContainer</td>
+  <td>measurementContainer is a relation between a Artifact and MeasurementContainer.</td>
 </tr>
 
 </tbody></table>
@@ -2392,8 +2341,7 @@ The namespace URI for this vocabulary is:
 </p><blockquote>
 <code> <verbatim>http://open-services.net/ns/promcode#</verbatim> </code>
 </blockquote>
-<p></p>
-<p>
+<p></p><p>
 <strong>Description:</strong>
 </p><p>
 The OSLC PROMCODE vocabulary defines scope items, work items, artifacts, issues 
@@ -2401,8 +2349,7 @@ The OSLC PROMCODE vocabulary defines scope items, work items, artifacts, issues
  In contracted delivery, an acquirer specifies work to be performed by a supplier.
  This is a DRAFT vocabulary. It is under review by the OASIS OSLC PROMCODE Technical Committee.
 </p>
-<p></p>
-<div class="seeAlso">
+<p></p><div class="seeAlso">
 <strong>See Also:</strong>
 <ul>
 <li>
@@ -2410,12 +2357,19 @@ The OSLC PROMCODE vocabulary defines scope items, work items, artifacts, issues
 </li>
 </ul>
 </div>
+                    
+
+
+
+
 </section>
 <section rel="bibo:Chapter" resource="#rdfs-classes-in-this-namespace" typeof="bibo:Chapter" id="rdfs-classes-in-this-namespace" class="level3">
 <h4 id="h4_rdfs-classes-in-this-namespace" role="heading" aria-level="3"><span class="secno">5.2.2 </span>RDFS Classes in this namespace</h4>
 <p>
 <a href="#Artifact">Artifact</a>, <a href="#Issue">Issue</a>, <a href="#IssueCollection">IssueCollection</a>, <a href="#IssueCollectionContainer">IssueCollectionContainer</a>, <a href="#ManagedItem">ManagedItem</a>, <a href="#ManagedItemCollection">ManagedItemCollection</a>, <a href="#ManagedItemContainer">ManagedItemContainer</a>, <a href="#Measure">Measure</a>, <a href="#Measurement">Measurement</a>, <a href="#MeasurementContainer">MeasurementContainer</a>, <a href="#Plan">Plan</a>, <a href="#PlanContainer">PlanContainer</a>, <a href="#Project">Project</a>, <a href="#ProjectContainer">ProjectContainer</a>, <a href="#Report">Report</a>, <a href="#ReportContainer">ReportContainer</a>, <a href="#Risk">Risk</a>, <a href="#RiskCollection">RiskCollection</a>, <a href="#RiskCollectionContainer">RiskCollectionContainer</a>, <a href="#ScopeItem">ScopeItem</a>, <a href="#Target">Target</a>, <a href="#WorkItem">WorkItem</a>
 </p>
+                                
+
 </section>
 <section rel="bibo:Chapter" resource="#rdf-properties-in-this-namespace" typeof="bibo:Chapter" id="rdf-properties-in-this-namespace" class="level3">
 <h4 id="h4_rdf-properties-in-this-namespace" role="heading" aria-level="3"><span class="secno">5.2.3 </span>RDF Properties in this namespace</h4>
@@ -2427,11 +2381,9 @@ The OSLC PROMCODE vocabulary defines scope items, work items, artifacts, issues
 <h4 id="h4_actualSize" role="heading" aria-level="3"><span class="secno">5.2.4 </span>actualSize</h4>
 <p>
 <a href="#actualSize">oslc_promcode:actualSize</a> is an RDF property.
-</p>
-<p>
+</p><p>
 actualSize is a property actual development scale for a ScopItem.
-</p>
-<div class="has-domain">
+</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
@@ -2444,28 +2396,24 @@ actualSize is a property actual development scale for a ScopItem.
 <h4 id="h4_Artifact" role="heading" aria-level="3"><span class="secno">5.2.5 </span>Artifact</h4>
 <p>
 <a href="#Artifact">oslc_promcode:Artifact</a> is an RDF class.
-</p>
-<p>
+</p><p>
 An Artifact resource is a work product that is produced in a Project such as design documents, source code, test report, and so on.
  An artifact may be physical or digital.
-</p>
-<div class="is-subclass-of">
+</p><div class="is-subclass-of">
 <strong>Is subclass of:</strong>
 <ul>
 <li>
 <a href="#ManagedItem">oslc_promcode:ManagedItem</a>
 </li>
 </ul>
-</div>
-<div class="is-domain-of">
+</div><div class="is-domain-of">
 <strong>Is domain of:</strong>
 <ul>
 <li>
 <a href="#producedFor">oslc_promcode:producedFor</a>
 </li>
 </ul>
-</div>
-<div class="is-range-of">
+</div><div class="is-range-of">
 <strong>Is range of:</strong>
 <ul>
 <li>
@@ -2484,22 +2432,19 @@ An Artifact resource is a work product that is produced in a Project such as des
 <h4 id="h4_belongsTo" role="heading" aria-level="3"><span class="secno">5.2.6 </span>belongsTo</h4>
 <p>
 <a href="#belongsTo">oslc_promcode:belongsTo</a> is an RDF property.
-</p>
-<p>
+</p><p>
 belongsTo is a relation between ManagedItemCollections and a Project. 
  A project has several snapshots until completion. 
  Sometimes a supplier or an acquirer operates several projects in parallel. 
  The supplier or the acquirer identifies which snapshot should belong to a Project.
-</p>
-<div class="has-domain">
+</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
 <a href="#ManagedItemCollection">oslc_promcode:ManagedItemCollection</a>
 </li>
 </ul>
-</div>
-<div class="has-range">
+</div><div class="has-range">
 <strong>Has range:</strong>
 <ul>
 <li>
@@ -2512,21 +2457,18 @@ belongsTo is a relation between ManagedItemCollections and a Project.
 <h4 id="h4_collects" role="heading" aria-level="3"><span class="secno">5.2.7 </span>collects</h4>
 <p>
 <a href="#collects">oslc_promcode:collects</a> is an RDF property.
-</p>
-<p>
+</p><p>
 collects is a relation between a ManagedItemCollection and ManagedItems. 
  Subclass of ManagedItemCollection such as Plan or Report collects any combination of subclass such as ScopeItem, WorkItem or Artifact.
  On the other hand, IssueCollection collecs only Issues. RiskCollection collects only Risks.
-</p>
-<div class="has-domain">
+</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
 <a href="#ManagedItemCollection">oslc_promcode:ManagedItemCollection</a>
 </li>
 </ul>
-</div>
-<div class="has-range">
+</div><div class="has-range">
 <strong>Has range:</strong>
 <ul>
 <li>
@@ -2539,21 +2481,18 @@ collects is a relation between a ManagedItemCollection and ManagedItems.
 <h4 id="h4_correspondsTo" role="heading" aria-level="3"><span class="secno">5.2.8 </span>correspondsTo</h4>
 <p>
 <a href="#correspondsTo">oslc_promcode:correspondsTo</a> is an RDF property.
-</p>
-<p>
+</p><p>
 correspondsTo is a relation between a Plan and a Report. 
  A Report has at most one correspondsTo relation to the corresponding Plan. 
  If the Plan is changed, a Report is submitted to the new Plan
-</p>
-<div class="has-domain">
+</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
 <a href="#Report">oslc_promcode:Report</a>
 </li>
 </ul>
-</div>
-<div class="has-range">
+</div><div class="has-range">
 <strong>Has range:</strong>
 <ul>
 <li>
@@ -2566,13 +2505,11 @@ correspondsTo is a relation between a Plan and a Report.
 <h4 id="h4_date" role="heading" aria-level="3"><span class="secno">5.2.9 </span>date</h4>
 <p>
 <a href="#date">oslc_promcode:date</a> is an RDF property.
-</p>
-<p>
+</p><p>
 date is either a property of Measurements or ManagementItemCollection.
  It is the date on which an Artifact is measured in case of Measurements.
  It is the date on which ManagedItemCollection collects ManagedItems.
-</p>
-<div class="has-domain">
+</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
@@ -2588,23 +2525,20 @@ date is either a property of Measurements or ManagementItemCollection.
 <h4 id="h4_definedFor" role="heading" aria-level="3"><span class="secno">5.2.10 </span>definedFor</h4>
 <p>
 <a href="#definedFor">oslc_promcode:definedFor</a> is an RDF property.
-</p>
-<p>
+</p><p>
 definedFor is a relation between a Target and an Artifact. 
  Before project execution, an acquirer and a supplier define a criterion for an artifact. 
  The criterion may relate quality assurance. 
  The supplier makes effort to achieve the criteria until project completion. 
  Some artifacts may have no criterion.
-</p>
-<div class="has-domain">
+</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
 <a href="#Target">oslc_promcode:Target</a>
 </li>
 </ul>
-</div>
-<div class="has-range">
+</div><div class="has-range">
 <strong>Has range:</strong>
 <ul>
 <li>
@@ -2617,21 +2551,18 @@ definedFor is a relation between a Target and an Artifact.
 <h4 id="h4_determines" role="heading" aria-level="3"><span class="secno">5.2.11 </span>determines</h4>
 <p>
 <a href="#determines">oslc_promcode:determines</a> is an RDF property.
-</p>
-<p>
+</p><p>
 determins is a relation between a Target and Measures. 
  Before project execution, an acquirer and a supplier determine what type of measure should be used for each target artifact. 
  Once selected, these measures are traced until project completion.
-</p>
-<div class="has-domain">
+</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
 <a href="#Target">oslc_promcode:Target</a>
 </li>
 </ul>
-</div>
-<div class="has-range">
+</div><div class="has-range">
 <strong>Has range:</strong>
 <ul>
 <li>
@@ -2644,20 +2575,17 @@ determins is a relation between a Target and Measures.
 <h4 id="h4_identifiedBy" role="heading" aria-level="3"><span class="secno">5.2.12 </span>identifiedBy</h4>
 <p>
 <a href="#identifiedBy">oslc_promcode:identifiedBy</a> is an RDF property.
-</p>
-<p>
+</p><p>
 identifiedBy is a relation between a Risk and ManagedItems.
  A Risk may be identified by one or more ManagedItems.
-</p>
-<div class="has-domain">
+</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
 <a href="#Risk">oslc_promcode:Risk</a>
 </li>
 </ul>
-</div>
-<div class="has-range">
+</div><div class="has-range">
 <strong>Has range:</strong>
 <ul>
 <li>
@@ -2670,13 +2598,11 @@ identifiedBy is a relation between a Risk and ManagedItems.
 <h4 id="h4_identifiedDate" role="heading" aria-level="3"><span class="secno">5.2.13 </span>identifiedDate</h4>
 <p>
 <a href="#identifiedDate">oslc_promcode:identifiedDate</a> is an RDF property.
-</p>
-<p>
+</p><p>
 identifiedDate is an optional property of a Risk.
  It is the identified date of the Risk.
  Its value is a date-time.
-</p>
-<div class="has-domain">
+</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
@@ -2689,23 +2615,20 @@ identifiedDate is an optional property of a Risk.
 <h4 id="h4_Issue" role="heading" aria-level="3"><span class="secno">5.2.14 </span>Issue</h4>
 <p>
 <a href="#Issue">oslc_promcode:Issue</a> is an RDF class.
-</p>
-<p>
+</p><p>
 An Issue resource is a situation that must be resolved in order to meet the objectives
  of a project. Shared issues between an acquirer and a supplier must be managed.
  Internal issues which can be resolved only by supplier may not be shared.
  Failure to resolve the situation may result in negative
  consequences for the Project, such as a schedule delay.
-</p>
-<div class="is-subclass-of">
+</p><div class="is-subclass-of">
 <strong>Is subclass of:</strong>
 <ul>
 <li>
 <a href="#ManagedItem">oslc_promcode:ManagedItem</a>
 </li>
 </ul>
-</div>
-<div class="is-domain-of">
+</div><div class="is-domain-of">
 <strong>Is domain of:</strong>
 <ul>
 <li>
@@ -2730,14 +2653,12 @@ An Issue resource is a situation that must be resolved in order to meet the obje
 <h4 id="h4_IssueCollection" role="heading" aria-level="3"><span class="secno">5.2.15 </span>IssueCollection</h4>
 <p>
 <a href="#IssueCollection">oslc_promcode:IssueCollection</a> is an RDF class.
-</p>
-<p>
+</p><p>
 An IssueCollection resource is a collection of shared issues.
  Shared issues of resolved status continue to be included in the collection.
  Only issue resources can be hold in an IssueCollection as a snapshot.
  It may collects all Issues of the Project on a specific date, however, it also may collect Issues of some category, such as status, priority, related ScopeItem, and so on.
-</p>
-<div class="is-subclass-of">
+</p><div class="is-subclass-of">
 <strong>Is subclass of:</strong>
 <ul>
 <li>
@@ -2750,8 +2671,7 @@ An IssueCollection resource is a collection of shared issues.
 <h4 id="h4_IssueCollectionContainer" role="heading" aria-level="3"><span class="secno">5.2.16 </span>IssueCollectionContainer</h4>
 <p>
 <a href="#IssueCollectionContainer">oslc_promcode:IssueCollectionContainer</a> is an RDF class.
-</p>
-<p>
+</p><p>
 An IssueCollectionContainer resource is a container for an IssueCollection resources. 
  An IssueCollection resource can be created by sending an HTTP POST request to an IssueCollectionContainer resource.
 </p>
@@ -2760,11 +2680,9 @@ An IssueCollectionContainer resource is a container for an IssueCollection resou
 <h4 id="h4_ManagedItem" role="heading" aria-level="3"><span class="secno">5.2.17 </span>ManagedItem</h4>
 <p>
 <a href="#ManagedItem">oslc_promcode:ManagedItem</a> is an RDF class.
-</p>
-<p>
+</p><p>
 A ManageItem resource is a super class which abstracts five kinds of managed entities, that is, ScopeItem, WorkItem, Artifact, Issue, and Risk.
-</p>
-<div class="has-subclass">
+</p><div class="has-subclass">
 <strong>Has subclass:</strong>
 <ul>
 <li>
@@ -2783,8 +2701,7 @@ A ManageItem resource is a super class which abstracts five kinds of managed ent
 <a href="#WorkItem">oslc_promcode:WorkItem</a>
 </li>
 </ul>
-</div>
-<div class="is-range-of">
+</div><div class="is-range-of">
 <strong>Is range of:</strong>
 <ul>
 <li>
@@ -2803,13 +2720,11 @@ A ManageItem resource is a super class which abstracts five kinds of managed ent
 <h4 id="h4_ManagedItemCollection" role="heading" aria-level="3"><span class="secno">5.2.18 </span>ManagedItemCollection</h4>
 <p>
 <a href="#ManagedItemCollection">oslc_promcode:ManagedItemCollection</a> is an RDF class.
-</p>
-<p>
+</p><p>
 A ManagedItemCollection resource is a collection of ManagedItems with a specific concern. 
  Any type of ManagedItems, that is, ScopeItems, WorkItems, Artifacts, Issues, or Risks can be collected in a ManagedItemCollection as a snapshot on a specified date. 
  ManagedItemCollection has four concrete subclasses such as Plan, Report, IssueCollection, and RiskCollection. A ManagedItemCollection must belong to a Project.
-</p>
-<div class="has-subclass">
+</p><div class="has-subclass">
 <strong>Has subclass:</strong>
 <ul>
 <li>
@@ -2825,8 +2740,7 @@ A ManagedItemCollection resource is a collection of ManagedItems with a specific
 <a href="#RiskCollection">oslc_promcode:RiskCollection</a>
 </li>
 </ul>
-</div>
-<div class="is-domain-of">
+</div><div class="is-domain-of">
 <strong>Is domain of:</strong>
 <ul>
 <li>
@@ -2845,8 +2759,7 @@ A ManagedItemCollection resource is a collection of ManagedItems with a specific
 <h4 id="h4_ManagedItemContainer" role="heading" aria-level="3"><span class="secno">5.2.19 </span>ManagedItemContainer</h4>
 <p>
 <a href="#ManagedItemContainer">oslc_promcode:ManagedItemContainer</a> is an RDF class.
-</p>
-<p>
+</p><p>
 A ManagedItemContainer resource is a container for subclass of ManagedItem resources. 
  A subclass of ManagedItem resource, such as ScopeItem, WorkItem, Artifact, Issue or Risk, can be created by sending an HTTP POST request to a ManagedItemContainer resource.
 </p>
@@ -2855,11 +2768,9 @@ A ManagedItemContainer resource is a container for subclass of ManagedItem resou
 <h4 id="h4_Measure" role="heading" aria-level="3"><span class="secno">5.2.20 </span>Measure</h4>
 <p>
 <a href="#Measure">oslc_promcode:Measure</a> is an RDF class.
-</p>
-<p>
+</p><p>
 A Measure resource is an observation of some measurable aspect of an Artifact.
-</p>
-<div class="is-domain-of">
+</p><div class="is-domain-of">
 <strong>Is domain of:</strong>
 <ul>
 <li>
@@ -2872,8 +2783,7 @@ A Measure resource is an observation of some measurable aspect of an Artifact.
 <a href="#value">oslc_promcode:value</a>
 </li>
 </ul>
-</div>
-<div class="is-range-of">
+</div><div class="is-range-of">
 <strong>Is range of:</strong>
 <ul>
 <li>
@@ -2889,11 +2799,9 @@ A Measure resource is an observation of some measurable aspect of an Artifact.
 <h4 id="h4_Measurement" role="heading" aria-level="3"><span class="secno">5.2.21 </span>Measurement</h4>
 <p>
 <a href="#Measurement">oslc_promcode:Measurement</a> is an RDF class.
-</p>
-<p>
+</p><p>
 A Measurement resource links between an Artifact and actual measures of it. It also represents the date on which the measures are measured.
-</p>
-<div class="is-domain-of">
+</p><div class="is-domain-of">
 <strong>Is domain of:</strong>
 <ul>
 <li>
@@ -2912,8 +2820,7 @@ A Measurement resource links between an Artifact and actual measures of it. It a
 <h4 id="h4_MeasurementContainer" role="heading" aria-level="3"><span class="secno">5.2.22 </span>MeasurementContainer</h4>
 <p>
 <a href="#MeasurementContainer">oslc_promcode:MeasurementContainer</a> is an RDF class.
-</p>
-<p>
+</p><p>
 A MeasurementContainer resource is a container for Measurement resources. 
  A Measurement resource can be created by sending an HTTP POST request to a MeasurementContainer resource.
 </p>
@@ -2922,20 +2829,17 @@ A MeasurementContainer resource is a container for Measurement resources.
 <h4 id="h4_measures" role="heading" aria-level="3"><span class="secno">5.2.23 </span>measures</h4>
 <p>
 <a href="#measures">oslc_promcode:measures</a> is an RDF property.
-</p>
-<p>
+</p><p>
 measures is a relation between a Measurements and an Artifact.
  A Measurement measures an Artifact.
-</p>
-<div class="has-domain">
+</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
 <a href="#Measurement">oslc_promcode:Measurement</a>
 </li>
 </ul>
-</div>
-<div class="has-range">
+</div><div class="has-range">
 <strong>Has range:</strong>
 <ul>
 <li>
@@ -2948,12 +2852,10 @@ measures is a relation between a Measurements and an Artifact.
 <h4 id="h4_metric" role="heading" aria-level="3"><span class="secno">5.2.24 </span>metric</h4>
 <p>
 <a href="#metric">oslc_promcode:metric</a> is an RDF property.
-</p>
-<p>
+</p><p>
 metric is a relation between a Measure and a Metric.
  It defines type of size of Measure.
-</p>
-<div class="has-domain">
+</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
@@ -2966,12 +2868,10 @@ metric is a relation between a Measure and a Metric.
 <h4 id="h4_metricOfScopeItemSize" role="heading" aria-level="3"><span class="secno">5.2.25 </span>metricOfScopeItemSize</h4>
 <p>
 <a href="#metricOfScopeItemSize">oslc_promcode:metricOfScopeItemSize</a> is an RDF property.
-</p>
-<p>
+</p><p>
 metricOfScopeItemSize is a relation between a Project and a Metric.
  It defines metric of size which all the ScopeItems in the project refer to.
-</p>
-<div class="has-domain">
+</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
@@ -2984,20 +2884,17 @@ metricOfScopeItemSize is a relation between a Project and a Metric.
 <h4 id="h4_observes" role="heading" aria-level="3"><span class="secno">5.2.26 </span>observes</h4>
 <p>
 <a href="#observes">oslc_promcode:observes</a> is an RDF property.
-</p>
-<p>
+</p><p>
 observes is a relation bewteen a Measurement and a Measure.
  One Measurement observes zero or many Measures.
-</p>
-<div class="has-domain">
+</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
 <a href="#Measurement">oslc_promcode:Measurement</a>
 </li>
 </ul>
-</div>
-<div class="has-range">
+</div><div class="has-range">
 <strong>Has range:</strong>
 <ul>
 <li>
@@ -3010,21 +2907,18 @@ observes is a relation bewteen a Measurement and a Measure.
 <h4 id="h4_Plan" role="heading" aria-level="3"><span class="secno">5.2.27 </span>Plan</h4>
 <p>
 <a href="#Plan">oslc_promcode:Plan</a> is an RDF class.
-</p>
-<p>
+</p><p>
 A Plan resource is a collection, or a snapshot, of ManagedItems which is agreed between the acquirer and suppliers at project initiation. 
  A Plan is a ManagedItemCollection which is typically a collection of planned ScopeItems, WorkItems, and Artifacts together with associated Targets and Measures. 
  However, a Plan may collect any type of ManagedItems.
-</p>
-<div class="is-subclass-of">
+</p><div class="is-subclass-of">
 <strong>Is subclass of:</strong>
 <ul>
 <li>
 <a href="#ManagedItemCollection">oslc_promcode:ManagedItemCollection</a>
 </li>
 </ul>
-</div>
-<div class="is-range-of">
+</div><div class="is-range-of">
 <strong>Is range of:</strong>
 <ul>
 <li>
@@ -3037,8 +2931,7 @@ A Plan resource is a collection, or a snapshot, of ManagedItems which is agreed 
 <h4 id="h4_PlanContainer" role="heading" aria-level="3"><span class="secno">5.2.28 </span>PlanContainer</h4>
 <p>
 <a href="#PlanContainer">oslc_promcode:PlanContainer</a> is an RDF class.
-</p>
-<p>
+</p><p>
 A PlanContainer resource is a container for Plan resources. 
  A Plan resource can be created by sending an HTTP POST request to a PlanContainer resource.
 </p>
@@ -3047,11 +2940,9 @@ A PlanContainer resource is a container for Plan resources.
 <h4 id="h4_plannedSize" role="heading" aria-level="3"><span class="secno">5.2.29 </span>plannedSize</h4>
 <p>
 <a href="#plannedSize">oslc_promcode:plannedSize</a> is an RDF property.
-</p>
-<p>
+</p><p>
 plannedSize is a property stands for estimated development scale for a ScopItem.
-</p>
-<div class="has-domain">
+</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
@@ -3064,20 +2955,17 @@ plannedSize is a property stands for estimated development scale for a ScopItem.
 <h4 id="h4_producedFor" role="heading" aria-level="3"><span class="secno">5.2.30 </span>producedFor</h4>
 <p>
 <a href="#producedFor">oslc_promcode:producedFor</a> is an RDF property.
-</p>
-<p>
+</p><p>
 producedFor is a relation between an Artifact and a ScopeItem or WorkItems.
  Artifacts are produced in the course of implementing scope or doing work items.
-</p>
-<div class="has-domain">
+</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
 <a href="#Artifact">oslc_promcode:Artifact</a>
 </li>
 </ul>
-</div>
-<div class="has-range">
+</div><div class="has-range">
 <strong>Has range:</strong>
 <ul>
 <li>
@@ -3093,12 +2981,10 @@ producedFor is a relation between an Artifact and a ScopeItem or WorkItems.
 <h4 id="h4_Project" role="heading" aria-level="3"><span class="secno">5.2.31 </span>Project</h4>
 <p>
 <a href="#Project">oslc_promcode:Project</a> is an RDF class.
-</p>
-<p>
+</p><p>
 A Project resource is a container for information of the whole project such as the name of the project, the descriptions of the project, and progress of the whole project. 
  A Project also specifies the metric and the unit type of size of ScopeItems because they should be unique in a project.
-</p>
-<div class="is-domain-of">
+</p><div class="is-domain-of">
 <strong>Is domain of:</strong>
 <ul>
 <li>
@@ -3114,8 +3000,7 @@ A Project resource is a container for information of the whole project such as t
 <a href="#unitOfScopeItemSize">oslc_promcode:unitOfScopeItemSize</a>
 </li>
 </ul>
-</div>
-<div class="is-range-of">
+</div><div class="is-range-of">
 <strong>Is range of:</strong>
 <ul>
 <li>
@@ -3128,8 +3013,7 @@ A Project resource is a container for information of the whole project such as t
 <h4 id="h4_ProjectContainer" role="heading" aria-level="3"><span class="secno">5.2.32 </span>ProjectContainer</h4>
 <p>
 <a href="#ProjectContainer">oslc_promcode:ProjectContainer</a> is an RDF class.
-</p>
-<p>
+</p><p>
 A ProjectContainer resource is a container for Project resources. 
  A Project resource can be created by sending an HTTP POST request to a ProjectContainer resource.
 </p>
@@ -3138,20 +3022,17 @@ A ProjectContainer resource is a container for Project resources.
 <h4 id="h4_raisedBy" role="heading" aria-level="3"><span class="secno">5.2.33 </span>raisedBy</h4>
 <p>
 <a href="#raisedBy">oslc_promcode:raisedBy</a> is an RDF property.
-</p>
-<p>
+</p><p>
 raisedBy is a relation between an Issue and ManagedItems.
  An Issue may be raised by one or more ManagedItems.
-</p>
-<div class="has-domain">
+</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
 <a href="#Issue">oslc_promcode:Issue</a>
 </li>
 </ul>
-</div>
-<div class="has-range">
+</div><div class="has-range">
 <strong>Has range:</strong>
 <ul>
 <li>
@@ -3164,13 +3045,11 @@ raisedBy is a relation between an Issue and ManagedItems.
 <h4 id="h4_raisedDate" role="heading" aria-level="3"><span class="secno">5.2.34 </span>raisedDate</h4>
 <p>
 <a href="#raisedDate">oslc_promcode:raisedDate</a> is an RDF property.
-</p>
-<p>
+</p><p>
 raisedDate is an optional property of an Issue.
  It is the raised date of the Issue.
  Its value is a date-time.
-</p>
-<div class="has-domain">
+</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
@@ -3183,21 +3062,18 @@ raisedDate is an optional property of an Issue.
 <h4 id="h4_Report" role="heading" aria-level="3"><span class="secno">5.2.35 </span>Report</h4>
 <p>
 <a href="#Report">oslc_promcode:Report</a> is an RDF class.
-</p>
-<p>
+</p><p>
 A Report resource is a collection, or a snapshot, of ManagedItems which is submitted by a supplier for project monitoring. 
  A Report is a ManagedItemCollection which is typically a collection of ScopeItems, WorkItems, and Artifacts together with associated Measurements and Measures. 
  However, a Report may collect any type of ManagedItems. It represents the situation of the Project on a specific date.
-</p>
-<div class="is-subclass-of">
+</p><div class="is-subclass-of">
 <strong>Is subclass of:</strong>
 <ul>
 <li>
 <a href="#ManagedItemCollection">oslc_promcode:ManagedItemCollection</a>
 </li>
 </ul>
-</div>
-<div class="is-domain-of">
+</div><div class="is-domain-of">
 <strong>Is domain of:</strong>
 <ul>
 <li>
@@ -3210,8 +3086,7 @@ A Report resource is a collection, or a snapshot, of ManagedItems which is submi
 <h4 id="h4_ReportContainer" role="heading" aria-level="3"><span class="secno">5.2.36 </span>ReportContainer</h4>
 <p>
 <a href="#ReportContainer">oslc_promcode:ReportContainer</a> is an RDF class.
-</p>
-<p>
+</p><p>
 A ReportContainer resource is a container for Report resources. 
  A Report resource can be created by sending an HTTP POST request to a ReportContainer resource.
 </p>
@@ -3220,22 +3095,19 @@ A ReportContainer resource is a container for Report resources.
 <h4 id="h4_representedBy" role="heading" aria-level="3"><span class="secno">5.2.37 </span>representedBy</h4>
 <p>
 <a href="#representedBy">oslc_promcode:representedBy</a> is an RDF property.
-</p>
-<p>
+</p><p>
 representedBy is a relation between a WorkItem and person in charge.
  A work item may be represented by a person who acts as the contact for the WorkItem.
  This person is responsible for the progress of the WorkItem.
  This person may or may not actually do the required work.
-</p>
-<div class="has-domain">
+</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
 <a href="#WorkItem">oslc_promcode:WorkItem</a>
 </li>
 </ul>
-</div>
-<div class="has-range">
+</div><div class="has-range">
 <strong>Has range:</strong>
 <ul>
 <li>
@@ -3248,22 +3120,18 @@ representedBy is a relation between a WorkItem and person in charge.
 <h4 id="h4_requiredBy" role="heading" aria-level="3"><span class="secno">5.2.38 </span>requiredBy</h4>
 <p>
 <a href="#requiredBy">oslc_promcode:requiredBy</a> is an RDF property.
-</p>
-<p>
+</p><p>
 requiredBy is a relation either between a WorkItem and an Artifact, or between a WorkItem and a ScopeItem.
  A WorkItem, such as reviewing design, is required by producing Artifacts such as reviewing record.
  The WorkItem is required by implementing Scopes.
-
-</p>
-<div class="has-domain">
+</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
 <a href="#WorkItem">oslc_promcode:WorkItem</a>
 </li>
 </ul>
-</div>
-<div class="has-range">
+</div><div class="has-range">
 <strong>Has range:</strong>
 <ul>
 <li>
@@ -3279,24 +3147,21 @@ requiredBy is a relation either between a WorkItem and an Artifact, or between a
 <h4 id="h4_Risk" role="heading" aria-level="3"><span class="secno">5.2.39 </span>Risk</h4>
 <p>
 <a href="#Risk">oslc_promcode:Risk</a> is an RDF class.
-</p>
-<p>
+</p><p>
 A Risk resource is a potential problem that must be controlled in order to meet the objectives
  of a Project. 
  Shared risks between an acquirer and a supplier must be managed.
  Internal risks which can be resolved only by supplier may not be shared.
  Failure to control the situation may result in negative
  consequences for the Project, such as a schedule delay.
-</p>
-<div class="is-subclass-of">
+</p><div class="is-subclass-of">
 <strong>Is subclass of:</strong>
 <ul>
 <li>
 <a href="#ManagedItem">oslc_promcode:ManagedItem</a>
 </li>
 </ul>
-</div>
-<div class="is-domain-of">
+</div><div class="is-domain-of">
 <strong>Is domain of:</strong>
 <ul>
 <li>
@@ -3309,14 +3174,12 @@ A Risk resource is a potential problem that must be controlled in order to meet 
 <h4 id="h4_RiskCollection" role="heading" aria-level="3"><span class="secno">5.2.40 </span>RiskCollection</h4>
 <p>
 <a href="#RiskCollection">oslc_promcode:RiskCollection</a> is an RDF class.
-</p>
-<p>
+</p><p>
 A RiskCollection resource is a collection, or a snapshot of shared risks.
  Shared risks of resolved status continue to be included in the collection.
  Only risk resources can be collected in a RiskCollection.
  It may collect all Risks of the Project on a specific date, however, it also may collect Risks of some category, such as status, priority, related ScopeItem, and so on.
-</p>
-<div class="is-subclass-of">
+</p><div class="is-subclass-of">
 <strong>Is subclass of:</strong>
 <ul>
 <li>
@@ -3329,8 +3192,7 @@ A RiskCollection resource is a collection, or a snapshot of shared risks.
 <h4 id="h4_RiskCollectionContainer" role="heading" aria-level="3"><span class="secno">5.2.41 </span>RiskCollectionContainer</h4>
 <p>
 <a href="#RiskCollectionContainer">oslc_promcode:RiskCollectionContainer</a> is an RDF class.
-</p>
-<p>
+</p><p>
 A RiskCollectionContainer resource is a container for RiskCollection resources. 
  A RiskCollection resource can be created by sending an HTTP POST request to a RiskCollectionContainer resource.
 </p>
@@ -3339,20 +3201,17 @@ A RiskCollectionContainer resource is a container for RiskCollection resources.
 <h4 id="h4_ScopeItem" role="heading" aria-level="3"><span class="secno">5.2.42 </span>ScopeItem</h4>
 <p>
 <a href="#ScopeItem">oslc_promcode:ScopeItem</a> is an RDF class.
-</p>
-<p>
+</p><p>
 A ScopeItem resource defines the work to be included in or excluded from a project. 
  It defines the boundaries of the project.
-</p>
-<div class="is-subclass-of">
+</p><div class="is-subclass-of">
 <strong>Is subclass of:</strong>
 <ul>
 <li>
 <a href="#ManagedItem">oslc_promcode:ManagedItem</a>
 </li>
 </ul>
-</div>
-<div class="is-domain-of">
+</div><div class="is-domain-of">
 <strong>Is domain of:</strong>
 <ul>
 <li>
@@ -3362,8 +3221,7 @@ A ScopeItem resource defines the work to be included in or excluded from a proje
 <a href="#plannedSize">oslc_promcode:plannedSize</a>
 </li>
 </ul>
-</div>
-<div class="is-range-of">
+</div><div class="is-range-of">
 <strong>Is range of:</strong>
 <ul>
 <li>
@@ -3379,12 +3237,10 @@ A ScopeItem resource defines the work to be included in or excluded from a proje
 <h4 id="h4_stateOfIssue" role="heading" aria-level="3"><span class="secno">5.2.43 </span>stateOfIssue</h4>
 <p>
 <a href="#stateOfIssue">oslc_promcode:stateOfIssue</a> is an RDF property.
-</p>
-<p>
+</p><p>
 stateOfIssue is a relation between an Issue and a State.
  The State resources defines set of values which represent state of the Issue.
-</p>
-<div class="has-domain">
+</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
@@ -3397,12 +3253,10 @@ stateOfIssue is a relation between an Issue and a State.
 <h4 id="h4_stateOfRisk" role="heading" aria-level="3"><span class="secno">5.2.44 </span>stateOfRisk</h4>
 <p>
 <a href="#stateOfRisk">oslc_promcode:stateOfRisk</a> is an RDF property.
-</p>
-<p>
+</p><p>
 stateOfRisk is a relation between a Risk and a State.
  The State resources defines set of values which represent state of the Risk.
-</p>
-<div class="has-domain">
+</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
@@ -3415,11 +3269,9 @@ stateOfRisk is a relation between a Risk and a State.
 <h4 id="h4_Target" role="heading" aria-level="3"><span class="secno">5.2.45 </span>Target</h4>
 <p>
 <a href="#Target">oslc_promcode:Target</a> is an RDF class.
-</p>
-<p>
+</p><p>
 A Target resource links between an Artifact and planned measures which should be achieved by a supplier until the Project completes.
-</p>
-<div class="is-domain-of">
+</p><div class="is-domain-of">
 <strong>Is domain of:</strong>
 <ul>
 <li>
@@ -3435,13 +3287,11 @@ A Target resource links between an Artifact and planned measures which should be
 <h4 id="h4_unitOfMeasure" role="heading" aria-level="3"><span class="secno">5.2.46 </span>unitOfMeasure</h4>
 <p>
 <a href="#unitOfMeasure">oslc_promcode:unitOfMeasure</a> is an RDF property.
-</p>
-<p>
+</p><p>
 unitOfMeasure is a relation between a Measure and a UnitOfMeasure. 
  It is unit of volume. 
  If acquirer sums up same type of measures in report, the value should be converted according to the unit.
-</p>
-<div class="has-domain">
+</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
@@ -3454,13 +3304,11 @@ unitOfMeasure is a relation between a Measure and a UnitOfMeasure.
 <h4 id="h4_unitOfScopeItemSize" role="heading" aria-level="3"><span class="secno">5.2.47 </span>unitOfScopeItemSize</h4>
 <p>
 <a href="#unitOfScopeItemSize">oslc_promcode:unitOfScopeItemSize</a> is an RDF property.
-</p>
-<p>
+</p><p>
 unitOfScopeItemSize is a relation between a Project and a UnitOfMeasure. 
  It is unit of volume. 
  It defines volume of size which all the ScopeItems in the Project refer to.
-</p>
-<div class="has-domain">
+</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
@@ -3473,12 +3321,10 @@ unitOfScopeItemSize is a relation between a Project and a UnitOfMeasure.
 <h4 id="h4_value" role="heading" aria-level="3"><span class="secno">5.2.48 </span>value</h4>
 <p>
 <a href="#value">oslc_promcode:value</a> is an RDF property.
-</p>
-<p>
+</p><p>
 value is a property of a Measure.
  It is either the actual value of a Measurement or criteria value of a Target.
-</p>
-<div class="has-domain">
+</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
@@ -3491,22 +3337,19 @@ value is a property of a Measure.
 <h4 id="h4_WorkItem" role="heading" aria-level="3"><span class="secno">5.2.49 </span>WorkItem</h4>
 <p>
 <a href="#WorkItem">oslc_promcode:WorkItem</a> is an RDF class.
-</p>
-<p>
+</p><p>
 A WorkItem resource describes an activity to be performed in a software development contract. 
  It adds detail to the description of work that is described by a ScopeItem.
  These details typically include cost, schedule, and resource requirements.
  The set of all WorkItems in a Project form a work breakdown structure.
-</p>
-<div class="is-subclass-of">
+</p><div class="is-subclass-of">
 <strong>Is subclass of:</strong>
 <ul>
 <li>
 <a href="#ManagedItem">oslc_promcode:ManagedItem</a>
 </li>
 </ul>
-</div>
-<div class="is-domain-of">
+</div><div class="is-domain-of">
 <strong>Is domain of:</strong>
 <ul>
 <li>
@@ -3528,8 +3371,7 @@ A WorkItem resource describes an activity to be performed in a software developm
 <a href="#requiredBy">oslc_promcode:requiredBy</a>
 </li>
 </ul>
-</div>
-<div class="is-range-of">
+</div><div class="is-range-of">
 <strong>Is range of:</strong>
 <ul>
 <li>
@@ -3537,6 +3379,7 @@ A WorkItem resource describes an activity to be performed in a software developm
 </li>
 </ul>
 </div>
+
 </section>
 </section>
 </section>
@@ -3555,6 +3398,7 @@ A WorkItem resource describes an activity to be performed in a software developm
 Scope of Use Cases
 </span></figcaption>
 </figure>
+
 <p>In the project execution phase, there are 4 use cases such as project start, status reporting, status aggregation and project closing.</p>
 </section>
 <section rel="bibo:Chapter" resource="#project-execution-and-control" typeof="bibo:Chapter" id="project-execution-and-control" class="level3">
@@ -3757,9 +3601,9 @@ Scope of Use Cases
 <ul>
 <li>Define own status values for Issue and Rick resources
 <ul>
-<li><a href="http://example.com/project/status#open" class="uri">http://example.com/project/status#open</a></li>
-<li><a href="http://example.com/project/status#inprogress" class="uri">http://example.com/project/status#inprogress</a></li>
-<li><a href="http://example.com/project/status#closed" class="uri">http://example.com/project/status#closed</a></li>
+<li><a href="http://example.com/project/status#open">http://example.com/project/status#open</a></li>
+<li><a href="http://example.com/project/status#inprogress">http://example.com/project/status#inprogress</a></li>
+<li><a href="http://example.com/project/status#closed">http://example.com/project/status#closed</a></li>
 </ul></li>
 </ul>
 </section>
@@ -3817,6 +3661,7 @@ Scope of Use Cases
 <code>data.xls</code>
 </span></figcaption>
 </figure>
+
 <ol start="11" type="1">
 <li><p>Acquirer sends the planX URL and the <code>data.xls</code> to Excel Adapter through its Web UI.</p></li>
 <li><p>Excel Adapter submits HTTP GET request to the PROMCODE Server and retrieves the planX resource and the associated projX resource. Excel Adapter then extracts the MangedItem Container.</p></li>
@@ -3910,6 +3755,8 @@ Scope of Use Cases
 Project start with PROMCODE with Excel
 </span></figcaption>
 </figure>
+
+
 </section>
 </section>
 <section rel="bibo:Chapter" resource="#status-reporting-1" typeof="bibo:Chapter" id="status-reporting-1" class="level3">
@@ -4023,6 +3870,7 @@ Project start with PROMCODE with Excel
 Status Reporting
 </span></figcaption>
 </figure>
+
 </section>
 </section>
 <section rel="bibo:Chapter" resource="#review-and-actions-for-schedule-problems-1" typeof="bibo:Chapter" id="review-and-actions-for-schedule-problems-1" class="level3">
@@ -4147,6 +3995,7 @@ Status Reporting
 Risk Management
 </span></figcaption>
 </figure>
+
 </section>
 </section>
 <section rel="bibo:Chapter" resource="#issue-management-1" typeof="bibo:Chapter" id="issue-management-1" class="level3">
@@ -4255,6 +4104,8 @@ Risk Management
 Issue Management
 </span></figcaption>
 </figure>
+
+
 </section>
 </section>
 <section rel="bibo:Chapter" resource="#plan-change-1" typeof="bibo:Chapter" id="plan-change-1" class="level3">
@@ -4355,6 +4206,10 @@ Issue Management
 Plan Change
 </span></figcaption>
 </figure>
+
+
+
+
 </section>
 </section>
 </section>
