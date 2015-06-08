@@ -37,6 +37,19 @@ This is a DRAFT vocabulary. It is under review by the OASIS OSLC PROMCODE Techni
 <p>
 <a href="#actualEndDate">actualEndDate</a>, <a href="#actualSize">actualSize</a>, <a href="#actualStartDate">actualStartDate</a>, <a href="#belongsTo">belongsTo</a>, <a href="#collects">collects</a>, <a href="#correspondsTo">correspondsTo</a>, <a href="#date">date</a>, <a href="#definedFor">definedFor</a>, <a href="#determines">determines</a>, <a href="#identifiedBy">identifiedBy</a>, <a href="#identifiedDate">identifiedDate</a>, <a href="#measures">measures</a>, <a href="#metric">metric</a>, <a href="#metricOfScopeItemSize">metricOfScopeItemSize</a>, <a href="#observes">observes</a>, <a href="#plannedEndDate">plannedEndDate</a>, <a href="#plannedSize">plannedSize</a>, <a href="#plannedStartDate">plannedStartDate</a>, <a href="#producedFor">producedFor</a>, <a href="#raisedBy">raisedBy</a>, <a href="#raisedDate">raisedDate</a>, <a href="#representedBy">representedBy</a>, <a href="#requiredBy">requiredBy</a>, <a href="#stateOfIssue">stateOfIssue</a>, <a href="#stateOfRisk">stateOfRisk</a>, <a href="#unitOfMeasure">unitOfMeasure</a>, <a href="#unitOfScopeItemSize">unitOfScopeItemSize</a>, <a href="#value">value</a>
 </p>
+###actualEndDate{#actualEndDate}
+<p>
+<a href="#actualEndDate">oslc_promcode:actualEndDate</a> is an RDF property.</p><p>actualEndDate is either a property of a WorkItem or a Project. It is the actual end date of the work item or the project. Its value is a date-time.</p><div class="has-domain">
+<strong>Has domain:</strong>
+<ul>
+<li>
+<a href="#Project">oslc_promcode:Project</a>
+</li>
+<li>
+<a href="#WorkItem">oslc_promcode:WorkItem</a>
+</li>
+</ul>
+</div>
 ###actualSize{#actualSize}
 <p>
 <a href="#actualSize">oslc_promcode:actualSize</a> is an RDF property.</p><p>actualSize is a property actual development scale for a ScopItem.</p><div class="has-domain">
@@ -44,6 +57,21 @@ This is a DRAFT vocabulary. It is under review by the OASIS OSLC PROMCODE Techni
 <ul>
 <li>
 <a href="#ScopeItem">oslc_promcode:ScopeItem</a>
+</li>
+</ul>
+</div>
+###actualStartDate{#actualStartDate}
+<p>
+<a href="#actualStartDate">oslc_promcode:actualStartDate</a> is an RDF property.</p><p>actualStartDate is  either a property of a WorkItem or a Project.&#13;
+It is the actual start date of the work item or the project.&#13;
+Its value is a date-time.</p><div class="has-domain">
+<strong>Has domain:</strong>
+<ul>
+<li>
+<a href="#Project">oslc_promcode:Project</a>
+</li>
+<li>
+<a href="#WorkItem">oslc_promcode:WorkItem</a>
 </li>
 </ul>
 </div>
@@ -471,6 +499,18 @@ However, a Plan may collect any type of ManagedItems.</p><div class="is-subclass
 <p>
 <a href="#PlanContainer">oslc_promcode:PlanContainer</a> is an RDF class.</p><p>A PlanContainer resource is a container for Plan resources. &#13;
 A Plan resource can be created by sending an HTTP POST request to a PlanContainer resource.</p>
+###plannedEndDate{#plannedEndDate}
+<p>
+<a href="#plannedEndDate">oslc_promcode:plannedEndDate</a> is an RDF property.</p><p>plannedEndDate is  either a property of a WorkItem or a Project.&#13;
+It is the planned end date of the work item or the project.&#13;
+Its value is a date-time.</p><div class="has-domain">
+<strong>Has domain:</strong>
+<ul>
+<li>
+<a href="#WorkItem">oslc_promcode:WorkItem</a>
+</li>
+</ul>
+</div>
 ###plannedSize{#plannedSize}
 <p>
 <a href="#plannedSize">oslc_promcode:plannedSize</a> is an RDF property.</p><p>plannedSize is a property stands for estimated development scale for a ScopItem.</p><div class="has-domain">
@@ -478,6 +518,18 @@ A Plan resource can be created by sending an HTTP POST request to a PlanContaine
 <ul>
 <li>
 <a href="#ScopeItem">oslc_promcode:ScopeItem</a>
+</li>
+</ul>
+</div>
+###plannedStartDate{#plannedStartDate}
+<p>
+<a href="#plannedStartDate">oslc_promcode:plannedStartDate</a> is an RDF property.</p><p>plannedStartDate is either a property of WorkItem or Project.&#13;
+It is the planned start date of the work item or the project.&#13;
+Its value is a date-time.</p><div class="has-domain">
+<strong>Has domain:</strong>
+<ul>
+<li>
+<a href="#WorkItem">oslc_promcode:WorkItem</a>
 </li>
 </ul>
 </div>
