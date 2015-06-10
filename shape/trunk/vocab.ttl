@@ -1,7 +1,7 @@
 # Author: Arthur Ryman, ryman@ca.ibm.com
 #         Shigeaki Matsumoto, s-matsumoto@cw.jp.nec.com
 #
-# Last modified: 2015-05-14
+# Last modified: 2015-06-08
 
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
@@ -223,11 +223,9 @@ The set of all WorkItems in a Project form a work breakdown structure.""" .
 
 :actualEndDate
 	a rdf:Property ;
-	rdfs:IsDefinedBy : ;
+	rdfs:isDefinedBy : ;
 	rdfs:label "actualEndDate" ;
-	rdfs:comment """actualEndDate is either a property of a WorkItem or a Project.
-It is the actual end date of the work item or the project.
-Its value is a date-time.""" ;
+	rdfs:comment """actualEndDate is either a property of a WorkItem or a Project. It is the actual end date of the work item or the project. Its value is a date-time.""" ;
 	rdfs:domain :Project ;
 	rdfs:domain :WorkItem .
 
@@ -240,7 +238,7 @@ Its value is a date-time.""" ;
 	
 :actualStartDate
 	a rdf:Property ;
-	rdfs:IsDefinedBy : ;
+	rdfs:isDefinedBy : ;
 	rdfs:label "actualStartDate" ;
 	rdfs:comment """actualStartDate is  either a property of a WorkItem or a Project.
 It is the actual start date of the work item or the project.
@@ -330,6 +328,30 @@ It is the identified date of the Risk.
 Its value is a date-time.""" ;
 	rdfs:domain :Issue .
 
+:issueCollectionContainer
+	a rdf:Property ;
+	rdfs:isDefinedBy : ;
+	rdfs:label "issueCollectionContainer" ;
+	rdfs:comment """issueCollectionContainer is a relation between a Project and an IssueCollectionContainer.""" ;
+	rdfs:domain :Project ;
+	rdfs:range :IssueCollectionContainer .
+
+:managedItemContainer
+	a rdf:Property ;
+	rdfs:isDefinedBy : ;
+	rdfs:label "managedItemContainer" ;
+	rdfs:comment """managedItemContainer is a relation between a Project and a ManagedItemContainer.""" ;
+	rdfs:domain :Project ;
+	rdfs:range :ManagedItemContainer .
+
+:measurementContainer
+	a rdf:Property ;
+	rdfs:isDefinedBy : ;
+	rdfs:label "measurementContainer" ;
+	rdfs:comment """measurementContainer is a relation between an Artifact and a MeasurementContainer.""" ;
+	rdfs:domain :Artifact ;
+	rdfs:range :MeasurementContainer .
+	
 :measures 
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
@@ -364,9 +386,17 @@ One Measurement observes zero or many Measures.""" ;
 	rdfs:domain :Measurement ;
 	rdfs:range :Measure .
 
+:planContainer
+	a rdf:Property ;
+	rdfs:isDefinedBy : ;
+	rdfs:label "planContainer" ;
+	rdfs:comment """planContainer is a relation between a Project and a PlanContainer.""" ;
+	rdfs:domain :Project ;
+	rdfs:range :PlanContainer .
+
 :plannedEndDate
 	a rdf:Property ;
-	rdfs:IsDefinedBy : ;
+	rdfs:isDefinedBy : ;
 	rdfs:label "plannedEndDate" ;
 	rdfs:comment """plannedEndDate is  either a property of a WorkItem or a Project.
 It is the planned end date of the work item or the project.
@@ -382,7 +412,7 @@ Its value is a date-time.""" ;
 
 :plannedStartDate
 	a rdf:Property ;
-	rdfs:IsDefinedBy : ;
+	rdfs:isDefinedBy : ;
 	rdfs:label "plannedStartDate" ;
 	rdfs:comment """plannedStartDate is either a property of WorkItem or Project.
 It is the planned start date of the work item or the project.
@@ -417,6 +447,14 @@ It is the raised date of the Issue.
 Its value is a date-time.""" ;
 	rdfs:domain :Issue .
 
+:reportContainer
+	a rdf:Property ;
+	rdfs:isDefinedBy : ;
+	rdfs:label "reportContainer" ;
+	rdfs:comment """reportContainer is a relation between a Project and a ReportContainer.""" ;
+	rdfs:domain :Project ;
+	rdfs:range :ReportContainer .
+
 
 :representedBy
 	a rdf:Property ;
@@ -440,6 +478,14 @@ The WorkItem is required by implementing Scopes.
 	rdfs:domain :WorkItem ;
 	rdfs:range :Artifact ;
 	rdfs:range :ScopeItem .
+
+:riskCollectionContainer
+	a rdf:Property ;
+	rdfs:isDefinedBy : ;
+	rdfs:label "riskCollectionContainer" ;
+	rdfs:comment """riskCollectionContainer is a relation between a Project and a RiskCollectionContainer.""" ;
+	rdfs:domain :Project ;
+	rdfs:range :RiskCollectionContainer .
 
 :stateOfIssue
 	a rdf:Property ;
