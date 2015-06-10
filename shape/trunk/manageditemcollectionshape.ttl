@@ -41,7 +41,7 @@
     oslc:propertyDefinition oslc_promcode:belongsTo ;
     dcterms:description "belongsTo is a relation between ManagedItemCollections and a Project. A project has several snapshots until completion. Sometimes a supplier or an acquirer operates several projects in parallel. The supplier or the acquirer identifies which snapshot should belong to a Project. " ;
     oslc:name "belongsTo" ;
-    oslc:valueType oslc:AnyResource ;
+    oslc:valueType oslc:Resource ;
     oslc:range oslc_promcode:Project ;
     oslc:valueShape shapebase:Project ;
     oslc:occurs oslc:Exactly-one .
@@ -49,7 +49,7 @@
     oslc:propertyDefinition oslc_promcode:collects;
     dcterms:description "ManagedItems included in this ManagedItemCollection. A ManagedItemCollection collects any type of ManagedItems such as ScopeItems, WorkItems, Artifacts, Risks, or Issues." ;
     oslc:name "collects" ;
-    oslc:valueType oslc:AnyResource ;
+    oslc:valueType oslc:Resource ;
     oslc:occurs oslc:Zero-or-many ;
     oslc:range oslc_promcode:ScopeItem, oslc_promcode:WorkItem, oslc_promcode:Artifact, oslc_promcode:Risk, oslc_promcode:Issues ;
     oslc:valueShape shapebase:ManagedItem

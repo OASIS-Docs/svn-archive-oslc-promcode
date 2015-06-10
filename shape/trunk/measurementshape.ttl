@@ -40,7 +40,7 @@
 One Measurement observes zero or many Measures." ;
     oslc:name "observes";
     oslc:occurs oslc:Zero-or-many;
-    oslc:valueType oslc:Resource;
+    oslc:valueType oslc:LocalResource;
     oslc:range oslc_promcode:Measure;
     oslc:valueShape shapebase:Measure
     .

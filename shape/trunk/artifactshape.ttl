@@ -12,17 +12,28 @@
     dcterms:title "Shape resource of an Artifact."^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:Artifact ;
     ext:extendsShape shapebase:ManagedItem ;
-    oslc:property <#measurementContainer>, <#producedFor>, <#isPartOf>
+    oslc:property <#measurementContainer>, <#producedFor>, <#isPartOf>, <#target>
     .
 
+<#target> a oslc:Property;
+    oslc:propertyDefinition oslc_promcode:target;
+    dcterms:description "target is a relation between an Artifact and Target.";
+    oslc:name "target" ;
+    oslc:occurs oslc:Zero-or-one ;
+    oslc:valueType oslc:LocalResource ;
+    oslc:range oslc_promcode:Target ;
+    oslc:valueShape shapebase:Target
+    .
+    
 <#measurementContainer> a oslc:Property ;
-    oslc:propertyDefinition oslc_promcode:MeasurementContainer;
-    dcterms:description "measurementContainer is a relation between a Artifact and MeasurementContainer.";
+    oslc:propertyDefinition oslc_promcode:measurementContainer;
+    dcterms:description "measurementContainer is a relation between an Artifact and MeasurementContainer.";
     oslc:name "measurementContainer" ;
     oslc:occurs oslc:Exactly-one ;
     oslc:valueType oslc:Resource ;
     oslc:range oslc_promcode:MeasurementContainer ;
-    oslc:valueShape shapebase:MeasurementContainer
+    oslc:valueShape shapebase:MeasurementContainer ;
+    oslc:readOnly true
     .
 
 <#isPartOf> a oslc:Property ;

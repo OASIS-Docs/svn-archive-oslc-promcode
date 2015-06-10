@@ -19,7 +19,7 @@
     dcterms:description "contains is a relation between a RiskCollectionContainer and a RiskCollection." ;
     oslc:name "contains" ;
     oslc:occurs oslc:Zero-or-many ;
-    oslc:valueType oslc:AnyResource ;
+    oslc:valueType oslc:Resource ;
     oslc:range oslc_promcode:RiskCollection ;
     oslc:valueShape shapebase:RiskCollection
     .

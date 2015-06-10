@@ -19,7 +19,7 @@
     dcterms:description "collects is a relation between RiskCollection and Risk. RiskCollection collects only Risks." ;
     oslc:name "collects" ;
     oslc:occurs oslc:Zero-or-many ;
-    oslc:valueType oslc:AnyResource ;
+    oslc:valueType oslc:Resource ;
     oslc:range oslc_promcode:Risk ;
     oslc:valueShape shapebase:Risk
     .

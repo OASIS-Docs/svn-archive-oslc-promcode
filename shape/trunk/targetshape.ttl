@@ -32,7 +32,7 @@
     dcterms:description "determins is a relation between a Target and a Measure. Before project execution, an acquirer and a supplier determine what type of measure should be used. Once selected, these measures are traced until project completion." ;
     oslc:name "determines";
     oslc:occurs oslc:Zero-or-many;
-    oslc:valueType oslc:Resource;
+    oslc:valueType oslc:LocalResource;
     oslc:range ems:Measure;
     oslc:valueShape shapebase:Measure
     .
