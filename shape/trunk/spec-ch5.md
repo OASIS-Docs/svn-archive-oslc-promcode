@@ -1,6 +1,70 @@
 # PROMCODE Resource Definitions
 Property value types that are not defined in the following sections, are defined in [OSLC Core][...].
 
+## HTTP Requests on PROMCODE Resources
+
+PROMCODE servers or clients MUST support following HTTP requests for PROMCODE resources.
+
+: HTTP requests for PROMCODE resources
+
+------------------------------------------------------------------------------------------------------------
+ Category       Resource type                   Request type    Operation
+--------------- ------------------------------- --------------- --------------------------------------------
+ Containers     ProjectContainer                GET             Returns container resource including
+                                                                its ldp:contains contents' URI.
+
+                PlanContainer                   POST            Generates resources. However, generating
+                                                                container resources are not supported.
+
+                ReportContainer                 PUT             Not supported.
+
+                RiskCollectionContainer         DELETE          Not supported.
+
+                IssueCollectionContainer
+
+                MeasurementContainer
+
+Container       Project                         GET             Returns the resource including
+Holders                                                         sub-resource URIs.
+
+                Artifact                        POST            Not Supported.
+                                                                
+                                                PUT             Updates the resource with request body.
+
+                                                DELETE          Deletes the resource.
+
+Writable        Plan                            GET             Returns the resource.
+Resources
+
+                Report                          POST            Not Supported.
+
+                RiskCollection                  PUT             Updates the resource with request body.
+
+                IssueCollection                 DELETE          Deletes the resource.
+
+                ScopeItem
+
+                WorkItem
+
+                Risk
+
+                Issue
+
+                Measurement
+
+Sub-resources   Target                          GET             Not supported. GET on Artifact resource
+                                                                returns these resources as inline.
+
+                Measure                         POST            Not supported.
+
+                                                PUT             Not supported. PUT on Artifact resource
+                                                                updates these resources.
+
+                                                DELETE          Not supported. DELETE on Artifact resource
+                                                                deletes these resources.
+------------------------------------------------------------------------------------------------------------
+
+
 ## Resource Shape
 
 ### Conventions
