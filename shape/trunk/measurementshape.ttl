@@ -36,11 +36,11 @@
 
 <#observes> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:observes;
-    dcterms:description "observes is a relation bewteen a Measurement and a Measure.
-One Measurement observes zero or many Measures." ;
+    dcterms:description "observes is a relation bewteen a Measurement and a Measure. One Measurement observes zero or many Measures. These Measures are inline resoures of a Measurement." ;
     oslc:name "observes";
     oslc:occurs oslc:Zero-or-many;
-    oslc:valueType oslc:LocalResource;
+    oslc:valueType oslc:Resource;
+    oslc:representation oslc:Inline;
     oslc:range oslc_promcode:Measure;
     oslc:valueShape shapebase:Measure
     .

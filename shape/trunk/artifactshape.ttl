@@ -17,10 +17,11 @@
 
 <#target> a oslc:Property;
     oslc:propertyDefinition oslc_promcode:target;
-    dcterms:description "target is a relation between an Artifact and Target.";
+    dcterms:description "target is a relation between an Artifact and Target. The Target is a inline resource of the Artifact.";
     oslc:name "target" ;
     oslc:occurs oslc:Zero-or-one ;
-    oslc:valueType oslc:LocalResource ;
+    oslc:valueType oslc:Resource ;
+    oslc:representation oslc:Inline; 
     oslc:range oslc_promcode:Target ;
     oslc:valueShape shapebase:Target
     .

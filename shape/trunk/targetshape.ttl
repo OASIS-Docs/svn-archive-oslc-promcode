@@ -29,10 +29,11 @@
     
 <#determines> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:determines;
-    dcterms:description "determins is a relation between a Target and a Measure. Before project execution, an acquirer and a supplier determine what type of measure should be used. Once selected, these measures are traced until project completion." ;
+    dcterms:description "determins is a relation between a Target and a Measure. A Measure is a inline resource of the Artifact, which is the range of definedFor relation. Before project execution, an acquirer and a supplier determine what type of measure should be used. Once selected, these measures are traced until project completion." ;
     oslc:name "determines";
     oslc:occurs oslc:Zero-or-many;
-    oslc:valueType oslc:LocalResource;
+    oslc:valueType oslc:Resource;
+    oslc:representation oslc:Inline;
     oslc:range ems:Measure;
     oslc:valueShape shapebase:Measure
     .
