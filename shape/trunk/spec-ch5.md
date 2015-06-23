@@ -3,14 +3,14 @@ Property value types that are not defined in the following sections, are defined
 
 ## HTTP Requests on PROMCODE Resources
 
-PROMCODE servers or clients MUST support following HTTP requests for PROMCODE resources.
+PROMCODE servers support following HTTP requests for PROMCODE resources.
 
 : HTTP requests for PROMCODE resources
 
 ------------------------------------------------------------------------------------------------------------
  Category       Resource type                   Request type    Operation
 --------------- ------------------------------- --------------- --------------------------------------------
- Containers     ProjectContainer                GET             Returns container resource including
+ Containers     ProjectContainer                GET(MUST)       Returns container resource including
                                                                 its ldp:contains contents' URI.
 
                 PlanContainer                   POST            Generates resources. However, generating
@@ -24,7 +24,7 @@ PROMCODE servers or clients MUST support following HTTP requests for PROMCODE re
 
                 MeasurementContainer
 
-Container       Project                         GET             Returns the resource including
+Container       Project                         GET(MUST)       Returns the resource including
 Holders                                                         sub-resource URIs.
 
                 Artifact                        POST            Not Supported.
@@ -33,7 +33,7 @@ Holders                                                         sub-resource URI
 
                                                 DELETE          Deletes the resource.
 
-Writable        Plan                            GET             Returns the resource.
+Writable        Plan                            GET(MUST)       Returns the resource.
 Resources
 
                 Report                          POST            Not Supported.
@@ -52,8 +52,8 @@ Resources
 
                 Measurement
 
-Sub-resources   Target                          GET             Not supported. GET on Artifact resource
-                                                                returns these resources as inline.
+Inline          Target                          GET(MUST)       Not supported. GET on Artifact resource
+Resources                                                       returns these resources as inline.
 
                 Measure                         POST            Not supported.
 

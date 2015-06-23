@@ -171,7 +171,7 @@ aside.example div.example div.example-title {
   
     <h2 property="bibo:subtitle" id="subtitle">OASIS Working Draft</h2>
   
-  <h2 id="x23-june-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-06-23T06:09:55.000Z"><time class="dt-published" datetime="2015-06-23">23 June 2015</time></h2>
+  <h2 id="x23-june-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-06-23T09:10:22.000Z"><time class="dt-published" datetime="2015-06-23">23 June 2015</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -1194,7 +1194,7 @@ Example of Project Model for Quality Management
 <p>Property value types that are not defined in the following sections, are defined in [OSLC Core][...].</p>
 <section rel="bibo:Chapter" resource="#http-requests-on-promcode-resources" typeof="bibo:Chapter" id="http-requests-on-promcode-resources" class="level2">
 <h3 id="h3_http-requests-on-promcode-resources" role="heading" aria-level="2"><span class="secno">5.1 </span>HTTP Requests on PROMCODE Resources</h3>
-<p>PROMCODE servers or clients <em title="MUST" class="rfc2119">MUST</em> support following HTTP requests for PROMCODE resources.</p>
+<p>PROMCODE servers support following HTTP requests for PROMCODE resources.</p>
 <table>
 <caption>HTTP requests for PROMCODE resources</caption>
 <colgroup><col style="width: 14%"><col style="width: 29%"><col style="width: 14%"><col style="width: 40%"></colgroup><thead>
@@ -1209,7 +1209,7 @@ Example of Project Model for Quality Management
 <tr class="odd">
 <td style="text-align: center;">Containers</td>
 <td style="text-align: left;">ProjectContainer</td>
-<td style="text-align: left;">GET</td>
+<td style="text-align: left;">GET(<em title="MUST" class="rfc2119">MUST</em>)</td>
 <td style="text-align: left;">Returns container resource including its ldp:contains contents' URI.</td>
 </tr>
 <tr class="even">
@@ -1245,7 +1245,7 @@ Example of Project Model for Quality Management
 <tr class="odd">
 <td style="text-align: center;">Container Holders</td>
 <td style="text-align: left;">Project</td>
-<td style="text-align: left;">GET</td>
+<td style="text-align: left;">GET(<em title="MUST" class="rfc2119">MUST</em>)</td>
 <td style="text-align: left;">Returns the resource including sub-resource URIs.</td>
 </tr>
 <tr class="even">
@@ -1269,7 +1269,7 @@ Example of Project Model for Quality Management
 <tr class="odd">
 <td style="text-align: center;">Writable Resources</td>
 <td style="text-align: left;">Plan</td>
-<td style="text-align: left;">GET</td>
+<td style="text-align: left;">GET(<em title="MUST" class="rfc2119">MUST</em>)</td>
 <td style="text-align: left;">Returns the resource.</td>
 </tr>
 <tr class="even">
@@ -1321,9 +1321,9 @@ Example of Project Model for Quality Management
 <td style="text-align: left;"></td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">Sub-resources</td>
+<td style="text-align: center;">Inline Resources</td>
 <td style="text-align: left;">Target</td>
-<td style="text-align: left;">GET</td>
+<td style="text-align: left;">GET(<em title="MUST" class="rfc2119">MUST</em>)</td>
 <td style="text-align: left;">Not supported. GET on Artifact resource returns these resources as inline.</td>
 </tr>
 <tr class="odd">
