@@ -97,13 +97,38 @@ retrieved at a implementation dependent URI.
 
 The Project Container resource **MUST** be a [LDP Basic Contaiener](http://www.w3.org/TR/ldp/#ldpbc) for [Project](#project-1) resource.
 
-### Creation of Resources
+### Resource Operations
+
+PROMCODE service providers MUST support resource operations defined by [LDP](#bib-LDP). 
+This section describes some notable behaviors.
+
+#### Create Resources
 
 PROMCODE consumers can create a PROMCODE resource through a corresponding PROMCODE LDP container.
 For example, [Plan](#plan-1) resource can be created by sending an HTTP POST resuest to a PlanContainer resource. 
-The behaviors are described in [LDP](#bib-LDP).
+The detailed behaviors are described in [LDP](#bib-LDP).
 
 To create Target and Measure resources, create an Artifact in RDF which has a Target and associated Measures, then submit HTTP POST request to ManagedItemContainer.
+
+PlanContainer, ReportContainer, ManagedItemContainer, RiskCollectionContainer, and IssueCollectionContainer resources are created implicitly when a Project resource is created.
+A MeasurementContainer resource is created implicitly when an Artifact resource is created.
+
+#### Update Resources
+
+PROMCODE service provider may support HTTP PUT or HTTP PATCH method to update resources. The detailed behaviors are described in [LDP](#bib-LDP).
+
+Because Target and Measure are inline resources, to update a Target resource in an Artifact resource and Measure resources in the Target resource, update the Artifact resource which has the Target resource by using HTTP PUT or PATCH method. 
+To update Measure resources in a Measurement resource, update the Measurement resource by using HTTP PUT or PATCH method.
+
+#### Delete Resources
+
+PROMCODE service provider may support HTTP DELETE method to delete resources. The detailed behaviors are described in [LDP](#bib-LDP).
+
+Because Target and Measure are inline resources, deleting an Artifact resource or a Measurement resource results in deleting Target and Measure resources implicitly. 
+
+PlanContainer, ReportContainer, ManagedItemContainer, RiskCollectionContainer, and IssueCollectionContainer resources are deleted implicitly when the Project resource which has the resources is deleted.
+A MeasurementContainer resource is deleted implicitly when the Artifact resource which has the MeasurementContainer resource is deleted.
+
 
 ### Query Capabilities
 
