@@ -171,7 +171,7 @@ aside.example div.example div.example-title {
   
     <h2 property="bibo:subtitle" id="subtitle">OASIS Working Draft</h2>
   
-  <h2 id="x23-june-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-06-23T09:10:22.000Z"><time class="dt-published" datetime="2015-06-23">23 June 2015</time></h2>
+  <h2 id="x24-june-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-06-24T04:28:07.000Z"><time class="dt-published" datetime="2015-06-24">24 June 2015</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -1322,13 +1322,13 @@ Example of Project Model for Quality Management
 </tr>
 <tr class="even">
 <td style="text-align: center;">Inline Resources</td>
-<td style="text-align: left;">Target</td>
+<td style="text-align: left;">Measure</td>
 <td style="text-align: left;">GET(<em title="MUST" class="rfc2119">MUST</em>)</td>
 <td style="text-align: left;">Not supported. GET on Artifact resource returns these resources as inline.</td>
 </tr>
 <tr class="odd">
 <td style="text-align: center;"></td>
-<td style="text-align: left;">Measure</td>
+<td style="text-align: left;"></td>
 <td style="text-align: left;">POST</td>
 <td style="text-align: left;">Not supported.</td>
 </tr>
@@ -1813,11 +1813,11 @@ Example of Project Model for Quality Management
 
 <tr>
   <td><code>oslc_promcode:target</code></td>
-  <td>Zero-or-one</td>
+  <td>Zero-or-many</td>
   <td>unspecified</td>
   <td>Resource</td>
-  <td>Target</td>
-  <td>target is a relation between an Artifact and Target. The Target is a inline resource of the Artifact.</td>
+  <td>Measure</td>
+  <td>target is a relation between an Artifact and Measure. The Measure is an inline resource of the Artifact.</td>
 </tr>
 
 <tr>
@@ -1849,53 +1849,8 @@ Example of Project Model for Quality Management
 
 </tbody></table>
 </section>
-<section rel="bibo:Chapter" resource="#target-1" typeof="bibo:Chapter" id="target-1" class="level3">
-<h4 id="h4_target-1" role="heading" aria-level="3"><span class="secno">5.2.9 </span>Target</h4>
-<p>A <code>Target</code> links between an <code>Artifact</code> and planned <code>Measure</code>s which should be achieved by a supplier until the project completes.</p>
-<ul>
-<li><strong>Name:</strong> <code>Target</code></li>
-<li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#Target</code></li>
-<li><strong>Summary:</strong> Shape resource of a Target.</li>
-
-</ul>
-
-<b>Target Properties</b>
-
-<table class="simple">
-<thead>
-<tr>
-  <th><em>Prefixed Name</em></th>
-  <th><em>Occurs</em></th>
-  <th><em>Read-only</em></th>
-  <th><em>Value-type</em></th>
-  <th><em>Range</em></th>
-  <th><em>Description</em></th>
-</tr>
-</thead>
-<tbody>
-
-<tr>
-  <td><code>oslc_promcode:determines</code></td>
-  <td>Zero-or-many</td>
-  <td>unspecified</td>
-  <td>Resource</td>
-  <td>Measure</td>
-  <td>determins is a relation between a Target and a Measure. A Measure is a inline resource of the Artifact, which is the range of definedFor relation. Before project execution, an acquirer and a supplier determine what type of measure should be used. Once selected, these measures are traced until project completion.</td>
-</tr>
-
-<tr>
-  <td><code>oslc_promcode:definedFor</code></td>
-  <td>Exactly-one</td>
-  <td>unspecified</td>
-  <td>Resource</td>
-  <td>Artifact</td>
-  <td>definedFor is a relation between a Target and an Artifact. Before project execution, an acquirer and a supplier define a criterion for an artifact. The criterion may relate quality assurance. The supplier makes effort to achieve the criteria until project completion. Some artifacts may have no criterion. </td>
-</tr>
-
-</tbody></table>
-</section>
 <section rel="bibo:Chapter" resource="#measure-1" typeof="bibo:Chapter" id="measure-1" class="level3">
-<h4 id="h4_measure-1" role="heading" aria-level="3"><span class="secno">5.2.10 </span>Measure</h4>
+<h4 id="h4_measure-1" role="heading" aria-level="3"><span class="secno">5.2.9 </span>Measure</h4>
 <p>A <code>Measure</code> is an observation of some measurable quality aspect of an <code>Artifact</code>.</p>
 <ul>
 <li><strong>Name:</strong> <code>Measure</code></li>
@@ -1943,7 +1898,7 @@ Example of Project Model for Quality Management
   <td>unspecified</td>
   <td>decimal</td>
   <td>N/A</td>
-  <td>value is a property of a Measure. It is either the actual value of a Measurement or criteria value of a Target.</td>
+  <td>value is a property of a Measure. It is either the actual value of a Measurement or criteria value of a target Artifact.</td>
 </tr>
 
 <tr>
@@ -1958,7 +1913,7 @@ Example of Project Model for Quality Management
 </tbody></table>
 </section>
 <section rel="bibo:Chapter" resource="#risk-1" typeof="bibo:Chapter" id="risk-1" class="level3">
-<h4 id="h4_risk-1" role="heading" aria-level="3"><span class="secno">5.2.11 </span>Risk</h4>
+<h4 id="h4_risk-1" role="heading" aria-level="3"><span class="secno">5.2.10 </span>Risk</h4>
 <p>A <code>Risk</code> is a potential problem that must be controlled before it occurs in order to meet the objectives of the <code>Project</code>. Failure to control the situation may result in negative consequences for the <code>Project</code>, such as a schedule delay.</p>
 <p>After a <code>Risk</code> actually occurs, it typically becomes an <code>Issue</code>.</p>
 <ul>
@@ -2013,7 +1968,7 @@ Example of Project Model for Quality Management
 </tbody></table>
 </section>
 <section rel="bibo:Chapter" resource="#issue-1" typeof="bibo:Chapter" id="issue-1" class="level3">
-<h4 id="h4_issue-1" role="heading" aria-level="3"><span class="secno">5.2.12 </span>Issue</h4>
+<h4 id="h4_issue-1" role="heading" aria-level="3"><span class="secno">5.2.11 </span>Issue</h4>
 <p>An <code>Issue</code> is a situation that must be resolved in order to meet the objectives of a project. Failure to resolve the situation may result in negative consequences for the project, such as a schedule delay.</p>
 <ul>
 <li><strong>Name:</strong> <code>Issue</code></li>
@@ -2067,7 +2022,7 @@ Example of Project Model for Quality Management
 </tbody></table>
 </section>
 <section rel="bibo:Chapter" resource="#riskcollectioncontainer" typeof="bibo:Chapter" id="riskcollectioncontainer" class="level3">
-<h4 id="h4_riskcollectioncontainer" role="heading" aria-level="3"><span class="secno">5.2.13 </span>RiskCollectionContainer</h4>
+<h4 id="h4_riskcollectioncontainer" role="heading" aria-level="3"><span class="secno">5.2.12 </span>RiskCollectionContainer</h4>
 <p>A <code>RiskCollectionContainer</code> resource is a container for <code>RiskCollection</code> resources. A <code>RiskCollection</code> resource can be created by sending an <code>HTTP POST</code> request to a <code>RiskCollectionContainer</code> resource.</p>
 <ul>
 <li><strong>Name:</strong> <code>RiskCollectionContainer</code></li>
@@ -2103,7 +2058,7 @@ Example of Project Model for Quality Management
 </tbody></table>
 </section>
 <section rel="bibo:Chapter" resource="#manageditemcollection-1" typeof="bibo:Chapter" id="manageditemcollection-1" class="level3">
-<h4 id="h4_manageditemcollection-1" role="heading" aria-level="3"><span class="secno">5.2.14 </span>ManagedItemCollection</h4>
+<h4 id="h4_manageditemcollection-1" role="heading" aria-level="3"><span class="secno">5.2.13 </span>ManagedItemCollection</h4>
 <p><code>ManagedItemCollection</code> is a super class which abstracts four kinds of collections of managed entities, that is, <code>Plan</code>, <code>Report</code>, <code>RiskCollection</code>, and <code>IssueCollection</code>. A <code>ManagedItemCollection</code> must belong to a <code>Project</code>.</p>
 <ul>
 <li><strong>Name:</strong> <code>ManagedItemCollection</code></li>
@@ -2175,7 +2130,7 @@ Example of Project Model for Quality Management
 </tbody></table>
 </section>
 <section rel="bibo:Chapter" resource="#riskcollection-1" typeof="bibo:Chapter" id="riskcollection-1" class="level3">
-<h4 id="h4_riskcollection-1" role="heading" aria-level="3"><span class="secno">5.2.15 </span>RiskCollection</h4>
+<h4 id="h4_riskcollection-1" role="heading" aria-level="3"><span class="secno">5.2.14 </span>RiskCollection</h4>
 <p>A <code>RiskCollection</code> is a collection, or a snapshot, of <code>Risk</code>s.</p>
 <p>Only <code>Risk</code>s can be collected in a <code>RiskCollection</code>. It may collect all <code>Risk</code>s of the <code>Project</code> on a specific date, however, it also may collect <code>Risk</code>s of some category, such as status, priority, related <code>ScopeItem</code>, and so on.</p>
 <ul>
@@ -2212,7 +2167,7 @@ Example of Project Model for Quality Management
 </tbody></table>
 </section>
 <section rel="bibo:Chapter" resource="#issuecollectioncontainer" typeof="bibo:Chapter" id="issuecollectioncontainer" class="level3">
-<h4 id="h4_issuecollectioncontainer" role="heading" aria-level="3"><span class="secno">5.2.16 </span>IssueCollectionContainer</h4>
+<h4 id="h4_issuecollectioncontainer" role="heading" aria-level="3"><span class="secno">5.2.15 </span>IssueCollectionContainer</h4>
 <p>An <code>IssueCollectionContainer</code> resource is a container for an <code>IssueCollection</code> resources. An <code>IssueCollection</code> resource can be created by sending an <code>HTTP POST</code> request to an <code>IssueCollectionContainer</code> resource.</p>
 <ul>
 <li><strong>Name:</strong> <code>IssueCollection</code></li>
@@ -2248,7 +2203,7 @@ Example of Project Model for Quality Management
 </tbody></table>
 </section>
 <section rel="bibo:Chapter" resource="#issuecollection-1" typeof="bibo:Chapter" id="issuecollection-1" class="level3">
-<h4 id="h4_issuecollection-1" role="heading" aria-level="3"><span class="secno">5.2.17 </span>IssueCollection</h4>
+<h4 id="h4_issuecollection-1" role="heading" aria-level="3"><span class="secno">5.2.16 </span>IssueCollection</h4>
 <p>An <code>IssueCollection</code> is a collection, or a snapshot, of issues.</p>
 <p>Only <code>Issue</code>s can be collected in an <code>IssueCollection</code>. It may collects all <code>Issue</code>s of the <code>Project</code> on a specific date, however, it also may collect <code>Issue</code>s of some category, such as status, priority, related <code>ScopeItem</code>, and so on.</p>
 <ul>
@@ -2285,7 +2240,7 @@ Example of Project Model for Quality Management
 </tbody></table>
 </section>
 <section rel="bibo:Chapter" resource="#plancontainer" typeof="bibo:Chapter" id="plancontainer" class="level3">
-<h4 id="h4_plancontainer" role="heading" aria-level="3"><span class="secno">5.2.18 </span>PlanContainer</h4>
+<h4 id="h4_plancontainer" role="heading" aria-level="3"><span class="secno">5.2.17 </span>PlanContainer</h4>
 <p>A <code>PlanContainer</code> resource is a container for <code>Plan</code> resources. A <code>Plan</code> resource can be created by sending an <code>HTTP POST</code> request to a <code>PlanContainer</code> resource.</p>
 <ul>
 <li><strong>Name:</strong> <code>PlanContainer</code></li>
@@ -2321,8 +2276,8 @@ Example of Project Model for Quality Management
 </tbody></table>
 </section>
 <section rel="bibo:Chapter" resource="#plan-1" typeof="bibo:Chapter" id="plan-1" class="level3">
-<h4 id="h4_plan-1" role="heading" aria-level="3"><span class="secno">5.2.19 </span>Plan</h4>
-<p>A <code>Plan</code> is a <code>ManagedItemCollection</code> which is typically a collection of planned <code>ScopeItems</code>, <code>WorkItems</code>, and <code>Artifacts</code> together with associated <code>Target</code>s and <code>Measure</code>s. However, a <code>Plan</code> may collect any type of <code>ManagedItems</code>.</p>
+<h4 id="h4_plan-1" role="heading" aria-level="3"><span class="secno">5.2.18 </span>Plan</h4>
+<p>A <code>Plan</code> is a <code>ManagedItemCollection</code> which is typically a collection of planned <code>ScopeItems</code>, <code>WorkItems</code>, and <code>Artifacts</code> together with <code>Measure</code>s. However, a <code>Plan</code> may collect any type of <code>ManagedItems</code>.</p>
 <ul>
 <li><strong>Name:</strong> <code>Plan</code></li>
 <li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#Plan</code></li>
@@ -2348,7 +2303,7 @@ Example of Project Model for Quality Management
 </tbody></table>
 </section>
 <section rel="bibo:Chapter" resource="#reportcontainer" typeof="bibo:Chapter" id="reportcontainer" class="level3">
-<h4 id="h4_reportcontainer" role="heading" aria-level="3"><span class="secno">5.2.20 </span>ReportContainer</h4>
+<h4 id="h4_reportcontainer" role="heading" aria-level="3"><span class="secno">5.2.19 </span>ReportContainer</h4>
 <p>A <code>ReportContainer</code> resource is a container for <code>Report</code> resources. A <code>Report</code> resource can be created by sending an <code>HTTP POST</code> request to a <code>ReportContainer</code> resource.</p>
 <ul>
 <li><strong>Name:</strong> <code>ReportContainer</code></li>
@@ -2384,7 +2339,7 @@ Example of Project Model for Quality Management
 </tbody></table>
 </section>
 <section rel="bibo:Chapter" resource="#report-1" typeof="bibo:Chapter" id="report-1" class="level3">
-<h4 id="h4_report-1" role="heading" aria-level="3"><span class="secno">5.2.21 </span>Report</h4>
+<h4 id="h4_report-1" role="heading" aria-level="3"><span class="secno">5.2.20 </span>Report</h4>
 <p>A <code>Report</code> is a collection, or a snapshot, of managed entities which is submitted by a supplier for project monitoring.</p>
 <p>A <code>Report</code> is a <code>ManagedItemCollection</code> which is typically a collection of <code>ScopeItems</code>, <code>WorkItem</code>s, and <code>Artifact</code>s together with associated <code>Measurement</code>s and <code>Measure</code>s. However, a <code>Report</code> may collect any type of <code>ManagedItem</code>s. It represents the situation of the <code>Project</code> on a specific date.</p>
 <ul>
@@ -2421,7 +2376,7 @@ Example of Project Model for Quality Management
 </tbody></table>
 </section>
 <section rel="bibo:Chapter" resource="#measurementcontainer" typeof="bibo:Chapter" id="measurementcontainer" class="level3">
-<h4 id="h4_measurementcontainer" role="heading" aria-level="3"><span class="secno">5.2.22 </span>MeasurementContainer</h4>
+<h4 id="h4_measurementcontainer" role="heading" aria-level="3"><span class="secno">5.2.21 </span>MeasurementContainer</h4>
 <p>A <code>MeasurementContainer</code> resource is a container for <code>Measurement</code> resources. A <code>Measurement</code> resource can be created by sending an <code>HTTP POST</code> request to a <code>MeasurementContainer</code> resource.</p>
 <ul>
 <li><strong>Name:</strong> <code>MeasurementContainer</code></li>
@@ -2457,7 +2412,7 @@ Example of Project Model for Quality Management
 </tbody></table>
 </section>
 <section rel="bibo:Chapter" resource="#measurement-1" typeof="bibo:Chapter" id="measurement-1" class="level3">
-<h4 id="h4_measurement-1" role="heading" aria-level="3"><span class="secno">5.2.23 </span>Measurement</h4>
+<h4 id="h4_measurement-1" role="heading" aria-level="3"><span class="secno">5.2.22 </span>Measurement</h4>
 <p>A <code>Measurement</code> links between an <code>Artifact</code> and actual measures of it. It also represents the date on which the measures are measured.</p>
 <ul>
 <li><strong>Name:</strong> <code>Measurement</code></li>

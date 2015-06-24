@@ -52,10 +52,10 @@ Resources
 
                 Measurement
 
-Inline          Target                          GET(MUST)       Not supported. GET on Artifact resource
+Inline          Measure                         GET(MUST)       Not supported. GET on Artifact resource
 Resources                                                       returns these resources as inline.
 
-                Measure                         POST            Not supported.
+                                                POST            Not supported.
 
                                                 PUT             Not supported. PUT on Artifact resource
                                                                 updates these resources.
@@ -176,17 +176,6 @@ An `Artifact` is a work product that is produced in a project such as design doc
  data-include-replace='true' 
  data-include-format='html'></div> 
 
-### Target
-
-A `Target` links between an `Artifact` and planned `Measure`s which should be achieved by a supplier until the project completes.
-
-<div title='Shape of Target' 
- data-include='./targetshape.ttl' 
- data-oninclude='shapeToSpec' 
- data-include-sync='true' 
- data-include-replace='true' 
- data-include-format='html'></div> 
-
 ### Measure
 
 A `Measure` is an observation of some measurable quality aspect of an `Artifact`.
@@ -299,7 +288,7 @@ A `PlanContainer` resource is a container for `Plan` resources. A
  data-include-format='html'></div> 
 
 ### Plan
-A `Plan` is a `ManagedItemCollection` which is typically a collection of planned `ScopeItems`, `WorkItems`, and `Artifacts` together with associated `Target`s and `Measure`s. However, a `Plan` may collect any type of `ManagedItems`.
+A `Plan` is a `ManagedItemCollection` which is typically a collection of planned `ScopeItems`, `WorkItems`, and `Artifacts` together with `Measure`s. However, a `Plan` may collect any type of `ManagedItems`.
 
 <div title='Shape of Plan' 
  data-include='./planshape.ttl' 

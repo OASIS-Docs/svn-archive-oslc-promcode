@@ -23,7 +23,7 @@
 
 <#value> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:value ;
-    dcterms:description "value is a property of a Measure. It is either the actual value of a Measurement or criteria value of a Target.";
+    dcterms:description "value is a property of a Measure. It is either the actual value of a Measurement or criteria value of a target Artifact.";
     oslc:name "value" ;
     oslc:valueType xsd:decimal ;
     oslc:occurs oslc:Exactly-one .
