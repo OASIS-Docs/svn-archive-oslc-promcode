@@ -114,11 +114,11 @@ A subclass of ManagedItem resource, such as ScopeItem, WorkItem, Artifact, Issue
 A Measurement resource can be created by sending an HTTP POST request to a MeasurementContainer resource.""" .
 
 
-:Target
-	a rdfs:Class ;
-	rdfs:isDefinedBy : ;
-	rdfs:label "Target" ;
-	rdfs:comment """A Target resource links between an Artifact and planned measures which should be achieved by a supplier until the Project completes.""" .
+#:Target
+#	a rdfs:Class ;
+#	rdfs:isDefinedBy : ;
+#	rdfs:label "Target" ;
+#	rdfs:comment """A Target resource links between an Artifact and planned measures which should be achieved by a supplier until the Project completes.""" .
 
 :Measure
 	a rdfs:Class ;
@@ -132,7 +132,7 @@ A Measurement resource can be created by sending an HTTP POST request to a Measu
 	rdfs:isDefinedBy : ;
 	rdfs:label "Plan" ;
 	rdfs:comment """A Plan resource is a collection, or a snapshot, of ManagedItems which is agreed between the acquirer and suppliers at project initiation. 
-A Plan is a ManagedItemCollection which is typically a collection of planned ScopeItems, WorkItems, and Artifacts together with associated Targets and Measures. 
+A Plan is a ManagedItemCollection which is typically a collection of planned ScopeItems, WorkItems, and Artifacts together with associated Measures. 
 However, a Plan may collect any type of ManagedItems.""" .
 
 :PlanContainer
@@ -288,27 +288,27 @@ It is the date on which ManagedItemCollection collects ManagedItems.""" ;
 	rdfs:domain :Measurement ;	
 	rdfs:domain :ManagedItemCollection .	
 
-:definedFor
-	a rdf:Property ;
-	rdfs:isDefinedBy : ;
-	rdfs:label "definedFor" ;
-	rdfs:comment """definedFor is a relation between a Target and an Artifact. 
-Before project execution, an acquirer and a supplier define a criterion for an artifact. 
-The criterion may relate quality assurance. 
-The supplier makes effort to achieve the criteria until project completion. 
-Some artifacts may have no criterion. """;
-	rdfs:domain :Target ;
-	rdfs:range :Artifact .
+#:definedFor
+#	a rdf:Property ;
+#	rdfs:isDefinedBy : ;
+#	rdfs:label "definedFor" ;
+#	rdfs:comment """definedFor is a relation between a Target and an Artifact. 
+#Before project execution, an acquirer and a supplier define a criterion for an artifact. 
+#The criterion may relate quality assurance. 
+#The supplier makes effort to achieve the criteria until project completion. 
+#Some artifacts may have no criterion. """;
+#	rdfs:domain :Target ;
+#	rdfs:range :Artifact .
 
-:determines
-	a rdf:Property ;
-	rdfs:isDefinedBy : ;
-	rdfs:label "determines" ;
-	rdfs:comment """determins is a relation between a Target and Measures. 
-Before project execution, an acquirer and a supplier determine what type of measure should be used for each target artifact. 
-Once selected, these measures are traced until project completion.""" ;
-	rdfs:domain :Target ;
-	rdfs:range :Measure .
+#:determines
+#	a rdf:Property ;
+#	rdfs:isDefinedBy : ;
+#	rdfs:label "determines" ;
+#	rdfs:comment """determins is a relation between a Target and Measures. 
+#Before project execution, an acquirer and a supplier determine what type of measure should be used for each target artifact. 
+#Once selected, these measures are traced until project completion.""" ;
+#	rdfs:domain :Target ;
+#	rdfs:range :Measure .
 
 :identifiedBy
 	a rdf:Property ;
@@ -502,7 +502,14 @@ The State resources defines set of values which represent state of the Issue."""
 	rdfs:comment """stateOfRisk is a relation between a Risk and a State.
 The State resources defines set of values which represent state of the Risk.""" ;
 	rdfs:domain :Issue .
-	
+
+:target
+	a rdf:Property ;
+	rdfs:isDefinedBy : ;
+	rdfs:label "target" ;
+	rdfs:comment """target is a relation between an Artifact and a Measure. The Measure is an inline resource of the Artifact.""" ;
+	rdfs:domain :Artifact .
+
 :unitOfMeasure
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
@@ -526,7 +533,7 @@ It defines volume of size which all the ScopeItems in the Project refer to. """ 
 	rdfs:isDefinedBy : ;
 	rdfs:label "value" ;
 	rdfs:comment """value is a property of a Measure.
-It is either the actual value of a Measurement or criteria value of a Target.""" ;
+It is either the actual value of a Measurement or criteria value of an Artifact.""" ;
 	rdfs:domain :Measure .
 
 	

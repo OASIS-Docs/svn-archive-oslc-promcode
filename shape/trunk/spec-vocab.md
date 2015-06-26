@@ -29,13 +29,13 @@ This is a DRAFT vocabulary. It is under review by the OASIS OSLC PROMCODE Techni
 				
 ###RDFS Classes in this namespace{#rdfs-classes-in-this-namespace}
 <p>
-<a href="#Artifact">Artifact</a>, <a href="#Issue">Issue</a>, <a href="#IssueCollection">IssueCollection</a>, <a href="#IssueCollectionContainer">IssueCollectionContainer</a>, <a href="#ManagedItem">ManagedItem</a>, <a href="#ManagedItemCollection">ManagedItemCollection</a>, <a href="#ManagedItemContainer">ManagedItemContainer</a>, <a href="#Measure">Measure</a>, <a href="#Measurement">Measurement</a>, <a href="#MeasurementContainer">MeasurementContainer</a>, <a href="#Plan">Plan</a>, <a href="#PlanContainer">PlanContainer</a>, <a href="#Project">Project</a>, <a href="#ProjectContainer">ProjectContainer</a>, <a href="#Report">Report</a>, <a href="#ReportContainer">ReportContainer</a>, <a href="#Risk">Risk</a>, <a href="#RiskCollection">RiskCollection</a>, <a href="#RiskCollectionContainer">RiskCollectionContainer</a>, <a href="#ScopeItem">ScopeItem</a>, <a href="#Target">Target</a>, <a href="#WorkItem">WorkItem</a>
+<a href="#Artifact">Artifact</a>, <a href="#Issue">Issue</a>, <a href="#IssueCollection">IssueCollection</a>, <a href="#IssueCollectionContainer">IssueCollectionContainer</a>, <a href="#ManagedItem">ManagedItem</a>, <a href="#ManagedItemCollection">ManagedItemCollection</a>, <a href="#ManagedItemContainer">ManagedItemContainer</a>, <a href="#Measure">Measure</a>, <a href="#Measurement">Measurement</a>, <a href="#MeasurementContainer">MeasurementContainer</a>, <a href="#Plan">Plan</a>, <a href="#PlanContainer">PlanContainer</a>, <a href="#Project">Project</a>, <a href="#ProjectContainer">ProjectContainer</a>, <a href="#Report">Report</a>, <a href="#ReportContainer">ReportContainer</a>, <a href="#Risk">Risk</a>, <a href="#RiskCollection">RiskCollection</a>, <a href="#RiskCollectionContainer">RiskCollectionContainer</a>, <a href="#ScopeItem">ScopeItem</a>, <a href="#WorkItem">WorkItem</a>
 </p>
 								
 
 ###RDF Properties in this namespace{#rdf-properties-in-this-namespace}
 <p>
-<a href="#actualEndDate">actualEndDate</a>, <a href="#actualSize">actualSize</a>, <a href="#actualStartDate">actualStartDate</a>, <a href="#belongsTo">belongsTo</a>, <a href="#collects">collects</a>, <a href="#correspondsTo">correspondsTo</a>, <a href="#date">date</a>, <a href="#definedFor">definedFor</a>, <a href="#determines">determines</a>, <a href="#identifiedBy">identifiedBy</a>, <a href="#identifiedDate">identifiedDate</a>, <a href="#issueCollectionContainer">issueCollectionContainer</a>, <a href="#managedItemContainer">managedItemContainer</a>, <a href="#measurementContainer">measurementContainer</a>, <a href="#measures">measures</a>, <a href="#metric">metric</a>, <a href="#metricOfScopeItemSize">metricOfScopeItemSize</a>, <a href="#observes">observes</a>, <a href="#planContainer">planContainer</a>, <a href="#plannedEndDate">plannedEndDate</a>, <a href="#plannedSize">plannedSize</a>, <a href="#plannedStartDate">plannedStartDate</a>, <a href="#producedFor">producedFor</a>, <a href="#raisedBy">raisedBy</a>, <a href="#raisedDate">raisedDate</a>, <a href="#reportContainer">reportContainer</a>, <a href="#representedBy">representedBy</a>, <a href="#requiredBy">requiredBy</a>, <a href="#riskCollectionContainer">riskCollectionContainer</a>, <a href="#stateOfIssue">stateOfIssue</a>, <a href="#stateOfRisk">stateOfRisk</a>, <a href="#unitOfMeasure">unitOfMeasure</a>, <a href="#unitOfScopeItemSize">unitOfScopeItemSize</a>, <a href="#value">value</a>
+<a href="#actualEndDate">actualEndDate</a>, <a href="#actualSize">actualSize</a>, <a href="#actualStartDate">actualStartDate</a>, <a href="#belongsTo">belongsTo</a>, <a href="#collects">collects</a>, <a href="#correspondsTo">correspondsTo</a>, <a href="#date">date</a>, <a href="#identifiedBy">identifiedBy</a>, <a href="#identifiedDate">identifiedDate</a>, <a href="#issueCollectionContainer">issueCollectionContainer</a>, <a href="#managedItemContainer">managedItemContainer</a>, <a href="#measurementContainer">measurementContainer</a>, <a href="#measures">measures</a>, <a href="#metric">metric</a>, <a href="#metricOfScopeItemSize">metricOfScopeItemSize</a>, <a href="#observes">observes</a>, <a href="#planContainer">planContainer</a>, <a href="#plannedEndDate">plannedEndDate</a>, <a href="#plannedSize">plannedSize</a>, <a href="#plannedStartDate">plannedStartDate</a>, <a href="#producedFor">producedFor</a>, <a href="#raisedBy">raisedBy</a>, <a href="#raisedDate">raisedDate</a>, <a href="#reportContainer">reportContainer</a>, <a href="#representedBy">representedBy</a>, <a href="#requiredBy">requiredBy</a>, <a href="#riskCollectionContainer">riskCollectionContainer</a>, <a href="#stateOfIssue">stateOfIssue</a>, <a href="#stateOfRisk">stateOfRisk</a>, <a href="#target">target</a>, <a href="#unitOfMeasure">unitOfMeasure</a>, <a href="#unitOfScopeItemSize">unitOfScopeItemSize</a>, <a href="#value">value</a>
 </p>
 
 ###actualEndDate{#actualEndDate}
@@ -98,13 +98,13 @@ An artifact may be physical or digital.</p><div class="is-subclass-of">
 <li>
 <a href="#producedFor">oslc_promcode:producedFor</a>
 </li>
+<li>
+<a href="#target">oslc_promcode:target</a>
+</li>
 </ul>
 </div><div class="is-range-of">
 <strong>Is range of:</strong>
 <ul>
-<li>
-<a href="#definedFor">oslc_promcode:definedFor</a>
-</li>
 <li>
 <a href="#measures">oslc_promcode:measures</a>
 </li>
@@ -187,48 +187,6 @@ It is the date on which ManagedItemCollection collects ManagedItems.</p><div cla
 </li>
 <li>
 <a href="#Measurement">oslc_promcode:Measurement</a>
-</li>
-</ul>
-</div>
-
-###definedFor{#definedFor}
-<p>
-<a href="#definedFor">oslc_promcode:definedFor</a> is an RDF property.</p><p>definedFor is a relation between a Target and an Artifact. &#13;
-Before project execution, an acquirer and a supplier define a criterion for an artifact. &#13;
-The criterion may relate quality assurance. &#13;
-The supplier makes effort to achieve the criteria until project completion. &#13;
-Some artifacts may have no criterion. </p><div class="has-domain">
-<strong>Has domain:</strong>
-<ul>
-<li>
-<a href="#Target">oslc_promcode:Target</a>
-</li>
-</ul>
-</div><div class="has-range">
-<strong>Has range:</strong>
-<ul>
-<li>
-<a href="#Artifact">oslc_promcode:Artifact</a>
-</li>
-</ul>
-</div>
-
-###determines{#determines}
-<p>
-<a href="#determines">oslc_promcode:determines</a> is an RDF property.</p><p>determins is a relation between a Target and Measures. &#13;
-Before project execution, an acquirer and a supplier determine what type of measure should be used for each target artifact. &#13;
-Once selected, these measures are traced until project completion.</p><div class="has-domain">
-<strong>Has domain:</strong>
-<ul>
-<li>
-<a href="#Target">oslc_promcode:Target</a>
-</li>
-</ul>
-</div><div class="has-range">
-<strong>Has range:</strong>
-<ul>
-<li>
-<a href="#Measure">oslc_promcode:Measure</a>
 </li>
 </ul>
 </div>
@@ -463,9 +421,6 @@ A subclass of ManagedItem resource, such as ScopeItem, WorkItem, Artifact, Issue
 <strong>Is range of:</strong>
 <ul>
 <li>
-<a href="#determines">oslc_promcode:determines</a>
-</li>
-<li>
 <a href="#observes">oslc_promcode:observes</a>
 </li>
 </ul>
@@ -583,7 +538,7 @@ One Measurement observes zero or many Measures.</p><div class="has-domain">
 ###Plan{#Plan}
 <p>
 <a href="#Plan">oslc_promcode:Plan</a> is an RDF class.</p><p>A Plan resource is a collection, or a snapshot, of ManagedItems which is agreed between the acquirer and suppliers at project initiation. &#13;
-A Plan is a ManagedItemCollection which is typically a collection of planned ScopeItems, WorkItems, and Artifacts together with associated Targets and Measures. &#13;
+A Plan is a ManagedItemCollection which is typically a collection of planned ScopeItems, WorkItems, and Artifacts together with associated Measures. &#13;
 However, a Plan may collect any type of ManagedItems.</p><div class="is-subclass-of">
 <strong>Is subclass of:</strong>
 <ul>
@@ -987,16 +942,13 @@ The State resources defines set of values which represent state of the Risk.</p>
 </ul>
 </div>
 
-###Target{#Target}
+###target{#target}
 <p>
-<a href="#Target">oslc_promcode:Target</a> is an RDF class.</p><p>A Target resource links between an Artifact and planned measures which should be achieved by a supplier until the Project completes.</p><div class="is-domain-of">
-<strong>Is domain of:</strong>
+<a href="#target">oslc_promcode:target</a> is an RDF property.</p><p>target is a relation between an Artifact and a Measure. The Measure is an inline resource of the Artifact.</p><div class="has-domain">
+<strong>Has domain:</strong>
 <ul>
 <li>
-<a href="#definedFor">oslc_promcode:definedFor</a>
-</li>
-<li>
-<a href="#determines">oslc_promcode:determines</a>
+<a href="#Artifact">oslc_promcode:Artifact</a>
 </li>
 </ul>
 </div>
@@ -1030,7 +982,7 @@ It defines volume of size which all the ScopeItems in the Project refer to. </p>
 ###value{#value}
 <p>
 <a href="#value">oslc_promcode:value</a> is an RDF property.</p><p>value is a property of a Measure.&#13;
-It is either the actual value of a Measurement or criteria value of a Target.</p><div class="has-domain">
+It is either the actual value of a Measurement or criteria value of an Artifact.</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
