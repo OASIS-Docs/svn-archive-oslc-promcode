@@ -1,69 +1,152 @@
 # PROMCODE Resource Definitions
-Property value types that are not defined in the following sections, are defined in [OSLC Core][...].
+
+Property value types that are not defined in the following sections,
+are defined in [OSLC Core][...].
 
 ## HTTP Requests on PROMCODE Resources
 
-PROMCODE servers support following HTTP requests for PROMCODE resources.
+PROMCODE resources are categorized as three kinds: containers,
+inline resources and top-level resources.
 
-: HTTP requests for PROMCODE resources
+Containers are LDP container resources. Containers MUST accept GET
+requests which returns the resource with their contents URI as
+`ldp:contains` range. Containers MAY accept POST requests to generate
+new corresponding resource as their contents.
 
-------------------------------------------------------------------------------------------------------------
- Category       Resource type                   Request type    Operation
---------------- ------------------------------- --------------- --------------------------------------------
- Containers     ProjectContainer                GET(MUST)       Returns container resource including
-                                                                its ldp:contains contents' URI.
+A `Measure` is a inline resource which can exist inside of an
+`Artifact` resource. Thus it only accepts GET request which returns
+the contents.  To provide support of updating `Measure` resources,
+PROMCODE provider MAY support PUT or PATCH (or both) on `Artifact`
+resources.
 
-                PlanContainer                   POST            Generates resources. However, generating
-                                                                container resources are not supported.
+Top-level resources are represented as references for the range of
+properties. PROMCODE provider MAY support POST request on
+corresponding containers to create, PUT/PATCH request on their URL to
+update, DELETE on their URL to remove them. PROMCODE provider MUST
+provide GET request support to provide the contents.
 
-                ReportContainer                 PUT             Not supported.
+PROMCODE providers support following HTTP requests for PROMCODE
+resources. PROMCODE provider MUST support GET requests and MAY support
+PUT, POST, PATCH and DELETE requests.
 
-                RiskCollectionContainer         DELETE          Not supported.
-
-                IssueCollectionContainer
-
-                MeasurementContainer
-
-Container       Project                         GET(MUST)       Returns the resource including
-Holders                                                         sub-resource URIs.
-
-                Artifact                        POST            Not Supported.
-                                                                
-                                                PUT             Updates the resource with request body.
-
-                                                DELETE          Deletes the resource.
-
-Writable        Plan                            GET(MUST)       Returns the resource.
-Resources
-
-                Report                          POST            Not Supported.
-
-                RiskCollection                  PUT             Updates the resource with request body.
-
-                IssueCollection                 DELETE          Deletes the resource.
-
-                ScopeItem
-
-                WorkItem
-
-                Risk
-
-                Issue
-
-                Measurement
-
-Inline          Measure                         GET(MUST)       Not supported. GET on Artifact resource
-Resources                                                       returns these resources as inline.
-
-                                                POST            Not supported.
-
-                                                PUT             Not supported. PUT on Artifact resource
-                                                                updates these resources.
-
-                                                DELETE          Not supported. DELETE on Artifact resource
-                                                                deletes these resources.
-------------------------------------------------------------------------------------------------------------
-
+<table class='simple'>
+ <caption>Table 4: HTTP requests for PROMCODE resources</caption>
+ <tr>
+  <th>Category</th>
+  <th>Resource type</th>
+  <th>Request type</th>
+  <th>Operation</th>
+ </tr>
+ <tr>
+  <td rowspan=6>Containers</td>
+  <td>ProjectContainer</td>
+  <td>GET(MUST)</font></td>
+  <td>Returns container resource including its ldp:contains
+  contents' URI.</td>
+ </tr>
+ <tr>
+  <td>PlanContainer</td>
+  <td>POST</td>
+  <td>Generates resources. However, generating container
+  resources are not supported.</td>
+ </tr>
+ <tr>
+  <td>ReportContainer</td>
+  <td>PUT/PATCH</td>
+  <td>Not supported.</td>
+ </tr>
+ <tr>
+  <td>RiskCollectionContainer</td>
+  <td>DELETE</td>
+  <td>Not supported.</td>
+ </tr>
+ <tr>
+  <td>IssueCollectionContainer</td>
+  <td></td>
+  <td></td>
+ </tr>
+ <tr>
+  <td>MeasurementContainer</td>
+  <td></td>
+  <td></td>
+ </tr>
+ <tr>
+  <td rowspan=4>Inline Resource</td>
+  <td rowspan=4>Measure</td>
+  <td>GET(MUST)</font></td>
+  <td>GET on Measure resources returns Measure resources as inline resources of an Artifact.</td>
+ </tr>
+ <tr>
+  <td>POST</td>
+  <td>Not supported.</td>
+ </tr>
+ <tr>
+  <td>PUT/PATCH</td>
+  <td>Not supported. PUT/PATCH on Artifact resource updates these
+  resources.</td>
+ </tr>
+ <tr>
+  <td>DELETE</td>
+  <td>Not supported. DELETE on Artifact resource deletes these
+  resources.</td>
+ </tr>
+ <tr>
+  <td rowspan='11'>Top-level Resources</td>
+  <td>Project</td>
+  <td>GET(MUST)</td>
+  <td>Returns the resource.</td>
+ </tr>
+ <tr>
+  <td>Artifact</td>
+  <td>POST</td>
+  <td>Not Supported.</td>
+ </tr>
+ <tr>
+  <td>ScopeItem</td>
+  <td>PUT/PATCH</td>
+  <td>Updates the resource with request body.</td>
+ </tr>
+ <tr>
+  <td>WorkItem</td>
+  <td>DELETE</td>
+  <td>Deletes the resource.</td>
+ </tr>
+ <tr>
+  <td>RiskCollection</td>
+  <td class=xl1510561></td>
+  <td class=xl1510561></td>
+ </tr>
+ <tr>
+  <td>IssueCollection</td>
+  <td class=xl1510561></td>
+  <td class=xl1510561></td>
+ </tr>
+ <tr>
+  <td>Risk</td>
+  <td></td>
+  <td></td>
+ </tr>
+ <tr>
+  <td>Issue</td>
+  <td></td>
+  <td></td>
+ </tr>
+ <tr>
+  <td>Measurement</td>
+  <td></td>
+  <td></td>
+ </tr>
+ <tr>
+  <td>Plan</td>
+  <td></td>
+  <td></td>
+ </tr>
+ <tr>
+  <td>Report</td>
+  <td></td>
+  <td></td>
+ </tr>
+</table>
 
 ## Resource Shape
 
