@@ -13,11 +13,11 @@ requests which returns the resource with their contents URI as
 `ldp:contains` range. Containers MAY accept POST requests to generate
 new corresponding resource as their contents.
 
-A `Measure` is a inline resource which can exist inside of an
-`Artifact` resource. Thus it only accepts GET request which returns
-the contents.  To provide support of updating `Measure` resources,
-PROMCODE provider MAY support PUT or PATCH (or both) on `Artifact`
-resources.
+A `Measure` is an inline resource which can exist inside of an
+`Artifact` or a `Measurement` resource. Thus it only accepts GET
+request which returns the contents.  To provide support of updating
+`Measure` resources, PROMCODE provider MAY support PUT or PATCH (or
+both) on `Artifact` or `Measurement` resources.
 
 Top-level resources are represented as references for the range of
 properties. PROMCODE provider MAY support POST request on
@@ -29,52 +29,45 @@ PROMCODE providers support following HTTP requests for PROMCODE
 resources. PROMCODE provider MUST support GET requests and MAY support
 PUT, POST, PATCH and DELETE requests.
 
-<table class='simple'>
+<table class='simple' width='70%'>
  <caption>Table 4: HTTP requests for PROMCODE resources</caption>
  <tr>
   <th>Category</th>
-  <th>Resource type</th>
+  <th>Resource type of Http request URI</th>
   <th>Request type</th>
   <th>Operation</th>
  </tr>
  <tr>
-  <td rowspan=6>Containers</td>
-  <td>ProjectContainer</td>
+  <td rowspan=4>Container</td>
+  <td rowspan=4>`ProjectContainer`, `PlanContainer`, `ReportContainer`, `RiskCollectionContainer`, `IssueCollectionContainer`, `MeasurementContainer`</td>
   <td>GET(MUST)</font></td>
   <td>Returns container resource including its ldp:contains
   contents' URI.</td>
  </tr>
  <tr>
-  <td>PlanContainer</td>
   <td>POST</td>
   <td>Generates resources. However, generating container
   resources are not supported.</td>
  </tr>
  <tr>
-  <td>ReportContainer</td>
   <td>PUT/PATCH</td>
   <td>Not supported.</td>
  </tr>
  <tr>
-  <td>RiskCollectionContainer</td>
   <td>DELETE</td>
   <td>Not supported.</td>
  </tr>
  <tr>
-  <td>IssueCollectionContainer</td>
+  <td></td>
+  <td></td>
   <td></td>
   <td></td>
  </tr>
  <tr>
-  <td>MeasurementContainer</td>
-  <td></td>
-  <td></td>
- </tr>
- <tr>
-  <td rowspan=4>Inline Resource</td>
-  <td rowspan=4>Measure</td>
-  <td>GET(MUST)</font></td>
-  <td>GET on Measure resources returns Measure resources as inline resources of an Artifact.</td>
+  <td rowspan='4'>Inline Resource</td>
+  <td rowspan='4'>`Measure`</td>
+  <td>GET(MUST)</td>
+  <td>GET request on `Measure` resources returns `Measure` resources as inline resources of an `Artifact` or a `Measurement`.</td>
  </tr>
  <tr>
   <td>POST</td>
@@ -82,69 +75,36 @@ PUT, POST, PATCH and DELETE requests.
  </tr>
  <tr>
   <td>PUT/PATCH</td>
-  <td>Not supported. PUT/PATCH on Artifact resource updates these
-  resources.</td>
+  <td>Not supported. PUT/PATCH request on `Artifact` or `Measurement` resource updates these
+  resources including `Measure` inline resource.</td>
  </tr>
  <tr>
   <td>DELETE</td>
-  <td>Not supported. DELETE on Artifact resource deletes these
-  resources.</td>
+  <td>Not supported. DELETE request on `Artifact` or `Measurement` resource deletes these resources including `Measure` inline resource.</td>
  </tr>
  <tr>
-  <td rowspan='11'>Top-level Resources</td>
-  <td>Project</td>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td></td>
+ </tr>
+ <tr>
+  <td rowspan='4'>Top-level Resource</td>
+  <td rowspan='4'>`Project`, `Artifact`, `ScopeItem`, `WorkItem`, `RiskCollection`, `IssueCollection`, `Risk`, `Issue`, `Measurement`, `Plan`, `Report`</td>
   <td>GET(MUST)</td>
   <td>Returns the resource.</td>
  </tr>
  <tr>
-  <td>Artifact</td>
   <td>POST</td>
   <td>Not Supported.</td>
  </tr>
  <tr>
-  <td>ScopeItem</td>
   <td>PUT/PATCH</td>
   <td>Updates the resource with request body.</td>
  </tr>
  <tr>
-  <td>WorkItem</td>
   <td>DELETE</td>
   <td>Deletes the resource.</td>
- </tr>
- <tr>
-  <td>RiskCollection</td>
-  <td class=xl1510561></td>
-  <td class=xl1510561></td>
- </tr>
- <tr>
-  <td>IssueCollection</td>
-  <td class=xl1510561></td>
-  <td class=xl1510561></td>
- </tr>
- <tr>
-  <td>Risk</td>
-  <td></td>
-  <td></td>
- </tr>
- <tr>
-  <td>Issue</td>
-  <td></td>
-  <td></td>
- </tr>
- <tr>
-  <td>Measurement</td>
-  <td></td>
-  <td></td>
- </tr>
- <tr>
-  <td>Plan</td>
-  <td></td>
-  <td></td>
- </tr>
- <tr>
-  <td>Report</td>
-  <td></td>
-  <td></td>
  </tr>
 </table>
 

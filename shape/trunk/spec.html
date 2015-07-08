@@ -171,7 +171,7 @@ aside.example div.example div.example-title {
   
     <h2 property="bibo:subtitle" id="subtitle">OASIS Working Draft</h2>
   
-  <h2 id="x29-june-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-06-29T08:37:34.000Z"><time class="dt-published" datetime="2015-06-29">29 June 2015</time></h2>
+  <h2 id="x08-july-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-07-08T03:05:10.000Z"><time class="dt-published" datetime="2015-07-08">08 July 2015</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -1196,10 +1196,10 @@ Example of Project Model for Quality Management
 <h3 id="h3_http-requests-on-promcode-resources" role="heading" aria-level="2"><span class="secno">5.1 </span>HTTP Requests on PROMCODE Resources</h3>
 <p>PROMCODE resources are categorized as three kinds: containers, inline resources and top-level resources.</p>
 <p>Containers are LDP container resources. Containers <em title="MUST" class="rfc2119">MUST</em> accept GET requests which returns the resource with their contents URI as <code>ldp:contains</code> range. Containers <em title="MAY" class="rfc2119">MAY</em> accept POST requests to generate new corresponding resource as their contents.</p>
-<p>A <code>Measure</code> is a inline resource which can exist inside of an <code>Artifact</code> resource. Thus it only accepts GET request which returns the contents. To provide support of updating <code>Measure</code> resources, PROMCODE provider <em title="MAY" class="rfc2119">MAY</em> support PUT or PATCH (or both) on <code>Artifact</code> resources.</p>
+<p>A <code>Measure</code> is an inline resource which can exist inside of an <code>Artifact</code> or a <code>Measurement</code> resource. Thus it only accepts GET request which returns the contents. To provide support of updating <code>Measure</code> resources, PROMCODE provider <em title="MAY" class="rfc2119">MAY</em> support PUT or PATCH (or both) on <code>Artifact</code> or <code>Measurement</code> resources.</p>
 <p>Top-level resources are represented as references for the range of properties. PROMCODE provider <em title="MAY" class="rfc2119">MAY</em> support POST request on corresponding containers to create, PUT/PATCH request on their URL to update, DELETE on their URL to remove them. PROMCODE provider <em title="MUST" class="rfc2119">MUST</em> provide GET request support to provide the contents.</p>
 <p>PROMCODE providers support following HTTP requests for PROMCODE resources. PROMCODE provider <em title="MUST" class="rfc2119">MUST</em> support GET requests and <em title="MAY" class="rfc2119">MAY</em> support PUT, POST, PATCH and DELETE requests.</p>
-<table class="simple">
+<table class="simple" width="70%">
  <caption>
 Table 4: HTTP requests for PROMCODE resources
 </caption>
@@ -1208,7 +1208,7 @@ Table 4: HTTP requests for PROMCODE resources
 Category
 </th>
   <th>
-Resource type
+Resource type of Http request URI
 </th>
   <th>
 Request type
@@ -1218,11 +1218,11 @@ Operation
 </th>
  </tr>
  <tr>
-  <td rowspan="6">
-Containers
+  <td rowspan="4">
+Container
 </td>
-  <td>
-ProjectContainer
+  <td rowspan="4">
+<code>ProjectContainer</code>, <code>PlanContainer</code>, <code>ReportContainer</code>, <code>RiskCollectionContainer</code>, <code>IssueCollectionContainer</code>, <code>MeasurementContainer</code>
 </td>
   <td>
 GET(<em title="MUST" class="rfc2119">MUST</em>)
@@ -1233,9 +1233,6 @@ Returns container resource including its ldp:contains contents' URI.
  </tr>
  <tr>
   <td>
-PlanContainer
-</td>
-  <td>
 POST
 </td>
   <td>
@@ -1244,9 +1241,6 @@ Generates resources. However, generating container resources are not supported.
  </tr>
  <tr>
   <td>
-ReportContainer
-</td>
-  <td>
 PUT/PATCH
 </td>
   <td>
@@ -1255,9 +1249,6 @@ Not supported.
  </tr>
  <tr>
   <td>
-RiskCollectionContainer
-</td>
-  <td>
 DELETE
 </td>
   <td>
@@ -1265,16 +1256,8 @@ Not supported.
 </td>
  </tr>
  <tr>
-  <td>
-IssueCollectionContainer
-</td>
   <td></td>
   <td></td>
- </tr>
- <tr>
-  <td>
-MeasurementContainer
-</td>
   <td></td>
   <td></td>
  </tr>
@@ -1283,13 +1266,13 @@ MeasurementContainer
 Inline Resource
 </td>
   <td rowspan="4">
-Measure
+<code>Measure</code>
 </td>
   <td>
 GET(<em title="MUST" class="rfc2119">MUST</em>)
 </td>
   <td>
-GET on Measure resources returns Measure resources as inline resources of an Artifact.
+GET request on <code>Measure</code> resources returns <code>Measure</code> resources as inline resources of an <code>Artifact</code> or a <code>Measurement</code>.
 </td>
  </tr>
  <tr>
@@ -1305,7 +1288,7 @@ Not supported.
 PUT/PATCH
 </td>
   <td>
-Not supported. PUT/PATCH on Artifact resource updates these resources.
+Not supported. PUT/PATCH request on <code>Artifact</code> or <code>Measurement</code> resource updates these resources including <code>Measure</code> inline resource.
 </td>
  </tr>
  <tr>
@@ -1313,15 +1296,21 @@ Not supported. PUT/PATCH on Artifact resource updates these resources.
 DELETE
 </td>
   <td>
-Not supported. DELETE on Artifact resource deletes these resources.
+Not supported. DELETE request on <code>Artifact</code> or <code>Measurement</code> resource deletes these resources including <code>Measure</code> inline resource.
 </td>
  </tr>
  <tr>
-  <td rowspan="11">
-Top-level Resources
+  <td></td>
+  <td></td>
+  <td></td>
+  <td></td>
+ </tr>
+ <tr>
+  <td rowspan="4">
+Top-level Resource
 </td>
-  <td>
-Project
+  <td rowspan="4">
+<code>Project</code>, <code>Artifact</code>, <code>ScopeItem</code>, <code>WorkItem</code>, <code>RiskCollection</code>, <code>IssueCollection</code>, <code>Risk</code>, <code>Issue</code>, <code>Measurement</code>, <code>Plan</code>, <code>Report</code>
 </td>
   <td>
 GET(<em title="MUST" class="rfc2119">MUST</em>)
@@ -1332,9 +1321,6 @@ Returns the resource.
  </tr>
  <tr>
   <td>
-Artifact
-</td>
-  <td>
 POST
 </td>
   <td>
@@ -1342,9 +1328,6 @@ Not Supported.
 </td>
  </tr>
  <tr>
-  <td>
-ScopeItem
-</td>
   <td>
 PUT/PATCH
 </td>
@@ -1354,63 +1337,11 @@ Updates the resource with request body.
  </tr>
  <tr>
   <td>
-WorkItem
-</td>
-  <td>
 DELETE
 </td>
   <td>
 Deletes the resource.
 </td>
- </tr>
- <tr>
-  <td>
-RiskCollection
-</td>
-  <td class="xl1510561"></td>
-  <td class="xl1510561"></td>
- </tr>
- <tr>
-  <td>
-IssueCollection
-</td>
-  <td class="xl1510561"></td>
-  <td class="xl1510561"></td>
- </tr>
- <tr>
-  <td>
-Risk
-</td>
-  <td></td>
-  <td></td>
- </tr>
- <tr>
-  <td>
-Issue
-</td>
-  <td></td>
-  <td></td>
- </tr>
- <tr>
-  <td>
-Measurement
-</td>
-  <td></td>
-  <td></td>
- </tr>
- <tr>
-  <td>
-Plan
-</td>
-  <td></td>
-  <td></td>
- </tr>
- <tr>
-  <td>
-Report
-</td>
-  <td></td>
-  <td></td>
  </tr>
 </tbody></table>
 
