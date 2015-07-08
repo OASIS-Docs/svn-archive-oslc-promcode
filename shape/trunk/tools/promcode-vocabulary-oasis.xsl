@@ -163,7 +163,7 @@
 	</xsl:template>
 
 	<xsl:template match="rdf:Description" mode="toc">
-		<a href="#{rdfs:label}">
+		<a href="#vocab_{rdfs:label}">
 			<xsl:value-of select="rdfs:label" />
 		</a>
 	</xsl:template>
@@ -174,7 +174,7 @@
 		<xsl:text disable-output-escaping="yes">&#10;&#10;</xsl:text>
 		<xsl:text>###</xsl:text>
 		<xsl:value-of select="rdfs:label" />
-		<xsl:text>{#</xsl:text>
+		<xsl:text>{#vocab_</xsl:text>
 		<xsl:value-of select="rdfs:label" />
 		<xsl:text>}</xsl:text>
 		<xsl:text disable-output-escaping="yes">&#10;</xsl:text>
@@ -429,7 +429,7 @@
 		<xsl:variable name="link">
 			<xsl:choose>
 				<xsl:when test="$description">
-					<xsl:text>#</xsl:text>
+					<xsl:text>#vocab_</xsl:text>
 					<xsl:value-of select="$description/rdfs:label" />
 				</xsl:when>
 				<xsl:otherwise>
