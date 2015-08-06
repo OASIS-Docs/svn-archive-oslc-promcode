@@ -107,6 +107,8 @@ An Artifact can be decomposed into finer grained Artifacts to be used in detaile
         - WorkItems which require to produce this Artifact.
     - producedFor: ScopeItem [*]
         - ScopeItems which require to produce this Artifact.
+    - targets: Measure [*]
+        - Measures planned for this Artifact. Before project execution, the acquirer and the supplier determine which type of measure should be used. Once selected, the measures are traced until project completion. One Artifact can target zero or more Measures.
 
 
 
@@ -165,7 +167,7 @@ ManageItem is a super class which abstracts five kinds of managed entities, that
 
 A plan is a collection, or a snapshot, of managed entities which is agreed between the acquirer and suppliers at project initiation. 
 
-A Plan is a ManagedItemCollection which is typically a collection of planned ScopeItems, WorkItems, and Artifacts together with associated Targets and Measures. However, a Plan may collect any type of ManagedItems.
+A Plan is a ManagedItemCollection which is typically a collection of planned ScopeItems, WorkItems, and Artifacts together with targeting Measures. However, a Plan may collect any type of ManagedItems.
 
 - Super Class
     - ManagedItemCollection
@@ -234,7 +236,7 @@ A measure is an observation of some measurable quality aspect of an artifact.
 
 A Measure has a metric such as “number of lines of codes (LOC)”, “number of found bugs”, and so on.
 
-It also has a unit type which designate what is the unit of the numbered value, for example, whether “1” means one line or one kilo lines. A Measure must be determined by one Target or observed by one Measurement.
+It also has a unit type which designate what is the unit of the numbered value, for example, whether “1” means one line or one kilo lines. A Measure must be either targeted by one Artifact or observed by one Measurement.
 
 - Attributes
     - title: String [0 .. 1]
@@ -261,18 +263,6 @@ A measurement links between an artifact and actual measures of it. It also repre
         - Measures measured by this Measurement. One Measurement can measure zero or more Measures.
     - measures: Artifact [1]
         - An Artifact measured by this Measurement.
-
-
-
-### Target
-
-A target links between an artifact and planned measures which should be achieved by a supplier until the project completes.
-
-- Links
-    - determines: Measure [*]
-        - Measures planned by this Target. Before project execution, the acquirer and the supplier determine which type of measure should be used. Once selected, the measures are traced until project completion. One Target can plan zero or more Measures.
-    - definedFor: Artifact [1]
-        - An Artifact for which this Target is defined. Before project execution, the acquirer and the supplier define a criterion for an Artifact. The criterion may relate quality assurance. The supplier makes effort to achieve the criteria until project completion. Some Artifact may define no criterion.
 
 
 

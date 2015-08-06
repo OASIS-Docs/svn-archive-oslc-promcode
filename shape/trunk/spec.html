@@ -163,7 +163,7 @@ aside.example div.example div.example-title {
 <body id="respecDocument" role="document" class="h-entry"><div id="respecHeader" role="contentinfo" class="head">
   <p class="logo">
     
-      <a href="http://www.oasis-open.org/"><img src="http://docs.oasis-open.org/templates/OASISLogo.jpg" alt="OASIS" border="0" height="54" width="203"></a>
+      <a href="http://www.oasis-open.org/"><img src="http://docs.oasis-open.org/templates/OASISLogo.jpg" alt="OASIS" height="54" border="0" width="203"></a>
       </p><hr>
     
   <p></p>
@@ -171,7 +171,7 @@ aside.example div.example div.example-title {
   
     <h2 property="bibo:subtitle" id="subtitle">OASIS Working Draft</h2>
   
-  <h2 id="x08-july-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-07-08T06:20:50.000Z"><time class="dt-published" datetime="2015-07-08">08 July 2015</time></h2>
+  <h2 id="x06-august-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-08-06T00:18:00.000Z"><time class="dt-published" datetime="2015-08-06">06 August 2015</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -503,6 +503,10 @@ PROMCODE Domain Model
 <ul>
 <li>ScopeItems which require to produce this Artifact.</li>
 </ul></li>
+<li>targets: Measure [*]
+<ul>
+<li>Measures planned for this Artifact. Before project execution, the acquirer and the supplier determine which type of measure should be used. Once selected, the measures are traced until project completion. One Artifact can target zero or more Measures.</li>
+</ul></li>
 </ul></li>
 </ul>
 </section>
@@ -587,7 +591,7 @@ PROMCODE Domain Model
 <section rel="bibo:Chapter" resource="#plan" typeof="bibo:Chapter" id="plan" class="level3">
 <h4 id="h4_plan" role="heading" aria-level="3"><span class="secno">3.1.7 </span>Plan</h4>
 <p>A plan is a collection, or a snapshot, of managed entities which is agreed between the acquirer and suppliers at project initiation.</p>
-<p>A Plan is a ManagedItemCollection which is typically a collection of planned ScopeItems, WorkItems, and Artifacts together with associated Targets and Measures. However, a Plan may collect any type of ManagedItems.</p>
+<p>A Plan is a ManagedItemCollection which is typically a collection of planned ScopeItems, WorkItems, and Artifacts together with targeting Measures. However, a Plan may collect any type of ManagedItems.</p>
 <ul>
 <li>Super Class
 <ul>
@@ -671,7 +675,7 @@ PROMCODE Domain Model
 <h4 id="h4_measure" role="heading" aria-level="3"><span class="secno">3.1.12 </span>Measure</h4>
 <p>A measure is an observation of some measurable quality aspect of an artifact.</p>
 <p>A Measure has a metric such as “number of lines of codes (LOC)”, “number of found bugs”, and so on.</p>
-<p>It also has a unit type which designate what is the unit of the numbered value, for example, whether “1” means one line or one kilo lines. A Measure must be determined by one Target or observed by one Measurement.</p>
+<p>It also has a unit type which designate what is the unit of the numbered value, for example, whether “1” means one line or one kilo lines. A Measure must be either targeted by one Artifact or observed by one Measurement.</p>
 <ul>
 <li>Attributes
 <ul>
@@ -721,25 +725,8 @@ PROMCODE Domain Model
 </ul></li>
 </ul>
 </section>
-<section rel="bibo:Chapter" resource="#target" typeof="bibo:Chapter" id="target" class="level3">
-<h4 id="h4_target" role="heading" aria-level="3"><span class="secno">3.1.14 </span>Target</h4>
-<p>A target links between an artifact and planned measures which should be achieved by a supplier until the project completes.</p>
-<ul>
-<li>Links
-<ul>
-<li>determines: Measure [*]
-<ul>
-<li>Measures planned by this Target. Before project execution, the acquirer and the supplier determine which type of measure should be used. Once selected, the measures are traced until project completion. One Target can plan zero or more Measures.</li>
-</ul></li>
-<li>definedFor: Artifact [1]
-<ul>
-<li>An Artifact for which this Target is defined. Before project execution, the acquirer and the supplier define a criterion for an Artifact. The criterion may relate quality assurance. The supplier makes effort to achieve the criteria until project completion. Some Artifact may define no criterion.</li>
-</ul></li>
-</ul></li>
-</ul>
-</section>
 <section rel="bibo:Chapter" resource="#project" typeof="bibo:Chapter" id="project" class="level3">
-<h4 id="h4_project" role="heading" aria-level="3"><span class="secno">3.1.15 </span>Project</h4>
+<h4 id="h4_project" role="heading" aria-level="3"><span class="secno">3.1.14 </span>Project</h4>
 <p>A project is a container for information of the whole project such as the name of the project, the descriptions of the project, and progress of the whole project.</p>
 <p>A Project also specifies the Metric and the unit type of size of ScopeItems because they should be unique in a project.</p>
 <ul>
