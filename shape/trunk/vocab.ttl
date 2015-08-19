@@ -503,11 +503,11 @@ The State resources defines set of values which represent state of the Issue."""
 The State resources defines set of values which represent state of the Risk.""" ;
 	rdfs:domain :Issue .
 
-:target
+:targets
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
-	rdfs:label "target" ;
-	rdfs:comment """target is a relation between an Artifact and a Measure. The Measure is an inline resource of the Artifact.""" ;
+	rdfs:label "targets" ;
+	rdfs:comment """targets is a relation between an Artifact and a Measure. The Measure is an inline resource of the Artifact.""" ;
 	rdfs:domain :Artifact .
 
 :unitOfMeasure

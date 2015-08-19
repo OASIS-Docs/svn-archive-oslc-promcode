@@ -35,7 +35,7 @@ This is a DRAFT vocabulary. It is under review by the OASIS OSLC PROMCODE Techni
 
 ###RDF Properties in this namespace{#rdf-properties-in-this-namespace}
 <p>
-<a href="#vocab_actualEndDate">actualEndDate</a>, <a href="#vocab_actualSize">actualSize</a>, <a href="#vocab_actualStartDate">actualStartDate</a>, <a href="#vocab_belongsTo">belongsTo</a>, <a href="#vocab_collects">collects</a>, <a href="#vocab_correspondsTo">correspondsTo</a>, <a href="#vocab_date">date</a>, <a href="#vocab_identifiedBy">identifiedBy</a>, <a href="#vocab_identifiedDate">identifiedDate</a>, <a href="#vocab_issueCollectionContainer">issueCollectionContainer</a>, <a href="#vocab_managedItemContainer">managedItemContainer</a>, <a href="#vocab_measurementContainer">measurementContainer</a>, <a href="#vocab_measures">measures</a>, <a href="#vocab_metric">metric</a>, <a href="#vocab_metricOfScopeItemSize">metricOfScopeItemSize</a>, <a href="#vocab_observes">observes</a>, <a href="#vocab_planContainer">planContainer</a>, <a href="#vocab_plannedEndDate">plannedEndDate</a>, <a href="#vocab_plannedSize">plannedSize</a>, <a href="#vocab_plannedStartDate">plannedStartDate</a>, <a href="#vocab_producedFor">producedFor</a>, <a href="#vocab_raisedBy">raisedBy</a>, <a href="#vocab_raisedDate">raisedDate</a>, <a href="#vocab_reportContainer">reportContainer</a>, <a href="#vocab_representedBy">representedBy</a>, <a href="#vocab_requiredBy">requiredBy</a>, <a href="#vocab_riskCollectionContainer">riskCollectionContainer</a>, <a href="#vocab_stateOfIssue">stateOfIssue</a>, <a href="#vocab_stateOfRisk">stateOfRisk</a>, <a href="#vocab_target">target</a>, <a href="#vocab_unitOfMeasure">unitOfMeasure</a>, <a href="#vocab_unitOfScopeItemSize">unitOfScopeItemSize</a>, <a href="#vocab_value">value</a>
+<a href="#vocab_actualEndDate">actualEndDate</a>, <a href="#vocab_actualSize">actualSize</a>, <a href="#vocab_actualStartDate">actualStartDate</a>, <a href="#vocab_belongsTo">belongsTo</a>, <a href="#vocab_collects">collects</a>, <a href="#vocab_correspondsTo">correspondsTo</a>, <a href="#vocab_date">date</a>, <a href="#vocab_identifiedBy">identifiedBy</a>, <a href="#vocab_identifiedDate">identifiedDate</a>, <a href="#vocab_issueCollectionContainer">issueCollectionContainer</a>, <a href="#vocab_managedItemContainer">managedItemContainer</a>, <a href="#vocab_measurementContainer">measurementContainer</a>, <a href="#vocab_measures">measures</a>, <a href="#vocab_metric">metric</a>, <a href="#vocab_metricOfScopeItemSize">metricOfScopeItemSize</a>, <a href="#vocab_observes">observes</a>, <a href="#vocab_planContainer">planContainer</a>, <a href="#vocab_plannedEndDate">plannedEndDate</a>, <a href="#vocab_plannedSize">plannedSize</a>, <a href="#vocab_plannedStartDate">plannedStartDate</a>, <a href="#vocab_producedFor">producedFor</a>, <a href="#vocab_raisedBy">raisedBy</a>, <a href="#vocab_raisedDate">raisedDate</a>, <a href="#vocab_reportContainer">reportContainer</a>, <a href="#vocab_representedBy">representedBy</a>, <a href="#vocab_requiredBy">requiredBy</a>, <a href="#vocab_riskCollectionContainer">riskCollectionContainer</a>, <a href="#vocab_stateOfIssue">stateOfIssue</a>, <a href="#vocab_stateOfRisk">stateOfRisk</a>, <a href="#vocab_targets">targets</a>, <a href="#vocab_unitOfMeasure">unitOfMeasure</a>, <a href="#vocab_unitOfScopeItemSize">unitOfScopeItemSize</a>, <a href="#vocab_value">value</a>
 </p>
 
 ###actualEndDate{#vocab_actualEndDate}
@@ -99,7 +99,7 @@ An artifact may be physical or digital.</p><div class="is-subclass-of">
 <a href="#vocab_producedFor">oslc_promcode:producedFor</a>
 </li>
 <li>
-<a href="#vocab_target">oslc_promcode:target</a>
+<a href="#vocab_targets">oslc_promcode:targets</a>
 </li>
 </ul>
 </div><div class="is-range-of">
@@ -942,9 +942,9 @@ The State resources defines set of values which represent state of the Risk.</p>
 </ul>
 </div>
 
-###target{#vocab_target}
+###targets{#vocab_targets}
 <p>
-<a href="#vocab_target">oslc_promcode:target</a> is an RDF property.</p><p>target is a relation between an Artifact and a Measure. The Measure is an inline resource of the Artifact.</p><div class="has-domain">
+<a href="#vocab_targets">oslc_promcode:targets</a> is an RDF property.</p><p>targets is a relation between an Artifact and a Measure. The Measure is an inline resource of the Artifact.</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
