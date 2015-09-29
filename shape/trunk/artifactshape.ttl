@@ -12,13 +12,13 @@
     dcterms:title "Shape resource of an Artifact."^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:Artifact ;
     ext:extendsShape shapebase:ManagedItem ;
-    oslc:property <#measurementContainer>, <#producedFor>, <#isPartOf>, <#target>
+    oslc:property <#measurementContainer>, <#producedFor>, <#isPartOf>, <#targets>
     .
 
-<#target> a oslc:Property;
-    oslc:propertyDefinition oslc_promcode:target;
-    dcterms:description "target is a relation between an Artifact and Measure. The Measure is an inline resource of the Artifact.";
-    oslc:name "target" ;
+<#targets> a oslc:Property;
+    oslc:propertyDefinition oslc_promcode:targets;
+    dcterms:description "targets is a relation between an Artifact and Measure. The Measure is an inline resource of the Artifact.";
+    oslc:name "targets" ;
     oslc:occurs oslc:Zero-or-many ;
     oslc:valueType oslc:Resource ;
     oslc:representation oslc:Inline; 
