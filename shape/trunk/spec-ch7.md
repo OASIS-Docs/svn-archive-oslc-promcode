@@ -101,22 +101,124 @@ plan resource in PROMCODE server through PROMCODE Server Web UI.
 2.  PROMCODE Server Web UI submits HTTP GET request to the PROMCODE Sever and retrieves the Project Container resource,
     which is the top-level resource of the PROMCODE resource model.
 
+~~~~~{.example}
+GET /pm/ HTTP/1.1
+Host: example.org
+Accept: text/turtle
+~~~~~
+
+~~~~~{.example}
+HTTP/1.1 200 OK 
+Content-Type: text/turtle; charset=UTF-8
+Link: <http://www.w3.org/ns/ldp#BasicContainer>; rel="type", <http://www.w3.org/ns/ldp#Resource>; rel="type"
+Allow: OPTIONS,HEAD,GET,POST,PUT,PATCH
+Accept-Post: text/turtle, application/ld+json
+Content-Length: 250
+ETag: W/'123456789'
+	
+@prefix dcterms: <http://purl.org/dc/terms/>.
+@prefix ldp: <http://www.w3.org/ns/ldp#>.
+	
+<http://example.org/pm/> a ldp:Container, ldp:BasicContainer .
+~~~~~
+
 3.  PROMCODE Server Web UI creates a content of Project resource for projX in RDF (e.g. Turtle format) from the information which is set at step1.
 
 4.  PROMCODE Server Web UI submits HTTP POST request that includes the content of the projX resource to the Project Container.
 
+~~~~~{.example}
+POST /pm/ HTTP/1.1
+Host: example.org
+Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
+Content-Type: text/turtle
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix promcode: <http://open-services.net/ns/promcode#> .
+
+<>
+  a promcode:Project ;
+  dcterms:identifier "100" ;
+  dcterms:title "projX" ;
+  promcode:metrixOfScopeItemSize <http://open-services.net/ns/ems/metric#Effort> ;
+  promcode:unitOfScopeItemSize <http://open-services.net/ns/ems/unit#PersonMonth> .
+~~~~~
+
 5.  PROMCODE Server creates the projX resource and returns the URL to the PROMCODE Server Web UI.
+
+~~~~~{.example}
+HTTP/1.1 201 Created
+Location: http://example.com/pm/projects/100
+Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
+Content-Length: 0 
+~~~~~
+
 
 6.  PROMCODE Server Web UI submits HTTP GET request to the PROMCODE Server and retrieves the projX resource, and
     extracts the ManagedItem Container.
+    
+~~~~~{.example}
+GET /pm/projects/100 HTTP/1.1
+Host: example.org
+Accept: text/turtle
+~~~~~
+
+~~~~~{.example}
+HTTP/1.1 200 OK 
+Content-Type: text/turtle; charset=UTF-8
+Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
+Allow: OPTIONS,HEAD,GET,PUT,PATCH,DELETE
+Accept-Post: text/turtle, application/ld+json
+Content-Length: 250
+ETag: W/'123456789'
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix promcode: <http://open-services.net/ns/promcode#> .
+
+<http://example.com/pm/projects/100>
+  a promcode:Project ;
+  dcterms:identifier "100" ;
+  dcterms:title "projX" ;
+  promcode:metrixOfScopeItemSize <http://open-services.net/ns/ems/metric#Effort> ;
+  promcode:unitOfScopeItemSize <http://open-services.net/ns/ems/unit#PersonMonth> ;
+  promcode:planContainer <http://example.com/pm/projects/100/planContainer> ;
+  promcode:reportContainer <http://example.com/pm/projects/100/reportContainer> ;
+  promcode:managedItemContainer <http://example.com/pm/projects/100/managedItemContainer> ;
+  promcode:riskCollectionContainer <http://example.com/pm/projects/100/riskCollectionContainer> ;
+  promcode:issueCollectionContainer <http://example.com/pm/projects/100/issueCollectionContainer> .
+
+~~~~~
 
 7.  PROMCODE Server Web UI creates a content of Plan resource for planX in RDF from the information which is set at step1.
 
 8.  PROMCODE Server Web UI submits HTTP POST request that includes the content of the planX resource
-    to the ManagedItem Container.
+    to the Plan Container.
+
+~~~~~{.example}
+POST /pm/projects/100/planContainer HTTP/1.1
+Host: example.org
+Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
+Content-Type: text/turtle
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix promcode: <http://open-services.net/ns/promcode#> .
+
+<>
+  a promcode:Plan ;
+  dcterms:identifier "200" ;
+  dcterms:title "planX" ;
+  promcode:belongsTo <http://example.com/pm/projects/100> .
+~~~~~
 
 9.  PROMCODE Server creates the planX resource,
     and returns the URL to Acquirer through its Web UI.
+
+~~~~~{.example}
+HTTP/1.1 201 Created
+Location: http://example.com/pm/plans/200
+Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
+Content-Length: 0 
+~~~~~
+
 
 Listing of Project resource
 
