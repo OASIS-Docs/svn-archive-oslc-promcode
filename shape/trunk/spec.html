@@ -159,7 +159,7 @@ aside.example div.example {
 aside.example div.example div.example-title {
     color: #999;
 }
-</style><link href="https://www.oasis-open.org/spectools/css/spec.css" rel="stylesheet"><link href="https://sspeiche.github.io/respec/js/oasis/css/default.css" rel="stylesheet"><!--[if lt IE 9]><script src='https://www.w3.org/2008/site/js/html5shiv.js'></script><![endif]--></head>
+</style><link href="https://www.oasis-open.org/spectools/css/spec.css" rel="stylesheet"><link href="https://ndjc.github.io/respec/js/oasis/css/default.css" rel="stylesheet"><!--[if lt IE 9]><script src='https://www.w3.org/2008/site/js/html5shiv.js'></script><![endif]--></head>
 <body id="respecDocument" role="document" class="h-entry"><div id="respecHeader" role="contentinfo" class="head">
   <p class="logo">
     
@@ -171,7 +171,7 @@ aside.example div.example div.example-title {
   
     <h2 property="bibo:subtitle" id="subtitle">OASIS Working Draft</h2>
   
-  <h2 id="x22-october-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-10-22T02:46:19.000Z"><time class="dt-published" datetime="2015-10-22">22 October 2015</time></h2>
+  <h2 id="x27-october-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-10-27T01:53:23.000Z"><time class="dt-published" datetime="2015-10-27">27 October 2015</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -234,9 +234,9 @@ Abstract here
          This document was published by the <a href="https://www.oasis-open.org/apps/org/workgroup/oslc-promcode/">OASIS OSLC PROMCODE TC</a> as a Working Draft.
          
          
-           If you wish to make comments regarding this document, please send them to
-           <a href="https://www.oasis-open.org/committees/comments/index.php?wg_abbrev=">oslc-promcode-comment@lists.oasis-open.org</a>
-            (<a href="mailto:oslc-promcode-comment-subscribe@lists.oasis-open.org?subject=subscribe">subscribe</a>,
+           If you wish to make comments regarding this document, please send them to 
+           <a href="https://www.oasis-open.org/committees/comments/index.php?wg_abbrev=">oslc-promcode-comment@lists.oasis-open.org</a> 
+            (<a href="mailto:oslc-promcode-comment-subscribe@lists.oasis-open.org?subject=subscribe">subscribe</a>, 
              <a href="https://lists.oasis-open.org/archives/oslc-promcode-comment/">archives</a>).
          
          
@@ -1366,6 +1366,7 @@ Deletes the resource.
   <th><em>Occurs</em></th>
   <th><em>Read-only</em></th>
   <th><em>Value-type</em></th>
+  <th><em>Representation</em></th>
   <th><em>Range</em></th>
   <th><em>Description</em></th>
 </tr>
@@ -1377,7 +1378,8 @@ Deletes the resource.
   <td>Zero-or-many</td>
   <td>unspecified</td>
   <td>Resource</td>
-  <td>Project</td>
+  <td>Either</td>
+  <td><code>oslc_promcode:Project</code></td>
   <td>contains is a relation between a ProjectContainer and a Project.</td>
 </tr>
 
@@ -1402,6 +1404,7 @@ Deletes the resource.
   <th><em>Occurs</em></th>
   <th><em>Read-only</em></th>
   <th><em>Value-type</em></th>
+  <th><em>Representation</em></th>
   <th><em>Range</em></th>
   <th><em>Description</em></th>
 </tr>
@@ -1413,7 +1416,8 @@ Deletes the resource.
   <td>Zero-or-one</td>
   <td>unspecified</td>
   <td>string</td>
-  <td>N/A</td>
+  <td>Either</td>
+  <td>Unspecified</td>
   <td>description is a property of Projects to help human to understand the abstract of the Project.</td>
 </tr>
 
@@ -1422,7 +1426,8 @@ Deletes the resource.
   <td>Exactly-one</td>
   <td>unspecified</td>
   <td>string</td>
-  <td>N/A</td>
+  <td>Either</td>
+  <td>Unspecified</td>
   <td>A unique identifier for a Project.</td>
 </tr>
 
@@ -1431,7 +1436,8 @@ Deletes the resource.
   <td>Zero-or-one</td>
   <td>unspecified</td>
   <td>string</td>
-  <td>N/A</td>
+  <td>Either</td>
+  <td>Unspecified</td>
   <td>A title string for a Project.</td>
 </tr>
 
@@ -1440,7 +1446,8 @@ Deletes the resource.
   <td>Zero-or-one</td>
   <td>unspecified</td>
   <td>dateTime</td>
-  <td>N/A</td>
+  <td>Either</td>
+  <td>Unspecified</td>
   <td>actualEndDate is a property of Project that stands for actual end date of the project. Its value is a date-time.</td>
 </tr>
 
@@ -1449,7 +1456,8 @@ Deletes the resource.
   <td>Zero-or-one</td>
   <td>unspecified</td>
   <td>dateTime</td>
-  <td>N/A</td>
+  <td>Either</td>
+  <td>Unspecified</td>
   <td>actualStartDate is a property of Project. It is the actual start date of the project. Its value is a date-time.</td>
 </tr>
 
@@ -1458,7 +1466,8 @@ Deletes the resource.
   <td>Exactly-one</td>
   <td>true</td>
   <td>Resource</td>
-  <td>IssueCollectionContainer</td>
+  <td>Either</td>
+  <td><code>oslc_promcode:IssueCollectionContainer</code></td>
   <td>issueCollectionContainer is a relation between a Project and IssueCollectionContainer.</td>
 </tr>
 
@@ -1467,7 +1476,8 @@ Deletes the resource.
   <td>Exactly-one</td>
   <td>true</td>
   <td>Resource</td>
-  <td>ManagedItemContainer</td>
+  <td>Either</td>
+  <td><code>oslc_promcode:ManagedItemContainer</code></td>
   <td>managedItemContainer is a relation between a Project and ManagedItemContainer.</td>
 </tr>
 
@@ -1476,7 +1486,8 @@ Deletes the resource.
   <td>Zero-or-one</td>
   <td>unspecified</td>
   <td>Resource</td>
-  <td>N/A</td>
+  <td>Either</td>
+  <td>Unspecified</td>
   <td>metricOfScopeItemSize is a relation between a Project and a Metric. It defines a metric of size which all the ScopeItems in the project refer to.</td>
 </tr>
 
@@ -1485,7 +1496,8 @@ Deletes the resource.
   <td>Exactly-one</td>
   <td>true</td>
   <td>Resource</td>
-  <td>PlanContainer</td>
+  <td>Either</td>
+  <td><code>oslc_promcode:PlanContainer</code></td>
   <td>planContainer is a relation between a Project and PlanContainer.</td>
 </tr>
 
@@ -1494,7 +1506,8 @@ Deletes the resource.
   <td>Zero-or-one</td>
   <td>unspecified</td>
   <td>dateTime</td>
-  <td>N/A</td>
+  <td>Either</td>
+  <td>Unspecified</td>
   <td>plannedEndDate is a property of a Project. It is the planned end date of the project. Its value is a date-time.</td>
 </tr>
 
@@ -1503,7 +1516,8 @@ Deletes the resource.
   <td>Zero-or-one</td>
   <td>unspecified</td>
   <td>dateTime</td>
-  <td>N/A</td>
+  <td>Either</td>
+  <td>Unspecified</td>
   <td>plannedStartDate is a property of Project. It is the planned start date of the project. Its value is a date-time.</td>
 </tr>
 
@@ -1512,7 +1526,8 @@ Deletes the resource.
   <td>Exactly-one</td>
   <td>true</td>
   <td>Resource</td>
-  <td>ReportContainer</td>
+  <td>Either</td>
+  <td><code>oslc_promcode:ReportContainer</code></td>
   <td>reportContainer is a relation between a Project and Report.</td>
 </tr>
 
@@ -1521,7 +1536,8 @@ Deletes the resource.
   <td>Exactly-one</td>
   <td>true</td>
   <td>Resource</td>
-  <td>RiskCollectionContainer</td>
+  <td>Either</td>
+  <td><code>oslc_promcode:RiskCollectionContainer</code></td>
   <td>riskCollectionContainer is a relation between a Project and RiskCollectionContainer.</td>
 </tr>
 
@@ -1530,7 +1546,8 @@ Deletes the resource.
   <td>Zero-or-one</td>
   <td>unspecified</td>
   <td>Resource</td>
-  <td>N/A</td>
+  <td>Either</td>
+  <td>Unspecified</td>
   <td>unitOfScopeItemSize is a relation between a Project and a UnitOfMeasure. It is unit of volume. It defines volume of size which all the ScopeItems in the Project refer to. </td>
 </tr>
 
@@ -1555,6 +1572,7 @@ Deletes the resource.
   <th><em>Occurs</em></th>
   <th><em>Read-only</em></th>
   <th><em>Value-type</em></th>
+  <th><em>Representation</em></th>
   <th><em>Range</em></th>
   <th><em>Description</em></th>
 </tr>
@@ -1566,7 +1584,8 @@ Deletes the resource.
   <td>Zero-or-many</td>
   <td>unspecified</td>
   <td>Resource</td>
-  <td>Issues</td>
+  <td>Either</td>
+  <td><code>oslc_promcode:Issues</code>, <code>oslc_promcode:Risk</code>, <code>oslc_promcode:Artifact</code>, <code>oslc_promcode:WorkItem</code>, <code>oslc_promcode:ScopeItem</code></td>
   <td>contains is a relation between a ManagedItemContainer and one of subclass resources of ManagedItem, such as ScopeItem, WorkItem, Artifact, Risk, or Issues.</td>
 </tr>
 
@@ -1591,6 +1610,7 @@ Deletes the resource.
   <th><em>Occurs</em></th>
   <th><em>Read-only</em></th>
   <th><em>Value-type</em></th>
+  <th><em>Representation</em></th>
   <th><em>Range</em></th>
   <th><em>Description</em></th>
 </tr>
@@ -1602,7 +1622,8 @@ Deletes the resource.
   <td>Zero-or-one</td>
   <td>unspecified</td>
   <td>string</td>
-  <td>N/A</td>
+  <td>Either</td>
+  <td>Unspecified</td>
   <td>description is a property of ManagedItem to help human to understand the abstract of the item.</td>
 </tr>
 
@@ -1611,7 +1632,8 @@ Deletes the resource.
   <td>Exactly-one</td>
   <td>unspecified</td>
   <td>string</td>
-  <td>N/A</td>
+  <td>Either</td>
+  <td>Unspecified</td>
   <td>A unique identifier for a ManagedItem and ManagedItemCollection. </td>
 </tr>
 
@@ -1620,7 +1642,8 @@ Deletes the resource.
   <td>Zero-or-one</td>
   <td>unspecified</td>
   <td>string</td>
-  <td>N/A</td>
+  <td>Either</td>
+  <td>Unspecified</td>
   <td>A title string for a ManagedItem and ManagedItemCollection.</td>
 </tr>
 
@@ -1645,6 +1668,7 @@ Deletes the resource.
   <th><em>Occurs</em></th>
   <th><em>Read-only</em></th>
   <th><em>Value-type</em></th>
+  <th><em>Representation</em></th>
   <th><em>Range</em></th>
   <th><em>Description</em></th>
 </tr>
@@ -1656,7 +1680,8 @@ Deletes the resource.
   <td>Zero-or-one</td>
   <td>unspecified</td>
   <td>decimal</td>
-  <td>N/A</td>
+  <td>Either</td>
+  <td>Unspecified</td>
   <td>actualSize is a property stands for actual development scale for a ScopItem.</td>
 </tr>
 
@@ -1665,7 +1690,8 @@ Deletes the resource.
   <td>Zero-or-one</td>
   <td>unspecified</td>
   <td>Resource</td>
-  <td>ScopeItem</td>
+  <td>Either</td>
+  <td><code>oslc_promcode:ScopeItem</code></td>
   <td>isPartOf is a relation between child ScopeItem and its parent ScopeItem. A ScopeItem may have multiple child ScopeItems.</td>
 </tr>
 
@@ -1674,7 +1700,8 @@ Deletes the resource.
   <td>Zero-or-one</td>
   <td>unspecified</td>
   <td>decimal</td>
-  <td>N/A</td>
+  <td>Either</td>
+  <td>Unspecified</td>
   <td>plannedSize is a property stands for estimated development scale for a ScopItem.</td>
 </tr>
 
@@ -1701,6 +1728,7 @@ Deletes the resource.
   <th><em>Occurs</em></th>
   <th><em>Read-only</em></th>
   <th><em>Value-type</em></th>
+  <th><em>Representation</em></th>
   <th><em>Range</em></th>
   <th><em>Description</em></th>
 </tr>
@@ -1712,7 +1740,8 @@ Deletes the resource.
   <td>Zero-or-one</td>
   <td>unspecified</td>
   <td>dateTime</td>
-  <td>N/A</td>
+  <td>Either</td>
+  <td>Unspecified</td>
   <td>actualStartDate is a property of a WorkItem. It is the actual end date of the work item. Its value is a date-time.</td>
 </tr>
 
@@ -1721,7 +1750,8 @@ Deletes the resource.
   <td>Zero-or-one</td>
   <td>unspecified</td>
   <td>dateTime</td>
-  <td>N/A</td>
+  <td>Either</td>
+  <td>Unspecified</td>
   <td>actualStartDate is a property of a WorkItem. It is the actual start date of the work item. Its value is a date-time.</td>
 </tr>
 
@@ -1730,7 +1760,8 @@ Deletes the resource.
   <td>Zero-or-one</td>
   <td>unspecified</td>
   <td>Resource</td>
-  <td>WorkItem</td>
+  <td>Either</td>
+  <td><code>oslc_promcode:WorkItem</code></td>
   <td>isPartOf is a relation between a child WorkItem and its parent WorkItem. A WorkItem may have multiple child WorkItems.</td>
 </tr>
 
@@ -1739,7 +1770,8 @@ Deletes the resource.
   <td>Zero-or-one</td>
   <td>unspecified</td>
   <td>dateTime</td>
-  <td>N/A</td>
+  <td>Either</td>
+  <td>Unspecified</td>
   <td>plannedEndDate plannedStartDate is a property of WorkItem. It is the planned end date of the work item. Its value is a date-time.</td>
 </tr>
 
@@ -1748,7 +1780,8 @@ Deletes the resource.
   <td>Zero-or-one</td>
   <td>unspecified</td>
   <td>dateTime</td>
-  <td>N/A</td>
+  <td>Either</td>
+  <td>Unspecified</td>
   <td>plannedStartDate is a property of WorkItem. It is the planned start date of the work item. Its value is a date-time.</td>
 </tr>
 
@@ -1757,7 +1790,8 @@ Deletes the resource.
   <td>Zero-or-one</td>
   <td>unspecified</td>
   <td>AnyResource</td>
-  <td>N/A</td>
+  <td>Either</td>
+  <td>Unspecified</td>
   <td>representedBy is a relation between work items and people. A work item may be represented by a person who acts as the contact for the work item. This person is responsible for the progress of this work item. This person may or may not actually do the required work.</td>
 </tr>
 
@@ -1766,7 +1800,8 @@ Deletes the resource.
   <td>Zero-or-many</td>
   <td>unspecified</td>
   <td>Resource</td>
-  <td>Artifact</td>
+  <td>Either</td>
+  <td><code>oslc_promcode:Artifact</code>, <code>oslc_promcode:ScopeItem</code></td>
   <td>requiredBy is a relation between work items and managed items. A work item may be required by a scope item or an artifact.</td>
 </tr>
 
@@ -1791,6 +1826,7 @@ Deletes the resource.
   <th><em>Occurs</em></th>
   <th><em>Read-only</em></th>
   <th><em>Value-type</em></th>
+  <th><em>Representation</em></th>
   <th><em>Range</em></th>
   <th><em>Description</em></th>
 </tr>
@@ -1802,7 +1838,8 @@ Deletes the resource.
   <td>Zero-or-one</td>
   <td>unspecified</td>
   <td>Resource</td>
-  <td>Artifact</td>
+  <td>Either</td>
+  <td><code>oslc_promcode:Artifact</code></td>
   <td>isPartOf is a relation between a child Artifact and its parent Artifact. An Artifact may have multiple child WorkItems.</td>
 </tr>
 
@@ -1811,7 +1848,8 @@ Deletes the resource.
   <td>Exactly-one</td>
   <td>true</td>
   <td>Resource</td>
-  <td>MeasurementContainer</td>
+  <td>Either</td>
+  <td><code>oslc_promcode:MeasurementContainer</code></td>
   <td>measurementContainer is a relation between an Artifact and MeasurementContainer.</td>
 </tr>
 
@@ -1820,7 +1858,8 @@ Deletes the resource.
   <td>Zeor-or-many</td>
   <td>unspecified</td>
   <td>Resource</td>
-  <td>WorkItem</td>
+  <td>Either</td>
+  <td><code>oslc_promcode:WorkItem</code>, <code>oslc_promcode:ScopeItem</code></td>
   <td>producedFor is a relation between an Artifact and a ScopeItem or WorkItems. Artifacts are produced in the course of implementing scope or doing work items.</td>
 </tr>
 
@@ -1829,7 +1868,8 @@ Deletes the resource.
   <td>Zero-or-many</td>
   <td>unspecified</td>
   <td>Resource</td>
-  <td>Measure</td>
+  <td>Inline</td>
+  <td><code>oslc_promcode:Measure</code></td>
   <td>targets is a relation between an Artifact and Measure. The Measure is an inline resource of the Artifact.</td>
 </tr>
 
@@ -1854,6 +1894,7 @@ Deletes the resource.
   <th><em>Occurs</em></th>
   <th><em>Read-only</em></th>
   <th><em>Value-type</em></th>
+  <th><em>Representation</em></th>
   <th><em>Range</em></th>
   <th><em>Description</em></th>
 </tr>
@@ -1865,7 +1906,8 @@ Deletes the resource.
   <td>Zero-or-one</td>
   <td>unspecified</td>
   <td>string</td>
-  <td>N/A</td>
+  <td>Either</td>
+  <td>Unspecified</td>
   <td>A name of this Measure.</td>
 </tr>
 
@@ -1874,7 +1916,8 @@ Deletes the resource.
   <td>Zero-or-one</td>
   <td>unspecified</td>
   <td>Resource</td>
-  <td>N/A</td>
+  <td>Either</td>
+  <td>Unspecified</td>
   <td>metric is a relation between a Measure and a Metric. It defines type of size of Measure.</td>
 </tr>
 
@@ -1883,7 +1926,8 @@ Deletes the resource.
   <td>Zero-or-one</td>
   <td>unspecified</td>
   <td>Resource</td>
-  <td>N/A</td>
+  <td>Either</td>
+  <td>Unspecified</td>
   <td>unitOfMeasure is a relation between a Measure and a UnitOfMeasure. It is unit of volume. If acquirer sums up same type of measures in report, the value should be converted according to the unit.</td>
 </tr>
 
@@ -1892,7 +1936,8 @@ Deletes the resource.
   <td>Exactly-one</td>
   <td>unspecified</td>
   <td>decimal</td>
-  <td>N/A</td>
+  <td>Either</td>
+  <td>Unspecified</td>
   <td>value is a property of a Measure. It is either the actual value of a Measurement or criteria value of a target Artifact.</td>
 </tr>
 
@@ -1918,6 +1963,7 @@ Deletes the resource.
   <th><em>Occurs</em></th>
   <th><em>Read-only</em></th>
   <th><em>Value-type</em></th>
+  <th><em>Representation</em></th>
   <th><em>Range</em></th>
   <th><em>Description</em></th>
 </tr>
@@ -1929,7 +1975,8 @@ Deletes the resource.
   <td>Zero-or-many</td>
   <td>unspecified</td>
   <td>Resource</td>
-  <td>ManagedItem</td>
+  <td>Either</td>
+  <td><code>oslc_promcode:ManagedItem</code></td>
   <td>identifiedBy is a relation between a Risk and ManagedItems. A Risk may be identified by one or more ManagedItems.</td>
 </tr>
 
@@ -1938,7 +1985,8 @@ Deletes the resource.
   <td>Zero-or-one</td>
   <td>unspecified</td>
   <td>dateTime</td>
-  <td>N/A</td>
+  <td>Either</td>
+  <td>Unspecified</td>
   <td>identifiedDate is an optional property of a Risk. It is the identified date of the Risk</td>
 </tr>
 
@@ -1947,7 +1995,8 @@ Deletes the resource.
   <td>exactly-one</td>
   <td>unspecified</td>
   <td>AnyResource</td>
-  <td>N/A</td>
+  <td>Either</td>
+  <td>Unspecified</td>
   <td>stateOfRisk is a relation between a Risk and a State. The State resources defines set of values which represent state of the Risk.</td>
 </tr>
 
@@ -1972,6 +2021,7 @@ Deletes the resource.
   <th><em>Occurs</em></th>
   <th><em>Read-only</em></th>
   <th><em>Value-type</em></th>
+  <th><em>Representation</em></th>
   <th><em>Range</em></th>
   <th><em>Description</em></th>
 </tr>
@@ -1983,7 +2033,8 @@ Deletes the resource.
   <td>Zero-or-many</td>
   <td>unspecified</td>
   <td>Resource</td>
-  <td>ManagedItem</td>
+  <td>Either</td>
+  <td><code>oslc_promcode:ManagedItem</code></td>
   <td>raisedBy is a relation between an Issue and ManagedItems. An Issue may be raised by one or more ManagedItems.</td>
 </tr>
 
@@ -1992,7 +2043,8 @@ Deletes the resource.
   <td>Zero-or-one</td>
   <td>unspecified</td>
   <td>dateTime</td>
-  <td>N/A</td>
+  <td>Either</td>
+  <td>Unspecified</td>
   <td>raisedDate is an optional property of an Issue. It is the raised date of the Issue.Its value is a date-time.</td>
 </tr>
 
@@ -2001,7 +2053,8 @@ Deletes the resource.
   <td>Zero-or-one</td>
   <td>unspecified</td>
   <td>AnyResource</td>
-  <td>N/A</td>
+  <td>Either</td>
+  <td>Unspecified</td>
   <td>stateOfIssue is a relation between an Issue and a State. The State resources defines set of values which represent state of the Issue.</td>
 </tr>
 
@@ -2026,6 +2079,7 @@ Deletes the resource.
   <th><em>Occurs</em></th>
   <th><em>Read-only</em></th>
   <th><em>Value-type</em></th>
+  <th><em>Representation</em></th>
   <th><em>Range</em></th>
   <th><em>Description</em></th>
 </tr>
@@ -2037,7 +2091,8 @@ Deletes the resource.
   <td>Zero-or-many</td>
   <td>unspecified</td>
   <td>Resource</td>
-  <td>RiskCollection</td>
+  <td>Either</td>
+  <td><code>oslc_promcode:RiskCollection</code></td>
   <td>contains is a relation between a RiskCollectionContainer and a RiskCollection.</td>
 </tr>
 
@@ -2062,6 +2117,7 @@ Deletes the resource.
   <th><em>Occurs</em></th>
   <th><em>Read-only</em></th>
   <th><em>Value-type</em></th>
+  <th><em>Representation</em></th>
   <th><em>Range</em></th>
   <th><em>Description</em></th>
 </tr>
@@ -2073,7 +2129,8 @@ Deletes the resource.
   <td>Zero-or-one</td>
   <td>unspecified</td>
   <td>dateTime</td>
-  <td>N/A</td>
+  <td>Either</td>
+  <td>Unspecified</td>
   <td>A date on which this ManagedItemCollection collects ManagedItems.</td>
 </tr>
 
@@ -2082,7 +2139,8 @@ Deletes the resource.
   <td>Exactly-one</td>
   <td>unspecified</td>
   <td>string</td>
-  <td>N/A</td>
+  <td>Either</td>
+  <td>Unspecified</td>
   <td>An idetifier for a ManagedItemCollection.</td>
 </tr>
 
@@ -2091,7 +2149,8 @@ Deletes the resource.
   <td>Zero-or-one</td>
   <td>unspecified</td>
   <td>string</td>
-  <td>N/A</td>
+  <td>Either</td>
+  <td>Unspecified</td>
   <td>A name of this ManagedItemCollection.</td>
 </tr>
 
@@ -2100,7 +2159,8 @@ Deletes the resource.
   <td>Exactly-one</td>
   <td>unspecified</td>
   <td>Resource</td>
-  <td>Project</td>
+  <td>Either</td>
+  <td><code>oslc_promcode:Project</code></td>
   <td>belongsTo is a relation between ManagedItemCollections and a Project. A project has several snapshots until completion. Sometimes a supplier or an acquirer operates several projects in parallel. The supplier or the acquirer identifies which snapshot should belong to a Project. </td>
 </tr>
 
@@ -2109,7 +2169,8 @@ Deletes the resource.
   <td>Zero-or-many</td>
   <td>unspecified</td>
   <td>Resource</td>
-  <td>Issues</td>
+  <td>Either</td>
+  <td><code>oslc_promcode:Issues</code>, <code>oslc_promcode:Risk</code>, <code>oslc_promcode:Artifact</code>, <code>oslc_promcode:WorkItem</code>, <code>oslc_promcode:ScopeItem</code></td>
   <td>ManagedItems included in this ManagedItemCollection. A ManagedItemCollection collects any type of ManagedItems such as ScopeItems, WorkItems, Artifacts, Risks, or Issues.</td>
 </tr>
 
@@ -2135,6 +2196,7 @@ Deletes the resource.
   <th><em>Occurs</em></th>
   <th><em>Read-only</em></th>
   <th><em>Value-type</em></th>
+  <th><em>Representation</em></th>
   <th><em>Range</em></th>
   <th><em>Description</em></th>
 </tr>
@@ -2146,7 +2208,8 @@ Deletes the resource.
   <td>Zero-or-many</td>
   <td>unspecified</td>
   <td>Resource</td>
-  <td>Risk</td>
+  <td>Either</td>
+  <td><code>oslc_promcode:Risk</code></td>
   <td>collects is a relation between RiskCollection and Risk. RiskCollection collects only Risks.</td>
 </tr>
 
@@ -2171,6 +2234,7 @@ Deletes the resource.
   <th><em>Occurs</em></th>
   <th><em>Read-only</em></th>
   <th><em>Value-type</em></th>
+  <th><em>Representation</em></th>
   <th><em>Range</em></th>
   <th><em>Description</em></th>
 </tr>
@@ -2182,7 +2246,8 @@ Deletes the resource.
   <td>Zero-or-many</td>
   <td>unspecified</td>
   <td>Resource</td>
-  <td>IssueCollection</td>
+  <td>Either</td>
+  <td><code>oslc_promcode:IssueCollection</code></td>
   <td>contains is a relation between an IssueCollectionContainer and an IssueCollection.</td>
 </tr>
 
@@ -2208,6 +2273,7 @@ Deletes the resource.
   <th><em>Occurs</em></th>
   <th><em>Read-only</em></th>
   <th><em>Value-type</em></th>
+  <th><em>Representation</em></th>
   <th><em>Range</em></th>
   <th><em>Description</em></th>
 </tr>
@@ -2219,7 +2285,8 @@ Deletes the resource.
   <td>Zero-or-many</td>
   <td>unspecified</td>
   <td>Resource</td>
-  <td>Issue</td>
+  <td>Either</td>
+  <td><code>oslc_promcode:Issue</code></td>
   <td>collects is a relation between IssueCollection and Issue. IssueCollection collects only Issues.</td>
 </tr>
 
@@ -2244,6 +2311,7 @@ Deletes the resource.
   <th><em>Occurs</em></th>
   <th><em>Read-only</em></th>
   <th><em>Value-type</em></th>
+  <th><em>Representation</em></th>
   <th><em>Range</em></th>
   <th><em>Description</em></th>
 </tr>
@@ -2255,7 +2323,8 @@ Deletes the resource.
   <td>Zero-or-many</td>
   <td>unspecified</td>
   <td>Resource</td>
-  <td>Plan</td>
+  <td>Either</td>
+  <td><code>oslc_promcode:Plan</code></td>
   <td>contains is a relation between a PlanContainer and a Plan.</td>
 </tr>
 
@@ -2280,6 +2349,7 @@ Deletes the resource.
   <th><em>Occurs</em></th>
   <th><em>Read-only</em></th>
   <th><em>Value-type</em></th>
+  <th><em>Representation</em></th>
   <th><em>Range</em></th>
   <th><em>Description</em></th>
 </tr>
@@ -2307,6 +2377,7 @@ Deletes the resource.
   <th><em>Occurs</em></th>
   <th><em>Read-only</em></th>
   <th><em>Value-type</em></th>
+  <th><em>Representation</em></th>
   <th><em>Range</em></th>
   <th><em>Description</em></th>
 </tr>
@@ -2318,7 +2389,8 @@ Deletes the resource.
   <td>Zero-or-many</td>
   <td>unspecified</td>
   <td>Resource</td>
-  <td>Report</td>
+  <td>Either</td>
+  <td><code>oslc_promcode:Report</code></td>
   <td>contains is a relation between a ReportContainer and a Report.</td>
 </tr>
 
@@ -2344,6 +2416,7 @@ Deletes the resource.
   <th><em>Occurs</em></th>
   <th><em>Read-only</em></th>
   <th><em>Value-type</em></th>
+  <th><em>Representation</em></th>
   <th><em>Range</em></th>
   <th><em>Description</em></th>
 </tr>
@@ -2355,7 +2428,8 @@ Deletes the resource.
   <td>Zero-or-one</td>
   <td>unspecified</td>
   <td>Resource</td>
-  <td>Plan</td>
+  <td>Either</td>
+  <td><code>oslc_promcode:Plan</code></td>
   <td>correspondsTo is a relation between a Report and a Plan. A Report has at most one correspondsTo relation to the corresponding Plan. If the Plan is changed, a Report is submitted to the new Plan</td>
 </tr>
 
@@ -2380,6 +2454,7 @@ Deletes the resource.
   <th><em>Occurs</em></th>
   <th><em>Read-only</em></th>
   <th><em>Value-type</em></th>
+  <th><em>Representation</em></th>
   <th><em>Range</em></th>
   <th><em>Description</em></th>
 </tr>
@@ -2391,7 +2466,8 @@ Deletes the resource.
   <td>Zero-or-many</td>
   <td>unspecified</td>
   <td>Resource</td>
-  <td>Measurement</td>
+  <td>Either</td>
+  <td><code>oslc_promcode:Measurement</code></td>
   <td>contains is a relation between a MeasurementContainer and a Measurement.</td>
 </tr>
 
@@ -2416,6 +2492,7 @@ Deletes the resource.
   <th><em>Occurs</em></th>
   <th><em>Read-only</em></th>
   <th><em>Value-type</em></th>
+  <th><em>Representation</em></th>
   <th><em>Range</em></th>
   <th><em>Description</em></th>
 </tr>
@@ -2427,7 +2504,8 @@ Deletes the resource.
   <td>Exactly-one</td>
   <td>unspecified</td>
   <td>dataTime</td>
-  <td>N/A</td>
+  <td>Either</td>
+  <td>Unspecified</td>
   <td>date is either a property of Measurements or a property of ManagementItemCollection. It is the date on which the measurement was made when it is used in Measurements. It is the date on which the collection is held when it is used in ManagedItemCollection. </td>
 </tr>
 
@@ -2436,7 +2514,8 @@ Deletes the resource.
   <td>Exactly-one</td>
   <td>unspecified</td>
   <td>Resource</td>
-  <td>Artifact</td>
+  <td>Either</td>
+  <td><code>oslc_promcode:Artifact</code></td>
   <td>measures is a relation between measurements and artifacts. A measurement measures an artifact.</td>
 </tr>
 
@@ -2445,7 +2524,8 @@ Deletes the resource.
   <td>Zero-or-many</td>
   <td>unspecified</td>
   <td>Resource</td>
-  <td>Measure</td>
+  <td>Inline</td>
+  <td><code>oslc_promcode:Measure</code></td>
   <td>observes is a relation bewteen a Measurement and a Measure. One Measurement observes zero or many Measures. These Measures are inline resoures of a Measurement.</td>
 </tr>
 
