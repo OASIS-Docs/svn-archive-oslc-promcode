@@ -52,7 +52,7 @@ On the other hand, a supplier uses different type of management tool 'S' to coll
 Each tool can convert project information to PROMCODE data format.
 These tools also submit or retrieve PROMCODE resources from PROMCODE server.
 
-Just before starting a project, an acquirer and a supplier must agree about project overview, plan and additional rules. 
+Just before starting a project, an acquirer and a supplier must agree on project overview, plan and additional rules. 
 The overview includes project duration, unit size of scopes. 
 The plan includes project scopes, supporting work items, artifacts and target quality of the artifacts.
 The additional rules include status variation for issue and risk.
@@ -74,7 +74,7 @@ Systems and data flow is described in [Status reporting](#status-reporting-1).
 
 **Preconditions**
 
-The suppliers agreed to report to the acquirer until the specified date and time. 
+The acquirer and the supplier agree on reporting data and its deadline. 
 The PROMCODE service intermediates reporting information from the supplier to the acquirer.
 The supplier and acquirer use their own management tool.
 
@@ -121,7 +121,7 @@ Status reporting is periodically executed from suppliers to the acquirer.
 
     1. No formal action, but with notice on the situation to monitor.
 
-    1. Raise an issue on the situation and create actions.
+    1. Cope with issues raised by the supplier.
 
     1. Escalate to stakeholders for possible plan change.
 
@@ -152,7 +152,7 @@ Status reporting is periodically executed from suppliers to the acquirer.
 
 1. Based on the interaction, the acquirer takes one of the following actions.
 
-    1. Raise an issue on the situation and create actions
+    1. Cope with issues raised by the supplier.
 
     1. Escalate to stakeholders for possible plan change.
 
