@@ -33,14 +33,14 @@ PROMCODE Server Web UI
 -   Close Risk
 -   Update Plan
 
-Excel Adapter
-: A tool which accept Excel files as input from user through its web user interface.
+PROMCODE Adapter
+: A tool which accept preadsheet files as input from user through its web user interface.
 
-Excel Adapter Server Web UI
+PROMCODE Adapter Server Web UI
 : 
 
-Excel Client
-: An excel file with Visual Basic macros which has capability to retrieve and submit PROMCODE RDF using PROMCODE services.
+PROMCODE Client
+: A spreadsheet tool which has capability to retrieve and submit PROMCODE RDF using PROMCODE services.
 
 
 ## Assumption (Pre-condition)
@@ -249,7 +249,7 @@ Listing of Plan resource
 
 The next step is to fill scope items for the plan.
 
-10.  Acquirer creates <a href="#fig-data-xls">an Excel file</a> which contains all scope
+10.  Acquirer creates <a href="#fig-data-xls">a spreadsheet file</a> which contains all scope
     items for projX.
 
 <figure id="fig-data-xls">
@@ -257,21 +257,21 @@ The next step is to fill scope items for the plan.
 <figcaption>`data.xls`</figcaption>
 </figure>
 
-11.  Acquirer sends the planX URL and the  `data.xls` to Excel Adapter
+11.  Acquirer sends the planX URL and the  `data.xls` to PROMCODE Adapter
 through its Web UI. 
 
-12.  Excel Adapter submits HTTP GET request to the PROMCODE Server and retrieves the planX resource and 
-    the associated projX resource. Excel Adapter then extracts the MangedItem Container.
+12.  PROMCODE Adapter submits HTTP GET request to the PROMCODE Server and retrieves the planX resource and 
+    the associated projX resource. PROMCODE Adapter then extracts the MangedItem Container.
 
-13.  Excel Adapter parses the `data.xls` and converts to contens of ScopeItem, WorkItem, Artifact resources in RDF.
-     Excel Adapter creates a content of Target resource as a subresource of the Artifact in RDF.
-     Excel Adapter also creates a content of Measure resource as a subresource of the Target in RDF.
+13.  PROMCODE Adapter parses the `data.xls` and converts to contens of ScopeItem, WorkItem, Artifact resources in RDF.
+     PROMCODE Adapter creates a content of Target resource as a subresource of the Artifact in RDF.
+     PROMCODE Adapter also creates a content of Measure resource as a subresource of the Target in RDF.
 
-14.  Excel Adapter submits HTTP POST request that includes the contents of the ScopeItem, WorkItem, Artifact resources,
+14.  PROMCODE Adapter submits HTTP POST request that includes the contents of the ScopeItem, WorkItem, Artifact resources,
     to the ManagedItem Container.
 
 15.  PROMCODE Server creates new ScopeItem, WorkItem, Artifact resources, and returns the URLs to
-    Excel Adapter.
+    PROMCODE Adapter.
 
 Listing of ScopeItem resource
 
@@ -366,19 +366,19 @@ Listing of updated Plan resource
   promcode:collects <http://example.com/pm/scopeitems/1010> .
 ~~~~~
 
-16.  Excel Adapter’s Web UI displays list of SopeItem resources.
+16.  PROMCODE Adapter’s Web UI displays list of SopeItem resources.
 
 Acquirer sends an e-mail to Supplier to notify URL of planX and ask
 supplier to review it.
 
 When Supplier receives the notification from Acquirer, Supplier reviews
-the planX using Excel Client.
+the planX using PROMCODE Client.
 
-17.  Supplier sets planX URL to Excel Client.
+17.  Supplier sets planX URL to PROMCODE Client.
 
-18.  Excel Client submits HTTP GET request to the PROMCODE server and retrieves Scope Item resources for planX from PROMCODE server and display the Scope Item resources on Excel sheet.
+18.  PROMCODE Client submits HTTP GET request to the PROMCODE server and retrieves Scope Item resources for planX from PROMCODE server and display the Scope Item resources on the spreadsheet.
 
-19.  Supplier reviews the scope items on the Excel.
+19.  Supplier reviews the scope items on the spreadsheet.
 
 #### Summary Sequence Diagram
 
@@ -386,7 +386,7 @@ The following sequence diagram summarizes Project Start scenario:
 
 <figure id="project-start-with-promcode-with-excel">
 ![](img/project-start-with-promcode-with-excel.png)
-<figcaption>Project start with PROMCODE with Excel</figcaption>
+<figcaption>Project start with PROMCODE with a spreadsheet file</figcaption>
 </figure>
 
 
@@ -401,30 +401,30 @@ Status reporting is a middle phase during project execution.
 
 First, Supplier gets the plan planX and ScopeItem, WorkItem and Artifact resources that are associated with planX.
 
-1. Supplier inputs the planX URL to Excel Client.
+1. Supplier inputs the planX URL to PROMCODE Client.
 
-2. Excel Client submits HTTP GET request to the PROMCODE Server and retrieves the planX resource and associated projX resouce.
+2. PROMCODE Client submits HTTP GET request to the PROMCODE Server and retrieves the planX resource and associated projX resouce.
 
-3. Excel Client parses the planX resource and lists associated resources, such as ScopeItem, WorkItem and Artifact resources.
+3. PROMCODE Client parses the planX resource and lists associated resources, such as ScopeItem, WorkItem and Artifact resources.
 
-4. Excel Client then submits GET request to the PROMCODE Server and retrieves the ScopeItem, WorkItem, Artifact, Target and Measure resources.
+4. PROMCODE Client then submits GET request to the PROMCODE Server and retrieves the ScopeItem, WorkItem, Artifact, Target and Measure resources.
 
-5. Excel Client parses the resources and converts them to human readable format to display the resources.
+5. PROMCODE Client parses the resources and converts them to human readable format to display the resources.
 
 6. Supplier reviews the resources.
 
 Next, Supplier updates and creates the ScopeItem, WorkItem, Artifact, Measure and Mesasurement resources, based on the current status of the project.
 
-7. Supplier updates the resources on Excel Client
+7. Supplier updates the resources on PROMCODE Client
 
 Next, Supplier publishes the report reportX to the PROMCODE server.
 
-8. Supplier click the button "Publish Report" on the Excel Client.
+8. Supplier click the button "Publish Report" on the PROMCODE Client.
 
-9. Excel Client creates a content of Measurement resource in RDF, based on the update by Supplier.
-   Excel Client also creates a content of Measure resource as a subresource of the Measurement in RDF.
+9. PROMCODE Client creates a content of Measurement resource in RDF, based on the update by Supplier.
+   PROMCODE Client also creates a content of Measure resource as a subresource of the Measurement in RDF.
 
-10. Excel Client extracts Measurement Container for each Artifact resource, and submits
+10. PROMCODE Client extracts Measurement Container for each Artifact resource, and submits
    HTTP POST request that includes the content of Measurement resource to the Measurement Conatiner.
 
 Listing of Measure resource for code size
@@ -455,7 +455,7 @@ Listing of Measurement resource
 
 ~~~~~
 
-11. Excel Client submits HTTP PUT request to the PROMCODE server and updates ScopeItem and WorkItem resources in planX.
+11. PROMCODE Client submits HTTP PUT request to the PROMCODE server and updates ScopeItem and WorkItem resources in planX.
 
 Listing of ScopeItem resource
 
@@ -487,9 +487,9 @@ Listing of WorkItem resource
   promcode:requiredBy <http://example.com/pm/artifact/2010> .
 ~~~~~
 
-12. Excel Client creates a content of Report resource for reportX in RDF.
+12. PROMCODE Client creates a content of Report resource for reportX in RDF.
 
-13. Excel Client extracts Report Container from the projX resource, and submits HTTP POST request that
+13. PROMCODE Client extracts Report Container from the projX resource, and submits HTTP POST request that
     includes the content of Report resource to the Report Container.
 
 Listing of Report resource
@@ -508,7 +508,7 @@ Listing of Report resource
 
 14. PROMCODE server returns the URL of ReportX.
 
-15. Excel Client displays the URL of reportX so that Supplier can get the URL.
+15. PROMCODE Client displays the URL of reportX so that Supplier can get the URL.
 
 Now the Report resource reportX is created and it’s ready to review by Acquirer. Supplier notifies the URL of reportX to Acquirer.
 
@@ -516,15 +516,15 @@ Now the Report resource reportX is created and it’s ready to review by Acquire
 
 Upon the notification, Acquirer starts review of the status of the project.
 
-17. Acquirer gets the URL of reportX from the e-mail, then set it to the Excel Client.
+17. Acquirer gets the URL of reportX from the e-mail, then set it to the PROMCODE Client.
 
-18. Excel Client submits HTTP GET request to the PROMCODE server and retrieve the reportX resource.
+18. PROMCODE Client submits HTTP GET request to the PROMCODE server and retrieve the reportX resource.
 
-19. Excel Client parses the reportX resources and lists associated resources, such as ScopeItem, WorkItem and Artifact resources.
+19. PROMCODE Client parses the reportX resources and lists associated resources, such as ScopeItem, WorkItem and Artifact resources.
 
-20. Excel Client then submits HTTP GET request to the PROMCODE server and retrieve the ScopeItem, WorkItem and Artifact, Measure and Measurement resources.
+20. PROMCODE Client then submits HTTP GET request to the PROMCODE server and retrieve the ScopeItem, WorkItem and Artifact, Measure and Measurement resources.
 
-21. Excel Client parses the resources and converts them to human readable format. Excel Client displays the resources.
+21. PROMCODE Client parses the resources and converts them to human readable format. PROMCODE Client displays the resources.
 
 22. Acquirer reviews the resources.
 
@@ -553,13 +553,13 @@ This scenario illustrates how OSLC PROMCODE 1.0 may be used in the process of ri
 
 First Acquirer evaluates the reportX and finds possible risks.
 
-1. Acquirer sets the URL of reportX to Excel Client
+1. Acquirer sets the URL of reportX to PROMCODE Client
 
-2. Excel Client submits HTTP GET request to PROMCODE server to retrieve reportX resource and associated projX resouce.
+2. PROMCODE Client submits HTTP GET request to PROMCODE server to retrieve reportX resource and associated projX resouce.
 
-3. Excel Client parses the reportX resource and list associated resources, such as ScopeItem, WorkItem, Artifact, Measurement and Measure.
+3. PROMCODE Client parses the reportX resource and list associated resources, such as ScopeItem, WorkItem, Artifact, Measurement and Measure.
 
-4. Excel Client displays the resources on the sheet.
+4. PROMCODE Client displays the resources on the sheet.
 
 5. Acquirer then reviews the resources and finds possible risks. 
 
@@ -834,23 +834,23 @@ This scenario illustrates how OSLC PROMCODE 1.0 may be used in the process of Pl
 
 First, Acquirer gets the plan planX and ScopeItem, WorkItem and Artifact resources that are associated with planX.
 
-1.  Acquirer inputs the planX URL to Excel Client.
+1.  Acquirer inputs the planX URL to PROMCODE Client.
 
-2.  Excel Client submits HTTP GET request to the PROMCODE server and retrieves the planX resource and associated projX resource.
+2.  PROMCODE Client submits HTTP GET request to the PROMCODE server and retrieves the planX resource and associated projX resource.
 
-3.  Excel Client parses the planX resource and lists associated resources, such as ScopeItem, WorkItem and Artifact resources.
+3.  PROMCODE Client parses the planX resource and lists associated resources, such as ScopeItem, WorkItem and Artifact resources.
 
-4.  Excel Client then submits HTTP GET request to the PROMCODE server and retrieve the ScopeItem, WorkItem, Artifact, Measure, Measurement and Target resources. 
+4.  PROMCODE Client then submits HTTP GET request to the PROMCODE server and retrieve the ScopeItem, WorkItem, Artifact, Measure, Measurement and Target resources. 
 
-5.  Excel Client parses the resources and converts them to human readable format to display the resources.
+5.  PROMCODE Client parses the resources and converts them to human readable format to display the resources.
 
 Next, Acquirer updates the ScopeItem, WorkItem, Artifact, Measure and Target resources for the changes of plan.
 
-6.  Acquirer updates the resources on Excel Client
+6.  Acquirer updates the resources on PROMCODE Client
 
 Next, Acquirer publishes the plan to the PROMCODE server.
 
-7.  Acquirer click the button "Update Plan" on the Excel Client.
+7.  Acquirer click the button "Update Plan" on the PROMCODE Client.
 
 8.  Exel Client submits HTTP PUT request to the PROMCODE server and updates ScopeItem resources in planX.
 
@@ -868,7 +868,7 @@ Listing of ScopeItem resource
   promcode:actualSize "25" .
 ~~~~~
 
-9.  Excel Client creates a content of Measure resource in RDF, as a subresource of the Target resource.
+9.  PROMCODE Client creates a content of Measure resource in RDF, as a subresource of the Target resource.
 
 Listing of Measure resource for code size
 
@@ -884,7 +884,7 @@ Listing of Measure resource for code size
   promcode:unitOfMeasure <http://open-services.net/ns/ems/unit#Loc> .
 ~~~~~
 
-10.  Excel Client submit HTTP PUT request to the PROMCODE server to update Target resource.
+10.  PROMCODE Client submit HTTP PUT request to the PROMCODE server to update Target resource.
 
 Listing of Target resource
 
@@ -897,9 +897,9 @@ Listing of Target resource
   promcode:determins <http://example.com/pm/measures/6102>, <http://example.com/pm/measures/6200> .
 ~~~~~
 
-11.  Excel Client creates a content of Plan resource for planX-2 in RDF.
+11.  PROMCODE Client creates a content of Plan resource for planX-2 in RDF.
 
-12.  Excel Client extracts Plan Conatiner from the projX resource, and submits HTTP POST request that
+12.  PROMCODE Client extracts Plan Conatiner from the projX resource, and submits HTTP POST request that
      includes the planX-2 resource to the Plan Container.
 
 Listing of updated Plan resource 
@@ -918,7 +918,7 @@ Listing of updated Plan resource
 
 13.  PROMCODE Server returns the URL of planX-2.
 
-14.  Excel Client displays the URL of planX-2 so that Acquirer can get the URL.
+14.  PROMCODE Client displays the URL of planX-2 so that Acquirer can get the URL.
 
 Now the Plan resource planX-2 is created and it’s ready to review by Supplier. Acquirer notifies the URL of planX-2 to Supplier.
 
@@ -926,15 +926,15 @@ Now the Plan resource planX-2 is created and it’s ready to review by Supplier.
 
 Upon the notification, Supplier starts review of the change of the plan.
 
-16.  Supplier gets the URL of planX-2 from the e-mail, then sets it to the Excel Client.
+16.  Supplier gets the URL of planX-2 from the e-mail, then sets it to the PROMCODE Client.
 
-17.  Excel Client submits HTTP GET request to the PROMCODE Server and retrieves the planX-2 resource. 
+17.  PROMCODE Client submits HTTP GET request to the PROMCODE Server and retrieves the planX-2 resource. 
 
-18.  Excel Client parses the planX-2 resources and lists associated resources, such as ScopeItem, WorkItem and Artifact resources.
+18.  PROMCODE Client parses the planX-2 resources and lists associated resources, such as ScopeItem, WorkItem and Artifact resources.
 
-19.  Excel Client then submits HTTP GET request to the PROMCODE Server and retrieves the ScopeItem, WorkItem and Artifact resources. 
+19.  PROMCODE Client then submits HTTP GET request to the PROMCODE Server and retrieves the ScopeItem, WorkItem and Artifact resources. 
 
-20.  Excel Client parses the resources and converts them to human readable format. Excel Client displays the resources.
+20.  PROMCODE Client parses the resources and converts them to human readable format. PROMCODE Client displays the resources.
 
 21.  Supplier reviews the resources.
 
