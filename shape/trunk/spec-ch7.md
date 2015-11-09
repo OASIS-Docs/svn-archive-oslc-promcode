@@ -1,5 +1,7 @@
 ﻿# Systems and Data Flow for Scenarios
 
+*This chapter is non-normative.*
+
 This chapter describes example data flows among tools and users for each
 use case described in Chapter 6.
 
@@ -42,27 +44,21 @@ PROMCODE Client
 
 ## Assumption (Pre-condition)
 
--   Initial ScopeItem, WorkItem, Artifact, Target were already defined
+-   Initial ScopeItem, WorkItem, Artifact were already defined
     as a result of offline meetings among acquirer and suppliers prior.
--   Adopt EMS for Metric and Unit
+-   Adopt [EMS](#bib-ems) metrics and units for the following sizes 
 
--   ScopeItemSize
-
-~~~~~{.example}
+~~~~~{.example title="ScopeItemSize"}
     <ems:metric rdf:resource="http://open-services.net/ns/ems/metric#Effort" />
     <ems:unitOfMeasure rdf:resource="http://open-services.net/ns/ems/unit#PersonMonth" />
 ~~~~~
 
--   Target (Source Code artifact)
-
-~~~~~{.example}
+~~~~~{.example title="Measure for Source Code artifact"}
 <ems:metric rdf:resource="http://open-services.net/ns/ems/metric#Sloc" />
 <ems:unitOfMeasure rdf:resource="http://open-services.net/ns/ems/unit#Loc" />
 ~~~~~
 
--   Target (Test Case artifact)
-
-~~~~~{.example}
+~~~~~{.example title="Measure Test Case artifact"}
 <ems:metric rdf:resource="http://open-services.net/ns/ems/metric#Defects" />
 <ems:unitOfMeasure rdf:resource="http://open-services.net/ns/ems/unit#Defect" />
 ~~~~~
@@ -98,13 +94,13 @@ plan resource in PROMCODE server through PROMCODE Server Web UI.
 2.  PROMCODE Server Web UI submits HTTP GET request to the PROMCODE Sever and retrieves the Project Container resource,
     which is the top-level resource of the PROMCODE resource model.
 
-~~~~~{.example}
+~~~~~{.example title="Request - retrieving a Project Container"}
 GET /pm/ HTTP/1.1
 Host: example.org
 Accept: text/turtle
 ~~~~~
 
-~~~~~{.example}
+~~~~~{.example title="Response - retrieving a Project Container"}
 HTTP/1.1 200 OK 
 Content-Type: text/turtle; charset=UTF-8
 Link: <http://www.w3.org/ns/ldp#BasicContainer>; rel="type", <http://www.w3.org/ns/ldp#Resource>; rel="type"
@@ -123,7 +119,7 @@ ETag: W/'123456789'
 
 4.  PROMCODE Server Web UI submits HTTP POST request that includes the content of the projX resource to the Project Container.
 
-~~~~~{.example}
+~~~~~{.example title="Request - creating a Project resource"}
 POST /pm/ HTTP/1.1
 Host: example.org
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
@@ -142,7 +138,7 @@ Content-Type: text/turtle
 
 5.  PROMCODE Server creates the projX resource and returns the URL to the PROMCODE Server Web UI.
 
-~~~~~{.example}
+~~~~~{.example title="Response - creating a Project resource"}
 HTTP/1.1 201 Created
 Location: http://example.com/pm/projects/100
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
@@ -153,13 +149,13 @@ Content-Length: 0
 6.  PROMCODE Server Web UI submits HTTP GET request to the PROMCODE Server and retrieves the projX resource, and
     extracts the ManagedItem Container.
     
-~~~~~{.example}
+~~~~~{.example title="Request - container retrieval after resource created"}
 GET /pm/projects/100 HTTP/1.1
 Host: example.org
 Accept: text/turtle
 ~~~~~
 
-~~~~~{.example}
+~~~~~{.example title="Response - container retrieval after resource created"}
 HTTP/1.1 200 OK 
 Content-Type: text/turtle; charset=UTF-8
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
@@ -190,7 +186,7 @@ ETag: W/'123456789'
 8.  PROMCODE Server Web UI submits HTTP POST request that includes the content of the planX resource
     to the Plan Container.
 
-~~~~~{.example}
+~~~~~{.example title="Request - creating a Plan resource"}
 POST /pm/projects/100/planContainer HTTP/1.1
 Host: example.org
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
@@ -209,7 +205,7 @@ Content-Type: text/turtle
 9.  PROMCODE Server creates the planX resource,
     and returns the URL to Acquirer through its Web UI.
 
-~~~~~{.example}
+~~~~~{.example title="Response - creating a Plan resource"}
 HTTP/1.1 201 Created
 Location: http://example.com/pm/plans/200
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
@@ -217,9 +213,9 @@ Content-Length: 0
 ~~~~~
 
 
-Listing of Project resource
+Listing of resources: 
 
-~~~~~{.example}
+~~~~~{.example title="Project resource"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix promcode: <http://open-services.net/ns/promcode#> .
 
@@ -231,9 +227,7 @@ Listing of Project resource
   promcode:unitOfScopeItemSize <http://open-services.net/ns/ems/unit#PersonMonth> .
 ~~~~~
 
-Listing of Plan resource
-
-~~~~~{.example}
+~~~~~{.example title="Plan resource"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix promcode: <http://open-services.net/ns/promcode#> .
 
@@ -261,8 +255,7 @@ through its Web UI.
     the associated projX resource. PROMCODE Adapter then extracts the MangedItem Container.
 
 13.  PROMCODE Adapter parses the `data.xls` and converts to contents of ScopeItem, WorkItem, Artifact resources in RDF.
-     PROMCODE Adapter creates a content of Target resource as a sub-resource of the Artifact in RDF.
-     PROMCODE Adapter also creates a content of Measure resource as a sub-resource of the Target in RDF.
+     PROMCODE Adapter also creates a content of Measure resource as a sub-resource of the Artifact in RDF.
 
 14.  PROMCODE Adapter submits HTTP POST request that includes the contents of the ScopeItem, WorkItem, Artifact resources,
     to the ManagedItem Container.
@@ -274,9 +267,9 @@ through its Web UI.
 
 17. PROMCODE Adapter submits HTTP PUT request to create the updated Plan resource.
 
-Listing of ScopeItem resource
+Listing of resources
 
-~~~~~{.example}
+~~~~~{.example title="ScopeItem resource"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix promcode: <http://open-services.net/ns/promcode#> .
 
@@ -287,22 +280,7 @@ Listing of ScopeItem resource
   promcode:plannedSize "20" .
 ~~~~~
 
-Listing of Artifact resource
-
-~~~~~{.example}
-@prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix promcode: <http://open-services.net/ns/promcode#> .
-
-<http://example.com/pm/artifacts/2010>
-  a promcode:Artifact ;
-  dcterms:identifier "2010" ;
-  dcterms:title "Make Reservation UI Source Code" ;
-  promcode:producedFor <http://example.com/pm/scopeitem/1010> .
-~~~~~
-
-Listing of WorkItem resource
-
-~~~~~{.example}
+~~~~~{.example title="WorkItem resource"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix promcode: <http://open-services.net/ns/promcode#> .
 
@@ -315,11 +293,20 @@ Listing of WorkItem resource
   promcode:requiredBy <http://example.com/pm/artifact/2010> .
 ~~~~~
 
-Listing of Measure resource for code size
-
-~~~~~{.example}
+~~~~~{.example title="Artifact resource"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix promcode: <http://open-services.net/ns/promcode#> .
+
+<http://example.com/pm/artifacts/2010>
+  a promcode:Artifact ;
+  dcterms:identifier "2010" ;
+  dcterms:title "Make Reservation UI Source Code" ;
+  promcode:producedFor <http://example.com/pm/scopeitem/1010> .
+  promcode:determines <http://example.com/pm/measures/6100>, <http://example.com/pm/measures/6200> .
+~~~~~
+
+~~~~~{.example title="Measure resource for code size"}
+@prefix dcterms: <http://purl.org/dc/terms/> .@prefix promcode: <http://open-services.net/ns/promcode#> .
 
 <http://example.com/pm/measures/6100>
   a promcode:Measure ;
@@ -328,9 +315,8 @@ Listing of Measure resource for code size
   promcode:metricOfMeasure <http://open-services.net/ns/ems/metric#Sloc> ;
   promcode:unitOfMeasure <http://open-services.net/ns/ems/unit#Loc> .
 ~~~~~
-Listing of Measure resource for number of defects
 
-~~~~~{.example}
+~~~~~{.example title="Measure resource for number of defects"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix promcode: <http://open-services.net/ns/promcode#> .
 
@@ -342,20 +328,7 @@ Listing of Measure resource for number of defects
   promcode:unitOfMeasure <http://open-services.net/ns/ems/unit#Defect> .
 ~~~~~
 
-Listing of Target resource
-
-~~~~~{.example}
-@prefix promcode: <http://open-services.net/ns/promcode#> .
-
-<http://example.com/pm/targets/4000>
-  a promcode:Target ;
-  promcode:definedFor <http://example.com/pm/artifacts/2010> ;
-  promcode:determins <http://example.com/pm/measures/6100>, <http://example.com/pm/measures/6200> .
-~~~~~
-
-Listing of updated Plan resource
-
-~~~~~{.example}
+~~~~~{.example title="Plan resource"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix promcode: <http://open-services.net/ns/promcode#> .
 
@@ -364,7 +337,7 @@ Listing of updated Plan resource
   dcterms:identifier "200" ;
   dcterms:title "planX" ;
   promcode:belongsTo <http://example.com/pm/projects/100> ;
-  promcode:collects <http://example.com/pm/scopeitems/1010> .
+  promcode:collects <http://example.com/pm/scopeitems/1010>, <http://example.com/pm/scopeitems/101> .
 ~~~~~
 
 16.  PROMCODE Adapter’s Web UI displays list of SopeItem resources.
@@ -408,7 +381,7 @@ First, Supplier gets the plan planX and ScopeItem, WorkItem and Artifact resourc
 
 3. PROMCODE Client parses the planX resource and lists associated resources, such as ScopeItem, WorkItem and Artifact resources.
 
-4. PROMCODE Client then submits GET request to the PROMCODE Server and retrieves the ScopeItem, WorkItem, Artifact, Target and Measure resources.
+4. PROMCODE Client then submits GET request to the PROMCODE Server and retrieves the ScopeItem, WorkItem, Artifact and Measure resources.
 
 5. PROMCODE Client parses the resources and converts them to human readable format to display the resources.
 
@@ -452,7 +425,7 @@ Listing of Measurement resource
   a promcode:Measurement ;
   dcterms:date "2015-03-15" ;
   promcode:observes <http://example.com/pm/artifacts/2010> ;
-  promcode:determins <http://example.com/pm/measures/6101> .
+  promcode:determines <http://example.com/pm/measures/6101> .
 
 ~~~~~
 
@@ -841,11 +814,11 @@ First, Acquirer gets the plan planX and ScopeItem, WorkItem and Artifact resourc
 
 3.  PROMCODE Client parses the planX resource and lists associated resources, such as ScopeItem, WorkItem and Artifact resources.
 
-4.  PROMCODE Client then submits HTTP GET request to the PROMCODE server and retrieve the ScopeItem, WorkItem, Artifact, Measure, Measurement and Target resources. 
+4.  PROMCODE Client then submits HTTP GET request to the PROMCODE server and retrieve the ScopeItem, WorkItem, Artifact, Measure and Measurement resources. 
 
 5.  PROMCODE Client parses the resources and converts them to human readable format to display the resources.
 
-Next, Acquirer updates the ScopeItem, WorkItem, Artifact, Measure and Target resources for the changes of plan.
+Next, Acquirer updates the ScopeItem, WorkItem, Artifact and Measure resources for the changes of plan.
 
 6.  Acquirer updates the resources on PROMCODE Client
 
@@ -869,7 +842,7 @@ Listing of ScopeItem resource
   promcode:actualSize "25" .
 ~~~~~
 
-9.  PROMCODE Client creates a content of Measure resource in RDF, as a sub-resource of the Target resource.
+9.  PROMCODE Client creates a content of Measure resource in RDF, as a sub-resource of the Artifact resource.
 
 Listing of Measure resource for code size
 
@@ -885,17 +858,19 @@ Listing of Measure resource for code size
   promcode:unitOfMeasure <http://open-services.net/ns/ems/unit#Loc> .
 ~~~~~
 
-10.  PROMCODE Client submit HTTP PUT request to the PROMCODE server to update Target resource.
+10.  PROMCODE Client submit HTTP PUT request to the PROMCODE server to update Artifact resource.
 
-Listing of Target resource
+Listing of Artifact resource
 
 ~~~~~{.example}
 @prefix promcode: <http://open-services.net/ns/promcode#> .
 
-<http://example.com/pm/targets/4000>
-  a promcode:Target ;
-  promcode:definedFor <http://example.com/pm/artifacts/2010> ;
-  promcode:determins <http://example.com/pm/measures/6102>, <http://example.com/pm/measures/6200> .
+<http://example.com/pm/artifacts/2010>
+  a promcode:Artifact ;
+  dcterms:identifier "2010" ;
+  dcterms:title "Make Reservation UI Source Code" ;
+  promcode:producedFor <http://example.com/pm/scopeitem/1010> .
+  promcode:determines <http://example.com/pm/measures/6102>, <http://example.com/pm/measures/6200> .
 ~~~~~
 
 11.  PROMCODE Client creates a content of Plan resource for planX-2 in RDF.
