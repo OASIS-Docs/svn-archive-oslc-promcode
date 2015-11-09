@@ -1,7 +1,7 @@
 ﻿# Systems and Data Flow for Scenarios
 
 This chapter describes example data flows among tools and users for each
-use case described in Appendix A.
+use case described in Chapter 6.
 
 ## Roles and Tools
 
@@ -24,7 +24,7 @@ PROMCODE Server Web UI
 -   List projects
 -   List plans for a project
 -   List reports for a project
--   Pulish Report
+-   Publish Report
 -   Create Risk Collection
 -   File Risk
 -   Close Risk
@@ -34,10 +34,7 @@ PROMCODE Server Web UI
 -   Update Plan
 
 PROMCODE Adapter
-: A tool which accept preadsheet files as input from user through its web user interface.
-
-PROMCODE Adapter Server Web UI
-: 
+: A tool which accepts spreadsheet files as input from user through its web user interface. From the uploaded spreadsheet files, PROMCODE Adapter creates and updates PROMCODE resources stored in PROMCODE Server through PROMCODE REST services.
 
 PROMCODE Client
 : A spreadsheet tool which has capability to retrieve and submit PROMCODE RDF using PROMCODE services.
@@ -263,15 +260,19 @@ through its Web UI.
 12.  PROMCODE Adapter submits HTTP GET request to the PROMCODE Server and retrieves the planX resource and 
     the associated projX resource. PROMCODE Adapter then extracts the MangedItem Container.
 
-13.  PROMCODE Adapter parses the `data.xls` and converts to contens of ScopeItem, WorkItem, Artifact resources in RDF.
-     PROMCODE Adapter creates a content of Target resource as a subresource of the Artifact in RDF.
-     PROMCODE Adapter also creates a content of Measure resource as a subresource of the Target in RDF.
+13.  PROMCODE Adapter parses the `data.xls` and converts to contents of ScopeItem, WorkItem, Artifact resources in RDF.
+     PROMCODE Adapter creates a content of Target resource as a sub-resource of the Artifact in RDF.
+     PROMCODE Adapter also creates a content of Measure resource as a sub-resource of the Target in RDF.
 
 14.  PROMCODE Adapter submits HTTP POST request that includes the contents of the ScopeItem, WorkItem, Artifact resources,
     to the ManagedItem Container.
 
 15.  PROMCODE Server creates new ScopeItem, WorkItem, Artifact resources, and returns the URLs to
     PROMCODE Adapter.
+    
+16.  PROMCODE Adapter adds ScopeItem resources as collects property of the Plan resource. Based on agreement between acquirer and supplier, PROMCODE Adapter tool is configured to add all top level ScopeItem resources defined in a spreadsheet file to the collects property of Plan and Report resource.
+
+17. PROMCODE Adapter submits HTTP PUT request to create the updated Plan resource.
 
 Listing of ScopeItem resource
 
@@ -422,10 +423,10 @@ Next, Supplier publishes the report reportX to the PROMCODE server.
 8. Supplier click the button "Publish Report" on the PROMCODE Client.
 
 9. PROMCODE Client creates a content of Measurement resource in RDF, based on the update by Supplier.
-   PROMCODE Client also creates a content of Measure resource as a subresource of the Measurement in RDF.
+   PROMCODE Client also creates a content of Measure resource as a sub-resource of the Measurement in RDF.
 
 10. PROMCODE Client extracts Measurement Container for each Artifact resource, and submits
-   HTTP POST request that includes the content of Measurement resource to the Measurement Conatiner.
+   HTTP POST request that includes the content of Measurement resource to the Measurement Container.
 
 Listing of Measure resource for code size
 
@@ -555,7 +556,7 @@ First Acquirer evaluates the reportX and finds possible risks.
 
 1. Acquirer sets the URL of reportX to PROMCODE Client
 
-2. PROMCODE Client submits HTTP GET request to PROMCODE server to retrieve reportX resource and associated projX resouce.
+2. PROMCODE Client submits HTTP GET request to PROMCODE server to retrieve reportX resource and associated projX resource.
 
 3. PROMCODE Client parses the reportX resource and list associated resources, such as ScopeItem, WorkItem, Artifact, Measurement and Measure.
 
@@ -735,7 +736,7 @@ Supplier already identifies possible issues during the project execution, then s
 
 9.  PROMCODE Server Web UI creates a content of Issue resource for issueX in RDF.
 
-10.  PROMCODE Server Web UI extracts ManagedItem Conatiner from the projX resource, and csubmits HTTP POST request 
+10.  PROMCODE Server Web UI extracts ManagedItem Container from the projX resource, and submits HTTP POST request 
     that includes the issueX resource to the ManagedItem Container.
 
 Listing of Issue resource
@@ -850,9 +851,9 @@ Next, Acquirer updates the ScopeItem, WorkItem, Artifact, Measure and Target res
 
 Next, Acquirer publishes the plan to the PROMCODE server.
 
-7.  Acquirer click the button "Update Plan" on the PROMCODE Client.
+7.  Acquirer clicks the button "Update Plan" on the PROMCODE Client.
 
-8.  Exel Client submits HTTP PUT request to the PROMCODE server and updates ScopeItem resources in planX.
+8.  PROMCODE Client submits HTTP PUT request to the PROMCODE server and updates ScopeItem resources in planX.
 
 Listing of ScopeItem resource
 
@@ -868,7 +869,7 @@ Listing of ScopeItem resource
   promcode:actualSize "25" .
 ~~~~~
 
-9.  PROMCODE Client creates a content of Measure resource in RDF, as a subresource of the Target resource.
+9.  PROMCODE Client creates a content of Measure resource in RDF, as a sub-resource of the Target resource.
 
 Listing of Measure resource for code size
 
@@ -899,7 +900,7 @@ Listing of Target resource
 
 11.  PROMCODE Client creates a content of Plan resource for planX-2 in RDF.
 
-12.  PROMCODE Client extracts Plan Conatiner from the projX resource, and submits HTTP POST request that
+12.  PROMCODE Client extracts Plan Container from the projX resource, and submits HTTP POST request that
      includes the planX-2 resource to the Plan Container.
 
 Listing of updated Plan resource 

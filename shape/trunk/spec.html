@@ -171,7 +171,7 @@ aside.example div.example div.example-title {
   
     <h2 property="bibo:subtitle" id="subtitle">OASIS Working Draft</h2>
   
-  <h2 id="x06-november-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-11-06T06:07:41.000Z"><time class="dt-published" datetime="2015-11-06">06 November 2015</time></h2>
+  <h2 id="x09-november-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-11-09T07:25:31.000Z"><time class="dt-published" datetime="2015-11-09">09 November 2015</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -4615,7 +4615,7 @@ Scope of Use Cases
 </section>
 <section rel="bibo:Chapter" resource="#systems-and-data-flow-for-scenarios" typeof="bibo:Chapter" id="systems-and-data-flow-for-scenarios" class="level1">
 <!--OddPage--><h2 id="h2_systems-and-data-flow-for-scenarios" role="heading" aria-level="1"><span class="secno">7. </span>Systems and Data Flow for Scenarios</h2>
-<p>This chapter describes example data flows among tools and users for each use case described in Appendix A.</p>
+<p>This chapter describes example data flows among tools and users for each use case described in Chapter 6.</p>
 <section rel="bibo:Chapter" resource="#roles-and-tools" typeof="bibo:Chapter" id="roles-and-tools" class="level2">
 <h3 id="h3_roles-and-tools" role="heading" aria-level="2"><span class="secno">7.1 </span>Roles and Tools</h3>
 <p>In this chapter, we use the following roles and tools to illustrate the system flow sequences.</p>
@@ -4628,7 +4628,7 @@ Scope of Use Cases
 <li>List projects</li>
 <li>List plans for a project</li>
 <li>List reports for a project</li>
-<li>Pulish Report</li>
+<li>Publish Report</li>
 <li>Create Risk Collection</li>
 <li>File Risk</li>
 <li>Close Risk</li>
@@ -4637,8 +4637,7 @@ Scope of Use Cases
 <li>Close Risk</li>
 <li>Update Plan</li>
 </ul>
-<p>PROMCODE Adapter : A tool which accept preadsheet files as input from user through its web user interface.</p>
-<p>PROMCODE Adapter Server Web UI :</p>
+<p>PROMCODE Adapter : A tool which accepts spreadsheet files as input from user through its web user interface. From the uploaded spreadsheet files, PROMCODE Adapter creates and updates PROMCODE resources stored in PROMCODE Server through PROMCODE REST services.</p>
 <p>PROMCODE Client : A spreadsheet tool which has capability to retrieve and submit PROMCODE RDF using PROMCODE services.</p>
 </section>
 <section rel="bibo:Chapter" resource="#assumption-pre-condition" typeof="bibo:Chapter" id="assumption-pre-condition" class="level2">
@@ -4813,9 +4812,11 @@ Content-Length: 0 </code></pre></div>
 <ol start="11" type="1">
 <li><p>Acquirer sends the planX URL and the <code>data.xls</code> to PROMCODE Adapter through its Web UI.</p></li>
 <li><p>PROMCODE Adapter submits HTTP GET request to the PROMCODE Server and retrieves the planX resource and the associated projX resource. PROMCODE Adapter then extracts the MangedItem Container.</p></li>
-<li><p>PROMCODE Adapter parses the <code>data.xls</code> and converts to contens of ScopeItem, WorkItem, Artifact resources in RDF. PROMCODE Adapter creates a content of Target resource as a subresource of the Artifact in RDF. PROMCODE Adapter also creates a content of Measure resource as a subresource of the Target in RDF.</p></li>
+<li><p>PROMCODE Adapter parses the <code>data.xls</code> and converts to contents of ScopeItem, WorkItem, Artifact resources in RDF. PROMCODE Adapter creates a content of Target resource as a sub-resource of the Artifact in RDF. PROMCODE Adapter also creates a content of Measure resource as a sub-resource of the Target in RDF.</p></li>
 <li><p>PROMCODE Adapter submits HTTP POST request that includes the contents of the ScopeItem, WorkItem, Artifact resources, to the ManagedItem Container.</p></li>
 <li><p>PROMCODE Server creates new ScopeItem, WorkItem, Artifact resources, and returns the URLs to PROMCODE Adapter.</p></li>
+<li><p>PROMCODE Adapter adds ScopeItem resources as collects property of the Plan resource. Based on agreement between acquirer and supplier, PROMCODE Adapter tool is configured to add all top level ScopeItem resources defined in a spreadsheet file to the collects property of Plan and Report resource.</p></li>
+<li><p>PROMCODE Adapter submits HTTP PUT request to create the updated Plan resource.</p></li>
 </ol>
 <p>Listing of ScopeItem resource</p>
 <div class="example"><div class="example-title"><span>Example 17</span></div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
@@ -4929,8 +4930,8 @@ Project start with PROMCODE with a spreadsheet file
 <p>Next, Supplier publishes the report reportX to the PROMCODE server.</p>
 <ol start="8" type="1">
 <li><p>Supplier click the button "Publish Report" on the PROMCODE Client.</p></li>
-<li><p>PROMCODE Client creates a content of Measurement resource in RDF, based on the update by Supplier. PROMCODE Client also creates a content of Measure resource as a subresource of the Measurement in RDF.</p></li>
-<li><p>PROMCODE Client extracts Measurement Container for each Artifact resource, and submits HTTP POST request that includes the content of Measurement resource to the Measurement Conatiner.</p></li>
+<li><p>PROMCODE Client creates a content of Measurement resource in RDF, based on the update by Supplier. PROMCODE Client also creates a content of Measure resource as a sub-resource of the Measurement in RDF.</p></li>
+<li><p>PROMCODE Client extracts Measurement Container for each Artifact resource, and submits HTTP POST request that includes the content of Measurement resource to the Measurement Container.</p></li>
 </ol>
 <p>Listing of Measure resource for code size</p>
 <div class="example"><div class="example-title"><span>Example 24</span></div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
@@ -5037,7 +5038,7 @@ Status Reporting
 <p>First Acquirer evaluates the reportX and finds possible risks.</p>
 <ol type="1">
 <li><p>Acquirer sets the URL of reportX to PROMCODE Client</p></li>
-<li><p>PROMCODE Client submits HTTP GET request to PROMCODE server to retrieve reportX resource and associated projX resouce.</p></li>
+<li><p>PROMCODE Client submits HTTP GET request to PROMCODE server to retrieve reportX resource and associated projX resource.</p></li>
 <li><p>PROMCODE Client parses the reportX resource and list associated resources, such as ScopeItem, WorkItem, Artifact, Measurement and Measure.</p></li>
 <li><p>PROMCODE Client displays the resources on the sheet.</p></li>
 <li><p>Acquirer then reviews the resources and finds possible risks.</p></li>
@@ -5180,7 +5181,7 @@ Risk Management
 <li><p>Supplier sets the URL of issueCollectionX to PROMCODE Server Web UI.</p></li>
 <li><p>Supplier clicks the "File Issue" button on PROMCODE Server Web UI.</p></li>
 <li><p>PROMCODE Server Web UI creates a content of Issue resource for issueX in RDF.</p></li>
-<li><p>PROMCODE Server Web UI extracts ManagedItem Conatiner from the projX resource, and csubmits HTTP POST request that includes the issueX resource to the ManagedItem Container.</p></li>
+<li><p>PROMCODE Server Web UI extracts ManagedItem Container from the projX resource, and submits HTTP POST request that includes the issueX resource to the ManagedItem Container.</p></li>
 </ol>
 <p>Listing of Issue resource</p>
 <div class="example"><div class="example-title"><span>Example 34</span></div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
@@ -5275,8 +5276,8 @@ Issue Management
 </ol>
 <p>Next, Acquirer publishes the plan to the PROMCODE server.</p>
 <ol start="7" type="1">
-<li><p>Acquirer click the button "Update Plan" on the PROMCODE Client.</p></li>
-<li><p>Exel Client submits HTTP PUT request to the PROMCODE server and updates ScopeItem resources in planX.</p></li>
+<li><p>Acquirer clicks the button "Update Plan" on the PROMCODE Client.</p></li>
+<li><p>PROMCODE Client submits HTTP PUT request to the PROMCODE server and updates ScopeItem resources in planX.</p></li>
 </ol>
 <p>Listing of ScopeItem resource</p>
 <div class="example"><div class="example-title"><span>Example 37</span></div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
@@ -5289,7 +5290,7 @@ Issue Management
   promcode:plannedSize "25" ;
   promcode:actualSize "25" .</code></pre></div>
 <ol start="9" type="1">
-<li>PROMCODE Client creates a content of Measure resource in RDF, as a subresource of the Target resource.</li>
+<li>PROMCODE Client creates a content of Measure resource in RDF, as a sub-resource of the Target resource.</li>
 </ol>
 <p>Listing of Measure resource for code size</p>
 <div class="example"><div class="example-title"><span>Example 38</span></div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
@@ -5313,7 +5314,7 @@ Issue Management
   promcode:determins &lt;http://example.com/pm/measures/6102&gt;, &lt;http://example.com/pm/measures/6200&gt; .</code></pre></div>
 <ol start="11" type="1">
 <li><p>PROMCODE Client creates a content of Plan resource for planX-2 in RDF.</p></li>
-<li><p>PROMCODE Client extracts Plan Conatiner from the projX resource, and submits HTTP POST request that includes the planX-2 resource to the Plan Container.</p></li>
+<li><p>PROMCODE Client extracts Plan Container from the projX resource, and submits HTTP POST request that includes the planX-2 resource to the Plan Container.</p></li>
 </ol>
 <p>Listing of updated Plan resource</p>
 <div class="example"><div class="example-title"><span>Example 40</span></div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
