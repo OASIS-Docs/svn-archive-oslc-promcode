@@ -105,10 +105,10 @@ This section describes some notable behaviors.
 #### Create Resources
 
 PROMCODE consumers can create a PROMCODE resource through a corresponding PROMCODE LDP container.
-For example, [Plan](#plan-1) resource can be created by sending an HTTP POST resuest to a PlanContainer resource. 
+For example, [Plan](#plan-1) resource can be created by sending an HTTP POST request to a PlanContainer resource. 
 The detailed behaviors are described in [LDP](#bib-LDP).
 
-To create Target and Measure resources, create an Artifact in RDF which has a Target and associated Measures, then submit HTTP POST request to ManagedItemContainer.
+To create Measure resources, create an Artifact or Measurement in RDF which has Measures, then submit HTTP POST request to ManagedItemContainer or MeasurementContainer.
 
 PlanContainer, ReportContainer, ManagedItemContainer, RiskCollectionContainer, and IssueCollectionContainer resources are created implicitly when a Project resource is created.
 A MeasurementContainer resource is created implicitly when an Artifact resource is created.
@@ -117,14 +117,14 @@ A MeasurementContainer resource is created implicitly when an Artifact resource 
 
 PROMCODE service provider may support HTTP PUT or HTTP PATCH method to update resources. The detailed behaviors are described in [LDP](#bib-LDP).
 
-Because Target and Measure are inline resources, to update a Target resource in an Artifact resource and Measure resources in the Target resource, update the Artifact resource which has the Target resource by using HTTP PUT or PATCH method. 
-To update Measure resources in a Measurement resource, update the Measurement resource by using HTTP PUT or PATCH method.
+Because Measure is an inline resource, to update a Measure resource in a Artifact resource, update the Artifact resource by using HTTP PUT or PATCH method. 
+To update a Measure resource in a Measurement resource, update the Measurement resource by using HTTP PUT or PATCH method.
 
 #### Delete Resources
 
 PROMCODE service provider may support HTTP DELETE method to delete resources. The detailed behaviors are described in [LDP](#bib-LDP).
 
-Because Target and Measure are inline resources, deleting an Artifact resource or a Measurement resource results in deleting Target and Measure resources implicitly. 
+Because Measure is an inline resource, deleting an Artifact resource or a Measurement resource results in deleting Measure resources implicitly. 
 
 PlanContainer, ReportContainer, ManagedItemContainer, RiskCollectionContainer, and IssueCollectionContainer resources are deleted implicitly when the Project resource which has the resources is deleted.
 A MeasurementContainer resource is deleted implicitly when the Artifact resource which has the MeasurementContainer resource is deleted.
