@@ -302,7 +302,7 @@ Listing of resources
   dcterms:identifier "2010" ;
   dcterms:title "Make Reservation UI Source Code" ;
   promcode:producedFor <http://example.com/pm/scopeitem/1010> .
-  promcode:determines <http://example.com/pm/measures/6100>, <http://example.com/pm/measures/6200> .
+  promcode:targets <http://example.com/pm/measures/6100>, <http://example.com/pm/measures/6200> .
 ~~~~~
 
 ~~~~~{.example title="Measure resource for code size"}
@@ -425,7 +425,7 @@ Listing of Measurement resource
   a promcode:Measurement ;
   dcterms:date "2015-03-15" ;
   promcode:observes <http://example.com/pm/artifacts/2010> ;
-  promcode:determines <http://example.com/pm/measures/6101> .
+  promcode:targets <http://example.com/pm/measures/6101> .
 
 ~~~~~
 
@@ -870,7 +870,7 @@ Listing of Artifact resource
   dcterms:identifier "2010" ;
   dcterms:title "Make Reservation UI Source Code" ;
   promcode:producedFor <http://example.com/pm/scopeitem/1010> .
-  promcode:determines <http://example.com/pm/measures/6102>, <http://example.com/pm/measures/6200> .
+  promcode:targets <http://example.com/pm/measures/6102>, <http://example.com/pm/measures/6200> .
 ~~~~~
 
 11.  PROMCODE Client creates a content of Plan resource for planX-2 in RDF.
