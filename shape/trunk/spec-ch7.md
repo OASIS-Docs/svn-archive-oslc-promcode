@@ -401,9 +401,9 @@ Next, Supplier publishes the report reportX to the PROMCODE server.
 10. PROMCODE Client extracts Measurement Container for each Artifact resource, and submits
    HTTP POST request that includes the content of Measurement resource to the Measurement Container.
 
-Listing of Measure resource for code size
+Listing of resources
 
-~~~~~{.example}
+~~~~~{.example title="Measure resource for code size"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix promcode: <http://open-services.net/ns/promcode#> .
 
@@ -415,9 +415,7 @@ Listing of Measure resource for code size
   promcode:unitOfMeasure <http://open-services.net/ns/ems/unit#Loc> .
 ~~~~~
 
-Listing of Measurement resource
-
-~~~~~{.example}
+~~~~~{.example title="Measurement resource"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix promcode: <http://open-services.net/ns/promcode#> .
 
@@ -431,9 +429,9 @@ Listing of Measurement resource
 
 11. PROMCODE Client submits HTTP PUT request to the PROMCODE server and updates ScopeItem and WorkItem resources in planX.
 
-Listing of ScopeItem resource
+Listing of resources
 
-~~~~~{.example}
+~~~~~{.example title="ScopeItem resource"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix promcode: <http://open-services.net/ns/promcode#> .
 
@@ -445,9 +443,7 @@ Listing of ScopeItem resource
   promcode:actualSize "25" .
 ~~~~~
 
-Listing of WorkItem resource
-
-~~~~~{.example}
+~~~~~{.example title="WorkItem resource"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix promcode: <http://open-services.net/ns/promcode#> .
 
@@ -466,9 +462,7 @@ Listing of WorkItem resource
 13. PROMCODE Client extracts Report Container from the projX resource, and submits HTTP POST request that
     includes the content of Report resource to the Report Container.
 
-Listing of Report resource
-
-~~~~~{.example}
+~~~~~{.example title="Listing of Report resource"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix promcode: <http://open-services.net/ns/promcode#> .
 
@@ -546,9 +540,7 @@ Next, Acquirer registers a RiskCollection resource that is a placeholder of risk
 8. PROMCODE Server Web UI creates a content of RiskCollection resource for riskCollectionX in RDF, and submits HTTP POST request 
    that includes the content of RiskCollection resource to the RiskCollection Container.
 
-Listing of RiskCollection resource
-
-~~~~~{.example}
+~~~~~{.example title="Listing of RiskCollection resource"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix promcode: <http://open-services.net/ns/promcode#> .
 
@@ -578,9 +570,7 @@ Supplier already identifies possible risks during project execution, then suppli
 15. PROMCODE Server Web UI extracts ManagedItem Container from projX resource, and submits HTTP POST request 
     that includes riskX resource to the ManagedItem Container.
 
-Listing of Risk resource
-
-~~~~~{.example}
+~~~~~{.example title="Listing of Risk resource"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix promcode: <http://open-services.net/ns/promcode#> .
 
@@ -595,9 +585,7 @@ Listing of Risk resource
 
 16. PROMCODE Server Web UI submits HTTP PUT request to PROMCODE Server to update the riskCollectionX to have the riskX.
 
-Listing of RiskCollection resource
-
-~~~~~{.example}
+~~~~~{.example title="Listing of RiskCollection resource"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix promcode: <http://open-services.net/ns/promcode#> .
 
@@ -637,9 +625,7 @@ Acquirer then closes the riskX.
 
 28. PROMCODE Server Web UI changes the statusOfRisk property of the riskX to "Closed", and submits HTTP PUT request to PROMCODE Server.
 
-Listing of Risk resource
-
-~~~~~{.example}
+~~~~~{.example title="Listing of Risk resource"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix promcode: <http://open-services.net/ns/promcode#> .
 
@@ -680,9 +666,7 @@ First, Acquirer registers an IssueCollection resource that is a placeholder of i
 3.  PROMCODE Server Web UI extracts IssueCollection Container from the projX resource, and 
     submits HTTP POST request that includes issueCollectionX resource to the IssueCollection Container.
 
-Listing of IssueCollection resource
-
-~~~~~{.example}
+~~~~~{.example title="Listing of IssueCollection resource"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix promcode: <http://open-services.net/ns/promcode#> .
 
@@ -712,9 +696,7 @@ Supplier already identifies possible issues during the project execution, then s
 10.  PROMCODE Server Web UI extracts ManagedItem Container from the projX resource, and submits HTTP POST request 
     that includes the issueX resource to the ManagedItem Container.
 
-Listing of Issue resource
-
-~~~~~{.example}
+~~~~~{.example title="Listing of Issue resource"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix promcode: <http://open-services.net/ns/promcode#> .
 
@@ -729,9 +711,7 @@ Listing of Issue resource
 
 11.  PROMCODE Server Web UI submits HTTP PUT request to PROMCODE server to update the issueCollectionX to have the issueX.
 
-Listing of IssueCollection resource
-
-~~~~~{.example}
+~~~~~{.example title="Listing of IssueCollection resource"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix promcode: <http://open-services.net/ns/promcode#> .
 
@@ -771,9 +751,7 @@ Acquirer then closes the issueX
 
 22.  PROMCODE Server Web UI changes the statusOfIssue property of the issueX to "Closed", and submits HTTP PUT request to PROMCODE Server.
 
-Listing of Issue resource
-
-~~~~~{.example}
+~~~~~{.example title="Listing of Issue resource"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix promcode: <http://open-services.net/ns/promcode#> .
 
@@ -828,9 +806,7 @@ Next, Acquirer publishes the plan to the PROMCODE server.
 
 8.  PROMCODE Client submits HTTP PUT request to the PROMCODE server and updates ScopeItem resources in planX.
 
-Listing of ScopeItem resource
-
-~~~~~{.example}
+~~~~~{.example title="Listing of ScopeItem resource"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix promcode: <http://open-services.net/ns/promcode#> .
 
@@ -844,9 +820,7 @@ Listing of ScopeItem resource
 
 9.  PROMCODE Client creates a content of Measure resource in RDF, as a sub-resource of the Artifact resource.
 
-Listing of Measure resource for code size
-
-~~~~~{.example}
+~~~~~{.example title="Listing of Measure resource for code size"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix promcode: <http://open-services.net/ns/promcode#> .
 
@@ -860,9 +834,7 @@ Listing of Measure resource for code size
 
 10.  PROMCODE Client submit HTTP PUT request to the PROMCODE server to update Artifact resource.
 
-Listing of Artifact resource
-
-~~~~~{.example}
+~~~~~{.example title="Listing of Artifact resource"}
 @prefix promcode: <http://open-services.net/ns/promcode#> .
 
 <http://example.com/pm/artifacts/2010>
@@ -878,9 +850,7 @@ Listing of Artifact resource
 12.  PROMCODE Client extracts Plan Container from the projX resource, and submits HTTP POST request that
      includes the planX-2 resource to the Plan Container.
 
-Listing of updated Plan resource 
-
-~~~~~{.example}
+~~~~~{.example title="Listing of updated Plan resource"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix promcode: <http://open-services.net/ns/promcode#> .
 

@@ -171,7 +171,7 @@ aside.example div.example div.example-title {
   
     <h2 property="bibo:subtitle" id="subtitle">OASIS Working Draft</h2>
   
-  <h2 id="x09-november-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-11-09T09:34:46.000Z"><time class="dt-published" datetime="2015-11-09">09 November 2015</time></h2>
+  <h2 id="x09-november-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-11-09T09:56:46.000Z"><time class="dt-published" datetime="2015-11-09">09 November 2015</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -4850,8 +4850,8 @@ Project start with PROMCODE with a spreadsheet file
 <li><p>PROMCODE Client creates a content of Measurement resource in RDF, based on the update by Supplier. PROMCODE Client also creates a content of Measure resource as a sub-resource of the Measurement in RDF.</p></li>
 <li><p>PROMCODE Client extracts Measurement Container for each Artifact resource, and submits HTTP POST request that includes the content of Measurement resource to the Measurement Container.</p></li>
 </ol>
-<p>Listing of Measure resource for code size</p>
-<div class="example"><div class="example-title"><span>Example 23</span></div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+<p>Listing of resources</p>
+<div class="example"><div class="example-title"><span>Example 23</span>: Measure resource for code size</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
 @prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;http://example.com/pm/measures/6101&gt;
@@ -4860,8 +4860,7 @@ Project start with PROMCODE with a spreadsheet file
   promcode:value "15" ;
   promcode:metricOfMeasure &lt;http://open-services.net/ns/ems/metric#Sloc&gt; ;
   promcode:unitOfMeasure &lt;http://open-services.net/ns/ems/unit#Loc&gt; .</code></pre></div>
-<p>Listing of Measurement resource</p>
-<div class="example"><div class="example-title"><span>Example 24</span></div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+<div class="example"><div class="example-title"><span>Example 24</span>: Measurement resource</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
 @prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;http://example.com/pm/measurements/5010&gt;
@@ -4873,8 +4872,8 @@ Project start with PROMCODE with a spreadsheet file
 <ol start="11" type="1">
 <li>PROMCODE Client submits HTTP PUT request to the PROMCODE server and updates ScopeItem and WorkItem resources in planX.</li>
 </ol>
-<p>Listing of ScopeItem resource</p>
-<div class="example"><div class="example-title"><span>Example 25</span></div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+<p>Listing of resources</p>
+<div class="example"><div class="example-title"><span>Example 25</span>: ScopeItem resource</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
 @prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;http://example.com/pm/scopeitems/1010&gt;
@@ -4883,8 +4882,7 @@ Project start with PROMCODE with a spreadsheet file
   dcterms:title "Reservation System" ;
   promcode:plannedSize "20" ;
   promcode:actualSize "25" .</code></pre></div>
-<p>Listing of WorkItem resource</p>
-<div class="example"><div class="example-title"><span>Example 26</span></div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+<div class="example"><div class="example-title"><span>Example 26</span>: WorkItem resource</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
 @prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;http://example.com/pm/workitems/3010&gt;
@@ -4899,8 +4897,7 @@ Project start with PROMCODE with a spreadsheet file
 <li><p>PROMCODE Client creates a content of Report resource for reportX in RDF.</p></li>
 <li><p>PROMCODE Client extracts Report Container from the projX resource, and submits HTTP POST request that includes the content of Report resource to the Report Container.</p></li>
 </ol>
-<p>Listing of Report resource</p>
-<div class="example"><div class="example-title"><span>Example 27</span></div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+<div class="example"><div class="example-title"><span>Example 27</span>: Listing of Report resource</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
 @prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;http://example.com/pm/reports/300&gt;
@@ -4966,8 +4963,7 @@ Status Reporting
 <li><p>PROMCODE Server Web UI extracts RiskCollection Container from the projX resource.</p></li>
 <li><p>PROMCODE Server Web UI creates a content of RiskCollection resource for riskCollectionX in RDF, and submits HTTP POST request that includes the content of RiskCollection resource to the RiskCollection Container.</p></li>
 </ol>
-<p>Listing of RiskCollection resource</p>
-<div class="example"><div class="example-title"><span>Example 28</span></div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+<div class="example"><div class="example-title"><span>Example 28</span>: Listing of RiskCollection resource</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
 @prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;http://example.com/pm/riskcollections/800&gt;
@@ -4990,8 +4986,7 @@ Status Reporting
 <li><p>PROMCODE Server Web UI creates a content of Risk resource for riskX in RDF.</p></li>
 <li><p>PROMCODE Server Web UI extracts ManagedItem Container from projX resource, and submits HTTP POST request that includes riskX resource to the ManagedItem Container.</p></li>
 </ol>
-<p>Listing of Risk resource</p>
-<div class="example"><div class="example-title"><span>Example 29</span></div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+<div class="example"><div class="example-title"><span>Example 29</span>: Listing of Risk resource</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
 @prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;http://example.com/pm/risks/8000&gt;
@@ -5004,8 +4999,7 @@ Status Reporting
 <ol start="16" type="1">
 <li>PROMCODE Server Web UI submits HTTP PUT request to PROMCODE Server to update the riskCollectionX to have the riskX.</li>
 </ol>
-<p>Listing of RiskCollection resource</p>
-<div class="example"><div class="example-title"><span>Example 30</span></div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+<div class="example"><div class="example-title"><span>Example 30</span>: Listing of RiskCollection resource</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
 @prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;http://example.com/pm/riskcollections/800&gt;
@@ -5036,8 +5030,7 @@ Status Reporting
 <li><p>Acquirer clicks the "Close Risk" button on PROMCODE Server Web UI, if the riskX is no longer needed.</p></li>
 <li><p>PROMCODE Server Web UI changes the statusOfRisk property of the riskX to "Closed", and submits HTTP PUT request to PROMCODE Server.</p></li>
 </ol>
-<p>Listing of Risk resource</p>
-<div class="example"><div class="example-title"><span>Example 31</span></div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+<div class="example"><div class="example-title"><span>Example 31</span>: Listing of Risk resource</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
 @prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;http://example.com/pm/risks/8000&gt;
@@ -5076,8 +5069,7 @@ Risk Management
 <li><p>PROMCODE Server Web UI creates a content of IssueCollection resource for issueCollectionX in RDF.</p></li>
 <li><p>PROMCODE Server Web UI extracts IssueCollection Container from the projX resource, and submits HTTP POST request that includes issueCollectionX resource to the IssueCollection Container.</p></li>
 </ol>
-<p>Listing of IssueCollection resource</p>
-<div class="example"><div class="example-title"><span>Example 32</span></div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+<div class="example"><div class="example-title"><span>Example 32</span>: Listing of IssueCollection resource</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
 @prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;http://example.com/pm/issuecollections/710&gt;
@@ -5100,8 +5092,7 @@ Risk Management
 <li><p>PROMCODE Server Web UI creates a content of Issue resource for issueX in RDF.</p></li>
 <li><p>PROMCODE Server Web UI extracts ManagedItem Container from the projX resource, and submits HTTP POST request that includes the issueX resource to the ManagedItem Container.</p></li>
 </ol>
-<p>Listing of Issue resource</p>
-<div class="example"><div class="example-title"><span>Example 33</span></div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+<div class="example"><div class="example-title"><span>Example 33</span>: Listing of Issue resource</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
 @prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;http://example.com/pm/issues/7010&gt;
@@ -5114,8 +5105,7 @@ Risk Management
 <ol start="11" type="1">
 <li>PROMCODE Server Web UI submits HTTP PUT request to PROMCODE server to update the issueCollectionX to have the issueX.</li>
 </ol>
-<p>Listing of IssueCollection resource</p>
-<div class="example"><div class="example-title"><span>Example 34</span></div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+<div class="example"><div class="example-title"><span>Example 34</span>: Listing of IssueCollection resource</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
 @prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;http://example.com/pm/issuecollections/710&gt;
@@ -5146,8 +5136,7 @@ Risk Management
 <li><p>Acquirer clicks the "Close Issue" button on PROMCODE Server Web UI.</p></li>
 <li><p>PROMCODE Server Web UI changes the statusOfIssue property of the issueX to "Closed", and submits HTTP PUT request to PROMCODE Server.</p></li>
 </ol>
-<p>Listing of Issue resource</p>
-<div class="example"><div class="example-title"><span>Example 35</span></div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+<div class="example"><div class="example-title"><span>Example 35</span>: Listing of Issue resource</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
 @prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;http://example.com/pm/issues/7010&gt;
@@ -5196,8 +5185,7 @@ Issue Management
 <li><p>Acquirer clicks the button "Update Plan" on the PROMCODE Client.</p></li>
 <li><p>PROMCODE Client submits HTTP PUT request to the PROMCODE server and updates ScopeItem resources in planX.</p></li>
 </ol>
-<p>Listing of ScopeItem resource</p>
-<div class="example"><div class="example-title"><span>Example 36</span></div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+<div class="example"><div class="example-title"><span>Example 36</span>: Listing of ScopeItem resource</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
 @prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;http://example.com/pm/scopeitems/1010&gt;
@@ -5209,8 +5197,7 @@ Issue Management
 <ol start="9" type="1">
 <li>PROMCODE Client creates a content of Measure resource in RDF, as a sub-resource of the Artifact resource.</li>
 </ol>
-<p>Listing of Measure resource for code size</p>
-<div class="example"><div class="example-title"><span>Example 37</span></div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+<div class="example"><div class="example-title"><span>Example 37</span>: Listing of Measure resource for code size</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
 @prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;http://example.com/pm/measures/6102&gt;
@@ -5222,8 +5209,7 @@ Issue Management
 <ol start="10" type="1">
 <li>PROMCODE Client submit HTTP PUT request to the PROMCODE server to update Artifact resource.</li>
 </ol>
-<p>Listing of Artifact resource</p>
-<div class="example"><div class="example-title"><span>Example 38</span></div><pre class="example"><code>@prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+<div class="example"><div class="example-title"><span>Example 38</span>: Listing of Artifact resource</div><pre class="example"><code>@prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;http://example.com/pm/artifacts/2010&gt;
   a promcode:Artifact ;
@@ -5235,8 +5221,7 @@ Issue Management
 <li><p>PROMCODE Client creates a content of Plan resource for planX-2 in RDF.</p></li>
 <li><p>PROMCODE Client extracts Plan Container from the projX resource, and submits HTTP POST request that includes the planX-2 resource to the Plan Container.</p></li>
 </ol>
-<p>Listing of updated Plan resource</p>
-<div class="example"><div class="example-title"><span>Example 39</span></div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+<div class="example"><div class="example-title"><span>Example 39</span>: Listing of updated Plan resource</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
 @prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;http://example.com/pm/plans/201&gt;
