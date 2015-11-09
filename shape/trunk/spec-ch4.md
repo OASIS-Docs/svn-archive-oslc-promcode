@@ -9,54 +9,16 @@ This section defines service interfaces which PROMCODE service providers
 
 ## Compliance
 
-This specification is based on OSLC Core Specification Version 3.0.
+This specification is based on OSLC Core 3.0 [OSLCCore3](#bib-OSLCCore3).
 PROMCODE consumers and service providers MUST be compliant with both the
-core specification and this PROMCODE specification, and SHOULD follow
-all the guidelines and recommendations in both these specifications. The
-following table summarizes the requirements from OSLC Core Specification
-as well as some additional ones specific to PROMCODE. Note that this
-specification further restricts some of the requirements for OSLC Core
-Specification. See further sections in this specification or the OSLC
-Core Specification to get further details on each of these requirements.
+[OSLCCore3](#bib-OSLCCore3) specification and this PROMCODE specification, 
+and SHOULD follow all the guidelines and recommendations in both these specifications. 
 
-  ---------------------------------- ---------------------------- ----------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  [**Requirement**](#sorted_table)   [**Level**](#sorted_table)   [**Meaning**](#sorted_table)
-                                                                  
+Note that this specification further restricts some of the requirements for [OSLCCore3](#bib-OSLCCore3). 
+See further sections in this specification or the [OSLCCore3](#bib-OSLCCore3) 
+to get further details on each of these requirements.
 
-  Unknown properties and content     MUST                         PROMCODE service providers MAY ignore unknown content and OSLC clients MUST preserve unknown content
-                                                                  
-
-  Resource Operations                MUST                         PROMCODE service providers MUST support resource operations defined by [LDP](#bib-LDP)
-                                                                  
-
-  Resource Paging                    MAY                          PROMCODE service providers MAY provide paging for resources defined by Linked Data Platform Paging 1.0 [LDPPaging](#bib-LDPPaging)
-                                                                  
-
-  Delegated UI Dialogs               MAY                          PROMCODE service providers MAY offer delegated UI dialogs (creation and selection) 
-                                                                  
-
-  UI Preview                         MAY                          PROMCODE service providers MAY offer UI previews for resources that may be referenced by other resources. UI preview is defined by [OSLCPreview3](#bib-OSLCPreview3)
-                                                                  
-
-  HTTP Basic Authentication          MAY                          PROMCODE service providers MAY support Basic Authentication and SHOULD only do so only over HTTPS
-                                                                  
-
-  OAuth Authentication               MAY                          PROMCODE service providers MAY support OAuth and can indicate the required OAuth URLs via the service provider resource.
-                                                                  
-
-  Error Responses                    MAY                          PROMCODE service providers MAY provide error responses using Core defined error formats [OSLCVocab3](#bib-OSLCVocab3).
-                                                                  
-
-  Turtle Representations             MUST                         PROMCODE service providers MUST provide a Turtle representations for HTTP GET requests and SHOULD support Turtle representations on POST and PUT requests.
-                                                                  
-
-  JSON-LD Representations            MUST                         PROMCODE service providers MUST provide a JSON-LD representation for HTTP GET, POST and PUT requests
-
-  XML Representations                MAY                          PROMCODE service providers MAY provide a XML representation for HTTP GET, POST and PUT requests
-
-  HTML Representations               MAY                          PROMCODE service providers MAY provide HTML representations for HTTP GET requests
-                                                                  
-  ---------------------------------- ---------------------------- ----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ## Specification Versioning
 
@@ -69,10 +31,16 @@ value of 1.0.
 ## Namespaces
 
 In addition to the namespace URIs and namespace prefixes oslc, rdf,
-dcterms and foaf defined in the Core Specification, PROMCODE defines the
+dcterms and foaf defined in the [OSLCCore3](#bib-OSLCCore3), PROMCODE defines the
 namespace URI of http://open-services.net/ns/promcode\# with a preferred
 namespace prefix oslc\_promcode. 
 Prefix promcode is used in this specification.
+
+## Service Discovery
+
+There are two approaches described in OSLC Discovery 3.0 specification. 
+PROMCODE service providers **SHOULD** support Dynamic Incremental discovery approach which is based on [LDP](#bib-LDP), 
+and **MAY** support Static Up-Front discovery approach which is compatible with [OSLCCore2](#bib-OSLCCore2).
 
 ## PROMCODE LDP Containers
 
@@ -132,14 +100,12 @@ A MeasurementContainer resource is deleted implicitly when the Artifact resource
 
 ### Query Capabilities
 
-PROMCODE LDP containers **MAY** provide query capabilities.
-
 PROMCODE LDP containers **MAY** include the target URI of a 
-Link: <query-URI>; rel="http://open-services.net/ns/core#queryType"
+Link: <query-URI>; rel="http://open-services.net/ns/core#queryCapability"
 header on an HTTP response to a PROMCODE LDP container resource.
 
 ~~~~~{.example}
-Link: <http://example.com/promcode/query>; rel="oslcQuery" ,
+Link: <http://example.com/promcode/query>; rel="http://open-services.net/ns/core#queryCapability"; type="oslcQuery" ,
 ~~~~~
 
 ~~~~~{.example}
