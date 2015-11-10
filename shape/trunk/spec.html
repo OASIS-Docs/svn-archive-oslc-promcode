@@ -171,7 +171,7 @@ aside.example div.example div.example-title {
   
     <h2 property="bibo:subtitle" id="subtitle">OASIS Working Draft</h2>
   
-  <h2 id="x10-november-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-11-10T07:23:52.000Z"><time class="dt-published" datetime="2015-11-10">10 November 2015</time></h2>
+  <h2 id="x10-november-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-11-10T09:20:59.000Z"><time class="dt-published" datetime="2015-11-10">10 November 2015</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -1051,8 +1051,7 @@ Example of Project Model for Quality Management
 <section rel="bibo:Chapter" resource="#compliance" typeof="bibo:Chapter" id="compliance" class="level2">
 <h3 id="h3_compliance" role="heading" aria-level="2"><span class="secno">4.1 </span>Compliance</h3>
 <p>This specification is based on OSLC Core 3.0 <a href="#bib-OSLCCore3">OSLCCore3</a>. PROMCODE consumers and service providers <em title="MUST" class="rfc2119">MUST</em> be compliant with both the <a href="#bib-OSLCCore3">OSLCCore3</a> specification and this PROMCODE specification, and <em title="SHOULD" class="rfc2119">SHOULD</em> follow all the guidelines and recommendations in both these specifications.</p>
-<p>Note that this specification further restricts some of the requirements for <a href="#bib-OSLCCore3">OSLCCore3</a>. See further sections in this specification or the <a href="#bib-OSLCCore3">OSLCCore3</a> to get further details on each of these requirements.</p>
-<hr>
+<p>The following sections describe further restriction or guidance for some requirements in <a href="#bib-OSLCCore3">OSLCCore3</a>.</p>
 </section>
 <section rel="bibo:Chapter" resource="#specification-versioning" typeof="bibo:Chapter" id="specification-versioning" class="level2">
 <h3 id="h3_specification-versioning" role="heading" aria-level="2"><span class="secno">4.2 </span>Specification Versioning</h3>
@@ -1064,7 +1063,7 @@ Example of Project Model for Quality Management
 </section>
 <section rel="bibo:Chapter" resource="#service-discovery" typeof="bibo:Chapter" id="service-discovery" class="level2">
 <h3 id="h3_service-discovery" role="heading" aria-level="2"><span class="secno">4.4 </span>Service Discovery</h3>
-<p>There are two approaches described in OSLC Discovery 3.0 specification. PROMCODE service providers <strong><em title="SHOULD" class="rfc2119">SHOULD</em></strong> support Dynamic Incremental discovery approach which is based on <a href="#bib-LDP">LDP</a>, and <strong><em title="MAY" class="rfc2119">MAY</em></strong> support Static Up-Front discovery approach which is compatible with <a href="#bib-OSLCCore2">OSLCCore2</a>.</p>
+<p>There are two approaches described in OSLC Discovery 3.0 specification. PROMCODE service providers <strong><em title="SHOULD" class="rfc2119">SHOULD</em></strong> support Dynamic Incremental discovery which is utilizing <a href="#bib-LDP">LDP</a>, and <strong><em title="MAY" class="rfc2119">MAY</em></strong> support Static Up-Front discovery approach which is compatible with <a href="#bib-OSLCCore2">OSLCCore2</a>.</p>
 </section>
 <section rel="bibo:Chapter" resource="#promcode-ldp-containers" typeof="bibo:Chapter" id="promcode-ldp-containers" class="level2">
 <h3 id="h3_promcode-ldp-containers" role="heading" aria-level="2"><span class="secno">4.5 </span>PROMCODE LDP Containers</h3>
@@ -1076,7 +1075,7 @@ Example of Project Model for Quality Management
 </span></figcaption>
 </figure>
 
-<p>Black boxes are PROMCODE resources, orange boxes are PROMCODE LDP containers, and lightblue boxes are inline resources.</p>
+<p>Black boxes are PROMCODE resources, orange boxes are PROMCODE LDP containers, and lightblue box is an inline resource.</p>
 <p>All PROMCODE LDP containers <strong><em title="MUST" class="rfc2119">MUST</em></strong> be a <a href="http://www.w3.org/TR/ldp/#ldpbc">LDP Basic Container</a>.</p>
 <section rel="bibo:Chapter" resource="#project-container-resource" typeof="bibo:Chapter" id="project-container-resource" class="level3">
 <h4 id="h4_project-container-resource" role="heading" aria-level="3"><span class="secno">4.5.1 </span>Project Container Resource</h4>
@@ -1085,7 +1084,7 @@ Example of Project Model for Quality Management
 </section>
 <section rel="bibo:Chapter" resource="#resource-operations" typeof="bibo:Chapter" id="resource-operations" class="level3">
 <h4 id="h4_resource-operations" role="heading" aria-level="3"><span class="secno">4.5.2 </span>Resource Operations</h4>
-<p>PROMCODE service providers <em title="MUST" class="rfc2119">MUST</em> support resource operations defined by <a href="#bib-LDP">LDP</a>. This section describes some notable behaviors.</p>
+<p>This section describes some notable behaviors for the resource operations.</p>
 <section rel="bibo:Chapter" resource="#create-resources" typeof="bibo:Chapter" id="create-resources" class="level4">
 <h5 id="h5_create-resources" role="heading" aria-level="4"><span class="secno">4.5.2.1 </span>Create Resources</h5>
 <p>PROMCODE consumers can create a PROMCODE resource through a corresponding PROMCODE LDP container. For example, <a href="#plan-1">Plan</a> resource can be created by sending an HTTP POST request to a PlanContainer resource. The detailed behaviors are described in <a href="#bib-LDP">LDP</a>.</p>
@@ -1107,8 +1106,8 @@ Example of Project Model for Quality Management
 <section rel="bibo:Chapter" resource="#query-capabilities" typeof="bibo:Chapter" id="query-capabilities" class="level3">
 <h4 id="h4_query-capabilities" role="heading" aria-level="3"><span class="secno">4.5.3 </span>Query Capabilities</h4>
 <p>PROMCODE LDP containers <strong><em title="MAY" class="rfc2119">MAY</em></strong> include the target URI of a Link: <query-uri>; rel="http://open-services.net/ns/core#queryCapability" header on an HTTP response to a PROMCODE LDP container resource.</query-uri></p>
-<div class="example"><div class="example-title"><span>Example 1</span></div><pre class="example"><code>Link: &lt;http://example.com/promcode/query&gt;; rel="http://open-services.net/ns/core#queryCapability"; type="oslcQuery" ,</code></pre></div>
-<div class="example"><div class="example-title"><span>Example 2</span></div><pre class="example"><code>Link: &lt;http://example.com/promcode/sparql&gt;; rel="http://open-services.net/ns/core#queryCapability"; type="http://www.w3.org/TR/sparql11-query/" </code></pre></div>
+<div class="example"><div class="example-title"><span>Example 1</span>: OSLC Query</div><pre class="example"><code>Link: &lt;http://example.com/promcode/query&gt;; rel="http://open-services.net/ns/core#queryCapability"; type="oslcQuery" ,</code></pre></div>
+<div class="example"><div class="example-title"><span>Example 2</span>: SPARQL Query</div><pre class="example"><code>Link: &lt;http://example.com/promcode/sparql&gt;; rel="http://open-services.net/ns/core#queryCapability"; type="http://www.w3.org/TR/sparql11-query/" </code></pre></div>
 </section>
 </section>
 </section>

@@ -14,11 +14,7 @@ PROMCODE consumers and service providers MUST be compliant with both the
 [OSLCCore3](#bib-OSLCCore3) specification and this PROMCODE specification, 
 and SHOULD follow all the guidelines and recommendations in both these specifications. 
 
-Note that this specification further restricts some of the requirements for [OSLCCore3](#bib-OSLCCore3). 
-See further sections in this specification or the [OSLCCore3](#bib-OSLCCore3) 
-to get further details on each of these requirements.
-
-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+The following sections describe further restriction or guidance for some requirements in [OSLCCore3](#bib-OSLCCore3). 
 
 ## Specification Versioning
 
@@ -39,7 +35,7 @@ Prefix promcode is used in this specification.
 ## Service Discovery
 
 There are two approaches described in OSLC Discovery 3.0 specification. 
-PROMCODE service providers **SHOULD** support Dynamic Incremental discovery approach which is based on [LDP](#bib-LDP), 
+PROMCODE service providers **SHOULD** support Dynamic Incremental discovery which is utilizing [LDP](#bib-LDP), 
 and **MAY** support Static Up-Front discovery approach which is compatible with [OSLCCore2](#bib-OSLCCore2).
 
 ## PROMCODE LDP Containers
@@ -53,7 +49,7 @@ with PROMCODE resources.
 <figcaption>`PROMCODE LDP Containers`</figcaption>
 </figure>
 
-Black boxes are PROMCODE resources, orange boxes are PROMCODE LDP containers, and lightblue boxes are inline resources.
+Black boxes are PROMCODE resources, orange boxes are PROMCODE LDP containers, and lightblue box is an inline resource.
 
 All PROMCODE LDP containers **MUST** be a [LDP Basic Container](http://www.w3.org/TR/ldp/#ldpbc).
 
@@ -67,8 +63,7 @@ The Project Container resource **MUST** be a [LDP Basic Contaiener](http://www.w
 
 ### Resource Operations
 
-PROMCODE service providers MUST support resource operations defined by [LDP](#bib-LDP). 
-This section describes some notable behaviors.
+This section describes some notable behaviors for the resource operations.
 
 #### Create Resources
 
@@ -104,10 +99,10 @@ PROMCODE LDP containers **MAY** include the target URI of a
 Link: <query-URI>; rel="http://open-services.net/ns/core#queryCapability"
 header on an HTTP response to a PROMCODE LDP container resource.
 
-~~~~~{.example}
+~~~~~{.example title="OSLC Query"}
 Link: <http://example.com/promcode/query>; rel="http://open-services.net/ns/core#queryCapability"; type="oslcQuery" ,
 ~~~~~
 
-~~~~~{.example}
+~~~~~{.example title="SPARQL Query"}
 Link: <http://example.com/promcode/sparql>; rel="http://open-services.net/ns/core#queryCapability"; type="http://www.w3.org/TR/sparql11-query/" 
 ~~~~~
