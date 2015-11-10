@@ -49,8 +49,8 @@ PROMCODE Client
 -   Adopt [EMS](#bib-ems) metrics and units for the following sizes 
 
 ~~~~~{.example title="ScopeItemSize"}
-    <ems:metric rdf:resource="http://open-services.net/ns/ems/metric#Effort" />
-    <ems:unitOfMeasure rdf:resource="http://open-services.net/ns/ems/unit#PersonMonth" />
+<ems:metric rdf:resource="http://open-services.net/ns/ems/metric#Effort" />
+<ems:unitOfMeasure rdf:resource="http://open-services.net/ns/ems/unit#PersonMonth" />
 ~~~~~
 
 ~~~~~{.example title="Measure for Source Code artifact"}
@@ -197,7 +197,6 @@ Content-Type: text/turtle
 
 <>
   a promcode:Plan ;
-  dcterms:identifier "200" ;
   dcterms:title "planX" ;
   promcode:belongsTo <http://example.com/pm/projects/100> .
 ~~~~~
@@ -369,7 +368,7 @@ Content-Type: text/turtle
   dcterms:title "Implement Make Reservation UI" ;
   promcode:planedStartDate "2015-01-05" ;
   promcode:planedEndDate "2015-03-31" ;
-  promcode:requiredBy <http://example.com/pm/artifact/2010> .
+  promcode:requiredBy <http://example.com/pm/artifacts/2010> .
 ~~~~~
 
 ~~~~~{.example title="Response - creating a WorkItem resource"}
@@ -380,7 +379,8 @@ Content-Length: 0
 ~~~~~
 
     
-16.  PROMCODE Adapter adds ScopeItem resources as collects property of the Plan resource. Based on agreement between acquirer and supplier, PROMCODE Adapter tool is configured to add all top level ScopeItem resources defined in a spreadsheet file to the collects property of Plan and Report resource.
+16.  PROMCODE Adapter adds ScopeItem, Artifact, and WorkItem resources as collects property of the Plan resource 
+so that supplier can retrieve all related information for the planX.   
 
 17. PROMCODE Adapter submits HTTP PUT request to create the updated Plan resource.
 
@@ -398,7 +398,9 @@ Content-Type: text/turtle
   dcterms:identifier "200" ;
   dcterms:title "planX" ;
   promcode:belongsTo <http://example.com/pm/projects/100> ;
-  promcode:collects <http://example.com/pm/scopeitems/1010>, <http://example.com/pm/scopeitems/1011> .
+  promcode:collects <http://example.com/pm/scopeitems/1010>, <http://example.com/pm/scopeitems/1011>, 
+  				<http://example.com/pm/artifacts/2010>, <http://example.com/pm/artifacts/2011>,
+  				<http://example.com/pm/workitems/3010>, <http://example.com/pm/scopeitems/3011> .
 ~~~~~
 
 ~~~~~{.example title="Response - updating the planX"}
@@ -441,7 +443,9 @@ ETag: W/'123456789'
   dcterms:identifier "200" ;
   dcterms:title "planX" ;
   promcode:belongsTo <http://example.com/pm/projects/100> ;
-  promcode:collects <http://example.com/pm/scopeitems/1010>, <http://example.com/pm/scopeitems/1011> .
+  promcode:collects <http://example.com/pm/scopeitems/1010>, <http://example.com/pm/scopeitems/1011>,
+  				<http://example.com/pm/artifacts/2010>, <http://example.com/pm/artifacts/2011>,
+  				<http://example.com/pm/workitems/3010>, <http://example.com/pm/scopeitems/3011> .
 ~~~~~
 
 19.  PROMCODE Client submits HTTP GET request to the PROMCODE server and retrieves Scope Item resources for planX and display the Scope Item resources on the spreadsheet.
@@ -499,7 +503,7 @@ First, Supplier gets the plan planX and ScopeItem, WorkItem and Artifact resourc
 
 3. PROMCODE Client parses the planX resource and lists associated resources, such as ScopeItem, WorkItem and Artifact resources.
 
-4. PROMCODE Client then submits GET request to the PROMCODE Server and retrieves the ScopeItem, WorkItem, Artifact and Measure resources.
+4. PROMCODE Client then submits GET request to the PROMCODE Server and retrieves the ScopeItem, WorkItem, Artifact and Measurement resources.
 
 5. PROMCODE Client parses the resources and converts them to human readable format to display the resources.
 
@@ -604,7 +608,7 @@ Listing of resources
   promcode:planedStartDate "2015-01-05" ;
   promcode:actualStartDate "2015-01-05" ;
   promcode:planedEndDate "2015-03-31" ;
-  promcode:requiredBy <http://example.com/pm/artifact/2010> .
+  promcode:requiredBy <http://example.com/pm/artifacts/2010> .
 ~~~~~
 
 12. PROMCODE Client creates a content of Report resource for reportX in RDF.
@@ -612,19 +616,35 @@ Listing of resources
 13. PROMCODE Client extracts Report Container from the projX resource, and submits HTTP POST request that
     includes the content of Report resource to the Report Container.
 
-~~~~~{.example title="Listing of Report resource"}
+~~~~~{.example title="Request - creating a Report resource"}
+POST /pm/projects/100/reportContainer HTTP/1.1
+Host: example.org
+Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
+Content-Type: text/turtle
+
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix promcode: <http://open-services.net/ns/promcode#> .
 
-<http://example.com/pm/reports/300>
+<>
   a promcode:Report ;
-  dcterms:identifier "300" ;
   dcterms:title "reportX" ;
   dcterms:date "2015-03-15" ;
-  promcode:belongsTo <http://example.com/pm/projects/100> .
+  promcode:belongsTo <http://example.com/pm/projects/100> ;
+  promcode:collects <http://example.com/pm/scopeitems/1010>, <http://example.com/pm/scopeitems/1011>,
+  				<http://example.com/pm/artifacts/2010>, <http://example.com/pm/artifacts/2011>,
+  				<http://example.com/pm/workitems/3010>, <http://example.com/pm/scopeitems/3011> .
+  
 ~~~~~
 
+
 14. PROMCODE server returns the URL of ReportX.
+
+~~~~~{.example title="Response - creating a Report resource"}
+HTTP/1.1 201 Created
+Location: http://example.com/pm/reports/300
+Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
+Content-Length: 0 
+~~~~~
 
 15. PROMCODE Client displays the URL of reportX so that Supplier can get the URL.
 
@@ -640,7 +660,7 @@ Upon the notification, Acquirer starts review of the status of the project.
 
 19. PROMCODE Client parses the reportX resources and lists associated resources, such as ScopeItem, WorkItem and Artifact resources.
 
-20. PROMCODE Client then submits HTTP GET request to the PROMCODE server and retrieve the ScopeItem, WorkItem and Artifact, Measure and Measurement resources.
+20. PROMCODE Client then submits HTTP GET request to the PROMCODE server and retrieve the ScopeItem, WorkItem and Artifact, and Measurement resources.
 
 21. PROMCODE Client parses the resources and converts them to human readable format. PROMCODE Client displays the resources.
 
@@ -690,18 +710,29 @@ Next, Acquirer registers a RiskCollection resource that is a placeholder of risk
 8. PROMCODE Server Web UI creates a content of RiskCollection resource for riskCollectionX in RDF, and submits HTTP POST request 
    that includes the content of RiskCollection resource to the RiskCollection Container.
 
-~~~~~{.example title="Listing of RiskCollection resource"}
+~~~~~{.example title="Request - creating a RiskCollection resource"}
+POST /pm/projects/100/riskCollectionContainer HTTP/1.1
+Host: example.org
+Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
+Content-Type: text/turtle
+
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix promcode: <http://open-services.net/ns/promcode#> .
 
-<http://example.com/pm/riskcollections/800>
+<>
   a promcode:RiskCollection ;
-  dcterms:identifier "800" ;
   dcterms:title "riskCollectionX" ;
   promcode:belongsTo <http://example.com/pm/projects/100> .
 ~~~~~
 
 9. PROMCODE Server returns the URL of riskCollectionX resource to PROMCODE Server Web UI.
+
+~~~~~{.example title="Response - creating a RiskCollection resource"}
+HTTP/1.1 201 Created
+Location:http://example.com/pm/riskcollections/800
+Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
+Content-Length: 0 
+~~~~~
 
 10. PROMCODE Server Web UI displays the URL of riskCollectionX.
 
@@ -720,22 +751,40 @@ Supplier already identifies possible risks during project execution, then suppli
 15. PROMCODE Server Web UI extracts ManagedItem Container from projX resource, and submits HTTP POST request 
     that includes riskX resource to the ManagedItem Container.
 
-~~~~~{.example title="Listing of Risk resource"}
+~~~~~{.example title="Request - creating a Risk resource"}
+POST /pm/projects/100/managedItemContainer HTTP/1.1
+Host: example.org
+Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
+Content-Type: text/turtle
+
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix promcode: <http://open-services.net/ns/promcode#> .
 
-<http://example.com/pm/risks/8000>
+<>
   a promcode:Risk ;
-  dcterms:identifier "8000" ;
   dcterms:title "Work load for Make Reservation UI may exceed estimation" ;
   promcode:raisedDate "2015-03-15" ;
   promcode:identifiedFor <http://example.com/pm/scopeitem/1010> ;
   promcode:stateOfRisk <http://example.com/project/status#open> .
 ~~~~~
 
-16. PROMCODE Server Web UI submits HTTP PUT request to PROMCODE Server to update the riskCollectionX to have the riskX.
+16. PROMCODE Server returns the URL of riskX to PROMCODE server Web UI.
 
-~~~~~{.example title="Listing of RiskCollection resource"}
+~~~~~{.example title="Response - creating a Risk resource"}
+HTTP/1.1 201 Created
+Location:http://example.com/pm/risks/8000
+Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
+Content-Length: 0 
+~~~~~
+
+17. PROMCODE Server Web UI submits HTTP PUT request to PROMCODE Server to update the riskCollectionX to have the riskX.
+
+~~~~~{.example title="Request - updating a RiskCollection resource"}
+PUT http://example.com/pm/riskcollections/800 HTTP/1.1
+Host: example.org
+Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
+Content-Type: text/turtle
+
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix promcode: <http://open-services.net/ns/promcode#> .
 
@@ -747,9 +796,12 @@ Supplier already identifies possible risks during project execution, then suppli
   promcode:collects <http://example.com/pm/risks/8000> .
 ~~~~~
 
-17. PROMCODE Server returns the URL of riskX to PROMCODE server Web UI.
+~~~~~{.example title="Response - updating a RiskCollection resource"}
+HTTP/1.1 204 No Content 
+Link: <http://www.w3.org/ns/ldp#Resource>; rel="type" 
+~~~~~
 
-19. PROMCODE Server Web UI displays the URL of riskX.
+18. PROMCODE Server Web UI displays the URL of riskX.
 
 Now the riskX is ready to review by Acquirer. Supplier notify the URL of riskX to Acquirer.
 
@@ -816,18 +868,29 @@ First, Acquirer registers an IssueCollection resource that is a placeholder of i
 3.  PROMCODE Server Web UI extracts IssueCollection Container from the projX resource, and 
     submits HTTP POST request that includes issueCollectionX resource to the IssueCollection Container.
 
-~~~~~{.example title="Listing of IssueCollection resource"}
+~~~~~{.example title="Request - creating an IssueCollection resource"}
+POST /pm/projects/100/issueCollectionContainer HTTP/1.1
+Host: example.org
+Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
+Content-Type: text/turtle
+
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix promcode: <http://open-services.net/ns/promcode#> .
 
-<http://example.com/pm/issuecollections/710>
+<>
   a promcode:IssueCollection ;
-  dcterms:identifier "710" ;
   dcterms:title "issueCollectionX" ;
   promcode:belongsTo <http://example.com/pm/projects/100> .
 ~~~~~
 
 4.  PROMCODE Server returns the URL of issueCollectionX resource to PROMCODE Server Web UI.
+
+~~~~~{.example title="Response - creating an IssueCollection resource"}
+HTTP/1.1 201 Created
+Location:http://example.com/pm/issuecollections/710
+Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
+Content-Length: 0 
+~~~~~
 
 5.  PROMCODE Server Web UI displays the URL of issueCollectionX.
 
@@ -846,22 +909,40 @@ Supplier already identifies possible issues during the project execution, then s
 10.  PROMCODE Server Web UI extracts ManagedItem Container from the projX resource, and submits HTTP POST request 
     that includes the issueX resource to the ManagedItem Container.
 
-~~~~~{.example title="Listing of Issue resource"}
+~~~~~{.example title="Request - creating an Issue resource"}
+POST /pm/projects/100/managedItemContainer HTTP/1.1
+Host: example.org
+Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
+Content-Type: text/turtle
+
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix promcode: <http://open-services.net/ns/promcode#> .
 
-<http://example.com/pm/issues/7010>
+<>
   a promcode:Issue ;
-  dcterms:identifier "7010" ;
   dcterms:title "Estimation for Make Reservation UI needs to be updated" ;
   promcode:raisedDate "2015-03-15" ;
   promcode:raisedFor <http://example.com/pm/scopeitem/1010> ;
   promcode:stateOfIssue <http://example.com/project/status#open> .
 ~~~~~
 
-11.  PROMCODE Server Web UI submits HTTP PUT request to PROMCODE server to update the issueCollectionX to have the issueX.
+11.  PROMCODE Server returns the URL of issueX to PROMCODE Server Web UI.
 
-~~~~~{.example title="Listing of IssueCollection resource"}
+~~~~~{.example title="Response - creating an Issue resource"}
+HTTP/1.1 201 Created
+Location:http://example.com/pm/issues/7010
+Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
+Content-Length: 0 
+~~~~~
+
+12.  PROMCODE Server Web UI submits HTTP PUT request to PROMCODE server to update the issueCollectionX to have the issueX.
+
+~~~~~{.example title="Request - updating an IssueCollection resource"}
+PUT http://example.com/pm/issuecollections/710 HTTP/1.1
+Host: example.org
+Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
+Content-Type: text/turtle
+
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix promcode: <http://open-services.net/ns/promcode#> .
 
@@ -873,7 +954,10 @@ Supplier already identifies possible issues during the project execution, then s
   promcode:collects <http://example.com/pm/issues/7010> .
 ~~~~~
 
-12.  PROMCODE Server returns the URL of issueX to PROMCODE Server Web UI.
+~~~~~{.example title="Response - updating an IssueCollection resource"}
+HTTP/1.1 204 No Content 
+Link: <http://www.w3.org/ns/ldp#Resource>; rel="type" 
+~~~~~
 
 13.  PROMCODE Server Web UI displays the URL of issueX.
 
@@ -942,7 +1026,7 @@ First, Acquirer gets the plan planX and ScopeItem, WorkItem and Artifact resourc
 
 3.  PROMCODE Client parses the planX resource and lists associated resources, such as ScopeItem, WorkItem and Artifact resources.
 
-4.  PROMCODE Client then submits HTTP GET request to the PROMCODE server and retrieve the ScopeItem, WorkItem, Artifact, Measure and Measurement resources. 
+4.  PROMCODE Client then submits HTTP GET request to the PROMCODE server and retrieve the ScopeItem, WorkItem, Artifact and Measurement resources. 
 
 5.  PROMCODE Client parses the resources and converts them to human readable format to display the resources.
 
@@ -968,23 +1052,16 @@ Next, Acquirer publishes the plan to the PROMCODE server.
   promcode:actualSize "25" .
 ~~~~~
 
-9.  PROMCODE Client creates a content of Measure resource in RDF, as a sub-resource of the Artifact resource.
-
-~~~~~{.example title="Listing of Measure resource for code size"}
-@prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix promcode: <http://open-services.net/ns/promcode#> .
-
-<http://example.com/pm/measures/6102>
-  a promcode:Measure ;
-  dcterms:title "Code size (kloc)" ;
-  promcode:value "15" ;
-  promcode:metricOfMeasure <http://open-services.net/ns/ems/metric#Sloc> ;
-  promcode:unitOfMeasure <http://open-services.net/ns/ems/unit#Loc> .
-~~~~~
-
+9.  PROMCODE Client creates a content of Measure resource in RDF as a sub-resource of the Artifact resource.
 10.  PROMCODE Client submit HTTP PUT request to the PROMCODE server to update Artifact resource.
 
-~~~~~{.example title="Listing of Artifact resource"}
+~~~~~{.example title="Request - updating a Measure in the Artifact resource"}
+PUT /pm/artifacts/2010 HTTP/1.1
+Host: example.org
+Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
+Content-Type: text/turtle
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix promcode: <http://open-services.net/ns/promcode#> .
 
 <http://example.com/pm/artifacts/2010>
@@ -992,7 +1069,25 @@ Next, Acquirer publishes the plan to the PROMCODE server.
   dcterms:identifier "2010" ;
   dcterms:title "Make Reservation UI Source Code" ;
   promcode:producedFor <http://example.com/pm/scopeitem/1010> .
-  promcode:targets <http://example.com/pm/measures/6102>, <http://example.com/pm/measures/6200> .
+  promcode:targets <#measure_1>, <#measure_2> .
+
+<#measure_1>
+  a promcode:Measure ;
+  dcterms:title "Code size (kloc)" ;
+  promcode:value "15" ;
+  promcode:metricOfMeasure <http://open-services.net/ns/ems/metric#Sloc> ;
+  promcode:unitOfMeasure <http://open-services.net/ns/ems/unit#Loc> .
+<#measure_2>
+  a promcode:Measure ;
+  dcterms:title "Number of defects" ;
+  promcode:value "10" ;
+  promcode:metricOfMeasure <http://open-services.net/ns/ems/metric#Defects> ;
+  promcode:unitOfMeasure <http://open-services.net/ns/ems/unit#Defect> .
+~~~~~
+
+~~~~~{.example title="Response - updating a Measure in the Artifact resource"}
+HTTP/1.1 204 No Content 
+Link: <http://www.w3.org/ns/ldp#Resource>; rel="type" 
 ~~~~~
 
 11.  PROMCODE Client creates a content of Plan resource for planX-2 in RDF.
@@ -1000,19 +1095,33 @@ Next, Acquirer publishes the plan to the PROMCODE server.
 12.  PROMCODE Client extracts Plan Container from the projX resource, and submits HTTP POST request that
      includes the planX-2 resource to the Plan Container.
 
-~~~~~{.example title="Listing of updated Plan resource"}
+~~~~~{.example title="Request - creating a updated plan resource"}
+POST /pm/projects/100/planContainer HTTP/1.1
+Host: example.org
+Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
+Content-Type: text/turtle
+
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix promcode: <http://open-services.net/ns/promcode#> .
 
-<http://example.com/pm/plans/201>
-  a promcode:Plan> ;
-  dcterms:identifier "201" ;
+<>
+  a promcode:Plan ;
   dcterms:title "planX-2" ;
   promcode:belongsTo <http://example.com/pm/projects/100> ;
-  promcode:collects <http://example.com/pm/scopeitems/1010> .
+  promcode:collects <http://example.com/pm/scopeitems/1010>, <http://example.com/pm/scopeitems/1011>, 
+  				<http://example.com/pm/artifacts/2010>, <http://example.com/pm/artifacts/2011>,
+  				<http://example.com/pm/workitems/3010>, <http://example.com/pm/scopeitems/3011> .
 ~~~~~
 
+
 13.  PROMCODE Server returns the URL of planX-2.
+
+~~~~~{.example title="Response - creating a updated plan resource"}
+HTTP/1.1 201 Created
+Location: http://example.com/pm/plans/201
+Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
+Content-Length: 0 
+~~~~~
 
 14.  PROMCODE Client displays the URL of planX-2 so that Acquirer can get the URL.
 
