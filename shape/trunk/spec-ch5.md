@@ -1,7 +1,7 @@
 # PROMCODE Resource Definitions
 
 Property value types that are not defined in the following sections,
-are defined in [OSLC Core][...].
+are defined in [[OSLCCore3]].
 
 ## HTTP Requests on PROMCODE Resources
 
