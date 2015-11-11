@@ -9,28 +9,16 @@ The vocabulary is consistent with global standards PMBOK or ISO 21500:2012.
 
 ### Scope of Use Cases
 
-Project initiation and planning phase in PMBOK is out of scope in this use case. 
-The project execution phase and project closing phase are target scope.
+The project planning phase, execution phase and project closing phase are target scope.
 
 <figure id="scope-of-use-cases">
 ![](img/scope-of-use-cases.png)
 <figcaption>Scope of Use Cases</figcaption>
 </figure>
 
-In the project execution phase, there are 4 use cases such as project start, status reporting, status aggregation and project closing.
+The PROMCODE specification is applicable for project planning, execution and control process. 
 
-### Project Execution and Control
-
-The PROMCODE specification is applicable for project execution and control process. 
-Before starting a project, project plan and target goal is defined and agreed by stakeholders. 
-After starting the project, the tasks assigned to each project members are executed and monitored by their project managers. 
-The project information is summarized according to predefined project measures. 
-Usually, the acquirer’s project manager collects all suppliers’ report and reviews it periodically.
-If a problem is found, the acquirer’s project manager plans to fix it. 
-Sometimes, new project goal is introduced during project execution, and initial project plan including project scope, work items and artifacts has to be modified. 
-At the end of the project, all target measurers are achieved and the project is closed.
-
-In this section, there are 7 scenarios such as project start, status reporting, schedule problem, quality problems, plan change, issue management and risk management. 
+In this section, there are 8 scenarios such as project planning, starting, status reporting, schedule problem, quality problems, plan change, issue management and risk management. 
 Each scenario explains how to apply PROMCODE format data to exchange between an acquirer and a supplier.
 
 We use the following terms to describe use case scenarios.
@@ -39,6 +27,36 @@ We use the following terms to describe use case scenarios.
 * Supplier: A person in a supplier organization.
 * PROMCODE server: The server which can generate PROMCODE resources, preserve them and publish the resource URLs.
 * Management tool: The tool which can exchange project information through PROMCODE server.
+
+
+### Project Planning
+
+**Precnditions**
+
+Project initiation is already completed.
+Project plan and target goal is defined and agreed by the all stakeholders. 
+
+The plan includes project scopes, supporting work items, artifacts and target quality of the artifacts.
+
+**Scenario**
+
+1. An acquirer create initial plan.
+
+1. According to the initial plan, the acquirer generates necessary resources such as Plan, ScopeItem, WorkItem, Artifact and Measure resources in the management tool 'A'.
+
+1. The management tool 'A' push these resources to the PROMCODE server.
+
+In the project execution phase, there are 4 use cases such as project start, status reporting, status aggregation and project closing.
+
+### Project Execution and Control
+
+After starting the project, the tasks assigned to each project members are executed and monitored by their project managers. 
+The project information is summarized according to predefined project measures. 
+Usually, the acquirer's project manager collects all suppliers’ report and reviews it periodically.
+If a problem is found, the acquirer's project manager plans to fix it. 
+Sometimes, new project goal is introduced during project execution, and initial project plan including project scope, work items and artifacts has to be modified. 
+At the end of the project, all target measurers are achieved and the project is closed.
+
 
 ### Project start
 
@@ -56,6 +74,7 @@ Just before starting a project, an acquirer and a supplier must agree on project
 The overview includes project duration, unit size of scopes. 
 The plan includes project scopes, supporting work items, artifacts and target quality of the artifacts.
 The additional rules include status variation for issue and risk.
+
 
 **Scenario**
 
@@ -80,11 +99,13 @@ The supplier and acquirer use their own management tool.
 
 **Scenario**
 
-1. A supplier fills its progress in the management tool 'S' as their periodical report.
+1. An acquirer defines initial "Report" resources in the management tool 'A' and pushes it to the PROMCODE server.
 
-1. The tool generates "Report" resources from the progress information.
+1. The acquirer notifies the URL to a supplier.
+ 
+1. The supplier gets and fills its progress in the management tool 'S' as their periodical report.
 
-1. The tool pushes the “Report" resource to the PROMCODE server.
+1. The tool pushes the updated "Report" resource to the PROMCODE server.
 
 1. The PROMCODE server accepts the "Report" resource and publishes its URL.
 
