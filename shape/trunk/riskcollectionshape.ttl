@@ -21,5 +21,6 @@
     oslc:occurs oslc:Zero-or-many ;
     oslc:valueType oslc:Resource ;
     oslc:range oslc_promcode:Risk ;
-    oslc:valueShape shapebase:Risk
+    oslc:valueShape shapebase:Risk ;
+    oslc:representation oslc:Reference
     .

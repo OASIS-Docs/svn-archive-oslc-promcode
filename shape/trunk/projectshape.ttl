@@ -99,7 +99,8 @@
     oslc:valueType oslc:Resource ;
     oslc:range oslc_promcode:PlanContainer ;
     oslc:valueShape shapebase:PlanContainer ;
-    oslc:readOnly true
+    oslc:readOnly true ;
+    oslc:representation oslc:Reference
     .
 <#reportContainer> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:reportContainer ;
@@ -109,7 +110,8 @@
     oslc:valueType oslc:Resource ;
     oslc:range oslc_promcode:ReportContainer ;
     oslc:valueShape shapebase:ReportContainer ;
-    oslc:readOnly true
+    oslc:readOnly true ;
+    oslc:representation oslc:Reference
     .
 <#managedItemContainer> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:managedItemContainer ;
@@ -119,7 +121,8 @@
     oslc:valueType oslc:Resource ;
     oslc:range oslc_promcode:ManagedItemContainer ;
     oslc:valueShape shapebase:ManagedItemContainer ;
-    oslc:readOnly true
+    oslc:readOnly true ;
+    oslc:representation oslc:Reference
     .
 <#riskCollectionContainer> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:riskCollectionContainer ;
@@ -129,7 +132,8 @@
     oslc:valueType oslc:Resource ;
     oslc:range oslc_promcode:RiskCollectionContainer ;
     oslc:valueShape shapebase:RiskCollectionContainer ;
-    oslc:readOnly true
+    oslc:readOnly true ;
+    oslc:representation oslc:Reference
     .
 <#issueCollectionContainer> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:issueCollectionContainer ;
@@ -139,6 +143,7 @@
     oslc:valueType oslc:Resource ;
     oslc:range oslc_promcode:IssueCollectionContainer ;
     oslc:valueShape shapebase:IssueCollectionContainer ;
-    oslc:readOnly true
+    oslc:readOnly true ;
+    oslc:representation oslc:Reference
     .
 

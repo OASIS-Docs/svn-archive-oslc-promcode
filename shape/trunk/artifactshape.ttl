@@ -34,7 +34,8 @@
     oslc:valueType oslc:Resource ;
     oslc:range oslc_promcode:MeasurementContainer ;
     oslc:valueShape shapebase:MeasurementContainer ;
-    oslc:readOnly true
+    oslc:readOnly true ;
+    oslc:representation oslc:Reference
     .
 
 <#isPartOf> a oslc:Property ;
@@ -44,7 +45,8 @@
     oslc:occurs oslc:Zero-or-one ;
     oslc:valueType oslc:Resource ;
     oslc:range oslc_promcode:Artifact ;
-    oslc:valueShape <>
+    oslc:valueShape <> ;
+    oslc:representation oslc:Reference
     .
 
 <#producedFor> a oslc:Property ;
@@ -54,5 +56,6 @@
     oslc:occurs oslc:Zeor-or-many ;
     oslc:valueType oslc:Resource ;
     oslc:range oslc_promcode:ScopeItem, oslc_promcode:WorkItem ;
-    oslc:valueShape shapebase:ScopeItem, shapebase:WorkItem
+    oslc:valueShape shapebase:ScopeItem, shapebase:WorkItem ;
+    oslc:representation oslc:Reference
     .

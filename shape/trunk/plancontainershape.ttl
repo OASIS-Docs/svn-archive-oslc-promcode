@@ -21,5 +21,6 @@
     oslc:occurs oslc:Zero-or-many ;
     oslc:valueType oslc:Resource ;
     oslc:range oslc_promcode:Plan ;
-    oslc:valueShape shapebase:Plan
+    oslc:valueShape shapebase:Plan ;
+    oslc:representation oslc:Reference
     .

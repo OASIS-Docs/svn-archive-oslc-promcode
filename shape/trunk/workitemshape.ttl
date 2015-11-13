@@ -59,7 +59,8 @@
     oslc:occurs oslc:Zero-or-one ;
     oslc:valueType oslc:Resource ;
     oslc:range oslc_promcode:WorkItem;
-    oslc:valueShape <>
+    oslc:valueShape <> ;
+    oslc:representation oslc:Reference
     .
 
 <#requiredBy> a oslc:Property ;
@@ -71,7 +72,8 @@
     oslc:range oslc_promcode:ScopeItem, oslc_promcode:Artifact ;
     oslc:valueShape
         shapebase:ScopeItem ,
-        shapebase:Artifact
+        shapebase:Artifact ;
+    oslc:representation oslc:Reference
     .
 
 <#representedBy> a oslc:Property ;

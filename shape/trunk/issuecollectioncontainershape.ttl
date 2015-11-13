@@ -21,5 +21,6 @@
     oslc:occurs oslc:Zero-or-many ;
     oslc:valueType oslc:Resource ;
     oslc:range oslc_promcode:IssueCollection;
-    oslc:valueShape shapebase:IssueCollection
+    oslc:valueShape shapebase:IssueCollection ;
+    oslc:representation oslc:Reference
     .

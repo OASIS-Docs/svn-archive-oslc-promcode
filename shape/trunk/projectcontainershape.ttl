@@ -21,5 +21,6 @@
     oslc:occurs oslc:Zero-or-many ;
     oslc:valueType oslc:Resource ;
     oslc:range oslc_promcode:Project ;
-    oslc:valueShape shapebase:Project
+    oslc:valueShape shapebase:Project ;
+    oslc:representation oslc:Reference
     .

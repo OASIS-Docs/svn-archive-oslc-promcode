@@ -41,5 +41,6 @@
     oslc:occurs oslc:Zero-or-one ;
     oslc:valueType oslc:Resource ;
     oslc:valueShape <> ;
-    oslc:range oslc_promcode:ScopeItem
+    oslc:range oslc_promcode:ScopeItem ;
+    oslc:representation oslc:Reference
     .

@@ -31,7 +31,8 @@
     oslc:occurs oslc:Exactly-one;
     oslc:valueType oslc:Resource;
     oslc:range oslc_promcode:Artifact;
-    oslc:valueShape shapebase:Artifact
+    oslc:valueShape shapebase:Artifact ;
+    oslc:representation oslc:Reference
     .
 
 <#observes> a oslc:Property ;
