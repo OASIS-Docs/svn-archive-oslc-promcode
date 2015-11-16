@@ -162,7 +162,7 @@ aside.example div.example div.example-title {
 <body id="respecDocument" role="document" class="h-entry"><div id="respecHeader" role="contentinfo" class="head">
   <p class="logo">
     
-      <a href="http://www.oasis-open.org/"><img src="http://docs.oasis-open.org/templates/OASISLogo.jpg" alt="OASIS" border="0" width="203" height="54"></a>
+      <a href="http://www.oasis-open.org/"><img src="http://docs.oasis-open.org/templates/OASISLogo.jpg" alt="OASIS" border="0" height="54" width="203"></a>
       </p><hr>
     
   <p></p>
@@ -170,7 +170,7 @@ aside.example div.example div.example-title {
   
     <h2 property="bibo:subtitle" id="subtitle">OASIS Working Draft</h2>
   
-  <h2 id="x16-november-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-11-16T03:01:14.000Z"><time class="dt-published" datetime="2015-11-16">16 November 2015</time></h2>
+  <h2 id="x16-november-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-11-16T09:25:20.000Z"><time class="dt-published" datetime="2015-11-16">16 November 2015</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -1069,7 +1069,7 @@ Example of Project Model for Quality Management
 <p>All PROMCODE LDP containers <strong><em title="MUST" class="rfc2119">MUST</em></strong> be a <a href="http://www.w3.org/TR/ldp/#ldpbc">LDP Basic Container</a>.</p>
 <section rel="bibo:Chapter" resource="#project-container-resource" typeof="bibo:Chapter" id="project-container-resource" class="level3">
 <h4 id="h4_project-container-resource" role="heading" aria-level="3"><span class="secno">4.5.1 </span>Project Container Resource</h4>
-<p>PROMCODE service providers <strong><em title="MUST" class="rfc2119">MUST</em></strong> provide a <a href="#Project_Container_Resource">Project Container Resource</a> that can be retrieved at a implementation dependent URI.</p>
+<p>PROMCODE service providers <strong><em title="MUST" class="rfc2119">MUST</em></strong> provide a <a href="#projectcontainer">Project Container Resource</a> that can be retrieved at a implementation dependent URI.</p>
 <p>The Project Container resource <strong><em title="MUST" class="rfc2119">MUST</em></strong> be a <a href="http://www.w3.org/TR/ldp/#ldpbc">LDP Basic Contaiener</a> for <a href="#project-1">Project</a> resource.</p>
 </section>
 <section rel="bibo:Chapter" resource="#resource-operations" typeof="bibo:Chapter" id="resource-operations" class="level3">
@@ -3522,8 +3522,8 @@ Content-Type: text/turtle
   a promcode:WorkItem ;
   dcterms:identifier "3010" ;
   dcterms:title "Implement Make Reservation UI" ;
-  promcode:planedStartDate "2015-01-05" ;
-  promcode:planedEndDate "2015-03-31" ;
+  promcode:planedStartDate "2015-01-05T09:00:00Z" ;
+  promcode:planedEndDate "2015-03-31T18:00:00Z" ;
   promcode:requiredBy &lt;http://example.com/pm/artifacts/2010&gt; .</code></pre></div>
 <div class="example"><div class="example-title"><span>Example 24</span>: Response - creating a WorkItem resource</div><pre class="example"><code>HTTP/1.1 201 Created
 Location: http://example.com/pm/workitems/3010
@@ -3531,7 +3531,7 @@ Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Length: 0 </code></pre></div>
 <ol start="16" type="1">
 <li><p>PROMCODE Adapter adds ScopeItem, Artifact, and WorkItem resources as collects property of the Plan resource so that supplier can retrieve all related information for the planX.</p></li>
-<li><p>PROMCODE Adapter submits HTTP PUT request to create the updated Plan resource.</p></li>
+<li><p>PROMCODE Adapter submits HTTP PUT request to update the planX.</p></li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 25</span>: Request - updating the planX</div><pre class="example"><code>PUT /pm/plans/200 HTTP/1.1
 Host: example.org
@@ -3679,7 +3679,7 @@ Content-Type: text/turtle
 
 &lt;&gt;
   a promcode:Measurement ;
-  dcterms:date "2015-03-15" ;
+  dcterms:date "2015-03-15T18:00:00Z" ;
   promcode:observes &lt;http://example.com/pm/artifacts/2010&gt; ;
   promcode:targets &lt;#measure_1&gt; .
   
@@ -3714,9 +3714,9 @@ Content-Length: 0 </code></pre></div>
   a promcode:WorkItem ;
   dcterms:identifier "3010" ;
   dcterms:title "Implement Reservation System" ;
-  promcode:planedStartDate "2015-01-05" ;
-  promcode:actualStartDate "2015-01-05" ;
-  promcode:planedEndDate "2015-03-31" ;
+  promcode:planedStartDate "2015-01-05T09:00:00Z" ;
+  promcode:actualStartDate "2015-01-05T09:00:00Z" ;
+  promcode:planedEndDate "2015-03-31T18:00:00Z" ;
   promcode:requiredBy &lt;http://example.com/pm/artifacts/2010&gt; .</code></pre></div>
 <ol start="12" type="1">
 <li><p>PROMCODE Client creates a content of Report resource for reportX in RDF.</p></li>
@@ -3733,7 +3733,7 @@ Content-Type: text/turtle
 &lt;&gt;
   a promcode:Report ;
   dcterms:title "reportX" ;
-  dcterms:date "2015-03-15" ;
+  dcterms:date "2015-03-15T18:00:00Z" ;
   promcode:belongsTo &lt;http://example.com/pm/projects/100&gt; ;
   promcode:collects &lt;http://example.com/pm/scopeitems/1010&gt;, &lt;http://example.com/pm/scopeitems/1011&gt;,
                 &lt;http://example.com/pm/artifacts/2010&gt;, &lt;http://example.com/pm/artifacts/2011&gt;,
@@ -3846,7 +3846,7 @@ Content-Type: text/turtle
 &lt;&gt;
   a promcode:Risk ;
   dcterms:title "Work load for Make Reservation UI may exceed estimation" ;
-  promcode:raisedDate "2015-03-15" ;
+  promcode:raisedDate "2015-03-15T20:00:00Z" ;
   promcode:identifiedFor &lt;http://example.com/pm/scopeitem/1010&gt; ;
   promcode:stateOfRisk &lt;http://example.com/project/status#open&gt; .</code></pre></div>
 <ol start="16" type="1">
@@ -3903,7 +3903,7 @@ Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type" </code></pre></div>
   a promcode:Risk ;
   dcterms:identifier "8000" ;
   dcterms:title "Work load for Make Reservation may exceed estimation" ;
-  promcode:raisedDate "2015-03-31" ;
+  promcode:raisedDate "2015-03-15T20:00:00Z" ;
   promcode:identifiedFor &lt;http://example.com/pm/scopeitem/1010&gt; ;
   promcode:stateOfRisk &lt;http://example.com/project/status#closed&gt; .</code></pre></div>
 <ol start="29" type="1">
@@ -3979,7 +3979,7 @@ Content-Type: text/turtle
 &lt;&gt;
   a promcode:Issue ;
   dcterms:title "Estimation for Make Reservation UI needs to be updated" ;
-  promcode:raisedDate "2015-03-15" ;
+  promcode:raisedDate "2015-03-16T17:00:00Z" ;
   promcode:raisedFor &lt;http://example.com/pm/scopeitem/1010&gt; ;
   promcode:stateOfIssue &lt;http://example.com/project/status#open&gt; .</code></pre></div>
 <ol start="11" type="1">
@@ -4036,7 +4036,7 @@ Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type" </code></pre></div>
   a promcode:Issue ;
   dcterms:identifier "7010" ;
   dcterms:title "Estimation for Make Reservation UI needs to be updated" ;
-  promcode:raisedDate "2015-03-15" ;
+  promcode:raisedDate "2015-03-16T17:00:00Z" ;
   promcode:raisedFor &lt;http://example.com/pm/scopeitem/1010&gt; ;
   promcode:stateOfIssue &lt;http://example.com/project/status#closed&gt; .</code></pre></div>
 <ol start="23" type="1">

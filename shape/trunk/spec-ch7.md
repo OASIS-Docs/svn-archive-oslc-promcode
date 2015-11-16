@@ -364,8 +364,8 @@ Content-Type: text/turtle
   a promcode:WorkItem ;
   dcterms:identifier "3010" ;
   dcterms:title "Implement Make Reservation UI" ;
-  promcode:planedStartDate "2015-01-05" ;
-  promcode:planedEndDate "2015-03-31" ;
+  promcode:planedStartDate "2015-01-05T09:00:00Z" ;
+  promcode:planedEndDate "2015-03-31T18:00:00Z" ;
   promcode:requiredBy <http://example.com/pm/artifacts/2010> .
 ~~~~~
 
@@ -380,7 +380,7 @@ Content-Length: 0
 16.  PROMCODE Adapter adds ScopeItem, Artifact, and WorkItem resources as collects property of the Plan resource 
 so that supplier can retrieve all related information for the planX.   
 
-17. PROMCODE Adapter submits HTTP PUT request to create the updated Plan resource.
+17. PROMCODE Adapter submits HTTP PUT request to update the planX.
 
 ~~~~~{.example title="Request - updating the planX"}
 PUT /pm/plans/200 HTTP/1.1
@@ -559,7 +559,7 @@ Content-Type: text/turtle
 
 <>
   a promcode:Measurement ;
-  dcterms:date "2015-03-15" ;
+  dcterms:date "2015-03-15T18:00:00Z" ;
   promcode:observes <http://example.com/pm/artifacts/2010> ;
   promcode:targets <#measure_1> .
   
@@ -603,9 +603,9 @@ Listing of resources
   a promcode:WorkItem ;
   dcterms:identifier "3010" ;
   dcterms:title "Implement Reservation System" ;
-  promcode:planedStartDate "2015-01-05" ;
-  promcode:actualStartDate "2015-01-05" ;
-  promcode:planedEndDate "2015-03-31" ;
+  promcode:planedStartDate "2015-01-05T09:00:00Z" ;
+  promcode:actualStartDate "2015-01-05T09:00:00Z" ;
+  promcode:planedEndDate "2015-03-31T18:00:00Z" ;
   promcode:requiredBy <http://example.com/pm/artifacts/2010> .
 ~~~~~
 
@@ -626,7 +626,7 @@ Content-Type: text/turtle
 <>
   a promcode:Report ;
   dcterms:title "reportX" ;
-  dcterms:date "2015-03-15" ;
+  dcterms:date "2015-03-15T18:00:00Z" ;
   promcode:belongsTo <http://example.com/pm/projects/100> ;
   promcode:collects <http://example.com/pm/scopeitems/1010>, <http://example.com/pm/scopeitems/1011>,
   				<http://example.com/pm/artifacts/2010>, <http://example.com/pm/artifacts/2011>,
@@ -761,7 +761,7 @@ Content-Type: text/turtle
 <>
   a promcode:Risk ;
   dcterms:title "Work load for Make Reservation UI may exceed estimation" ;
-  promcode:raisedDate "2015-03-15" ;
+  promcode:raisedDate "2015-03-15T20:00:00Z" ;
   promcode:identifiedFor <http://example.com/pm/scopeitem/1010> ;
   promcode:stateOfRisk <http://example.com/project/status#open> .
 ~~~~~
@@ -833,7 +833,7 @@ Acquirer then closes the riskX.
   a promcode:Risk ;
   dcterms:identifier "8000" ;
   dcterms:title "Work load for Make Reservation may exceed estimation" ;
-  promcode:raisedDate "2015-03-31" ;
+  promcode:raisedDate "2015-03-15T20:00:00Z" ;
   promcode:identifiedFor <http://example.com/pm/scopeitem/1010> ;
   promcode:stateOfRisk <http://example.com/project/status#closed> .
 ~~~~~
@@ -919,7 +919,7 @@ Content-Type: text/turtle
 <>
   a promcode:Issue ;
   dcterms:title "Estimation for Make Reservation UI needs to be updated" ;
-  promcode:raisedDate "2015-03-15" ;
+  promcode:raisedDate "2015-03-16T17:00:00Z" ;
   promcode:raisedFor <http://example.com/pm/scopeitem/1010> ;
   promcode:stateOfIssue <http://example.com/project/status#open> .
 ~~~~~
@@ -991,7 +991,7 @@ Acquirer then closes the issueX
   a promcode:Issue ;
   dcterms:identifier "7010" ;
   dcterms:title "Estimation for Make Reservation UI needs to be updated" ;
-  promcode:raisedDate "2015-03-15" ;
+  promcode:raisedDate "2015-03-16T17:00:00Z" ;
   promcode:raisedFor <http://example.com/pm/scopeitem/1010> ;
   promcode:stateOfIssue <http://example.com/project/status#closed> .
 ~~~~~
