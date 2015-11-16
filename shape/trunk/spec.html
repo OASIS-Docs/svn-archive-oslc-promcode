@@ -170,7 +170,7 @@ aside.example div.example div.example-title {
   
     <h2 property="bibo:subtitle" id="subtitle">OASIS Working Draft</h2>
   
-  <h2 id="x16-november-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-11-16T09:25:20.000Z"><time class="dt-published" datetime="2015-11-16">16 November 2015</time></h2>
+  <h2 id="x16-november-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-11-16T10:13:57.000Z"><time class="dt-published" datetime="2015-11-16">16 November 2015</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -1040,8 +1040,8 @@ Example of Project Model for Quality Management
 <p>This section defines service interfaces which PROMCODE service providers <strong><em title="MUST" class="rfc2119">MUST</em></strong>, <strong><em title="SHOULD" class="rfc2119">SHOULD</em></strong>, or <strong><em title="MAY" class="rfc2119">MAY</em></strong> support.</p>
 <section rel="bibo:Chapter" resource="#compliance" typeof="bibo:Chapter" id="compliance" class="level2">
 <h3 id="h3_compliance" role="heading" aria-level="2"><span class="secno">4.1 </span>Compliance</h3>
-<p>This specification is based on OSLC Core 3.0 <a href="#bib-OSLCCore3">OSLCCore3</a>. PROMCODE consumers and service providers <em title="MUST" class="rfc2119">MUST</em> be compliant with both the <a href="#bib-OSLCCore3">OSLCCore3</a> specification and this PROMCODE specification, and <em title="SHOULD" class="rfc2119">SHOULD</em> follow all the guidelines and recommendations in both these specifications.</p>
-<p>The following sections describe further restriction or guidance for some requirements in <a href="#bib-OSLCCore3">OSLCCore3</a>.</p>
+<p>This specification is based on OSLC Core 3.0 [<cite><a href="#bib-OSLCCore3" class="bibref">OSLCCore3</a></cite>]. PROMCODE consumers and service providers <em title="MUST" class="rfc2119">MUST</em> be compliant with both the [<cite><a href="#bib-OSLCCore3" class="bibref">OSLCCore3</a></cite>] specification and this PROMCODE specification, and <em title="SHOULD" class="rfc2119">SHOULD</em> follow all the guidelines and recommendations in both these specifications.</p>
+<p>The following sections describe further restriction or guidance for some requirements in [<cite><a href="#bib-OSLCCore3" class="bibref">OSLCCore3</a></cite>].</p>
 </section>
 <section rel="bibo:Chapter" resource="#specification-versioning" typeof="bibo:Chapter" id="specification-versioning" class="level2">
 <h3 id="h3_specification-versioning" role="heading" aria-level="2"><span class="secno">4.2 </span>Specification Versioning</h3>
@@ -1049,15 +1049,15 @@ Example of Project Model for Quality Management
 </section>
 <section rel="bibo:Chapter" resource="#namespaces" typeof="bibo:Chapter" id="namespaces" class="level2">
 <h3 id="h3_namespaces" role="heading" aria-level="2"><span class="secno">4.3 </span>Namespaces</h3>
-<p>In addition to the namespace URIs and namespace prefixes oslc, rdf, dcterms and foaf defined in the <a href="#bib-OSLCCore3">OSLCCore3</a>, PROMCODE defines the namespace URI of http://open-services.net/ns/promcode# with a preferred namespace prefix oslc_promcode. Prefix promcode is used in this specification.</p>
+<p>In addition to the namespace URIs and namespace prefixes oslc, rdf, dcterms and foaf defined in the [<cite><a href="#bib-OSLCCore3" class="bibref">OSLCCore3</a></cite>], PROMCODE defines the namespace URI of http://open-services.net/ns/promcode# with a preferred namespace prefix oslc_promcode. Prefix promcode is used in this specification.</p>
 </section>
 <section rel="bibo:Chapter" resource="#service-discovery" typeof="bibo:Chapter" id="service-discovery" class="level2">
 <h3 id="h3_service-discovery" role="heading" aria-level="2"><span class="secno">4.4 </span>Service Discovery</h3>
-<p>There are two approaches described in OSLC Discovery 3.0 specification. PROMCODE service providers <strong><em title="SHOULD" class="rfc2119">SHOULD</em></strong> support Dynamic Incremental discovery which is utilizing <a href="#bib-LDP">LDP</a>, and <strong><em title="MAY" class="rfc2119">MAY</em></strong> support Static Up-Front discovery approach which is compatible with <a href="#bib-OSLCCore2">OSLCCore2</a>.</p>
+<p>There are two approaches described in OSLC Discovery 3.0 specification. PROMCODE service providers <strong><em title="SHOULD" class="rfc2119">SHOULD</em></strong> support Dynamic Incremental discovery which is utilizing [<cite><a href="#bib-LDP" class="bibref">LDP</a></cite>], and <strong><em title="MAY" class="rfc2119">MAY</em></strong> support Static Up-Front discovery approach which is compatible with [<cite><a href="#bib-OSLCCore2" class="bibref">OSLCCore2</a></cite>].</p>
 </section>
 <section rel="bibo:Chapter" resource="#promcode-ldp-containers" typeof="bibo:Chapter" id="promcode-ldp-containers" class="level2">
 <h3 id="h3_promcode-ldp-containers" role="heading" aria-level="2"><span class="secno">4.5 </span>PROMCODE LDP Containers</h3>
-<p>PROMCODE service providers <strong><em title="MUST" class="rfc2119">MUST</em></strong> provide set of LDP containers. The diagram below illustrates the PROMCODE LDP containers and relationshops with PROMCODE resources.</p>
+<p>PROMCODE service providers <strong><em title="MUST" class="rfc2119">MUST</em></strong> provide set of LDP containers. The diagram below illustrates the PROMCODE LDP containers and relationships with PROMCODE resources.</p>
 <figure id="fig-containers">
 <img src="img/containers.png" width="80%">
 <figcaption>Fig. <span class="figno">6</span> <span class="fig-title">
@@ -1070,32 +1070,32 @@ Example of Project Model for Quality Management
 <section rel="bibo:Chapter" resource="#project-container-resource" typeof="bibo:Chapter" id="project-container-resource" class="level3">
 <h4 id="h4_project-container-resource" role="heading" aria-level="3"><span class="secno">4.5.1 </span>Project Container Resource</h4>
 <p>PROMCODE service providers <strong><em title="MUST" class="rfc2119">MUST</em></strong> provide a <a href="#projectcontainer">Project Container Resource</a> that can be retrieved at a implementation dependent URI.</p>
-<p>The Project Container resource <strong><em title="MUST" class="rfc2119">MUST</em></strong> be a <a href="http://www.w3.org/TR/ldp/#ldpbc">LDP Basic Contaiener</a> for <a href="#project-1">Project</a> resource.</p>
+<p>The Project Container resource <strong><em title="MUST" class="rfc2119">MUST</em></strong> be a <a href="http://www.w3.org/TR/ldp/#ldpbc">LDP Basic Container</a> for <a href="#project-1">Project</a> resource.</p>
 </section>
 <section rel="bibo:Chapter" resource="#resource-operations" typeof="bibo:Chapter" id="resource-operations" class="level3">
 <h4 id="h4_resource-operations" role="heading" aria-level="3"><span class="secno">4.5.2 </span>Resource Operations</h4>
 <p>This section describes some notable behaviors for the resource operations.</p>
 <section rel="bibo:Chapter" resource="#create-resources" typeof="bibo:Chapter" id="create-resources" class="level4">
 <h5 id="h5_create-resources" role="heading" aria-level="4"><span class="secno">4.5.2.1 </span>Create Resources</h5>
-<p>PROMCODE consumers can create a PROMCODE resource through a corresponding PROMCODE LDP container. For example, <a href="#plan-1">Plan</a> resource can be created by sending an HTTP POST request to a PlanContainer resource. The detailed behaviors are described in <a href="#bib-LDP">LDP</a>.</p>
+<p>PROMCODE consumers can create a PROMCODE resource through a corresponding PROMCODE LDP container. For example, <a href="#plan-1">Plan</a> resource can be created by sending an HTTP POST request to a PlanContainer resource. The detailed behaviors are described in [<cite><a href="#bib-LDP" class="bibref">LDP</a></cite>].</p>
 <p>To create Measure resources, create an Artifact or Measurement in RDF which has Measures, then submit HTTP POST request to ManagedItemContainer or MeasurementContainer.</p>
 <p>PlanContainer, ReportContainer, ManagedItemContainer, RiskCollectionContainer, and IssueCollectionContainer resources are created implicitly when a Project resource is created. A MeasurementContainer resource is created implicitly when an Artifact resource is created.</p>
 </section>
 <section rel="bibo:Chapter" resource="#update-resources" typeof="bibo:Chapter" id="update-resources" class="level4">
 <h5 id="h5_update-resources" role="heading" aria-level="4"><span class="secno">4.5.2.2 </span>Update Resources</h5>
-<p>PROMCODE service provider may support HTTP PUT or HTTP PATCH method to update resources. The detailed behaviors are described in <a href="#bib-LDP">LDP</a>.</p>
+<p>PROMCODE service provider may support HTTP PUT or HTTP PATCH method to update resources. The detailed behaviors are described in [<cite><a href="#bib-LDP" class="bibref">LDP</a></cite>].</p>
 <p>Because Measure is an inline resource, to update a Measure resource in a Artifact resource, update the Artifact resource by using HTTP PUT or PATCH method. To update a Measure resource in a Measurement resource, update the Measurement resource by using HTTP PUT or PATCH method.</p>
 </section>
 <section rel="bibo:Chapter" resource="#delete-resources" typeof="bibo:Chapter" id="delete-resources" class="level4">
 <h5 id="h5_delete-resources" role="heading" aria-level="4"><span class="secno">4.5.2.3 </span>Delete Resources</h5>
-<p>PROMCODE service provider may support HTTP DELETE method to delete resources. The detailed behaviors are described in <a href="#bib-LDP">LDP</a>.</p>
+<p>PROMCODE service provider may support HTTP DELETE method to delete resources. The detailed behaviors are described in [<cite><a href="#bib-LDP" class="bibref">LDP</a></cite>].</p>
 <p>Because Measure is an inline resource, deleting an Artifact resource or a Measurement resource results in deleting Measure resources implicitly.</p>
 <p>PlanContainer, ReportContainer, ManagedItemContainer, RiskCollectionContainer, and IssueCollectionContainer resources are deleted implicitly when the Project resource which has the resources is deleted. A MeasurementContainer resource is deleted implicitly when the Artifact resource which has the MeasurementContainer resource is deleted.</p>
 </section>
 </section>
 <section rel="bibo:Chapter" resource="#query-capabilities" typeof="bibo:Chapter" id="query-capabilities" class="level3">
 <h4 id="h4_query-capabilities" role="heading" aria-level="3"><span class="secno">4.5.3 </span>Query Capabilities</h4>
-<p>PROMCODE LDP containers <strong><em title="MAY" class="rfc2119">MAY</em></strong> include the target URI of a Link: <query-uri>; rel="http://open-services.net/ns/core#queryCapability" header on an HTTP response to a PROMCODE LDP container resource.</query-uri></p>
+<p>PROMCODE LDP containers <strong><em title="MAY" class="rfc2119">MAY</em></strong> include the target URI in a Link header with rel is "http://open-services.net/ns/core#queryCapability" on an HTTP response for a PROMCODE LDP container resource.</p>
 <div class="example"><div class="example-title"><span>Example 1</span>: OSLC Query</div><pre class="example"><code>Link: &lt;http://example.com/promcode/query&gt;; rel="http://open-services.net/ns/core#queryCapability"; type="oslcQuery" ,</code></pre></div>
 <div class="example"><div class="example-title"><span>Example 2</span>: SPARQL Query</div><pre class="example"><code>Link: &lt;http://example.com/promcode/sparql&gt;; rel="http://open-services.net/ns/core#queryCapability"; type="http://www.w3.org/TR/sparql11-query/" </code></pre></div>
 </section>
@@ -3292,7 +3292,7 @@ Scope of Use Cases
 <h3 id="h3_scenarios" role="heading" aria-level="2"><span class="secno">7.3 </span>Scenarios</h3>
 <section rel="bibo:Chapter" resource="#project-start-1" typeof="bibo:Chapter" id="project-start-1" class="level3">
 <h4 id="h4_project-start-1" role="heading" aria-level="3"><span class="secno">7.3.1 </span>Project start</h4>
-<p>This scenario illustrates how OSLC PROMCODE 1.0 may be used in the process of starting a project.</p>
+<p>This scenario illustrates how OSLC PROMCODE 1.0 may be used in the process of starting a project. The corresponding use case is described in <a href="#project-start">Project start</a>.</p>
 <p>Project start is the first phase in the lifecycle of a project.</p>
 <section rel="bibo:Chapter" resource="#scenario" typeof="bibo:Chapter" id="scenario" class="level4">
 <h5 id="h5_scenario" role="heading" aria-level="4"><span class="secno">7.3.1.1 </span>Scenario</h5>
@@ -3622,7 +3622,7 @@ Project start with PROMCODE with a spreadsheet file
 </section>
 <section rel="bibo:Chapter" resource="#status-reporting-1" typeof="bibo:Chapter" id="status-reporting-1" class="level3">
 <h4 id="h4_status-reporting-1" role="heading" aria-level="3"><span class="secno">7.3.2 </span>Status reporting</h4>
-<p>This scenario illustrates how OSLC PROMCODE 1.0 may be used in the process of status reporting.</p>
+<p>This scenario illustrates how OSLC PROMCODE 1.0 may be used in the process of status reporting. The corresponding use case is described in <a class="fig-ref" href="#status-reporting">Status reporting</a>.</p>
 <p>Status reporting is a middle phase during project execution.</p>
 <section rel="bibo:Chapter" resource="#scenario-1" typeof="bibo:Chapter" id="scenario-1" class="level4">
 <h5 id="h5_scenario-1" role="heading" aria-level="4"><span class="secno">7.3.2.1 </span>Scenario</h5>
@@ -3777,15 +3777,15 @@ Status Reporting
 </section>
 <section rel="bibo:Chapter" resource="#review-and-actions-for-schedule-problems-1" typeof="bibo:Chapter" id="review-and-actions-for-schedule-problems-1" class="level3">
 <h4 id="h4_review-and-actions-for-schedule-problems-1" role="heading" aria-level="3"><span class="secno">7.3.3 </span>Review and actions for schedule problems</h4>
-<p>This use case is just interaction between persons. As the results, the scenario continues to the Risk Management scenario.</p>
+<p>This use case is just interaction between persons. As the results, the scenario continues to the Risk Management scenario. The corresponding use case is described in <a href="#review-and-actions-for-schedule-problems">Review and actions for schedule problems</a>.</p>
 </section>
 <section rel="bibo:Chapter" resource="#review-and-actions-for-quality-problems-1" typeof="bibo:Chapter" id="review-and-actions-for-quality-problems-1" class="level3">
 <h4 id="h4_review-and-actions-for-quality-problems-1" role="heading" aria-level="3"><span class="secno">7.3.4 </span>Review and actions for quality problems</h4>
-<p>This use case is just interaction between persons. As the results, the scenario continues to the Risk Management scenario.</p>
+<p>This use case is just interaction between persons. As the results, the scenario continues to the Risk Management scenario. The corresponding use case is described in <a href="#review-and-actions-for-quality-problems">Review and actions for quality problems</a></p>
 </section>
 <section rel="bibo:Chapter" resource="#risk-management-1" typeof="bibo:Chapter" id="risk-management-1" class="level3">
 <h4 id="h4_risk-management-1" role="heading" aria-level="3"><span class="secno">7.3.5 </span>Risk Management</h4>
-<p>This scenario illustrates how OSLC PROMCODE 1.0 may be used in the process of risk management.</p>
+<p>This scenario illustrates how OSLC PROMCODE 1.0 may be used in the process of risk management. The corresponding use case is described in <a class="fig-ref" href="#risk-management">Risk management</a></p>
 <section rel="bibo:Chapter" resource="#scenario-2" typeof="bibo:Chapter" id="scenario-2" class="level4">
 <h5 id="h5_scenario-2" role="heading" aria-level="4"><span class="secno">7.3.5.1 </span>Scenario</h5>
 <p>First Acquirer evaluates the reportX and finds possible risks.</p>
@@ -3925,7 +3925,7 @@ Risk Management
 </section>
 <section rel="bibo:Chapter" resource="#issue-management-1" typeof="bibo:Chapter" id="issue-management-1" class="level3">
 <h4 id="h4_issue-management-1" role="heading" aria-level="3"><span class="secno">7.3.6 </span>Issue Management</h4>
-<p>This scenario illustrates how OSLC PROMCODE 1.0 may be used in the process of issue management.</p>
+<p>This scenario illustrates how OSLC PROMCODE 1.0 may be used in the process of issue management. The corresponding use case is described in <a class="fig-ref" href="#issue-management">Issue management</a></p>
 </section>
 <section rel="bibo:Chapter" resource="#scenario-3" typeof="bibo:Chapter" id="scenario-3" class="level3">
 <h4 id="h4_scenario-3" role="heading" aria-level="3"><span class="secno">7.3.7 </span>Scenario</h4>
@@ -4185,6 +4185,7 @@ Plan Change
 
 
 <section rel="bibo:Chapter" resource="#references" typeof="bibo:Chapter" id="references" class="appendix"><!--OddPage--><h2 id="h2_references" role="heading" aria-level="1"><span class="secno">A. </span>References</h2><section rel="bibo:Chapter" resource="#informative-references" typeof="bibo:Chapter" id="informative-references"><h3 id="h3_informative-references" role="heading" aria-level="2"><span class="secno">A.1 </span>Informative references</h3><dl about="" class="bibliography"><dt id="bib-LDP">[LDP]</dt><dd rel="dcterms:references">Steve Speicher; John Arwe; Ashok Malhotra. <a href="http://www.w3.org/TR/ldp/"><cite>Linked Data Platform 1.0</cite></a>. 26 February 2015. W3C Recommendation. URL: <a href="http://www.w3.org/TR/ldp/">http://www.w3.org/TR/ldp/</a>
-</dd><dt id="bib-OSLCCore3">[OSLCCore3]</dt><dd rel="dcterms:references">Steve Speicher. <a href="http://tools.oasis-open.org/version-control/browse/wsvn/oslc-core/trunk/specs/oslc-core-overview.html"><cite>OSLC Core Overview 3.0</cite></a>. URL: <a href="http://tools.oasis-open.org/version-control/browse/wsvn/oslc-core/trunk/specs/oslc-core-overview.html">http://tools.oasis-open.org/version-control/browse/wsvn/oslc-core/trunk/specs/oslc-core-overview.html</a>
+</dd><dt id="bib-OSLCCore2">[OSLCCore2]</dt><dd rel="dcterms:references">Dave Johnson; Steve Speicher. <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification"><cite>Open Services for Lifecycle Collaboration Core Specification Version 2.0</cite></a>. URL: <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification">http://open-services.net/bin/view/Main/OslcCoreSpecification</a>
+</dd><dt id="bib-OSLCCore3">[OSLCCore3]</dt><dd rel="dcterms:references">Jim Amsden; Martin Sarabura. <a href="http://tools.oasis-open.org/version-control/browse/wsvn/oslc-core/trunk/specs/oslc-core.html"><cite>OSLC Core 3.0</cite></a>. URL: <a href="http://tools.oasis-open.org/version-control/browse/wsvn/oslc-core/trunk/specs/oslc-core.html">http://tools.oasis-open.org/version-control/browse/wsvn/oslc-core/trunk/specs/oslc-core.html</a>
 </dd><dt id="bib-PROMCODE">[PROMCODE]</dt><dd rel="dcterms:references"><a href="http://www.promcode.org/"><cite>PROMCODE Consortium</cite></a>. URL: <a href="http://www.promcode.org/">http://www.promcode.org/</a>
 </dd></dl></section></section></body></html>

@@ -71,7 +71,8 @@ PROMCODE Client
 ### Project start
 
 This scenario illustrates how OSLC PROMCODE 1.0 may be used in the
-process of starting a project.
+process of starting a project. 
+The corresponding use case  is described in [Project start](#project-start).
 
 Project start is the first phase in the lifecycle of a project.
 
@@ -488,6 +489,7 @@ The following sequence diagram summarizes Project Start scenario:
 
 This scenario illustrates how OSLC PROMCODE 1.0 may be used in the
 process of status reporting.
+The corresponding use case  is described in [Status reporting](#status-reporting).
 
 Status reporting is a middle phase during project execution.
 
@@ -676,14 +678,18 @@ The following sequence diagram summarizes Status reporting scenario:
 ###  Review and actions for schedule problems
 
 This use case is just interaction between persons. As the results, the scenario continues to the Risk Management scenario.
+The corresponding use case is described in [Review and actions for schedule problems](#review-and-actions-for-schedule-problems).
+
 
 ### Review and actions for quality problems
 
 This use case is just interaction between persons. As the results, the scenario continues to the Risk Management scenario. 
+The corresponding use case is described in [Review and actions for quality problems](#review-and-actions-for-quality-problems)
 
 ### Risk Management
 
 This scenario illustrates how OSLC PROMCODE 1.0 may be used in the process of risk management.
+The corresponding use case is described in [Risk management](#risk-management)
 
 #### Scenario
 
@@ -854,6 +860,7 @@ The following sequence diagram summarizes Risk Management scenario:
 ### Issue Management
 
 This scenario illustrates how OSLC PROMCODE 1.0 may be used in the process of issue management.
+The corresponding use case is described in [Issue management](#issue-management)
 
 ### Scenario
 
