@@ -1,6 +1,6 @@
-﻿# Use Cases and Scenarios
+﻿# Use Cases and Scenarios{.informative}
 
-This chapter describes use cases and scenarios for the OSLC PROMCODE Interface Specification Version 1.0. This chapter is non-normative.
+This chapter describes use cases and scenarios for the OSLC PROMCODE Interface Specification Version 1.0.
 
 ## Use Cases
 

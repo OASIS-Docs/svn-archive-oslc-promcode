@@ -5,7 +5,7 @@ Abstract here
 <section id='sotd'></section>
 <section id='toc'></section>
 
-# Introduction
+# Introduction{.informative}
 ## Background and Motivation
 
 Global software delivery is commonplace today. With ever increasing pressure, such as faster delivery, competitive cost, and skill availability, it is becoming common for software delivery to be done by collaboration of multiple organizations. Effective collaboration between the multiple organization requires activities to be managed and data to be shared across organizational boundaries. The management of software delivery can be highly challenging due to the diversity of the development process, method, tools and platforms used by organizations participating in the project. As a result, both the information shared and the management used are usually unique to each organization. Typically, manual operations are performed in exchanging proprietary information and in coordinating activities; resulting in inefficient, error-prone and inflexible operations. As the number of organizations involved in software delivery increases, the need for more systematic and open standards based information sharing and coordination becomes critical. PROMCODE (PROject Management of Contracted Delivery) is a set of open specifications for exchanging project management data across organizational boundaries [[PROMCODE]]. PROMCODE leverages OSLC specifications [2, 3, 4] and defines a set of resources and links as abstraction of data used in many real projects. 

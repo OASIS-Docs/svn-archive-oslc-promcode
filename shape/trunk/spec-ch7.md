@@ -1,6 +1,4 @@
-﻿# Systems and Data Flow for Scenarios
-
-*This chapter is non-normative.*
+﻿# Systems and Data Flow for Scenarios{.informative}
 
 This chapter describes example data flows among tools and users for each
 use case described in Chapter 6.
