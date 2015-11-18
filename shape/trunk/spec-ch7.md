@@ -495,9 +495,9 @@ Status reporting is a middle phase during project execution.
 
 #### Scenario
 
-First, Supplier gets the plan planX and ScopeItem, WorkItem and Artifact resources that are associated with planX.
+First, Acquirer gets the plan planX and ScopeItem, WorkItem and Artifact resources that are associated with planX.
 
-1. Supplier inputs the planX URL to PROMCODE Client.
+1. Acquirer inputs the planX URL to the PROMCODE Client.
 
 2. PROMCODE Client submits HTTP GET request to the PROMCODE Server and retrieves the planX resource and associated projX resouce.
 
@@ -507,20 +507,72 @@ First, Supplier gets the plan planX and ScopeItem, WorkItem and Artifact resourc
 
 5. PROMCODE Client parses the resources and converts them to human readable format to display the resources.
 
-6. Supplier reviews the resources.
+Next, Acquirer selects resources which should be in a report, and put them into a report resource.
 
-Next, Supplier updates and creates the ScopeItem, WorkItem, Artifact, Measurement and Measure resources, based on the current status of the project.
+6. Acquirer selects resources in the PROMCODE Client.
 
-7. Supplier updates the resources on PROMCODE Client
+7. Acquirer clicks the button "Create Report" on the PROMCODE Client.
 
-Next, Supplier publishes the report reportX to the PROMCODE server.
+8. PROMCODE Client creates a content of Report resource for reportX in RDF.
 
-8. Supplier click the button "Publish Report" on the PROMCODE Client.
+9. PROMCODE Client extracts Report Container URL from the projX resource, and submits HTTP POST request that
+    includes the content of Report resource to the Report Container.
 
-9. PROMCODE Client creates a content of Measurement resource in RDF, based on the updates by Supplier.
+~~~~~{.example title="Request - creating a Report resource"}
+POST /pm/projects/100/reportContainer HTTP/1.1
+Host: example.org
+Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
+Content-Type: text/turtle
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix promcode: <http://open-services.net/ns/promcode#> .
+
+<>
+  a promcode:Report ;
+  dcterms:title "reportX" ;
+  dcterms:date "2015-03-15T18:00:00Z" ;
+  promcode:belongsTo <http://example.com/pm/projects/100> ;
+  promcode:collects <http://example.com/pm/scopeitems/1010>, <http://example.com/pm/scopeitems/1011>,
+  				<http://example.com/pm/artifacts/2010>, <http://example.com/pm/artifacts/2011>,
+  				<http://example.com/pm/workitems/3010>, <http://example.com/pm/scopeitems/3011> .
+  
+~~~~~
+
+10. PROMCODE server returns the URL of reportX.
+
+~~~~~{.example title="Response - creating a Report resource"}
+HTTP/1.1 201 Created
+Location: http://example.com/pm/reports/300
+Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
+Content-Length: 0 
+~~~~~
+
+11. PROMCODE Client displays the URL of reportX so that Acquirer can get the URL.
+
+12. Now the Report resource reportX is created and it’s ready to updated by supplier. Acquirer notifies the URL of reportX to Supplier.
+
+Next, Supplier updates the ScopeItem, WorkItem, Artifact, and creates Measurement and Measure resources, based on the current status of the project.
+
+13. Acquirer inputs the reportX URL to PROMCODE Client.
+
+14. PROMCODE Client submits HTTP GET request to the PROMCODE Server and retrieves the reportX resource and associated projX resource.
+
+15. PROMCODE Client parses the reportX resource and lists associated resources, such as ScopeItem, WorkItem and Artifact resources.
+
+16. PROMCODE Client then submits GET request to the PROMCODE Server and retrieves the ScopeItem, WorkItem, Artifact and Measurement resources.
+
+17. PROMCODE Client parses the resources and converts them to human readable format to display the resources.
+
+18. Supplier updates the resources on the PROMCODE Client
+
+Next, Supplier publishes the updated resources to the PROMCODE server.
+
+19. Supplier click the button "Publish Report" on the PROMCODE Client.
+
+20. PROMCODE Client creates a content of Measurement resource in RDF, based on the updates by Supplier.
    PROMCODE Client also creates a content of Measure resource as a sub-resource of the Measurement in RDF.
 
-10. PROMCODE Client extracts Measurement Container for each Artifact resource, and submits
+21. PROMCODE Client extracts Measurement Container for each Artifact resource, and submits
    HTTP POST request that includes the content of Measurement resource to the Measurement Container.
 
 ~~~~~{.example title="Listing of an Artifact"}
@@ -581,7 +633,7 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Length: 0 
 ~~~~~
 
-11. PROMCODE Client submits HTTP PUT request to the PROMCODE server and updates ScopeItem and WorkItem resources in planX.
+22. PROMCODE Client submits HTTP PUT request to the PROMCODE server and updates ScopeItem and WorkItem resources in reportX.
 
 Listing of resources
 
@@ -611,60 +663,22 @@ Listing of resources
   promcode:requiredBy <http://example.com/pm/artifacts/2010> .
 ~~~~~
 
-12. PROMCODE Client creates a content of Report resource for reportX in RDF.
 
-13. PROMCODE Client extracts Report Container from the projX resource, and submits HTTP POST request that
-    includes the content of Report resource to the Report Container.
-
-~~~~~{.example title="Request - creating a Report resource"}
-POST /pm/projects/100/reportContainer HTTP/1.1
-Host: example.org
-Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
-Content-Type: text/turtle
-
-@prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix promcode: <http://open-services.net/ns/promcode#> .
-
-<>
-  a promcode:Report ;
-  dcterms:title "reportX" ;
-  dcterms:date "2015-03-15T18:00:00Z" ;
-  promcode:belongsTo <http://example.com/pm/projects/100> ;
-  promcode:collects <http://example.com/pm/scopeitems/1010>, <http://example.com/pm/scopeitems/1011>,
-  				<http://example.com/pm/artifacts/2010>, <http://example.com/pm/artifacts/2011>,
-  				<http://example.com/pm/workitems/3010>, <http://example.com/pm/scopeitems/3011> .
-  
-~~~~~
-
-
-14. PROMCODE server returns the URL of ReportX.
-
-~~~~~{.example title="Response - creating a Report resource"}
-HTTP/1.1 201 Created
-Location: http://example.com/pm/reports/300
-Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
-Content-Length: 0 
-~~~~~
-
-15. PROMCODE Client displays the URL of reportX so that Supplier can get the URL.
-
-Now the Report resource reportX is created and it’s ready to review by Acquirer. Supplier notifies the URL of reportX to Acquirer.
-
-16. Supplier sends an e-mail which contains the URL of reportX
+23. Supplier sends an e-mail which contains the URL of reportX
 
 Upon the notification, Acquirer starts review of the status of the project.
 
-17. Acquirer gets the URL of reportX from the e-mail, then set it to the PROMCODE Client.
+24. Acquirer gets the URL of reportX from the e-mail, then set it to the PROMCODE Client.
 
-18. PROMCODE Client submits HTTP GET request to the PROMCODE server and retrieve the reportX resource.
+25. PROMCODE Client submits HTTP GET request to the PROMCODE server and retrieve the reportX resource.
 
-19. PROMCODE Client parses the reportX resources and lists associated resources, such as ScopeItem, WorkItem and Artifact resources.
+26. PROMCODE Client parses the reportX resources and lists associated resources, such as ScopeItem, WorkItem and Artifact resources.
 
-20. PROMCODE Client then submits HTTP GET request to the PROMCODE server and retrieve the ScopeItem, WorkItem and Artifact, and Measurement resources.
+27. PROMCODE Client then submits HTTP GET request to the PROMCODE server and retrieve the ScopeItem, WorkItem and Artifact, and Measurement resources.
 
-21. PROMCODE Client parses the resources and converts them to human readable format. PROMCODE Client displays the resources.
+28. PROMCODE Client parses the resources and converts them to human readable format. PROMCODE Client displays the resources.
 
-22. Acquirer reviews the resources.
+29. Acquirer reviews the resources.
 
 #### Summary Sequence Diagram
 
