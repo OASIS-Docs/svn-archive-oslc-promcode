@@ -1,0 +1,399 @@
+# PROMCODE Resource Definitions
+
+Property value types that are not defined in the following sections,
+are defined in [[OSLCCore3]].
+
+## HTTP Requests on PROMCODE Resources
+
+PROMCODE resources are categorized as three kinds: containers,
+inline resources and top-level resources.
+
+Containers are LDP container resources. Containers MUST accept GET
+requests which returns the resource with their contents URI as
+`ldp:contains` range. Containers MAY accept POST requests to generate
+new corresponding resource as their contents.
+
+A `Measure` is an inline resource which can exist inside of an
+`Artifact` or a `Measurement` resource. Thus it only accepts GET
+request which returns the contents.  To provide support of updating
+`Measure` resources, PROMCODE provider MAY support PUT or PATCH (or
+both) on `Artifact` or `Measurement` resources.
+
+Top-level resources are represented as references for the range of
+properties. PROMCODE provider MAY support POST request on
+corresponding containers to create, PUT/PATCH request on their URL to
+update, DELETE on their URL to remove them. PROMCODE provider MUST
+provide GET request support to provide the contents.
+
+PROMCODE providers support following HTTP requests for PROMCODE
+resources. PROMCODE provider MUST support GET requests and MAY support
+PUT, POST, PATCH and DELETE requests.
+
+<table class='simple' width='70%'>
+ <caption>Table 4: HTTP requests for PROMCODE resources</caption>
+ <tr>
+  <th>Category</th>
+  <th>Resource type of Http request URI</th>
+  <th>Request type</th>
+  <th>Operation</th>
+ </tr>
+ <tr>
+  <td rowspan=4>Container</td>
+  <td rowspan=4>`ProjectContainer`, `PlanContainer`, `ReportContainer`, `RiskCollectionContainer`, `IssueCollectionContainer`, `MeasurementContainer`</td>
+  <td>GET(MUST)</font></td>
+  <td>Returns container resource including its ldp:contains
+  contents' URI.</td>
+ </tr>
+ <tr>
+  <td>POST</td>
+  <td>Generates resources. However, generating container
+  resources are not supported.</td>
+ </tr>
+ <tr>
+  <td>PUT/PATCH</td>
+  <td>Not supported.</td>
+ </tr>
+ <tr>
+  <td>DELETE</td>
+  <td>Not supported.</td>
+ </tr>
+ <tr>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td></td>
+ </tr>
+ <tr>
+  <td rowspan='4'>Inline Resource</td>
+  <td rowspan='4'>`Measure`</td>
+  <td>GET(MUST)</td>
+  <td>GET request on `Measure` resources returns `Measure` resources as inline resources of an `Artifact` or a `Measurement`.</td>
+ </tr>
+ <tr>
+  <td>POST</td>
+  <td>Not supported.</td>
+ </tr>
+ <tr>
+  <td>PUT/PATCH</td>
+  <td>Not supported. PUT/PATCH request on `Artifact` or `Measurement` resource updates these
+  resources including `Measure` inline resource.</td>
+ </tr>
+ <tr>
+  <td>DELETE</td>
+  <td>Not supported. DELETE request on `Artifact` or `Measurement` resource deletes these resources including `Measure` inline resource.</td>
+ </tr>
+ <tr>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td></td>
+ </tr>
+ <tr>
+  <td rowspan='4'>Top-level Resource</td>
+  <td rowspan='4'>`Project`, `Artifact`, `ScopeItem`, `WorkItem`, `RiskCollection`, `IssueCollection`, `Risk`, `Issue`, `Measurement`, `Plan`, `Report`</td>
+  <td>GET(MUST)</td>
+  <td>Returns the resource.</td>
+ </tr>
+ <tr>
+  <td>POST</td>
+  <td>Not Supported.</td>
+ </tr>
+ <tr>
+  <td>PUT/PATCH</td>
+  <td>Updates the resource with request body.</td>
+ </tr>
+ <tr>
+  <td>DELETE</td>
+  <td>Deletes the resource.</td>
+ </tr>
+</table>
+
+## Resource Shape
+
+### Conventions
+
+In this section, Resource Shape is represented in RDF+Turtle format. The following common URI prefixes are used throughout this section.
+
+~~~~~{.example}
+    @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+    @prefix dcterms: <http://purl.org/dc/terms/> .
+    @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+    @prefix oslc: <http://open-services.net/ns/core#> .
+    @prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
+    @prefix ems: <http://open-services.net/ns/ems#> .
+	@prefix ldp: <http://www.w3.org/ns/ldp#> .
+	@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
+~~~~~
+
+### ProjectContainer
+
+A `ProjectContainer` resource is a container for `Project`
+resources. A `Project` resource can be created by sending an `HTTP
+POST` request to a `ProjectContainer` resource.
+
+<div title='Shape of ProjectContainer' 
+ data-include='./projectcontainershape.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 
+
+### Project
+A `Project` is a container for information of the whole project such as the name of the project, the descriptions of the project, and progress of the whole project.
+
+<div title='Shape of Project' 
+ data-include='./projectshape.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 
+
+### ManagedItemContainer
+
+A `ManagedItemContainer` resource is a container for subclass of
+`ManagedItem` resources. A subclass of `ManagedItem` resource, such as
+`ScopeItem`, `WorkItem`, `Artifact`, `Issue` or `Risk`, can be created
+by sending an `HTTP POST` request to a `ManagedItemContainer`
+resource.
+
+<div title='Shape of ManagedItemContainer' 
+ data-include='./manageditemcontainershape.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 
+
+### ManagedItem
+
+`ManageItem` is a super class which abstracts five kinds of managed entities, that is, `ScopeItem`, `WorkItem`, `Artifact`, `Risk`, and `Issue`.
+
+<div title='Shape of ManagedItem' 
+ data-include='./manageditemshape.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 
+
+### ScopeItem
+
+A `ScopeItem` defines the work to be included in or excluded from the `Project`.
+It defines the boundaries of the `Project`.
+
+<div title='Shape of ScopeItem' 
+ data-include='./scopeitemshape.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 
+
+### WorkItem
+
+A `WorkItem` describes an activity to be performed in a software
+development contract. It adds detail to the description of work that
+is described by a `ScopeItem`. These details typically include cost,
+schedule, and resource requirements. The set of all work items in a
+project form a work breakdown structure.
+
+A `WorkItem` is a managed unit of activity required to implement a
+`ScopeItem` or to produce an `Artifact`.
+
+A `WorkItem` can be decomposed into finer grained `WorkItem`s to be
+used in detailed management. A coarse grained `WorkItem` is used to
+aggregate a set of finer grained `WorkItem`s.
+
+<div title='Shape of WorkItem' 
+ data-include='./workitemshape.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 
+
+### Artifact
+
+An `Artifact` is a work product that is produced in a project such as design documents, source code, test report, and so on. An `Artifact` may be physical or digital.
+
+<div title='Shape of Artifact' 
+ data-include='./artifactshape.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 
+
+### Measure
+
+A `Measure` is an observation of some measurable quality aspect of an `Artifact`.
+
+<div title='Shape of Measure' 
+ data-include='./measureshape.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 
+
+### Risk
+A `Risk` is a potential problem that must be controlled before it occurs in order to meet the objectives of the `Project`.
+Failure to control the situation may result in negative consequences for the `Project`, such as a schedule delay.
+
+After a `Risk` actually occurs, it typically becomes an `Issue`.
+
+<div title='Shape of Risk' 
+ data-include='./riskshape.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 
+
+### Issue
+
+An `Issue` is a situation that must be resolved in order to meet the objectives of a project. Failure to resolve the situation may result in negative consequences for the project, such as a schedule delay.
+
+<div title='Shape of Issue' 
+ data-include='./issueshape.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 
+
+### RiskCollectionContainer
+
+A `RiskCollectionContainer` resource is a container for
+`RiskCollection` resources. A `RiskCollection` resource can be created
+by sending an `HTTP POST` request to a `RiskCollectionContainer`
+resource.
+
+<div title='Shape of RiskCollectionContainer' 
+ data-include='./riskcollectioncontainershape.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 
+
+### ManagedItemCollection
+
+`ManagedItemCollection` is a super class which abstracts four kinds of collections of managed entities, that is, `Plan`, `Report`, `RiskCollection`, and `IssueCollection`. A `ManagedItemCollection` must belong to a `Project`.
+
+<div title='Shape of ManagedItemCollection' 
+ data-include='./manageditemcollectionshape.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 
+
+### RiskCollection
+A `RiskCollection` is a collection, or a snapshot, of `Risk`s.
+
+Only `Risk`s can be collected in a `RiskCollection`. It may collect all `Risk`s of the `Project` on a specific date, however, it also may collect `Risk`s of some category, such as status, priority, related `ScopeItem`, and so on.
+
+<div title='Shape of RiskCollection' 
+ data-include='./riskcollectionshape.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 
+
+### IssueCollectionContainer
+
+An `IssueCollectionContainer` resource is a container for an
+`IssueCollection` resources. An `IssueCollection` resource can be
+created by sending an `HTTP POST` request to an
+`IssueCollectionContainer` resource.
+
+<div title='Shape of IssueCollectionContainer' 
+ data-include='./issuecollectioncontainershape.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 
+
+### IssueCollection
+An `IssueCollection` is a collection, or a snapshot, of issues.
+
+Only `Issue`s can be collected in an `IssueCollection`. It may collects all `Issue`s of the `Project` on a specific date, however, it also may collect `Issue`s of some category, such as status, priority, related `ScopeItem`, and so on.
+
+<div title='Shape of IssueCollection' 
+ data-include='./issuecollectionshape.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 
+
+### PlanContainer
+
+A `PlanContainer` resource is a container for `Plan` resources. A
+`Plan` resource can be created by sending an `HTTP POST` request to a
+`PlanContainer` resource.
+
+<div title='Shape of PlanContainer' 
+ data-include='./plancontainershape.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 
+
+### Plan
+A `Plan` is a `ManagedItemCollection` which is typically a collection of planned `ScopeItems`, `WorkItems`, and `Artifacts` together with `Measure`s. However, a `Plan` may collect any type of `ManagedItems`.
+
+<div title='Shape of Plan' 
+ data-include='./planshape.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 
+
+### ReportContainer
+
+A `ReportContainer` resource is a container for `Report` resources. A
+`Report` resource can be created by sending an `HTTP POST` request to
+a `ReportContainer` resource.
+
+<div title='Shape of ReportContainer' 
+ data-include='./reportcontainershape.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 
+
+### Report
+
+A `Report` is a collection, or a snapshot, of managed entities which is submitted by a supplier for project monitoring.
+
+A `Report` is a `ManagedItemCollection` which is typically a collection of `ScopeItems`, `WorkItem`s, and `Artifact`s together with associated `Measurement`s and `Measure`s. However, a `Report` may collect any type of `ManagedItem`s. It represents the situation of the `Project` on a specific date. 
+
+<div title='Shape of Report' 
+ data-include='./reportshape.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 
+
+### MeasurementContainer
+
+A `MeasurementContainer` resource is a container for `Measurement`
+resources. A `Measurement` resource can be created by sending an `HTTP
+POST` request to a `MeasurementContainer` resource.
+
+<div title='Shape of MeasurementContainer' 
+ data-include='./measurementcontainershape.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 
+
+### Measurement
+A `Measurement` links between an `Artifact` and actual measures of it. It also represents the date on which the measures are measured.
+
+<div title='Shape of Measurement' 
+ data-include='./measurementshape.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 
+
+## Vocabulary
+
+<div title='RDF Vocabulary for Template'
+ data-include='./vocab.ttl'
+ data-oninclude='vocabToSpec'
+ data-include-sync='true'
+ data-include-replace='true'
+ data-include-format='html'></div>
