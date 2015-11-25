@@ -26,7 +26,7 @@ We use the following terms to describe use case scenarios.
 * Acquirer: A person in an acquirer organization.
 * Supplier: A person in a supplier organization.
 * PROMCODE server: The server which can generate PROMCODE resources, preserve them and publish the resource URLs.
-* Management tool: The tool which can exchange project information through PROMCODE server.
+* Project management tool: The PROMCODE client tool which can exchange project information through PROMCODE server.
 
 
 ### Project Planning
@@ -42,9 +42,9 @@ An acquirer and a supplier also agree on metric and unit size of scopes.
 
 1. An acquirer create initial plan.
 
-1. According to the initial plan, the acquirer generates necessary resources such as 'Project', 'Plan', 'ScopeItem', 'WorkItem', 'Artifact' and 'Measure' resources  with planned value in the management tool 'A'.
+1. According to the initial plan, the acquirer generates necessary resources such as 'Project', 'Plan', 'ScopeItem', 'WorkItem', 'Artifact' and 'Measure' resources  with planned value in the project management tool 'A'.
 
-1. The management tool 'A' push these resources to the PROMCODE server.
+1. The project management tool 'A' push these resources to the PROMCODE server.
 
 1. The PROMCODE server accepts PROMCODE resources and publishes URL for each resource. 
 
@@ -69,8 +69,8 @@ Systems and data flow is described in [Project start](#project-start-1)
 
 **Preconditions**
 
-An acquire collects project information from suppliers and summarize them in their management tool 'A'. 
-On the other hand, a supplier uses different type of management tool 'S' to collect project information from team members. 
+An acquire collects project information from suppliers and summarize them in their project management tool 'A'. 
+On the other hand, a supplier uses different type of project management tool 'S' to collect project information from team members. 
 Each tool can convert project information to PROMCODE data format.
 These tools also submit or retrieve PROMCODE resources from PROMCODE server.
 
@@ -80,13 +80,13 @@ The rules include status variation for issue and risk.
 
 **Scenario**
 
-1. An acquirer fills actual staring date of project in the management tool 'A' and submits it to the PROMCODE server.
+1. An acquirer fills actual staring date of project in the project management tool 'A' and submits it to the PROMCODE server.
 
 1. The PROMCODE server updates PROMCODE resources.
 
-1. A supplier set URLs, which is notified by the acquirer, to their management tool 'S'.
+1. A supplier set URLs, which is notified by the acquirer, to their project management tool 'S'.
 
-1. The management tool 'S' retrieves the latest project information from PROMCODE server.
+1. The project management tool 'S' retrieves the latest project information from PROMCODE server.
 
 ### Status reporting
 
@@ -96,22 +96,22 @@ Systems and data flow is described in [Status reporting](#status-reporting-1).
 **Preconditions**
 
 The acquirer and the supplier agree on reporting data and its deadline. 
-The PROMCODE service intermediates reporting information from the supplier to the acquirer.
-The supplier and acquirer use their own management tool.
+The PROMCODE server intermediates reporting information from the supplier to the acquirer.
+The supplier and acquirer use their own project management tool.
 
 **Scenario**
 
-1. An acquirer defines an initial 'Report' resource which specify collecting resources in the management tool 'A' and pushes it to the PROMCODE server.
+1. An acquirer defines an initial 'Report' resource which specify collecting resources in the project management tool 'A' and pushes it to the PROMCODE server.
 
 1. The PROMCODE server registers the 'Report' resource and publishes the URL. 
 
 1. The acquirer get the URL and notifies it to a supplier.
  
-1. The supplier gets the "Report" and related resources, and update its progress in the management tool 'S'.
+1. The supplier gets the "Report" and related resources, and update its progress in the project management tool 'S'.
 
 1. The tool 'S' pushes the updated resources to the PROMCODE server as their periodical report.
 
-1. The management tool 'A' retrieves the "Report" and related resources from PROMCODE server.
+1. The project management tool 'A' retrieves the "Report" and related resources from PROMCODE server.
 
 ### Review and actions for schedule problems
 
@@ -197,9 +197,9 @@ Typical reason is schedule delay, quality concern, or change of requirements.
 
 1. The acquirer and all the suppliers get agreed.
 
-1. The acquirer sets the new plan to the PROMCODE Service.
+1. The acquirer sets the new plan to the PROMCODE Server.
 
-1. Each supplier gets the new plan from the PROMCODE Service.
+1. Each supplier gets the new plan from the PROMCODE Server.
 
 ### Risk management
 
