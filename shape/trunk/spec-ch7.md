@@ -36,8 +36,8 @@ PROMCODE Server Web UI
 PROMCODE Adapter
 : A tool which accepts spreadsheet files as input from user through its web user interface. From the uploaded spreadsheet files, PROMCODE Adapter creates and updates PROMCODE resources stored in PROMCODE Server through PROMCODE REST services.
 
-PROMCODE Client
-: A spreadsheet tool which has capability to retrieve and submit PROMCODE RDF using PROMCODE services.
+PROMCODE Client for Spreadsheet
+: A spreadsheet tool which has capabilities to retrieve and submit PROMCODE resources using PROMCODE services.
 
 
 ## Assumption (Pre-condition)
@@ -413,11 +413,11 @@ Acquirer sends an e-mail to Supplier to notify URL of planX and ask
 supplier to review it.
 
 When Supplier receives the notification from Acquirer, Supplier reviews
-the planX using PROMCODE Client.
+the planX using PROMCODE Client for Spreadsheet.
 
-17.  Supplier sets planX URL to PROMCODE Client.
+17.  Supplier sets planX URL to PROMCODE Client for Spreadsheet.
 
-18.  PROMCODE Client submits HTTP GET request to the PROMCODE server and retrieves planX resource.
+18.  PROMCODE Client for Spreadsheet submits HTTP GET request to the PROMCODE server and retrieves planX resource.
 
 ~~~~~{.example title="Request - retrieving the planX"}
 GET /pm/plans/200 HTTP/1.1
@@ -447,7 +447,7 @@ ETag: W/'123456789'
   				<http://example.com/pm/workitems/3010>, <http://example.com/pm/scopeitems/3011> .
 ~~~~~
 
-19.  PROMCODE Client submits HTTP GET request to the PROMCODE server and retrieves Scope Item resources for planX and display the Scope Item resources on the spreadsheet.
+19.  PROMCODE Client for Spreadsheet submits HTTP GET request to the PROMCODE server and retrieves Scope Item resources for planX and display the Scope Item resources on the spreadsheet.
 
 ~~~~~{.example title="Request - retrieving a ScopeItem"}
 GET /pm/scopeitems/1010 HTTP/1.1
@@ -497,25 +497,25 @@ Status reporting is a middle phase during project execution.
 
 First, Acquirer gets the plan planX and ScopeItem, WorkItem and Artifact resources that are associated with planX.
 
-1. Acquirer inputs the planX URL to the PROMCODE Client.
+1. Acquirer inputs the planX URL to the PROMCODE Client for Spreadsheet.
 
-2. PROMCODE Client submits HTTP GET request to the PROMCODE Server and retrieves the planX resource and associated projX resouce.
+2. PROMCODE Client for Spreadsheet submits HTTP GET request to the PROMCODE Server and retrieves the planX resource and associated projX resouce.
 
-3. PROMCODE Client parses the planX resource and lists associated resources, such as ScopeItem, WorkItem and Artifact resources.
+3. PROMCODE Client for Spreadsheet parses the planX resource and lists associated resources, such as ScopeItem, WorkItem and Artifact resources.
 
-4. PROMCODE Client then submits GET request to the PROMCODE Server and retrieves the ScopeItem, WorkItem, Artifact and Measurement resources.
+4. PROMCODE Client for Spreadsheet then submits GET request to the PROMCODE Server and retrieves the ScopeItem, WorkItem, Artifact and Measurement resources.
 
-5. PROMCODE Client parses the resources and converts them to human readable format to display the resources.
+5. PROMCODE Client for Spreadsheet parses the resources and converts them to human readable format to display the resources.
 
 Next, Acquirer selects resources which should be in a report, and put them into a report resource.
 
-6. Acquirer selects resources in the PROMCODE Client.
+6. Acquirer selects resources in the PROMCODE Client for Spreadsheet.
 
-7. Acquirer clicks the button "Create Report" on the PROMCODE Client.
+7. Acquirer clicks the button "Create Report" on the PROMCODE Client for Spreadsheet.
 
-8. PROMCODE Client creates a content of Report resource for reportX in RDF.
+8. PROMCODE Client for Spreadsheet creates a content of Report resource for reportX in RDF.
 
-9. PROMCODE Client extracts Report Container URL from the projX resource, and submits HTTP POST request that
+9. PROMCODE Client for Spreadsheet extracts Report Container URL from the projX resource, and submits HTTP POST request that
     includes the content of Report resource to the Report Container.
 
 ~~~~~{.example title="Request - creating a Report resource"}
@@ -547,32 +547,32 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Length: 0 
 ~~~~~
 
-11. PROMCODE Client displays the URL of reportX so that Acquirer can get the URL.
+11. PROMCODE Client for Spreadsheet displays the URL of reportX so that Acquirer can get the URL.
 
 12. Now the Report resource reportX is created and it’s ready to updated by supplier. Acquirer notifies the URL of reportX to Supplier.
 
 Next, Supplier updates the ScopeItem, WorkItem, Artifact, and creates Measurement and Measure resources, based on the current status of the project.
 
-13. Acquirer inputs the reportX URL to PROMCODE Client.
+13. Acquirer inputs the reportX URL to PROMCODE Client for Spreadsheet.
 
-14. PROMCODE Client submits HTTP GET request to the PROMCODE Server and retrieves the reportX resource and associated projX resource.
+14. PROMCODE Client for Spreadsheet submits HTTP GET request to the PROMCODE Server and retrieves the reportX resource and associated projX resource.
 
-15. PROMCODE Client parses the reportX resource and lists associated resources, such as ScopeItem, WorkItem and Artifact resources.
+15. PROMCODE Client for Spreadsheet parses the reportX resource and lists associated resources, such as ScopeItem, WorkItem and Artifact resources.
 
-16. PROMCODE Client then submits GET request to the PROMCODE Server and retrieves the ScopeItem, WorkItem, Artifact and Measurement resources.
+16. PROMCODE Client for Spreadsheet then submits GET request to the PROMCODE Server and retrieves the ScopeItem, WorkItem, Artifact and Measurement resources.
 
-17. PROMCODE Client parses the resources and converts them to human readable format to display the resources.
+17. PROMCODE Client for Spreadsheet parses the resources and converts them to human readable format to display the resources.
 
-18. Supplier updates the resources on the PROMCODE Client
+18. Supplier updates the resources on the PROMCODE Client for Spreadsheet
 
 Next, Supplier publishes the updated resources to the PROMCODE server.
 
-19. Supplier click the button "Publish Report" on the PROMCODE Client.
+19. Supplier click the button "Publish Report" on the PROMCODE Client for Spreadsheet.
 
-20. PROMCODE Client creates a content of Measurement resource in RDF, based on the updates by Supplier.
-   PROMCODE Client also creates a content of Measure resource as a sub-resource of the Measurement in RDF.
+20. PROMCODE Client for Spreadsheet creates a content of Measurement resource in RDF, based on the updates by Supplier.
+   PROMCODE Client for Spreadsheet also creates a content of Measure resource as a sub-resource of the Measurement in RDF.
 
-21. PROMCODE Client extracts Measurement Container for each Artifact resource, and submits
+21. PROMCODE Client for Spreadsheet extracts Measurement Container for each Artifact resource, and submits
    HTTP POST request that includes the content of Measurement resource to the Measurement Container.
 
 ~~~~~{.example title="Listing of an Artifact"}
@@ -633,7 +633,7 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Length: 0 
 ~~~~~
 
-22. PROMCODE Client submits HTTP PUT request to the PROMCODE server and updates ScopeItem and WorkItem resources in reportX.
+22. PROMCODE Client for Spreadsheet submits HTTP PUT request to the PROMCODE server and updates ScopeItem and WorkItem resources in reportX.
 
 Listing of resources
 
@@ -668,15 +668,15 @@ Listing of resources
 
 Upon the notification, Acquirer starts review of the status of the project.
 
-24. Acquirer gets the URL of reportX from the e-mail, then set it to the PROMCODE Client.
+24. Acquirer gets the URL of reportX from the e-mail, then set it to the PROMCODE Client for Spreadsheet.
 
-25. PROMCODE Client submits HTTP GET request to the PROMCODE server and retrieve the reportX resource.
+25. PROMCODE Client for Spreadsheet submits HTTP GET request to the PROMCODE server and retrieve the reportX resource.
 
-26. PROMCODE Client parses the reportX resources and lists associated resources, such as ScopeItem, WorkItem and Artifact resources.
+26. PROMCODE Client for Spreadsheet parses the reportX resources and lists associated resources, such as ScopeItem, WorkItem and Artifact resources.
 
-27. PROMCODE Client then submits HTTP GET request to the PROMCODE server and retrieve the ScopeItem, WorkItem and Artifact, and Measurement resources.
+27. PROMCODE Client for Spreadsheet then submits HTTP GET request to the PROMCODE server and retrieve the ScopeItem, WorkItem and Artifact, and Measurement resources.
 
-28. PROMCODE Client parses the resources and converts them to human readable format. PROMCODE Client displays the resources.
+28. PROMCODE Client for Spreadsheet parses the resources and converts them to human readable format. PROMCODE Client for Spreadsheet displays the resources.
 
 29. Acquirer reviews the resources.
 
@@ -709,13 +709,13 @@ The corresponding use case is described in [Risk management](#risk-management)
 
 First Acquirer evaluates the reportX and finds possible risks.
 
-1. Acquirer sets the URL of reportX to PROMCODE Client
+1. Acquirer sets the URL of reportX to PROMCODE Client for Spreadsheet
 
-2. PROMCODE Client submits HTTP GET request to PROMCODE server to retrieve reportX resource and associated projX resource.
+2. PROMCODE Client for Spreadsheet submits HTTP GET request to PROMCODE server to retrieve reportX resource and associated projX resource.
 
-3. PROMCODE Client parses the reportX resource and list associated resources, such as ScopeItem, WorkItem, Artifact, Measurement and Measure.
+3. PROMCODE Client for Spreadsheet parses the reportX resource and list associated resources, such as ScopeItem, WorkItem, Artifact, Measurement and Measure.
 
-4. PROMCODE Client displays the resources on the sheet.
+4. PROMCODE Client for Spreadsheet displays the resources on the sheet.
 
 5. Acquirer then reviews the resources and finds possible risks. 
 
@@ -1039,25 +1039,25 @@ This scenario illustrates how OSLC PROMCODE 1.0 may be used in the process of Pl
 
 First, Acquirer gets the plan planX and ScopeItem, WorkItem and Artifact resources that are associated with planX.
 
-1.  Acquirer inputs the planX URL to PROMCODE Client.
+1.  Acquirer inputs the planX URL to PROMCODE Client for Spreadsheet.
 
-2.  PROMCODE Client submits HTTP GET request to the PROMCODE server and retrieves the planX resource and associated projX resource.
+2.  PROMCODE Client for Spreadsheet submits HTTP GET request to the PROMCODE server and retrieves the planX resource and associated projX resource.
 
-3.  PROMCODE Client parses the planX resource and lists associated resources, such as ScopeItem, WorkItem and Artifact resources.
+3.  PROMCODE Client for Spreadsheet parses the planX resource and lists associated resources, such as ScopeItem, WorkItem and Artifact resources.
 
-4.  PROMCODE Client then submits HTTP GET request to the PROMCODE server and retrieve the ScopeItem, WorkItem, Artifact and Measurement resources. 
+4.  PROMCODE Client for Spreadsheet then submits HTTP GET request to the PROMCODE server and retrieve the ScopeItem, WorkItem, Artifact and Measurement resources. 
 
-5.  PROMCODE Client parses the resources and converts them to human readable format to display the resources.
+5.  PROMCODE Client for Spreadsheet parses the resources and converts them to human readable format to display the resources.
 
 Next, Acquirer updates the ScopeItem, WorkItem, Artifact and Measure resources for the changes of plan.
 
-6.  Acquirer updates the resources on PROMCODE Client
+6.  Acquirer updates the resources on PROMCODE Client for Spreadsheet
 
 Next, Acquirer publishes the plan to the PROMCODE server.
 
-7.  Acquirer clicks the button "Update Plan" on the PROMCODE Client.
+7.  Acquirer clicks the button "Update Plan" on the PROMCODE Client for Spreadsheet.
 
-8.  PROMCODE Client submits HTTP PUT request to the PROMCODE server and updates ScopeItem resources in planX.
+8.  PROMCODE Client for Spreadsheet submits HTTP PUT request to the PROMCODE server and updates ScopeItem resources in planX.
 
 ~~~~~{.example title="Listing of ScopeItem resource"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -1071,8 +1071,8 @@ Next, Acquirer publishes the plan to the PROMCODE server.
   promcode:actualSize "25" .
 ~~~~~
 
-9.  PROMCODE Client creates a content of Measure resource in RDF as a sub-resource of the Artifact resource.
-10.  PROMCODE Client submit HTTP PUT request to the PROMCODE server to update Artifact resource.
+9.  PROMCODE Client for Spreadsheet creates a content of Measure resource in RDF as a sub-resource of the Artifact resource.
+10.  PROMCODE Client for Spreadsheet submit HTTP PUT request to the PROMCODE server to update Artifact resource.
 
 ~~~~~{.example title="Request - updating a Measure in the Artifact resource"}
 PUT /pm/artifacts/2010 HTTP/1.1
@@ -1109,9 +1109,9 @@ HTTP/1.1 204 No Content
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type" 
 ~~~~~
 
-11.  PROMCODE Client creates a content of Plan resource for planX-2 in RDF.
+11.  PROMCODE Client for Spreadsheet creates a content of Plan resource for planX-2 in RDF.
 
-12.  PROMCODE Client extracts Plan Container from the projX resource, and submits HTTP POST request that
+12.  PROMCODE Client for Spreadsheet extracts Plan Container from the projX resource, and submits HTTP POST request that
      includes the planX-2 resource to the Plan Container.
 
 ~~~~~{.example title="Request - creating a updated plan resource"}
@@ -1142,7 +1142,7 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Length: 0 
 ~~~~~
 
-14.  PROMCODE Client displays the URL of planX-2 so that Acquirer can get the URL.
+14.  PROMCODE Client for Spreadsheet displays the URL of planX-2 so that Acquirer can get the URL.
 
 Now the Plan resource planX-2 is created and it’s ready to review by Supplier. Acquirer notifies the URL of planX-2 to Supplier.
 
@@ -1150,15 +1150,15 @@ Now the Plan resource planX-2 is created and it’s ready to review by Supplier.
 
 Upon the notification, Supplier starts review of the change of the plan.
 
-16.  Supplier gets the URL of planX-2 from the e-mail, then sets it to the PROMCODE Client.
+16.  Supplier gets the URL of planX-2 from the e-mail, then sets it to the PROMCODE Client for Spreadsheet.
 
-17.  PROMCODE Client submits HTTP GET request to the PROMCODE Server and retrieves the planX-2 resource. 
+17.  PROMCODE Client for Spreadsheet submits HTTP GET request to the PROMCODE Server and retrieves the planX-2 resource. 
 
-18.  PROMCODE Client parses the planX-2 resources and lists associated resources, such as ScopeItem, WorkItem and Artifact resources.
+18.  PROMCODE Client for Spreadsheet parses the planX-2 resources and lists associated resources, such as ScopeItem, WorkItem and Artifact resources.
 
-19.  PROMCODE Client then submits HTTP GET request to the PROMCODE Server and retrieves the ScopeItem, WorkItem and Artifact resources. 
+19.  PROMCODE Client for Spreadsheet then submits HTTP GET request to the PROMCODE Server and retrieves the ScopeItem, WorkItem and Artifact resources. 
 
-20.  PROMCODE Client parses the resources and converts them to human readable format. PROMCODE Client displays the resources.
+20.  PROMCODE Client for Spreadsheet parses the resources and converts them to human readable format. PROMCODE Client for Spreadsheet displays the resources.
 
 21.  Supplier reviews the resources.
 

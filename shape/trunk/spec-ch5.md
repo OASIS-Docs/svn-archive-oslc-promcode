@@ -16,17 +16,17 @@ new corresponding resource as their contents.
 A `Measure` is an inline resource which can exist inside of an
 `Artifact` or a `Measurement` resource. Thus it only accepts GET
 request which returns the contents.  To provide support of updating
-`Measure` resources, PROMCODE provider MAY support PUT or PATCH (or
+`Measure` resources, PROMCODE servers MAY support PUT or PATCH (or
 both) on `Artifact` or `Measurement` resources.
 
 Top-level resources are represented as references for the range of
-properties. PROMCODE provider MAY support POST request on
+properties. PROMCODE servers MAY support POST request on
 corresponding containers to create, PUT/PATCH request on their URL to
-update, DELETE on their URL to remove them. PROMCODE provider MUST
+update, DELETE on their URL to remove them. PROMCODE servers MUST
 provide GET request support to provide the contents.
 
-PROMCODE providers support following HTTP requests for PROMCODE
-resources. PROMCODE provider MUST support GET requests and MAY support
+PROMCODE servers support following HTTP requests for PROMCODE
+resources. PROMCODE servers MUST support GET requests and MAY support
 PUT, POST, PATCH and DELETE requests.
 
 <table class='simple' width='70%'>

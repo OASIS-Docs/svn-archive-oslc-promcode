@@ -170,7 +170,7 @@ aside.example div.example div.example-title {
   
     <h2 property="bibo:subtitle" id="subtitle">OASIS Working Draft</h2>
   
-  <h2 id="x25-november-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-11-25T03:11:46.000Z"><time class="dt-published" datetime="2015-11-25">25 November 2015</time></h2>
+  <h2 id="x25-november-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-11-25T08:09:05.000Z"><time class="dt-published" datetime="2015-11-25">25 November 2015</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -229,7 +229,6 @@ Abstract here
          https://www.oasis-open.org/standards.</em>
        </p>
        
-
        <p>
          This document was published by the <a href="https://www.oasis-open.org/apps/org/workgroup/oslc-promcode/">OASIS OSLC PROMCODE TC</a> as a Working Draft.
          
@@ -260,6 +259,7 @@ Abstract here
 
 
 </div>
+
 
 
 <hr>
@@ -342,6 +342,7 @@ for above guidance.</p>
   
 
 <hr><section id="toc"><h2 id="h2_toc" role="heading" aria-level="1" class="introductory">Table of Contents</h2><ul id="respecContents" role="directory" class="toc"><li class="tocline"><a class="tocxref" href="#introduction"><span class="secno">1. </span>Introduction</a><ul class="toc"><li class="tocline"><a class="tocxref" href="#background-and-motivation"><span class="secno">1.1 </span>Background and Motivation</a></li><li class="tocline"><a class="tocxref" href="#problem-and-solution-framework"><span class="secno">1.2 </span>Problem and Solution Framework</a></li><li class="tocline"><a class="tocxref" href="#terminology"><span class="secno">1.3 </span>Terminology</a></li></ul></li><li class="tocline"><a class="tocxref" href="#promcode-architecture"><span class="secno">2. </span>PROMCODE Architecture</a></li><li class="tocline"><a class="tocxref" href="#promcode-domain-model-specification"><span class="secno">3. </span>PROMCODE Domain Model Specification</a><ul class="toc"><li class="tocline"><a class="tocxref" href="#domain-model"><span class="secno">3.1 </span>Domain Model</a><ul class="toc"></ul></li><li class="tocline"><a class="tocxref" href="#samples-of-project-models"><span class="secno">3.2 </span>Samples of Project Models</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a class="tocxref" href="#promcode-service-specification"><span class="secno">4. </span>PROMCODE Service Specification</a><ul class="toc"><li class="tocline"><a class="tocxref" href="#compliance"><span class="secno">4.1 </span>Compliance</a></li><li class="tocline"><a class="tocxref" href="#specification-versioning"><span class="secno">4.2 </span>Specification Versioning</a></li><li class="tocline"><a class="tocxref" href="#namespaces"><span class="secno">4.3 </span>Namespaces</a></li><li class="tocline"><a class="tocxref" href="#service-discovery"><span class="secno">4.4 </span>Service Discovery</a></li><li class="tocline"><a class="tocxref" href="#promcode-ldp-containers"><span class="secno">4.5 </span>PROMCODE LDP Containers</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a class="tocxref" href="#promcode-resource-definitions"><span class="secno">5. </span>PROMCODE Resource Definitions</a><ul class="toc"><li class="tocline"><a class="tocxref" href="#http-requests-on-promcode-resources"><span class="secno">5.1 </span>HTTP Requests on PROMCODE Resources</a></li><li class="tocline"><a class="tocxref" href="#resource-shape"><span class="secno">5.2 </span>Resource Shape</a><ul class="toc"></ul></li><li class="tocline"><a class="tocxref" href="#vocabulary"><span class="secno">5.3 </span>Vocabulary</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a class="tocxref" href="#use-cases-and-scenarios"><span class="secno">6. </span>Use Cases and Scenarios</a><ul class="toc"><li class="tocline"><a class="tocxref" href="#use-cases"><span class="secno">6.1 </span>Use Cases</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a class="tocxref" href="#systems-and-data-flow-for-scenarios"><span class="secno">7. </span>Systems and Data Flow for Scenarios</a><ul class="toc"><li class="tocline"><a class="tocxref" href="#roles-and-tools"><span class="secno">7.1 </span>Roles and Tools</a></li><li class="tocline"><a class="tocxref" href="#assumption-pre-condition"><span class="secno">7.2 </span>Assumption (Pre-condition)</a></li><li class="tocline"><a class="tocxref" href="#scenarios"><span class="secno">7.3 </span>Scenarios</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a class="tocxref" href="#references"><span class="secno">A. </span>References</a><ul class="toc"><li class="tocline"><a class="tocxref" href="#informative-references"><span class="secno">A.1 </span>Informative references</a></li></ul></li></ul></section>
+
 <section rel="bibo:Chapter" resource="#introduction" typeof="bibo:Chapter" id="introduction" class="level1 informative">
 <!--OddPage--><h2 id="h2_introduction" role="heading" aria-level="1"><span class="secno">1. </span>Introduction</h2><p><em>This section is non-normative.</em></p>
 <section rel="bibo:Chapter" resource="#background-and-motivation" typeof="bibo:Chapter" id="background-and-motivation" class="level2">
@@ -357,6 +358,8 @@ for above guidance.</p>
 Collaborative Software Development
 </span></figcaption>
 </figure>
+
+
 </section>
 <section rel="bibo:Chapter" resource="#terminology" typeof="bibo:Chapter" id="terminology" class="level2">
 <h3 id="h3_terminology" role="heading" aria-level="2"><span class="secno">1.3 </span>Terminology</h3>
@@ -371,6 +374,7 @@ Collaborative Software Development
 Solution Framework
 </span></figcaption>
 </figure>
+
 </section>
 <section rel="bibo:Chapter" resource="#promcode-domain-model-specification" typeof="bibo:Chapter" id="promcode-domain-model-specification" class="level1">
 <!--OddPage--><h2 id="h2_promcode-domain-model-specification" role="heading" aria-level="1"><span class="secno">3. </span>PROMCODE Domain Model Specification</h2>
@@ -385,6 +389,7 @@ PROMCODE Domain Model
 PROMCODE Domain Model
 </span></figcaption>
 </figure>
+
 <p>In this figure, if no multiplicity is shown on an association end, it implies a multiplicity of zero to unlimited (0 .. *). The multiplicity of an attribute is also omitted for simplification. While its default is a multiplicity of zero to one (0 .. 1), there are exceptional cases where the multiplicity is exactly 1 in which it will be explicitly described as such in the following part of this section. Each of the following subsections describes each class in the domain model.</p>
 <section rel="bibo:Chapter" resource="#scopeitem" typeof="bibo:Chapter" id="scopeitem" class="level3">
 <h4 id="h4_scopeitem" role="heading" aria-level="3"><span class="secno">3.1.1 </span>ScopeItem</h4>
@@ -776,198 +781,133 @@ PROMCODE Domain Model
 <caption>
 Table 1 Example of Progress Management Table
 </caption>
-<tbody><tr>
-<th rowspan="2">
+<tbody><tr><th rowspan="2">
 Function
-</th>
-<th rowspan="2" colspan="2">
+</th><th rowspan="2" colspan="2">
 Sub Function
-</th>
-<th colspan="2">
+</th><th colspan="2">
 Analysis
-</th>
-<th colspan="2">
+</th><th colspan="2">
 Design
-</th>
-<th colspan="2">
+</th><th colspan="2">
 Coding
-</th>
-</tr>
-<tr>
-<th>
+</th></tr>
+<tr><th>
 Start
-</th>
-<th>
+</th><th>
 End
-</th>
-<th>
+</th><th>
 Start
-</th>
-<th>
+</th><th>
 End
-</th>
-<th>
+</th><th>
 Start
-</th>
-<th>
+</th><th>
 End
-</th>
-</tr>
-<tr>
-<td rowspan="4">
+</th></tr>
+<tr><td rowspan="4">
 A
-</td>
-<td rowspan="2">
+</td><td rowspan="2">
 A1
-</td>
-<td>
+</td><td>
 Planned
-</td>
-<td>
+</td><td>
 6/4
-</td>
-<td>
+</td><td>
 6/11
-</td>
-<td>
+</td><td>
 6/12
-</td>
-<td>
+</td><td>
 6/19
-</td>
-<td>
+</td><td>
 6/20
-</td>
-<td>
+</td><td>
 6/27
-</td>
-</tr>
-<tr>
-<td>
+</td></tr>
+<tr><td>
 Actual
-</td>
-<td>
+</td><td>
 6/4
-</td>
-<td>
+</td><td>
 6/10
-</td>
-<td>
+</td><td>
 6/11
-</td>
-<td>
+</td><td>
 6/19
-</td>
-<td>
+</td><td>
 6/20
-</td>
-<td>
+</td><td>
 6/26
-</td>
-</tr>
-<tr>
-<td rowspan="2">
+</td></tr>
+<tr><td rowspan="2">
 A2
-</td>
-<td>
+</td><td>
 Planned
-</td>
-<td>
+</td><td>
 6/4
-</td>
-<td>
+</td><td>
 6/11
-</td>
-<td>
+</td><td>
 6/12
-</td>
-<td>
+</td><td>
 6/19
-</td>
-<td>
+</td><td>
 6/20
-</td>
-<td>
+</td><td>
 6/25
-</td>
-</tr>
-<tr>
-<td>
+</td></tr>
+<tr><td>
 Actual
-</td>
-<td>
+</td><td>
 6/4
-</td>
-<td>
+</td><td>
 6/12
-</td>
-<td>
+</td><td>
 6/13
-</td>
-<td>
+</td><td>
 6/20
-</td>
-<td>
+</td><td>
 6/21
-</td>
-<td>
+</td><td>
 6/26
-</td>
-</tr>
-<tr>
-<td rowspan="2">
+</td></tr>
+<tr><td rowspan="2">
 B
-</td>
-<td rowspan="2">
+</td><td rowspan="2">
 B1
-</td>
-<td>
+</td><td>
 Planned
-</td>
-<td>
+</td><td>
 6/4
-</td>
-<td>
+</td><td>
 6/11
-</td>
-<td>
+</td><td>
 6/12
-</td>
-<td>
+</td><td>
 6/19
-</td>
-<td>
+</td><td>
 6/20
-</td>
-<td>
+</td><td>
 6/27
-</td>
-</tr>
-<tr>
-<td>
+</td></tr>
+<tr><td>
 Actual
-</td>
-<td>
+</td><td>
 6/4
-</td>
-<td>
+</td><td>
 6/12
-</td>
-<td>
+</td><td>
 6/13
-</td>
-<td>
+</td><td>
 6/20
-</td>
-<td>
+</td><td>
 6/21
-</td>
-<td>
+</td><td>
 6/28
-</td>
-</tr>
+</td></tr>
 </tbody></table>
 </center>
+
 <p><a class="fig-ref" href="#fig-example-project-model">Fig. <span class="figno">4</span> <span class="fig-title">
 Example of Project Model for Progress Management
 </span></a> illustrates the corresponding project model. Function and Sub Function are subclasses of ScopeItem, and the Analysis, Design, and Coding activities are subclasses of WorkItem. A Function is decomposed into a collection of SubFunctions which have three kinds of required WorkItems for implementation. This structure indicates that all project management data in Table 1 can be represented as instances of the PROMCODE Domain Model classes of ScopeItem and WorkItem.</p>
@@ -977,6 +917,9 @@ Example of Project Model for Progress Management
 Example of Project Model for Progress Management
 </span></figcaption>
 </figure>
+
+
+
 </section>
 <section rel="bibo:Chapter" resource="#applying-quality-management" typeof="bibo:Chapter" id="applying-quality-management" class="level3">
 <h4 id="h4_applying-quality-management" role="heading" aria-level="3"><span class="secno">3.2.2 </span>Applying Quality Management</h4>
@@ -986,143 +929,98 @@ Example of Project Model for Progress Management
 <caption>
 Table 2 Example of Quality Management Table
 </caption>
-<tbody><tr>
-<th rowspan="2">
+<tbody><tr><th rowspan="2">
 Requirement
-</th>
-<th rowspan="2">
+</th><th rowspan="2">
 Module
-</th>
-<th colspan="2">
+</th><th colspan="2">
 Line of Code
-</th>
-<th colspan="2">
+</th><th colspan="2">
 #Test Case
-</th>
-<th colspan="2">
+</th><th colspan="2">
 #Defect
-</th>
-</tr>
-<tr>
-<th>
+</th></tr>
+<tr><th>
 Planned
-</th>
-<th>
+</th><th>
 Actual
-</th>
-<th>
+</th><th>
 Planned
-</th>
-<th>
+</th><th>
 Actual
-</th>
-<th>
+</th><th>
 Planned
-</th>
-<th>
+</th><th>
 Actual
-</th>
-</tr>
-<tr>
-<td rowspan="2">
+</th></tr>
+<tr><td rowspan="2">
 R1
-</td>
-<td>
+</td><td>
 M1-1
-</td>
-<td>
+</td><td>
 2,000
-</td>
-<td>
+</td><td>
 2,130
-</td>
-<td>
+</td><td>
 60
-</td>
-<td>
+</td><td>
 62
-</td>
-<td>
+</td><td>
 5
-</td>
-<td>
+</td><td>
 5
-</td>
-</tr>
-<tr>
-<td>
+</td></tr>
+<tr><td>
 M1-2
-</td>
-<td>
+</td><td>
 1,500
-</td>
-<td>
+</td><td>
 1,450
-</td>
-<td>
+</td><td>
 45
-</td>
-<td>
+</td><td>
 43
-</td>
-<td>
+</td><td>
 3
-</td>
-<td>
+</td><td>
 2
-</td>
-</tr>
-<tr>
-<td rowspan="2">
+</td></tr>
+<tr><td rowspan="2">
 R2
-</td>
-<td>
+</td><td>
 M2-1
-</td>
-<td>
+</td><td>
 2,000
-</td>
-<td>
+</td><td>
 1,980
-</td>
-<td>
+</td><td>
 60
-</td>
-<td>
+</td><td>
 65
-</td>
-<td>
+</td><td>
 5
-</td>
-<td>
+</td><td>
 4
-</td>
-</tr>
-<tr>
-<td>
+</td></tr>
+<tr><td>
 M2-2
-</td>
-<td>
+</td><td>
 1,000
-</td>
-<td>
+</td><td>
 950
-</td>
-<td>
+</td><td>
 30
-</td>
-<td>
+</td><td>
 35
-</td>
-<td>
+</td><td>
 2
-</td>
-<td>
+</td><td>
 2
-</td>
-</tr>
+</td></tr>
 </tbody></table>
 </center>
+
+
 <p><a class="fig-ref" href="#fig-example-project-model-quality">Fig. <span class="figno">5</span> <span class="fig-title">
 Example of Project Model for Quality Management
 </span></a> illustrates the corresponding project model. Requirement is a subclass of ScopeItem and Module is a subclass of Artifact. A Requirement is used to group Modules that implement it. The structure indicates that all project management data in Table 2 can be represented as instances of PROMCODE Domain Model classes of ScopeItem, Artifact, and Measure.</p>
@@ -1132,21 +1030,22 @@ Example of Project Model for Quality Management
 Example of Project Model for Quality Management
 </span></figcaption>
 </figure>
+
 </section>
 </section>
 </section>
 <section rel="bibo:Chapter" resource="#promcode-service-specification" typeof="bibo:Chapter" id="promcode-service-specification" class="level1">
 <!--OddPage--><h2 id="h2_promcode-service-specification" role="heading" aria-level="1"><span class="secno">4. </span>PROMCODE Service Specification</h2>
 <p>PROMCODE services are a set of services to exchange project management data defined by the PROMCODE resource definitions described in section 5.</p>
-<p>This section defines service interfaces which PROMCODE service providers <strong><em title="MUST" class="rfc2119">MUST</em></strong>, <strong><em title="SHOULD" class="rfc2119">SHOULD</em></strong>, or <strong><em title="MAY" class="rfc2119">MAY</em></strong> support.</p>
+<p>This section defines service interfaces which PROMCODE servers <strong><em title="MUST" class="rfc2119">MUST</em></strong>, <strong><em title="SHOULD" class="rfc2119">SHOULD</em></strong>, or <strong><em title="MAY" class="rfc2119">MAY</em></strong> support.</p>
 <section rel="bibo:Chapter" resource="#compliance" typeof="bibo:Chapter" id="compliance" class="level2">
 <h3 id="h3_compliance" role="heading" aria-level="2"><span class="secno">4.1 </span>Compliance</h3>
-<p>This specification is based on OSLC Core 3.0 [<cite><a href="#bib-OSLCCore3" class="bibref">OSLCCore3</a></cite>]. PROMCODE consumers and service providers <em title="MUST" class="rfc2119">MUST</em> be compliant with both the [<cite><a href="#bib-OSLCCore3" class="bibref">OSLCCore3</a></cite>] specification and this PROMCODE specification, and <em title="SHOULD" class="rfc2119">SHOULD</em> follow all the guidelines and recommendations in both these specifications.</p>
+<p>This specification is based on OSLC Core 3.0 [<cite><a href="#bib-OSLCCore3" class="bibref">OSLCCore3</a></cite>]. PROMCODE servers and clients <em title="MUST" class="rfc2119">MUST</em> be compliant with both the [<cite><a href="#bib-OSLCCore3" class="bibref">OSLCCore3</a></cite>] specification and this PROMCODE specification, and <em title="SHOULD" class="rfc2119">SHOULD</em> follow all the guidelines and recommendations in both these specifications.</p>
 <p>The following sections describe further restriction or guidance for some requirements in [<cite><a href="#bib-OSLCCore3" class="bibref">OSLCCore3</a></cite>].</p>
 </section>
 <section rel="bibo:Chapter" resource="#specification-versioning" typeof="bibo:Chapter" id="specification-versioning" class="level2">
 <h3 id="h3_specification-versioning" role="heading" aria-level="2"><span class="secno">4.2 </span>Specification Versioning</h3>
-<p>PROMCODE service providers that support the resource formats and services in this specification <em title="MUST" class="rfc2119">MUST</em> use HTTP response header of OSLC-PROMCODE-Version with a value of 1.0. Consumers <em title="MAY" class="rfc2119">MAY</em> request formats and services defined in this document by providing a HTTP request header of OSLC-PROMCODE-Version with value of 1.0.</p>
+<p>PROMCODE servers that support the resource formats and services in this specification <em title="MUST" class="rfc2119">MUST</em> use HTTP response header of OSLC-PROMCODE-Version with a value of 1.0. Clients <em title="MAY" class="rfc2119">MAY</em> request formats and services defined in this document by providing a HTTP request header of OSLC-PROMCODE-Version with value of 1.0.</p>
 </section>
 <section rel="bibo:Chapter" resource="#namespaces" typeof="bibo:Chapter" id="namespaces" class="level2">
 <h3 id="h3_namespaces" role="heading" aria-level="2"><span class="secno">4.3 </span>Namespaces</h3>
@@ -1154,22 +1053,23 @@ Example of Project Model for Quality Management
 </section>
 <section rel="bibo:Chapter" resource="#service-discovery" typeof="bibo:Chapter" id="service-discovery" class="level2">
 <h3 id="h3_service-discovery" role="heading" aria-level="2"><span class="secno">4.4 </span>Service Discovery</h3>
-<p>There are two approaches described in OSLC Discovery 3.0 specification. PROMCODE service providers <strong><em title="SHOULD" class="rfc2119">SHOULD</em></strong> support Dynamic Incremental discovery which is utilizing [<cite><a href="#bib-LDP" class="bibref">LDP</a></cite>], and <strong><em title="MAY" class="rfc2119">MAY</em></strong> support Static Up-Front discovery approach which is compatible with [<cite><a href="#bib-OSLCCore2" class="bibref">OSLCCore2</a></cite>].</p>
+<p>There are two approaches described in OSLC Discovery 3.0 specification. PROMCODE servers <strong><em title="SHOULD" class="rfc2119">SHOULD</em></strong> support Dynamic Incremental discovery which is utilizing [<cite><a href="#bib-LDP" class="bibref">LDP</a></cite>], and <strong><em title="MAY" class="rfc2119">MAY</em></strong> support Static Up-Front discovery approach which is compatible with [<cite><a href="#bib-OSLCCore2" class="bibref">OSLCCore2</a></cite>].</p>
 </section>
 <section rel="bibo:Chapter" resource="#promcode-ldp-containers" typeof="bibo:Chapter" id="promcode-ldp-containers" class="level2">
 <h3 id="h3_promcode-ldp-containers" role="heading" aria-level="2"><span class="secno">4.5 </span>PROMCODE LDP Containers</h3>
-<p>PROMCODE service providers <strong><em title="MUST" class="rfc2119">MUST</em></strong> provide set of LDP containers. The diagram below illustrates the PROMCODE LDP containers and relationships with PROMCODE resources.</p>
+<p>PROMCODE servers <strong><em title="MUST" class="rfc2119">MUST</em></strong> provide set of LDP containers. The diagram below illustrates the PROMCODE LDP containers and relationships with PROMCODE resources.</p>
 <figure id="fig-containers">
 <img src="img/containers.png" width="80%">
 <figcaption>Fig. <span class="figno">6</span> <span class="fig-title">
 <code>PROMCODE LDP Containers</code>
 </span></figcaption>
 </figure>
+
 <p>Black boxes are PROMCODE resources, orange boxes are PROMCODE LDP containers, and lightblue box is an inline resource.</p>
 <p>All PROMCODE LDP containers <strong><em title="MUST" class="rfc2119">MUST</em></strong> be a <a href="http://www.w3.org/TR/ldp/#ldpbc">LDP Basic Container</a>.</p>
 <section rel="bibo:Chapter" resource="#project-container-resource" typeof="bibo:Chapter" id="project-container-resource" class="level3">
 <h4 id="h4_project-container-resource" role="heading" aria-level="3"><span class="secno">4.5.1 </span>Project Container Resource</h4>
-<p>PROMCODE service providers <strong><em title="MUST" class="rfc2119">MUST</em></strong> provide a <a href="#projectcontainer">Project Container Resource</a> that can be retrieved at a implementation dependent URI.</p>
+<p>PROMCODE servers <strong><em title="MUST" class="rfc2119">MUST</em></strong> provide a <a href="#projectcontainer">Project Container Resource</a> that can be retrieved at a implementation dependent URI.</p>
 <p>The Project Container resource <strong><em title="MUST" class="rfc2119">MUST</em></strong> be a <a href="http://www.w3.org/TR/ldp/#ldpbc">LDP Basic Container</a> for <a href="#project-1">Project</a> resource.</p>
 </section>
 <section rel="bibo:Chapter" resource="#resource-operations" typeof="bibo:Chapter" id="resource-operations" class="level3">
@@ -1177,18 +1077,18 @@ Example of Project Model for Quality Management
 <p>This section describes some notable behaviors for the resource operations.</p>
 <section rel="bibo:Chapter" resource="#create-resources" typeof="bibo:Chapter" id="create-resources" class="level4">
 <h5 id="h5_create-resources" role="heading" aria-level="4"><span class="secno">4.5.2.1 </span>Create Resources</h5>
-<p>PROMCODE consumers can create a PROMCODE resource through a corresponding PROMCODE LDP container. For example, <a href="#plan-1">Plan</a> resource can be created by sending an HTTP POST request to a PlanContainer resource. The detailed behaviors are described in [<cite><a href="#bib-LDP" class="bibref">LDP</a></cite>].</p>
+<p>PROMCODE clients can create a PROMCODE resource through a corresponding PROMCODE LDP container. For example, <a href="#plan-1">Plan</a> resource can be created by sending an HTTP POST request to a PlanContainer resource. The detailed behaviors are described in [<cite><a href="#bib-LDP" class="bibref">LDP</a></cite>].</p>
 <p>To create Measure resources, create an Artifact or Measurement in RDF which has Measures, then submit HTTP POST request to ManagedItemContainer or MeasurementContainer.</p>
 <p>PlanContainer, ReportContainer, ManagedItemContainer, RiskCollectionContainer, and IssueCollectionContainer resources are created implicitly when a Project resource is created. A MeasurementContainer resource is created implicitly when an Artifact resource is created.</p>
 </section>
 <section rel="bibo:Chapter" resource="#update-resources" typeof="bibo:Chapter" id="update-resources" class="level4">
 <h5 id="h5_update-resources" role="heading" aria-level="4"><span class="secno">4.5.2.2 </span>Update Resources</h5>
-<p>PROMCODE service provider may support HTTP PUT or HTTP PATCH method to update resources. The detailed behaviors are described in [<cite><a href="#bib-LDP" class="bibref">LDP</a></cite>].</p>
+<p>PROMCODE servers may support HTTP PUT or HTTP PATCH method to update resources. The detailed behaviors are described in [<cite><a href="#bib-LDP" class="bibref">LDP</a></cite>].</p>
 <p>Because Measure is an inline resource, to update a Measure resource in a Artifact resource, update the Artifact resource by using HTTP PUT or PATCH method. To update a Measure resource in a Measurement resource, update the Measurement resource by using HTTP PUT or PATCH method.</p>
 </section>
 <section rel="bibo:Chapter" resource="#delete-resources" typeof="bibo:Chapter" id="delete-resources" class="level4">
 <h5 id="h5_delete-resources" role="heading" aria-level="4"><span class="secno">4.5.2.3 </span>Delete Resources</h5>
-<p>PROMCODE service provider may support HTTP DELETE method to delete resources. The detailed behaviors are described in [<cite><a href="#bib-LDP" class="bibref">LDP</a></cite>].</p>
+<p>PROMCODE servers may support HTTP DELETE method to delete resources. The detailed behaviors are described in [<cite><a href="#bib-LDP" class="bibref">LDP</a></cite>].</p>
 <p>Because Measure is an inline resource, deleting an Artifact resource or a Measurement resource results in deleting Measure resources implicitly.</p>
 <p>PlanContainer, ReportContainer, ManagedItemContainer, RiskCollectionContainer, and IssueCollectionContainer resources are deleted implicitly when the Project resource which has the resources is deleted. A MeasurementContainer resource is deleted implicitly when the Artifact resource which has the MeasurementContainer resource is deleted.</p>
 </section>
@@ -1208,162 +1108,155 @@ Example of Project Model for Quality Management
 <h3 id="h3_http-requests-on-promcode-resources" role="heading" aria-level="2"><span class="secno">5.1 </span>HTTP Requests on PROMCODE Resources</h3>
 <p>PROMCODE resources are categorized as three kinds: containers, inline resources and top-level resources.</p>
 <p>Containers are LDP container resources. Containers <em title="MUST" class="rfc2119">MUST</em> accept GET requests which returns the resource with their contents URI as <code>ldp:contains</code> range. Containers <em title="MAY" class="rfc2119">MAY</em> accept POST requests to generate new corresponding resource as their contents.</p>
-<p>A <code>Measure</code> is an inline resource which can exist inside of an <code>Artifact</code> or a <code>Measurement</code> resource. Thus it only accepts GET request which returns the contents. To provide support of updating <code>Measure</code> resources, PROMCODE provider <em title="MAY" class="rfc2119">MAY</em> support PUT or PATCH (or both) on <code>Artifact</code> or <code>Measurement</code> resources.</p>
-<p>Top-level resources are represented as references for the range of properties. PROMCODE provider <em title="MAY" class="rfc2119">MAY</em> support POST request on corresponding containers to create, PUT/PATCH request on their URL to update, DELETE on their URL to remove them. PROMCODE provider <em title="MUST" class="rfc2119">MUST</em> provide GET request support to provide the contents.</p>
-<p>PROMCODE providers support following HTTP requests for PROMCODE resources. PROMCODE provider <em title="MUST" class="rfc2119">MUST</em> support GET requests and <em title="MAY" class="rfc2119">MAY</em> support PUT, POST, PATCH and DELETE requests.</p>
+<p>A <code>Measure</code> is an inline resource which can exist inside of an <code>Artifact</code> or a <code>Measurement</code> resource. Thus it only accepts GET request which returns the contents. To provide support of updating <code>Measure</code> resources, PROMCODE servers <em title="MAY" class="rfc2119">MAY</em> support PUT or PATCH (or both) on <code>Artifact</code> or <code>Measurement</code> resources.</p>
+<p>Top-level resources are represented as references for the range of properties. PROMCODE servers <em title="MAY" class="rfc2119">MAY</em> support POST request on corresponding containers to create, PUT/PATCH request on their URL to update, DELETE on their URL to remove them. PROMCODE servers <em title="MUST" class="rfc2119">MUST</em> provide GET request support to provide the contents.</p>
+<p>PROMCODE servers support following HTTP requests for PROMCODE resources. PROMCODE servers <em title="MUST" class="rfc2119">MUST</em> support GET requests and <em title="MAY" class="rfc2119">MAY</em> support PUT, POST, PATCH and DELETE requests.</p>
 <table class="simple" width="70%">
-<caption>
+ <caption>
 Table 4: HTTP requests for PROMCODE resources
 </caption>
-<tbody><tr>
-<th>
+ <tbody><tr>
+  <th>
 Category
 </th>
-<th>
+  <th>
 Resource type of Http request URI
 </th>
-<th>
+  <th>
 Request type
 </th>
-<th>
+  <th>
 Operation
 </th>
-</tr>
-<tr>
-<td rowspan="4">
+ </tr>
+ <tr>
+  <td rowspan="4">
 Container
 </td>
-<td rowspan="4">
+  <td rowspan="4">
 <code>ProjectContainer</code>, <code>PlanContainer</code>, <code>ReportContainer</code>, <code>RiskCollectionContainer</code>, <code>IssueCollectionContainer</code>, <code>MeasurementContainer</code>
 </td>
-<td>
+  <td>
 GET(<em title="MUST" class="rfc2119">MUST</em>)
 </td>
-<td>
+  <td>
 Returns container resource including its ldp:contains contents' URI.
 </td>
-</tr>
-<tr>
-<td>
+ </tr>
+ <tr>
+  <td>
 POST
 </td>
-<td>
+  <td>
 Generates resources. However, generating container resources are not supported.
 </td>
-</tr>
-<tr>
-<td>
+ </tr>
+ <tr>
+  <td>
 PUT/PATCH
 </td>
-<td>
+  <td>
 Not supported.
 </td>
-</tr>
-<tr>
-<td>
+ </tr>
+ <tr>
+  <td>
 DELETE
 </td>
-<td>
+  <td>
 Not supported.
 </td>
-</tr>
-<tr>
-<td>
-</td>
-<td>
-</td>
-<td>
-</td>
-<td>
-</td>
-</tr>
-<tr>
-<td rowspan="4">
+ </tr>
+ <tr>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td></td>
+ </tr>
+ <tr>
+  <td rowspan="4">
 Inline Resource
 </td>
-<td rowspan="4">
+  <td rowspan="4">
 <code>Measure</code>
 </td>
-<td>
+  <td>
 GET(<em title="MUST" class="rfc2119">MUST</em>)
 </td>
-<td>
+  <td>
 GET request on <code>Measure</code> resources returns <code>Measure</code> resources as inline resources of an <code>Artifact</code> or a <code>Measurement</code>.
 </td>
-</tr>
-<tr>
-<td>
+ </tr>
+ <tr>
+  <td>
 POST
 </td>
-<td>
+  <td>
 Not supported.
 </td>
-</tr>
-<tr>
-<td>
+ </tr>
+ <tr>
+  <td>
 PUT/PATCH
 </td>
-<td>
+  <td>
 Not supported. PUT/PATCH request on <code>Artifact</code> or <code>Measurement</code> resource updates these resources including <code>Measure</code> inline resource.
 </td>
-</tr>
-<tr>
-<td>
+ </tr>
+ <tr>
+  <td>
 DELETE
 </td>
-<td>
+  <td>
 Not supported. DELETE request on <code>Artifact</code> or <code>Measurement</code> resource deletes these resources including <code>Measure</code> inline resource.
 </td>
-</tr>
-<tr>
-<td>
-</td>
-<td>
-</td>
-<td>
-</td>
-<td>
-</td>
-</tr>
-<tr>
-<td rowspan="4">
+ </tr>
+ <tr>
+  <td></td>
+  <td></td>
+  <td></td>
+  <td></td>
+ </tr>
+ <tr>
+  <td rowspan="4">
 Top-level Resource
 </td>
-<td rowspan="4">
+  <td rowspan="4">
 <code>Project</code>, <code>Artifact</code>, <code>ScopeItem</code>, <code>WorkItem</code>, <code>RiskCollection</code>, <code>IssueCollection</code>, <code>Risk</code>, <code>Issue</code>, <code>Measurement</code>, <code>Plan</code>, <code>Report</code>
 </td>
-<td>
+  <td>
 GET(<em title="MUST" class="rfc2119">MUST</em>)
 </td>
-<td>
+  <td>
 Returns the resource.
 </td>
-</tr>
-<tr>
-<td>
+ </tr>
+ <tr>
+  <td>
 POST
 </td>
-<td>
+  <td>
 Not Supported.
 </td>
-</tr>
-<tr>
-<td>
+ </tr>
+ <tr>
+  <td>
 PUT/PATCH
 </td>
-<td>
+  <td>
 Updates the resource with request body.
 </td>
-</tr>
-<tr>
-<td>
+ </tr>
+ <tr>
+  <td>
 DELETE
 </td>
-<td>
+  <td>
 Deletes the resource.
 </td>
-</tr>
+ </tr>
 </tbody></table>
+
 </section>
 <section rel="bibo:Chapter" resource="#resource-shape" typeof="bibo:Chapter" id="resource-shape" class="level2">
 <h3 id="h3_resource-shape" role="heading" aria-level="2"><span class="secno">5.2 </span>Resource Shape</h3>
@@ -3180,6 +3073,7 @@ It is either the actual value of a Measurement or criteria value of an Artifact.
 Scope of Use Cases
 </span></figcaption>
 </figure>
+
 <p>The PROMCODE specification is applicable for project planning, execution and control process.</p>
 <p>In this section, there are 8 scenarios such as project planning, starting, status reporting, schedule problem, quality problems, plan change, issue management and risk management. Each scenario explains how to apply PROMCODE format data to exchange between an acquirer and a supplier.</p>
 <p>We use the following terms to describe use case scenarios.</p>
@@ -3187,20 +3081,19 @@ Scope of Use Cases
 <li>Acquirer: A person in an acquirer organization.</li>
 <li>Supplier: A person in a supplier organization.</li>
 <li>PROMCODE server: The server which can generate PROMCODE resources, preserve them and publish the resource URLs.</li>
-<li>Project management tool: The PROMCODE client tool which can exchange project information through PROMCODE server.</li>
+<li>Management tool: The tool which can exchange project information through PROMCODE server.</li>
 </ul>
 </section>
 <section rel="bibo:Chapter" resource="#project-planning" typeof="bibo:Chapter" id="project-planning" class="level3">
 <h4 id="h4_project-planning" role="heading" aria-level="3"><span class="secno">6.1.2 </span>Project Planning</h4>
 <p><strong>Precnditions</strong></p>
-<p>Project initiation is already completed. Project plan and target goal are agreed by the all stakeholders. The plan includes project duration, scopes, supporting work items, artifacts and target quality of the artifacts. An acquirer and a supplier also agree on metric and unit size of scopes.</p>
+<p>Project initiation is already completed. Project plan and target goal is defined and agreed by the all stakeholders.</p>
+<p>The plan includes project scopes, supporting work items, artifacts and target quality of the artifacts.</p>
 <p><strong>Scenario</strong></p>
 <ol type="1">
 <li><p>An acquirer create initial plan.</p></li>
-<li><p>According to the initial plan, the acquirer generates necessary resources such as 'Project', 'Plan', 'ScopeItem', 'WorkItem', 'Artifact' and 'Measure' resources with planned value in the project management tool 'A'.</p></li>
-<li><p>The project management tool 'A' push these resources to the PROMCODE server.</p></li>
-<li><p>The PROMCODE server accepts PROMCODE resources and publishes URL for each resource.</p></li>
-<li><p>The acquirer get the URL and notifies it to a supplier.</p></li>
+<li><p>According to the initial plan, the acquirer generates necessary resources such as Plan, ScopeItem, WorkItem, Artifact and Measure resources in the management tool 'A'.</p></li>
+<li><p>The management tool 'A' push these resources to the PROMCODE server.</p></li>
 </ol>
 <p>In the project execution phase, there are 4 use cases such as project start, status reporting, status aggregation and project closing.</p>
 </section>
@@ -3212,29 +3105,31 @@ Scope of Use Cases
 <h4 id="h4_project-start" role="heading" aria-level="3"><span class="secno">6.1.4 </span>Project start</h4>
 <p>Project start scenario is considered as preparation for consecutive scenarios. Systems and data flow is described in <a href="#project-start-1">Project start</a></p>
 <p><strong>Preconditions</strong></p>
-<p>An acquire collects project information from suppliers and summarize them in their project management tool 'A'. On the other hand, a supplier uses different type of project management tool 'S' to collect project information from team members. Each tool can convert project information to PROMCODE data format. These tools also submit or retrieve PROMCODE resources from PROMCODE server.</p>
-<p>Just before starting a project, an acquirer and a supplier must agree on project rules. The rules include status variation for issue and risk.</p>
+<p>An acquire collects project information from suppliers and summarize them in their management tool 'A'. On the other hand, a supplier uses different type of management tool 'S' to collect project information from team members. Each tool can convert project information to PROMCODE data format. These tools also submit or retrieve PROMCODE resources from PROMCODE server.</p>
+<p>Just before starting a project, an acquirer and a supplier must agree on project overview, plan and additional rules. The overview includes project duration, unit size of scopes. The plan includes project scopes, supporting work items, artifacts and target quality of the artifacts. The additional rules include status variation for issue and risk.</p>
 <p><strong>Scenario</strong></p>
 <ol type="1">
-<li><p>An acquirer fills actual staring date of project in the project management tool 'A' and submits it to the PROMCODE server.</p></li>
-<li><p>The PROMCODE server updates PROMCODE resources.</p></li>
-<li><p>A supplier set URLs, which is notified by the acquirer, to their project management tool 'S'.</p></li>
-<li><p>The project management tool 'S' retrieves the latest project information from PROMCODE server.</p></li>
+<li><p>An acquirer fills project information in the management tool 'A' and submits it to the PROMCODE server.</p></li>
+<li><p>The service generates PROMCODE data and publishes a URL. The acquirer notifies the URL to the supplier.</p></li>
+<li><p>A supplier set the URL to their management tool 'S'.</p></li>
+<li><p>The management tool 'S' retrieves the project information through PROMCODE server.</p></li>
 </ol>
 </section>
 <section rel="bibo:Chapter" resource="#status-reporting" typeof="bibo:Chapter" id="status-reporting" class="level3">
 <h4 id="h4_status-reporting" role="heading" aria-level="3"><span class="secno">6.1.5 </span>Status reporting</h4>
 <p>Status reporting scenario is periodical process during project execution. Systems and data flow is described in <a href="#status-reporting-1">Status reporting</a>.</p>
 <p><strong>Preconditions</strong></p>
-<p>The acquirer and the supplier agree on reporting data and its deadline. The PROMCODE server intermediates reporting information from the supplier to the acquirer. The supplier and acquirer use their own project management tool.</p>
+<p>The acquirer and the supplier agree on reporting data and its deadline. The PROMCODE service intermediates reporting information from the supplier to the acquirer. The supplier and acquirer use their own management tool.</p>
 <p><strong>Scenario</strong></p>
 <ol type="1">
-<li><p>An acquirer defines an initial 'Report' resource which specify collecting resources in the project management tool 'A' and pushes it to the PROMCODE server.</p></li>
-<li><p>The PROMCODE server registers the 'Report' resource and publishes the URL.</p></li>
-<li><p>The acquirer get the URL and notifies it to a supplier.</p></li>
-<li><p>The supplier gets the "Report" and related resources, and update its progress in the project management tool 'S'.</p></li>
-<li><p>The tool 'S' pushes the updated resources to the PROMCODE server as their periodical report.</p></li>
-<li><p>The project management tool 'A' retrieves the "Report" and related resources from PROMCODE server.</p></li>
+<li><p>An acquirer defines initial "Report" resources in the management tool 'A' and pushes it to the PROMCODE server.</p></li>
+<li><p>The acquirer notifies the URL to a supplier.</p></li>
+<li><p>The supplier gets and fills its progress in the management tool 'S' as their periodical report.</p></li>
+<li><p>The tool pushes the updated "Report" resource to the PROMCODE server.</p></li>
+<li><p>The PROMCODE server accepts the "Report" resource and publishes its URL.</p></li>
+<li><p>The supplier notifies the URL to the acquirer.</p></li>
+<li><p>The acquirer sets the URL to their management tool 'A'.</p></li>
+<li><p>The management tool 'A' retrieves the report from PROMCODE server.</p></li>
 </ol>
 </section>
 <section rel="bibo:Chapter" resource="#review-and-actions-for-schedule-problems" typeof="bibo:Chapter" id="review-and-actions-for-schedule-problems" class="level3">
@@ -3297,8 +3192,8 @@ Scope of Use Cases
 <li><p>The acquirer notifies the changes of the plan to appropriate suppliers.</p></li>
 <li><p>Each supplier reviews the new plan. The acquirer gets comment for it, and updates it if necessary.</p></li>
 <li><p>The acquirer and all the suppliers get agreed.</p></li>
-<li><p>The acquirer sets the new plan to the PROMCODE Server.</p></li>
-<li><p>Each supplier gets the new plan from the PROMCODE Server.</p></li>
+<li><p>The acquirer sets the new plan to the PROMCODE Service.</p></li>
+<li><p>Each supplier gets the new plan from the PROMCODE Service.</p></li>
 </ol>
 </section>
 <section rel="bibo:Chapter" resource="#risk-management" typeof="bibo:Chapter" id="risk-management" class="level3">
@@ -3370,7 +3265,7 @@ Scope of Use Cases
 <li>Update Plan</li>
 </ul>
 <p>PROMCODE Adapter : A tool which accepts spreadsheet files as input from user through its web user interface. From the uploaded spreadsheet files, PROMCODE Adapter creates and updates PROMCODE resources stored in PROMCODE Server through PROMCODE REST services.</p>
-<p>PROMCODE Client : A spreadsheet tool which has capability to retrieve and submit PROMCODE RDF using PROMCODE services.</p>
+<p>PROMCODE Client for Spreadsheet : A spreadsheet tool which has capabilities to retrieve and submit PROMCODE resources using PROMCODE services.</p>
 </section>
 <section rel="bibo:Chapter" resource="#assumption-pre-condition" typeof="bibo:Chapter" id="assumption-pre-condition" class="level2">
 <h3 id="h3_assumption-pre-condition" role="heading" aria-level="2"><span class="secno">7.2 </span>Assumption (Pre-condition)</h3>
@@ -3387,9 +3282,9 @@ Scope of Use Cases
 <ul>
 <li>Define own status values for Issue and Rick resources
 <ul>
-<li><a href="http://example.com/project/status#open" class="uri">http://example.com/project/status#open</a></li>
-<li><a href="http://example.com/project/status#inprogress" class="uri">http://example.com/project/status#inprogress</a></li>
-<li><a href="http://example.com/project/status#closed" class="uri">http://example.com/project/status#closed</a></li>
+<li><a href="http://example.com/project/status#open">http://example.com/project/status#open</a></li>
+<li><a href="http://example.com/project/status#inprogress">http://example.com/project/status#inprogress</a></li>
+<li><a href="http://example.com/project/status#closed">http://example.com/project/status#closed</a></li>
 </ul></li>
 </ul>
 </section>
@@ -3513,6 +3408,7 @@ Content-Length: 0 </code></pre></div>
 <code>data.xls</code>
 </span></figcaption>
 </figure>
+
 <ol start="11" type="1">
 <li><p>Acquirer sends the planX URL and the <code>data.xls</code> to PROMCODE Adapter through its Web UI.</p></li>
 <li><p>PROMCODE Adapter submits HTTP GET request to the PROMCODE Server and retrieves the planX resource and the associated projX resource. PROMCODE Adapter then extracts the ManagedItem Container URL.</p></li>
@@ -3659,10 +3555,10 @@ Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type" </code></pre></div>
 <li>PROMCODE Adapter’s Web UI displays list of SopeItem resources.</li>
 </ol>
 <p>Acquirer sends an e-mail to Supplier to notify URL of planX and ask supplier to review it.</p>
-<p>When Supplier receives the notification from Acquirer, Supplier reviews the planX using PROMCODE Client.</p>
+<p>When Supplier receives the notification from Acquirer, Supplier reviews the planX using PROMCODE Client for Spreadsheet.</p>
 <ol start="17" type="1">
-<li><p>Supplier sets planX URL to PROMCODE Client.</p></li>
-<li><p>PROMCODE Client submits HTTP GET request to the PROMCODE server and retrieves planX resource.</p></li>
+<li><p>Supplier sets planX URL to PROMCODE Client for Spreadsheet.</p></li>
+<li><p>PROMCODE Client for Spreadsheet submits HTTP GET request to the PROMCODE server and retrieves planX resource.</p></li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 27</span>: Request - retrieving the planX</div><pre class="example"><code>GET /pm/plans/200 HTTP/1.1
 Host: example.org
@@ -3687,7 +3583,7 @@ ETag: W/'123456789'
                 &lt;http://example.com/pm/artifacts/2010&gt;, &lt;http://example.com/pm/artifacts/2011&gt;,
                 &lt;http://example.com/pm/workitems/3010&gt;, &lt;http://example.com/pm/scopeitems/3011&gt; .</code></pre></div>
 <ol start="19" type="1">
-<li>PROMCODE Client submits HTTP GET request to the PROMCODE server and retrieves Scope Item resources for planX and display the Scope Item resources on the spreadsheet.</li>
+<li>PROMCODE Client for Spreadsheet submits HTTP GET request to the PROMCODE server and retrieves Scope Item resources for planX and display the Scope Item resources on the spreadsheet.</li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 29</span>: Request - retrieving a ScopeItem</div><pre class="example"><code>GET /pm/scopeitems/1010 HTTP/1.1
 Host: example.org
@@ -3720,6 +3616,8 @@ ETag: W/'123456789'
 Project start with PROMCODE with a spreadsheet file
 </span></figcaption>
 </figure>
+
+
 </section>
 </section>
 <section rel="bibo:Chapter" resource="#status-reporting-1" typeof="bibo:Chapter" id="status-reporting-1" class="level3">
@@ -3730,18 +3628,18 @@ Project start with PROMCODE with a spreadsheet file
 <h5 id="h5_scenario-1" role="heading" aria-level="4"><span class="secno">7.3.2.1 </span>Scenario</h5>
 <p>First, Acquirer gets the plan planX and ScopeItem, WorkItem and Artifact resources that are associated with planX.</p>
 <ol type="1">
-<li><p>Acquirer inputs the planX URL to the PROMCODE Client.</p></li>
-<li><p>PROMCODE Client submits HTTP GET request to the PROMCODE Server and retrieves the planX resource and associated projX resouce.</p></li>
-<li><p>PROMCODE Client parses the planX resource and lists associated resources, such as ScopeItem, WorkItem and Artifact resources.</p></li>
-<li><p>PROMCODE Client then submits GET request to the PROMCODE Server and retrieves the ScopeItem, WorkItem, Artifact and Measurement resources.</p></li>
-<li><p>PROMCODE Client parses the resources and converts them to human readable format to display the resources.</p></li>
+<li><p>Acquirer inputs the planX URL to the PROMCODE Client for Spreadsheet.</p></li>
+<li><p>PROMCODE Client for Spreadsheet submits HTTP GET request to the PROMCODE Server and retrieves the planX resource and associated projX resouce.</p></li>
+<li><p>PROMCODE Client for Spreadsheet parses the planX resource and lists associated resources, such as ScopeItem, WorkItem and Artifact resources.</p></li>
+<li><p>PROMCODE Client for Spreadsheet then submits GET request to the PROMCODE Server and retrieves the ScopeItem, WorkItem, Artifact and Measurement resources.</p></li>
+<li><p>PROMCODE Client for Spreadsheet parses the resources and converts them to human readable format to display the resources.</p></li>
 </ol>
 <p>Next, Acquirer selects resources which should be in a report, and put them into a report resource.</p>
 <ol start="6" type="1">
-<li><p>Acquirer selects resources in the PROMCODE Client.</p></li>
-<li><p>Acquirer clicks the button "Create Report" on the PROMCODE Client.</p></li>
-<li><p>PROMCODE Client creates a content of Report resource for reportX in RDF.</p></li>
-<li><p>PROMCODE Client extracts Report Container URL from the projX resource, and submits HTTP POST request that includes the content of Report resource to the Report Container.</p></li>
+<li><p>Acquirer selects resources in the PROMCODE Client for Spreadsheet.</p></li>
+<li><p>Acquirer clicks the button "Create Report" on the PROMCODE Client for Spreadsheet.</p></li>
+<li><p>PROMCODE Client for Spreadsheet creates a content of Report resource for reportX in RDF.</p></li>
+<li><p>PROMCODE Client for Spreadsheet extracts Report Container URL from the projX resource, and submits HTTP POST request that includes the content of Report resource to the Report Container.</p></li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 31</span>: Request - creating a Report resource</div><pre class="example"><code>POST /pm/projects/100/reportContainer HTTP/1.1
 Host: example.org
@@ -3768,23 +3666,23 @@ Location: http://example.com/pm/reports/300
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Length: 0 </code></pre></div>
 <ol start="11" type="1">
-<li><p>PROMCODE Client displays the URL of reportX so that Acquirer can get the URL.</p></li>
+<li><p>PROMCODE Client for Spreadsheet displays the URL of reportX so that Acquirer can get the URL.</p></li>
 <li><p>Now the Report resource reportX is created and it’s ready to updated by supplier. Acquirer notifies the URL of reportX to Supplier.</p></li>
 </ol>
 <p>Next, Supplier updates the ScopeItem, WorkItem, Artifact, and creates Measurement and Measure resources, based on the current status of the project.</p>
 <ol start="13" type="1">
-<li><p>Acquirer inputs the reportX URL to PROMCODE Client.</p></li>
-<li><p>PROMCODE Client submits HTTP GET request to the PROMCODE Server and retrieves the reportX resource and associated projX resource.</p></li>
-<li><p>PROMCODE Client parses the reportX resource and lists associated resources, such as ScopeItem, WorkItem and Artifact resources.</p></li>
-<li><p>PROMCODE Client then submits GET request to the PROMCODE Server and retrieves the ScopeItem, WorkItem, Artifact and Measurement resources.</p></li>
-<li><p>PROMCODE Client parses the resources and converts them to human readable format to display the resources.</p></li>
-<li><p>Supplier updates the resources on the PROMCODE Client</p></li>
+<li><p>Acquirer inputs the reportX URL to PROMCODE Client for Spreadsheet.</p></li>
+<li><p>PROMCODE Client for Spreadsheet submits HTTP GET request to the PROMCODE Server and retrieves the reportX resource and associated projX resource.</p></li>
+<li><p>PROMCODE Client for Spreadsheet parses the reportX resource and lists associated resources, such as ScopeItem, WorkItem and Artifact resources.</p></li>
+<li><p>PROMCODE Client for Spreadsheet then submits GET request to the PROMCODE Server and retrieves the ScopeItem, WorkItem, Artifact and Measurement resources.</p></li>
+<li><p>PROMCODE Client for Spreadsheet parses the resources and converts them to human readable format to display the resources.</p></li>
+<li><p>Supplier updates the resources on the PROMCODE Client for Spreadsheet</p></li>
 </ol>
 <p>Next, Supplier publishes the updated resources to the PROMCODE server.</p>
 <ol start="19" type="1">
-<li><p>Supplier click the button "Publish Report" on the PROMCODE Client.</p></li>
-<li><p>PROMCODE Client creates a content of Measurement resource in RDF, based on the updates by Supplier. PROMCODE Client also creates a content of Measure resource as a sub-resource of the Measurement in RDF.</p></li>
-<li><p>PROMCODE Client extracts Measurement Container for each Artifact resource, and submits HTTP POST request that includes the content of Measurement resource to the Measurement Container.</p></li>
+<li><p>Supplier click the button "Publish Report" on the PROMCODE Client for Spreadsheet.</p></li>
+<li><p>PROMCODE Client for Spreadsheet creates a content of Measurement resource in RDF, based on the updates by Supplier. PROMCODE Client for Spreadsheet also creates a content of Measure resource as a sub-resource of the Measurement in RDF.</p></li>
+<li><p>PROMCODE Client for Spreadsheet extracts Measurement Container for each Artifact resource, and submits HTTP POST request that includes the content of Measurement resource to the Measurement Container.</p></li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 33</span>: Listing of an Artifact</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
 @prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
@@ -3836,7 +3734,7 @@ Location: http://example.com/pm/measurements/5010
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Length: 0 </code></pre></div>
 <ol start="22" type="1">
-<li>PROMCODE Client submits HTTP PUT request to the PROMCODE server and updates ScopeItem and WorkItem resources in reportX.</li>
+<li>PROMCODE Client for Spreadsheet submits HTTP PUT request to the PROMCODE server and updates ScopeItem and WorkItem resources in reportX.</li>
 </ol>
 <p>Listing of resources</p>
 <div class="example"><div class="example-title"><span>Example 36</span>: ScopeItem resource</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
@@ -3864,11 +3762,11 @@ Content-Length: 0 </code></pre></div>
 </ol>
 <p>Upon the notification, Acquirer starts review of the status of the project.</p>
 <ol start="24" type="1">
-<li><p>Acquirer gets the URL of reportX from the e-mail, then set it to the PROMCODE Client.</p></li>
-<li><p>PROMCODE Client submits HTTP GET request to the PROMCODE server and retrieve the reportX resource.</p></li>
-<li><p>PROMCODE Client parses the reportX resources and lists associated resources, such as ScopeItem, WorkItem and Artifact resources.</p></li>
-<li><p>PROMCODE Client then submits HTTP GET request to the PROMCODE server and retrieve the ScopeItem, WorkItem and Artifact, and Measurement resources.</p></li>
-<li><p>PROMCODE Client parses the resources and converts them to human readable format. PROMCODE Client displays the resources.</p></li>
+<li><p>Acquirer gets the URL of reportX from the e-mail, then set it to the PROMCODE Client for Spreadsheet.</p></li>
+<li><p>PROMCODE Client for Spreadsheet submits HTTP GET request to the PROMCODE server and retrieve the reportX resource.</p></li>
+<li><p>PROMCODE Client for Spreadsheet parses the reportX resources and lists associated resources, such as ScopeItem, WorkItem and Artifact resources.</p></li>
+<li><p>PROMCODE Client for Spreadsheet then submits HTTP GET request to the PROMCODE server and retrieve the ScopeItem, WorkItem and Artifact, and Measurement resources.</p></li>
+<li><p>PROMCODE Client for Spreadsheet parses the resources and converts them to human readable format. PROMCODE Client for Spreadsheet displays the resources.</p></li>
 <li><p>Acquirer reviews the resources.</p></li>
 </ol>
 </section>
@@ -3881,6 +3779,7 @@ Content-Length: 0 </code></pre></div>
 Status Reporting
 </span></figcaption>
 </figure>
+
 </section>
 </section>
 <section rel="bibo:Chapter" resource="#review-and-actions-for-schedule-problems-1" typeof="bibo:Chapter" id="review-and-actions-for-schedule-problems-1" class="level3">
@@ -3898,10 +3797,10 @@ Status Reporting
 <h5 id="h5_scenario-2" role="heading" aria-level="4"><span class="secno">7.3.5.1 </span>Scenario</h5>
 <p>First Acquirer evaluates the reportX and finds possible risks.</p>
 <ol type="1">
-<li><p>Acquirer sets the URL of reportX to PROMCODE Client</p></li>
-<li><p>PROMCODE Client submits HTTP GET request to PROMCODE server to retrieve reportX resource and associated projX resource.</p></li>
-<li><p>PROMCODE Client parses the reportX resource and list associated resources, such as ScopeItem, WorkItem, Artifact, Measurement and Measure.</p></li>
-<li><p>PROMCODE Client displays the resources on the sheet.</p></li>
+<li><p>Acquirer sets the URL of reportX to PROMCODE Client for Spreadsheet</p></li>
+<li><p>PROMCODE Client for Spreadsheet submits HTTP GET request to PROMCODE server to retrieve reportX resource and associated projX resource.</p></li>
+<li><p>PROMCODE Client for Spreadsheet parses the reportX resource and list associated resources, such as ScopeItem, WorkItem, Artifact, Measurement and Measure.</p></li>
+<li><p>PROMCODE Client for Spreadsheet displays the resources on the sheet.</p></li>
 <li><p>Acquirer then reviews the resources and finds possible risks.</p></li>
 </ol>
 <p>Next, Acquirer registers a RiskCollection resource that is a placeholder of risks.</p>
@@ -4028,6 +3927,7 @@ Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type" </code></pre></div>
 Risk Management
 </span></figcaption>
 </figure>
+
 </section>
 </section>
 <section rel="bibo:Chapter" resource="#issue-management-1" typeof="bibo:Chapter" id="issue-management-1" class="level3">
@@ -4159,6 +4059,8 @@ Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type" </code></pre></div>
 Issue Management
 </span></figcaption>
 </figure>
+
+
 </section>
 </section>
 <section rel="bibo:Chapter" resource="#plan-change-1" typeof="bibo:Chapter" id="plan-change-1" class="level3">
@@ -4168,20 +4070,20 @@ Issue Management
 <h5 id="h5_scenario-4" role="heading" aria-level="4"><span class="secno">7.3.8.1 </span>Scenario</h5>
 <p>First, Acquirer gets the plan planX and ScopeItem, WorkItem and Artifact resources that are associated with planX.</p>
 <ol type="1">
-<li><p>Acquirer inputs the planX URL to PROMCODE Client.</p></li>
-<li><p>PROMCODE Client submits HTTP GET request to the PROMCODE server and retrieves the planX resource and associated projX resource.</p></li>
-<li><p>PROMCODE Client parses the planX resource and lists associated resources, such as ScopeItem, WorkItem and Artifact resources.</p></li>
-<li><p>PROMCODE Client then submits HTTP GET request to the PROMCODE server and retrieve the ScopeItem, WorkItem, Artifact and Measurement resources.</p></li>
-<li><p>PROMCODE Client parses the resources and converts them to human readable format to display the resources.</p></li>
+<li><p>Acquirer inputs the planX URL to PROMCODE Client for Spreadsheet.</p></li>
+<li><p>PROMCODE Client for Spreadsheet submits HTTP GET request to the PROMCODE server and retrieves the planX resource and associated projX resource.</p></li>
+<li><p>PROMCODE Client for Spreadsheet parses the planX resource and lists associated resources, such as ScopeItem, WorkItem and Artifact resources.</p></li>
+<li><p>PROMCODE Client for Spreadsheet then submits HTTP GET request to the PROMCODE server and retrieve the ScopeItem, WorkItem, Artifact and Measurement resources.</p></li>
+<li><p>PROMCODE Client for Spreadsheet parses the resources and converts them to human readable format to display the resources.</p></li>
 </ol>
 <p>Next, Acquirer updates the ScopeItem, WorkItem, Artifact and Measure resources for the changes of plan.</p>
 <ol start="6" type="1">
-<li>Acquirer updates the resources on PROMCODE Client</li>
+<li>Acquirer updates the resources on PROMCODE Client for Spreadsheet</li>
 </ol>
 <p>Next, Acquirer publishes the plan to the PROMCODE server.</p>
 <ol start="7" type="1">
-<li><p>Acquirer clicks the button "Update Plan" on the PROMCODE Client.</p></li>
-<li><p>PROMCODE Client submits HTTP PUT request to the PROMCODE server and updates ScopeItem resources in planX.</p></li>
+<li><p>Acquirer clicks the button "Update Plan" on the PROMCODE Client for Spreadsheet.</p></li>
+<li><p>PROMCODE Client for Spreadsheet submits HTTP PUT request to the PROMCODE server and updates ScopeItem resources in planX.</p></li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 52</span>: Listing of ScopeItem resource</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
 @prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
@@ -4193,8 +4095,8 @@ Issue Management
   promcode:plannedSize "25" ;
   promcode:actualSize "25" .</code></pre></div>
 <ol start="9" type="1">
-<li>PROMCODE Client creates a content of Measure resource in RDF as a sub-resource of the Artifact resource.</li>
-<li>PROMCODE Client submit HTTP PUT request to the PROMCODE server to update Artifact resource.</li>
+<li>PROMCODE Client for Spreadsheet creates a content of Measure resource in RDF as a sub-resource of the Artifact resource.</li>
+<li>PROMCODE Client for Spreadsheet submit HTTP PUT request to the PROMCODE server to update Artifact resource.</li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 53</span>: Request - updating a Measure in the Artifact resource</div><pre class="example"><code>PUT /pm/artifacts/2010 HTTP/1.1
 Host: example.org
@@ -4226,8 +4128,8 @@ Content-Type: text/turtle
 <div class="example"><div class="example-title"><span>Example 54</span>: Response - updating a Measure in the Artifact resource</div><pre class="example"><code>HTTP/1.1 204 No Content 
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type" </code></pre></div>
 <ol start="11" type="1">
-<li><p>PROMCODE Client creates a content of Plan resource for planX-2 in RDF.</p></li>
-<li><p>PROMCODE Client extracts Plan Container from the projX resource, and submits HTTP POST request that includes the planX-2 resource to the Plan Container.</p></li>
+<li><p>PROMCODE Client for Spreadsheet creates a content of Plan resource for planX-2 in RDF.</p></li>
+<li><p>PROMCODE Client for Spreadsheet extracts Plan Container from the projX resource, and submits HTTP POST request that includes the planX-2 resource to the Plan Container.</p></li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 55</span>: Request - creating a updated plan resource</div><pre class="example"><code>POST /pm/projects/100/planContainer HTTP/1.1
 Host: example.org
@@ -4252,7 +4154,7 @@ Location: http://example.com/pm/plans/201
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Length: 0 </code></pre></div>
 <ol start="14" type="1">
-<li>PROMCODE Client displays the URL of planX-2 so that Acquirer can get the URL.</li>
+<li>PROMCODE Client for Spreadsheet displays the URL of planX-2 so that Acquirer can get the URL.</li>
 </ol>
 <p>Now the Plan resource planX-2 is created and it’s ready to review by Supplier. Acquirer notifies the URL of planX-2 to Supplier.</p>
 <ol start="15" type="1">
@@ -4260,11 +4162,11 @@ Content-Length: 0 </code></pre></div>
 </ol>
 <p>Upon the notification, Supplier starts review of the change of the plan.</p>
 <ol start="16" type="1">
-<li><p>Supplier gets the URL of planX-2 from the e-mail, then sets it to the PROMCODE Client.</p></li>
-<li><p>PROMCODE Client submits HTTP GET request to the PROMCODE Server and retrieves the planX-2 resource.</p></li>
-<li><p>PROMCODE Client parses the planX-2 resources and lists associated resources, such as ScopeItem, WorkItem and Artifact resources.</p></li>
-<li><p>PROMCODE Client then submits HTTP GET request to the PROMCODE Server and retrieves the ScopeItem, WorkItem and Artifact resources.</p></li>
-<li><p>PROMCODE Client parses the resources and converts them to human readable format. PROMCODE Client displays the resources.</p></li>
+<li><p>Supplier gets the URL of planX-2 from the e-mail, then sets it to the PROMCODE Client for Spreadsheet.</p></li>
+<li><p>PROMCODE Client for Spreadsheet submits HTTP GET request to the PROMCODE Server and retrieves the planX-2 resource.</p></li>
+<li><p>PROMCODE Client for Spreadsheet parses the planX-2 resources and lists associated resources, such as ScopeItem, WorkItem and Artifact resources.</p></li>
+<li><p>PROMCODE Client for Spreadsheet then submits HTTP GET request to the PROMCODE Server and retrieves the ScopeItem, WorkItem and Artifact resources.</p></li>
+<li><p>PROMCODE Client for Spreadsheet parses the resources and converts them to human readable format. PROMCODE Client for Spreadsheet displays the resources.</p></li>
 <li><p>Supplier reviews the resources.</p></li>
 <li><p>Supplier notifies the result of review to Acquirer.</p></li>
 </ol>
@@ -4279,6 +4181,10 @@ Content-Length: 0 </code></pre></div>
 Plan Change
 </span></figcaption>
 </figure>
+
+
+
+
 </section>
 </section>
 </section>

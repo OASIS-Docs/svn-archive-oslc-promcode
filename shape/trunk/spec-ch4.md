@@ -4,13 +4,13 @@ PROMCODE services are a set of services to exchange project management data
 defined by the PROMCODE resource definitions described in section
 5.
 
-This section defines service interfaces which PROMCODE service providers
+This section defines service interfaces which PROMCODE servers
 **MUST**, **SHOULD**, or **MAY** support.
 
 ## Compliance
 
 This specification is based on OSLC Core 3.0 [[OSLCCore3]].
-PROMCODE consumers and service providers MUST be compliant with both the
+PROMCODE servers and clients MUST be compliant with both the
 [[OSLCCore3]] specification and this PROMCODE specification, 
 and SHOULD follow all the guidelines and recommendations in both these specifications. 
 
@@ -18,9 +18,9 @@ The following sections describe further restriction or guidance for some require
 
 ## Specification Versioning
 
-PROMCODE service providers that support the resource formats and services in this
+PROMCODE servers that support the resource formats and services in this
 specification MUST use HTTP response header of OSLC-PROMCODE-Version with a
-value of 1.0. Consumers MAY request formats and services defined in this
+value of 1.0. Clients MAY request formats and services defined in this
 document by providing a HTTP request header of OSLC-PROMCODE-Version with
 value of 1.0. 
 
@@ -35,12 +35,12 @@ Prefix promcode is used in this specification.
 ## Service Discovery
 
 There are two approaches described in OSLC Discovery 3.0 specification. 
-PROMCODE service providers **SHOULD** support Dynamic Incremental discovery which is utilizing [[LDP]], 
+PROMCODE servers **SHOULD** support Dynamic Incremental discovery which is utilizing [[LDP]], 
 and **MAY** support Static Up-Front discovery approach which is compatible with [[OSLCCore2]].
 
 ## PROMCODE LDP Containers
 
-PROMCODE service providers **MUST** provide set of LDP containers.
+PROMCODE servers **MUST** provide set of LDP containers.
 The diagram below illustrates the PROMCODE LDP containers and relationships
 with PROMCODE resources.
 
@@ -55,7 +55,7 @@ All PROMCODE LDP containers **MUST** be a [LDP Basic Container](http://www.w3.or
 
 ### Project Container Resource
 
-PROMCODE service providers **MUST** provide a 
+PROMCODE servers **MUST** provide a 
 [Project Container Resource](#projectcontainer) that can be 
 retrieved at a implementation dependent URI.
 
@@ -67,7 +67,7 @@ This section describes some notable behaviors for the resource operations.
 
 #### Create Resources
 
-PROMCODE consumers can create a PROMCODE resource through a corresponding PROMCODE LDP container.
+PROMCODE clients can create a PROMCODE resource through a corresponding PROMCODE LDP container.
 For example, [Plan](#plan-1) resource can be created by sending an HTTP POST request to a PlanContainer resource. 
 The detailed behaviors are described in [[LDP]].
 
@@ -78,14 +78,14 @@ A MeasurementContainer resource is created implicitly when an Artifact resource 
 
 #### Update Resources
 
-PROMCODE service provider may support HTTP PUT or HTTP PATCH method to update resources. The detailed behaviors are described in [[LDP]].
+PROMCODE servers may support HTTP PUT or HTTP PATCH method to update resources. The detailed behaviors are described in [[LDP]].
 
 Because Measure is an inline resource, to update a Measure resource in a Artifact resource, update the Artifact resource by using HTTP PUT or PATCH method. 
 To update a Measure resource in a Measurement resource, update the Measurement resource by using HTTP PUT or PATCH method.
 
 #### Delete Resources
 
-PROMCODE service provider may support HTTP DELETE method to delete resources. The detailed behaviors are described in [[LDP]].
+PROMCODE servers may support HTTP DELETE method to delete resources. The detailed behaviors are described in [[LDP]].
 
 Because Measure is an inline resource, deleting an Artifact resource or a Measurement resource results in deleting Measure resources implicitly. 
 
