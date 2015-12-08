@@ -29,8 +29,8 @@ PROMCODE Server Web UI
 -   File Risk
 -   Close Risk
 -   Create Issue Collection
--   File Risk
--   Close Risk
+-   File Issue
+-   Close Issue
 -   Update Plan
 
 PROMCODE Adapter
@@ -1175,4 +1175,13 @@ The following sequence diagram summarizes Plan Change scenario:
 <figcaption>Plan Change</figcaption>
 </figure>
 
+#Change History{.informative .appendix}
+
+Below is a summary of some of the changes in this draft.
+
+ - 2015-12-08 Working Draft is newly created
+
+#Acknowledgments{.informative .appendix}
+
+The editor and authors would like to thank the members of the PROMCODE Consortium for their constructive discussions during the development of the specification.
 

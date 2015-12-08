@@ -487,6 +487,13 @@ The WorkItem is required by implementing Scopes.
 	rdfs:domain :Project ;
 	rdfs:range :RiskCollectionContainer .
 
+:sequenceNumber
+	a rdf:Property ;
+	rdfs:isDefinedBy : ;
+	rdfs:label "sequenceNumber" ;
+	rdfs:comment """sequenceNumber is an unique number which represents an order of this ManagedItem.""" ;
+	rdfs:domain :ManagedItem .
+
 :stateOfIssue
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
