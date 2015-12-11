@@ -25,8 +25,8 @@
 	oslc:occurs oslc:Exactly-one .
 
 <#oslc_promcode-sequenceNumber> a oslc:Property ;
-    oslc:propertyDefinition oslc_promcode:sequneceNumber ;
-    dcterms:description "An unique number which represents an order of this ManagedItem. ";
+    oslc:propertyDefinition oslc_promcode:sequenceNumber ;
+    dcterms:description "A unique number which represents an order of each subclass of this ManagedItem.";
 	oslc:name "sequenceNumber" ;
 	oslc:valueType xsd:decimal ;
 	oslc:occurs oslc:Zero-or-one .

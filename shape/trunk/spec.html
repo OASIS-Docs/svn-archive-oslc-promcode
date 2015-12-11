@@ -170,7 +170,7 @@ aside.example div.example div.example-title {
   
     <h2 property="bibo:subtitle" id="subtitle">OASIS Working Draft</h2>
   
-  <h2 id="x08-december-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-12-08T03:57:01.000Z"><time class="dt-published" datetime="2015-12-08">08 December 2015</time></h2>
+  <h2 id="x11-december-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-12-11T08:03:39.000Z"><time class="dt-published" datetime="2015-12-11">11 December 2015</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -208,7 +208,7 @@ aside.example div.example div.example-title {
 </dd>
 <dd class="p-author h-card vcard" rel="bibo:editor" inlist=""><span typeof="foaf:Person"><span property="foaf:name" class="p-name fn">Masaki Wakao</span>, <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="http://ibm.com/">IBM</a>, <span class="ed_mailto"><a class="u-email email" rel="foaf:mbox" href="mailto:wakao@jp.ibm.com">wakao@jp.ibm.com</a></span></span>
 </dd>
-<dd class="p-author h-card vcard" rel="bibo:editor" inlist=""><span typeof="foaf:Person"><span property="foaf:name" class="p-name fn">Kazuo Yabuta</span>, <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="http://www.nanzan-u.ac.jp">Fujitsu Limited</a>, <span class="ed_mailto"><a class="u-email email" rel="foaf:mbox" href="mailto:yabuta@ic.nanzan-u.ac.jp">yabuta@ic.nanzan-u.ac.jp</a></span></span>
+<dd class="p-author h-card vcard" rel="bibo:editor" inlist=""><span typeof="foaf:Person"><span property="foaf:name" class="p-name fn">Kazuo Yabuta</span>, <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="http://www.nanzan-u.ac.jp">Nanzan University</a>, <span class="ed_mailto"><a class="u-email email" rel="foaf:mbox" href="mailto:yabuta@ic.nanzan-u.ac.jp">yabuta@ic.nanzan-u.ac.jp</a></span></span>
 </dd>
 <dd class="p-author h-card vcard" rel="bibo:editor" inlist=""><span typeof="foaf:Person"><span property="foaf:name" class="p-name fn">Hiroyuki Yoshida</span>, <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="http://www.fujitsu.com/global/">Fujitsu Limited</a>, <span class="ed_mailto"><a class="u-email email" rel="foaf:mbox" href="mailto:yuki.yoshida@jp.fujitsu.com">yuki.yoshida@jp.fujitsu.com</a></span></span>
 </dd>
@@ -384,9 +384,8 @@ PROMCODE Architecture
   and <em title="OPTIONAL" class="rfc2119">OPTIONAL</em> in this specification are to be interpreted as described in [<cite><a href="#bib-RFC2119" class="bibref">RFC2119</a></cite>].
 </p>
 
-<h2 id="conformance-1">Conformance</h2>
-<p>As well as sections marked as non-normative, all authoring guidelines, diagrams, examples, and notes in this specification are non-normative. Everything else in this specification is normative. The key words "<em title="MUST" class="rfc2119">MUST</em>", "<em title="MUST NOT" class="rfc2119">MUST NOT</em>", "<em title="REQUIRED" class="rfc2119">REQUIRED</em>", "<em title="SHALL" class="rfc2119">SHALL</em>", "<em title="SHALL NOT" class="rfc2119">SHALL NOT</em>", "<em title="SHOULD" class="rfc2119">SHOULD</em>", "<em title="SHOULD" class="rfc2119">SHOULD</em> 12 NOT", "<em title="RECOMMENDED" class="rfc2119">RECOMMENDED</em>", "<em title="MAY" class="rfc2119">MAY</em>", and "<em title="OPTIONAL" class="rfc2119">OPTIONAL</em>" in this specification are to be interpreted as 13 described in IETF RFC 2119 [<cite><a href="#bib-RFC2119" class="bibref">RFC2119</a></cite>].</p>
 </section>
+
 <section rel="bibo:Chapter" resource="#terminology" typeof="bibo:Chapter" id="terminology" class="level1">
 <!--OddPage--><h2 id="h2_terminology" role="heading" aria-level="1"><span class="secno">3. </span>Terminology</h2>
 <p>Terminology is based on OSLC Core 3.0 [<cite><a href="#bib-OSLCCore3" class="bibref">OSLCCore3</a></cite>], W3C Linked Data Platform [<cite><a href="#bib-LDP" class="bibref">LDP</a></cite>], W3C's Architecture of the World Wide Web [<cite><a href="#bib-WEBARCH" class="bibref">WEBARCH</a></cite>] and Hyper-text Transfer Protocol [<cite><a href="#bib-HTTP11" class="bibref">HTTP11</a></cite>].</p>
@@ -638,7 +637,7 @@ PROMCODE Domain Model
 </ul></li>
 <li>SequenceNumber: Decimal [0 .. 1]
 <ul>
-<li>An unique number which represents an order of this ManagedItem.</li>
+<li>A unique number which represents an order of each subclass of this ManagedItem.</li>
 </ul></li>
 <li>Title: String [0 .. 1]
 <ul>
@@ -1753,13 +1752,13 @@ Deletes the resource.
 </tr>
 
 <tr>
-  <td><code>oslc_promcode:sequneceNumber</code></td>
+  <td><code>oslc_promcode:sequenceNumber</code></td>
   <td>Zero-or-one</td>
   <td>unspecified</td>
   <td>decimal</td>
   <td>Either</td>
   <td>Unspecified</td>
-  <td>An unique number which represents an order of this ManagedItem. </td>
+  <td>A unique number which represents an order of each subclass of this ManagedItem.</td>
 </tr>
 
 </tbody></table>
@@ -3184,7 +3183,10 @@ The WorkItem is required by implementing Scopes.
 <p>
 <verbatim>http://open-services.net/ns/promcode#sequenceNumber</verbatim>
 <em>sequenceNumber</em> is an RDF property.</p>
-<p>sequenceNumber is an unique number which represents an order of this ManagedItem.</p>
+<p>sequenceNumber is a unique number which represents an order of each subclass of this ManagedItem.
+
+Non-normative note on sequenceNumber:
+The property sequenceNumber is motivated by the need to visually display a list of some ManagedItems (such as a list of ScopeItems, a list of some WorkItems a list of Issues, and so forth) by a management tool such as spreadsheet during the course of project management. When such a list is displayed, it is natural to require that a list follows some order for consistency and for better user experience. The property is introduced for that. It is required that sequenceNumber is unique in all the resources of the same resource type of ManagedItem, i.e., ScopItem, WorkItem, Artifact, Issues and Risk. Actual values and how they are assigned are not specified by the standard.</p>
 
 </section>
 
@@ -4377,7 +4379,7 @@ Plan Change
 </section>
 <section rel="bibo:Chapter" resource="#change-history" typeof="bibo:Chapter" id="change-history" class="level1 informative appendix">
 <!--OddPage--><h2 id="h2_change-history" role="heading" aria-level="1"><span class="secno">A. </span>Change History</h2><p><em>This section is non-normative.</em></p>
-<p>Below is a summary of some of the changes in this draft</p>
+<p>Below is a summary of some of the changes in this draft.</p>
 <ul>
 <li>2015-12-08 Working Draft is newly created</li>
 </ul>

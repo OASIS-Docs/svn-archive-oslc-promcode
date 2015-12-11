@@ -157,7 +157,7 @@ ManageItem is a super class which abstracts five kinds of managed entities, that
     - Identifier: String [1]
         - An identifier of this ManagedItem.
     - SequenceNumber: Decimal [0 .. 1]
-        - An unique number which represents an order of this ManagedItem.
+        - A unique number which represents an order of each subclass of this ManagedItem.
     - Title: String [0 .. 1]
         - A name of this ManagedItem.
     - Description: String [0 ..  1]

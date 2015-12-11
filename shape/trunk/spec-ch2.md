@@ -15,9 +15,10 @@ For example, Supplier B1 and B2 map their project management data in B1-specific
 <figcaption>PROMCODE Architecture</figcaption>
 </figure>
 
-#Conformance
-As well as sections marked as non-normative, all authoring guidelines, diagrams, examples, and notes in this specification are non-normative. Everything else in this specification is normative.
-The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD 12 NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this specification are to be interpreted as 13 described in IETF RFC 2119 [[RFC2119]].
+</section>
+</section>
+
+<section id="conformance" class="level1"/>
 
 #Terminology
 
