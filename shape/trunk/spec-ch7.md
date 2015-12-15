@@ -1,7 +1,7 @@
 ﻿# Systems and Data Flow for Scenarios{.informative}
 
 This chapter describes example data flows among tools and users for each
-use case described in Chapter 6.
+use case described in Chapter 7.
 
 ## Roles and Tools
 
@@ -18,12 +18,12 @@ PROMCODE Server
 : A tool which supports OSLC PROMCODE Interface Specification Version 1.0. It provides web user interface to access project management data in addition to REST services defined in OSLC PROMCODE Interface Specification Version 1.0.
 
 PROMCODE Server Web UI
-: Web user interface of PROMCODE Server. It provides user interfaces for the following operations:
+: Web user interface of PROMCODE Server. It provides user interfaces with the following operations:
 
 -   Create Project and Plan
--   List projects
--   List plans for a project
--   List reports for a project
+-   List Projects
+-   List Plans for a project
+-   List Reports for a project
 -   Publish Report
 -   Create Risk Collection
 -   File Risk
@@ -34,7 +34,7 @@ PROMCODE Server Web UI
 -   Update Plan
 
 PROMCODE Adapter
-: A tool which accepts spreadsheet files as input from user through its web user interface. From the uploaded spreadsheet files, PROMCODE Adapter creates and updates PROMCODE resources stored in PROMCODE Server through PROMCODE REST services.
+: A tool which accepts spreadsheet files as input from user through its web user interface. It then converts data in the spreadsheet files and converts them into PROMCODE resources. PROMCODE resources are stored in PROMCODE Server through PROMCODE REST services.
 
 PROMCODE Client for Spreadsheet
 : A spreadsheet tool which has capabilities to retrieve and submit PROMCODE resources using PROMCODE services.
@@ -43,7 +43,7 @@ PROMCODE Client for Spreadsheet
 ## Assumption (Pre-condition)
 
 -   Initial ScopeItem, WorkItem, Artifact were already defined
-    as a result of offline meetings among acquirer and suppliers prior.
+    as a result of prior offline meetings among Acquirer and Suppliers.
 -   Adopt [EMS](#bib-ems) metrics and units for the following sizes 
 
 ~~~~~{.example title="ScopeItemSize"}
@@ -78,8 +78,8 @@ Project start is the first phase in the lifecycle of a project.
 
 #### Scenario
 
-The first step of starting project is to create a project resource and a
-plan resource in PROMCODE server through PROMCODE Server Web UI.
+The first step of starting project is to create a Project resource and a
+Plan resource in PROMCODE server through PROMCODE Server Web UI.
 
 1.  Acquirer inputs the following information in the PROMCDE Server Web
     UI and clicks the button "Create Project with Plan".
@@ -487,7 +487,7 @@ The following sequence diagram summarizes Project Start scenario:
 
 ### Status reporting
 
-This scenario illustrates how OSLC PROMCODE 1.0 may be used in the
+This scenario illustrates how OSLC PROMCODE 1.0 can be used in the
 process of status reporting.
 The corresponding use case  is described in [Status reporting](#status-reporting).
 
@@ -507,7 +507,7 @@ First, Acquirer gets the plan planX and ScopeItem, WorkItem and Artifact resourc
 
 5. PROMCODE Client for Spreadsheet parses the resources and converts them to human readable format to display the resources.
 
-Next, Acquirer selects resources which should be in a report, and put them into a report resource.
+Next, Acquirer selects resources which should be in a Report, and put them into the Report resource.
 
 6. Acquirer selects resources in the PROMCODE Client for Spreadsheet.
 
@@ -553,7 +553,7 @@ Content-Length: 0
 
 Next, Supplier updates the ScopeItem, WorkItem, Artifact, and creates Measurement and Measure resources, based on the current status of the project.
 
-13. Acquirer inputs the reportX URL to PROMCODE Client for Spreadsheet.
+13. Acquirer enters the reportX URL to PROMCODE Client for Spreadsheet.
 
 14. PROMCODE Client for Spreadsheet submits HTTP GET request to the PROMCODE Server and retrieves the reportX resource and associated projX resource.
 
@@ -570,7 +570,7 @@ Next, Supplier publishes the updated resources to the PROMCODE server.
 19. Supplier click the button "Publish Report" on the PROMCODE Client for Spreadsheet.
 
 20. PROMCODE Client for Spreadsheet creates a content of Measurement resource in RDF, based on the updates by Supplier.
-   PROMCODE Client for Spreadsheet also creates a content of Measure resource as a sub-resource of the Measurement in RDF.
+   PROMCODE Client for Spreadsheet also creates a content of Measure resource as inline resource of the Measurement in RDF.
 
 21. PROMCODE Client for Spreadsheet extracts Measurement Container for each Artifact resource, and submits
    HTTP POST request that includes the content of Measurement resource to the Measurement Container.
@@ -702,7 +702,7 @@ The corresponding use case is described in [Review and actions for quality probl
 
 ### Risk Management
 
-This scenario illustrates how OSLC PROMCODE 1.0 may be used in the process of risk management.
+This scenario illustrates how OSLC PROMCODE 1.0 can be used in the process of risk management.
 The corresponding use case is described in [Risk management](#risk-management)
 
 #### Scenario
@@ -754,11 +754,11 @@ Content-Length: 0
 
 10. PROMCODE Server Web UI displays the URL of riskCollectionX.
 
-Acquirer notify the URL of riskCollectionX to Supplier, and ask to file possible risks.
+Acquirer notify the URL of riskCollectionX to Supplier, and ask to register possible risks.
 
 11. Acquirer sends an e-mail which contains the URL of riskCollectionX
 
-Supplier already identifies possible risks during project execution, then supplier registers a Risk for riskCollectionX.
+Supplier identifies possible risks during project execution, then supplier registers a Risk for riskCollectionX.
 
 12. Supplier sets the URL of riskCollectionX to PROMCODE Server Web UI.
 
