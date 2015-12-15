@@ -15,7 +15,7 @@ Supplier
 : A person in a supplier organization.
 
 PROMCODE Server
-: A tool which supports OSLC PROMCODE Interface Specification Version 1.0. It provides web user interface to access project management data in addition to REST services defined in OSLC PROMCODE Interface Specification Version 1.0.
+: A tool which supports OSLC PROMCODE Interface Specification Version 1.0. It provides web user interface to access project management data in addition to REST services defined in OSLC PROMCODE Interface Specification Version 1.0. It supports POST method to create PROMCODE resources.
 
 PROMCODE Server Web UI
 : Web user interface of PROMCODE Server. It provides user interfaces with the following operations:
@@ -88,10 +88,9 @@ Plan resource in PROMCODE server through PROMCODE Server Web UI.
 
     -   plan name : "planX"
 
-    -   metric and unit of size of ScopeItem: "Person Month"
+    -   metric and unit of size of ScopeItem: "Function Point"
 
-2.  PROMCODE Server Web UI submits HTTP GET request to the PROMCODE Sever and retrieves the Project Container resource,
-    which is the top-level resource of the PROMCODE resource model.
+2.  PROMCODE Server Web UI submits HTTP GET request to the PROMCODE Sever and retrieves the Project Container resource. ProjectContainer is already created by default in the beginning.
 
 ~~~~~{.example title="Request - retrieving a Project Container"}
 GET /pm/ HTTP/1.1
@@ -116,7 +115,7 @@ ETag: W/'123456789'
 
 3.  PROMCODE Server Web UI creates a content of Project resource for projX in RDF (e.g. Turtle format) from the information which is set at step1.
 
-4.  PROMCODE Server Web UI submits HTTP POST request that includes the content of the projX resource to the Project Container.
+4.  PROMCODE Server Web UI submits HTTP POST request that includes the content of the projX resource to the Project Container. plannedSize and description are optional properties so they don't need to be filled at this time.
 
 ~~~~~{.example title="Request - creating a Project resource"}
 POST /pm/ HTTP/1.1
@@ -501,7 +500,7 @@ First, Acquirer gets the plan planX and ScopeItem, WorkItem and Artifact resourc
 
 2. PROMCODE Client for Spreadsheet submits HTTP GET request to the PROMCODE Server and retrieves the planX resource and associated projX resouce.
 
-3. PROMCODE Client for Spreadsheet parses the planX resource and lists associated resources, such as ScopeItem, WorkItem and Artifact resources.
+3. PROMCODE Client for Spreadsheet parses the planX resource and gets URLs of associated resources, such as ScopeItem, WorkItem and Artifact resources.
 
 4. PROMCODE Client for Spreadsheet then submits GET request to the PROMCODE Server and retrieves the ScopeItem, WorkItem, Artifact and Measurement resources.
 
@@ -614,8 +613,8 @@ Content-Type: text/turtle
 <>
   a promcode:Measurement ;
   dcterms:date "2015-03-15T18:00:00Z" ;
-  promcode:observes <http://example.com/pm/artifacts/2010> ;
-  promcode:targets <#measure_1> .
+  promcode:measures <http://example.com/pm/artifacts/2010> ;
+  promcode:observes <#measure_1> .
   
 <#measure_1>
   a promcode:Measure ;
@@ -691,14 +690,14 @@ The following sequence diagram summarizes Status reporting scenario:
 
 ###  Review and actions for schedule problems
 
-This use case is just interaction between persons. As the results, the scenario continues to the Risk Management scenario.
 The corresponding use case is described in [Review and actions for schedule problems](#review-and-actions-for-schedule-problems).
+This use case doesn't have any interaction with systems. The scenario continues to the Risk Management scenario.
 
 
 ### Review and actions for quality problems
 
-This use case is just interaction between persons. As the results, the scenario continues to the Risk Management scenario. 
 The corresponding use case is described in [Review and actions for quality problems](#review-and-actions-for-quality-problems)
+This use case doesn't have any interaction with systems. The scenario continues to the Risk Management scenario.
 
 ### Risk Management
 
@@ -843,7 +842,7 @@ Acquirer then closes the riskX.
 
 27. Acquirer clicks the "Close Risk" button on PROMCODE Server Web UI, if the riskX is no longer needed.
 
-28. PROMCODE Server Web UI changes the statusOfRisk property of the riskX to "Closed", and submits HTTP PUT request to PROMCODE Server.
+28. PROMCODE Server Web UI submits HTTP PUT request to PROMCODE Server to change the statusOfRisk property of the riskX.
 
 ~~~~~{.example title="Listing of Risk resource"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -1072,7 +1071,7 @@ Next, Acquirer publishes the plan to the PROMCODE server.
 ~~~~~
 
 9.  PROMCODE Client for Spreadsheet creates a content of Measure resource in RDF as a sub-resource of the Artifact resource.
-10.  PROMCODE Client for Spreadsheet submit HTTP PUT request to the PROMCODE server to update Artifact resource.
+10.  PROMCODE Client for Spreadsheet submit HTTP PUT request to the PROMCODE server to update Artifact resource with new target value for Code size.
 
 ~~~~~{.example title="Request - updating a Measure in the Artifact resource"}
 PUT /pm/artifacts/2010 HTTP/1.1
