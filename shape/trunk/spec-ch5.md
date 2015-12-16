@@ -139,7 +139,7 @@ POST` request to a `ProjectContainer` resource.
  data-include-format='html'></div> 
 
 ### Project
-A `Project` is a container for information of the whole project such as the name of the project, the descriptions of the project, and progress of the whole project.
+A `Project` represents the information of the whole project such as the name of the project, the descriptions of the project, and progress of the whole project.
 
 <div title='Shape of Project' 
  data-include='./projectshape.ttl' 

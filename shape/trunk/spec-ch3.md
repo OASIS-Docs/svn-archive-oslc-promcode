@@ -1,5 +1,6 @@
-# PROMCODE Domain Model Specification
+﻿# PROMCODE Domain Model Specification{.informative}
 ## Domain Model
+
 <a href="#fig-domain-model"></a> illustrates PROMCODE Domain Model.
 <figure id="fig-domain-model">
 <img src="img/DomainModel.png" width="80%"/>
@@ -13,7 +14,6 @@ is a multiplicity of zero to one (0 .. 1), there are exceptional cases
 where the multiplicity is exactly 1 in which it will be explicitly
 described as such in the following part of this section.  Each of the
 following subsections describes each class in the domain model.
-
 
 ### ScopeItem
 
@@ -37,7 +37,7 @@ whole scope of development. Both the acquirer and suppliers also use a
 set of ScopeItems to estimate the scale of development and so the size
 of each ScopeItem should be estimated. There should be agreement
 between the acquirer and suppliers on what kind of ScopeItem should be
-used and on how large each ScopeItem is. A change of some ScopeItem or
+used and on how large each ScopeItem is. Change of some ScopeItem or
 its estimated size needs another agreement.
 A ScopeItem can be decomposed into finer grained ScopeItems to be used in detailed management. In that case, a coarse grained ScopeItem may be used to aggregate a set of finer grained ScopeItems.
 
@@ -51,8 +51,6 @@ A ScopeItem can be decomposed into finer grained ScopeItems to be used in detail
 - Links
     - isPartOf: ScopeItem [0 .. 1]
         - An ancestor of this ScopeItem.
-
-
 
 ### WorkItem
 
@@ -86,8 +84,6 @@ A WorkItem can be decomposed into finer grained WorkItems to be used in detailed
     - requiredBy: Artifact [*]
         - Artifacts such that this WorkItem is required to produce them. For example, producing specification documents requires interviewing users, writing the initial version, reviewing, reflecting the review comments, approving, and so on.
 
-
-
 ### Artifact
 
 An artifact is a work product that is produced in a project such as design documents, source code, test report, and so on. An artifact may be physical or digital.
@@ -110,8 +106,6 @@ An Artifact can be decomposed into finer grained Artifacts to be used in detaile
     - targets: Measure [*]
         - Measures planned for this Artifact. Before project execution, the acquirer and the supplier determine which type of measure should be used. Once selected, the measures are traced until project completion. One Artifact can target zero or more Measures.
 
-
-
 ### Risk
 
 A risk is a potential problem that must be controlled before it occurs in order to meet the objectives of a project. 
@@ -130,8 +124,6 @@ After a Risk actually occurs, it typically becomes an Issue.
     - stateOfRisk: State [0 .. 1]
         - A state of this Risk.
 
-
-
 ### Issue
 
 An issue is a situation that must be resolved in order to meet the objectives of a project. Failure to resolve the situation may result in negative consequences for the project, such as a schedule delay.
@@ -147,8 +139,6 @@ An issue is a situation that must be resolved in order to meet the objectives of
     - stateOfIssue: State [0 .. 1]
         - A state of this Issue.
 
-
-
 ### ManagedItem
 
 ManageItem is a super class which abstracts five kinds of managed entities, that is, ScopeItem, WorkItem, Artifact, Risk, and Issue.
@@ -163,8 +153,6 @@ ManageItem is a super class which abstracts five kinds of managed entities, that
     - Description: String [0 ..  1]
         - A text which describes of this ManagedItem.
 
-
-
 ### Plan
 
 A plan is a collection, or a snapshot, of managed entities which is agreed between the acquirer and suppliers at project initiation. 
@@ -173,8 +161,6 @@ A Plan is a ManagedItemCollection which is typically a collection of planned Sco
 
 - Super Class
     - ManagedItemCollection
-
-
 
 
 ### Report
@@ -189,8 +175,6 @@ A Report is a ManagedItemCollection which is typically a collection of ScopeItem
     - correspondsTo: Plan [0 .. 1]
         - A Plan of this Report. A Report is submitted to the corresponding Plan. If the Pan is changed, the Report is submitted to the new Pan
 
-
-
 ### RiskCollection
 
 A risk collection is a collection, or a snapshot, of risks. 
@@ -200,8 +184,6 @@ Only Risks can be collected in a RiskCollection. It may collect all Risks of the
 - Super Class
     - ManagedItemCollection
 
-
-
 ### IssueCollection
 
 An issue collection is a collection, or a snapshot, of issues. 
@@ -210,8 +192,6 @@ Only Issues can be collected in an IssueCollection. It may collects all Issues o
 
 - Super Class
     - ManagedItemCollection
-
-
 
 ### ManagedItemCollection
 
@@ -229,8 +209,6 @@ ManagedItemCollection is a super class which abstracts four kinds of collections
         - ManagedItems included in this ManagedItemCollection. A ManagedItemCollection collects any type of ManagedItems such as ScopeItems, WorkItems, Artifacts, Risks, or Issues.
     - belongsTo: Project [1]
         - A Project which this ManagedItemCollection belongs to. A Project has several snapshots until completion. Sometimes a supplier or an acquirer operates several Projects in parallel. The supplier or the acquirer identifies which snapshot should belong to a Project.
-
-
 
 ### Measure
 
@@ -251,11 +229,9 @@ It also has a unit type which designate what is the unit of the numbered value, 
     - unitOfMeasure: UnitOfMeasure [0 .. 1]
         - A unit type of this Measure.
 
-
-
 ### Measurement
 
-A measurement links between an artifact and actual measures of it. It also represents the date on which the measures are measured.
+A measurement links between an artifact and actual measures of it. It also represents the date on which the measures are taken.
 
 - Attributes
     - Date: DateTime [1]
@@ -266,11 +242,9 @@ A measurement links between an artifact and actual measures of it. It also repre
     - measures: Artifact [1]
         - An Artifact measured by this Measurement.
 
-
-
 ### Project
 
-A project is a container for information of the whole project such as the name of the project, the descriptions of the project, and progress of the whole project. 
+A project represents the information of the whole project such as the name of the project, the descriptions of the project, and progress of the whole project. 
 
 A Project also specifies the Metric and the unit type of size of ScopeItems because they should be unique in a project.
 
@@ -327,8 +301,6 @@ Table 1 only shows the essential structure of real management tables.
 <figcaption>Example of Project Model for Progress Management</figcaption>
 </figure>
 
-
-
 ### Applying Quality Management
 
 Table 2 shows a typical quality management table. Main managed entity is Module which is grouped under Requirement. Each Module is measured using several KPIs including lines of code, number of test cases, and number of defects found.
@@ -337,7 +309,7 @@ Table 2 shows a typical quality management table. Main managed entity is Module 
 <table border="1" style="text-align:center">
 <caption>Table 2 Example of Quality Management Table</caption>
 <tr><th rowspan="2">Requirement</th><th rowspan="2">Module</th><th colspan="2">Line of Code</th><th colspan="2">#Test Case</th><th colspan="2">#Defect</th></tr>
-<tr><th>Planned</th><th>Actual</th><th>Planned</th><th>Actual</th><th>Planned</th><th>Actual</th></tr>
+<tr><th>Target</th><th>Actual</th><th>Target</th><th>Actual</th><th>Target</th><th>Actual</th></tr>
 <tr><td rowspan="2">R1</td><td>M1-1</td><td>2,000</td><td>2,130</td><td>60</td><td>62</td><td>5</td><td>5</td></tr>
 <tr><td>M1-2</td><td>1,500</td><td>1,450</td><td>45</td><td>43</td><td>3</td><td>2</td></tr>
 <tr><td rowspan="2">R2</td><td>M2-1</td><td>2,000</td><td>1,980</td><td>60</td><td>65</td><td>5</td><td>4</td></tr>
