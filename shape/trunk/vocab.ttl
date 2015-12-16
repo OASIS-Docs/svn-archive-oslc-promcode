@@ -491,10 +491,7 @@ The WorkItem is required by implementing Scopes.
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "sequenceNumber" ;
-	rdfs:comment """sequenceNumber is a unique number which represents an order of each subclass of this ManagedItem.
-
-Non-normative note on sequenceNumber:
-The property sequenceNumber is motivated by the need to visually display a list of some ManagedItems (such as a list of ScopeItems, a list of some WorkItems a list of Issues, and so forth) by a management tool such as spreadsheet during the course of project management. When such a list is displayed, it is natural to require that a list follows some order for consistency and for better user experience. The property is introduced for that. It is required that sequenceNumber is unique in all the resources of the same resource type of ManagedItem, i.e., ScopItem, WorkItem, Artifact, Issues and Risk. Actual values and how they are assigned are not specified by the standard.""" ;
+	rdfs:comment """sequenceNumber is a unique number which represents an order of each subclass of this ManagedItem.""" ;
 	rdfs:domain :ManagedItem .
 
 :stateOfIssue

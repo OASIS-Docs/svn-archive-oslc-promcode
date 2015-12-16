@@ -158,6 +158,45 @@ aside.example div.example {
 aside.example div.example div.example-title {
     color: #999;
 }
+</style><style>/* --- ISSUES/NOTES --- */
+div.issue-title, div.note-title {
+    padding-right:  1em;
+    min-width: 7.5em;
+    color: #b9ab2d;
+}
+div.issue-title { color: #e05252; }
+div.note-title { color: #2b2; }
+div.issue-title span, div.note-title span {
+    text-transform: uppercase;
+}
+div.note, div.issue {
+    margin-top: 1em;
+    margin-bottom: 1em;
+}
+.note > p:first-child, .issue > p:first-child { margin-top: 0 }
+.issue, .note {
+    padding: .5em;
+    border-left-width: .5em;
+    border-left-style: solid;
+}
+div.issue, div.note {
+    padding: 1em 1.2em 0.5em;
+    margin: 1em 0;
+    position: relative;
+    clear: both;
+}
+span.note, span.issue { padding: .1em .5em .15em; }
+
+.issue {
+    border-color: #e05252;
+    background: #fbe9e9;
+}
+.note {
+    border-color: #52e052;
+    background: #e9fbe9;
+}
+
+
 </style><link href="https://www.oasis-open.org/spectools/css/spec.css" rel="stylesheet"><link href="https://ndjc.github.io/respec/js/oasis/css/default.css" rel="stylesheet"><!--[if lt IE 9]><script src='https://www.w3.org/2008/site/js/html5shiv.js'></script><![endif]--></head>
 <body id="respecDocument" role="document" class="h-entry"><div id="respecHeader" role="contentinfo" class="head">
   <p class="logo">
@@ -170,7 +209,7 @@ aside.example div.example div.example-title {
   
     <h2 property="bibo:subtitle" id="subtitle">OASIS Working Draft</h2>
   
-  <h2 id="x16-december-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-12-16T07:34:27.000Z"><time class="dt-published" datetime="2015-12-16">16 December 2015</time></h2>
+  <h2 id="x16-december-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-12-16T08:01:35.000Z"><time class="dt-published" datetime="2015-12-16">16 December 2015</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -3183,10 +3222,7 @@ The WorkItem is required by implementing Scopes.
 <p>
 <verbatim>http://open-services.net/ns/promcode#sequenceNumber</verbatim>
 <em>sequenceNumber</em> is an RDF property.</p>
-<p>sequenceNumber is a unique number which represents an order of each subclass of this ManagedItem.
-
-Non-normative note on sequenceNumber:
-The property sequenceNumber is motivated by the need to visually display a list of some ManagedItems (such as a list of ScopeItems, a list of some WorkItems a list of Issues, and so forth) by a management tool such as spreadsheet during the course of project management. When such a list is displayed, it is natural to require that a list follows some order for consistency and for better user experience. The property is introduced for that. It is required that sequenceNumber is unique in all the resources of the same resource type of ManagedItem, i.e., ScopItem, WorkItem, Artifact, Issues and Risk. Actual values and how they are assigned are not specified by the standard.</p>
+<p>sequenceNumber is a unique number which represents an order of each subclass of this ManagedItem.</p>
 
 </section>
 
@@ -3257,6 +3293,9 @@ It is either the actual value of a Measurement or criteria value of an Artifact.
 
 </section>
 
+<div class="note"><div id="h_note_1" role="heading" aria-level="3" class="note-title"><span>Note</span>: Non-normative note on sequenceNumber</div><p class="">
+The property sequenceNumber is motivated by the need to visually display a list of some ManagedItems (such as a list of ScopeItems, a list of some WorkItems a list of Issues, and so forth) by a management tool such as spreadsheet during the course of project management. When such a list is displayed, it is natural to require that a list follows some order for consistency and for better user experience. The property is introduced for that. It is required that sequenceNumber is unique in all the resources of the same resource type of ManagedItem, i.e., ScopItem, WorkItem, Artifact, Issues and Risk. Actual values and how they are assigned are not specified by the standard.
+</p></div>
 </section>
 </section>
 <section rel="bibo:Chapter" resource="#use-cases-and-scenarios" typeof="bibo:Chapter" id="use-cases-and-scenarios" class="level1 informative">

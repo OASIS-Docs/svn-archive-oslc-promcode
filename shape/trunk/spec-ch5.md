@@ -397,3 +397,7 @@ A `Measurement` links between an `Artifact` and actual measures of it. It also r
  data-include-sync='true'
  data-include-replace='true'
  data-include-format='html'></div>
+ 
+<p class="note" title="Non-normative note on sequenceNumber">
+The property sequenceNumber is motivated by the need to visually display a list of some ManagedItems (such as a list of ScopeItems, a list of some WorkItems a list of Issues, and so forth) by a management tool such as spreadsheet during the course of project management. When such a list is displayed, it is natural to require that a list follows some order for consistency and for better user experience. The property is introduced for that. It is required that sequenceNumber is unique in all the resources of the same resource type of ManagedItem, i.e., ScopItem, WorkItem, Artifact, Issues and Risk. Actual values and how they are assigned are not specified by the standard.
+</p>
