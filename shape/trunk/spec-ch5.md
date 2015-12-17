@@ -5,7 +5,7 @@ are defined in [[OSLCCore3]].
 
 ## HTTP Requests on PROMCODE Resources
 
-PROMCODE resources are categorized as three kinds: containers,
+PROMCODE resources are categorized into three kinds: containers,
 inline resources and top-level resources.
 
 Containers are LDP container resources. Containers MUST accept GET
@@ -189,10 +189,10 @@ It defines the boundaries of the `Project`.
 ### WorkItem
 
 A `WorkItem` describes an activity to be performed in a software
-development contract. It adds detail to the description of work that
+development contract. It adds details to the description of work that
 is described by a `ScopeItem`. These details typically include cost,
-schedule, and resource requirements. The set of all work items in a
-project form a work breakdown structure.
+schedule, and resource requirements. The set of all `WorkItem`s in a
+project forms a work breakdown structure.
 
 A `WorkItem` is a managed unit of activity required to implement a
 `ScopeItem` or to produce an `Artifact`.
@@ -282,7 +282,7 @@ resource.
 ### RiskCollection
 A `RiskCollection` is a collection, or a snapshot, of `Risk`s.
 
-Only `Risk`s can be collected in a `RiskCollection`. It may collect all `Risk`s of the `Project` on a specific date, however, it also may collect `Risk`s of some category, such as status, priority, related `ScopeItem`, and so on.
+Only `Risk`s can be collected in a `RiskCollection`. Examples are a collection of all `Risk`s of the `Project` on a specific date, a collection of `Risk`s of some category, such as status, priority, related `ScopeItem`, and so on.
 
 <div title='Shape of RiskCollection' 
  data-include='./riskcollectionshape.ttl' 
@@ -308,7 +308,7 @@ created by sending an `HTTP POST` request to an
 ### IssueCollection
 An `IssueCollection` is a collection, or a snapshot, of issues.
 
-Only `Issue`s can be collected in an `IssueCollection`. It may collects all `Issue`s of the `Project` on a specific date, however, it also may collect `Issue`s of some category, such as status, priority, related `ScopeItem`, and so on.
+Only `Issue`s can be collected in an `IssueCollection`. Examples are a collection of all `Issue`s of the `Project` on a specific date, a collection of `Issue`s of some category, such as status, priority, related `ScopeItem`, and so on.
 
 <div title='Shape of IssueCollection' 
  data-include='./issuecollectionshape.ttl' 
@@ -380,7 +380,7 @@ POST` request to a `MeasurementContainer` resource.
  data-include-format='html'></div> 
 
 ### Measurement
-A `Measurement` links between an `Artifact` and actual measures of it. It also represents the date on which the measures are measured.
+A `Measurement` links between an `Artifact` and its actual measures. It also represents the date on which the measures are taken.
 
 <div title='Shape of Measurement' 
  data-include='./measurementshape.ttl' 
