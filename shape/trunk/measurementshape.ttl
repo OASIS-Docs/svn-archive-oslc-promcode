@@ -22,7 +22,7 @@
     dcterms:description "date is either a property of Measurements or a property of ManagementItemCollection. It is the date on which the measurement was made when it is used in Measurements. It is the date on which the collection is held when it is used in ManagedItemCollection. " ;
     oslc:name "date" ;
     oslc:occurs oslc:Exactly-one ;
-    oslc:valueType xsd:dataTime    
+    oslc:valueType xsd:dateTime    
     .
 <#measures> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:measures;

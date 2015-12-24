@@ -67,7 +67,7 @@ PUT, POST, PATCH and DELETE requests.
   <td rowspan='4'>Inline Resource</td>
   <td rowspan='4'>`Measure`</td>
   <td>GET(MUST)</td>
-  <td>GET request on `Measure` resources returns `Measure` resources as inline resources of an `Artifact` or a `Measurement`.</td>
+  <td>GET request for `Measure` resources returns `Measure` resources as inline resources of an `Artifact` or a `Measurement`.</td>
  </tr>
  <tr>
   <td>POST</td>
@@ -100,7 +100,7 @@ PUT, POST, PATCH and DELETE requests.
  </tr>
  <tr>
   <td>PUT/PATCH</td>
-  <td>Updates the resource with request body.</td>
+  <td>Updates the resource with the request body.</td>
  </tr>
  <tr>
   <td>DELETE</td>
@@ -189,7 +189,7 @@ It defines the boundaries of the `Project`.
 ### WorkItem
 
 A `WorkItem` describes an activity to be performed in a software
-development contract. It adds details to the description of work that
+development contract. It adds details to the description of the work that
 is described by a `ScopeItem`. These details typically include cost,
 schedule, and resource requirements. The set of all `WorkItem`s in a
 project forms a work breakdown structure.
@@ -231,7 +231,7 @@ A `Measure` is an observation of some measurable quality aspect of an `Artifact`
  data-include-format='html'></div> 
 
 ### Risk
-A `Risk` is a potential problem that must be controlled before it occurs in order to meet the objectives of the `Project`.
+`Risk` is a potential problem that must be controlled before it occurs in order to meet the objectives of the `Project`.
 Failure to control the situation may result in negative consequences for the `Project`, such as a schedule delay.
 
 After a `Risk` actually occurs, it typically becomes an `Issue`.
@@ -294,7 +294,7 @@ Only `Risk`s can be collected in a `RiskCollection`. Examples are a collection o
 ### IssueCollectionContainer
 
 An `IssueCollectionContainer` resource is a container for an
-`IssueCollection` resources. An `IssueCollection` resource can be
+`IssueCollection` resource. An `IssueCollection` resource can be
 created by sending an `HTTP POST` request to an
 `IssueCollectionContainer` resource.
 
@@ -331,7 +331,7 @@ A `PlanContainer` resource is a container for `Plan` resources. A
  data-include-format='html'></div> 
 
 ### Plan
-A `Plan` is a `ManagedItemCollection` which is typically a collection of planned `ScopeItems`, `WorkItems`, and `Artifacts` together with `Measure`s. However, a `Plan` may collect any type of `ManagedItems`.
+A `Plan` is a `ManagedItemCollection` which is typically a collection of planned `ScopeItems`, `WorkItems`, and `Artifacts` together with the `Measure`s. However, a `Plan` may collect any type of `ManagedItems`.
 
 <div title='Shape of Plan' 
  data-include='./planshape.ttl' 
@@ -399,5 +399,5 @@ A `Measurement` links between an `Artifact` and its actual measures. It also rep
  data-include-format='html'></div>
  
 <p class="note" title="Non-normative note on sequenceNumber">
-The property sequenceNumber is motivated by the need to visually display a list of some ManagedItems (such as a list of ScopeItems, a list of some WorkItems a list of Issues, and so forth) by a management tool such as spreadsheet during the course of project management. When such a list is displayed, it is natural to require that a list follows some order for consistency and for better user experience. The property is introduced for that. It is required that sequenceNumber is unique in all the resources of the same resource type of ManagedItem, i.e., ScopItem, WorkItem, Artifact, Issues and Risk. Actual values and how they are assigned are not specified by the standard.
+The property sequenceNumber is motivated by the need to visually display a list of some ManagedItems (such as a list of ScopeItems, a list of some WorkItems a list of Issues, and so forth) by a management tool such as spreadsheet during the course of project management. When such a list is displayed, it is natural to require that a list follows some order for consistency and for a better user experience. The property is introduced for that. It is required that sequenceNumber is unique in all the resources of the same resource type of ManagedItem, i.e., ScopItem, WorkItem, Artifact, Issues and Risk. Actual values and how they are assigned are not specified by the standard.
 </p>

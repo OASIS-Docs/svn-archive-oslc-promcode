@@ -33,7 +33,7 @@
 	dcterms:title "OASIS OSLC Lifecycle Integration for Project Management of Contracted Delivery (OSLC PROMCODE) Vocabulary" ;
 	dcterms:description """The OSLC PROMCODE vocabulary defines scope items, work items, artifacts, issues 
 and other related project management concepts that arise in contracted delivery projects.
-In contracted delivery, an acquirer specifies work to be performed by a supplier.""" ;
+In contracted delivery, an acquirer specifies the work to be performed by a supplier.""" ;
 	rdfs:label "OSLC PROMCODE" ;
 	rdfs:seeAlso <https://www.oasis-open.org/apps/org/workgroup/oslc-promcode/> ;
 	dcterms:source <https://www.oasis-open.org/apps/org/workgroup/oslc-promcode/> ;
@@ -75,7 +75,7 @@ It may collect all Issues of the Project on a specific date, however, it also ma
 	a rdfs:Class ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "IssueCollectionContainer" ;
-	rdfs:comment """An IssueCollectionContainer resource is a container for an IssueCollection resources. 
+	rdfs:comment """An IssueCollectionContainer resource is a container for an IssueCollection resource. 
 An IssueCollection resource can be created by sending an HTTP POST request to an IssueCollectionContainer resource.""" .
 
 :ManagedItem
@@ -214,7 +214,7 @@ It defines the boundaries of the project.""" .
 	rdfs:isDefinedBy : ;
 	rdfs:label "WorkItem" ;
 	rdfs:comment """A WorkItem resource describes an activity to be performed in a software development contract. 
-It adds detail to the description of work that is described by a ScopeItem.
+It adds detail to the description of the work that is described by a ScopeItem.
 These details typically include cost, schedule, and resource requirements.
 The set of all WorkItems in a Project form a work breakdown structure.""" .
 
@@ -261,8 +261,8 @@ The supplier or the acquirer identifies which snapshot should belong to a Projec
 	rdfs:isDefinedBy : ;
 	rdfs:label "collects" ;
 	rdfs:comment """collects is a relation between a ManagedItemCollection and ManagedItems. 
-Subclass of ManagedItemCollection such as Plan or Report collects any combination of subclass such as ScopeItem, WorkItem or Artifact.
-On the other hand, IssueCollection collecs only Issues. RiskCollection collects only Risks.""" ;
+A subclass of ManagedItemCollection such as Plan or Report collects any combination of subclasses such as ScopeItem, WorkItem and Artifact.
+On the other hand, IssueCollection collects only Issues. RiskCollection collects only Risks.""" ;
 	rdfs:domain :ManagedItemCollection ;
 	rdfs:range :ManagedItem .
 	
@@ -365,7 +365,7 @@ A Measurement measures an Artifact.""" ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "metric" ;
 	rdfs:comment """metric is a relation between a Measure and a Metric.
-It defines type of size of Measure. """ ;
+It defines the type of size of Measure. """ ;
 	rdfs:domain :Measure .
 	
 :metricOfScopeItemSize
@@ -373,14 +373,14 @@ It defines type of size of Measure. """ ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "metricOfScopeItemSize" ;
 	rdfs:comment """metricOfScopeItemSize is a relation between a Project and a Metric.
-It defines metric of size which all the ScopeItems in the project refer to. """ ;
+It defines a metric of a size which all the ScopeItems in the project refer to. """ ;
 	rdfs:domain :Project .
 
 :observes 
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "observes" ;
-	rdfs:comment """observes is a relation bewteen a Measurement and a Measure.
+	rdfs:comment """observes is a relation between a Measurement and a Measure.
 One Measurement observes zero or many Measures.""" ;
 	rdfs:domain :Measurement ;
 	rdfs:range :Measure .
@@ -459,7 +459,7 @@ Its value is a date-time.""" ;
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "representedBy" ;
-	rdfs:comment """representedBy is a relation between a WorkItem and person in charge.
+	rdfs:comment """representedBy is a relation between a WorkItem and the person in charge.
 A work item may be represented by a person who acts as the contact for the WorkItem.
 This person is responsible for the progress of the WorkItem.
 This person may or may not actually do the required work.""" ;
@@ -471,7 +471,7 @@ This person may or may not actually do the required work.""" ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "requiredBy" ;
 	rdfs:comment """requiredBy is a relation either between a WorkItem and an Artifact, or between a WorkItem and a ScopeItem.
-A WorkItem, such as reviewing design, is required by producing Artifacts such as reviewing record.
+A WorkItem, such as reviewing the design, is required by producing Artifacts such as reviewing records.
 The WorkItem is required by implementing Scopes.
 """ ;
 	rdfs:domain :WorkItem ;
@@ -498,7 +498,7 @@ The WorkItem is required by implementing Scopes.
 	rdfs:isDefinedBy : ;
 	rdfs:label "stateOfIssue" ;
 	rdfs:comment """stateOfIssue is a relation between an Issue and a State.
-The State resources defines set of values which represent state of the Issue.""" ;
+The State resource defines a set of values which represent the state of Issue.""" ;
 	rdfs:domain :Issue .
 
 :stateOfRisk
@@ -506,7 +506,7 @@ The State resources defines set of values which represent state of the Issue."""
 	rdfs:isDefinedBy : ;
 	rdfs:label "stateOfRisk" ;
 	rdfs:comment """stateOfRisk is a relation between a Risk and a State.
-The State resources defines set of values which represent state of the Risk.""" ;
+The State resource defines a set of values which represent the state of Risk.""" ;
 	rdfs:domain :Issue .
 
 :targets
@@ -521,8 +521,8 @@ The State resources defines set of values which represent state of the Risk.""" 
 	rdfs:isDefinedBy : ;
 	rdfs:label "unitOfMeasure" ;
 	rdfs:comment """unitOfMeasure is a relation between a Measure and a UnitOfMeasure. 
-It is unit of volume. 
-If acquirer sums up same type of measures in report, the value should be converted according to the unit.""" ;
+It is a unit of volume. 
+If an acquirer sums up the same type of measures in report, the value should be converted according to the unit.""" ;
 	rdfs:domain :Measure .
 
 :unitOfScopeItemSize
@@ -530,8 +530,8 @@ If acquirer sums up same type of measures in report, the value should be convert
 	rdfs:isDefinedBy : ;
 	rdfs:label "unitOfScopeItemSize" ;
 	rdfs:comment """unitOfScopeItemSize is a relation between a Project and a UnitOfMeasure. 
-It is unit of volume. 
-It defines volume of size which all the ScopeItems in the Project refer to. """ ;
+It is a unit of volume. 
+It defines a volume of size which all the ScopeItems in the Project refer to. """ ;
 	rdfs:domain :Project .
 
 :value 
@@ -539,7 +539,7 @@ It defines volume of size which all the ScopeItems in the Project refer to. """ 
 	rdfs:isDefinedBy : ;
 	rdfs:label "value" ;
 	rdfs:comment """value is a property of a Measure.
-It is either the actual value of a Measurement or criteria value of an Artifact.""" ;
+It is either the actual value of a Measurement or the criteria value of an Artifact.""" ;
 	rdfs:domain :Measure .
 
 	

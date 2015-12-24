@@ -9,7 +9,7 @@
 @base <http://open-services.net/ns/promcode/shapes/1.0/RiskCollection>.
 
 <> a oslc:ResourceShape ;
-    dcterms:title "Shape resource of an RiskCollection which has ext:extendsShape relation to ManagedItemCollection."^^rdf:XMLLiteral ;
+    dcterms:title "Shape resource of a RiskCollection which has ext:extendsShape relation to ManagedItemCollection."^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:RiskCollection ;
     ext:extendsShape shapebase:ManagedItemCollection;
     oslc:property <#collects>

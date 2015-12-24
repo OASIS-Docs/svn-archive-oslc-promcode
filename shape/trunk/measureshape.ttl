@@ -23,21 +23,21 @@
 
 <#value> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:value ;
-    dcterms:description "value is a property of a Measure. It is either the actual value of a Measurement or criteria value of a target Artifact.";
+    dcterms:description "value is a property of a Measure. It is either the actual value of a Measurement or the criteria value of a target Artifact.";
     oslc:name "value" ;
     oslc:valueType xsd:decimal ;
     oslc:occurs oslc:Exactly-one .
 
 <#unitOfMeasure> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:unitOfMeasure ;
-    dcterms:description "unitOfMeasure is a relation between a Measure and a UnitOfMeasure. It is unit of volume. If acquirer sums up same type of measures in report, the value should be converted according to the unit.";
+    dcterms:description "unitOfMeasure is a relation between a Measure and a UnitOfMeasure. It is a unit of volume. If an acquirer sums up the same type of measures in the report, the value should be converted according to the unit.";
     oslc:name "unitOfMeasure" ;
     oslc:occurs oslc:Zero-or-one ;
     oslc:valueType oslc:Resource
     .
 <#metric> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:metric ;
-    dcterms:description "metric is a relation between a Measure and a Metric. It defines type of size of Measure.";
+    dcterms:description "metric is a relation between a Measure and a Metric. It defines the type of size of Measure.";
     oslc:name "metric" ;
     oslc:occurs oslc:Zero-or-one ;
     oslc:valueType oslc:Resource

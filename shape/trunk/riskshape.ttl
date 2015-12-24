@@ -35,7 +35,7 @@
 
 <#stateOfRisk> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:stateOfRisk;
-    dcterms:description "stateOfRisk is a relation between a Risk and a State. The State resources defines set of values which represent state of the Risk." ;
+    dcterms:description "stateOfRisk is a relation between a Risk and a State. The State resource defines a set of values which represent the state of Risk." ;
     oslc:name "stateOfRisk";
     oslc:occurs oslc:exactly-one;
     oslc:valueType oslc:AnyResource

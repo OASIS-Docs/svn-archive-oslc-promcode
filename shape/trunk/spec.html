@@ -209,7 +209,7 @@ span.note, span.issue { padding: .1em .5em .15em; }
   
     <h2 property="bibo:subtitle" id="subtitle">OASIS Working Draft</h2>
   
-  <h2 id="x17-december-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-12-17T04:34:07.000Z"><time class="dt-published" datetime="2015-12-17">17 December 2015</time></h2>
+  <h2 id="x24-december-2015" property="dcterms:issued" datatype="xsd:dateTime" content="2015-12-24T02:54:35.000Z"><time class="dt-published" datetime="2015-12-24">24 December 2015</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -402,8 +402,8 @@ Collaborative Software Development
 <p>Figure 2 illustrates an abstract model of the PROMCODE Architecture. The goal of PROMCODE Architecture is to enable to exchange the project management data through the PROMCODE specification between multiple different data models of project management, which are used in multiple different organizations under different management models.</p>
 <p>To meet the goal, the PROMCODE specification consists of two layers: PROMCODE Domain Model and PROMCODE Resource as illustrated in Figure 2. The PROMCODE Domain Model is an abstract definition of the structure of the project management data to be exchanged. The Domain Model is derived from common knowledge of project management [<cite><a href="#bib-PMBOK5" class="bibref">PMBOK5</a></cite>] and practice of contracted delivery of software and systems [<cite><a href="#bib-PROMCODE13" class="bibref">PROMCODE13</a></cite>], [<cite><a href="#bib-PROMCODE14" class="bibref">PROMCODE14</a></cite>].</p>
 <p>The PROMCODE Resource defines the data schema of the Domain Model data in terms of RDF resources. The PROMCODE Architecture assumes OSLC Core 3.0 [<cite><a href="#bib-OSLCCore3" class="bibref">OSLCCore3</a></cite>] and W3C LDP (Linked Data Platform) [<cite><a href="#bib-LDP" class="bibref">LDP</a></cite>] as the underlying platform. Therefore, the PROMCODE resource is defined based on the OSLC Core 3.0 and W3C LDP.</p>
-<p>The PROMCODE client and server are adapters to coordinate the mapping of the organization-specific data model from and to PROMCODE resource, respectively. The interaction between the clients and servers is based on Resource-Oriented manner [<cite><a href="#bib-ROA" class="bibref">ROA</a></cite>] with HTTP [<cite><a href="#bib-HTTP11" class="bibref">HTTP11</a></cite>].</p>
-<p>For example, Supplier B1 and B2 map their project management data in B1-specific PM Data and B2-Specific PM Data to PROMCODE Resource through their PROMCODE Servers. Acquirer A can collect the project management data of Suppliers B1 and B2 by mapping the PROMCODE Resource of B1 and B2 to A-Specific PM Data. Therefore, PROMCODE Specification can avoid combinatorial complexity of converting data across the different data models. With PROMCODE specification, Acquirer can collect the project status in real-time with high degree of traceability [<cite><a href="#bib-PROMCODE13" class="bibref">PROMCODE13</a></cite>].</p>
+<p>The PROMCODE client and server are adapters to coordinate the mapping of the organization-specific data model from and to PROMCODE resource, respectively. The interaction between the clients and servers is based on the Resource-Oriented manner [<cite><a href="#bib-ROA" class="bibref">ROA</a></cite>] with HTTP [<cite><a href="#bib-HTTP11" class="bibref">HTTP11</a></cite>].</p>
+<p>For example, Supplier B1 and B2 map their project management data into B1-specific PM Data and B2-Specific PM Data to PROMCODE Resource through their PROMCODE Servers. Acquirer A can collect the project management data of Suppliers B1 and B2 by mapping the PROMCODE Resource of B1 and B2 to A-Specific PM Data. Therefore, PROMCODE Specification can avoid the combinatorial complexity of converting data across the different data models. With PROMCODE specification, Acquirer can collect the project status in real-time with a high degree of traceability [<cite><a href="#bib-PROMCODE13" class="bibref">PROMCODE13</a></cite>].</p>
 <figure id="fig-PROMCODE-architecture">
 <img src="img/PROMCODEArchitecture.png" width="80%">
 <figcaption>Fig. <span class="figno">2</span> <span class="fig-title">
@@ -433,19 +433,19 @@ PROMCODE Architecture
 Acquirer
 </dt>
 <dd>
-An Acquirer is an entity to acquire software and/or system(s).
+Acquirer is an entity to acquire software and/or system(s).
 </dd>
 <dt>
 Supplier
 </dt>
 <dd>
-A Supplier is an entity to supply software and/or system(s) to be delivered to an Acquirer.
+Supplier is an entity to supply software and/or system(s) to be delivered to an Acquirer.
 </dd>
 <dt>
 Project
 </dt>
 <dd>
-A Project is a temporary endeavor undertaken to create unique software and/or system(s) [<cite><a href="#bib-PMBOK5" class="bibref">PMBOK5</a></cite>].
+Project is a temporary endeavor undertaken to create unique software and/or system(s) [<cite><a href="#bib-PMBOK5" class="bibref">PMBOK5</a></cite>].
 </dd>
 <dt>
 Project Management
@@ -457,25 +457,25 @@ Project Management is the application of knowledge, skills, tools, techniques, t
 PROMCODE Resource
 </dt>
 <dd>
-A PROMCODE Resource is an LDP Resource [<cite><a href="#bib-LDP" class="bibref">LDP</a></cite>] to represent project management data.
+PROMCODE Resource is an LDP Resource [<cite><a href="#bib-LDP" class="bibref">LDP</a></cite>] to represent project management data.
 </dd>
 <dt>
 PROMCODE Service
 </dt>
 <dd>
-A PROMCODE service is a service to exchange project management data defined by the PROMCODE resource.
+PROMCODE service is a service to exchange project management data defined by the PROMCODE resource.
 </dd>
 <dt>
 PROMCODE Server
 </dt>
 <dd>
-A PROMCODE Server is an OSLC Server [<cite><a href="#bib-OSLCCore3" class="bibref">OSLCCore3</a></cite>], which complies with the LDP Server that also supports the capabilities defined by the PROMCODE specification. See Server [<cite><a href="#bib-HTTP11" class="bibref">HTTP11</a></cite>] and LDP Server [<cite><a href="#bib-LDP" class="bibref">LDP</a></cite>].
+PROMCODE Server is an OSLC Server [<cite><a href="#bib-OSLCCore3" class="bibref">OSLCCore3</a></cite>], which complies with the LDP Server that also supports the capabilities defined by the PROMCODE specification. See Server [<cite><a href="#bib-HTTP11" class="bibref">HTTP11</a></cite>] and LDP Server [<cite><a href="#bib-LDP" class="bibref">LDP</a></cite>].
 </dd>
 <dt>
 PROMCODE Client
 </dt>
 <dd>
-A PROMCODE Client is an OSLC Client [<cite><a href="#bib-OSLCCore3" class="bibref">OSLCCore3</a></cite>], which complies with the LDP Client that uses the capabilities defined by the PROMCODE specification. See Client [<cite><a href="#bib-HTTP11" class="bibref">HTTP11</a></cite>] and LDP Client [<cite><a href="#bib-LDP" class="bibref">LDP</a></cite>].
+PROMCODE Client is an OSLC Client [<cite><a href="#bib-OSLCCore3" class="bibref">OSLCCore3</a></cite>], which complies with the LDP Client that uses the capabilities defined by the PROMCODE specification. See Client [<cite><a href="#bib-HTTP11" class="bibref">HTTP11</a></cite>] and LDP Client [<cite><a href="#bib-LDP" class="bibref">LDP</a></cite>].
 </dd>
 </dl>
 </section>
@@ -526,7 +526,7 @@ PROMCODE Domain Model
 </section>
 <section rel="bibo:Chapter" resource="#workitem" typeof="bibo:Chapter" id="workitem" class="level3">
 <h4 id="h4_workitem" role="heading" aria-level="3"><span class="secno">4.1.2 </span>WorkItem</h4>
-<p>A work item describes an activity to be performed in a software development contract. It adds detail to the description of work that is described by a scope item. These details typically include cost, schedule, and resource requirements. The set of all work items in a project form a work breakdown structure.</p>
+<p>A work item describes an activity to be performed in a software development contract. It adds detail to the description of the work that is described by a scope item. These details typically include cost, schedule, and resource requirements. The set of all work items in a project form a work breakdown structure.</p>
 <p>A WorkItem is an entity to represent the supplier’s internal activity. For example, it may represent a development phase such as analysis, design, implementation, or test. It may also represent a finer grained activity such as document writing, reviewing, or coding. A WorkItem is a managed unit of activity required to implement a ScopeItem or to produce an Artifact.</p>
 <p>Progress of a WorkItem is managed by comparing planned and actual dates on which it is started and ended.</p>
 <p>A WorkItem can be decomposed into finer grained WorkItems to be used in detailed management. A coarse grained WorkItem is used to aggregate a set of finer grained WorkItems.</p>
@@ -732,7 +732,7 @@ PROMCODE Domain Model
 <section rel="bibo:Chapter" resource="#issuecollection" typeof="bibo:Chapter" id="issuecollection" class="level3">
 <h4 id="h4_issuecollection" role="heading" aria-level="3"><span class="secno">4.1.10 </span>IssueCollection</h4>
 <p>An issue collection is a collection, or a snapshot, of issues.</p>
-<p>Only Issues can be collected in an IssueCollection. It may collects all Issues of the Project on a specific date, however, it also may collect Issues of some category, such as status, priority, related ScopeItem, and so on.</p>
+<p>Only Issues can be collected in an IssueCollection. It may collect all Issues of the Project on a specific date, however, it also may collect Issues of some category, such as status, priority, related ScopeItem, and so on.</p>
 <ul>
 <li>Super Class
 <ul>
@@ -776,7 +776,7 @@ PROMCODE Domain Model
 <h4 id="h4_measure" role="heading" aria-level="3"><span class="secno">4.1.12 </span>Measure</h4>
 <p>A measure is an observation of some measurable quality aspect of an artifact.</p>
 <p>A Measure has a metric such as “number of lines of codes (LOC)”, “number of found bugs”, and so on.</p>
-<p>It also has a unit type which designate what is the unit of the numbered value, for example, whether “1” means one line or one kilo lines. A Measure must be either targeted by one Artifact or observed by one Measurement.</p>
+<p>It also has a unit type which designates what is the unit of the numbered value, for example, whether “1” means one line or one kilo lines. A Measure must be either targeted by one Artifact or observed by one Measurement.</p>
 <ul>
 <li>Attributes
 <ul>
@@ -1399,7 +1399,7 @@ Inline Resource
 GET(<em title="MUST" class="rfc2119">MUST</em>)
 </td>
 <td>
-GET request on <code>Measure</code> resources returns <code>Measure</code> resources as inline resources of an <code>Artifact</code> or a <code>Measurement</code>.
+GET request for <code>Measure</code> resources returns <code>Measure</code> resources as inline resources of an <code>Artifact</code> or a <code>Measurement</code>.
 </td>
 </tr>
 <tr>
@@ -1463,7 +1463,7 @@ Not Supported.
 PUT/PATCH
 </td>
 <td>
-Updates the resource with request body.
+Updates the resource with the request body.
 </td>
 </tr>
 <tr>
@@ -1862,7 +1862,7 @@ Deletes the resource.
 </section>
 <section rel="bibo:Chapter" resource="#workitem-1" typeof="bibo:Chapter" id="workitem-1" class="level3">
 <h4 id="h4_workitem-1" role="heading" aria-level="3"><span class="secno">6.2.7 </span>WorkItem</h4>
-<p>A <code>WorkItem</code> describes an activity to be performed in a software development contract. It adds details to the description of work that is described by a <code>ScopeItem</code>. These details typically include cost, schedule, and resource requirements. The set of all <code>WorkItem</code>s in a project forms a work breakdown structure.</p>
+<p>A <code>WorkItem</code> describes an activity to be performed in a software development contract. It adds details to the description of the work that is described by a <code>ScopeItem</code>. These details typically include cost, schedule, and resource requirements. The set of all <code>WorkItem</code>s in a project forms a work breakdown structure.</p>
 <p>A <code>WorkItem</code> is a managed unit of activity required to implement a <code>ScopeItem</code> or to produce an <code>Artifact</code>.</p>
 <p>A <code>WorkItem</code> can be decomposed into finer grained <code>WorkItem</code>s to be used in detailed management. A coarse grained <code>WorkItem</code> is used to aggregate a set of finer grained <code>WorkItem</code>s.</p>
 <ul>
@@ -2071,7 +2071,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Either</td>
   <td>Unspecified</td>
-  <td>metric is a relation between a Measure and a Metric. It defines type of size of Measure.</td>
+  <td>metric is a relation between a Measure and a Metric. It defines the type of size of Measure.</td>
 </tr>
 
 <tr>
@@ -2081,7 +2081,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Either</td>
   <td>Unspecified</td>
-  <td>unitOfMeasure is a relation between a Measure and a UnitOfMeasure. It is unit of volume. If acquirer sums up same type of measures in report, the value should be converted according to the unit.</td>
+  <td>unitOfMeasure is a relation between a Measure and a UnitOfMeasure. It is a unit of volume. If an acquirer sums up the same type of measures in the report, the value should be converted according to the unit.</td>
 </tr>
 
 <tr>
@@ -2091,14 +2091,14 @@ Deletes the resource.
   <td>decimal</td>
   <td>Either</td>
   <td>Unspecified</td>
-  <td>value is a property of a Measure. It is either the actual value of a Measurement or criteria value of a target Artifact.</td>
+  <td>value is a property of a Measure. It is either the actual value of a Measurement or the criteria value of a target Artifact.</td>
 </tr>
 
 </tbody></table>
 </section>
 <section rel="bibo:Chapter" resource="#risk-1" typeof="bibo:Chapter" id="risk-1" class="level3">
 <h4 id="h4_risk-1" role="heading" aria-level="3"><span class="secno">6.2.10 </span>Risk</h4>
-<p>A <code>Risk</code> is a potential problem that must be controlled before it occurs in order to meet the objectives of the <code>Project</code>. Failure to control the situation may result in negative consequences for the <code>Project</code>, such as a schedule delay.</p>
+<p><code>Risk</code> is a potential problem that must be controlled before it occurs in order to meet the objectives of the <code>Project</code>. Failure to control the situation may result in negative consequences for the <code>Project</code>, such as a schedule delay.</p>
 <p>After a <code>Risk</code> actually occurs, it typically becomes an <code>Issue</code>.</p>
 <ul>
 <li><strong>Name:</strong> <code>Risk</code></li>
@@ -2150,7 +2150,7 @@ Deletes the resource.
   <td>AnyResource</td>
   <td>Either</td>
   <td>Unspecified</td>
-  <td>stateOfRisk is a relation between a Risk and a State. The State resources defines set of values which represent state of the Risk.</td>
+  <td>stateOfRisk is a relation between a Risk and a State. The State resource defines a set of values which represent the state of Risk.</td>
 </tr>
 
 </tbody></table>
@@ -2198,7 +2198,7 @@ Deletes the resource.
   <td>dateTime</td>
   <td>Either</td>
   <td>Unspecified</td>
-  <td>raisedDate is an optional property of an Issue. It is the raised date of the Issue.Its value is a date-time.</td>
+  <td>raisedDate is an optional property of an Issue. It is the raised date of the Issue. Its value is a date-time.</td>
 </tr>
 
 <tr>
@@ -2208,7 +2208,7 @@ Deletes the resource.
   <td>AnyResource</td>
   <td>Either</td>
   <td>Unspecified</td>
-  <td>stateOfIssue is a relation between an Issue and a State. The State resources defines set of values which represent state of the Issue.</td>
+  <td>stateOfIssue is a relation between an Issue and a State. The State resource defines a set of values which represent the state of Issue.</td>
 </tr>
 
 </tbody></table>
@@ -2294,7 +2294,7 @@ Deletes the resource.
   <td>string</td>
   <td>Either</td>
   <td>Unspecified</td>
-  <td>An idetifier for a ManagedItemCollection.</td>
+  <td>An identifier for a ManagedItemCollection.</td>
 </tr>
 
 <tr>
@@ -2336,7 +2336,7 @@ Deletes the resource.
 <ul>
 <li><strong>Name:</strong> <code>RiskCollection</code></li>
 <li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#RiskCollection</code></li>
-<li><strong>Summary:</strong> Shape resource of an RiskCollection which has ext:extendsShape relation to ManagedItemCollection.</li>
+<li><strong>Summary:</strong> Shape resource of a RiskCollection which has ext:extendsShape relation to ManagedItemCollection.</li>
 
 </ul>
 
@@ -2370,7 +2370,7 @@ Deletes the resource.
 </section>
 <section rel="bibo:Chapter" resource="#issuecollectioncontainer" typeof="bibo:Chapter" id="issuecollectioncontainer" class="level3">
 <h4 id="h4_issuecollectioncontainer" role="heading" aria-level="3"><span class="secno">6.2.15 </span>IssueCollectionContainer</h4>
-<p>An <code>IssueCollectionContainer</code> resource is a container for an <code>IssueCollection</code> resources. An <code>IssueCollection</code> resource can be created by sending an <code>HTTP POST</code> request to an <code>IssueCollectionContainer</code> resource.</p>
+<p>An <code>IssueCollectionContainer</code> resource is a container for an <code>IssueCollection</code> resource. An <code>IssueCollection</code> resource can be created by sending an <code>HTTP POST</code> request to an <code>IssueCollectionContainer</code> resource.</p>
 <ul>
 <li><strong>Name:</strong> <code>IssueCollection</code></li>
 <li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#IssueCollection</code></li>
@@ -2485,7 +2485,7 @@ Deletes the resource.
 </section>
 <section rel="bibo:Chapter" resource="#plan-1" typeof="bibo:Chapter" id="plan-1" class="level3">
 <h4 id="h4_plan-1" role="heading" aria-level="3"><span class="secno">6.2.18 </span>Plan</h4>
-<p>A <code>Plan</code> is a <code>ManagedItemCollection</code> which is typically a collection of planned <code>ScopeItems</code>, <code>WorkItems</code>, and <code>Artifacts</code> together with <code>Measure</code>s. However, a <code>Plan</code> may collect any type of <code>ManagedItems</code>.</p>
+<p>A <code>Plan</code> is a <code>ManagedItemCollection</code> which is typically a collection of planned <code>ScopeItems</code>, <code>WorkItems</code>, and <code>Artifacts</code> together with the <code>Measure</code>s. However, a <code>Plan</code> may collect any type of <code>ManagedItems</code>.</p>
 <ul>
 <li><strong>Name:</strong> <code>Plan</code></li>
 <li><strong>URI: </strong> <code>http://open-services.net/ns/promcode#Plan</code></li>
@@ -2656,7 +2656,7 @@ Deletes the resource.
   <td><code>oslc_promcode:date</code></td>
   <td>Exactly-one</td>
   <td>unspecified</td>
-  <td>dataTime</td>
+  <td>dateTime</td>
   <td>Either</td>
   <td>Unspecified</td>
   <td>date is either a property of Measurements or a property of ManagementItemCollection. It is the date on which the measurement was made when it is used in Measurements. It is the date on which the collection is held when it is used in ManagedItemCollection. </td>
@@ -2693,7 +2693,7 @@ Deletes the resource.
 <code>http://open-services.net/ns/promcode#</code></p>
 <p>The OSLC PROMCODE vocabulary defines scope items, work items, artifacts, issues 
 and other related project management concepts that arise in contracted delivery projects.
-In contracted delivery, an acquirer specifies work to be performed by a supplier.</p>
+In contracted delivery, an acquirer specifies the work to be performed by a supplier.</p>
 <strong>See Also:</strong><ul>
   
     <li><a href="https://www.oasis-open.org/apps/org/workgroup/oslc-promcode/">https://www.oasis-open.org/apps/org/workgroup/oslc-promcode/</a></li>
@@ -2756,7 +2756,7 @@ It may collect all Issues of the Project on a specific date, however, it also ma
 <p>
 <verbatim>http://open-services.net/ns/promcode#IssueCollectionContainer</verbatim>
 <em>IssueCollectionContainer</em> is an RDFS class.</p>
-<p>An IssueCollectionContainer resource is a container for an IssueCollection resources. 
+<p>An IssueCollectionContainer resource is a container for an IssueCollection resource. 
 An IssueCollection resource can be created by sending an HTTP POST request to an IssueCollectionContainer resource.</p>
 
 </section>
@@ -2933,7 +2933,7 @@ It defines the boundaries of the project.</p>
 <verbatim>http://open-services.net/ns/promcode#WorkItem</verbatim>
 <em>WorkItem</em> is an RDFS class.</p>
 <p>A WorkItem resource describes an activity to be performed in a software development contract. 
-It adds detail to the description of work that is described by a ScopeItem.
+It adds detail to the description of the work that is described by a ScopeItem.
 These details typically include cost, schedule, and resource requirements.
 The set of all WorkItems in a Project form a work breakdown structure.</p>
 
@@ -2988,8 +2988,8 @@ The supplier or the acquirer identifies which snapshot should belong to a Projec
 <verbatim>http://open-services.net/ns/promcode#collects</verbatim>
 <em>collects</em> is an RDF property.</p>
 <p>collects is a relation between a ManagedItemCollection and ManagedItems. 
-Subclass of ManagedItemCollection such as Plan or Report collects any combination of subclass such as ScopeItem, WorkItem or Artifact.
-On the other hand, IssueCollection collecs only Issues. RiskCollection collects only Risks.</p>
+A subclass of ManagedItemCollection such as Plan or Report collects any combination of subclasses such as ScopeItem, WorkItem and Artifact.
+On the other hand, IssueCollection collects only Issues. RiskCollection collects only Risks.</p>
 
 </section>
 
@@ -3079,7 +3079,7 @@ A Measurement measures an Artifact.</p>
 <verbatim>http://open-services.net/ns/promcode#metric</verbatim>
 <em>metric</em> is an RDF property.</p>
 <p>metric is a relation between a Measure and a Metric.
-It defines type of size of Measure. </p>
+It defines the type of size of Measure. </p>
 
 </section>
 
@@ -3089,7 +3089,7 @@ It defines type of size of Measure. </p>
 <verbatim>http://open-services.net/ns/promcode#metricOfScopeItemSize</verbatim>
 <em>metricOfScopeItemSize</em> is an RDF property.</p>
 <p>metricOfScopeItemSize is a relation between a Project and a Metric.
-It defines metric of size which all the ScopeItems in the project refer to. </p>
+It defines a metric of a size which all the ScopeItems in the project refer to. </p>
 
 </section>
 
@@ -3098,7 +3098,7 @@ It defines metric of size which all the ScopeItems in the project refer to. </p>
 <p>
 <verbatim>http://open-services.net/ns/promcode#observes</verbatim>
 <em>observes</em> is an RDF property.</p>
-<p>observes is a relation bewteen a Measurement and a Measure.
+<p>observes is a relation between a Measurement and a Measure.
 One Measurement observes zero or many Measures.</p>
 
 </section>
@@ -3188,7 +3188,7 @@ Its value is a date-time.</p>
 <p>
 <verbatim>http://open-services.net/ns/promcode#representedBy</verbatim>
 <em>representedBy</em> is an RDF property.</p>
-<p>representedBy is a relation between a WorkItem and person in charge.
+<p>representedBy is a relation between a WorkItem and the person in charge.
 A work item may be represented by a person who acts as the contact for the WorkItem.
 This person is responsible for the progress of the WorkItem.
 This person may or may not actually do the required work.</p>
@@ -3201,7 +3201,7 @@ This person may or may not actually do the required work.</p>
 <verbatim>http://open-services.net/ns/promcode#requiredBy</verbatim>
 <em>requiredBy</em> is an RDF property.</p>
 <p>requiredBy is a relation either between a WorkItem and an Artifact, or between a WorkItem and a ScopeItem.
-A WorkItem, such as reviewing design, is required by producing Artifacts such as reviewing record.
+A WorkItem, such as reviewing the design, is required by producing Artifacts such as reviewing records.
 The WorkItem is required by implementing Scopes.
 </p>
 
@@ -3231,7 +3231,7 @@ The WorkItem is required by implementing Scopes.
 <verbatim>http://open-services.net/ns/promcode#stateOfIssue</verbatim>
 <em>stateOfIssue</em> is an RDF property.</p>
 <p>stateOfIssue is a relation between an Issue and a State.
-The State resources defines set of values which represent state of the Issue.</p>
+The State resource defines a set of values which represent the state of Issue.</p>
 
 </section>
 
@@ -3241,7 +3241,7 @@ The State resources defines set of values which represent state of the Issue.</p
 <verbatim>http://open-services.net/ns/promcode#stateOfRisk</verbatim>
 <em>stateOfRisk</em> is an RDF property.</p>
 <p>stateOfRisk is a relation between a Risk and a State.
-The State resources defines set of values which represent state of the Risk.</p>
+The State resource defines a set of values which represent the state of Risk.</p>
 
 </section>
 
@@ -3260,8 +3260,8 @@ The State resources defines set of values which represent state of the Risk.</p>
 <verbatim>http://open-services.net/ns/promcode#unitOfMeasure</verbatim>
 <em>unitOfMeasure</em> is an RDF property.</p>
 <p>unitOfMeasure is a relation between a Measure and a UnitOfMeasure. 
-It is unit of volume. 
-If acquirer sums up same type of measures in report, the value should be converted according to the unit.</p>
+It is a unit of volume. 
+If an acquirer sums up the same type of measures in report, the value should be converted according to the unit.</p>
 
 </section>
 
@@ -3271,8 +3271,8 @@ If acquirer sums up same type of measures in report, the value should be convert
 <verbatim>http://open-services.net/ns/promcode#unitOfScopeItemSize</verbatim>
 <em>unitOfScopeItemSize</em> is an RDF property.</p>
 <p>unitOfScopeItemSize is a relation between a Project and a UnitOfMeasure. 
-It is unit of volume. 
-It defines volume of size which all the ScopeItems in the Project refer to. </p>
+It is a unit of volume. 
+It defines a volume of size which all the ScopeItems in the Project refer to. </p>
 
 </section>
 
@@ -3282,7 +3282,7 @@ It defines volume of size which all the ScopeItems in the Project refer to. </p>
 <verbatim>http://open-services.net/ns/promcode#value</verbatim>
 <em>value</em> is an RDF property.</p>
 <p>value is a property of a Measure.
-It is either the actual value of a Measurement or criteria value of an Artifact.</p>
+It is either the actual value of a Measurement or the criteria value of an Artifact.</p>
 
 </section>
 
@@ -3293,7 +3293,7 @@ It is either the actual value of a Measurement or criteria value of an Artifact.
 </section>
 
 <div class="note"><div id="h_note_1" role="heading" aria-level="3" class="note-title"><span>Note</span>: Non-normative note on sequenceNumber</div><p class="">
-The property sequenceNumber is motivated by the need to visually display a list of some ManagedItems (such as a list of ScopeItems, a list of some WorkItems a list of Issues, and so forth) by a management tool such as spreadsheet during the course of project management. When such a list is displayed, it is natural to require that a list follows some order for consistency and for better user experience. The property is introduced for that. It is required that sequenceNumber is unique in all the resources of the same resource type of ManagedItem, i.e., ScopItem, WorkItem, Artifact, Issues and Risk. Actual values and how they are assigned are not specified by the standard.
+The property sequenceNumber is motivated by the need to visually display a list of some ManagedItems (such as a list of ScopeItems, a list of some WorkItems a list of Issues, and so forth) by a management tool such as spreadsheet during the course of project management. When such a list is displayed, it is natural to require that a list follows some order for consistency and for a better user experience. The property is introduced for that. It is required that sequenceNumber is unique in all the resources of the same resource type of ManagedItem, i.e., ScopItem, WorkItem, Artifact, Issues and Risk. Actual values and how they are assigned are not specified by the standard.
 </p></div>
 </section>
 </section>
@@ -3313,51 +3313,51 @@ Scope of Use Cases
 </span></figcaption>
 </figure>
 <p>The PROMCODE specification is applicable for project planning, execution and control process.</p>
-<p>In this section, there are eight scenarios are described, i.e., project planning, starting, status reporting, schedule problem, quality problems, plan change, issue management and risk management. Each scenario explains how to apply PROMCODE format data to exchange information between an acquirer and a supplier.</p>
+<p>In this section, there are eight scenarios are described, i.e., project planning, starting, status reporting, schedule problems, quality problems, plan change, issue management and risk management. Each scenario explains how to apply PROMCODE format data to exchange information between an acquirer and a supplier.</p>
 <p>We use the terms defined in <a href="#terminology">Terminology</a> to describe use case scenarios.</p>
 </section>
 <section rel="bibo:Chapter" resource="#project-planning" typeof="bibo:Chapter" id="project-planning" class="level3">
 <h4 id="h4_project-planning" role="heading" aria-level="3"><span class="secno">7.1.2 </span>Project Planning</h4>
-<p><strong>Precnditions</strong></p>
-<p>Project initiation is already completed. Project plan and target goal are agreed by the all stakeholders. The plan includes project duration, scopes, supporting work items, artifacts and target quality of the artifacts. An acquirer and a supplier also agree on metric and unit size of scopes.</p>
+<p><strong>Preconditions</strong></p>
+<p>Project initiation is already completed. Project plan and target goal are agreed by all the stakeholders. The plan includes project duration, scopes, supporting work items, artifacts and target quality of the artifacts. An acquirer and a supplier also agree on metric and unit size of scopes.</p>
 <p><strong>Scenario</strong></p>
 <ol type="1">
-<li><p>An acquirer create an initial plan.</p></li>
+<li><p>An acquirer creates an initial plan.</p></li>
 <li><p>According to the initial plan, the acquirer generates necessary resources such as 'Project', 'Plan', 'ScopeItem', 'WorkItem', 'Artifact' and 'Measure' resources with planned value in the project management tool 'A'.</p></li>
 <li><p>The project management tool 'A' push these resources to the PROMCODE server.</p></li>
-<li><p>The PROMCODE server accepts PROMCODE resources and publishes URL for each resource.</p></li>
+<li><p>The PROMCODE server accepts PROMCODE resources and publishes a URL for each resource.</p></li>
 <li><p>The acquirer gets the URL and notifies a supplier of the URL.</p></li>
 </ol>
 <p>In the project execution phase, there are four use cases, i.e., project start, status reporting, status aggregation and project closing.</p>
 </section>
 <section rel="bibo:Chapter" resource="#project-execution-and-control" typeof="bibo:Chapter" id="project-execution-and-control" class="level3">
 <h4 id="h4_project-execution-and-control" role="heading" aria-level="3"><span class="secno">7.1.3 </span>Project Execution and Control</h4>
-<p>After starting the project, the tasks assigned to each project members are executed and monitored by their project manager. The project information is summarized according to predefined project measures. Usually, the acquirer's project manager collects all suppliers’ report and reviews it periodically. If a problem is found, the acquirer's project manager plans to fix it. Sometimes, new project goal is introduced during project execution, and initial project plan including project scope, work items and artifacts has to be modified. At the end of the project, all target measurers are achieved and the project is closed.</p>
+<p>After starting the project, the tasks assigned to each project members are executed and monitored by their project manager. The project information is summarized according to predefined project measures. Usually, the acquirer's project manager collects all suppliers’ report and reviews it periodically. If a problem is found, the acquirer's project manager plans to fix it. Sometimes, a new project goal is introduced during project execution, and the initial project plan including project scope, work items and artifacts has to be modified. At the end of the project, all target measurers are achieved and the project is closed.</p>
 </section>
 <section rel="bibo:Chapter" resource="#project-start" typeof="bibo:Chapter" id="project-start" class="level3">
 <h4 id="h4_project-start" role="heading" aria-level="3"><span class="secno">7.1.4 </span>Project start</h4>
 <p>Project start scenario is considered as preparation for subsequent scenarios. Systems and data flow are described in <a href="#project-start-1">Project start</a></p>
 <p><strong>Preconditions</strong></p>
-<p>An acquire collects project information from suppliers and summarize them in their project management tool 'A'. On the other hand, a supplier uses different type of project management tool 'S' to collect project information from team members. Each tool can convert project information to PROMCODE data format. These tools also submit or retrieve PROMCODE resources from PROMCODE server.</p>
+<p>An acquire collects project information from suppliers and summarize them in their project management tool 'A'. On the other hand, a supplier uses a different type of project management tool 'S' to collect project information from team members. Each tool can convert project information to PROMCODE data format. These tools also submit or retrieve PROMCODE resources from PROMCODE server.</p>
 <p>Just before starting a project, an acquirer and a supplier must agree on project rules. The rules include status variation for issue and risk.</p>
 <p><strong>Scenario</strong></p>
 <ol type="1">
-<li><p>An acquirer fills actual staring date of project in the project management tool 'A' and submits it to the PROMCODE server.</p></li>
+<li><p>An acquirer fills actual starting date of the project in the project management tool 'A' and submits it to the PROMCODE server.</p></li>
 <li><p>The PROMCODE server updates PROMCODE resources.</p></li>
-<li><p>A supplier set URLs, which is notified by the acquirer, to their project management tool 'S'.</p></li>
+<li><p>A supplier sets URLs, which is notified by the acquirer, to their project management tool 'S'.</p></li>
 <li><p>The project management tool 'S' retrieves the latest project information from PROMCODE server.</p></li>
 </ol>
 </section>
 <section rel="bibo:Chapter" resource="#status-reporting" typeof="bibo:Chapter" id="status-reporting" class="level3">
 <h4 id="h4_status-reporting" role="heading" aria-level="3"><span class="secno">7.1.5 </span>Status reporting</h4>
-<p>Status reporting scenario is periodical process during project execution. Systems and data flow are described in <a href="#status-reporting-1">Status reporting</a>.</p>
+<p>Status reporting scenario is a periodical process during project execution. Systems and data flow are described in <a href="#status-reporting-1">Status reporting</a>.</p>
 <p><strong>Preconditions</strong></p>
 <p>The acquirer and the supplier agree on reporting data and its deadline. The PROMCODE server intermediates reporting information from the supplier to the acquirer. The supplier and acquirer use their own project management tool.</p>
 <p><strong>Scenario</strong></p>
 <ol type="1">
 <li><p>An acquirer defines an initial 'Report' resource which specify collecting resources in the project management tool 'A' and pushes it to the PROMCODE server.</p></li>
 <li><p>The PROMCODE server registers the 'Report' resource and publishes the URL.</p></li>
-<li><p>The acquirer get the URL and notifies the supplier of the URL.</p></li>
+<li><p>The acquirer gets the URL and notifies the supplier of the URL.</p></li>
 <li><p>The supplier gets the "Report" and related resources, and updates its progress in the project management tool 'S'.</p></li>
 <li><p>The tool 'S' pushes the updated resources to the PROMCODE server as their periodical report.</p></li>
 <li><p>The project management tool 'A' retrieves the "Report" and related resources from PROMCODE server.</p></li>
@@ -3365,7 +3365,7 @@ Scope of Use Cases
 </section>
 <section rel="bibo:Chapter" resource="#review-and-actions-for-schedule-problems" typeof="bibo:Chapter" id="review-and-actions-for-schedule-problems" class="level3">
 <h4 id="h4_review-and-actions-for-schedule-problems" role="heading" aria-level="3"><span class="secno">7.1.6 </span>Review and actions for schedule problems</h4>
-<p>Review and actions for schedule problems scenario is one of the typical event driven process during project execution. Systems and data flow is described in <a href="#review-and-actions-for-schedule-problems-1">Review and actions for schedule problems</a>.</p>
+<p>Review and actions for schedule problems scenario is one of the typical event driven process during project execution. Systems and data flow are described in <a href="#review-and-actions-for-schedule-problems-1">Review and actions for schedule problems</a>.</p>
 <p><strong>Preconditions</strong></p>
 <p>Status reporting is periodically executed from suppliers to the acquirer.</p>
 <p><strong>Scenario</strong></p>
@@ -3383,10 +3383,10 @@ Scope of Use Cases
 <li><p>Based on the interaction, the acquirer takes one of the following actions.</p>
 <ol type="1">
 <li><p>No formal action, but with notice on the situation to monitor.</p></li>
-<li><p>Take actions to address issue raised by the supplier without plan change.</p></li>
+<li><p>Take action to address issues raised by the supplier without plan change.</p></li>
 <li><p>Escalate to stakeholders for possible plan change.</p></li>
 </ol></li>
-<li><p>If it is necessary, plan will be changed. See details in <a class="fig-ref" href="#plan-change">Plan Change</a> scenario.</p></li>
+<li><p>If it is necessary, plan will be changed. See details in the <a class="fig-ref" href="#plan-change">Plan Change</a> scenario.</p></li>
 </ol>
 </section>
 <section rel="bibo:Chapter" resource="#review-and-actions-for-quality-problems" typeof="bibo:Chapter" id="review-and-actions-for-quality-problems" class="level3">
@@ -3396,8 +3396,8 @@ Scope of Use Cases
 <p>Status reporting is periodically executed from suppliers to the acquirer.</p>
 <p><strong>Scenario</strong></p>
 <ol type="1">
-<li><p>The acquirer compares previous report and current report and highlights the difference.</p></li>
-<li><p>Reviews the difference and raises a concern if the progress is not sufficient and there is a risk of not meeting quality goal.</p></li>
+<li><p>The acquirer compares the previous report and current report and highlights the difference.</p></li>
+<li><p>Reviews the difference and raises a concern if the progress is not sufficient and there is a risk of not meeting quality goals.</p></li>
 <li><p>The acquirer interacts with the supplier on further update.</p>
 <ol type="1">
 <li><p>Reasons of the current problem</p></li>
@@ -3406,17 +3406,17 @@ Scope of Use Cases
 </ol></li>
 <li><p>Based on the interaction, the acquirer takes one of the following actions.</p>
 <ol type="1">
-<li><p>Stay with current plan and monitor the issue raised by the supplier.</p></li>
+<li><p>Stay with the current plan and monitor the issue raised by the supplier.</p></li>
 <li><p>Escalate to stakeholders for possible plan change.</p></li>
 </ol></li>
-<li><p>If it is necessary, actions will be taken place. See details in <a class="fig-ref" href="#plan-change">Plan Change</a> scenario.</p></li>
+<li><p>If it is necessary, actions will be taken place. See details in the <a class="fig-ref" href="#plan-change">Plan Change</a> scenario.</p></li>
 </ol>
 </section>
 <section rel="bibo:Chapter" resource="#plan-change" typeof="bibo:Chapter" id="plan-change" class="level3">
 <h4 id="h4_plan-change" role="heading" aria-level="3"><span class="secno">7.1.8 </span>Plan change</h4>
 <p>Plan change scenario may occur if a plan does not look achievable. Systems and data flow are described in <a href="#plan-change-1">Plan change</a></p>
 <p><strong>Preconditions</strong></p>
-<p>All stakeholders of the project agree to change project goal for some reason. Typical reason is schedule delay, quality concern, or change of requirements.</p>
+<p>All stakeholders of the project agree to change the project goal for some reason. Typical reason is schedule delay, quality concern, or change of requirements.</p>
 <p><strong>Scenario</strong></p>
 <ol type="1">
 <li><p>The acquirer determines to change current plan. The acquirer notifies the supplier of changes of the plan.</p></li>
@@ -3428,9 +3428,9 @@ Scope of Use Cases
 </section>
 <section rel="bibo:Chapter" resource="#risk-management" typeof="bibo:Chapter" id="risk-management" class="level3">
 <h4 id="h4_risk-management" role="heading" aria-level="3"><span class="secno">7.1.9 </span>Risk management</h4>
-<p>Risk management scenario is periodical process during project execution. Systems and data flow are described in <a href="#risk-management-1">Risk management</a></p>
+<p>Risk management scenario is a periodical process during project execution. Systems and data flow are described in <a href="#risk-management-1">Risk management</a></p>
 <p><strong>Preconditions</strong></p>
-<p>Some risks are identified and monitored related to scopes, work items or artifacts in the project. The acquirer creates a collection of risks to manage all the identified risks.</p>
+<p>Some risks are identified and monitored related to the scopes, work items or artifacts in the project. The acquirer creates a collection of risks to manage all the identified risks.</p>
 <p><strong>Scenario</strong></p>
 <ol type="1">
 <li><p>The acquirer evaluates potential risks, such as cost overrun, schedule delay or shortage of skills via the project.</p></li>
@@ -3443,7 +3443,7 @@ Scope of Use Cases
 </section>
 <section rel="bibo:Chapter" resource="#issue-management" typeof="bibo:Chapter" id="issue-management" class="level3">
 <h4 id="h4_issue-management" role="heading" aria-level="3"><span class="secno">7.1.10 </span>Issue management</h4>
-<p>Issue management scenario is periodical process during project execution. Systems and data flow is described in <a href="#issue-management-1">Issue management</a></p>
+<p>Issue management scenario is periodical process during project execution. Systems and data flow are described in <a href="#issue-management-1">Issue management</a></p>
 <p><strong>Preconditions</strong></p>
 <p>Some issues are raised by scope, work items or artifacts in the project. The acquirer creates a collection of issues to manage all the raised issues.</p>
 <p><strong>Scenario</strong></p>
@@ -3452,7 +3452,7 @@ Scope of Use Cases
 <li><p>The supplier notifies the acquirer of the registration of the issues.</p></li>
 <li><p>The acquirer pulls the published issues from the PROMCODE server.</p></li>
 <li><p>The acquirer reviews the issues and decides plan change to fix them.</p></li>
-<li><p>The acquirer close issues if the issue is no need to take actions.</p></li>
+<li><p>The acquirer close issues if the issue is no need to take action.</p></li>
 </ol>
 </section>
 <section rel="bibo:Chapter" resource="#project-closing" typeof="bibo:Chapter" id="project-closing" class="level3">
@@ -3462,7 +3462,7 @@ Scope of Use Cases
 <p>All the target of artifact has been achieved. All the risks and issues are resolved.</p>
 <p><strong>Scenario</strong></p>
 <ol type="1">
-<li><p>A supplier registers actual end date and actual size of scope of the project to the PROMCODE server.</p></li>
+<li><p>A supplier registers actual end date and actual size of the scope of the project to the PROMCODE server.</p></li>
 <li><p>The supplier notifies the registration of the data to the acquirer.</p></li>
 <li><p>The acquirer pulls the published actual data from PROMCODE server.</p></li>
 <li><p>The acquirer preserves the whole project data for future works such as project analysis.</p></li>

@@ -54,7 +54,7 @@ A ScopeItem can be decomposed into finer grained ScopeItems to be used in detail
 
 ### WorkItem
 
-A work item describes an activity to be performed in a software development contract. It adds detail to the description of work that is described by a scope item. These details typically include cost, schedule, and resource requirements. The set of all work items in a project form a work breakdown structure.
+A work item describes an activity to be performed in a software development contract. It adds detail to the description of the work that is described by a scope item. These details typically include cost, schedule, and resource requirements. The set of all work items in a project form a work breakdown structure.
 
 A WorkItem is an entity to represent the supplier’s internal activity. For example, it may represent a development phase such as analysis, design, implementation, or test. It may also represent a finer grained activity such as document writing, reviewing, or coding.
 A WorkItem is a managed unit of activity required to implement a ScopeItem or to produce an Artifact.
@@ -188,7 +188,7 @@ Only Risks can be collected in a RiskCollection. It may collect all Risks of the
 
 An issue collection is a collection, or a snapshot, of issues. 
 
-Only Issues can be collected in an IssueCollection. It may collects all Issues of the Project on a specific date, however, it also may collect Issues of some category, such as status, priority, related ScopeItem, and so on.
+Only Issues can be collected in an IssueCollection. It may collect all Issues of the Project on a specific date, however, it also may collect Issues of some category, such as status, priority, related ScopeItem, and so on.
 
 - Super Class
     - ManagedItemCollection
@@ -216,7 +216,7 @@ A measure is an observation of some measurable quality aspect of an artifact.
 
 A Measure has a metric such as “number of lines of codes (LOC)”, “number of found bugs”, and so on.
 
-It also has a unit type which designate what is the unit of the numbered value, for example, whether “1” means one line or one kilo lines. A Measure must be either targeted by one Artifact or observed by one Measurement.
+It also has a unit type which designates what is the unit of the numbered value, for example, whether “1” means one line or one kilo lines. A Measure must be either targeted by one Artifact or observed by one Measurement.
 
 - Attributes
     - title: String [0 .. 1]
