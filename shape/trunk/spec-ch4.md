@@ -19,10 +19,10 @@ The following sections describe further restriction or guidance for some require
 ## Specification Versioning
 
 PROMCODE servers that support the resource formats and services in this
-specification MUST use HTTP response header of OSLC-PROMCODE-Version with a
+specification MUST use an HTTP response header of OSLC-PROMCODE-Version with a
 value of 1.0. Clients MAY request formats and services defined in this
-document by providing a HTTP request header of OSLC-PROMCODE-Version with
-value of 1.0. 
+document by providing an HTTP request header of OSLC-PROMCODE-Version with
+a value of 1.0. 
 
 ## Namespaces
 
@@ -34,7 +34,7 @@ Prefix promcode is used in this specification.
 
 ## Service Discovery
 
-There are two approaches described in OSLC Discovery 3.0 specification. 
+There are two approaches described in the OSLC Discovery 3.0 specification. 
 PROMCODE servers SHOULD support Dynamic Incremental discovery which is utilizing [[LDP]], 
 and MAY support Static Up-Front discovery approach which is compatible with [[OSLCCore2]].
 
@@ -51,15 +51,15 @@ with PROMCODE resources.
 
 Black boxes are PROMCODE resources, orange boxes are PROMCODE LDP containers, and lightblue box is an inline resource.
 
-All PROMCODE LDP containers MUST be a [LDP Basic Container](http://www.w3.org/TR/ldp/#ldpbc).
+All PROMCODE LDP containers MUST be an [LDP Basic Container](http://www.w3.org/TR/ldp/#ldpbc).
 
 ### Project Container Resource
 
 PROMCODE servers MUST provide a 
 [Project Container Resource](#projectcontainer) that can be 
-retrieved at a implementation dependent URI.
+retrieved at an implementation dependent URI.
 
-The Project Container resource MUST be a [LDP Basic Container](http://www.w3.org/TR/ldp/#ldpbc) for [Project](#project-1) resource.
+The Project Container resource MUST be an [LDP Basic Container](http://www.w3.org/TR/ldp/#ldpbc) for [Project](#project-1) resource.
 
 ## Resource Operations
 
@@ -80,7 +80,7 @@ A MeasurementContainer resource is created implicitly when an Artifact resource 
 
 PROMCODE servers may support HTTP PUT or HTTP PATCH method to update resources. The detailed behaviors are described in [[LDP]].
 
-Because Measure is an inline resource, to update a Measure resource in a Artifact resource, update the Artifact resource by using HTTP PUT or PATCH method. 
+Because Measure is an inline resource, to update a Measure resource in an Artifact resource, update the Artifact resource by using HTTP PUT or PATCH method. 
 To update a Measure resource in a Measurement resource, update the Measurement resource by using HTTP PUT or PATCH method.
 
 ### Delete Resources
