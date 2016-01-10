@@ -215,7 +215,7 @@ The next step is to fill scope items for the plan.
     items for projX.
 
 <figure id="fig-data-xls">
-<img src="img/data-xls.png" width="80%"/>
+<img src="img/data-xls.png" style="width:auto"/>
 <figcaption>`data.xls`</figcaption>
 </figure>
 
@@ -479,7 +479,7 @@ ETag: W/'123456789'
 The following sequence diagram summarizes Project Start scenario:
 
 <figure id="project-start-with-promcode">
-![](img/project-start-with-promcode.png)
+<img src="img/project-start-with-promcode.png" style="width:auto"/>
 <figcaption>Project start with PROMCODE with a spreadsheet file</figcaption>
 </figure>
 
@@ -684,7 +684,7 @@ Upon the notification, Acquirer starts review of the status of the project.
 The following sequence diagram summarizes Status reporting scenario:
 
 <figure id="status-reporting">
-![](img/status-reporting.png)
+<img src="img/status-reportin.png" style="width:auto"/>
 <figcaption>Status Reporting</figcaption>
 </figure>
 
@@ -866,7 +866,7 @@ Acquirer then closes the riskX.
 The following sequence diagram summarizes Risk Management scenario:
 
 <figure id="risk-management">
-![](img/risk-management.png)
+<img src="img/risk-management.png" style="width:auto"/>
 <figcaption>Risk Management</figcaption>
 </figure>
 
@@ -1025,7 +1025,7 @@ Acquirer then closes the issueX
 The following sequence diagram summarizes Issue Management scenario:
 
 <figure id="issue-management">
-![](img/issue-management.png)
+<img src="img/issue-management.png" style="width:auto"/>
 <figcaption>Issue Management</figcaption>
 </figure>
 
@@ -1170,7 +1170,7 @@ If necessary, Acquirer update the plan again by walking through the scenario aga
 The following sequence diagram summarizes Plan Change scenario:
 
 <figure id="plan-change">
-![](img/plan-change.png)
+<img src="img/plan-change.png" style="width:auto"/>
 <figcaption>Plan Change</figcaption>
 </figure>
 
