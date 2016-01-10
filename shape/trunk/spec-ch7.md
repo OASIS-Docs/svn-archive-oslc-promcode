@@ -478,8 +478,8 @@ ETag: W/'123456789'
 
 The following sequence diagram summarizes Project Start scenario:
 
-<figure id="project-start-with-promcode-with-excel">
-![](img/project-start-with-promcode-with-excel.png)
+<figure id="project-start-with-promcode">
+![](img/project-start-with-promcode.png)
 <figcaption>Project start with PROMCODE with a spreadsheet file</figcaption>
 </figure>
 
