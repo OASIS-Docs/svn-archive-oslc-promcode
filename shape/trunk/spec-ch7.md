@@ -684,7 +684,7 @@ Upon the notification, Acquirer starts review of the status of the project.
 The following sequence diagram summarizes Status reporting scenario:
 
 <figure id="status-reporting">
-<img src="img/status-reportin.png" style="width:auto"/>
+<img src="img/status-reporting.png" style="width:auto"/>
 <figcaption>Status Reporting</figcaption>
 </figure>
 
