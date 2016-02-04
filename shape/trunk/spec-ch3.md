@@ -17,9 +17,6 @@ following subsections describes each class in the domain model.
 
 ### ScopeItem
 
-A scope item defines the work to be included in or excluded from a
-project. It defines the boundaries of the project.
-
 A ScopeItem is an entity that represents a scope of work from the
 acquirer’s view of a software development contract. It represents a
 unit of value to be accomplished by the software suppliers in the
