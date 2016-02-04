@@ -5,14 +5,8 @@ use case described in Chapter 7.
 
 ## Roles and Tools
 
-In this chapter, we use the following roles and tools to illustrate the
+In this chapter, we use the following tools to illustrate the
 system flow sequences.
-
-Acquirer
-: A person in an acquirer organization.
-
-Supplier
-: A person in a supplier organization.
 
 PROMCODE Server
 : A tool which supports OSLC PROMCODE Interface Specification Version 1.0. It provides a Web user interface to access project management data in addition to REST services defined in OSLC PROMCODE Interface Specification Version 1.0. It supports the POST method to create PROMCODE resources.
