@@ -176,7 +176,7 @@ resource.
 
 ### ScopeItem
 
-A `ScopeItem` defines the work to be included in or excluded from the `Project`.
+A `ScopeItem` defines the work to be included in the `Project`.
 It defines the boundaries of the `Project`.
 
 <div title='Shape of ScopeItem' 

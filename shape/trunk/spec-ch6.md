@@ -7,12 +7,20 @@ This chapter describes use cases and scenarios for the OSLC PROMCODE Interface S
 In this specification, the vocabulary used is based on commonly used terms in many real project management in contracted delivery. 
 It is also consistent with global standards such as PMBOK and ISO 21500:2012.
 
+In this chapter or following chapter, we use the following roles to illustrate the use cases or system flow sequences.
+
+Acquirer
+: A person in an acquirer organization.
+
+Supplier
+: A person in a supplier organization.
+
 ### Scope of Use Cases
 
 The project planning phase, execution phase and project closing phase are target scope.
 
 <figure id="scope-of-use-cases">
-![](img/scope-of-use-cases.png)
+<img src="img/scope-of-use-cases.png" width="50%"/>
 <figcaption>Scope of Use Cases</figcaption>
 </figure>
 
@@ -20,8 +28,6 @@ The PROMCODE specification is applicable for project planning, execution and con
 
 In this section, there are eight scenarios are described, i.e., project planning, starting, status reporting, schedule problems, quality problems, plan change, issue management and risk management. 
 Each scenario explains how to apply PROMCODE format data to exchange information between an acquirer and a supplier.
-
-We use the terms defined in [Terminology](#terminology) to describe use case scenarios.
 
 ### Project Planning
 
@@ -36,9 +42,9 @@ An acquirer and a supplier also agree on metric and unit size of scopes.
 
 1. An acquirer creates an initial plan.
 
-1. According to the initial plan, the acquirer generates necessary resources such as 'Project', 'Plan', 'ScopeItem', 'WorkItem', 'Artifact' and 'Measure' resources  with planned value in the project management tool 'A'.
+1. According to the initial plan, the acquirer generates necessary resources such as 'Project', 'Plan', 'ScopeItem', 'WorkItem', 'Artifact' and 'Measure' resources  with planned value in the acquirer's project management tool.
 
-1. The project management tool 'A' push these resources to the PROMCODE server.
+1. The acquirer's project management tool pushes these resources to the PROMCODE server.
 
 1. The PROMCODE server accepts PROMCODE resources and publishes a URL for each resource. 
 
@@ -56,15 +62,15 @@ Sometimes, a new project goal is introduced during project execution, and the in
 At the end of the project, all target measurers are achieved and the project is closed.
 
 
-### Project start
+### Project Start
 
 Project start scenario is considered as preparation for subsequent scenarios. 
 Systems and data flow are described in [Project start](#project-start-1)
 
 **Preconditions**
 
-An acquire collects project information from suppliers and summarize them in their project management tool 'A'. 
-On the other hand, a supplier uses a different type of project management tool 'S' to collect project information from team members. 
+An acquire collects project information from suppliers and summarize them in the acquirer's project management tool.
+On the other hand, a supplier uses a different type of project management tool to collect project information from team members. 
 Each tool can convert project information to PROMCODE data format.
 These tools also submit or retrieve PROMCODE resources from PROMCODE server.
 
@@ -74,15 +80,15 @@ The rules include status variation for issue and risk.
 
 **Scenario**
 
-1. An acquirer fills actual starting date of the project in the project management tool 'A' and submits it to the PROMCODE server.
+1. An acquirer fills actual starting date of the project in the acquirer's project management tool and submits it to the PROMCODE server.
 
 1. The PROMCODE server updates PROMCODE resources.
 
-1. A supplier sets URLs, which is notified by the acquirer, to their project management tool 'S'.
+1. A supplier sets URLs, which is notified by the acquirer, to the supplier's p roject management tool.
 
 1. The project management tool 'S' retrieves the latest project information from PROMCODE server.
 
-### Status reporting
+### Status Reporting
 
 Status reporting scenario is a periodical process during project execution. 
 Systems and data flow are described in [Status reporting](#status-reporting-1).
@@ -95,21 +101,21 @@ The supplier and acquirer use their own project management tool.
 
 **Scenario**
 
-1. An acquirer defines an initial 'Report' resource which specify collecting resources in the project management tool 'A' and pushes it to the PROMCODE server.
+1. An acquirer defines an initial 'Report' resource which specify collecting resources in the acquirer's project management tool and pushes it to the PROMCODE server.
 
 1. The PROMCODE server registers the 'Report' resource and publishes the URL. 
 
 1. The acquirer gets the URL and notifies the supplier of the URL.
  
-1. The supplier gets the "Report" and related resources, and updates its progress in the project management tool 'S'.
+1. The supplier gets the "Report" and related resources, and updates its progress in the supplier's project management tool.
 
-1. The tool 'S' pushes the updated resources to the PROMCODE server as their periodical report.
+1. The supplier's project management tool pushes the updated resources to the PROMCODE server as their periodical report.
 
-1. The project management tool 'A' retrieves the "Report" and related resources from PROMCODE server.
+1. The acquirer's p　project management tool retrieves the "Report" and related resources from PROMCODE server.
 
-### Review and actions for schedule problems
+### Review and Actions for Schedule Problems
 
-Review and actions for schedule problems scenario is one of the typical event driven process during project execution.
+Review and actions for schedule problems scenario is one of the typical event-driven process during project execution.
 Systems and data flow are described in [Review and actions for schedule problems](#review-and-actions-for-schedule-problems-1).
 
 **Preconditions**
@@ -140,9 +146,9 @@ Status reporting is periodically executed from suppliers to the acquirer.
 
 1. If it is necessary, plan will be changed. See details in the [Plan Change](#plan-change) scenario.
 
-### Review and actions for quality problems
+### Review and Actions for Quality Problems
 
-Review and actions for quality problems scenario is one of the typical event driven process during project execution.
+Review and actions for quality problems scenario is one of the typical event-driven process during project execution.
 Systems and data flow are described in [Review and actions for quality problems](#review-and-actions-for-quality-problems-1)
 
 **Preconditions**
@@ -171,7 +177,7 @@ Status reporting is periodically executed from suppliers to the acquirer.
 
 1. If it is necessary, actions will be taken place. See details in the [Plan Change](#plan-change) scenario.
 
-### Plan change
+### Plan Change
 
 Plan change scenario may occur if a plan does not look achievable.
 Systems and data flow are described in [Plan change](#plan-change-1)
@@ -193,7 +199,7 @@ Typical reason is schedule delay, quality concern, or change of requirements.
 
 1. Each supplier gets the new plan from the PROMCODE Server.
 
-### Risk management
+### Risk Management
 
 Risk management scenario is a periodical process during project execution.
 Systems and data flow are described in [Risk management](#risk-management-1)
@@ -217,7 +223,7 @@ The acquirer creates a collection of risks to manage all the identified risks.
 
 1. The Acquirer reviews the risks and decides which risks should be monitored, dealt as issues or closed.
 
-### Issue management
+### Issue Management
 
 Issue management scenario is periodical process during project execution.
 Systems and data flow are described in [Issue management](#issue-management-1)
