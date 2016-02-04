@@ -45,7 +45,7 @@ The diagram below illustrates the PROMCODE LDP containers and relationships
 with PROMCODE resources.
 
 <figure id="fig-containers">
-<img src="img/containers.png" width="80%"/>
+<img src="img/containers.png" width="100%"/>
 <figcaption>`PROMCODE LDP Containers`</figcaption>
 </figure>
 

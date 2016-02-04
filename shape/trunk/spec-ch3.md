@@ -3,7 +3,7 @@
 
 <a href="#fig-domain-model"></a> illustrates PROMCODE Domain Model.
 <figure id="fig-domain-model">
-<img src="img/DomainModel.png" width="80%"/>
+<img src="img/DomainModel.png" width="100%"/>
 <figcaption>PROMCODE Domain Model</figcaption>
 </figure>
 
