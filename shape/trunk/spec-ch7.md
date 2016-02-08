@@ -814,29 +814,35 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 
 18. PROMCODE Server Web UI displays the URL of riskX.
 
-Now the riskX is ready to review by Acquirer. Supplier notifies the URL of riskX to Acquirer.
+19. Supplier notifies Acquirer that riskCollectionX is updated.
 
-19. Supplier sends an e-mail which contains the URL of riskX.
+Acquirer reviews risks in the riskCollectionX and creates a new issue for the riskX.
 
-Acquirer reviews the riskX and creates a new issue.
+20. Acquirer set the URL of riskCollectionX to get the resource to the PROMCODDE Server Web UI.
 
-20. Acquirer set the URL of riskX to get the resource to the PROMCODDE Server Web UI.
+21. PROMCODE Server Web UI submits an HTTP GET request to the PROMCODE Server, and retrieves the riskCollectionX.
 
-21. PROMCODE Server Web UI submits an HTTP GET request to the PROMCODE Server, and retrieves the riskX.
+22. PROMCODE Server returns riskCollectionX resource to the PROMCODE Server Web UI.
 
-22. PROMCODE Server returns riskX resource to the PROMCODE Server Web UI.
+23. PROMCODE Server Web UI displays the riskCollectionX.
 
-23. PROMCODE Server Web UI displays the riskX.
+24. Acquirer selects riskX on the PROMCODDE Server Web UI.
 
-24. Acquire reviews the riskX.
+25. PROMCODE Server Web UI submits an HTTP GET request to the PROMCODE Server, and retrieves the riskX.
 
-25. Go to Issue Management scenario to create a new issue if necessary.
+26. PROMCODE Server returns riskX resource to the PROMCODE Server Web UI.
+
+27. PROMCODE Server Web UI displays the riskX.
+
+28. Acquire reviews the riskX.
+
+29. Go to Issue Management scenario to create a new issue if necessary.
 
 Acquirer then closes the riskX.
 
-26. Acquirer clicks the "Close Risk" button on the PROMCODE Server Web UI, if the riskX is no longer needed.
+30. Acquirer clicks the "Close Risk" button on the PROMCODE Server Web UI, if the riskX is no longer needed.
 
-27. PROMCODE Server Web UI submits an HTTP PUT request to the PROMCODE Server to change the statusOfRisk property of the riskX.
+31. PROMCODE Server Web UI submits an HTTP PUT request to the PROMCODE Server to change the statusOfRisk property of the riskX.
 
 ~~~~~{.example title="Listing of Risk resource"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -973,29 +979,35 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 
 13.  PROMCODE Server Web UI displays the URL of issueX.
 
-Now the issueX is ready to be reviewed by Acquirer. Supplier notifies the URL of issueX to Acquirer.
+14.  Supplier notifies Acquirer that issueCollectionX is updated.
 
-14.  Supplier sends an e-mail which contains the URL of issueX.
+Acquirer reviews issues in the issueCollectionX and change plan.
 
-Acquirer reviews the issueX and change plan.
+15.  Acquirer sets the URL of issueCollectionX to get the resource to the PROMCODDE Server Web UI.
 
-15.  Acquirer sets the URL of issueX to get the resource to the PROMCODDE Server Web UI.
+16.  PROMCODE Server Web UI submits an HTTP GET request to the PROMCODE Server, and retrieves the issueCollectionX.
 
-16.  PROMCODE Server Web UI submits an HTTP GET request to the PROMCODE Server, and retrieves the issueX.
+17.  PROMCODE Server returns issueCollectionX resource to the PROMCODE Server Web UI.
 
-17.  PROMCODE Server returns issueX resource to the PROMCODE Server Web UI.
+18.  PROMCODE Server Web UI displays the issueCollectionX.
 
-18.  PROMCODE Server Web UI displays the issueX.
+19.  Acquirer selects issueX on the PROMCODDE Server Web UI.
 
-19.  Acquire reviews the issueX.
+20.  PROMCODE Server Web UI submits an HTTP GET request to the PROMCODE Server, and retrieves the issueX.
 
-20.  Go to Plan Change scenario to change the plan if necessary.
+21.  PROMCODE Server returns issueX resource to the PROMCODE Server Web UI.
+
+22.  PROMCODE Server Web UI displays the issueX.
+
+23.  Acquire reviews the issueX.
+
+24.  Go to Plan Change scenario to change the plan if necessary.
 
 Acquirer then closes the issueX
 
-21.  Acquirer clicks the "Close Issue" button on the PROMCODE Server Web UI.
+25.  Acquirer clicks the "Close Issue" button on the PROMCODE Server Web UI.
 
-22.  PROMCODE Server Web UI changes the statusOfIssue property of the issueX to "Closed", and submits an HTTP PUT request to the PROMCODE Server.
+26.  PROMCODE Server Web UI changes the statusOfIssue property of the issueX to "Closed", and submits an HTTP PUT request to the PROMCODE Server.
 
 ~~~~~{.example title="Listing of Issue resource"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
