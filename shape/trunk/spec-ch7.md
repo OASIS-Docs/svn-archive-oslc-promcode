@@ -358,8 +358,8 @@ Content-Type: text/turtle
   a promcode:WorkItem ;
   dcterms:identifier "3010" ;
   dcterms:title "Implement Make Reservation UI" ;
-  promcode:planedStartDate "2015-01-05T09:00:00Z" ;
-  promcode:planedEndDate "2015-03-31T18:00:00Z" ;
+  promcode:plannedStartDate "2015-01-05T09:00:00Z" ;
+  promcode:plannedEndDate "2015-03-31T18:00:00Z" ;
   promcode:requiredBy <http://example.com/pm/artifacts/2010> .
 ~~~~~
 
@@ -650,9 +650,9 @@ Listing of resources
   a promcode:WorkItem ;
   dcterms:identifier "3010" ;
   dcterms:title "Implement Reservation System" ;
-  promcode:planedStartDate "2015-01-05T09:00:00Z" ;
+  promcode:plannedStartDate "2015-01-05T09:00:00Z" ;
   promcode:actualStartDate "2015-01-05T09:00:00Z" ;
-  promcode:planedEndDate "2015-03-31T18:00:00Z" ;
+  promcode:plannedEndDate "2015-03-31T18:00:00Z" ;
   promcode:requiredBy <http://example.com/pm/artifacts/2010> .
 ~~~~~
 
