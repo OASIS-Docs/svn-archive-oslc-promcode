@@ -78,14 +78,14 @@ A MeasurementContainer resource is created implicitly when an Artifact resource 
 
 ### Update Resources
 
-PROMCODE servers may support HTTP PUT or HTTP PATCH method to update resources. The detailed behaviors are described in [[LDP]].
+PROMCODE servers MAY support HTTP PUT or HTTP PATCH method to update resources. The detailed behaviors are described in [[LDP]].
 
 Because Measure is an inline resource, to update a Measure resource in an Artifact resource, update the Artifact resource by using HTTP PUT or PATCH method. 
 To update a Measure resource in a Measurement resource, update the Measurement resource by using HTTP PUT or PATCH method.
 
 ### Delete Resources
 
-PROMCODE servers may support HTTP DELETE method to delete resources. The detailed behaviors are described in [[LDP]].
+PROMCODE servers MAY support HTTP DELETE method to delete resources. The detailed behaviors are described in [[LDP]].
 
 Because Measure is an inline resource, deleting an Artifact resource or a Measurement resource results in deleting Measure resources implicitly. 
 

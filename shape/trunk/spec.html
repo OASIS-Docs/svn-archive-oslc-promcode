@@ -209,7 +209,7 @@ span.note, span.issue { padding: .1em .5em .15em; }
   
     <h2 property="bibo:subtitle" id="subtitle">OASIS Working Draft</h2>
   
-  <h2 id="x14-march-2016" property="dcterms:issued" datatype="xsd:dateTime" content="2016-03-14T08:44:00.000Z"><time class="dt-published" datetime="2016-03-14">14 March 2016</time></h2>
+  <h2 id="x15-march-2016" property="dcterms:issued" datatype="xsd:dateTime" content="2016-03-15T12:35:50.000Z"><time class="dt-published" datetime="2016-03-15">15 March 2016</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -1202,12 +1202,12 @@ Example of Project Model for Quality Management
 </section>
 <section rel="bibo:Chapter" resource="#update-resources" typeof="bibo:Chapter" id="update-resources" class="level3">
 <h4 id="h4_update-resources" role="heading" aria-level="3"><span class="secno">5.6.2 </span>Update Resources</h4>
-<p>PROMCODE servers may support HTTP PUT or HTTP PATCH method to update resources. The detailed behaviors are described in [<cite><a href="#bib-LDP" class="bibref">LDP</a></cite>].</p>
+<p>PROMCODE servers <em title="MAY" class="rfc2119">MAY</em> support HTTP PUT or HTTP PATCH method to update resources. The detailed behaviors are described in [<cite><a href="#bib-LDP" class="bibref">LDP</a></cite>].</p>
 <p>Because Measure is an inline resource, to update a Measure resource in an Artifact resource, update the Artifact resource by using HTTP PUT or PATCH method. To update a Measure resource in a Measurement resource, update the Measurement resource by using HTTP PUT or PATCH method.</p>
 </section>
 <section rel="bibo:Chapter" resource="#delete-resources" typeof="bibo:Chapter" id="delete-resources" class="level3">
 <h4 id="h4_delete-resources" role="heading" aria-level="3"><span class="secno">5.6.3 </span>Delete Resources</h4>
-<p>PROMCODE servers may support HTTP DELETE method to delete resources. The detailed behaviors are described in [<cite><a href="#bib-LDP" class="bibref">LDP</a></cite>].</p>
+<p>PROMCODE servers <em title="MAY" class="rfc2119">MAY</em> support HTTP DELETE method to delete resources. The detailed behaviors are described in [<cite><a href="#bib-LDP" class="bibref">LDP</a></cite>].</p>
 <p>Because Measure is an inline resource, deleting an Artifact resource or a Measurement resource results in deleting Measure resources implicitly.</p>
 <p>PlanContainer, ReportContainer, ManagedItemContainer, RiskCollectionContainer, and IssueCollectionContainer resources are deleted implicitly when the Project resource which has the resources is deleted. A MeasurementContainer resource is deleted implicitly when the Artifact resource which has the MeasurementContainer resource is deleted.</p>
 </section>
