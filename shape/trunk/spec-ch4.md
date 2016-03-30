@@ -2,7 +2,7 @@
 
 PROMCODE services are a set of services to exchange project management data
 defined by the PROMCODE resource definitions described in section
-5.
+6.
 
 This specification is based on OSLC Core 3.0 [[OSLCCore3]].
 PROMCODE servers and clients MUST be compliant with both the
@@ -10,9 +10,6 @@ PROMCODE servers and clients MUST be compliant with both the
 and SHOULD follow all the guidelines and recommendations in both these specifications. 
 
 The following sections describe further restriction or guidance for some requirements in [[OSLCCore3]]. 
-
-This section defines service interfaces which PROMCODE servers
-**MUST**, **SHOULD**, or **MAY** support.
 
 ## Specification Versioning
 
