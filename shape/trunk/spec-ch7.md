@@ -1180,6 +1180,24 @@ The following sequence diagram summarizes Plan Change scenario:
 <figcaption>Plan Change</figcaption>
 </figure>
 
+
+#Conformance{#oasis_conformance}
+
+## Conformance Targets
+The PROMCODE specification defines conformance for PROMCODE Server implementations and PROMCOE Client Implementations
+
+## PROMCODE Server
+A PROMCODE Server conforms this specification only if it satisfies all the statements below:
+
+*   It conforms to OSLC Server [[OSLCCore3]]
+*   It implements all of MUST level services defined in Chapter 5 and all of MUST level server side resource operations of resources defined in Chapter 6
+
+## PROMCODE Client
+A PROMCODE Client conforms this specification only if it satisfies all the statements below:
+
+*   It conforms to OSLC Client [[OSLCCore3]]
+*   It implements all of MUST level client side resource operations of resources defined in Chapter 6
+
 #Change History{.informative .appendix}
 
 Below is a summary of some of the changes in this draft.

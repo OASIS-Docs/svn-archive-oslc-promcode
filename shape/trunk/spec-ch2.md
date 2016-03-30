@@ -18,7 +18,26 @@ For example, Supplier B1 and B2 map their project management data into B1-specif
 </section>
 </section>
 
-<section id="conformance" class="level1"/>
+#Normative and Non-normative
+
+As well as sections marked as non-normative, all authoring guidelines, diagrams, examples, 
+and notes in this specification are non-normative. Everything else in this specification is normative.
+
+
+*  1. Introduction: **non-normative**
+*  2. Normative and Non-normative: **normative**
+*  3. Terminology: **normative**
+*  4. PROMCODE Domain Model Specification: **non-normative**
+*  5. PROMCODE Service Specification: **normative**
+*  6. PROMCODE Resource Definitions: **normative**
+*  7. Use Cases and Scenarios: **non-normative**
+*  8. Systems and Data Flow for Scenarios: **non-normative**
+*  9. Conformance: **normative**
+*  A. Change History: **non-normative**
+*  B. Acknowledgments: **non-normative**
+*  C.1 Normative references: **normative**
+*  C.2 Informative references: **non-normative**
+
 
 #Terminology
 
@@ -50,3 +69,8 @@ Terminology is based on OSLC Core 3.0 [[OSLCCore3]], W3C Linked Data Platform [[
 <dd>PROMCODE Client is an OSLC Client [[OSLCCore3]], which complies with the LDP Client that uses the capabilities defined by the PROMCODE specification. See Client [[HTTP11]] and LDP Client [[LDP]].</dd>
 
 </dl>
+
+<p>
+The key words <em title="MUST" class="rfc2119">MUST</em>, <em title="MUST NOT" class="rfc2119">MUST NOT</em>, <em title="REQUIRED" class="rfc2119">REQUIRED</em>, <em title="SHOULD" class="rfc2119">SHOULD</em>, <em title="SHOULD NOT" class="rfc2119">SHOULD NOT</em>, <em title="RECOMMENDED" class="rfc2119">RECOMMENDED</em>, <em title="MAY" class="rfc2119">MAY</em>,
+and <em title="OPTIONAL" class="rfc2119">OPTIONAL</em> in this specification are to be interpreted as described in [<cite><a href="#bib-RFC2119" class="bibref">RFC2119</a></cite>].
+</p>
