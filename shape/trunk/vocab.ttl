@@ -92,12 +92,40 @@ An IssueCollection resource can be created by sending an HTTP POST request to an
 Any type of ManagedItems, that is, ScopeItems, WorkItems, Artifacts, Issues, or Risks can be collected in a ManagedItemCollection as a snapshot on a specified date. 
 ManagedItemCollection has four subclasses such as Plan, Report, IssueCollection, and RiskCollection. A ManagedItemCollection must belong to a Project.""" .
 
-:ManagedItemContainer
+:ArtifactContainer
 	a rdfs:Class ;
 	rdfs:isDefinedBy : ;
-	rdfs:label "ManagedItemContainer" ;
-	rdfs:comment """A ManagedItemContainer resource is a container for subclass of ManagedItem resources. 
-A subclass of ManagedItem resource, such as ScopeItem, WorkItem, Artifact, Issue or Risk, can be created by sending an HTTP POST request to a ManagedItemContainer resource.""" .
+	rdfs:label "ArtifactContainer" ;
+	rdfs:comment """An ArtifactContainer resource is a container for Artifact resources. 
+An Artifact resrouce can be created by sending an HTTP POST request to a ArtifactContainer resource.""" .
+
+:ScopeItemContainer
+	a rdfs:Class ;
+	rdfs:isDefinedBy : ;
+	rdfs:label "ScopeItemContainer" ;
+	rdfs:comment """A ScopeItemContainer resource is a container for ScopeItem resources. 
+A ScopeItem resource can be created by sending an HTTP POST request to a ScopeItemContainer resource.""" .
+
+:WorkItemContainer
+	a rdfs:Class ;
+	rdfs:isDefinedBy : ;
+	rdfs:label "WorkItemContainer" ;
+	rdfs:comment """A WorkItemContainer resource is a container for WorkItem resources. 
+A WorkItem resource can be created by sending an HTTP POST request to a WorkItemContainer resource.""" .
+
+:RiskContainer
+	a rdfs:Class ;
+	rdfs:isDefinedBy : ;
+	rdfs:label "RiskContainer" ;
+	rdfs:comment """A RiskContainer resource is a container for Risk resources. 
+A Risk resource can be created by sending an HTTP POST request to a RiskContainer resource.""" .
+
+:IssueConatiner
+	a rdfs:Class ;
+	rdfs:isDefinedBy : ;
+	rdfs:label "IssueConatiner" ;
+	rdfs:comment """An IssueConatiner resource is a container for Issue resources. 
+An Issue resource can be created by sending an HTTP POST request to an IssueConatiner resource.""" .
 
 :Measurement
 	a rdfs:Class ;
@@ -335,13 +363,45 @@ Its value is a date-time.""" ;
 	rdfs:domain :Project ;
 	rdfs:range :IssueCollectionContainer .
 
-:managedItemContainer
+:artifactContainer
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
-	rdfs:label "managedItemContainer" ;
-	rdfs:comment """managedItemContainer is a relation between a Project and a ManagedItemContainer.""" ;
+	rdfs:label "artifactContainer" ;
+	rdfs:comment """artifactContainer is a relation between a Project and an ArtifactContainer.""" ;
 	rdfs:domain :Project ;
-	rdfs:range :ManagedItemContainer .
+	rdfs:range :ArtifactContainer .
+
+:scopeItemContainer
+	a rdf:Property ;
+	rdfs:isDefinedBy : ;
+	rdfs:label "scopeItemContainer" ;
+	rdfs:comment """scopeItemContainer is a relation between a Project and a ScopeItemContainer.""" ;
+	rdfs:domain :Project ;
+	rdfs:range :ScopeItemContainer .
+
+:workItemContainer
+	a rdf:Property ;
+	rdfs:isDefinedBy : ;
+	rdfs:label "workItemContainer" ;
+	rdfs:comment """workItemContainer is a relation between a Project and a WorkItemContainer.""" ;
+	rdfs:domain :Project ;
+	rdfs:range :WorkItemContainer .
+
+:riskContainer
+	a rdf:Property ;
+	rdfs:isDefinedBy : ;
+	rdfs:label "riskContainer" ;
+	rdfs:comment """riskContainer is a relation between a Project and a RiskContainer.""" ;
+	rdfs:domain :Project ;
+	rdfs:range :RiskContainer .
+
+:issueContainer
+	a rdf:Property ;
+	rdfs:isDefinedBy : ;
+	rdfs:label "issueContainer" ;
+	rdfs:comment """issueContainer is a relation between a Project and an IssueContainer.""" ;
+	rdfs:domain :Project ;
+	rdfs:range :IssueContainer .
 
 :measurementContainer
 	a rdf:Property ;

@@ -10,7 +10,7 @@
 @base <http://open-services.net/ns/promcode/shapes/1.0/PlanContainer>.
 
 <> a oslc:ResourceShape ;
-    dcterms:title "Shape resource of a ManagedItemContainer."^^rdf:XMLLiteral ;
+    dcterms:title "Shape resource of a PlanContainer."^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:PlanContainer ;
     oslc:property <#contains>
     .

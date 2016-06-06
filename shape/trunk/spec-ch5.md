@@ -39,7 +39,7 @@ PUT, POST, PATCH and DELETE requests.
  </tr>
  <tr>
   <td rowspan=4>Container</td>
-  <td rowspan=4>`ProjectContainer`, `PlanContainer`, `ReportContainer`, `RiskCollectionContainer`, `IssueCollectionContainer`, `MeasurementContainer`</td>
+  <td rowspan=4>`ProjectContainer`, `PlanContainer`, <BR>`ReportContainer`, `RiskCollectionContainer`, <BR>`IssueCollectionContainer`, `MeasurementContainer`,<BR>`ArtifactContainer`,`ScopeItemContainer`,<BR>`WorkItemContainer`,`RiskContainer`,<BR>`IssueConatiner`</td>
   <td>GET(MUST)</font></td>
   <td>Returns container resource including its ldp:contains
   contents' URI.</td>
@@ -148,21 +148,6 @@ A `Project` represents the information of the whole project such as the name of 
  data-include-replace='true' 
  data-include-format='html'></div> 
 
-### ManagedItemContainer
-
-A `ManagedItemContainer` resource is a container for subclass of
-`ManagedItem` resources. A subclass of `ManagedItem` resource, such as
-`ScopeItem`, `WorkItem`, `Artifact`, `Issue` or `Risk`, can be created
-by sending an `HTTP POST` request to a `ManagedItemContainer`
-resource.
-
-<div title='Shape of ManagedItemContainer' 
- data-include='./manageditemcontainershape.ttl' 
- data-oninclude='shapeToSpec' 
- data-include-sync='true' 
- data-include-replace='true' 
- data-include-format='html'></div> 
-
 ### ManagedItem
 
 `ManageItem` is a super class which abstracts five kinds of managed entities, that is, `ScopeItem`, `WorkItem`, `Artifact`, `Risk`, and `Issue`.
@@ -174,6 +159,21 @@ resource.
  data-include-replace='true' 
  data-include-format='html'></div> 
 
+### ScopeItemContainer
+
+A `ScopeItemContainer` resource is a container for 
+`ScopeItem` resources. A `ScopeItem` resource can be created
+by sending an `HTTP POST` request to a `ScopeItemContainer`
+resource.
+
+<div title='Shape of ScopeItemContainer' 
+ data-include='./ScopeItemContainershape.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 
+ 
+
 ### ScopeItem
 
 A `ScopeItem` defines the work to be included in the `Project`.
@@ -181,6 +181,21 @@ It defines the boundaries of the `Project`.
 
 <div title='Shape of ScopeItem' 
  data-include='./scopeitemshape.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 
+
+
+### WorkItemContainer
+
+A `WorkItemContainer` resource is a container for 
+`WorkItem` resources. A `WorkItem` resource can be created
+by sending an `HTTP POST` request to a `WorkItemContainer`
+resource.
+
+<div title='Shape of WorkItemContainer' 
+ data-include='./WorkItemContainershape.ttl' 
  data-oninclude='shapeToSpec' 
  data-include-sync='true' 
  data-include-replace='true' 
@@ -208,6 +223,20 @@ aggregate a set of finer grained `WorkItem`s.
  data-include-replace='true' 
  data-include-format='html'></div> 
 
+### ArtifactContainer
+
+A `ArtifactContainer` resource is a container for 
+`Artifact` resources. An `Artifact` resource can be created
+by sending an `HTTP POST` request to a `ArtifactContainer`
+resource.
+
+<div title='Shape of ArtifactContainer' 
+ data-include='./ArtifactContainershape.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 
+
 ### Artifact
 
 An `Artifact` is a work product that is produced in a project such as design documents, source code, test report, and so on. An `Artifact` may be physical or digital.
@@ -230,6 +259,20 @@ A `Measure` is an observation of some measurable quality aspect of an `Artifact`
  data-include-replace='true' 
  data-include-format='html'></div> 
 
+### RiskContainer
+
+A `RiskContainer` resource is a container for 
+`Risk` resources. A `Risk` resource can be created
+by sending an `HTTP POST` request to a `RiskContainer`
+resource.
+
+<div title='Shape of RiskContainer' 
+ data-include='./RiskContainershape.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 
+
 ### Risk
 `Risk` is a potential problem that must be controlled before it occurs in order to meet the objectives of the `Project`.
 Failure to control the situation may result in negative consequences for the `Project`, such as a schedule delay.
@@ -238,6 +281,20 @@ After a `Risk` actually occurs, it typically becomes an `Issue`.
 
 <div title='Shape of Risk' 
  data-include='./riskshape.ttl' 
+ data-oninclude='shapeToSpec' 
+ data-include-sync='true' 
+ data-include-replace='true' 
+ data-include-format='html'></div> 
+
+### IssueContainer
+
+A `IssueContainer` resource is a container for 
+`Issue` resources. An `Issue` resource can be created
+by sending an `HTTP POST` request to a `IssueContainer`
+resource.
+
+<div title='Shape of IssueContainer' 
+ data-include='./IssueContainershape.ttl' 
  data-oninclude='shapeToSpec' 
  data-include-sync='true' 
  data-include-replace='true' 
