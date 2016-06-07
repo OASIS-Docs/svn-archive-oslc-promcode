@@ -66,9 +66,9 @@ PROMCODE clients can create a PROMCODE resource through a corresponding PROMCODE
 For example, [Plan](#plan-1) resource can be created by sending an HTTP POST request to a PlanContainer resource. 
 The detailed behaviors are described in [[LDP]].
 
-To create Measure resources, create an Artifact or Measurement in RDF which has Measures, then submit HTTP POST request to ManagedItemContainer or MeasurementContainer.
+To create Measure resources, create an Artifact or Measurement in RDF which has Measures, then submit HTTP POST request to ArtifactItemContainer or MeasurementContainer.
 
-PlanContainer, ReportContainer, ManagedItemContainer, RiskCollectionContainer, and IssueCollectionContainer resources are created implicitly when a Project resource is created.
+PlanContainer, ReportContainer, ScopeItemContainer, WorkItemContainer, ArtifactContainer, RiskContainer, IssueContainer, RiskCollectionContainer, and IssueCollectionContainer resources are created implicitly when a Project resource is created.
 A MeasurementContainer resource is created implicitly when an Artifact resource is created.
 
 ### Update Resources
@@ -84,7 +84,7 @@ PROMCODE servers MAY support HTTP DELETE method to delete resources. The detaile
 
 Because Measure is an inline resource, deleting an Artifact resource or a Measurement resource results in deleting Measure resources implicitly. 
 
-PlanContainer, ReportContainer, ManagedItemContainer, RiskCollectionContainer, and IssueCollectionContainer resources are deleted implicitly when the Project resource which has the resources is deleted.
+PlanContainer, ReportContainer, ScopeItemContainer, WorkItemContainer, ArtifactContainer, RiskContainer, IssueContainer, RiskCollectionContainer, and IssueCollectionContainer resources are deleted implicitly when the Project resource which has the resources is deleted.
 A MeasurementContainer resource is deleted implicitly when the Artifact resource which has the MeasurementContainer resource is deleted.
 
 

@@ -167,7 +167,11 @@ ETag: W/'123456789'
   promcode:unitOfScopeItemSize <http://open-services.net/ns/ems/unit#PersonMonth> ;
   promcode:planContainer <http://example.com/pm/projects/100/planContainer> ;
   promcode:reportContainer <http://example.com/pm/projects/100/reportContainer> ;
-  promcode:managedItemContainer <http://example.com/pm/projects/100/managedItemContainer> ;
+  promcode:scopeItemContainer <http://example.com/pm/projects/100/scopeItemContainer> ;
+  promcode:workItemContainer <http://example.com/pm/projects/100/workItemContainer> ;
+  promcode:artifactContainer <http://example.com/pm/projects/100/artifactContainer> ;
+  promcode:riskContainer <http://example.com/pm/projects/100/riskContainer> ;
+  promcode:issueContainer <http://example.com/pm/projects/100/issueContainer> ;
   promcode:riskCollectionContainer <http://example.com/pm/projects/100/riskCollectionContainer> ;
   promcode:issueCollectionContainer <http://example.com/pm/projects/100/issueCollectionContainer> .
 
@@ -270,7 +274,11 @@ ETag: W/'123456789'
   promcode:unitOfScopeItemSize <http://open-services.net/ns/ems/unit#PersonMonth> ;
   promcode:planContainer <http://example.com/pm/projects/100/planContainer> ;
   promcode:reportContainer <http://example.com/pm/projects/100/reportContainer> ;
-  promcode:managedItemContainer <http://example.com/pm/projects/100/managedItemContainer> ;
+  promcode:scopeItemContainer <http://example.com/pm/projects/100/scopeItemContainer> ;
+  promcode:workItemContainer <http://example.com/pm/projects/100/workItemContainer> ;
+  promcode:artifactContainer <http://example.com/pm/projects/100/artifactContainer> ;
+  promcode:riskContainer <http://example.com/pm/projects/100/riskContainer> ;
+  promcode:issueContainer <http://example.com/pm/projects/100/issueContainer> ;
   promcode:riskCollectionContainer <http://example.com/pm/projects/100/riskCollectionContainer> ;
   promcode:issueCollectionContainer <http://example.com/pm/projects/100/issueCollectionContainer> .
 
@@ -285,7 +293,7 @@ ETag: W/'123456789'
     
 
 ~~~~~{.example title="Request - creating a ScopeItem resource"}
-POST /pm/projects/100/managedItemContainer HTTP/1.1
+POST /pm/projects/100/scopeItemContainer HTTP/1.1
 Host: example.org
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
@@ -307,7 +315,7 @@ Content-Length: 0
 ~~~~~
 
 ~~~~~{.example title="Request - creating an Artifact resource and Measure resources for the Artifact"}
-POST /pm/projects/100/managedItemContainer HTTP/1.1
+POST /pm/projects/100/artifactContainer HTTP/1.1
 Host: example.org
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
@@ -346,7 +354,7 @@ Content-Length: 0
 
     
 ~~~~~{.example title="Request - creating a WorkItem resource"}
-POST /pm/projects/100/managedItemContainer HTTP/1.1
+POST /pm/projects/100/workItemContainer HTTP/1.1
 Host: example.org
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
@@ -763,7 +771,7 @@ Supplier identifies possible risks during project execution, then supplier regis
     that includes riskX resource to the ManagedItem Container.
 
 ~~~~~{.example title="Request - creating a Risk resource"}
-POST /pm/projects/100/managedItemContainer HTTP/1.1
+POST /pm/projects/100/riskContainer HTTP/1.1
 Host: example.org
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
@@ -928,7 +936,7 @@ Supplier already identifies possible issues during the project execution, then r
     that includes the issueX resource to the ManagedItem Container.
 
 ~~~~~{.example title="Request - creating an Issue resource"}
-POST /pm/projects/100/managedItemContainer HTTP/1.1
+POST /pm/projects/100/issueContainer HTTP/1.1
 Host: example.org
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
