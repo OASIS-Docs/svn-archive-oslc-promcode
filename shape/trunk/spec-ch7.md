@@ -1201,10 +1201,10 @@ A PROMCODE Server conforms this specification only if it satisfies all the state
 *   It implements all of MUST level services defined in Chapter 5 and all of MUST level server side resource operations of resources defined in Chapter 6
 
 ## PROMCODE Client
-A PROMCODE Client conforms this specification only if it satisfies all the statements below:
+A PROMCODE Client conforms this specification only if it satisfies all the statements below: 
 
 *   It conforms to OSLC Client [[OSLCCore3]]
-*   It implements all of MUST level client side resource operations of resources defined in Chapter 6
+*   It implements all of MUST level client side resource operations as defined in Chapter 6 for the resources used  by the client. These operations are used for obtaining resources from PROMCODE Servers. 
 
 #Change History{.informative .appendix}
 
