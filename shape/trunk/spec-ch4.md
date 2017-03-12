@@ -63,13 +63,9 @@ This section describes some notable behaviors for the resource operations.
 
 ### Create Resources
 
-PROMCODE clients can create a PROMCODE resource through a corresponding PROMCODE LDP container if the server supports the Dynamic Incremental discovery.
-For example, [Plan](#plan-1) resource can be created by sending an HTTP POST request to a PlanContainer resource. 
+PROMCODE clients can create a PROMCODE resource through a corresponding PROMCODE LDP container if the server supports the Dynamic Incremental discovery or through a corresponding creation factory if the server supports the Static Up-Front discovery.
+For example, [Plan](#plan-1) resource can be created by sending an HTTP POST request to a PlanContainer resource or to an URL of creation factory for Plan resource advertized in Service resource. 
 The detailed behaviors are described in [[LDP]].
-
-PROMCODE clients can create a PROMCODE resource through a corresponding creation factory if the server supports the Static Up-Front discovery.
-For example, [Plan](#plan-1) resource can be created by sending an HTTP POST request to an URL advertized in Service resource. 
-The detailed behaviors are described in [[OSLCCore2]].
 
 To create Measure resources, create an Artifact or Measurement in RDF which has Measures, then submit HTTP POST request.
 
