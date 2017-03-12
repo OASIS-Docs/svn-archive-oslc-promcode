@@ -11,14 +11,6 @@ and SHOULD follow all the guidelines and recommendations in both these specifica
 
 The following sections describe further restriction or guidance for some requirements in [[OSLCCore3]]. 
 
-## Specification Versioning
-
-PROMCODE servers that support the resource formats and services in this
-specification MUST use an HTTP response header of OSLC-PROMCODE-Version with a
-value of 1.0. Clients MAY request formats and services defined in this
-document by providing an HTTP request header of OSLC-PROMCODE-Version with
-a value of 1.0. 
-
 ## Namespaces
 
 In addition to the namespace URIs and namespace prefixes oslc, rdf,
@@ -45,9 +37,8 @@ In this way, a PROMCODE client communicates with a PROMCODE server to get the in
 
 ## PROMCODE LDP Containers
 
-PROMCODE servers MUST provide set of LDP containers.
-The diagram below illustrates the PROMCODE LDP containers and relationships
-with PROMCODE resources.
+PROMCODE servers which support Dynamic Incremental discovery MUST provide set of LDP containers.
+The diagram below illustrates the PROMCODE LDP containers and relationships with PROMCODE resources.
 
 <figure id="fig-containers">
 <img src="img/containers.png" width="100%"/>
@@ -72,14 +63,18 @@ This section describes some notable behaviors for the resource operations.
 
 ### Create Resources
 
-PROMCODE clients can create a PROMCODE resource through a corresponding PROMCODE LDP container.
+PROMCODE clients can create a PROMCODE resource through a corresponding PROMCODE LDP container if the server supports the Dynamic Incremental discovery.
 For example, [Plan](#plan-1) resource can be created by sending an HTTP POST request to a PlanContainer resource. 
 The detailed behaviors are described in [[LDP]].
 
-To create Measure resources, create an Artifact or Measurement in RDF which has Measures, then submit HTTP POST request to ArtifactItemContainer or MeasurementContainer.
+PROMCODE clients can create a PROMCODE resource through a corresponding creation factory if the server supports the Static Up-Front discovery.
+For example, [Plan](#plan-1) resource can be created by sending an HTTP POST request to an URL advertized in Service resource. 
+The detailed behaviors are described in [[OSLCCore2]].
 
-PlanContainer, ReportContainer, ScopeItemContainer, WorkItemContainer, ArtifactContainer, RiskContainer, IssueContainer, RiskCollectionContainer, and IssueCollectionContainer resources are created implicitly when a Project resource is created.
-A MeasurementContainer resource is created implicitly when an Artifact resource is created.
+To create Measure resources, create an Artifact or Measurement in RDF which has Measures, then submit HTTP POST request.
+
+PlanContainer, ReportContainer, ScopeItemContainer, WorkItemContainer, ArtifactContainer, RiskContainer, IssueContainer, RiskCollectionContainer, and IssueCollectionContainer resources are created implicitly when a Project resource is created in PROMCODE servers which support Dynamic Incremental discovery.
+A MeasurementContainer resource is created implicitly when an Artifact resource is created in PROMCODE servers which support Dynamic Incremental discovery.
 
 ### Update Resources
 
