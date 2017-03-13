@@ -69,8 +69,9 @@ For example, [Plan](#plan-1) resource can be created by sending an HTTP POST req
 
 To create Measure resources, create an Artifact or Measurement in RDF which has Measures, then submit HTTP POST request.
 
-PlanContainer, ReportContainer, ScopeItemContainer, WorkItemContainer, ArtifactContainer, RiskContainer, IssueContainer, RiskCollectionContainer, and IssueCollectionContainer resources are created implicitly when a Project resource is created in PROMCODE servers which support Dynamic Incremental discovery.
-A MeasurementContainer resource is created implicitly when an Artifact resource is created in PROMCODE servers which support Dynamic Incremental discovery.
+In a PROMCODE server which supports Dynamic Incremental discovery:
+* PlanContainer, ReportContainer, ScopeItemContainer, WorkItemContainer, ArtifactContainer, RiskContainer, IssueContainer, RiskCollectionContainer, and IssueCollectionContainer resources are created. implicitly when a Project resource is created
+* A MeasurementContainer resource is created implicitly when an Artifact resource is created.
 
 ### Update Resources
 

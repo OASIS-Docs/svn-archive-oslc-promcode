@@ -207,7 +207,7 @@ span.note, span.issue { padding: .1em .5em .15em; }
   <p></p>
   <h1 class="title" id="title" property="dcterms:title">OSLC PROMCODE Interface Specification Version 1.0 –</h1>
   
-  <h2 id="x13-march-2017" property="dcterms:issued" datatype="xsd:dateTime" content="2017-03-13T11:23:57.000Z"><time class="dt-published" datetime="2017-03-13">13 March 2017</time></h2>
+  <h2 id="x13-march-2017" property="dcterms:issued" datatype="xsd:dateTime" content="2017-03-13T11:31:20.000Z"><time class="dt-published" datetime="2017-03-13">13 March 2017</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -1314,7 +1314,7 @@ Example of Project Model for Quality Management
 <h4 id="h4_create-resources" role="heading" aria-level="3"><span class="secno">5.3.1 </span>Create Resources</h4>
 <p>PROMCODE clients can create a PROMCODE resource through a corresponding PROMCODE LDP container if the server supports the Dynamic Incremental discovery or through a corresponding creation factory if the server supports the Static Up-Front discovery. For example, <a href="#plan-1">Plan</a> resource can be created by sending an HTTP POST request to a PlanContainer resource or to an URL of creation factory for Plan resource advertized in Service resource.</p>
 <p>To create Measure resources, create an Artifact or Measurement in RDF which has Measures, then submit HTTP POST request.</p>
-<p>PlanContainer, ReportContainer, ScopeItemContainer, WorkItemContainer, ArtifactContainer, RiskContainer, IssueContainer, RiskCollectionContainer, and IssueCollectionContainer resources are created implicitly when a Project resource is created in PROMCODE servers which support Dynamic Incremental discovery. A MeasurementContainer resource is created implicitly when an Artifact resource is created in PROMCODE servers which support Dynamic Incremental discovery.</p>
+<p>In a PROMCODE server which supports Dynamic Incremental discovery: * PlanContainer, ReportContainer, ScopeItemContainer, WorkItemContainer, ArtifactContainer, RiskContainer, IssueContainer, RiskCollectionContainer, and IssueCollectionContainer resources are created. implicitly when a Project resource is created * A MeasurementContainer resource is created implicitly when an Artifact resource is created.</p>
 </section>
 <section rel="bibo:Chapter" resource="#update-resources" typeof="bibo:Chapter" id="update-resources" class="level3">
 <h4 id="h4_update-resources" role="heading" aria-level="3"><span class="secno">5.3.2 </span>Update Resources</h4>
