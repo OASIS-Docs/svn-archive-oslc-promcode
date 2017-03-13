@@ -21,26 +21,16 @@ Prefix promcode is used in this specification.
 
 ## Service Discovery
 
-There are two approaches described in the OSLC Discovery 3.0 specification. 
+There are two approaches described in the OSLC Core Version 3.0 Discovery specification. 
 PROMCODE servers SHOULD support Dynamic Incremental discovery which is utilizing [[LDP]], 
 and MAY support Static Up-Front discovery approach which is compatible with [[OSLCCore2]].
-
-Steps with Dynamic Incremental Discovery proceed as follows. 
-A PROMCODE client sends an http request to a PROMCODE server to access the Project Container, the top-level resource the server manages. 
-After getting a list of Project resources from the Container, it can select the Project resource of interest. 
-Then, the client can determine if each of Container resources to be linked from the Project resource as in Figure 6 (explained in Section 5.4) exists or not. 
-If a Container exists, the resource created by the Container is supported by the server. 
-If not, the resource is not supported. 
-For discovery of Measurement Container, an Artifact resource needs to exist and then, the Container is obtained by following a link from the Artifact resource. 
-Once the existence of each Container is assured, the client can send an http OPTIONS message to the Container to get a list of all the services supported for the resource created by the Container. 
-In this way, a PROMCODE client communicates with a PROMCODE server to get the information on all the resource types the Server supports and all the services supported for each such resource types.
 
 ### Root Resource
 
 PROMCODE servers which support Dynamic Incremental discovery MUST provide a 
 [Project Container Resource](#projectcontainer) as a root resource. The Project Container resource MUST be an [LDP Basic Container](http://www.w3.org/TR/ldp/#ldpbc) for [Project](#project-1) resource.
 
-PROMCODE servers which support Static Up-Front discovery MUST provide ServiceProviderCatalog or ServiceProvider as a root resource.
+PROMCODE servers which support Static Up-Front discovery MUST provide ServiceProviderCatalog as a root resource where an oslc:domain property the value http://open-services.net/ns/promcode\# .
 
 The root resource can be retrieved at an implementation dependent URI.
 
@@ -57,6 +47,16 @@ The diagram below illustrates the PROMCODE LDP containers and relationships with
 Black boxes are PROMCODE resources, orange boxes are PROMCODE LDP containers, and lightblue box is an inline resource.
 
 All PROMCODE LDP containers MUST be an [LDP Basic Container](http://www.w3.org/TR/ldp/#ldpbc).
+
+Steps with Dynamic Incremental Discovery proceed as follows. 
+A PROMCODE client sends an http request to a PROMCODE server to access the Project Container, the top-level resource the server manages. 
+After getting a list of Project resources from the Container, it can select the Project resource of interest. 
+Then, the client can determine if each of Container resources to be linked from the Project resource as in Figure 6 (explained in Section 5.4) exists or not. 
+If a Container exists, the resource created by the Container is supported by the server. 
+If not, the resource is not supported. 
+For discovery of Measurement Container, an Artifact resource needs to exist and then, the Container is obtained by following a link from the Artifact resource. 
+Once the existence of each Container is assured, the client can send an http OPTIONS message to the Container to get a list of all the services supported for the resource created by the Container. 
+In this way, a PROMCODE client communicates with a PROMCODE server to get the information on all the resource types the Server supports and all the services supported for each such resource types.
 
 ## Resource Operations
 

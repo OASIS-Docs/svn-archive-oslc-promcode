@@ -207,7 +207,7 @@ span.note, span.issue { padding: .1em .5em .15em; }
   <p></p>
   <h1 class="title" id="title" property="dcterms:title">OSLC PROMCODE Interface Specification Version 1.0 –</h1>
   
-  <h2 id="x13-march-2017" property="dcterms:issued" datatype="xsd:dateTime" content="2017-03-13T11:02:19.000Z"><time class="dt-published" datetime="2017-03-13">13 March 2017</time></h2>
+  <h2 id="x13-march-2017" property="dcterms:issued" datatype="xsd:dateTime" content="2017-03-13T11:23:57.000Z"><time class="dt-published" datetime="2017-03-13">13 March 2017</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -1286,12 +1286,11 @@ Example of Project Model for Quality Management
 </section>
 <section rel="bibo:Chapter" resource="#service-discovery" typeof="bibo:Chapter" id="service-discovery" class="level2">
 <h3 id="h3_service-discovery" role="heading" aria-level="2"><span class="secno">5.2 </span>Service Discovery</h3>
-<p>There are two approaches described in the OSLC Discovery 3.0 specification. PROMCODE servers <em title="SHOULD" class="rfc2119">SHOULD</em> support Dynamic Incremental discovery which is utilizing [<cite><a href="#bib-LDP" class="bibref">LDP</a></cite>], and <em title="MAY" class="rfc2119">MAY</em> support Static Up-Front discovery approach which is compatible with [<cite><a href="#bib-OSLCCore2" class="bibref">OSLCCore2</a></cite>].</p>
-<p>Steps with Dynamic Incremental Discovery proceed as follows. A PROMCODE client sends an http request to a PROMCODE server to access the Project Container, the top-level resource the server manages. After getting a list of Project resources from the Container, it can select the Project resource of interest. Then, the client can determine if each of Container resources to be linked from the Project resource as in Figure 6 (explained in Section 5.4) exists or not. If a Container exists, the resource created by the Container is supported by the server. If not, the resource is not supported. For discovery of Measurement Container, an Artifact resource needs to exist and then, the Container is obtained by following a link from the Artifact resource. Once the existence of each Container is assured, the client can send an http OPTIONS message to the Container to get a list of all the services supported for the resource created by the Container. In this way, a PROMCODE client communicates with a PROMCODE server to get the information on all the resource types the Server supports and all the services supported for each such resource types.</p>
+<p>There are two approaches described in the OSLC Core Version 3.0 Discovery specification. PROMCODE servers <em title="SHOULD" class="rfc2119">SHOULD</em> support Dynamic Incremental discovery which is utilizing [<cite><a href="#bib-LDP" class="bibref">LDP</a></cite>], and <em title="MAY" class="rfc2119">MAY</em> support Static Up-Front discovery approach which is compatible with [<cite><a href="#bib-OSLCCore2" class="bibref">OSLCCore2</a></cite>].</p>
 <section rel="bibo:Chapter" resource="#root-resource" typeof="bibo:Chapter" id="root-resource" class="level3">
 <h4 id="h4_root-resource" role="heading" aria-level="3"><span class="secno">5.2.1 </span>Root Resource</h4>
 <p>PROMCODE servers which support Dynamic Incremental discovery <em title="MUST" class="rfc2119">MUST</em> provide a <a href="#projectcontainer">Project Container Resource</a> as a root resource. The Project Container resource <em title="MUST" class="rfc2119">MUST</em> be an <a href="http://www.w3.org/TR/ldp/#ldpbc">LDP Basic Container</a> for <a href="#project-1">Project</a> resource.</p>
-<p>PROMCODE servers which support Static Up-Front discovery <em title="MUST" class="rfc2119">MUST</em> provide ServiceProviderCatalog or ServiceProvider as a root resource.</p>
+<p>PROMCODE servers which support Static Up-Front discovery <em title="MUST" class="rfc2119">MUST</em> provide ServiceProviderCatalog as a root resource where an oslc:domain property the value http://open-services.net/ns/promcode# .</p>
 <p>The root resource can be retrieved at an implementation dependent URI.</p>
 </section>
 <section rel="bibo:Chapter" resource="#promcode-ldp-containers" typeof="bibo:Chapter" id="promcode-ldp-containers" class="level3">
@@ -1305,6 +1304,7 @@ Example of Project Model for Quality Management
 </figure>
 <p>Black boxes are PROMCODE resources, orange boxes are PROMCODE LDP containers, and lightblue box is an inline resource.</p>
 <p>All PROMCODE LDP containers <em title="MUST" class="rfc2119">MUST</em> be an <a href="http://www.w3.org/TR/ldp/#ldpbc">LDP Basic Container</a>.</p>
+<p>Steps with Dynamic Incremental Discovery proceed as follows. A PROMCODE client sends an http request to a PROMCODE server to access the Project Container, the top-level resource the server manages. After getting a list of Project resources from the Container, it can select the Project resource of interest. Then, the client can determine if each of Container resources to be linked from the Project resource as in Figure 6 (explained in Section 5.4) exists or not. If a Container exists, the resource created by the Container is supported by the server. If not, the resource is not supported. For discovery of Measurement Container, an Artifact resource needs to exist and then, the Container is obtained by following a link from the Artifact resource. Once the existence of each Container is assured, the client can send an http OPTIONS message to the Container to get a list of all the services supported for the resource created by the Container. In this way, a PROMCODE client communicates with a PROMCODE server to get the information on all the resource types the Server supports and all the services supported for each such resource types.</p>
 </section>
 </section>
 <section rel="bibo:Chapter" resource="#resource-operations" typeof="bibo:Chapter" id="resource-operations" class="level2">
