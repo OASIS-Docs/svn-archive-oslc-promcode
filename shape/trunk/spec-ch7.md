@@ -1195,16 +1195,25 @@ The following sequence diagram summarizes Plan Change scenario:
 The PROMCODE specification defines conformance for PROMCODE Server implementations and PROMCOE Client Implementations
 
 ## PROMCODE Server
-A PROMCODE Server conforms this specification only if it satisfies all the statements below:
+The set of resources defined in Chapter 5 and 6 contains resources that represent comprehensive range of activities in project management. In practice, it is not uncommon that some subset of resources is used in project management. To address the situation, Conformance level is introduced. 
 
-*   It conforms to OSLC Server [[OSLCCore3]]
-*   It implements all of MUST level services defined in Chapter 5 and all of MUST level server side resource operations of resources defined in Chapter 6
+A PROMCODE server is a *basic server* if it satisfies the following.:
+
+*   It conforms to OSLC Server [OSLCCore3]
+*   It implements the resources PrejectCollection and Project and their must level resource operations as described in Chapters 5 and 6.
+
+A PROMOCODE server is a *full server* if it is a *basic server* and implements all the resources except container resources and their must level operations defined in Chapters 5 and 6. If the server uses LDP, it must also implement all the container resources and their operations in Chapters 5 and 6.
+
+Three subsets of resources are used often in many project management activities, the set of ScopeItem, WorkItem and Artifacts, Plan and Report, and Issue and Risk. Therefore, the following servers are also defined.
+
+A PROMOCODE server is a *standard resource server*, or *standard server* for short, if it is a *basic server* that implements at least ScopeItem, WorkItem and Artifacts. A PROMOCODE server is a *plan and report server*, or *report server* for short if it is a *basic server* that implements at least Plan and Report resources. A PROMCODE server is an *issue and risk server* or *issue server* for short if it is a *basic server* that implements at least Issue and Risk resources.
 
 ## PROMCODE Client
-A PROMCODE Client conforms this specification only if it satisfies all the statements below: 
+A PROMCODE Client conforms this specification if it satisfies the following:
 
-*   It conforms to OSLC Client [[OSLCCore3]]
-*   It implements all of MUST level client side resource operations as defined in Chapter 6 for the resources used  by the client. These operations are used for obtaining resources from PROMCODE Servers. 
+*   •	It conforms to OSLC Client [OSLCCore3]
+
+It implements all of `must` level client side resource operations as defined in Chapter 6 for the resources used by the client. These operations are used for obtaining resources from PROMCODE Servers
 
 #Change History{.informative .appendix}
 

@@ -35,7 +35,16 @@ For discovery of Measurement Container, an Artifact resource needs to exist and 
 Once the existence of each Container is assured, the client can send an http OPTIONS message to the Container to get a list of all the services supported for the resource created by the Container. 
 In this way, a PROMCODE client communicates with a PROMCODE server to get the information on all the resource types the Server supports and all the services supported for each such resource types.
 
-## PROMCODE LDP Containers
+### Root Resource
+
+PROMCODE servers which support Dynamic Incremental discovery MUST provide a 
+[Project Container Resource](#projectcontainer) as a root resource. The Project Container resource MUST be an [LDP Basic Container](http://www.w3.org/TR/ldp/#ldpbc) for [Project](#project-1) resource.
+
+PROMCODE servers which support Static Up-Front discovery MUST provide ServiceProviderCatalog or ServiceProvider as a root resource.
+
+The root resource can be retrieved at an implementation dependent URI.
+
+### PROMCODE LDP Containers
 
 PROMCODE servers which support Dynamic Incremental discovery MUST provide set of LDP containers.
 The diagram below illustrates the PROMCODE LDP containers and relationships with PROMCODE resources.
@@ -49,14 +58,6 @@ Black boxes are PROMCODE resources, orange boxes are PROMCODE LDP containers, an
 
 All PROMCODE LDP containers MUST be an [LDP Basic Container](http://www.w3.org/TR/ldp/#ldpbc).
 
-### Project Container Resource
-
-PROMCODE servers MUST provide a 
-[Project Container Resource](#projectcontainer) that can be 
-retrieved at an implementation dependent URI.
-
-The Project Container resource MUST be an [LDP Basic Container](http://www.w3.org/TR/ldp/#ldpbc) for [Project](#project-1) resource.
-
 ## Resource Operations
 
 This section describes some notable behaviors for the resource operations.
@@ -65,7 +66,6 @@ This section describes some notable behaviors for the resource operations.
 
 PROMCODE clients can create a PROMCODE resource through a corresponding PROMCODE LDP container if the server supports the Dynamic Incremental discovery or through a corresponding creation factory if the server supports the Static Up-Front discovery.
 For example, [Plan](#plan-1) resource can be created by sending an HTTP POST request to a PlanContainer resource or to an URL of creation factory for Plan resource advertized in Service resource. 
-The detailed behaviors are described in [[LDP]].
 
 To create Measure resources, create an Artifact or Measurement in RDF which has Measures, then submit HTTP POST request.
 
