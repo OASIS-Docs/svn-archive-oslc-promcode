@@ -54,5 +54,5 @@
     oslc:occurs oslc:Zero-or-many ;
     oslc:range oslc_promcode:ScopeItem, oslc_promcode:WorkItem, oslc_promcode:Artifact, oslc_promcode:Risk, oslc_promcode:Issues ;
     oslc:valueShape shapebase:ManagedItem ;
-    oslc:representation oslc:Reference
+    oslc:representation oslc:Either
     .

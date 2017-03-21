@@ -30,13 +30,24 @@
     oslc:propertyDefinition oslc_promcode:measurementContainer;
     dcterms:description "measurementContainer is a relation between an Artifact and MeasurementContainer.";
     oslc:name "measurementContainer" ;
-    oslc:occurs oslc:Exactly-one ;
+    oslc:occurs oslc:Zero-or-one ;
     oslc:valueType oslc:Resource ;
     oslc:range oslc_promcode:MeasurementContainer ;
     oslc:valueShape shapebase:MeasurementContainer ;
     oslc:readOnly true ;
     oslc:representation oslc:Reference
     .
+
+<#latestMeasurement> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:latestMeasurement;
+    dcterms:description "latestMeasurement is a relation between an Artifact and Measurement which is latest.";
+    oslc:name "latestMeasurement" ;
+    oslc:occurs oslc:Zero-or-one ;
+    oslc:valueType oslc:Resource ;
+    oslc:range oslc_promcode:Measurement ;
+    oslc:valueShape shapebase:Measurement ;
+    oslc:representation oslc:Reference
+
 
 <#isPartOf> a oslc:Property ;
     oslc:propertyDefinition dcterms:isPartOf;

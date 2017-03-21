@@ -22,7 +22,7 @@
     oslc:valueType oslc:Resource ;
     oslc:valueShape shapebase:ManagedItem ;
     oslc:range oslc_promcode:ManagedItem ;
-    oslc:representation oslc:Reference
+    oslc:representation oslc:Either
     .
 
 <#raisedDate> a oslc:Property ;

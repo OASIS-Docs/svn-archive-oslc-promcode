@@ -2,10 +2,12 @@
 
 Property value types that are not defined in the following sections,
 are defined in [[OSLCCore3]].
+Descriptions of resources in this chapter assume LDP.
+For implementation based on OSLC 2.0, resources needed are the subset of all the resources except containers.
 
 ## HTTP Requests on PROMCODE Resources
 
-PROMCODE resources are categorized into three kinds: containers,
+PROMCODE resources are categorized into three kinds: containers when LDP is used,
 inline resources and top-level resources.
 
 Containers are LDP container resources. Containers MUST accept GET
@@ -107,6 +109,11 @@ PUT, POST, PATCH and DELETE requests.
   <td>Deletes the resource.</td>
  </tr>
 </table>
+
+GET operations of ManagedItemCollection should support a flag generateDocument to return document representation of the collection. 
+This applies to GET operations of Plan, Report, RiskCollection and IssueCollection.
+When the flag is set to True, GET returns a document that represents the collection regardless of its representation.
+If the flag is set to false, it returns the representation of the property of the collection defined.
 
 ## Resource Shape
 
@@ -388,7 +395,8 @@ A `PlanContainer` resource is a container for `Plan` resources. A
  data-include-format='html'></div> 
 
 ### Plan
-A `Plan` is a `ManagedItemCollection` which is typically a collection of planned `ScopeItems`, `WorkItems`, and `Artifacts` together with the `Measure`s. However, a `Plan` may collect any type of `ManagedItems`.
+
+A `Plan` is a `ManagedItemCollection` which collects `ScopeItems`, `WorkItems`, and `Artifacts` together with the `Measures`.
 
 <div title='Shape of Plan' 
  data-include='./planshape.ttl' 
@@ -414,7 +422,7 @@ a `ReportContainer` resource.
 
 A `Report` is a collection, or a snapshot, of managed entities which is submitted by a supplier for project monitoring.
 
-A `Report` is a `ManagedItemCollection` which is typically a collection of `ScopeItems`, `WorkItem`s, and `Artifact`s together with associated `Measurement`s and `Measure`s. However, a `Report` may collect any type of `ManagedItem`s. It represents the situation of the `Project` on a specific date. 
+A `Report` is a `ManagedItemCollection` which collects `ScopeItems`, `WorkItems`, and `Artifacts` together with associated `Measurements` and `Measures`. It represents the situation of the `Project` on a specific date.
 
 <div title='Shape of Report' 
  data-include='./reportshape.ttl' 

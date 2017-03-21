@@ -158,9 +158,7 @@ A Measurement resource can be created by sending an HTTP POST request to a Measu
 	rdfs:subClassOf :ManagedItemCollection ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "Plan" ;
-	rdfs:comment """A Plan resource is a collection, or a snapshot, of ManagedItems which is agreed between the acquirer and suppliers at project initiation. 
-A Plan is a ManagedItemCollection which is typically a collection of planned ScopeItems, WorkItems, and Artifacts together with associated Measures. 
-However, a Plan may collect any type of ManagedItems.""" .
+	rdfs:comment """A Plan resource is a collection, or a snapshot, of ManagedItems which is agreed between the acquirer and suppliers at project initiation. A Plan is a ManagedItemCollection which collects ScopeItems, WorkItems, and Artifacts together with associated Measures.""" .
 
 :PlanContainer
 	a rdfs:Class ;
@@ -182,15 +180,13 @@ A Project also specifies the metric and the unit type of size of ScopeItems beca
 	rdfs:label "ProjectContainer" ;
 	rdfs:comment """A ProjectContainer resource is a container for Project resources. 
 A Project resource can be created by sending an HTTP POST request to a ProjectContainer resource.""" .
-	
+
 :Report
 	a rdfs:Class ;
 	rdfs:subClassOf :ManagedItemCollection ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "Report" ;
-	rdfs:comment """A Report resource is a collection, or a snapshot, of ManagedItems which is submitted by a supplier for project monitoring. 
-A Report is a ManagedItemCollection which is typically a collection of ScopeItems, WorkItems, and Artifacts together with associated Measurements and Measures. 
-However, a Report may collect any type of ManagedItems. It represents the situation of the Project on a specific date.""" .
+	rdfs:comment """A Report resource is a collection, or a snapshot, of ManagedItems which is submitted by a supplier for project monitoring. A Report is a ManagedItemCollection which collects ScopeItems, WorkItems, and Artifacts together with associated Measurements and Measures. It represents the situation of the Project on a specific date.""" .
 
 :ReportContainer
 	a rdfs:Class ;

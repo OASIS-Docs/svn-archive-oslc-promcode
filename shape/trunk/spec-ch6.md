@@ -7,17 +7,15 @@ This chapter describes use cases and scenarios for the OSLC PROMCODE Interface S
 In this specification, the vocabulary used is based on commonly used terms in many real project management in contracted delivery. 
 It is also consistent with global standards such as PMBOK and ISO 21500:2012.
 
-In this chapter or following chapter, we use the following roles to illustrate the use cases or system flow sequences.
-
-Acquirer
-: A person in an acquirer organization.
-
-Supplier
-: A person in a supplier organization.
+In this chapter or following chapter, we use the term Acquirer and Supplier to refer to the project manager responsible for each organization to manage the project.
 
 ### Scope of Use Cases
 
-The project planning phase, execution phase and project closing phase are target scope.
+Details of use cases depend on many things such as relationships between an acquirer and a supplier, how much information is shared between then, and tools and their environments of acquirer and a supplier. In this chapter, we will describe typical sequence of activities that we see often. The environment we assume here is that there is a PROMOCODE server available that can be accessed by both an acquirer and a supplier. We call this environment shared server environment. Also, each of an acquirer and a supplier uses its own tool to manage their work, and creating and reading information into the common PROMCODE server do information sharing.  For simplicity, we assume that this PROMOCODE server supports all the resources and resource operations described in the PROMCODE specification.  This is called PROMCODE full server, as defined in [Chapter 9](#conformanceoasis_conformance). 
+
+Another typical case is an environment where there is no common server available between an acquirer and a supplier, and sending and receiving information via messages and documents do all the information sharing. We call this environment non-shared environment. A PROMCODE report server as defined in Chapter 9 can be used in such cases. Depending on the information shared between an acquirer and a supplier, other server such as PROMOCE issue server can be used in similar fashion.
+
+We assume shared server environment in our description of the use case as mentioned above. For non-shared environment, similar sequence can be used to guide activities of an acquirer and a suppler, and differences on activities will be described in relevant portions of the sequence.
 
 <figure id="scope-of-use-cases">
 <img src="img/scope-of-use-cases.png" width="50%"/>
@@ -49,6 +47,8 @@ An acquirer and a supplier also agree on metric and unit size of scopes.
 1. The PROMCODE server accepts PROMCODE resources and publishes a URL for each resource. 
 
 1. The acquirer gets the URL and notifies a supplier of the URL.
+
+In non-shared environment, steps 3-5 will be different. In typical case, sharing is done using Plan and Report, and other resources such as ScopeItem, WorkItem, Artifact, and Measure are included in Plan and Report. Therefore, information sharing is mainly done by sharing Plan and Report. Then, steps are for the acquirer to create a Plan and publish it on its PROMOCODE report server, and the suppler to read it and store it in its report server.
 
 In the project execution phase, there are four use cases, i.e., project start, status reporting, status aggregation and project closing.
 
@@ -86,7 +86,9 @@ The rules include status variation for issue and risk.
 
 1. A supplier sets URLs, which is notified by the acquirer, to the supplier's p roject management tool.
 
-1. The project management tool 'S' retrieves the latest project information from PROMCODE server.
+1. The supplier retrieves the information from PROMCODE server, and start running its project using its own project management tool that understands the information.
+
+In non-shared environment, sharing is done by first the acquirer publishing information in its PROMODE report server and the supplier reading the information.
 
 ### Status Reporting
 
@@ -101,9 +103,9 @@ The supplier and acquirer use their own project management tool.
 
 **Scenario**
 
-1. An acquirer defines an initial 'Report' resource which specify collecting resources in the acquirer's project management tool and pushes it to the PROMCODE server.
+1. An acquirer defines an initial "Report" resource which specifies collecting resources in the acquirer's project management tool and pushes it to the PROMCODE server.
 
-1. The PROMCODE server registers the 'Report' resource and publishes the URL. 
+1. The PROMCODE server registers the "Report" resource and publishes the URL. 
 
 1. The acquirer gets the URL and notifies the supplier of the URL.
  
@@ -111,7 +113,9 @@ The supplier and acquirer use their own project management tool.
 
 1. The supplier's project management tool pushes the updated resources to the PROMCODE server as their periodical report.
 
-1. The acquirer's p　project management tool retrieves the "Report" and related resources from PROMCODE server.
+1. The acquirer's project management tool retrieves the "Report" and related resources from PROMCODE server.
+
+In non-shared environment, this is done by first the acquirer publishing initial Report and the supplier reading it and storing it into its report server. Then, the supplier creates each Report using the initial Report as template and by entering information such as actual date and measures. Then, the acquirer retrieves the Report from the supplier’s report server.
 
 ### Review and Actions for Schedule Problems
 
@@ -206,7 +210,7 @@ Systems and data flow are described in [Risk management](#risk-management-1)
 
 **Preconditions**
 
-Some risks are identified and monitored related to the scopes, work items or artifacts in the project. 
+Risks are identified regarding current situation of ScopeItem, WorkItem and Artifacts.
 The acquirer creates a collection of risks to manage all the identified risks.
 
 **Scenario**
@@ -223,6 +227,8 @@ The acquirer creates a collection of risks to manage all the identified risks.
 
 1. The Acquirer reviews the risks and decides which risks should be monitored, dealt as issues or closed.
 
+In non-shared environment, identifying, reporting and managing risks are done by using PROMCODE server that supports Risk and Issue.  We call such server PROMOCODE Risk/Issue server. The server may be different from report server, or the same server may support both Plan/Report and Risk/Issue resources. Its use is similar to that of report server, i.e., either one of an acquirer or a supplier creating Risk or Issue resource, and publishing it in its own risk/issue server and the other retrieving it.
+
 ### Issue Management
 
 Issue management scenario is periodical process during project execution.
@@ -230,7 +236,7 @@ Systems and data flow are described in [Issue management](#issue-management-1)
 
 **Preconditions**
 
-Some issues are raised by scope, work items or artifacts in the project.
+Issues are raised regarding current situation of ScopeItem, WorkItem and Artifacts.
 The acquirer creates a collection of issues to manage all the raised issues.
 
 **Scenario**
@@ -244,6 +250,8 @@ The acquirer creates a collection of issues to manage all the raised issues.
 1. The acquirer reviews the issues and decides plan change to fix them.
 
 1. The acquirer close issues if the issue is no need to take action.
+
+Activities in non-shared environment is similar to those in Risk management.
 
 ### Project Closing
 
@@ -262,3 +270,5 @@ All the target of artifact has been achieved. All the risks and issues are resol
 1. The acquirer pulls the published actual data from PROMCODE server.
 
 1. The acquirer preserves the whole project data for future works such as project analysis.
+
+In non-shared environment, steps are done by the supplier publishing information and the acquirer retrieving it.
