@@ -207,7 +207,7 @@ span.note, span.issue { padding: .1em .5em .15em; }
   <p></p>
   <h1 class="title" id="title" property="dcterms:title">OSLC PROMCODE Interface Specification Version 1.0 –</h1>
   
-  <h2 id="x22-march-2017" property="dcterms:issued" datatype="xsd:dateTime" content="2017-03-22T00:11:06.000Z"><time class="dt-published" datetime="2017-03-22">22 March 2017</time></h2>
+  <h2 id="x22-march-2017" property="dcterms:issued" datatype="xsd:dateTime" content="2017-03-22T00:19:25.000Z"><time class="dt-published" datetime="2017-03-22">22 March 2017</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -4932,8 +4932,8 @@ Plan Change
 <p>The set of resources defined in Chapter 5 and 6 contains resources that represent comprehensive range of activities in project management. In practice, it is not uncommon that some subset of resources is used in project management. To address the situation, Conformance level is introduced.</p>
 <p>A PROMCODE server is a <em>basic server</em> if it satisfies the following.:</p>
 <ul>
-<li>It conforms to OSLC Server [OSLCCore3]</li>
-<li>It implements the resources PrejectCollection and Project and their must level resource operations as described in Chapters 5 and 6.</li>
+<li>If the server is an LDP server, it further requires that it implements the Project Container resource and its <em title="MUST" class="rfc2119">MUST</em> level resource operations as described in Chapters 5 and 6.</li>
+<li>If a server is not an LDP server, conformance to OSLC Core is the only requirement since such a server has sufficient capabilities needed including resource and service discovery.</li>
 </ul>
 <p>A PROMOCODE server is a <em>full server</em> if it is a <em>basic server</em> and implements all the resources except container resources and their must level operations defined in Chapters 5 and 6. If the server uses LDP, it must also implement all the container resources and their operations in Chapters 5 and 6.</p>
 <p>Three subsets of resources are used often in many project management activities, the set of ScopeItem, WorkItem and Artifacts, Plan and Report, and Issue and Risk. Therefore, the following servers are also defined.</p>

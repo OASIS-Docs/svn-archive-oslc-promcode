@@ -1199,8 +1199,8 @@ The set of resources defined in Chapter 5 and 6 contains resources that represen
 
 A PROMCODE server is a *basic server* if it satisfies the following.:
 
-*   It conforms to OSLC Server [OSLCCore3]
-*   It implements the resources PrejectCollection and Project and their must level resource operations as described in Chapters 5 and 6.
+*   If the server is an LDP server, it further requires that it implements the Project Container resource and its MUST level resource operations as described in Chapters 5 and 6. 
+*   If a server is not an LDP server, conformance to OSLC Core is the only requirement since such a server has sufficient capabilities needed including resource and service discovery.
 
 A PROMOCODE server is a *full server* if it is a *basic server* and implements all the resources except container resources and their must level operations defined in Chapters 5 and 6. If the server uses LDP, it must also implement all the container resources and their operations in Chapters 5 and 6.
 
