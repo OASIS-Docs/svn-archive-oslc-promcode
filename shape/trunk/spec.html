@@ -201,13 +201,13 @@ span.note, span.issue { padding: .1em .5em .15em; }
 <body id="respecDocument" role="document" class="h-entry"><div id="respecHeader" role="contentinfo" class="head">
   <p class="logo">
     
-      <a href="http://www.oasis-open.org/"><img src="http://docs.oasis-open.org/templates/OASISLogo.jpg" alt="OASIS" border="0" height="54" width="203"></a>
+      <a href="http://www.oasis-open.org/"><img src="http://docs.oasis-open.org/templates/OASISLogo.jpg" alt="OASIS" height="54" width="203" border="0"></a>
       </p><hr>
     
   <p></p>
   <h1 class="title" id="title" property="dcterms:title">OSLC PROMCODE Interface Specification Version 1.0 –</h1>
   
-  <h2 id="x13-march-2017" property="dcterms:issued" datatype="xsd:dateTime" content="2017-03-13T11:36:34.000Z"><time class="dt-published" datetime="2017-03-13">13 March 2017</time></h2>
+  <h2 id="x22-march-2017" property="dcterms:issued" datatype="xsd:dateTime" content="2017-03-22T00:11:06.000Z"><time class="dt-published" datetime="2017-03-22">22 March 2017</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -1341,10 +1341,10 @@ Example of Project Model for Quality Management
 </section>
 <section rel="bibo:Chapter" resource="#promcode-resource-definitions" typeof="bibo:Chapter" id="promcode-resource-definitions" class="level1">
 <!--OddPage--><h2 id="h2_promcode-resource-definitions" role="heading" aria-level="1"><span class="secno">6. </span>PROMCODE Resource Definitions</h2>
-<p>Property value types that are not defined in the following sections, are defined in [<cite><a href="#bib-OSLCCore3" class="bibref">OSLCCore3</a></cite>].</p>
+<p>Property value types that are not defined in the following sections, are defined in [<cite><a href="#bib-OSLCCore3" class="bibref">OSLCCore3</a></cite>]. Descriptions of resources in this chapter assume LDP. For implementation based on OSLC 2.0, resources needed are the subset of all the resources except containers.</p>
 <section rel="bibo:Chapter" resource="#http-requests-on-promcode-resources" typeof="bibo:Chapter" id="http-requests-on-promcode-resources" class="level2">
 <h3 id="h3_http-requests-on-promcode-resources" role="heading" aria-level="2"><span class="secno">6.1 </span>HTTP Requests on PROMCODE Resources</h3>
-<p>PROMCODE resources are categorized into three kinds: containers, inline resources and top-level resources.</p>
+<p>PROMCODE resources are categorized into three kinds: containers when LDP is used, inline resources and top-level resources.</p>
 <p>Containers are LDP container resources. Containers <em title="MUST" class="rfc2119">MUST</em> accept GET requests which returns the resource with their contents URI as <code>ldp:contains</code> range. Containers <em title="MAY" class="rfc2119">MAY</em> accept POST requests to generate new corresponding resource as their contents.</p>
 <p>A <code>Measure</code> is an inline resource which can exist inside of an <code>Artifact</code> or a <code>Measurement</code> resource. Thus it only accepts GET request which returns the contents. To provide support of updating <code>Measure</code> resources, PROMCODE servers <em title="MAY" class="rfc2119">MAY</em> support PUT or PATCH (or both) on <code>Artifact</code> or <code>Measurement</code> resources.</p>
 <p>Top-level resources are represented as references for the range of properties. PROMCODE servers <em title="MAY" class="rfc2119">MAY</em> support POST request on corresponding containers to create, PUT/PATCH request on their URL to update, DELETE on their URL to remove them. PROMCODE servers <em title="MUST" class="rfc2119">MUST</em> provide GET request support to provide the contents.</p>
@@ -1502,6 +1502,7 @@ Deletes the resource.
 </td>
 </tr>
 </tbody></table>
+<p>GET operations of ManagedItemCollection should support a flag generateDocument to return document representation of the collection. This applies to GET operations of Plan, Report, RiskCollection and IssueCollection. When the flag is set to True, GET returns a document that represents the collection regardless of its representation. If the flag is set to false, it returns the representation of the property of the collection defined.</p>
 </section>
 <section rel="bibo:Chapter" resource="#resource-shape" typeof="bibo:Chapter" id="resource-shape" class="level2">
 <h3 id="h3_resource-shape" role="heading" aria-level="2"><span class="secno">6.2 </span>Resource Shape</h3>
@@ -2132,72 +2133,79 @@ Deletes the resource.
 <section rel="bibo:Chapter" resource="#artifact-1" typeof="bibo:Chapter" id="artifact-1" class="level3">
 <h4 id="h4_artifact-1" role="heading" aria-level="3"><span class="secno">6.2.10 </span>Artifact</h4>
 <p>An <code>Artifact</code> is a work product that is produced in a project such as design documents, source code, test report, and so on. An <code>Artifact</code> may be physical or digital.</p>
+@prefix rdf: <http: www.w3.org="" 1999="" 02="" 22-rdf-syntax-ns#=""> .
+@prefix dcterms: <http: purl.org="" dc="" terms=""></http:> .
+@prefix xsd: <http: www.w3.org="" 2001="" xmlschema#=""> .
+@prefix oslc: <http: open-services.net="" ns="" core#=""> .
+@prefix ext: <http: ww.w3.org="" todo:extendsshapenamespace=""> .
+@prefix oslc_promcode: <http: open-services.net="" ns="" promcode#=""> .
+@prefix shapebase: <http: open-services.net="" ns="" promcode="" shapes="" 1.0=""></http:> .
 
-<ul>
-<li><strong>Name:</strong> <code>promcode#Artifact</code></li>
-<li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#Artifact</code></li>
-<li><strong>Summary:</strong> Shape resource of an Artifact.</li>
+@base <http: open-services.net="" ns="" promcode="" shapes="" 1.0="" artifact="">.
 
-</ul>
+&lt;&gt; a oslc:ResourceShape ;
+    dcterms:title "Shape resource of an Artifact."^^rdf:XMLLiteral ;
+    oslc:describes oslc_promcode:Artifact ;
+    ext:extendsShape shapebase:ManagedItem ;
+    oslc:property &lt;#measurementContainer&gt;, &lt;#producedFor&gt;, &lt;#isPartOf&gt;, &lt;#targets&gt;
+    .
+
+&lt;#targets&gt; a oslc:Property;
+    oslc:propertyDefinition oslc_promcode:targets;
+    dcterms:description "targets is a relation between an Artifact and Measure. The Measure is an inline resource of the Artifact.";
+    oslc:name "targets" ;
+    oslc:occurs oslc:Zero-or-many ;
+    oslc:valueType oslc:Resource ;
+    oslc:representation oslc:Inline; 
+    oslc:range oslc_promcode:Measure ;
+    oslc:valueShape shapebase:Measure
+    .
+    
+&lt;#measurementContainer&gt; a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:measurementContainer;
+    dcterms:description "measurementContainer is a relation between an Artifact and MeasurementContainer.";
+    oslc:name "measurementContainer" ;
+    oslc:occurs oslc:Zero-or-one ;
+    oslc:valueType oslc:Resource ;
+    oslc:range oslc_promcode:MeasurementContainer ;
+    oslc:valueShape shapebase:MeasurementContainer ;
+    oslc:readOnly true ;
+    oslc:representation oslc:Reference
+    .
+
+&lt;#latestMeasurement&gt; a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:latestMeasurement;
+    dcterms:description "latestMeasurement is a relation between an Artifact and Measurement which is latest.";
+    oslc:name "latestMeasurement" ;
+    oslc:occurs oslc:Zero-or-one ;
+    oslc:valueType oslc:Resource ;
+    oslc:range oslc_promcode:Measurement ;
+    oslc:valueShape shapebase:Measurement ;
+    oslc:representation oslc:Reference
 
 
-<b>promcode#Artifact Properties</b>
+&lt;#isPartOf&gt; a oslc:Property ;
+    oslc:propertyDefinition dcterms:isPartOf;
+    dcterms:description "isPartOf is a relation between a child Artifact and its parent Artifact. An Artifact may have multiple child WorkItems.";
+    oslc:name "isPartOf" ;
+    oslc:occurs oslc:Zero-or-one ;
+    oslc:valueType oslc:Resource ;
+    oslc:range oslc_promcode:Artifact ;
+    oslc:valueShape &lt;&gt; ;
+    oslc:representation oslc:Reference
+    .
 
-<table class="simple">
-<thead>
-<tr>
-  <th><em>Prefixed Name</em></th>
-  <th><em>Occurs</em></th>
-  <th><em>Read-only</em></th>
-  <th><em>Value-type</em></th>
-  <th><em>Representation</em></th>
-  <th><em>Range</em></th>
-  <th><em>Description</em></th>
-</tr>
-</thead>
-<tbody>
-
-<tr>
-  <td><code>dcterms:isPartOf</code></td>
-  <td>Zero-or-one</td>
-  <td>unspecified</td>
-  <td>Resource</td>
-  <td>Reference</td>
-  <td><code>oslc_promcode:Artifact</code></td>
-  <td>isPartOf is a relation between a child Artifact and its parent Artifact. An Artifact may have multiple child WorkItems.</td>
-</tr>
-
-<tr>
-  <td><code>oslc_promcode:measurementContainer</code></td>
-  <td>Exactly-one</td>
-  <td>true</td>
-  <td>Resource</td>
-  <td>Reference</td>
-  <td><code>oslc_promcode:MeasurementContainer</code></td>
-  <td>measurementContainer is a relation between an Artifact and MeasurementContainer.</td>
-</tr>
-
-<tr>
-  <td><code>oslc_promcode:producedFor</code></td>
-  <td>Zeor-or-many</td>
-  <td>unspecified</td>
-  <td>Resource</td>
-  <td>Reference</td>
-  <td><code>oslc_promcode:WorkItem</code>, <code>oslc_promcode:ScopeItem</code></td>
-  <td>producedFor is a relation between an Artifact and a ScopeItem or WorkItems. Artifacts are produced in the course of implementing scope or doing work items.</td>
-</tr>
-
-<tr>
-  <td><code>oslc_promcode:targets</code></td>
-  <td>Zero-or-many</td>
-  <td>unspecified</td>
-  <td>Resource</td>
-  <td>Inline</td>
-  <td><code>oslc_promcode:Measure</code></td>
-  <td>targets is a relation between an Artifact and Measure. The Measure is an inline resource of the Artifact.</td>
-</tr>
-
-</tbody></table>
+&lt;#producedFor&gt; a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:producedFor;
+    dcterms:description "producedFor is a relation between an Artifact and a ScopeItem or WorkItems. Artifacts are produced in the course of implementing scope or doing work items." ;
+    oslc:name "producedFor" ;
+    oslc:occurs oslc:Zeor-or-many ;
+    oslc:valueType oslc:Resource ;
+    oslc:range oslc_promcode:ScopeItem, oslc_promcode:WorkItem ;
+    oslc:valueShape shapebase:ScopeItem, shapebase:WorkItem ;
+    oslc:representation oslc:Reference
+    .
+</http:></http:></http:></http:></http:></http:>
 </section>
 <section rel="bibo:Chapter" resource="#measure-1" typeof="bibo:Chapter" id="measure-1" class="level3">
 <h4 id="h4_measure-1" role="heading" aria-level="3"><span class="secno">6.2.11 </span>Measure</h4>
@@ -2343,7 +2351,7 @@ Deletes the resource.
   <td>Zero-or-many</td>
   <td>unspecified</td>
   <td>Resource</td>
-  <td>Reference</td>
+  <td>Either</td>
   <td><code>oslc_promcode:ManagedItem</code></td>
   <td>identifiedBy is a relation between a Risk and ManagedItems. A Risk may be identified by one or more ManagedItems.</td>
 </tr>
@@ -2443,7 +2451,7 @@ Deletes the resource.
   <td>Zero-or-many</td>
   <td>unspecified</td>
   <td>Resource</td>
-  <td>Reference</td>
+  <td>Either</td>
   <td><code>oslc_promcode:ManagedItem</code></td>
   <td>raisedBy is a relation between an Issue and ManagedItems. An Issue may be raised by one or more ManagedItems.</td>
 </tr>
@@ -2583,7 +2591,7 @@ Deletes the resource.
   <td>Zero-or-many</td>
   <td>unspecified</td>
   <td>Resource</td>
-  <td>Reference</td>
+  <td>Either</td>
   <td><code>oslc_promcode:Issues</code>, <code>oslc_promcode:Risk</code>, <code>oslc_promcode:Artifact</code>, <code>oslc_promcode:WorkItem</code>, <code>oslc_promcode:ScopeItem</code></td>
   <td>ManagedItems included in this ManagedItemCollection. A ManagedItemCollection collects any type of ManagedItems such as ScopeItems, WorkItems, Artifacts, Risks, or Issues.</td>
 </tr>
@@ -2754,7 +2762,7 @@ Deletes the resource.
 </section>
 <section rel="bibo:Chapter" resource="#plan-1" typeof="bibo:Chapter" id="plan-1" class="level3">
 <h4 id="h4_plan-1" role="heading" aria-level="3"><span class="secno">6.2.22 </span>Plan</h4>
-<p>A <code>Plan</code> is a <code>ManagedItemCollection</code> which is typically a collection of planned <code>ScopeItems</code>, <code>WorkItems</code>, and <code>Artifacts</code> together with the <code>Measure</code>s. However, a <code>Plan</code> may collect any type of <code>ManagedItems</code>.</p>
+<p>A <code>Plan</code> is a <code>ManagedItemCollection</code> which collects <code>ScopeItems</code>, <code>WorkItems</code>, and <code>Artifacts</code> together with the <code>Measures</code>.</p>
 
 <ul>
 <li><strong>Name:</strong> <code>promcode#Plan</code></li>
@@ -2825,7 +2833,7 @@ Deletes the resource.
 <section rel="bibo:Chapter" resource="#report-1" typeof="bibo:Chapter" id="report-1" class="level3">
 <h4 id="h4_report-1" role="heading" aria-level="3"><span class="secno">6.2.24 </span>Report</h4>
 <p>A <code>Report</code> is a collection, or a snapshot, of managed entities which is submitted by a supplier for project monitoring.</p>
-<p>A <code>Report</code> is a <code>ManagedItemCollection</code> which is typically a collection of <code>ScopeItems</code>, <code>WorkItem</code>s, and <code>Artifact</code>s together with associated <code>Measurement</code>s and <code>Measure</code>s. However, a <code>Report</code> may collect any type of <code>ManagedItem</code>s. It represents the situation of the <code>Project</code> on a specific date.</p>
+<p>A <code>Report</code> is a <code>ManagedItemCollection</code> which collects <code>ScopeItems</code>, <code>WorkItems</code>, and <code>Artifacts</code> together with associated <code>Measurements</code> and <code>Measures</code>. It represents the situation of the <code>Project</code> on a specific date.</p>
 
 <ul>
 <li><strong>Name:</strong> <code>promcode#Report</code></li>
@@ -3136,9 +3144,7 @@ A Measurement resource can be created by sending an HTTP POST request to a Measu
 
 <p><verbatim>http://open-services.net/ns/promcode#Plan</verbatim></p>
 <p><em>Plan</em> is an RDFS class.</p>
-<p>A Plan resource is a collection, or a snapshot, of ManagedItems which is agreed between the acquirer and suppliers at project initiation. 
-A Plan is a ManagedItemCollection which is typically a collection of planned ScopeItems, WorkItems, and Artifacts together with associated Measures. 
-However, a Plan may collect any type of ManagedItems.</p>
+<p>A Plan resource is a collection, or a snapshot, of ManagedItems which is agreed between the acquirer and suppliers at project initiation. A Plan is a ManagedItemCollection which collects ScopeItems, WorkItems, and Artifacts together with associated Measures.</p>
 
 
 </section>
@@ -3185,9 +3191,7 @@ A Project resource can be created by sending an HTTP POST request to a ProjectCo
 
 <p><verbatim>http://open-services.net/ns/promcode#Report</verbatim></p>
 <p><em>Report</em> is an RDFS class.</p>
-<p>A Report resource is a collection, or a snapshot, of ManagedItems which is submitted by a supplier for project monitoring. 
-A Report is a ManagedItemCollection which is typically a collection of ScopeItems, WorkItems, and Artifacts together with associated Measurements and Measures. 
-However, a Report may collect any type of ManagedItems. It represents the situation of the Project on a specific date.</p>
+<p>A Report resource is a collection, or a snapshot, of ManagedItems which is submitted by a supplier for project monitoring. A Report is a ManagedItemCollection which collects ScopeItems, WorkItems, and Artifacts together with associated Measurements and Measures. It represents the situation of the Project on a specific date.</p>
 
 
 </section>
@@ -3784,18 +3788,12 @@ The property sequenceNumber is motivated by the need to visually display a list 
 <section rel="bibo:Chapter" resource="#use-cases" typeof="bibo:Chapter" id="use-cases" class="level2">
 <h3 id="h3_use-cases" role="heading" aria-level="2"><span class="secno">7.1 </span>Use Cases</h3>
 <p>In this specification, the vocabulary used is based on commonly used terms in many real project management in contracted delivery. It is also consistent with global standards such as PMBOK and ISO 21500:2012.</p>
-<p>In this chapter or following chapter, we use the following roles to illustrate the use cases or system flow sequences.</p>
-<dl>
-<dt>Acquirer</dt>
-<dd>A person in an acquirer organization.
-</dd>
-<dt>Supplier</dt>
-<dd>A person in a supplier organization.
-</dd>
-</dl>
+<p>In this chapter or following chapter, we use the term Acquirer and Supplier to refer to the project manager responsible for each organization to manage the project.</p>
 <section rel="bibo:Chapter" resource="#scope-of-use-cases" typeof="bibo:Chapter" id="scope-of-use-cases" class="level3">
 <h4 id="h4_scope-of-use-cases" role="heading" aria-level="3"><span class="secno">7.1.1 </span>Scope of Use Cases</h4>
-<p>The project planning phase, execution phase and project closing phase are target scope.</p>
+<p>Details of use cases depend on many things such as relationships between an acquirer and a supplier, how much information is shared between then, and tools and their environments of acquirer and a supplier. In this chapter, we will describe typical sequence of activities that we see often. The environment we assume here is that there is a PROMOCODE server available that can be accessed by both an acquirer and a supplier. We call this environment shared server environment. Also, each of an acquirer and a supplier uses its own tool to manage their work, and creating and reading information into the common PROMCODE server do information sharing. For simplicity, we assume that this PROMOCODE server supports all the resources and resource operations described in the PROMCODE specification. This is called PROMCODE full server, as defined in <a href="#conformanceoasis_conformance">Chapter 9</a>.</p>
+<p>Another typical case is an environment where there is no common server available between an acquirer and a supplier, and sending and receiving information via messages and documents do all the information sharing. We call this environment non-shared environment. A PROMCODE report server as defined in Chapter 9 can be used in such cases. Depending on the information shared between an acquirer and a supplier, other server such as PROMOCE issue server can be used in similar fashion.</p>
+<p>We assume shared server environment in our description of the use case as mentioned above. For non-shared environment, similar sequence can be used to guide activities of an acquirer and a suppler, and differences on activities will be described in relevant portions of the sequence.</p>
 <figure id="scope-of-use-cases">
 <img src="img/scope-of-use-cases.png" width="50%">
 <figcaption>Fig. <span class="figno">7</span> <span class="fig-title">
@@ -3817,6 +3815,7 @@ Scope of Use Cases
 <li><p>The PROMCODE server accepts PROMCODE resources and publishes a URL for each resource.</p></li>
 <li><p>The acquirer gets the URL and notifies a supplier of the URL.</p></li>
 </ol>
+<p>In non-shared environment, steps 3-5 will be different. In typical case, sharing is done using Plan and Report, and other resources such as ScopeItem, WorkItem, Artifact, and Measure are included in Plan and Report. Therefore, information sharing is mainly done by sharing Plan and Report. Then, steps are for the acquirer to create a Plan and publish it on its PROMOCODE report server, and the suppler to read it and store it in its report server.</p>
 <p>In the project execution phase, there are four use cases, i.e., project start, status reporting, status aggregation and project closing.</p>
 </section>
 <section rel="bibo:Chapter" resource="#project-execution-and-control" typeof="bibo:Chapter" id="project-execution-and-control" class="level3">
@@ -3834,8 +3833,9 @@ Scope of Use Cases
 <li><p>An acquirer fills actual starting date of the project in the acquirer's project management tool and submits it to the PROMCODE server.</p></li>
 <li><p>The PROMCODE server updates PROMCODE resources.</p></li>
 <li><p>A supplier sets URLs, which is notified by the acquirer, to the supplier's p roject management tool.</p></li>
-<li><p>The project management tool 'S' retrieves the latest project information from PROMCODE server.</p></li>
+<li><p>The supplier retrieves the information from PROMCODE server, and start running its project using its own project management tool that understands the information.</p></li>
 </ol>
+<p>In non-shared environment, sharing is done by first the acquirer publishing information in its PROMODE report server and the supplier reading the information.</p>
 </section>
 <section rel="bibo:Chapter" resource="#status-reporting" typeof="bibo:Chapter" id="status-reporting" class="level3">
 <h4 id="h4_status-reporting" role="heading" aria-level="3"><span class="secno">7.1.5 </span>Status Reporting</h4>
@@ -3844,13 +3844,14 @@ Scope of Use Cases
 <p>The acquirer and the supplier agree on reporting data and its deadline. The PROMCODE server intermediates reporting information from the supplier to the acquirer. The supplier and acquirer use their own project management tool.</p>
 <p><strong>Scenario</strong></p>
 <ol type="1">
-<li><p>An acquirer defines an initial 'Report' resource which specify collecting resources in the acquirer's project management tool and pushes it to the PROMCODE server.</p></li>
-<li><p>The PROMCODE server registers the 'Report' resource and publishes the URL.</p></li>
+<li><p>An acquirer defines an initial "Report" resource which specifies collecting resources in the acquirer's project management tool and pushes it to the PROMCODE server.</p></li>
+<li><p>The PROMCODE server registers the "Report" resource and publishes the URL.</p></li>
 <li><p>The acquirer gets the URL and notifies the supplier of the URL.</p></li>
 <li><p>The supplier gets the "Report" and related resources, and updates its progress in the supplier's project management tool.</p></li>
 <li><p>The supplier's project management tool pushes the updated resources to the PROMCODE server as their periodical report.</p></li>
-<li><p>The acquirer's p　project management tool retrieves the "Report" and related resources from PROMCODE server.</p></li>
+<li><p>The acquirer's project management tool retrieves the "Report" and related resources from PROMCODE server.</p></li>
 </ol>
+<p>In non-shared environment, this is done by first the acquirer publishing initial Report and the supplier reading it and storing it into its report server. Then, the supplier creates each Report using the initial Report as template and by entering information such as actual date and measures. Then, the acquirer retrieves the Report from the supplier’s report server.</p>
 </section>
 <section rel="bibo:Chapter" resource="#review-and-actions-for-schedule-problems" typeof="bibo:Chapter" id="review-and-actions-for-schedule-problems" class="level3">
 <h4 id="h4_review-and-actions-for-schedule-problems" role="heading" aria-level="3"><span class="secno">7.1.6 </span>Review and Actions for Schedule Problems</h4>
@@ -3919,7 +3920,7 @@ Scope of Use Cases
 <h4 id="h4_risk-management" role="heading" aria-level="3"><span class="secno">7.1.9 </span>Risk Management</h4>
 <p>Risk management scenario is a periodical process during project execution. Systems and data flow are described in <a href="#risk-management-1">Risk management</a></p>
 <p><strong>Preconditions</strong></p>
-<p>Some risks are identified and monitored related to the scopes, work items or artifacts in the project. The acquirer creates a collection of risks to manage all the identified risks.</p>
+<p>Risks are identified regarding current situation of ScopeItem, WorkItem and Artifacts. The acquirer creates a collection of risks to manage all the identified risks.</p>
 <p><strong>Scenario</strong></p>
 <ol type="1">
 <li><p>The acquirer evaluates potential risks, such as cost overrun, schedule delay or shortage of skills via the project.</p></li>
@@ -3929,12 +3930,13 @@ Scope of Use Cases
 <li><p>The acquirer pulls the published risks from the PROMCODE server.</p></li>
 <li><p>The Acquirer reviews the risks and decides which risks should be monitored, dealt as issues or closed.</p></li>
 </ol>
+<p>In non-shared environment, identifying, reporting and managing risks are done by using PROMCODE server that supports Risk and Issue. We call such server PROMOCODE Risk/Issue server. The server may be different from report server, or the same server may support both Plan/Report and Risk/Issue resources. Its use is similar to that of report server, i.e., either one of an acquirer or a supplier creating Risk or Issue resource, and publishing it in its own risk/issue server and the other retrieving it.</p>
 </section>
 <section rel="bibo:Chapter" resource="#issue-management" typeof="bibo:Chapter" id="issue-management" class="level3">
 <h4 id="h4_issue-management" role="heading" aria-level="3"><span class="secno">7.1.10 </span>Issue Management</h4>
 <p>Issue management scenario is periodical process during project execution. Systems and data flow are described in <a href="#issue-management-1">Issue management</a></p>
 <p><strong>Preconditions</strong></p>
-<p>Some issues are raised by scope, work items or artifacts in the project. The acquirer creates a collection of issues to manage all the raised issues.</p>
+<p>Issues are raised regarding current situation of ScopeItem, WorkItem and Artifacts. The acquirer creates a collection of issues to manage all the raised issues.</p>
 <p><strong>Scenario</strong></p>
 <ol type="1">
 <li><p>The supplier registers issues to the PROMCODE server.</p></li>
@@ -3943,6 +3945,7 @@ Scope of Use Cases
 <li><p>The acquirer reviews the issues and decides plan change to fix them.</p></li>
 <li><p>The acquirer close issues if the issue is no need to take action.</p></li>
 </ol>
+<p>Activities in non-shared environment is similar to those in Risk management.</p>
 </section>
 <section rel="bibo:Chapter" resource="#project-closing" typeof="bibo:Chapter" id="project-closing" class="level3">
 <h4 id="h4_project-closing" role="heading" aria-level="3"><span class="secno">7.1.11 </span>Project Closing</h4>
@@ -3956,6 +3959,7 @@ Scope of Use Cases
 <li><p>The acquirer pulls the published actual data from PROMCODE server.</p></li>
 <li><p>The acquirer preserves the whole project data for future works such as project analysis.</p></li>
 </ol>
+<p>In non-shared environment, steps are done by the supplier publishing information and the acquirer retrieving it.</p>
 </section>
 </section>
 </section>
