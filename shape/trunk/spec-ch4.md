@@ -1,4 +1,4 @@
-﻿# PROMCODE Service Specification
+# PROMCODE Service Specification
 
 PROMCODE services are a set of services to exchange project management data
 defined by the PROMCODE resource definitions described in section
@@ -57,6 +57,8 @@ If not, the resource is not supported.
 For discovery of Measurement Container, an Artifact resource needs to exist and then, the Container is obtained by following a link from the Artifact resource. 
 Once the existence of each Container is assured, the client can send an http OPTIONS message to the Container to get a list of all the services supported for the resource created by the Container. 
 In this way, a PROMCODE client communicates with a PROMCODE server to get the information on all the resource types the Server supports and all the services supported for each such resource types.
+
+Discovery for OSLC 2.0 is done as described in OSLC Core 2.0 [[OSLCCore2]].
 
 ## Resource Operations
 
