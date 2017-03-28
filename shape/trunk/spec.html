@@ -207,7 +207,7 @@ span.note, span.issue { padding: .1em .5em .15em; }
   <p></p>
   <h1 class="title" id="title" property="dcterms:title">OSLC PROMCODE Interface Specification Version 1.0 –</h1>
   
-  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2017-03-24T10:00:55.000Z" id="x24-march-2017"><time class="dt-published" datetime="2017-03-24">24 March 2017</time></h2>
+  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2017-03-28T03:27:26.000Z" id="x28-march-2017"><time class="dt-published" datetime="2017-03-28">28 March 2017</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -1726,12 +1726,12 @@ The property sequenceNumber is motivated by the need to visually display a list 
 <p>This chapter describes use cases and scenarios for the OSLC PROMCODE Interface Specification Version 1.0.</p>
 <section id="use-cases" class="level2" typeof="bibo:Chapter" resource="#use-cases" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_use-cases"><span class="secno">7.1 </span>Use Cases</h3>
-<p>In this specification, the vocabulary used is based on commonly used terms in many real project management in contracted delivery. It is also consistent with global standards such as PMBOK and ISO 21500:2012.</p>
-<p>In this chapter or following chapter, we use the term Acquirer and Supplier to refer to the project manager responsible for each organization to manage the project.</p>
+<p>In this specification, the vocabulary used is based on commonly used terms in many real project management activities in contracted delivery. It is also consistent with global standards such as PMBOK and ISO 21500:2012.</p>
+<p>In this chapter and the subsequent chapter, we use the term <em>acquirer</em> and <em>supplier</em> to refer to the project manager responsible for each organization to manage the project.</p>
 <section id="scope-of-use-cases" class="level3" typeof="bibo:Chapter" resource="#scope-of-use-cases" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_scope-of-use-cases"><span class="secno">7.1.1 </span>Scope of Use Cases</h4>
-<p>Details of use cases depend on many things such as relationships between an acquirer and a supplier, how much information is shared between then, and tools and their environments of acquirer and a supplier. In this chapter, we will describe typical sequence of activities that we see often. The environment we assume here is that there is a PROMOCODE server available that can be accessed by both an acquirer and a supplier. We call this environment shared server environment. Also, each of an acquirer and a supplier uses its own tool to manage their work, and creating and reading information into the common PROMCODE server do information sharing. For simplicity, we assume that this PROMOCODE server supports all the resources and resource operations described in the PROMCODE specification. This is called PROMCODE full server, as defined in <a href="#conformanceoasis_conformance">Chapter 9</a>.</p>
-<p>Another typical case is an environment where there is no common server available between an acquirer and a supplier, and sending and receiving information via messages and documents do all the information sharing. We call this environment non-shared environment. A PROMCODE report server as defined in Chapter 9 can be used in such cases. Depending on the information shared between an acquirer and a supplier, other server such as PROMOCE issue server can be used in similar fashion.</p>
+<p>Details of use cases depend on many things such as relationships between an acquirer and a supplier, how much information is shared between then, and tools and their environments of an acquirer and a supplier. In this chapter, we will describe typical sequence of activities often seen. The environment we assume here is that there is a PROMOCODE server available that can be accessed by both an acquirer and a supplier. We call this environment shared server environment. Also, each of an acquirer and a supplier uses its own tool to manage their work, and information sharing between them is done by using common PROMCODE server. For simplicity, we assume that the common PROMOCODE server supports all the resources and resource operations described in the PROMCODE specification. This is called PROMCODE full server, as defined in <a href="#conformanceoasis_conformance">Chapter 9</a>.</p>
+<p>Another typical case is an environment where there is no common server available between an acquirer and a supplier, and information sharing is done by sending and receiving messages and documents explicitly. We call this environment non-shared environment. A PROMCODE report server as defined in Chapter 9 can be used in such cases. Depending on the information shared between an acquirer and a supplier, other server such as PROMOCE issue server, also defined in Chapter 9, can be used in a similar fashion.</p>
 <p>We assume shared server environment in our description of the use case as mentioned above. For non-shared environment, similar sequence can be used to guide activities of an acquirer and a suppler, and differences on activities will be described in relevant portions of the sequence.</p>
 <figure id="scope-of-use-cases">
 <img src="img/scope-of-use-cases.png" width="50%">
@@ -1740,7 +1740,7 @@ Scope of Use Cases
 </span></figcaption>
 </figure>
 <p>The PROMCODE specification is applicable for project planning, execution and control process.</p>
-<p>In this section, there are eight scenarios are described, i.e., project planning, starting, status reporting, schedule problems, quality problems, plan change, issue management and risk management. Each scenario explains how to apply PROMCODE format data to exchange information between an acquirer and a supplier.</p>
+<p>In this section, eight scenarios are described, i.e., project planning, starting, status reporting, schedule problems, quality problems, plan change, issue management and risk management. Each scenario explains how to apply PROMCODE format data to exchange information between an acquirer and a supplier.</p>
 </section>
 <section id="project-planning" class="level3" typeof="bibo:Chapter" resource="#project-planning" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_project-planning"><span class="secno">7.1.2 </span>Project Planning</h4>
@@ -1749,13 +1749,13 @@ Scope of Use Cases
 <p><strong>Scenario</strong></p>
 <ol type="1">
 <li><p>An acquirer creates an initial plan.</p></li>
-<li><p>According to the initial plan, the acquirer generates necessary resources such as 'Project', 'Plan', 'ScopeItem', 'WorkItem', 'Artifact' and 'Measure' resources with planned value in the acquirer's project management tool.</p></li>
-<li><p>The acquirer's project management tool pushes these resources to the PROMCODE server.</p></li>
-<li><p>The PROMCODE server accepts PROMCODE resources and publishes a URL for each resource.</p></li>
-<li><p>The acquirer gets the URL and notifies a supplier of the URL.</p></li>
+<li><p>According to the initial plan, the acquirer generates necessary resources such as Project, Plan, ScopeItem, WorkItem, Artifact and Measure resources with planned value using acquirer's project management tool.</p></li>
+<li><p>The acquirer's project management tool publishes these resources to the PROMCODE server.</p></li>
+<li><p>The PROMCODE server accepts PROMCODE resources and generates a URL for each resource.</p></li>
+<li><p>The acquirer obtains the URL and notifies a supplier of the URL.</p></li>
 </ol>
-<p>In non-shared environment, steps 3-5 will be different. In typical case, sharing is done using Plan and Report, and other resources such as ScopeItem, WorkItem, Artifact, and Measure are included in Plan and Report. Therefore, information sharing is mainly done by sharing Plan and Report. Then, steps are for the acquirer to create a Plan and publish it on its PROMOCODE report server, and the suppler to read it and store it in its report server.</p>
-<p>In the project execution phase, there are four use cases, i.e., project start, status reporting, status aggregation and project closing.</p>
+<p>In non-shared environment, steps 3-5 will be different. In typical case, sharing is done using Plan and Report. Each of an acquirer and a supplier uses its own report server that can be accessed by its partner. Then, the first step is for the acquirer to create a Plan and publish it on its PROMOCODE report server. Then, the suppler reads it from the acquirer’s plan server and creates the same Plan resource in its own report server. Creating a Plan resource might require creation of other resources such as ScopeItem, WorkItem, Artifact, and Measure that are included in Plan. If the supplier's report server does not support explicit access of these resources, the server ensures that these resources can be included in Plan and Report resources by collaborating with supplier's project management tool.</p>
+<p>In the project execution phase, there are four use cases, i.e., project start, status reporting, status aggregation and project closing. As in the case of Project Planning section of 7.1.2, scenario descriptions in the subsequent sections assume the use of common PROMCODE full server shared by the acquirer and the supplier. For non-shared environment, description will be given on the different sequence of actions when relevant.</p>
 </section>
 <section id="project-execution-and-control" class="level3" typeof="bibo:Chapter" resource="#project-execution-and-control" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_project-execution-and-control"><span class="secno">7.1.3 </span>Project Execution and Control</h4>
@@ -1763,45 +1763,45 @@ Scope of Use Cases
 </section>
 <section id="project-start" class="level3" typeof="bibo:Chapter" resource="#project-start" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_project-start"><span class="secno">7.1.4 </span>Project Start</h4>
-<p>Project start scenario is considered as preparation for subsequent scenarios. Systems and data flow are described in <a href="#project-start-1">Project start</a></p>
+<p>Project start scenario is considered as preparation for subsequent scenarios. Systems and data flow of the scenario are described in <a href="#project-start-1">Project start</a>.</p>
 <p><strong>Preconditions</strong></p>
-<p>An acquire collects project information from suppliers and summarize them in the acquirer's project management tool. On the other hand, a supplier uses a different type of project management tool to collect project information from team members. Each tool can convert project information to PROMCODE data format. These tools also submit or retrieve PROMCODE resources from PROMCODE server.</p>
-<p>Just before starting a project, an acquirer and a supplier must agree on project rules. The rules include status variation for issue and risk.</p>
+<p>An acquire collects project information from a supplier and summarizes them in the acquirer's project management tool. A supplier may use a different project management tool to collect project information from team members. Each such tool needs to convert project information to PROMCODE resources and should be able to enter PROMCODE resources to the PROMCODE server and to retrieve them from the server.</p>
+<p>Before the project starts, an acquirer and a supplier need to establish common understanding and rules to run and manage the project. This includes reporting frequency and timing, and criteria used for raising and managing issues and risks.</p>
 <p><strong>Scenario</strong></p>
 <ol type="1">
-<li><p>An acquirer fills actual starting date of the project in the acquirer's project management tool and submits it to the PROMCODE server.</p></li>
-<li><p>The PROMCODE server updates PROMCODE resources.</p></li>
-<li><p>A supplier sets URLs, which is notified by the acquirer, to the supplier's p roject management tool.</p></li>
-<li><p>The supplier retrieves the information from PROMCODE server, and start running its project using its own project management tool that understands the information.</p></li>
+<li><p>An acquirer fills in actual starting date of the Project resource in the acquirer's project management tool and submits it to the PROMCODE server.</p></li>
+<li><p>The PROMCODE server updates the PROMCODE resource.</p></li>
+<li><p>A supplier retrieves the resource and imports the information to the supplier's project management tool.</p></li>
+<li><p>The supplier starts running the project using its own project management tool that understands the information.</p></li>
 </ol>
-<p>In non-shared environment, sharing is done by first the acquirer publishing information in its PROMODE report server and the supplier reading the information.</p>
+<p>In non-shared environment, sharing is done by first the acquirer publishing information in its PROMODE report server and the supplier reading the information. Then, the supplier enters the information to its own report server that works with the supplier's project management tool.</p>
 </section>
 <section id="status-reporting" class="level3" typeof="bibo:Chapter" resource="#status-reporting" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_status-reporting"><span class="secno">7.1.5 </span>Status Reporting</h4>
-<p>Status reporting scenario is a periodical process during project execution. Systems and data flow are described in <a href="#status-reporting-1">Status reporting</a>.</p>
+<p>Status reporting scenario is a periodical process during project execution. Systems and data flow of the scenario are described in <a href="#status-reporting-1">Status reporting</a>.</p>
 <p><strong>Preconditions</strong></p>
-<p>The acquirer and the supplier agree on reporting data and its deadline. The PROMCODE server intermediates reporting information from the supplier to the acquirer. The supplier and acquirer use their own project management tool.</p>
+<p>The acquirer and the supplier agree on reporting information and its timing. Each time the supplier reports information, a new Report resource is created in the PROMCODE server. The acquire retrieves it to review the information. As in the previous sections, the acquirer and the supplier may use their own propriety project tools for their own management activities.</p>
 <p><strong>Scenario</strong></p>
 <ol type="1">
-<li><p>An acquirer defines an initial "Report" resource which specifies collecting resources in the acquirer's project management tool and pushes it to the PROMCODE server.</p></li>
-<li><p>The PROMCODE server registers the "Report" resource and publishes the URL.</p></li>
-<li><p>The acquirer gets the URL and notifies the supplier of the URL.</p></li>
-<li><p>The supplier gets the "Report" and related resources, and updates its progress in the supplier's project management tool.</p></li>
-<li><p>The supplier's project management tool pushes the updated resources to the PROMCODE server as their periodical report.</p></li>
-<li><p>The acquirer's project management tool retrieves the "Report" and related resources from PROMCODE server.</p></li>
+<li><p>An acquirer creates an initial Report resource which specifies information to be collected by report in the form of collection of ScopeItem resources, Work item resources and Artifact resources. using the acquirer's project management tool and enters it to the PROMCODE server.</p></li>
+<li><p>The PROMCODE server registers the Report resource and publishes the URL.</p></li>
+<li><p>The acquirer obtains the URL and notifies the supplier of the URL.</p></li>
+<li><p>The supplier retrieves Report resource and any related resources, and updates its progress in the supplier's project management tool.</p></li>
+<li><p>The supplier's project management tool enters the updated resources to the PROMCODE server as its report of the reporting period.</p></li>
+<li><p>The acquirer's project management tool retrieves the Report resource and related resources from PROMCODE server.</p></li>
 </ol>
-<p>In non-shared environment, this is done by first the acquirer publishing initial Report and the supplier reading it and storing it into its report server. Then, the supplier creates each Report using the initial Report as template and by entering information such as actual date and measures. Then, the acquirer retrieves the Report from the supplier’s report server.</p>
+<p>In non-shared environment, this is done as follows. First the acquirer publishing initial Report resource into its own report server. Then, the supplier reads it and stores it into its report server. Then, the supplier creates a Report resource of the reporting period using the initial Report as template and by entering information such as actual date and measures. The acquirer then retrieves the Report from the supplier’s report server.</p>
 </section>
 <section id="review-and-actions-for-schedule-problems" class="level3" typeof="bibo:Chapter" resource="#review-and-actions-for-schedule-problems" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_review-and-actions-for-schedule-problems"><span class="secno">7.1.6 </span>Review and Actions for Schedule Problems</h4>
-<p>Review and actions for schedule problems scenario is one of the typical event-driven process during project execution. Systems and data flow are described in <a href="#review-and-actions-for-schedule-problems-1">Review and actions for schedule problems</a>.</p>
+<p>Review and actions for schedule problems scenario is a typical event-driven activity during project execution. Systems and data flow of the scenario are described in <a href="#review-and-actions-for-schedule-problems-1">Review and actions for schedule problems</a>.</p>
 <p><strong>Preconditions</strong></p>
-<p>Status reporting is periodically executed from suppliers to the acquirer.</p>
+<p>Status reporting is periodically done from the supplier to the acquirer at pre-agreed timing.</p>
 <p><strong>Scenario</strong></p>
 <ol type="1">
 <li><p>Reviews the difference between previous report and current one, and raises a concern if the following is observed.</p>
 <ul>
-<li><p>Condition 1: No progress from the previous report</p></li>
+<li><p>Condition 1: Progress is not sufficient.</p></li>
 <li><p>Condition 2: Risk of not meeting a schedule emerges with the current pace of progress.(May use past data on productivity to project risk.)</p></li>
 </ul></li>
 <li><p>The acquirer interacts with the supplier on further update.</p>
@@ -1811,21 +1811,21 @@ Scope of Use Cases
 </ul></li>
 <li><p>Based on the interaction, the acquirer takes one of the following actions.</p>
 <ol type="1">
-<li><p>No formal action, but with notice on the situation to monitor.</p></li>
-<li><p>Take action to address issues raised by the supplier without plan change.</p></li>
+<li><p>No formal action, but continue to monitor the situation.</p></li>
+<li><p>Take action to address the issue raised by the supplier without plan change. This may include new risk to be identified that results in creation of Risk resource.</p></li>
 <li><p>Escalate to stakeholders for possible plan change.</p></li>
 </ol></li>
-<li><p>If it is necessary, plan will be changed. See details in the <a href="#plan-change" class="fig-ref">Plan Change</a> scenario.</p></li>
+<li><p>If plan change is necessary, it will trigger the activity of plan change. See details in the <a href="#plan-change" class="fig-ref">Plan Change</a> scenario.</p></li>
 </ol>
 </section>
 <section id="review-and-actions-for-quality-problems" class="level3" typeof="bibo:Chapter" resource="#review-and-actions-for-quality-problems" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_review-and-actions-for-quality-problems"><span class="secno">7.1.7 </span>Review and Actions for Quality Problems</h4>
-<p>Review and actions for quality problems scenario is one of the typical event-driven process during project execution. Systems and data flow are described in <a href="#review-and-actions-for-quality-problems-1">Review and actions for quality problems</a></p>
+<p>Review and actions for quality problems scenario is another typical event-driven activity during project execution. Systems and data flow of the scenario are described in <a href="#review-and-actions-for-quality-problems-1">Review and actions for quality problems</a>.</p>
 <p><strong>Preconditions</strong></p>
-<p>Status reporting is periodically executed from suppliers to the acquirer.</p>
+<p>Status reporting is periodically executed from suppliers to the acquirer at pre-agreed timing.</p>
 <p><strong>Scenario</strong></p>
 <ol type="1">
-<li><p>The acquirer compares the previous report and current report and highlights the difference.</p></li>
+<li><p>The acquirer compares the previous report and current report and reviews the difference.</p></li>
 <li><p>Reviews the difference and raises a concern if the progress is not sufficient and there is a risk of not meeting quality goals.</p></li>
 <li><p>The acquirer interacts with the supplier on further update.</p>
 <ol type="1">
@@ -1835,70 +1835,70 @@ Scope of Use Cases
 </ol></li>
 <li><p>Based on the interaction, the acquirer takes one of the following actions.</p>
 <ol type="1">
-<li><p>Stay with the current plan and monitor the issue raised by the supplier.</p></li>
+<li><p>Stay with the current plan and monitor the situation.</p></li>
 <li><p>Escalate to stakeholders for possible plan change.</p></li>
 </ol></li>
-<li><p>If it is necessary, actions will be taken place. See details in the <a href="#plan-change" class="fig-ref">Plan Change</a> scenario.</p></li>
+<li><p>If plan change is necessary, it will trigger the activity of plan change. See details in the <a href="#plan-change" class="fig-ref">Plan Change</a> scenario.</p></li>
 </ol>
 </section>
 <section id="plan-change" class="level3" typeof="bibo:Chapter" resource="#plan-change" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_plan-change"><span class="secno">7.1.8 </span>Plan Change</h4>
-<p>Plan change scenario may occur if a plan does not look achievable. Systems and data flow are described in <a href="#plan-change-1">Plan change</a></p>
+<p>Plan change scenario may occur if a plan does not appear achievable. Systems and data flow of the scenario are described in <a href="#plan-change-1">Plan change</a>.</p>
 <p><strong>Preconditions</strong></p>
-<p>All stakeholders of the project agree to change the project goal for some reason. Typical reason is schedule delay, quality concern, or change of requirements.</p>
+<p>All stakeholders of the project agree to change the project plan. Typical reasons include schedule delay, quality concern, and change of requirements.</p>
 <p><strong>Scenario</strong></p>
 <ol type="1">
-<li><p>The acquirer determines to change current plan. The acquirer notifies the supplier of changes of the plan.</p></li>
-<li><p>Each supplier reviews the new plan. The acquirer gets comment for it, and updates it if necessary.</p></li>
-<li><p>The acquirer and all the suppliers get agreed.</p></li>
-<li><p>The acquirer sets the new plan to the PROMCODE Server.</p></li>
-<li><p>Each supplier gets the new plan from the PROMCODE Server.</p></li>
+<li><p>The acquirer decides to change a current plan. The acquirer notifies the supplier of the plan change.</p></li>
+<li><p>A supplier reviews a new plan. The acquirer interacts with the supplier for the change, and updates it if necessary.</p></li>
+<li><p>The acquirer and the suppliers agree.</p></li>
+<li><p>The acquirer creates a new Plan resource and enters it to the PROMCODE server.</p></li>
+<li><p>A supplier retrieves a new plan information by reading the resource from the PROMCODE server.</p></li>
 </ol>
 </section>
 <section id="risk-management" class="level3" typeof="bibo:Chapter" resource="#risk-management" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_risk-management"><span class="secno">7.1.9 </span>Risk Management</h4>
-<p>Risk management scenario is a periodical process during project execution. Systems and data flow are described in <a href="#risk-management-1">Risk management</a></p>
+<p>Risk is an event that may or may not happen in the future with adverse effect to the project typical regarding its cost, schedule, scope, quality, and customer satisfaction. Systems and data flow of the scenario are described in <a href="#risk-management-1">Risk management</a>.</p>
 <p><strong>Preconditions</strong></p>
-<p>Risks are identified regarding current situation of ScopeItem, WorkItem and Artifacts. The acquirer creates a collection of risks to manage all the identified risks.</p>
+<p>Risks are examined by reviewing current situation of ScopeItem, WorkItem and Artifacts with their values of properties. The acquirer identifies a collection of risks to be managed for the project.</p>
 <p><strong>Scenario</strong></p>
 <ol type="1">
-<li><p>The acquirer evaluates potential risks, such as cost overrun, schedule delay or shortage of skills via the project.</p></li>
-<li><p>The acquirer asks a supplier to register qualitative and quantitative aspect of risks in the project.</p></li>
-<li><p>The supplier registers risk to the PROMCODE server.</p></li>
-<li><p>The supplier notifies the registration of the risks to the acquirer.</p></li>
-<li><p>The acquirer pulls the published risks from the PROMCODE server.</p></li>
-<li><p>The Acquirer reviews the risks and decides which risks should be monitored, dealt as issues or closed.</p></li>
+<li><p>The acquirer evaluates each potential risk, such as cost overrun, schedule delay and shortage of skills for the project.</p></li>
+<li><p>The acquirer asks a supplier to create a risk by examining information including its qualitative and quantitative aspects for the project.</p></li>
+<li><p>The supplier creates a Risk resource for each identified risk and registers it to the PROMCODE server.</p></li>
+<li><p>The supplier notifies the registration of risks to the acquirer.</p></li>
+<li><p>The acquirer obtains information on each risk registered from the PROMCODE server.</p></li>
+<li><p>The acquirer reviews each risk and determines what actions are needed. Actions can be to monitor it, to take mitigation actions, or to close it for now. Risks reviewed includes all Risk resources including non-closed Risk resources registered at previous risk review activities.</p></li>
 </ol>
-<p>In non-shared environment, identifying, reporting and managing risks are done by using PROMCODE server that supports Risk and Issue. We call such server PROMOCODE Risk/Issue server. The server may be different from report server, or the same server may support both Plan/Report and Risk/Issue resources. Its use is similar to that of report server, i.e., either one of an acquirer or a supplier creating Risk or Issue resource, and publishing it in its own risk/issue server and the other retrieving it.</p>
+<p>In non-shared environment, identifying, reporting and managing risks are done by using PROMCODE issue server, a server that supports Risk and Issue. The server may be different from report server, or the same server may support both Plan/Report and Risk/Issue resources. Its use is similar to that of report server, i.e., either one of an acquirer or a supplier creating Risk or Issue resource, and publishing it in its own issue server and the other retrieving it.</p>
 </section>
 <section id="issue-management" class="level3" typeof="bibo:Chapter" resource="#issue-management" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_issue-management"><span class="secno">7.1.10 </span>Issue Management</h4>
-<p>Issue management scenario is periodical process during project execution. Systems and data flow are described in <a href="#issue-management-1">Issue management</a></p>
+<p>In contrast to risk, issue is an event that already took place that require attention and resolution to avoid a problem for the project. Issue management scenario can take place periodically similarly to reporting scenario, or it can take place more on as needed basis during project execution. Systems and data flow of the scenario are described in <a href="#issue-management-1">Issue management</a>.</p>
 <p><strong>Preconditions</strong></p>
-<p>Issues are raised regarding current situation of ScopeItem, WorkItem and Artifacts. The acquirer creates a collection of issues to manage all the raised issues.</p>
+<p>Issues are raised by examining regarding current situation of ScopeItem, WorkItem and Artifacts. The acquirer determines a collection of issues to be managed for the project.</p>
 <p><strong>Scenario</strong></p>
 <ol type="1">
-<li><p>The supplier registers issues to the PROMCODE server.</p></li>
+<li><p>The supplier creates Issue resources and registers them to the PROMCODE server.</p></li>
 <li><p>The supplier notifies the acquirer of the registration of the issues.</p></li>
-<li><p>The acquirer pulls the published issues from the PROMCODE server.</p></li>
-<li><p>The acquirer reviews the issues and decides plan change to fix them.</p></li>
-<li><p>The acquirer close issues if the issue is no need to take action.</p></li>
+<li><p>The acquirer obtains information on each published issue from the PROMCODE server.</p></li>
+<li><p>The acquirer reviews each issue and decides actions. Actions are to resolve the situation described by the issue. Issues reviewed includes all non-closed Issue resources including Issue resources registered at previous issue review activities.</p></li>
+<li><p>The acquirer closes an issue if no actions and no monitoring are needed for it.</p></li>
 </ol>
-<p>Activities in non-shared environment is similar to those in Risk management.</p>
+<p>Activities in non-shared environment are similar to those in Risk management.</p>
 </section>
 <section id="project-closing" class="level3" typeof="bibo:Chapter" resource="#project-closing" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_project-closing"><span class="secno">7.1.11 </span>Project Closing</h4>
-<p>Project closing scenario is considered as accomplishment of the prior scenarios.</p>
+<p>Project closing scenario closes the project.</p>
 <p><strong>Preconditions</strong></p>
 <p>All the target of artifact has been achieved. All the risks and issues are resolved.</p>
 <p><strong>Scenario</strong></p>
 <ol type="1">
-<li><p>A supplier registers actual end date and actual size of the scope of the project to the PROMCODE server.</p></li>
+<li><p>A supplier registers actual end date and actual size of the Project resource to the PROMCODE server.</p></li>
 <li><p>The supplier notifies the registration of the data to the acquirer.</p></li>
-<li><p>The acquirer pulls the published actual data from PROMCODE server.</p></li>
-<li><p>The acquirer preserves the whole project data for future works such as project analysis.</p></li>
+<li><p>The acquirer obtains the published actual data from PROMCODE server.</p></li>
+<li><p>The acquirer preserves the whole project data for future work such as project analysis.</p></li>
 </ol>
-<p>In non-shared environment, steps are done by the supplier publishing information and the acquirer retrieving it.</p>
+<p>In non-shared environment, steps are done by the supplier publishing information and the acquirer retrieving it using report server.</p>
 </section>
 </section>
 </section>
