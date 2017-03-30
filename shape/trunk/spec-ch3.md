@@ -1,10 +1,9 @@
-# PROMCODE Domain Model Specification
+# PROMCODE Domain Model Specification{.informative}
 ## Domain Model
-This chapter is non-normative.
 
 <a href="#fig-domain-model"></a> illustrates PROMCODE Domain Model.
 <figure id="fig-domain-model">
-<img src="img/DomainModel.png" width="80%"/>
+<img src="img/DomainModel.png" width="100%"/>
 <figcaption>PROMCODE Domain Model</figcaption>
 </figure>
 
@@ -17,9 +16,6 @@ described as such in the following part of this section.  Each of the
 following subsections describes each class in the domain model.
 
 ### ScopeItem
-
-A scope item defines the work to be included in or excluded from a
-project. It defines the boundaries of the project.
 
 A ScopeItem is an entity that represents a scope of work from the
 acquirer’s view of a software development contract. It represents a
@@ -46,7 +42,7 @@ A ScopeItem can be decomposed into finer grained ScopeItems to be used in detail
     - ManagedItem
 - Attributes
     - plannedSize: Decimal [0 .. 1]
-        - An estimated size agreed by both acquirer and supplier. The metric and unit of size should be preliminarily agreed between the acquirer and suppliers. They can be specified as metricOfScopeItemSize and unitOfScopeItemSize of a Project if necessary.
+        - An estimated size agreed by both acquirer and supplier. The metric and unit of size should be preliminarily agreed on between the acquirer and suppliers. They can be specified as metricOfScopeItemSize and unitOfScopeItemSize of a Project if necessary.
     - actualSize: Decimal [0 .. 1]
         - An actual size agreed by both acquirer and supplier.
 - Links
@@ -55,7 +51,7 @@ A ScopeItem can be decomposed into finer grained ScopeItems to be used in detail
 
 ### WorkItem
 
-A work item describes an activity to be performed in a software development contract. It adds detail to the description of work that is described by a scope item. These details typically include cost, schedule, and resource requirements. The set of all work items in a project form a work breakdown structure.
+A work item describes an activity to be performed in a software development contract. It adds detail to the description of the work that is described by a scope item. These details typically include cost, schedule, and resource requirements. The set of all work items in a project form a work breakdown structure.
 
 A WorkItem is an entity to represent the supplier’s internal activity. For example, it may represent a development phase such as analysis, design, implementation, or test. It may also represent a finer grained activity such as document writing, reviewing, or coding.
 A WorkItem is a managed unit of activity required to implement a ScopeItem or to produce an Artifact.
@@ -148,7 +144,7 @@ ManageItem is a super class which abstracts five kinds of managed entities, that
     - Identifier: String [1]
         - An identifier of this ManagedItem.
     - SequenceNumber: Decimal [0 .. 1]
-        - An unique number which represents an order of this ManagedItem.
+        - A unique number which represents an order of each subclass of this ManagedItem.
     - Title: String [0 .. 1]
         - A name of this ManagedItem.
     - Description: String [0 ..  1]
@@ -156,7 +152,7 @@ ManageItem is a super class which abstracts five kinds of managed entities, that
 
 ### Plan
 
-A plan is a collection, or a snapshot, of managed entities which is agreed on between the acquirer and suppliers at project initiation and at the timing when a plan is changed.
+A plan is a collection, or a snapshot, of managed entities which is agreed on between the acquirer and suppliers at project initiation and at the timing when a plan is changed. 
 
 A Plan is a ManagedItemCollection which is a collection of planned ScopeItems, WorkItems, and Artifacts together with targeting Measures. 
 
@@ -174,7 +170,7 @@ A Report is a ManagedItemCollection which is a collection of ScopeItems, WorkIte
     - ManagedItemCollection
 - Links
     - correspondsTo: Plan [0 .. 1]
-        - A Plan of this Report. A Report is submitted to the corresponding Plan. If the Pan is changed, the Report is submitted to the new Plan.
+        - A Plan of this Report. A Report is submitted to the corresponding Plan. If the Plan is changed, the Report is submitted to the new Plan
 
 ### RiskCollection
 
@@ -189,7 +185,7 @@ Only Risks can be collected in a RiskCollection. It may collect all Risks of the
 
 An issue collection is a collection, or a snapshot, of issues. 
 
-Only Issues can be collected in an IssueCollection. It may collects all Issues of the Project on a specific date, however, it also may collect Issues of some category, such as status, priority, related ScopeItem, and so on.
+Only Issues can be collected in an IssueCollection. It may collect all Issues of the Project on a specific date, however, it also may collect Issues of some category, such as status, priority, related ScopeItem, and so on.
 
 - Super Class
     - ManagedItemCollection
@@ -217,7 +213,7 @@ A measure is an observation of some measurable quality aspect of an artifact.
 
 A Measure has a metric such as “number of lines of codes (LOC)”, “number of found bugs”, and so on.
 
-It also has a unit type which designate what is the unit of the numbered value, for example, whether “1” means one line or one kilo lines. A Measure must be either targeted by one Artifact or observed by one Measurement.
+It also has a unit type which designates what is the unit of the numbered value, for example, whether “1” means one line or one kilo lines. A Measure must be either targeted by one Artifact or observed by one Measurement.
 
 - Attributes
     - title: String [0 .. 1]
@@ -325,3 +321,4 @@ Table 2 shows a typical quality management table. Main managed entity is Module 
 <img src="img/example-project-model-quality.png"/>
 <figcaption>Example of Project Model for Quality Management</figcaption>
 </figure>
+

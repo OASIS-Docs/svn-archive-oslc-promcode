@@ -207,7 +207,7 @@ span.note, span.issue { padding: .1em .5em .15em; }
   <p></p>
   <h1 class="title" id="title" property="dcterms:title">OSLC PROMCODE Interface Specification Version 1.0 –</h1>
   
-  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2017-03-30T07:29:47.000Z" id="x30-march-2017"><time class="dt-published" datetime="2017-03-30">30 March 2017</time></h2>
+  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2017-03-30T08:51:46.000Z" id="x30-march-2017"><time class="dt-published" datetime="2017-03-30">30 March 2017</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -509,16 +509,15 @@ PROMCODE Client is an OSLC Client [<cite><a class="bibref" href="#bib-OSLCCore3"
 The key words <em title="MUST" class="rfc2119"><em class="rfc2119" title="MUST">MUST</em></em>, <em title="MUST NOT" class="rfc2119"><em class="rfc2119" title="MUST NOT">MUST NOT</em></em>, <em title="REQUIRED" class="rfc2119"><em class="rfc2119" title="REQUIRED">REQUIRED</em></em>, <em title="SHOULD" class="rfc2119"><em class="rfc2119" title="SHOULD">SHOULD</em></em>, <em title="SHOULD NOT" class="rfc2119"><em class="rfc2119" title="SHOULD NOT">SHOULD NOT</em></em>, <em title="RECOMMENDED" class="rfc2119"><em class="rfc2119" title="RECOMMENDED">RECOMMENDED</em></em>, <em title="MAY" class="rfc2119"><em class="rfc2119" title="MAY">MAY</em></em>, and <em title="OPTIONAL" class="rfc2119"><em class="rfc2119" title="OPTIONAL">OPTIONAL</em></em> in this specification are to be interpreted as described in [<cite><a href="#bib-RFC2119" class="bibref">RFC2119</a></cite>].
 </p>
 </section>
-<section id="promcode-domain-model-specification" class="level1" typeof="bibo:Chapter" resource="#promcode-domain-model-specification" rel="bibo:Chapter">
-<!--OddPage--><h2 aria-level="1" role="heading" id="h2_promcode-domain-model-specification"><span class="secno">4. </span>PROMCODE Domain Model Specification</h2>
+<section id="promcode-domain-model-specification" class="level1 informative" typeof="bibo:Chapter" resource="#promcode-domain-model-specification" rel="bibo:Chapter">
+<!--OddPage--><h2 aria-level="1" role="heading" id="h2_promcode-domain-model-specification"><span class="secno">4. </span>PROMCODE Domain Model Specification</h2><p><em>This section is non-normative.</em></p>
 <section id="domain-model" class="level2" typeof="bibo:Chapter" resource="#domain-model" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_domain-model"><span class="secno">4.1 </span>Domain Model</h3>
-<p>This chapter is non-normative.</p>
 <a href="#fig-domain-model" class="fig-ref">Fig. <span class="figno">3</span> <span class="fig-title">
 PROMCODE Domain Model
 </span></a> illustrates PROMCODE Domain Model.
 <figure id="fig-domain-model">
-<img src="img/DomainModel.png" width="80%">
+<img src="img/DomainModel.png" width="100%">
 <figcaption>Fig. <span class="figno">3</span> <span class="fig-title">
 PROMCODE Domain Model
 </span></figcaption>
@@ -526,7 +525,6 @@ PROMCODE Domain Model
 <p>In this figure, if no multiplicity is shown on an association end, it implies a multiplicity of zero to unlimited (0 .. *). The multiplicity of an attribute is also omitted for simplification. While its default is a multiplicity of zero to one (0 .. 1), there are exceptional cases where the multiplicity is exactly 1 in which it will be explicitly described as such in the following part of this section. Each of the following subsections describes each class in the domain model.</p>
 <section id="scopeitem" class="level3" typeof="bibo:Chapter" resource="#scopeitem" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_scopeitem"><span class="secno">4.1.1 </span>ScopeItem</h4>
-<p>A scope item defines the work to be included in or excluded from a project. It defines the boundaries of the project.</p>
 <p>A ScopeItem is an entity that represents a scope of work from the acquirer’s view of a software development contract. It represents a unit of value to be accomplished by the software suppliers in the contract will develop. For example, it may represent a function required, a use case in which the software will be used, a requirement which the acquirer expects, or a screen which will provide some concrete function to the user of the software.</p>
 <p>Because a ScopeItem is not an activity, it cannot be started nor ended. Because it is not a produced artifact, it does not represent any measurable entity.</p>
 <p>The acquirer can use a set of ScopeItems as managed units to manage a whole scope of development. Both the acquirer and suppliers also use a set of ScopeItems to estimate the scale of development and so the size of each ScopeItem should be estimated. There should be agreement between the acquirer and suppliers on what kind of ScopeItem should be used and on how large each ScopeItem is. Change of some ScopeItem or its estimated size needs another agreement. A ScopeItem can be decomposed into finer grained ScopeItems to be used in detailed management. In that case, a coarse grained ScopeItem may be used to aggregate a set of finer grained ScopeItems.</p>
@@ -539,7 +537,7 @@ PROMCODE Domain Model
 <ul>
 <li>plannedSize: Decimal [0 .. 1]
 <ul>
-<li>An estimated size agreed by both acquirer and supplier. The metric and unit of size should be preliminarily agreed between the acquirer and suppliers. They can be specified as metricOfScopeItemSize and unitOfScopeItemSize of a Project if necessary.</li>
+<li>An estimated size agreed by both acquirer and supplier. The metric and unit of size should be preliminarily agreed on between the acquirer and suppliers. They can be specified as metricOfScopeItemSize and unitOfScopeItemSize of a Project if necessary.</li>
 </ul></li>
 <li>actualSize: Decimal [0 .. 1]
 <ul>
@@ -557,7 +555,7 @@ PROMCODE Domain Model
 </section>
 <section id="workitem" class="level3" typeof="bibo:Chapter" resource="#workitem" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_workitem"><span class="secno">4.1.2 </span>WorkItem</h4>
-<p>A work item describes an activity to be performed in a software development contract. It adds detail to the description of work that is described by a scope item. These details typically include cost, schedule, and resource requirements. The set of all work items in a project form a work breakdown structure.</p>
+<p>A work item describes an activity to be performed in a software development contract. It adds detail to the description of the work that is described by a scope item. These details typically include cost, schedule, and resource requirements. The set of all work items in a project form a work breakdown structure.</p>
 <p>A WorkItem is an entity to represent the supplier’s internal activity. For example, it may represent a development phase such as analysis, design, implementation, or test. It may also represent a finer grained activity such as document writing, reviewing, or coding. A WorkItem is a managed unit of activity required to implement a ScopeItem or to produce an Artifact.</p>
 <p>Progress of a WorkItem is managed by comparing planned and actual dates on which it is started and ended.</p>
 <p>A WorkItem can be decomposed into finer grained WorkItems to be used in detailed management. A coarse grained WorkItem is used to aggregate a set of finer grained WorkItems.</p>
@@ -707,7 +705,7 @@ PROMCODE Domain Model
 </ul></li>
 <li>SequenceNumber: Decimal [0 .. 1]
 <ul>
-<li>An unique number which represents an order of this ManagedItem.</li>
+<li>A unique number which represents an order of each subclass of this ManagedItem.</li>
 </ul></li>
 <li>Title: String [0 .. 1]
 <ul>
@@ -744,7 +742,7 @@ PROMCODE Domain Model
 <ul>
 <li>correspondsTo: Plan [0 .. 1]
 <ul>
-<li>A Plan of this Report. A Report is submitted to the corresponding Plan. If the Pan is changed, the Report is submitted to the new Plan.</li>
+<li>A Plan of this Report. A Report is submitted to the corresponding Plan. If the Plan is changed, the Report is submitted to the new Plan</li>
 </ul></li>
 </ul></li>
 </ul>
@@ -763,7 +761,7 @@ PROMCODE Domain Model
 <section id="issuecollection" class="level3" typeof="bibo:Chapter" resource="#issuecollection" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_issuecollection"><span class="secno">4.1.10 </span>IssueCollection</h4>
 <p>An issue collection is a collection, or a snapshot, of issues.</p>
-<p>Only Issues can be collected in an IssueCollection. It may collects all Issues of the Project on a specific date, however, it also may collect Issues of some category, such as status, priority, related ScopeItem, and so on.</p>
+<p>Only Issues can be collected in an IssueCollection. It may collect all Issues of the Project on a specific date, however, it also may collect Issues of some category, such as status, priority, related ScopeItem, and so on.</p>
 <ul>
 <li>Super Class
 <ul>
@@ -807,7 +805,7 @@ PROMCODE Domain Model
 <h4 aria-level="3" role="heading" id="h4_measure"><span class="secno">4.1.12 </span>Measure</h4>
 <p>A measure is an observation of some measurable quality aspect of an artifact.</p>
 <p>A Measure has a metric such as “number of lines of codes (LOC)”, “number of found bugs”, and so on.</p>
-<p>It also has a unit type which designate what is the unit of the numbered value, for example, whether “1” means one line or one kilo lines. A Measure must be either targeted by one Artifact or observed by one Measurement.</p>
+<p>It also has a unit type which designates what is the unit of the numbered value, for example, whether “1” means one line or one kilo lines. A Measure must be either targeted by one Artifact or observed by one Measurement.</p>
 <ul>
 <li>Attributes
 <ul>
