@@ -407,6 +407,14 @@ Its value is a date-time.""" ;
 	rdfs:domain :Artifact ;
 	rdfs:range :MeasurementContainer .
 	
+:latestMeasurement
+	a rdf:Property ;
+	rdfs:isDefinedBy : ;
+	rdfs:label "latestMeasurement" ;
+	rdfs:comment """latestMeasurement is a relation between an Artifact and Measurement which is latest.""" ;
+	rdfs:domain :Measurement ;
+	rdfs:range :Artifact .
+
 :measures 
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
