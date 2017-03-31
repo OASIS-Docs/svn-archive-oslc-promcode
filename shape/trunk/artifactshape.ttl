@@ -5,8 +5,7 @@
 @prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
 @prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 @prefix shapebase: <http://open-services.net/ns/promcode/shapes/1.0/> .
-
-@base <http://open-services.net/ns/promcode/shapes/1.0/Artifact>.
+@base <http://open-services.net/ns/promcode/shapes/1.0/Artifact> .
 
 <> a oslc:ResourceShape ;
     dcterms:title "Shape resource of an Artifact."^^rdf:XMLLiteral ;
@@ -47,6 +46,7 @@
     oslc:range oslc_promcode:Measurement ;
     oslc:valueShape shapebase:Measurement ;
     oslc:representation oslc:Reference
+    .
 
 
 <#isPartOf> a oslc:Property ;
