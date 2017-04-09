@@ -21,7 +21,7 @@ Prefix promcode is used in this specification.
 
 ## Service Discovery
 
-There are two approaches described in the OSLC Core Version 3.0 Discovery specification. 
+There are two approaches described in the OSLC Core Version 3.0 Discovery specification [[OSLC-Discovery-3.0]]. 
 PROMCODE servers SHOULD support Dynamic Incremental discovery which is utilizing [[LDP]], 
 and MAY support Static Up-Front discovery approach which is compatible with [[OSLCCore2]].
 
@@ -48,6 +48,10 @@ Black boxes are PROMCODE resources, orange boxes are PROMCODE LDP containers, an
 
 All PROMCODE LDP containers MUST be an [LDP Basic Container](http://www.w3.org/TR/ldp/#ldpbc).
 
+### Discovery
+
+_This section is non-normative._
+
 Steps with Dynamic Incremental Discovery proceed as follows. 
 A PROMCODE client sends an http request to a PROMCODE server to access the Project Container, the top-level resource the server manages. 
 After getting a list of Project resources from the Container, it can select the Project resource of interest. 
@@ -58,7 +62,7 @@ For discovery of Measurement Container, an Artifact resource needs to exist and 
 Once the existence of each Container is assured, the client can send an http OPTIONS message to the Container to get a list of all the services supported for the resource created by the Container. 
 In this way, a PROMCODE client communicates with a PROMCODE server to get the information on all the resource types the Server supports and all the services supported for each such resource types.
 
-Discovery for OSLC 2.0 is done as described in OSLC Core 2.0 [[OSLCCore2]].
+Discovery for Static Up-Front discovery is done as described in OSLC Core 2.0 [[OSLCCore2]].
 
 ## Resource Operations
 
@@ -91,7 +95,6 @@ Because Measure is an inline resource, deleting an Artifact resource or a Measur
 
 PlanContainer, ReportContainer, ScopeItemContainer, WorkItemContainer, ArtifactContainer, RiskContainer, IssueContainer, RiskCollectionContainer, and IssueCollectionContainer resources are deleted implicitly when the Project resource which has the resources is deleted.
 A MeasurementContainer resource is deleted implicitly when the Artifact resource which has the MeasurementContainer resource is deleted.
-
 
 ## Query Capabilities
 
