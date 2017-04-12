@@ -1,0 +1,43 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix oslc: <http://open-services.net/ns/core#> .
+@prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
+@prefix shapebase: <http://open-services.net/ns/promcode/shapes/1.0/> .
+@base <http://open-services.net/ns/promcode/shapes/1.0/Risk>.
+
+<> a oslc:ResourceShape ;
+    dcterms:title "Shape resource of a Risk which has ext:extendsShape relation to ManagedItem."^^rdf:XMLLiteral ;
+    oslc:describes oslc_promcode:Risk ;
+    ext:extendsShape shapebase:ManagedItem ;
+    oslc:property  <#identifiedBy>, <#identifiedDate>, <#stateOfRisk>
+    .
+
+<#identifiedBy> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:identifiedBy;
+    dcterms:description "identifiedBy is a relation between a Risk and ManagedItems. A Risk may be identified by one or more ManagedItems." ;
+    oslc:name "identifiedBy" ;
+    oslc:occurs oslc:Zero-or-many ;
+    oslc:valueType oslc:Resource ;
+    oslc:valueShape shapebase:ManagedItem ;
+    oslc:range oslc_promcode:ManagedItem ;
+    oslc:representation oslc:Either
+    .
+
+<#identifiedDate> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:identifiedDate;
+    dcterms:description "identifiedDate is an optional property of a Risk. It is the identified date of the Risk" ;
+    oslc:name "identifiedDate";
+    oslc:occurs oslc:Zero-or-one;
+    oslc:valueType xsd:dateTime
+    .
+
+<#stateOfRisk> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:stateOfRisk;
+    dcterms:description "stateOfRisk is a relation between a Risk and a State. The State resource defines a set of values which represent the state of Risk." ;
+    oslc:name "stateOfRisk";
+    oslc:occurs oslc:exactly-one;
+    oslc:valueType oslc:AnyResource
+    .
+    

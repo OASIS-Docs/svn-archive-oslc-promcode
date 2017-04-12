@@ -1,0 +1,43 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix oslc: <http://open-services.net/ns/core#> .
+@prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
+@prefix shapebase: <http://open-services.net/ns/promcode/shapes/1.0/> .
+@base <http://open-services.net/ns/promcode/shapes/1.0/Issue>.
+
+<> a oslc:ResourceShape ;
+    dcterms:title "Shape resource of an Issue which has ext:extendsShape relation to ManagedItem."^^rdf:XMLLiteral ;
+    oslc:describes oslc_promcode:Issue ;
+    ext:extendsShape shapebase:ManagedItem ;
+    oslc:property  <#raisedBy>, <#raisedDate>, <#stateOfIssue>
+    .
+
+<#raisedBy> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:raisedBy;
+    dcterms:description "raisedBy is a relation between an Issue and ManagedItems. An Issue may be raised by one or more ManagedItems." ;
+    oslc:name "raisedBy" ;
+    oslc:occurs oslc:Zero-or-many ;
+    oslc:valueType oslc:Resource ;
+    oslc:valueShape shapebase:ManagedItem ;
+    oslc:range oslc_promcode:ManagedItem ;
+    oslc:representation oslc:Either
+    .
+
+<#raisedDate> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:raisedDate;
+    dcterms:description "raisedDate is an optional property of an Issue. It is the raised date of the Issue. Its value is a date-time." ;
+    oslc:name "raisedDate";
+    oslc:occurs oslc:Zero-or-one;
+    oslc:valueType xsd:dateTime
+    .
+
+<#stateOfIssue> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:stateOfIssue;
+    dcterms:description "stateOfIssue is a relation between an Issue and a State. The State resource defines a set of values which represent the state of Issue." ;
+    oslc:name "stateOfIssue";
+    oslc:occurs oslc:Zero-or-one;
+    oslc:valueType oslc:AnyResource
+    .
+    

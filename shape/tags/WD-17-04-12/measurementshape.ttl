@@ -1,0 +1,47 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix oslc: <http://open-services.net/ns/core#> .
+@prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
+@prefix shapebase: <http://open-services.net/ns/promcode/shapes/1.0/> .
+@prefix ems: <http://open-services.net/ns/ems#> .
+
+@base <http://open-services.net/ns/promcode/shapes/1.0/Measurement>.
+
+<> a oslc:ResourceShape ;
+    dcterms:title "Shape resource of a Measurement"^^rdf:XMLLiteral ;
+    oslc:describes oslc_promcode:Measurement ;
+    oslc:property
+        <#dcterms-date> ,
+        <#measures> ,
+        <#observes>
+    .
+<#dcterms-date> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:date ;
+    dcterms:description "date is either a property of Measurements or a property of ManagementItemCollection. It is the date on which the measurement was made when it is used in Measurements. It is the date on which the collection is held when it is used in ManagedItemCollection. " ;
+    oslc:name "date" ;
+    oslc:occurs oslc:Exactly-one ;
+    oslc:valueType xsd:dateTime    
+    .
+<#measures> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:measures;
+    dcterms:description "measures is a relation between measurements and artifacts. A measurement measures an artifact." ;
+    oslc:name "measures";
+    oslc:occurs oslc:Exactly-one;
+    oslc:valueType oslc:Resource;
+    oslc:range oslc_promcode:Artifact;
+    oslc:valueShape shapebase:Artifact ;
+    oslc:representation oslc:Reference
+    .
+
+<#observes> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:observes;
+    dcterms:description "observes is a relation bewteen a Measurement and a Measure. One Measurement observes zero or many Measures. These Measures are inline resoures of a Measurement." ;
+    oslc:name "observes";
+    oslc:occurs oslc:Zero-or-many;
+    oslc:valueType oslc:Resource;
+    oslc:representation oslc:Inline;
+    oslc:range oslc_promcode:Measure;
+    oslc:valueShape shapebase:Measure
+    .
