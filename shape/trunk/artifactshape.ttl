@@ -11,7 +11,7 @@
     dcterms:title "Shape resource of an Artifact."^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:Artifact ;
     ext:extendsShape shapebase:ManagedItem ;
-    oslc:property <#measurementContainer>, <#producedFor>, <#isPartOf>, <#targets>
+    oslc:property <#measurementContainer>, <#producedFor>, <#isPartOf>, <#targets>, <#latestMeasurement>
     .
 
 <#targets> a oslc:Property;
