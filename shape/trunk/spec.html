@@ -207,7 +207,7 @@ span.note, span.issue { padding: .1em .5em .15em; }
   <p></p>
   <h1 class="title" id="title" property="dcterms:title">OSLC PROMCODE Interface Specification Version 1.0 –</h1>
   
-  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2017-04-12T01:51:18.000Z" id="x12-april-2017"><time class="dt-published" datetime="2017-04-12">12 April 2017</time></h2>
+  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2017-04-28T05:35:50.000Z" id="x28-april-2017"><time class="dt-published" datetime="2017-04-28">28 April 2017</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -1286,7 +1286,7 @@ Example of Project Model for Quality Management
 </section>
 <section id="service-discovery" class="level2" typeof="bibo:Chapter" resource="#service-discovery" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_service-discovery"><span class="secno">5.2 </span>Service Discovery</h3>
-<p>There are two approaches described in the OSLC Core Version 3.0 Discovery specification [[OSLC-Discovery-3.0]]. PROMCODE servers <em class="rfc2119" title="SHOULD">SHOULD</em> support Dynamic Incremental discovery which is utilizing [<cite><a class="bibref" href="#bib-LDP">LDP</a></cite>], and <em class="rfc2119" title="MAY">MAY</em> support Static Up-Front discovery approach which is compatible with [<cite><a class="bibref" href="#bib-OSLCCore2">OSLCCore2</a></cite>].</p>
+<p>There are two approaches described in the OSLC Core Version 3.0 Discovery specification [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>]. PROMCODE servers <em class="rfc2119" title="SHOULD">SHOULD</em> support Dynamic Incremental discovery which is utilizing [<cite><a class="bibref" href="#bib-LDP">LDP</a></cite>], and <em class="rfc2119" title="MAY">MAY</em> support Static Up-Front discovery approach which is compatible with [<cite><a class="bibref" href="#bib-OSLCCore2">OSLCCore2</a></cite>].</p>
 <section id="root-resource" class="level3" typeof="bibo:Chapter" resource="#root-resource" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_root-resource"><span class="secno">5.2.1 </span>Root Resource</h4>
 <p>PROMCODE servers which support Dynamic Incremental discovery <em class="rfc2119" title="MUST">MUST</em> provide a <a href="#projectcontainer">Project Container Resource</a> as a root resource. The Project Container resource <em class="rfc2119" title="MUST">MUST</em> be an <a href="http://www.w3.org/TR/ldp/#ldpbc">LDP Basic Container</a> for <a href="#project-1">Project</a> resource.</p>
@@ -4948,23 +4948,23 @@ Plan Change
 </section>
 <section id="promcode-server" class="level2" typeof="bibo:Chapter" resource="#promcode-server" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_promcode-server"><span class="secno">9.2 </span>PROMCODE Server</h3>
-<p>The set of resources defined in Chapter 5 and 6 contains resources that represent comprehensive range of activities in project management. In practice, it is not uncommon that some subset of resources is used in project management. To address the situation, Conformance level is introduced.</p>
+<p>Chapter 5 and 6 define resources that represent comprehensive range of activities in project management. In practice, it is common that some subset of resources is used in project management. To address the situation, conformance level is introduced.</p>
 <p>A PROMCODE server is a <em>basic server</em> if it satisfies the following.:</p>
 <ul>
-<li>If the server is an LDP server, it further requires that it implements the Project Container resource and its <em class="rfc2119" title="MUST">MUST</em> level resource operations as described in Chapters 5 and 6.</li>
+<li>If the server is an LDP server, it further requires that it implements ProjectContainer and its <em class="rfc2119" title="MUST">MUST</em> level resource operations as described in Chapters 5 and 6.</li>
 <li>If a server is not an LDP server, conformance to OSLC Core is the only requirement since such a server has sufficient capabilities needed including resource and service discovery.</li>
 </ul>
-<p>A PROMOCODE server is a <em>full server</em> if it is a <em>basic server</em> and implements all the resources except container resources and their must level operations defined in Chapters 5 and 6. If the server uses LDP, it must also implement all the container resources and their operations in Chapters 5 and 6.</p>
-<p>Three subsets of resources are used often in many project management activities, the set of ScopeItem, WorkItem and Artifacts, Plan and Report, and Issue and Risk. Therefore, the following servers are also defined.</p>
-<p>A PROMOCODE server is a <em>standard resource server</em>, or <em>standard server</em> for short, if it is a <em>basic server</em> that implements at least ScopeItem, WorkItem and Artifacts. A PROMOCODE server is a <em>plan and report server</em>, or <em>report server</em> for short if it is a <em>basic server</em> that implements at least Plan and Report resources. A PROMCODE server is an <em>issue and risk server</em> or <em>issue server</em> for short if it is a <em>basic server</em> that implements at least Issue and Risk resources.</p>
+<p>A PROMOCODE server is a <em>full server</em> if it is a <em>basic server</em> and implements all the resources and their must level operations defined in Chapters 5 and 6 except all the container resources if the server is not an LDP server. If the server is an LDP server, it must also implement all the container resources and their operations in Chapters 5 and 6.</p>
+<p>Three subsets of resources are used often in many project management activities: the set of scope items , work items and artifacts, the set of plans and reports, and the set of issues and risks. Therefore, the following servers are also defined.</p>
+<p>A PROMOCODE server is a <em>standard resource server</em>, or <em>standard server</em> for short, if it is a <em>basic server</em> that implements at least ScopeItem, WorkItem and Artifact. A PROMOCODE server is a <em>plan and report server</em>, or <em>report server</em> for short, if it is a <em>basic server</em> that implements at least Plan and Report. A PROMCODE server is an <em>issue and risk server</em>, or <em>issue server</em> for short, if it is a <em>basic server</em> that implements at least Issue and Risk.</p>
 </section>
 <section id="promcode-client" class="level2" typeof="bibo:Chapter" resource="#promcode-client" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_promcode-client"><span class="secno">9.3 </span>PROMCODE Client</h3>
-<p>A PROMCODE Client conforms this specification if it satisfies the following:</p>
+<p>A PROMCODE client conforms this specification if it satisfies the following:</p>
 <ul>
-<li>• It conforms to OSLC Client [OSLCCore3]</li>
+<li>• It conforms to OSLC Client. [OSLCCore3]</li>
 </ul>
-<p>It implements all of <code>must</code> level client side resource operations as defined in Chapter 6 for the resources used by the client. These operations are used for obtaining resources from PROMCODE Servers</p>
+<p>It implements all of '<em class="rfc2119" title="MUST">MUST</em>' level client side resource operations as defined in Chapter 6 for the resources used by the client. These operations are used for obtaining resources from a PROMCODE server.</p>
 </section>
 </section>
 <section id="change-history" class="level1 informative appendix" typeof="bibo:Chapter" resource="#change-history" rel="bibo:Chapter">
