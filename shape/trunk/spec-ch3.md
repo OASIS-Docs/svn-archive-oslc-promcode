@@ -1,7 +1,8 @@
-﻿# PROMCODE Domain Model Specification{.informative}
+# PROMCODE Domain Model Specification{.informative}
 ## Domain Model
 
-<a href="#fig-domain-model"></a> illustrates PROMCODE Domain Model.
+<a href="#fig-domain-model"></a> illustrates PROMCODE Domain Model
+denoted by a UML class diagram.
 <figure id="fig-domain-model">
 <img src="img/DomainModel.png" width="100%"/>
 <figcaption>PROMCODE Domain Model</figcaption>
@@ -12,48 +13,61 @@ implies a multiplicity of zero to unlimited (0 .. *). The multiplicity
 of an attribute is also omitted for simplification. While its default
 is a multiplicity of zero to one (0 .. 1), there are exceptional cases
 where the multiplicity is exactly 1 in which it will be explicitly
-described as such in the following part of this section.  Each of the
-following subsections describes each class in the domain model.
+described as such in the subsequent part of this section.
+
+Each of the following subsections describes each class in the domain
+model. A name of class starts with a capital letter such as ScopeItem,
+WorkItem, Artifact, and so on. We will use a class name as a countable
+noun to denote an instance entity of the class such as a ScopeItem,
+WorkItems, this Artifact, and so on.
 
 ### ScopeItem
 
 A ScopeItem is an entity that represents a scope of work from the
-acquirer’s view of a software development contract. It represents a
+acquirer's view of a software development contract. It represents a
 unit of value to be accomplished by the software suppliers in the
 contract will develop. For example, it may represent a function
 required, a use case in which the software will be used, a requirement
 which the acquirer expects, or a screen which will provide some
 concrete function to the user of the software.
 
-Because a ScopeItem is not an activity, it cannot be started nor
-ended. Because it is not a produced artifact, it does not represent
-any measurable entity.
+A ScopeItem is not an activity and therefore it cannot be started nor
+ended. A ScopeItem has size property that is used to determine a
+contract size between an acquirer and a supplier. This property is not
+used to track the progress of work. In this sense, a ScopeItem is very
+different from an Artifact or a WorkItem.
 
-The acquirer can use a set of ScopeItems as managed units to manage a
-whole scope of development. Both the acquirer and suppliers also use a
+An acquirer can use a set of ScopeItems as managed units to manage a
+whole scope of development. Both an acquirer and a supplier also use a
 set of ScopeItems to estimate the scale of development and so the size
 of each ScopeItem should be estimated. There should be agreement
-between the acquirer and suppliers on what kind of ScopeItem should be
+between an acquirer and a supplier on what kind of ScopeItem should be
 used and on how large each ScopeItem is. Change of some ScopeItem or
-its estimated size needs another agreement.
-A ScopeItem can be decomposed into finer grained ScopeItems to be used in detailed management. In that case, a coarse grained ScopeItem may be used to aggregate a set of finer grained ScopeItems.
+its estimated size needs another agreement.  A ScopeItem can be
+decomposed into finer grained ScopeItems to be used in detailed
+management. In that case, a coarse grained ScopeItem may be used to
+aggregate a set of finer grained ScopeItems.
 
 - Super Class
     - ManagedItem
 - Attributes
     - plannedSize: Decimal [0 .. 1]
-        - An estimated size agreed by both acquirer and supplier. The metric and unit of size should be preliminarily agreed between the acquirer and suppliers. They can be specified as metricOfScopeItemSize and unitOfScopeItemSize of a Project if necessary.
+        - An estimated size agreed by both an acquirer and a supplier. The metric and unit of size should be preliminarily agreed on between an acquirer and a supplier. They can be specified as metricOfScopeItemSize and unitOfScopeItemSize of a Project if necessary.
     - actualSize: Decimal [0 .. 1]
-        - An actual size agreed by both acquirer and supplier.
+        - An actual size agreed by both an acquirer and a supplier.
 - Links
     - isPartOf: ScopeItem [0 .. 1]
         - An ancestor of this ScopeItem.
 
 ### WorkItem
 
-A work item describes an activity to be performed in a software development contract. It adds detail to the description of the work that is described by a scope item. These details typically include cost, schedule, and resource requirements. The set of all work items in a project form a work breakdown structure.
+A work item describes an activity to be performed in a software
+development contract. It adds details to the description of the work
+that is described by a scope item. These details typically include
+cost, schedule, and resource requirements. The set of all work items
+in a project forms a work breakdown structure.
 
-A WorkItem is an entity to represent the supplier’s internal activity. For example, it may represent a development phase such as analysis, design, implementation, or test. It may also represent a finer grained activity such as document writing, reviewing, or coding.
+A WorkItem is an entity to represent the supplier's internal activity. For example, it may represent a development phase such as analysis, design, implementation, or test. It may also represent a finer grained activity such as document writing, reviewing, or coding.
 A WorkItem is a managed unit of activity required to implement a ScopeItem or to produce an Artifact.
 
 Progress of a WorkItem is managed by comparing planned and actual dates on which it is started and ended.
@@ -87,7 +101,7 @@ An artifact is a work product that is produced in a project such as design docum
 
 An Artifact is produced for a WorkItem or a ScopeItem.
 
-An Artifact can be measured using some measure, and their measured values may vary at each point of time on a Project. The quality of an Artifact is managed by comparing planned and actual measures.
+An Artifact can be measured using Measure, and their measured values may vary at each point of time on a Project. The quality of an Artifact is managed by comparing targeted and actual Measures.
 
 An Artifact can be decomposed into finer grained Artifacts to be used in detailed management. A coarse grained Artifact may be used to aggregate a set of finer grained Artifacts.
 
@@ -123,7 +137,7 @@ After a Risk actually occurs, it typically becomes an Issue.
 
 ### Issue
 
-An issue is a situation that must be resolved in order to meet the objectives of a project. Failure to resolve the situation may result in negative consequences for the project, such as a schedule delay.
+An issue is a situation that must be resolved in order to meet the objectives of the project. Failure to resolve the situation may result in negative consequences for the project, such as a schedule delay.
 
 - Super Class
     - ManagedItem
@@ -138,23 +152,23 @@ An issue is a situation that must be resolved in order to meet the objectives of
 
 ### ManagedItem
 
-ManageItem is a super class which abstracts five kinds of managed entities, that is, ScopeItem, WorkItem, Artifact, Risk, and Issue.
+ManageItem is a super class which abstracts five classes, that is, ScopeItem, WorkItem, Artifact, Risk, and Issue.
 
 - Attributes
-    - Identifier: String [1]
+    - identifier: String [1]
         - An identifier of this ManagedItem.
-    - SequenceNumber: Decimal [0 .. 1]
-        - A unique number which represents an order of each subclass of this ManagedItem.
-    - Title: String [0 .. 1]
+    - sequenceNumber: Decimal [0 .. 1]
+        - A unique number which represents an order of instances in each subclass of this ManagedItem.
+    - title: String [0 .. 1]
         - A name of this ManagedItem.
-    - Description: String [0 ..  1]
+    - description: String [0 ..  1]
         - A text which describes of this ManagedItem.
 
 ### Plan
 
-A plan is a collection, or a snapshot, of managed entities which is agreed between the acquirer and suppliers at project initiation. 
+A plan is a collection, or a snapshot, of managed entities which is agreed on between an acquirer and a supplier at project initiation and at the timing when a plan is changed. 
 
-A Plan is a ManagedItemCollection which is typically a collection of planned ScopeItems, WorkItems, and Artifacts together with targeting Measures. However, a Plan may collect any type of ManagedItems.
+A Plan is a ManagedItemCollection which is a collection of planned ScopeItems, WorkItems, and Artifacts together with targeting Measures. 
 
 - Super Class
     - ManagedItemCollection
@@ -162,21 +176,24 @@ A Plan is a ManagedItemCollection which is typically a collection of planned Sco
 
 ### Report
 
-A report is a collection, or a snapshot, of managed entities which is submitted by a supplier for project monitoring. 
+A report is a collection, or a snapshot, of managed entities which is created by a supplier for project monitoring. 
 
-A Report is a ManagedItemCollection which is typically a collection of ScopeItems, WorkItems, and Artifacts together with associated Measurements and Measures. However, a Report may collect any type of ManagedItems. It represents the situation of the Project on a specific date. 
+A Report is a ManagedItemCollection which is a collection of ScopeItems, WorkItems, and Artifacts together with associated Measurements and Measures. It represents the situation of the Project on a specific date. 
 
 - Super Class
     - ManagedItemCollection
 - Links
     - correspondsTo: Plan [0 .. 1]
-        - A Plan of this Report. A Report is submitted to the corresponding Plan. If the Pan is changed, the Report is submitted to the new Pan
+        - A Plan of this Report. A Report is created to the corresponding Plan. If the Plan is changed, the Report is created to the new Plan.
 
 ### RiskCollection
 
 A risk collection is a collection, or a snapshot, of risks. 
 
-Only Risks can be collected in a RiskCollection. It may collect all Risks of the Project on a specific date, however, it also may collect Risks of some category, such as status, priority, related ScopeItem, and so on.
+Only Risks can be collected in a RiskCollection. It may collect all
+Risks of the Project on a specific date, all Risks of some category
+such as in certain state or with priority above some value, and all
+Risks related to specific ScopeItem.
 
 - Super Class
     - ManagedItemCollection
@@ -185,7 +202,10 @@ Only Risks can be collected in a RiskCollection. It may collect all Risks of the
 
 An issue collection is a collection, or a snapshot, of issues. 
 
-Only Issues can be collected in an IssueCollection. It may collect all Issues of the Project on a specific date, however, it also may collect Issues of some category, such as status, priority, related ScopeItem, and so on.
+Only Issues can be collected in an IssueCollection. It may collect all
+Issues of the Project on a specific date, all Issues of some category
+such as in certain state or with priority above some value, and all
+Issues related to specific ScopeItem.
 
 - Super Class
     - ManagedItemCollection
@@ -195,25 +215,25 @@ Only Issues can be collected in an IssueCollection. It may collect all Issues of
 ManagedItemCollection is a super class which abstracts four kinds of collections of managed entities, that is, Plan, Report, RiskCollection, and IssueCollection. A ManagedItemCollection must belong to a Project. 
 
 - Attributes
-    - Identifier: String [1]
+    - identifier: String [1]
         - An identifier of this ManagedItemCollection.
-    - Title: String [0 .. 1]
+    - title: String [0 .. 1]
         - A name of this ManagedItemCollection.
     - date: DateTime [0 ..  1]
-        - A date on which this ManagedItemCollection collects ManagedItems.
+        - A date on which this ManagedItemCollection collects ManagedItems. More specific definition of date is left to a project.
 - Links
     - collects: ManagedItem [*]
-        - ManagedItems included in this ManagedItemCollection. A ManagedItemCollection collects any type of ManagedItems such as ScopeItems, WorkItems, Artifacts, Risks, or Issues.
+        - ManagedItems included in this ManagedItemCollection. A ManagedItemCollection collects any type of ManagedItems such as ScopeItems, WorkItems, Artifacts, Risks, and Issues.
     - belongsTo: Project [1]
-        - A Project which this ManagedItemCollection belongs to. A Project has several snapshots until completion. Sometimes a supplier or an acquirer operates several Projects in parallel. The supplier or the acquirer identifies which snapshot should belong to a Project.
+        - A Project which this ManagedItemCollection belongs to. A Project has several snapshots until completion. Sometimes a supplier or an acquirer operates several Projects in parallel. The supplier or the acquirer needs to identify which snapshot belongs to which Project.
 
 ### Measure
 
 A measure is an observation of some measurable quality aspect of an artifact.
 
-A Measure has a metric such as “number of lines of codes (LOC)”, “number of found bugs”, and so on.
+A Measure has a metric such as "number of lines of codes (LOC)", "number of found bugs", and so on.
 
-It also has a unit type which designates what is the unit of the numbered value, for example, whether “1” means one line or one kilo lines. A Measure must be either targeted by one Artifact or observed by one Measurement.
+It also has a unit which defines the unit of the numbered value, for example, "1" means one line or one kilo lines. A Measure must be either targeted by one Artifact or observed by one Measurement.
 
 - Attributes
     - title: String [0 .. 1]
@@ -224,14 +244,14 @@ It also has a unit type which designates what is the unit of the numbered value,
     - metric: Metric [0 .. 1]
         - A metric of this Measure.
     - unitOfMeasure: UnitOfMeasure [0 .. 1]
-        - A unit type of this Measure.
+        - A unit of this Measure.
 
 ### Measurement
 
 A measurement links between an artifact and actual measures of it. It also represents the date on which the measures are taken.
 
 - Attributes
-    - Date: DateTime [1]
+    - date: DateTime [1]
         - A date on which an Artifact is measured.
 - Links
     - observes: Measure [*]
@@ -241,9 +261,10 @@ A measurement links between an artifact and actual measures of it. It also repre
 
 ### Project
 
-A project represents the information of the whole project such as the name of the project, the descriptions of the project, and progress of the whole project. 
+A software development project is a collaborative activity to be executed in a fixed time period and to produce software systems and/or products.
 
-A Project also specifies the Metric and the unit type of size of ScopeItems because they should be unique in a project.
+A Project represents the information of the whole project such as the name of the project, the descriptions of the project, and progress of the whole project. 
+A Project also specifies the Metric and the unit of size of ScopeItems because they should be unique in a project.
 
 - Attributes
     - identifier: String [1]
@@ -264,16 +285,13 @@ A Project also specifies the Metric and the unit type of size of ScopeItems beca
     - metricOfScopeItemSize: Metric [0 .. 1]
         - A metric of size of ScopeItems in this Project.
     - unitOfScopeItemSize: UnitOfMeasure [0 .. 1]
-        - A unit type of size of ScopeItems in this Project.
+        - A unit of size of ScopeItems in this Project.
 
-
-
-
-## Samples of Project Models
+## Samples of Two Project Models
 
 ### Applying to Progress Management
 
-Table 1 shows a typical progress management table. The table describes the status of implementing functions defined in the first column. Each function is divided into a collection of subfunctions.  Each Subfunction has phases of Analysis, Design, and Coding activities. Note that the real management tables are more complex than shown in in real cases. Function-Sub Function forms a tree structure with several levels. There are more activities required to implement SubFunctions.
+Table 1 shows a typical progress management table. The table describes the status of implementing Functions defined in the first column. Each Function is divided into a collection of Sub Functions.  Each Sub Function has phases of Analysis, Design, and Coding activities. Note that the real management tables are more complex than shown in in real cases. Function-Sub Function forms a tree structure with several levels. There are more activities required to implement Sub Functions.
 
 Table 1 only shows the essential structure of real management tables.
 
@@ -291,7 +309,7 @@ Table 1 only shows the essential structure of real management tables.
 </table>
 </center>
 
-<a href='#fig-example-project-model'></a> illustrates the corresponding project model. Function and Sub Function are subclasses of ScopeItem, and the Analysis, Design, and Coding activities are subclasses of WorkItem. A Function is decomposed into a collection of SubFunctions which have three kinds of required WorkItems for implementation. This structure indicates that all project management data in Table 1 can be represented as instances of the PROMCODE Domain Model classes of ScopeItem and WorkItem.
+<a href='#fig-example-project-model'></a> illustrates the corresponding project model. Function and Sub Function are subclasses of ScopeItem, and the Analysis, Design, and Coding activities are subclasses of WorkItem. A Function is decomposed into a collection of Sub Functions which have three kinds of required WorkItems for implementation. This structure indicates that all project management data in Table 1 can be represented as instances of the PROMCODE Domain Model classes of ScopeItem and WorkItem.
 
 <figure id="fig-example-project-model">
 <img src="img/example-project-model.png"/>
@@ -321,3 +339,4 @@ Table 2 shows a typical quality management table. Main managed entity is Module 
 <img src="img/example-project-model-quality.png"/>
 <figcaption>Example of Project Model for Quality Management</figcaption>
 </figure>
+
