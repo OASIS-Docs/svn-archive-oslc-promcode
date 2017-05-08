@@ -1,4 +1,30 @@
-﻿# Systems and Data Flow for Scenarios{.informative}
+﻿#Conformance{#oasis_conformance}
+
+## Conformance Targets
+The PROMCODE specification defines conformance for PROMCODE Server implementations and PROMCOE Client Implementations
+
+## PROMCODE Server
+Chapter 5 and 6 define resources that represent comprehensive range of activities in project management. In practice, it is common that some subset of resources is used in project management. To address the situation, conformance level is introduced. 
+
+A PROMCODE server is a *basic server* if it satisfies the following.:
+
+*   If the server is an LDP server, it further requires that it implements ProjectContainer and its MUST level resource operations as described in Chapters 5 and 6. 
+*   If a server is not an LDP server, conformance to OSLC Core is the only requirement since such a server has sufficient capabilities needed including resource and service discovery.
+
+A PROMOCODE server is a *full server* if it is a *basic server* and implements all the resources and their must level operations defined in Chapters 5 and 6 except all the container resources if the server is not an LDP server. If the server is an LDP server, it must also implement all the container resources and their operations in Chapters 5 and 6.
+
+Three subsets of resources are used often in many project management activities: the set of scope items , work items and artifacts, the set of plans and reports, and the set of issues and risks. Therefore, the following servers are also defined.
+
+A PROMOCODE server is a *standard resource server*, or *standard server* for short, if it is a *basic server* that implements at least ScopeItem, WorkItem and Artifact. A PROMOCODE server is a *plan and report server*, or *report server* for short, if it is a *basic server* that implements at least Plan and Report. A PROMCODE server is an *issue and risk server*, or *issue server* for short, if it is a *basic server* that implements at least Issue and Risk.
+
+## PROMCODE Client
+A PROMCODE client conforms this specification if it satisfies the following:
+
+*   •	It conforms to OSLC Client. [OSLCCore3]
+
+It implements all of 'MUST' level client side resource operations as defined in Chapter 6 for the resources used by the client. These operations are used for obtaining resources from a PROMCODE server.
+
+# Systems and Data Flow for Scenarios{.informative .appendix}
 
 This chapter describes example data flows among tools and users for each
 use case described in Chapter 7.
@@ -9,26 +35,20 @@ In this chapter, we use the following tools to illustrate the
 system flow sequences.
 
 PROMCODE Server
-: A tool which supports OSLC PROMCODE Interface Specification Version 1.0. It provides a Web user interface to access project management data in addition to REST services defined in OSLC PROMCODE Interface Specification Version 1.0. It supports the POST method to create PROMCODE resources.
+: A PROMCODE full server which supports OSLC PROMCODE Interface Specification Version 1.0. It provides the user with web interface to access project management data in addition to REST services defined in OSLC PROMCODE Interface Specification Version 1.0. It supports the POST method to create PROMCODE resources.
 
 PROMCODE Server Web UI
-: Web user interface of PROMCODE Server. It provides user interfaces with the following operations:
+: Web user interface of PROMCODE Server. It provides the user with interface for the following operations:
 
--   Create Project and Plan
--   List Projects
--   List Plans for a project
--   List Reports for a project
--   Publish Report
--   Create Risk Collection
--   File Risk
--   Close Risk
--   Create Issue Collection
--   File Issue
--   Close Issue
--   Update Plan
-
-PROMCODE Adapter
-: A tool which accepts spreadsheet files as input from user through its web user interface. It then converts the data in the spreadsheet files and converts them into PROMCODE resources. PROMCODE resources are stored in PROMCODE Server through PROMCODE REST services.
+-   Create a project and a plan
+-   List projects
+-   List plans of a project
+-   Create a risk collection
+-   Create a risk
+-   Close a risk
+-   Create an issue collection
+-   Create an issue
+-   Close an issue
 
 PROMCODE Client for Spreadsheet
 : A spreadsheet tool which has capabilities to retrieve and submit PROMCODE resources using PROMCODE services.
@@ -66,7 +86,7 @@ PROMCODE Client for Spreadsheet
 
 This scenario illustrates how OSLC PROMCODE 1.0 may be used in the
 process of starting a project. 
-The corresponding use case  is described in [Project start](#project-start).
+The corresponding use case is described in [Project start](#project-start).
 
 Project start is the first phase in the lifecycle of a project.
 
@@ -76,7 +96,7 @@ The first step of starting a project is to create a Project resource and a
 Plan resource in the PROMCODE Server through the PROMCODE Server Web UI.
 
 1.  Acquirer inputs the following information in the PROMCDE Server Web
-    UI and clicks the button "Create Project with Plan".
+    UI and clicks the button "Create Project and Plan".
 
     -   project name : "projX"
 
@@ -84,7 +104,7 @@ Plan resource in the PROMCODE Server through the PROMCODE Server Web UI.
 
     -   metric and unit of size of ScopeItem: "Function Point"
 
-2.  PROMCODE Server Web UI submits an HTTP GET request to the PROMCODE Sever and retrieves the Project Container resource. ProjectContainer is already created by default in the beginning.
+2.  PROMCODE Server Web UI submits an HTTP GET request to the PROMCODE Sever and retrieves the Project Container resource. Project Container is already created by default in the beginning.
 
 ~~~~~{.example title="Request - retrieving a Project Container"}
 GET /pm/ HTTP/1.1
@@ -109,7 +129,7 @@ ETag: W/'123456789'
 
 3.  PROMCODE Server Web UI creates a content of Project resource for projX in RDF (e.g. Turtle format) from the information which is set at step1.
 
-4.  PROMCODE Server Web UI submits an HTTP POST request that includes the content of the projX resource to the Project Container. plannedSize and description are optional properties so they don't need to be filled at this time.
+4.  PROMCODE Server Web UI submits an HTTP POST request that includes the content of the projX resource to the Project Container. 
 
 ~~~~~{.example title="Request - creating a Project resource"}
 POST /pm/ HTTP/1.1
@@ -207,21 +227,19 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Length: 0 
 ~~~~~
 
-The next step is to fill scope items for the plan.
+The next step is to fill scope items, work items, and artifacts for the plan.
 
-10.  Acquirer creates <a href="#fig-data-xls">a spreadsheet file</a> which contains all scope
-    items for projX.
+10.  Acquirer inputs the planX URL to the PROMCODE Client for Spreadsheet.
+
+11.  Acquirer inputs all scope items, work items, and artifacts for projX and click submit button.
 
 <figure id="fig-data-xls">
 <img src="img/data-xls.png" style="width:auto"/>
-<figcaption>`data.xls`</figcaption>
+<figcaption>Data in the PROMCODE Client for Spreadsheet</figcaption>
 </figure>
 
-11.  Acquirer sends the planX URL and the  `data.xls` to PROMCODE Adapter
-through its Web UI. 
-
-12.  PROMCODE Adapter submits an HTTP GET request to the PROMCODE Server and retrieves the planX resource and 
-    the associated projX resource. PROMCODE Adapter then extracts the ManagedItem Container URL.
+12.  PROMCODE Client for Spreadsheet submits an HTTP GET request to the PROMCODE Server and retrieves the planX resource and 
+    the associated projX resource. PROMCODE Client for Spreadsheet then extracts the ManagedItem Container URL.
 
 ~~~~~{.example title="Request - retrieving the planX"}
 GET /pm/plans/200 HTTP/1.1
@@ -284,12 +302,11 @@ ETag: W/'123456789'
 
 ~~~~~
 
-13.  PROMCODE Adapter parses the `data.xls` and converts the contents to ScopeItem, WorkItem, Artifact resources in RDF.
-     PROMCODE Adapter also creates a content of the Measure resource as a sub-resource of the Artifact in RDF.
+13.  PROMCODE Client for Spreadsheet converts the contents to ScopeItem, WorkItem, Artifact resources in RDF.
+     PROMCODE Client for Spreadsheet also creates a content of the Measure resource as a sub-resource of the Artifact in RDF.
 
-
-14.  PROMCODE Adapter submits a set of HTTP POST requests to the ManagedItem Container to create ScopeItem, WorkItem, Artifact resources. 
-     PROMCODE Server creates new ScopeItem, WorkItem, Artifact resources, and returns the URLs to PROMCODE Adapter.
+14.  PROMCODE Client for Spreadsheet submits a set of HTTP POST requests to the ManagedItem Container to create ScopeItem, WorkItem, Artifact resources. 
+     PROMCODE Server creates new ScopeItem, WorkItem, Artifact resources, and returns the URLs to PROMCODE Client for Spreadsheet.
     
 
 ~~~~~{.example title="Request - creating a ScopeItem resource"}
@@ -379,10 +396,10 @@ Content-Length: 0
 ~~~~~
 
     
-15.  PROMCODE Adapter adds ScopeItem, Artifact, and WorkItem resources as collects property of the Plan resource 
+15. PROMCODE Client for Spreadsheet adds ScopeItem, Artifact, and WorkItem resources as collects property of the Plan resource 
 so that supplier can retrieve all related information for the planX.   
 
-16. PROMCODE Adapter submits an HTTP PUT request to update the planX.
+16. PROMCODE Client for Spreadsheet submits an HTTP PUT request to update the planX.
 
 ~~~~~{.example title="Request - updating the planX"}
 PUT /pm/plans/200 HTTP/1.1
@@ -408,9 +425,7 @@ HTTP/1.1 204 No Content
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type" 
 ~~~~~
 
-17.  PROMCODE Adapter’s Web UI displays list of SopeItem resources.
-
-Acquirer sends an e-mail to Supplier to notify URL of planX and ask
+17.  Acquirer sends an e-mail to Supplier to notify URL of planX and ask
 the supplier to review it.
 
 When Supplier receives the notification from Acquirer, Supplier reviews
@@ -763,7 +778,7 @@ Supplier identifies possible risks during project execution, then supplier regis
 
 12. Supplier sets the URL of riskCollectionX to the PROMCODE Server Web UI.
 
-13. Supplier click the "File Risk" button on the PROMCODE Server Web UI.
+13. Supplier click the "Create Risk" button on the PROMCODE Server Web UI.
 
 14. PROMCODE Server Web UI creates a content of Risk resource for riskX in RDF.
 
@@ -928,7 +943,7 @@ Supplier already identifies possible issues during the project execution, then r
 
 7.  Supplier sets the URL of issueCollectionX to the PROMCODE Server Web UI.
 
-8.  Supplier clicks the "File Issue" button on the PROMCODE Server Web UI.
+8.  Supplier clicks the "Create Issue" button on the PROMCODE Server Web UI.
 
 9.  PROMCODE Server Web UI creates a content of Issue resource for issueX in RDF.
 
@@ -1189,31 +1204,6 @@ The following sequence diagram summarizes Plan Change scenario:
 </figure>
 
 
-#Conformance{#oasis_conformance}
-
-## Conformance Targets
-The PROMCODE specification defines conformance for PROMCODE Server implementations and PROMCOE Client Implementations
-
-## PROMCODE Server
-Chapter 5 and 6 define resources that represent comprehensive range of activities in project management. In practice, it is common that some subset of resources is used in project management. To address the situation, conformance level is introduced. 
-
-A PROMCODE server is a *basic server* if it satisfies the following.:
-
-*   If the server is an LDP server, it further requires that it implements ProjectContainer and its MUST level resource operations as described in Chapters 5 and 6. 
-*   If a server is not an LDP server, conformance to OSLC Core is the only requirement since such a server has sufficient capabilities needed including resource and service discovery.
-
-A PROMOCODE server is a *full server* if it is a *basic server* and implements all the resources and their must level operations defined in Chapters 5 and 6 except all the container resources if the server is not an LDP server. If the server is an LDP server, it must also implement all the container resources and their operations in Chapters 5 and 6.
-
-Three subsets of resources are used often in many project management activities: the set of scope items , work items and artifacts, the set of plans and reports, and the set of issues and risks. Therefore, the following servers are also defined.
-
-A PROMOCODE server is a *standard resource server*, or *standard server* for short, if it is a *basic server* that implements at least ScopeItem, WorkItem and Artifact. A PROMOCODE server is a *plan and report server*, or *report server* for short, if it is a *basic server* that implements at least Plan and Report. A PROMCODE server is an *issue and risk server*, or *issue server* for short, if it is a *basic server* that implements at least Issue and Risk.
-
-## PROMCODE Client
-A PROMCODE client conforms this specification if it satisfies the following:
-
-*   •	It conforms to OSLC Client. [OSLCCore3]
-
-It implements all of 'MUST' level client side resource operations as defined in Chapter 6 for the resources used by the client. These operations are used for obtaining resources from a PROMCODE server.
 
 #Change History{.informative .appendix}
 

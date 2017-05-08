@@ -110,6 +110,14 @@ PUT, POST, PATCH and DELETE requests.
  </tr>
 </table>
 
+In addition to these resources explained, there are two additional resources used in this specification: ManagedItem and ManagedItemCollection.
+These are used as "abstract class" of some top-level resources.
+More specifically, ManagedItem is a resource that abstracts common properties of ScopeItem, WorkItem, Artifact, Issue and Risks.
+ManagedItemCollection abstracts common properties of Plan, Report, RiskCollection and IssueCollection.
+ManagedItem and ManagedItemCollection do not have containers.
+These resources exist when server starts its operations.
+These resources are used to define "subclass resources" by using property extension of resource shape of the "subclass resources".
+
 GET operations of ManagedItemCollection should support a flag generateDocument to return document representation of the collection. 
 This applies to GET operations of Plan, Report, RiskCollection and IssueCollection.
 When the flag is set to True, GET returns a document that represents the collection regardless of its representation.
@@ -135,8 +143,8 @@ In this section, Resource Shape is represented in RDF+Turtle format. The followi
 ### ProjectContainer
 
 A `ProjectContainer` resource is a container for `Project`
-resources. A `Project` resource can be created by sending an `HTTP
-POST` request to a `ProjectContainer` resource.
+resources. A `Project` resource can be created by sending an `HTTP POST` request 
+to a `ProjectContainer` resource.
 
 <div title='Shape of ProjectContainer' 
  data-include='./projectcontainershape.ttl' 
@@ -157,7 +165,7 @@ A `Project` represents the information of the whole project such as the name of 
 
 ### ManagedItem
 
-`ManageItem` is a super class which abstracts five kinds of managed entities, that is, `ScopeItem`, `WorkItem`, `Artifact`, `Risk`, and `Issue`.
+`ManagedItem` is a super class which abstracts five kinds of managed entities, that is, `ScopeItem`, `WorkItem`, `Artifact`, `Risk`, and `Issue`.
 
 <div title='Shape of ManagedItem' 
  data-include='./manageditemshape.ttl' 
@@ -246,7 +254,8 @@ resource.
 
 ### Artifact
 
-An `Artifact` is a work product that is produced in a project such as design documents, source code, test report, and so on. An `Artifact` may be physical or digital.
+An `Artifact` is a work product that is produced in a project such as design documents,
+source code, test report, and so on. An `Artifact` may be physical or digital.
 
 <div title='Shape of Artifact' 
  data-include='./artifactshape.ttl' 

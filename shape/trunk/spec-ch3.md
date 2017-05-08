@@ -1,4 +1,4 @@
-# PROMCODE Domain Model Specification{.informative}
+﻿# PROMCODE Domain Model Specification{.informative}
 ## Domain Model
 
 <a href="#fig-domain-model"></a> illustrates PROMCODE Domain Model.
@@ -42,7 +42,7 @@ A ScopeItem can be decomposed into finer grained ScopeItems to be used in detail
     - ManagedItem
 - Attributes
     - plannedSize: Decimal [0 .. 1]
-        - An estimated size agreed by both acquirer and supplier. The metric and unit of size should be preliminarily agreed on between the acquirer and suppliers. They can be specified as metricOfScopeItemSize and unitOfScopeItemSize of a Project if necessary.
+        - An estimated size agreed by both acquirer and supplier. The metric and unit of size should be preliminarily agreed between the acquirer and suppliers. They can be specified as metricOfScopeItemSize and unitOfScopeItemSize of a Project if necessary.
     - actualSize: Decimal [0 .. 1]
         - An actual size agreed by both acquirer and supplier.
 - Links
@@ -152,9 +152,9 @@ ManageItem is a super class which abstracts five kinds of managed entities, that
 
 ### Plan
 
-A plan is a collection, or a snapshot, of managed entities which is agreed on between the acquirer and suppliers at project initiation and at the timing when a plan is changed. 
+A plan is a collection, or a snapshot, of managed entities which is agreed between the acquirer and suppliers at project initiation. 
 
-A Plan is a ManagedItemCollection which is a collection of planned ScopeItems, WorkItems, and Artifacts together with targeting Measures. 
+A Plan is a ManagedItemCollection which is typically a collection of planned ScopeItems, WorkItems, and Artifacts together with targeting Measures. However, a Plan may collect any type of ManagedItems.
 
 - Super Class
     - ManagedItemCollection
@@ -164,13 +164,13 @@ A Plan is a ManagedItemCollection which is a collection of planned ScopeItems, W
 
 A report is a collection, or a snapshot, of managed entities which is submitted by a supplier for project monitoring. 
 
-A Report is a ManagedItemCollection which is a collection of ScopeItems, WorkItems, and Artifacts together with associated Measurements and Measures. It represents the situation of the Project on a specific date. 
+A Report is a ManagedItemCollection which is typically a collection of ScopeItems, WorkItems, and Artifacts together with associated Measurements and Measures. However, a Report may collect any type of ManagedItems. It represents the situation of the Project on a specific date. 
 
 - Super Class
     - ManagedItemCollection
 - Links
     - correspondsTo: Plan [0 .. 1]
-        - A Plan of this Report. A Report is submitted to the corresponding Plan. If the Plan is changed, the Report is submitted to the new Plan
+        - A Plan of this Report. A Report is submitted to the corresponding Plan. If the Pan is changed, the Report is submitted to the new Pan
 
 ### RiskCollection
 
@@ -321,4 +321,3 @@ Table 2 shows a typical quality management table. Main managed entity is Module 
 <img src="img/example-project-model-quality.png"/>
 <figcaption>Example of Project Model for Quality Management</figcaption>
 </figure>
-

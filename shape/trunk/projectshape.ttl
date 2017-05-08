@@ -99,7 +99,7 @@
     oslc:propertyDefinition oslc_promcode:planContainer ;
     dcterms:description "planContainer is a relation between a Project and PlanContainer." ;
     oslc:name "planContainer" ;
-    oslc:occurs oslc:Exactly-one ;
+    oslc:occurs oslc:Zero-or-one ;
     oslc:valueType oslc:Resource ;
     oslc:range oslc_promcode:PlanContainer ;
     oslc:valueShape shapebase:PlanContainer ;
@@ -110,7 +110,7 @@
     oslc:propertyDefinition oslc_promcode:reportContainer ;
     dcterms:description "reportContainer is a relation between a Project and Report." ;
     oslc:name "reportContainer" ;
-    oslc:occurs oslc:Exactly-one ;
+    oslc:occurs oslc:Zero-or-one ;
     oslc:valueType oslc:Resource ;
     oslc:range oslc_promcode:ReportContainer ;
     oslc:valueShape shapebase:ReportContainer ;
@@ -121,7 +121,7 @@
     oslc:propertyDefinition oslc_promcode:artifactContainer ;
     dcterms:description "artifactContainer is a relation between a Project and ArtifactContainer." ;
     oslc:name "artifactContainer" ;
-    oslc:occurs oslc:Exactly-one ;
+    oslc:occurs oslc:Zero-or-one ;
     oslc:valueType oslc:Resource ;
     oslc:range oslc_promcode:ArtifactContainer ;
     oslc:valueShape shapebase:ArtifactContainer ;
@@ -132,7 +132,7 @@
     oslc:propertyDefinition oslc_promcode:scopeItemContainer ;
     dcterms:description "scopeItemContainer is a relation between a Project and ScopeItemContainer." ;
     oslc:name "scopeItemContainer" ;
-    oslc:occurs oslc:Exactly-one ;
+    oslc:occurs oslc:Zero-or-one ;
     oslc:valueType oslc:Resource ;
     oslc:range oslc_promcode:ScopeItemContainer ;
     oslc:valueShape shapebase:ScopeItemContainer ;
@@ -143,7 +143,7 @@
     oslc:propertyDefinition oslc_promcode:workItemContainer ;
     dcterms:description "workItemContainer is a relation between a Project and WorkItemContainer." ;
     oslc:name "workItemContainer" ;
-    oslc:occurs oslc:Exactly-one ;
+    oslc:occurs oslc:Zero-or-one ;
     oslc:valueType oslc:Resource ;
     oslc:range oslc_promcode:WorkItemContainer ;
     oslc:valueShape shapebase:WorkItemContainer ;
@@ -154,7 +154,7 @@
     oslc:propertyDefinition oslc_promcode:riskContainer ;
     dcterms:description "riskContainer is a relation between a Project and RiskContainer." ;
     oslc:name "riskContainer" ;
-    oslc:occurs oslc:Exactly-one ;
+    oslc:occurs oslc:Zero-or-one ;
     oslc:valueType oslc:Resource ;
     oslc:range oslc_promcode:RiskContainer ;
     oslc:valueShape shapebase:RiskContainer ;
@@ -165,7 +165,7 @@
     oslc:propertyDefinition oslc_promcode:issueContainer ;
     dcterms:description "issueContainer is a relation between a Project and IssueContainer." ;
     oslc:name "issueContainer" ;
-    oslc:occurs oslc:Exactly-one ;
+    oslc:occurs oslc:Zero-or-one ;
     oslc:valueType oslc:Resource ;
     oslc:range oslc_promcode:IssueContainer ;
     oslc:valueShape shapebase:IssueContainer ;
@@ -176,7 +176,7 @@
     oslc:propertyDefinition oslc_promcode:riskCollectionContainer ;
     dcterms:description "riskCollectionContainer is a relation between a Project and RiskCollectionContainer." ;
     oslc:name "riskCollectionContainer" ;
-    oslc:occurs oslc:Exactly-one ;
+    oslc:occurs oslc:Zero-or-one ;
     oslc:valueType oslc:Resource ;
     oslc:range oslc_promcode:RiskCollectionContainer ;
     oslc:valueShape shapebase:RiskCollectionContainer ;
@@ -187,7 +187,7 @@
     oslc:propertyDefinition oslc_promcode:issueCollectionContainer ;
     dcterms:description "issueCollectionContainer is a relation between a Project and IssueCollectionContainer." ;
     oslc:name "issueCollectionContainer" ;
-    oslc:occurs oslc:Exactly-one ;
+    oslc:occurs oslc:Zero-or-one ;
     oslc:valueType oslc:Resource ;
     oslc:range oslc_promcode:IssueCollectionContainer ;
     oslc:valueShape shapebase:IssueCollectionContainer ;
