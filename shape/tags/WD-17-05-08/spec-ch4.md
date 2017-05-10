@@ -1,0 +1,112 @@
+# PROMCODE Service Specification
+
+PROMCODE services are a set of services to exchange project management data
+defined by the PROMCODE resource definitions described in section
+6.
+
+This specification is based on OSLC Core 3.0 [[OSLCCore3]].
+PROMCODE servers and clients MUST be compliant with both the
+[[OSLCCore3]] specification and this PROMCODE specification, 
+and SHOULD follow all the guidelines and recommendations in both of these specifications. 
+
+The following sections describe further restrictions and guidance  on requirements of [[OSLCCore3]]. 
+
+## Namespaces
+
+In addition to the namespace URIs and namespace prefixes oslc, rdf,
+dcterms and foaf defined in the [[OSLCCore3]], PROMCODE defines the
+namespace URI of http://open-services.net/ns/promcode\# with a preferred
+namespace prefix oslc\_promcode. 
+Prefix promcode is used in this specification.
+
+## Service Discovery
+
+There are two approaches described in the OSLC Core Version 3.0 Discovery specification [[OSLC-Discovery-3.0]]. 
+A PROMCODE server SHOULD support dynamic incremental discovery which is utilizing [[LDP]], 
+and MAY support static up-front discovery which is compatible with [[OSLCCore2]].
+
+### Root Resource
+
+A PROMCODE server which supports dynamic incremental discovery MUST sprovide a 
+[project container resource](#projectcontainer) as a root resource. The project container resource MUST be an [LDP basic container](http://www.w3.org/TR/ldp/#ldpbc) for [project](#project-1) resources.
+
+A PROMCODE server which supports static up-front discovery MUST provide service provider catalog as a root resource that has its oslc:domain property set as http://open-services.net/ns/promcode\#.
+
+The root resource can be retrieved at an implementation dependent URI.
+
+### PROMCODE LDP Containers
+
+A PROMCODE server which supports dynamic incremental discovery MUST provide a set of LDP containers.
+The diagram below illustrates the PROMCODE LDP containers and relationships with PROMCODE resources.
+
+<figure id="fig-containers">
+<img src="img/containers.png" width="100%"/>
+<figcaption>`PROMCODE LDP Containers`</figcaption>
+</figure>
+
+Black boxes are PROMCODE resources, orange boxes are PROMCODE LDP containers, and lightblue box is an inline resource.
+
+Chapter 6 gives definitions of all these resources. In addition to these resources, there are two additional definitions: ManagedItem and ManagedItemCollection. These are used only as schemas that abstract common properties of other schemas to define resources. Therefore, Fig. 6 does not contain these "abstract" schemas.
+
+All PROMCODE LDP containers MUST be an [LDP Basic Container](http://www.w3.org/TR/ldp/#ldpbc).
+
+
+### Discovery
+
+_This section is non-normative._
+
+Steps with dynamic incremental discovery proceed as follows. 
+A PROMCODE client sends an http request to a PROMCODE server to access the project container, the top-level resource the server manages. 
+After getting a list of project resources from the container, it can select the project resource of interest. 
+Then, the client can determine if there is a link from the project resource to each of container resources as in Figure 6 (explained in Section 5.4). 
+If a　link to a container exists, resources created by the container are supported by the server. 
+If not, the resources are not supported. 
+For discovery of measurement container, an artifact resource needs to exist and then, the container is obtained by following a link from the artifact resource. 
+Once the existence of each container is assured, the client can send an http OPTIONS message to the container to get a list of all the services supported for the resource created by the container. 
+In this way, a PROMCODE client communicates with a PROMCODE server to get the information on all the resource types the server supports and all the services supported for each of such resource types.
+
+Discovery for static up-front discovery is done as described in OSLC Core 2.0 [[OSLCCore2]].
+
+## Resource Operations
+
+This section describes frequently used resource operations.
+
+### Create Resources
+
+A PROMCODE client can create a PROMCODE resource through a corresponding PROMCODE LDP container if the server supports the dynamic incremental discovery or through a corresponding creation factory if the server supports the static up-front discovery.
+For example, [Plan](#plan-1) resource can be created by sending an HTTP POST request to the plan container resource or to an URL of creation factory for Plan resource advertized in Service resource. 
+
+Creation of a measure resource is done as part of creation of an artifact or a measurement as inline resource. Therefore there is no need to use a container for measure resources.
+
+In a PROMCODE server which supports dynamic incremental discovery,
+
+* all the container resources for PlanContainer, ReportContainer, ScopeItemContainer, WorkItemContainer, ArtifactContainer, RiskContainer, IssueContainer, RiskCollectionContainer, and IssueCollectionContainer are created implicitly when a project resource is created, and
+* a measurement container resource is created implicitly when an artifact resource is created.
+
+### Update Resources
+
+A PROMCODE server MAY support HTTP PUT or HTTP PATCH method to update resources. The detailed behavior is described in [[LDP]].
+
+Because a measure is an inline resource, updating the resource in an artifact resource is done by using HTTP PUT or PATCH method of the artifact resource. Updating a measure resource in a measurement resource is done by using HTTP PUT or PATCH method of the measurement resource. 
+
+### Delete Resources
+
+A PROMCODE server MAY support HTTP DELETE method to delete resources. The detailed behavior is described in [[LDP]].
+
+Because a measure is an inline resource, deleting an artifact resource or a measurement resource results in deleting the measure resources implicitly. 
+
+Container resources for PlanContainer, ReportContainer, ScopeItemContainer, WorkItemContainer, ArtifactContainer, RiskContainer, IssueContainer, RiskCollectionContainer, and IssueCollectionContainer are deleted implicitly when the project resource which links to the container resources is deleted.
+A measurement container resource is deleted implicitly when the artifact resource which has the measurement Container resource is deleted.
+
+## Query Capabilities
+
+A PROMCODE LDP container MAY include the target URI in a Link header with "http://open-services.net/ns/core#queryCapability" as rel attribute 
+in an HTTP response for a PROMCODE LDP container resource.
+
+~~~~~{.example title="OSLC Query"}
+Link: <http://example.com/promcode/query>; rel="http://open-services.net/ns/core#queryCapability"; type="oslcQuery" ,
+~~~~~
+
+~~~~~{.example title="SPARQL Query"}
+Link: <http://example.com/promcode/sparql>; rel="http://open-services.net/ns/core#queryCapability"; type="http://www.w3.org/TR/sparql11-query/" 
+~~~~~
