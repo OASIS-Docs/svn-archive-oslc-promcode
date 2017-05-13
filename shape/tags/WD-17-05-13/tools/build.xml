@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ====================================================================== 
+     2014-06-05                                        
+
+     GenerateVocabularies  
+     
+     Generate Vocabularies from Turtle RDF.
+     
+     This build file uses Jena.
+     
+     There are two steps:
+     
+     1. Convert the Turtle input vocabulary source to non-abbreviated RDF/XML.
+     The conversion is performed using the jena.rdfcopy command.
+     In this project, the input is *.ttl.
+     It gets converted to *.rdf using ttl2rdf.
+     
+     2. Transform the abbreviated RDF/XML to XHTML using the XSLT stylesheet.
+     The XSLT stylesheet is vocabulary-oasis.xsl.
+     
+     In this project, the output is *.html.
+     
+     Arthur Ryman, ryman@ca.ibm.com                                                                
+     ====================================================================== -->
+<project name="GenerateVocabularies" default="main">
+	<description>
+            Generate vocabulary documents from RDF.
+    </description>
+
+	<!-- jena.lib.dir is the directory that stores all the Jena jar files. -->
+	<property name="jena.lib.dir" location=".\apache-jena-2.12.0\lib" />
+
+	<!-- jena.classpath is the CLASSPATH for Jena commands. -->
+	<path id="jena.classpath">
+		<fileset dir="${jena.lib.dir}">
+			<include name="*.jar" />
+		</fileset>
+	</path>
+
+	<!-- = = = = = = = = = = = = = = = = =
+          macrodef: ttl2rdf - convert Turtle to non-abbreviated RDF/XML
+         = = = = = = = = = = = = = = = = = -->
+	<macrodef name="ttl2rdf">
+		<attribute name="model" />
+		<sequential>
+			<java classpathref="jena.classpath" classname="jena.rdfcopy" fork="true" maxmemory="1024m" output="@{model}.rdf">
+				<arg value="@{model}.ttl" />
+				<arg value="TURTLE" />
+				<arg value="RDF/XML" />
+			</java>
+		</sequential>
+	</macrodef>
+
+	<!-- ================================= 
+          target: main              
+         ================================= -->
+	<target name="main" depends="md" description="Generate Markdown Vocabulary document from RDF.">
+		<antcall target="clean"/>
+	</target>
+
+	<!-- - - - - - - - - - - - - - - - - - 
+          target: rdf                      
+         - - - - - - - - - - - - - - - - - -->
+	<target name="rdf" description="Turtle to non-abbreviated RDF/XML.">
+		<copy file="..\vocab.ttl" todir="."/>
+		<ttl2rdf model="vocab" />
+	</target>
+
+	<!-- - - - - - - - - - - - - - - - - - 
+          target: md                      
+         - - - - - - - - - - - - - - - - - -->
+	<target name="md" depends="rdf" description="Convert non-abbreviated RDF/XML to Markdown.">
+		<xslt style="promcode-vocabulary-oasis.xsl" in="vocab.rdf" out="spec-vocab.md" force="yes" />
+		<move file="spec-vocab.md" todir="../"/>
+	</target>
+
+	<!-- - - - - - - - - - - - - - - - - - 
+          target: clean                      
+         - - - - - - - - - - - - - - - - - -->
+	<target name="clean" description="Deletes generated files.">
+		<delete file="vocab.ttl" />
+		<delete file="vocab.rdf" />
+		<delete file="spec-vocab.md" />
+	</target>
+
+</project>

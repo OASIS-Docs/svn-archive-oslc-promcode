@@ -1,0 +1,26 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix oslc: <http://open-services.net/ns/core#> .
+@prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
+@prefix ldp: <http://www.w3.org/ns/ldp#> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
+@prefix shapebase: <http://open-services.net/ns/promcode/shapes/1.0/> .
+
+@base <http://open-services.net/ns/promcode/shapes/1.0/ReportContainer>.
+
+<> a oslc:ResourceShape ;
+    dcterms:title "Shape resource of a ReportContainer."^^rdf:XMLLiteral ;
+    oslc:describes oslc_promcode:ReportContainer ;
+    oslc:property <#contains>
+    .
+<#contains> a oslc:Property ;
+    oslc:propertyDefinition ldp:contains ;
+    dcterms:description "contains is a relation between a ReportContainer and a Report." ;
+    oslc:name "contains" ;
+    oslc:occurs oslc:Zero-or-many ;
+    oslc:valueType oslc:Resource ;
+    oslc:range oslc_promcode:Report ;
+    oslc:valueShape shapebase:Report ;
+    oslc:representation oslc:Reference
+    .
