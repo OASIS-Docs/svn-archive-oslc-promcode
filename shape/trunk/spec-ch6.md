@@ -30,26 +30,26 @@ This use case has a single use case scenario.
 Project initiation is already completed.
 Project plan and target goal are agreed on by all the stakeholders. 
 The plan includes the project definiton, scope items that define the work by a supplier, work items to describe the work by the supplier, artifacts to be produced by the supplier and target quality of the artifacts.
-An acquirer and a supplier also agree on metric and unit size of scopes.
+An acquirer and a supplier also agree on metric and unit size of scope items.
 
 **Scenario**
 
-1. An acquirer creates a project and a plan.
+1. An acquirer creates a project resource and a plan resource.
 
-1. According to the plan, the acquirer generates necessary resources such as scope items, work items, artifacts and measure resources with target value using acquirer's project management tool.
+1. The acquirer then creates resources that need to be included in the plan such as scope item resources, work item resources, artifact resources and measure resources with target value using acquirer's project management tool.
 
 1. The acquirer publishes these resources to the PROMCODE server using the project management tool it uses.
 
-1. The PROMCODE server accepts PROMCODE resources and generates a URL for each resource. 
+1. The PROMCODE server accepts PROMCODE resources and generates the URL for each resource. 
 
-1. The acquirer obtains the URL and notifies a supplier of necessary URLs.
+1. The acquirer obtains URLs of these resource and notifies the supplier of the URLs when needed.
 
-In non-shared environment, steps 3-5 will be different. In typical case, sharing is done using a plan and a report. Each of an acquirer and a supplier uses its own report server that can be accessed by its partner. Then, the first step is for the acquirer to create a project and a plan resources and publish them on its PROMOCODE report server. Then, the suppler reads them from the acquirer’s plan server and creates the same resources in its own report server. Creating a plan resource will require creation of other resources such as scope items, work items, artifacts, and measure resources that are included in a plan. If the supplier's report server does not support explicit handling of these resources, the server ensures that these resources can be included in a plan and a report resources by collaborating with supplier's project management tool.
+In non-shared environment, steps 3-5 will be different. In typical case, sharing is done using a plan resource and a report resource. Each of an acquirer and a supplier uses its own report server that can be accessed by its partner. Then, the first step is for the acquirer to create a project resource and a plan resources and publish them on its PROMOCODE report server. Then, the suppler reads them from the acquirer’s plan server and creates the same resources in its own report server. Creating a plan and a report resources will require creation of other resources such as scope item resources, work item resources, artifact resources and measure resources that are included in the plan resource. If the supplier's report server does not support explicit handling of these resources, the server ensures that these resources can be included in a plan and a report resources by collaborating with supplier's project management tool.
 
 
 ## Project Execution and Control
 
-In the project execution and control use case, there are seven scenarios, i.e., project start, status reporting, review and actions for schedule problems, review and actions for quality problmes, plan change, risk management and issue management. As in the case of Project Planning section of 7.1.2, scenario descriptions in the subsequent subsections assume the use of common PROMCODE full server shared by the acquirer and the supplier. For non-shared environment, description will be given on the different portions when relevant.
+In the project execution and control use case, there are seven scenarios, i.e., project start, status reporting, review and actions for schedule problems, review and actions for quality problmes, plan change, risk management and issue management. As in the case of Project Planning section of 7.2, scenario descriptions in the subsequent subsections assume the use of common PROMCODE full server shared by the acquirer and the supplier. For non-shared environment, description will be given on the different portions when relevant.
 
 
 
@@ -75,7 +75,7 @@ Before the project starts, an acquirer and a supplier need to agree on rules and
 
 1. A supplier retrieves the resource and imports the information to supplier's project management tool.
 
-1. The supplier starts execution and management of the project using its own project management tool that understands the information.
+1. The supplier starts execution and control of the project using its own project management tool that understands the information.
 
 In non-shared environment, sharing is done by first the acquirer publishing the information in its PROMODE report server and the supplier reading the information. Then, the supplier enters the information to its own report server that works with the supplier's project management tool.
 
@@ -92,11 +92,11 @@ The acquirer and the supplier agree on reporting information and its timing. Eac
 **Scenario**
 
  
-1. The supplier creates a report resource at agreed timing based on the agreed plan. A report collects exactly the same set of resources as the plan with updated properties of some of these resources. More specifically,actual start date and actual end date properties of work items and latest measurement property of artifacts are the updated information in each report. The supplier enters the report resource into the PROMCODE server with supplier's project management tool.
+1. The supplier creates a report resource at agreed timing based on the agreed plan. A report resource collects exactly the same set of resources as the plan with updated properties of some of these resources. More specifically, actual start date and actual end date properties of work items resources and latest measurement property of artifact resources are the updated information in each report. The supplier enters the report resource into the PROMCODE server with supplier's project management tool.
 
-1. The acquirer's project management tool retrieves the report resource and related resources from the PROMCODE server.
+1. The acquirer's project management tool retrieves the report resource and the resources included in the report resource from the PROMCODE server.
 
-In non-shared environment, this is done by the supplier creating a new report into its own report server, and the acquirer accessing it and storing it into the acquirer's report server. 
+In non-shared environment, this is done by the supplier creating a new report resource into its own report server, and the acquirer accessing it and storing it into the acquirer's report server. 
 
 ### Review and Actions for Schedule Problems
 
@@ -109,11 +109,11 @@ Status reporting is done from the supplier to the acquirer at pre-agreed timing.
 
 **Scenario**
 
-1. Teh acquirer reviews the difference between the previous report and the current one, and raises a concern if the following is observed.
+1. The acquirer reviews the difference between the previous report resource and the current one, and raises a concern if the following is observed.
 
     - Condition 1: Progress is not sufficient. 
 
-    - Condition 2: Risk of not meeting a schedule emerges with the current pace of progress. The acquirer may use past project data to assess the risk.
+    - Condition 2: Risk of not meeting a schedule emerges with the current pace of progress. The acquirer may use past project data for risk identification.
 
 1. The acquirer interacts with the supplier on further update.
 
@@ -167,12 +167,12 @@ Status reporting is done from suppliers to the acquirer at pre-agreed timing.
 
 ### Plan Change
 
-Plan change scenario occurs when change on some parts of a current plan becomes necessary. Typical cases may be change on scope items, change on work items, change on artifacts, change on the collections of resources to be reported, and so on. Resons could be change of requirements, possible schedule delay, possible quality issues, and so on.
+Plan change scenario occurs when change on some parts of a current plan becomes necessary. Typical cases may be change on scope items, change on work items, change on artifacts, change on the collections of resources to be reported, and so on. Reasons for change could be due to change of requirements, possible schedule delay, possible quality issues, and so on.
 Systems and data flow of the scenario are described in [Plan change](#plan-change-1).
 
 **Preconditions**
 
-All stakeholders of the project agree to change the project plan. 
+All stakeholders of the project agree on the change of a current project plan. 
 
 **Scenario**
 
@@ -180,28 +180,28 @@ All stakeholders of the project agree to change the project plan.
 
 1. A supplier reviews a revised plan. The acquirer interacts with the supplier for the change, and updates it if necessary.
 
-1. The acquirer and the suppliers agree.
+1. The acquirer and the supplier agree.
 
 1. The acquirer creates a new plan resource to represent a revised plan and enters it to the PROMCODE server.
 
-1. A supplier retrieves a new plan information by reading the resource from the PROMCODE server.
+1. A supplier retrieves a new plan resource from the PROMCODE server.
 
 ### Risk Management
 
-Risk is an event that may or may not happen in the future with adverse effect to the project. Risk may typically be concerned with its cost, schedule, scope, quality, and customer satisfaction. Systems and data flow of the scenario are described in [Risk management](#risk-management-1).
+Risk is an event that may or may not happen in the future with adverse effect to the project. Risk may typically be concerned with project cost, project schedule, project scope, quality, and so forth. Systems and data flow of the scenario are described in [Risk management](#risk-management-1).
 
 **Preconditions**
 
-Risks are examined by reviewing current situation of scope items, work items and artifacts with their values of properties.
+Risks are examined by reviewing the information of scope item resources, work item resources and artifact resourcess with their values of properties.
 The acquirer identifies a collection of risks to be managed for the project. 
 
 **Scenario**
 
 1. The acquirer evaluates each risk, such as cost overrun, schedule delay and shortage of skills for the project.
 
-1. The acquirer asks a supplier to create a risk by examining the information contained in the previous and current report resources in the PROMCODE server.
+1. The acquirer asks a supplier to create a risk resource by examining the information contained in the previous and current report resources in the PROMCODE server.
 
-1. The supplier creates a risk resource for each identified risk and registers it in the PROMCODE server. The risk resource has links to other resources with the information that raised the risk.
+1. The supplier creates a risk resource for each identified risk and registers it in the PROMCODE server. The risk resource has links to other resources that caused the risk to be raised.
 
 1. The supplier notifies the registration of risks to the acquirer.
 
@@ -213,12 +213,12 @@ In non-shared environment, identifying, reporting and managing risks are done by
 
 ### Issue Management
 
-In contrast to risk, issue is an event that already took place that require attention and resolution to minimize negative impact to the project. Issue management scenario can take place after status reporting scenario, or it can take place on as needed basis during project execution.
+In contrast to risk, issue is an event that already took place that requires attention and resolution to minimize negative impact to the project. Issue management scenario can take place after status reporting scenario, or it can take place on as needed basis during project execution.
 Systems and data flow of the scenario are described in [Issue management](#issue-management-1).
 
 **Preconditions**
 
-Issues are raised by examining current situation of scope items, work items and artifacts with their values of properties.
+Issues are raised by examining the information of scope items reources, work item resources and artifact resources with their values of properties.
 The acquirer determines a collection of issues to be managed for the project.
 
 **Scenario**
@@ -227,13 +227,13 @@ The acquirer determines a collection of issues to be managed for the project.
 
 1. The acquirer asks a supplier to create an issue resource for each issue to be managed by examining the information contained in the previous and current report resources in the PROMCODE server.
 
-1. The supplier creates issue resources and registers them to the PROMCODE server. Each issue resource has links to other resources with the information that raised the issue.
+1. The supplier creates issue resources and registers them to the PROMCODE server. Each issue resource has links to other resources that caused the issue to be raised. 
 
-1. The supplier notifies the acquirer of the registration of the issues.
+1. The supplier notifies the acquirer of the registration of the issues resources.
 
-1. The acquirer obtains the information on each registered issue from the PROMCODE server.
+1. The acquirer obtains the information on each registered issue resource from the PROMCODE server.
 
-1. The acquirer reviews each issue and decides what action is needed for it. An actions can be to take an action to resolve the situation described by the issue, simply to monitor the situation, or to close it. Issues to be reviewed include all non-closed issue resources including issue resources registered at previous issue review activities.
+1. The acquirer reviews each issue and decides what action is needed for it. An actions can be to take an action to resolve the situation represented by the issue, simply to monitor the situation, or to close it. Issues to be reviewed include all non-closed issue resources including issue resources registered at previous issue review activities.
 
 1. An issue is closed if the acquirer decides that no resolution action nor monitoring is needed for it.
 
@@ -255,6 +255,6 @@ All the target of artifacts has been achieved. All the risks and issues are clos
 
 1. The acquirer obtains the published actual data from PROMCODE server.
 
-1. The acquirer preserves the whole project data for future work such as project analysis.
+1. The acquirer preserves the whole project information for future work such as project analysis.
 
 In non-shared environment, steps are done by the supplier publishing information into its own report server and the acquirer retrieving it from the report server.
