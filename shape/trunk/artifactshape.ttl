@@ -45,7 +45,7 @@
     oslc:valueType oslc:Resource ;
     oslc:range oslc_promcode:Measurement ;
     oslc:valueShape shapebase:Measurement ;
-    oslc:representation oslc:Reference
+    oslc:representation oslc:Inline
     .
 
 

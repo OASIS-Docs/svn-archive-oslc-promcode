@@ -1,19 +1,25 @@
 ﻿## PRMCODE Architecture
 
-Figure 2 illustrates an abstract model of the PROMCODE Architecture. The goal of PROMCODE Architecture is to enable to exchange the project management data through the PROMCODE specification between multiple different data models of project management, which are used in multiple different organizations under different management models.
+Figure 3 illustrates an abstract model of the PROMCODE architecture derived from the PROMCODE solution framework. The goal of PROMCODE architecture is to enable to exchange the project management data through the PROMCODE specification between multiple different data models of project management, which are used in multiple different organizations under different management models.
 
-To meet the goal, the PROMCODE specification consists of two layers: PROMCODE Domain Model and PROMCODE Resource as illustrated in Figure 2. The PROMCODE Domain Model is an abstract definition of the structure of the project management data to be exchanged. The Domain Model is derived from common knowledge of project management [[PMBOK5]] and practice of contracted delivery of software and systems [[PROMCODE13]], [[PROMCODE14]].
+The PROMCODE architecture assumes OSLC Core 3.0 [[OSLCCore3]] as the underlying platform. Therefore, the PROMCODE resource is defined based on the OSLC Core 3.0. In particular, the PROMCODE architecture follows the version compatibility described in the OASIS OSLC Core Version 3.0.
 
-The PROMCODE Resource defines the data schema of the Domain Model data in terms of RDF resources. The PROMCODE Architecture assumes OSLC Core 3.0 [[OSLCCore3]] and W3C LDP (Linked Data Platform) [[LDP]] as the underlying platform. Therefore, the PROMCODE resource is defined based on the OSLC Core 3.0 and W3C LDP.
-
-The PROMCODE client and server are adapters to coordinate the mapping of the organization-specific data model from and to PROMCODE resource, respectively. The interaction between the clients and servers is based on the Resource-Oriented manner [[ROA]] with HTTP [[HTTP11]].
-
-For example, Supplier B1 and B2 map their project management data into B1-specific PM Data and B2-Specific PM Data to PROMCODE Resource through their PROMCODE Servers. Acquirer A can collect the project management data of Suppliers B1 and B2 by mapping the PROMCODE Resource of B1 and B2 to A-Specific PM Data. Therefore, PROMCODE Specification can avoid the combinatorial complexity of converting data across the different data models. With PROMCODE specification, Acquirer can collect the project status in real-time with a high degree of traceability [[PROMCODE13]].
+The PROMCODE client and server are adapters to coordinate the transformation of the organization-specific data instances from and to the instance of the project-specific PROMCODE Resource Definition. The interaction between the clients and servers is based on the Resource-Oriented manner [[ROA]], or REST, with HTTP [[HTTP11]]. 
+For example, supplier B1 and B2 transform their PM (Project Management) data, B1-specific PM Data and B2-Specific PM Data, to the project-specific resource instance through their PROMCODE Servers. Then, acquirer A can translate the project-specific resource instance to the A-specific PM data through the PROMCODE Client, and collect the project management data of suppliers B1 and B2 which might be of different data models. Therefore, PROMCODE Specification can avoid the combinatorial complexity of transforming data across the different data models. With PROMCODE specification, acquirer can collect the project status in real-time with a high degree of traceability [[PROMCODE13]].
 
 <figure id="fig-PROMCODE-architecture">
-<img src="img/PROMCODEArchitecture.png" width="80%"/>
+<img src="img/PROMCODEArchitecture.png" width="60%"/>
 <figcaption>PROMCODE Architecture</figcaption>
 </figure>
+
+## RDF Namespaces
+
+OSLC PROMCODE defines the namespace URI of http://open-services.net/ns/promcode# with a namespace prefix of oslc_promcode.
+
+## Typographical Conventions and Use of RFC Terms
+
+As well as sections marked as non-normative, all authoring guidelines, diagrams, examples, and notes in this specification are non-normative. Everything else in this specification is normative.
+The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this specification are to be interpreted as described in IETF RFC 2119 [RFC2119].
 
 </section>
 </section>
@@ -31,12 +37,12 @@ and notes in this specification are non-normative. Everything else in this speci
 *  5. PROMCODE Service Specification: **normative**
 *  6. PROMCODE Resource Definitions: **normative**
 *  7. Use Cases and Scenarios: **non-normative**
-*  8. Systems and Data Flow for Scenarios: **non-normative**
-*  9. Conformance: **normative**
-*  A. Change History: **non-normative**
+*  8. Conformance: **normative**
+*  A. Systems and Data Flow for Scenarios: **non-normative**
+*  Change History: **non-normative**
 *  B. Acknowledgments: **non-normative**
-*  C.1 Normative references: **normative**
-*  C.2 Informative references: **non-normative**
+*  C Change History: **non-normative**
+*  D References: ** normative and non-normative**
 
 
 #Terminology

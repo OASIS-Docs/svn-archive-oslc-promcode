@@ -201,13 +201,13 @@ span.note, span.issue { padding: .1em .5em .15em; }
 <body class="h-entry" role="document" id="respecDocument"><div class="head" role="contentinfo" id="respecHeader">
   <p class="logo">
     
-      <a href="http://www.oasis-open.org/"><img src="http://docs.oasis-open.org/templates/OASISLogo.jpg" alt="OASIS" width="203" height="54" border="0"></a>
+      <a href="http://www.oasis-open.org/"><img src="http://docs.oasis-open.org/templates/OASISLogo.jpg" alt="OASIS" width="203" border="0" height="54"></a>
       </p><hr>
     
   <p></p>
   <h1 class="title" id="title" property="dcterms:title">OSLC PROMCODE Interface Specification Version 1.0 –</h1>
   
-  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2017-05-13T06:24:24.000Z" id="x13-may-2017"><time class="dt-published" datetime="2017-05-13">13 May 2017</time></h2>
+  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2017-05-31T00:46:03.000Z" id="x31-may-2017"><time class="dt-published" datetime="2017-05-31">31 May 2017</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -381,36 +381,49 @@ for above guidance.</p>
       <p></p>
   
 
-<hr><section id="toc"><h2 class="introductory" aria-level="1" role="heading" id="h2_toc">Table of Contents</h2><ul class="toc" role="directory" id="respecContents"><li class="tocline"><a href="#introduction" class="tocxref"><span class="secno">1. </span>Introduction</a><ul class="toc"><li class="tocline"><a href="#background-and-motivation" class="tocxref"><span class="secno">1.1 </span>Background and Motivation</a></li><li class="tocline"><a href="#problem-and-solution-framework" class="tocxref"><span class="secno">1.2 </span>Problem and Solution Framework</a></li><li class="tocline"><a href="#prmcode-architecture" class="tocxref"><span class="secno">1.3 </span>PRMCODE Architecture</a></li></ul></li><li class="tocline"><a href="#normative-and-non-normative" class="tocxref"><span class="secno">2. </span>Normative and Non-normative</a></li><li class="tocline"><a href="#terminology" class="tocxref"><span class="secno">3. </span>Terminology</a></li><li class="tocline"><a href="#promcode-domain-model-specification" class="tocxref"><span class="secno">4. </span>PROMCODE Domain Model Specification</a><ul class="toc"><li class="tocline"><a href="#domain-model" class="tocxref"><span class="secno">4.1 </span>Domain Model</a><ul class="toc"></ul></li><li class="tocline"><a href="#samples-of-two-project-models" class="tocxref"><span class="secno">4.2 </span>Samples of Two Project Models</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a href="#promcode-service-specification" class="tocxref"><span class="secno">5. </span>PROMCODE Service Specification</a><ul class="toc"><li class="tocline"><a href="#namespaces" class="tocxref"><span class="secno">5.1 </span>Namespaces</a></li><li class="tocline"><a href="#service-discovery" class="tocxref"><span class="secno">5.2 </span>Service Discovery</a><ul class="toc"></ul></li><li class="tocline"><a href="#resource-operations" class="tocxref"><span class="secno">5.3 </span>Resource Operations</a><ul class="toc"></ul></li><li class="tocline"><a href="#query-capabilities" class="tocxref"><span class="secno">5.4 </span>Query Capabilities</a></li></ul></li><li class="tocline"><a href="#promcode-resource-definitions" class="tocxref"><span class="secno">6. </span>PROMCODE Resource Definitions</a><ul class="toc"><li class="tocline"><a href="#http-requests-on-promcode-resources" class="tocxref"><span class="secno">6.1 </span>HTTP Requests on PROMCODE Resources</a></li><li class="tocline"><a href="#resource-shape" class="tocxref"><span class="secno">6.2 </span>Resource Shape</a><ul class="toc"></ul></li><li class="tocline"><a href="#vocabulary" class="tocxref"><span class="secno">6.3 </span>Vocabulary</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a href="#use-cases-and-scenarios" class="tocxref"><span class="secno">7. </span>Use Cases and Scenarios</a><ul class="toc"><li class="tocline"><a href="#scope-of-use-cases" class="tocxref"><span class="secno">7.1 </span>Scope of Use Cases</a></li><li class="tocline"><a href="#project-planning" class="tocxref"><span class="secno">7.2 </span>Project Planning</a></li><li class="tocline"><a href="#project-execution-and-control" class="tocxref"><span class="secno">7.3 </span>Project Execution and Control</a><ul class="toc"></ul></li><li class="tocline"><a href="#project-closing" class="tocxref"><span class="secno">7.4 </span>Project Closing</a></li></ul></li><li class="tocline"><a href="#oasis_conformance" class="tocxref"><span class="secno">8. </span>Conformance</a><ul class="toc"><li class="tocline"><a href="#conformance-targets" class="tocxref"><span class="secno">8.1 </span>Conformance Targets</a></li><li class="tocline"><a href="#promcode-server" class="tocxref"><span class="secno">8.2 </span>PROMCODE server</a></li><li class="tocline"><a href="#promcode-client" class="tocxref"><span class="secno">8.3 </span>PROMCODE Client</a></li></ul></li><li class="tocline"><a href="#systems-and-data-flow-for-scenarios" class="tocxref"><span class="secno">Appendix A. </span>Systems and Data Flow for Scenarios</a><ul class="toc"><li class="tocline"><a href="#tools" class="tocxref"><span class="secno">A.1 </span>Tools</a></li><li class="tocline"><a href="#assumption-precondition" class="tocxref"><span class="secno">A.2 </span>Assumption (Precondition)</a></li><li class="tocline"><a href="#scenarios" class="tocxref"><span class="secno">A.3 </span>Scenarios</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a href="#change-history" class="tocxref"><span class="secno">Appendix B. </span>Change History</a></li><li class="tocline"><a href="#acknowledgments" class="tocxref"><span class="secno">Appendix C. </span>Acknowledgments</a></li><li class="tocline"><a href="#references" class="tocxref"><span class="secno">Appendix D. </span>References</a><ul class="toc"><li class="tocline"><a href="#normative-references" class="tocxref"><span class="secno">D.1 </span>Normative references</a></li><li class="tocline"><a href="#informative-references" class="tocxref"><span class="secno">D.2 </span>Informative references</a></li></ul></li></ul></section>
+<hr><section id="toc"><h2 class="introductory" aria-level="1" role="heading" id="h2_toc">Table of Contents</h2><ul class="toc" role="directory" id="respecContents"><li class="tocline"><a href="#introduction" class="tocxref"><span class="secno">1. </span>Introduction</a><ul class="toc"><li class="tocline"><a href="#background-and-motivation" class="tocxref"><span class="secno">1.1 </span>Background and Motivation</a></li><li class="tocline"><a href="#goal-and-solution-framework" class="tocxref"><span class="secno">1.2 </span>Goal and Solution Framework</a></li><li class="tocline"><a href="#prmcode-architecture" class="tocxref"><span class="secno">1.3 </span>PRMCODE Architecture</a></li><li class="tocline"><a href="#rdf-namespaces" class="tocxref"><span class="secno">1.4 </span>RDF Namespaces</a></li><li class="tocline"><a href="#typographical-conventions-and-use-of-rfc-terms" class="tocxref"><span class="secno">1.5 </span>Typographical Conventions and Use of RFC Terms</a></li></ul></li><li class="tocline"><a href="#normative-and-non-normative" class="tocxref"><span class="secno">2. </span>Normative and Non-normative</a></li><li class="tocline"><a href="#terminology" class="tocxref"><span class="secno">3. </span>Terminology</a></li><li class="tocline"><a href="#promcode-domain-model-specification" class="tocxref"><span class="secno">4. </span>PROMCODE Domain Model Specification</a><ul class="toc"><li class="tocline"><a href="#domain-model" class="tocxref"><span class="secno">4.1 </span>Domain Model</a><ul class="toc"></ul></li><li class="tocline"><a href="#samples-of-two-project-models" class="tocxref"><span class="secno">4.2 </span>Samples of Two Project Models</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a href="#promcode-service-specification" class="tocxref"><span class="secno">5. </span>PROMCODE Service Specification</a><ul class="toc"><li class="tocline"><a href="#namespaces" class="tocxref"><span class="secno">5.1 </span>Namespaces</a></li><li class="tocline"><a href="#service-discovery" class="tocxref"><span class="secno">5.2 </span>Service Discovery</a><ul class="toc"></ul></li><li class="tocline"><a href="#resource-operations" class="tocxref"><span class="secno">5.3 </span>Resource Operations</a><ul class="toc"></ul></li><li class="tocline"><a href="#query-capabilities" class="tocxref"><span class="secno">5.4 </span>Query Capabilities</a></li></ul></li><li class="tocline"><a href="#promcode-resource-definitions" class="tocxref"><span class="secno">6. </span>PROMCODE Resource Definitions</a><ul class="toc"><li class="tocline"><a href="#http-requests-on-promcode-resources" class="tocxref"><span class="secno">6.1 </span>HTTP Requests on PROMCODE Resources</a></li><li class="tocline"><a href="#resource-shape" class="tocxref"><span class="secno">6.2 </span>Resource Shape</a><ul class="toc"></ul></li><li class="tocline"><a href="#vocabulary" class="tocxref"><span class="secno">6.3 </span>Vocabulary</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a href="#use-cases-and-scenarios" class="tocxref"><span class="secno">7. </span>Use Cases and Scenarios</a><ul class="toc"><li class="tocline"><a href="#scope-of-use-cases" class="tocxref"><span class="secno">7.1 </span>Scope of Use Cases</a></li><li class="tocline"><a href="#project-planning" class="tocxref"><span class="secno">7.2 </span>Project Planning</a></li><li class="tocline"><a href="#project-execution-and-control" class="tocxref"><span class="secno">7.3 </span>Project Execution and Control</a><ul class="toc"></ul></li><li class="tocline"><a href="#project-closing" class="tocxref"><span class="secno">7.4 </span>Project Closing</a></li></ul></li><li class="tocline"><a href="#oasis_conformance" class="tocxref"><span class="secno">8. </span>Conformance</a><ul class="toc"><li class="tocline"><a href="#conformance-targets" class="tocxref"><span class="secno">8.1 </span>Conformance Targets</a></li><li class="tocline"><a href="#promcode-server" class="tocxref"><span class="secno">8.2 </span>PROMCODE server</a></li><li class="tocline"><a href="#promcode-client" class="tocxref"><span class="secno">8.3 </span>PROMCODE Client</a></li></ul></li><li class="tocline"><a href="#systems-and-data-flow-for-scenarios" class="tocxref"><span class="secno">Appendix A. </span>Systems and Data Flow for Scenarios</a><ul class="toc"><li class="tocline"><a href="#tools" class="tocxref"><span class="secno">A.1 </span>Tools</a></li><li class="tocline"><a href="#assumption-precondition" class="tocxref"><span class="secno">A.2 </span>Assumption (Precondition)</a></li><li class="tocline"><a href="#scenarios" class="tocxref"><span class="secno">A.3 </span>Scenarios</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a href="#change-history" class="tocxref"><span class="secno">Appendix B. </span>Change History</a></li><li class="tocline"><a href="#acknowledgments" class="tocxref"><span class="secno">Appendix C. </span>Acknowledgments</a></li><li class="tocline"><a href="#references" class="tocxref"><span class="secno">Appendix D. </span>References</a><ul class="toc"><li class="tocline"><a href="#normative-references" class="tocxref"><span class="secno">D.1 </span>Normative references</a></li><li class="tocline"><a href="#informative-references" class="tocxref"><span class="secno">D.2 </span>Informative references</a></li></ul></li></ul></section>
 <section id="introduction" class="level1 informative" typeof="bibo:Chapter" resource="#introduction" rel="bibo:Chapter">
 <!--OddPage--><h2 aria-level="1" role="heading" id="h2_introduction"><span class="secno">1. </span>Introduction</h2><p><em>This section is non-normative.</em></p>
 <section id="background-and-motivation" class="level2" typeof="bibo:Chapter" resource="#background-and-motivation" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_background-and-motivation"><span class="secno">1.1 </span>Background and Motivation</h3>
-<p>Global software delivery is commonplace today. With ever increasing competitiveness, such as faster delivery, competitive cost, and skill availability, it is becoming common for software delivery to be done by collaboration of multiple organizations. Effective collaboration between the multiple organizations require activities to be managed and data to be shared across organizational boundaries. The management of software delivery can be highly challenging due to the diversity of the development process, method, tools and platforms used by organizations participating in the project [<cite><a class="bibref" href="#bib-SPMC">SPMC</a></cite>]. As a result, both the information shared and the management used are usually unique to each organization. Typically, manual operations are performed in exchanging proprietary information and in coordinating activities; resulting in inefficient, error-prone and inflexible operations. As the number of organizations involved in software delivery increases, the need for more systematic and open standards-based information sharing and coordination becomes critical. PROMCODE (PROject Management of Contracted Delivery) is an open specification for exchanging project management data across organizational boundaries [<cite><a class="bibref" href="#bib-PROMCODE13">PROMCODE13</a></cite>]. PROMCODE leverages OSLC specifications [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>] and defines a set of interface specifications as abstraction of data exchanged in many real projects [<cite><a class="bibref" href="#bib-PROMCODE14">PROMCODE14</a></cite>].</p>
+<p>Global software delivery is commonplace today. With ever increasing competitiveness, such as faster delivery, competitive cost, and better quality, it is becoming common for software delivery to be done by collaboration of multiple organizations. Effective collaboration between the multiple organizations require activities to be managed and data to be shared across organizational boundaries. The management of software delivery can be highly challenging due to the diversity of the development process, method, tools and platforms used by organizations participating in the project [<cite><a class="bibref" href="#bib-SPMC">SPMC</a></cite>]. As a result, both the data to be shared and the management used are usually unique to each organization. Typically, manual operations are performed in exchanging proprietary management data and in coordinating activities; resulting in inefficient, error-prone and inflexible operations. As the number of organizations involved in a software delivery increases, the need for more systematic and open standards-based data sharing and coordination becomes critical. PROMCODE (PROject Management of Contracted Delivery) is an open specification for exchanging project management data across organizational boundaries [<cite><a class="bibref" href="#bib-PROMCODE13">PROMCODE13</a></cite>]. PROMCODE leverages OSLC specifications [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>] and defines a set of interface specifications as abstraction of data exchanged in many real projects [<cite><a class="bibref" href="#bib-PROMCODE14">PROMCODE14</a></cite>].</p>
 </section>
-<section id="problem-and-solution-framework" class="level2" typeof="bibo:Chapter" resource="#problem-and-solution-framework" rel="bibo:Chapter">
-<h3 aria-level="2" role="heading" id="h3_problem-and-solution-framework"><span class="secno">1.2 </span>Problem and Solution Framework</h3>
-<p>PROMCODE is intended to provide a common interface to exchange the management data across the organizational boundaries. Figure 1 illustrates a generic model of collaborative software development. A set of organizations, including A, B1, …, Bn, C11, …, C1m, …Cnm, are working together to deliver a software system. We assume two roles between any two organizations working together, that is, acquirer and supplier. The goal of PROMCODE specification is to provide an open standard interface to exchange the management data between acquirer and supplier. Therefore, we only use the role of acquirer and supplier throughout this specification. Here, we assume the schema of management data and its management tool of each organization is different.</p>
+<section id="goal-and-solution-framework" class="level2" typeof="bibo:Chapter" resource="#goal-and-solution-framework" rel="bibo:Chapter">
+<h3 aria-level="2" role="heading" id="h3_goal-and-solution-framework"><span class="secno">1.2 </span>Goal and Solution Framework</h3>
+<p>The PROMCODE specification is intended to provide a common interface to exchange the management data across the organizational boundaries. Figure 1 illustrates a generic model of collaborative software development. A set of organizations, including A, B1, …, Bn, C11, …, C1m, …Cnm, are working together to deliver a software system. We assume two roles between any two organizations working together, that is, acquirer and supplier. The goal of PROMCODE specification is to provide an open standard interface to exchange the management data between acquirer and supplier. Therefore, we only use the role of acquirer and supplier throughout this specification. Here, we assume the schema of management data and its management tool of each organization is different.</p>
 <figure id="fig-collaborative-software-development">
-<img src="img/CollaborativeSoftwareDevelopment.png" width="80%">
+<img src="img/CollaborativeSoftwareDevelopment.png" width="60%">
 <figcaption>Fig. <span class="figno">1</span> <span class="fig-title">
 Collaborative Software Development
+</span></figcaption>
+</figure>
+<p>To meet the goal, the PROMCODE specification defines the solution framework of two layers as illustrated in Figure 2. It is a big picture how to use the PROMCODE Domain Model and Resource Definition in the exchange of project management data. The left hand column represents the project management space and right hand column does the corresponding OSLC Resource Definition in RDF. The upper layer is the PROMCODE specification and the lower layer is the concrete data for a specific project. The PROMCODE Domain Model is an abstract definition of the structure of the project management data to be exchanged. The Domain Model is derived from common knowledge of project management [PMBOK5] and practice of contracted delivery of software and systems [PROMCODE13, PROMCODE14]. The PROMCODE Resource Definition defines the data schema of the Domain Model entity in terms of OSLC Resource Definition in RDF. For a specific project, the PROMCODE Domain Model is specialized to the project-specific data model, which extends the PROMCODE Domain Model, if necessary. Different team or organization may use different instances of the project-specific data model, such as spreadsheet and project-specific PM tool data. Similarly, the PROMCODE Resource Definition is specialized to the project-specific resource definition for a specific project. The instance of the project-specific resource definition, project-specific resource instance, is transformed to/from multiple different project specific data instances. By this framework, different data in the different project management tools can be exchanged through the project-specific resource instance.</p>
+<figure id="fig-solution-framework">
+<img src="img/PROMCODESolutionFramework.png" width="60%">
+<figcaption>Fig. <span class="figno">2</span> <span class="fig-title">
+PROMCODE Solution Framework
 </span></figcaption>
 </figure>
 </section>
 <section id="prmcode-architecture" class="level2" typeof="bibo:Chapter" resource="#prmcode-architecture" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_prmcode-architecture"><span class="secno">1.3 </span>PRMCODE Architecture</h3>
-<p>Figure 2 illustrates an abstract model of the PROMCODE Architecture. The goal of PROMCODE Architecture is to enable to exchange the project management data through the PROMCODE specification between multiple different data models of project management, which are used in multiple different organizations under different management models.</p>
-<p>To meet the goal, the PROMCODE specification consists of two layers: PROMCODE Domain Model and PROMCODE Resource as illustrated in Figure 2. The PROMCODE Domain Model is an abstract definition of the structure of the project management data to be exchanged. The Domain Model is derived from common knowledge of project management [<cite><a class="bibref" href="#bib-PMBOK5">PMBOK5</a></cite>] and practice of contracted delivery of software and systems [<cite><a class="bibref" href="#bib-PROMCODE13">PROMCODE13</a></cite>], [<cite><a class="bibref" href="#bib-PROMCODE14">PROMCODE14</a></cite>].</p>
-<p>The PROMCODE Resource defines the data schema of the Domain Model data in terms of RDF resources. The PROMCODE Architecture assumes OSLC Core 3.0 [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>] and W3C LDP (Linked Data Platform) [<cite><a class="bibref" href="#bib-LDP">LDP</a></cite>] as the underlying platform. Therefore, the PROMCODE resource is defined based on the OSLC Core 3.0 and W3C LDP.</p>
-<p>The PROMCODE client and server are adapters to coordinate the mapping of the organization-specific data model from and to PROMCODE resource, respectively. The interaction between the clients and servers is based on the Resource-Oriented manner [<cite><a class="bibref" href="#bib-ROA">ROA</a></cite>] with HTTP [<cite><a class="bibref" href="#bib-HTTP11">HTTP11</a></cite>].</p>
-<p>For example, Supplier B1 and B2 map their project management data into B1-specific PM Data and B2-Specific PM Data to PROMCODE Resource through their PROMCODE Servers. Acquirer A can collect the project management data of Suppliers B1 and B2 by mapping the PROMCODE Resource of B1 and B2 to A-Specific PM Data. Therefore, PROMCODE Specification can avoid the combinatorial complexity of converting data across the different data models. With PROMCODE specification, Acquirer can collect the project status in real-time with a high degree of traceability [<cite><a class="bibref" href="#bib-PROMCODE13">PROMCODE13</a></cite>].</p>
+<p>Figure 3 illustrates an abstract model of the PROMCODE architecture derived from the PROMCODE solution framework. The goal of PROMCODE architecture is to enable to exchange the project management data through the PROMCODE specification between multiple different data models of project management, which are used in multiple different organizations under different management models.</p>
+<p>The PROMCODE architecture assumes OSLC Core 3.0 [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>] as the underlying platform. Therefore, the PROMCODE resource is defined based on the OSLC Core 3.0. In particular, the PROMCODE architecture follows the version compatibility described in the OASIS OSLC Core Version 3.0.</p>
+<p>The PROMCODE client and server are adapters to coordinate the transformation of the organization-specific data instances from and to the instance of the project-specific PROMCODE Resource Definition. The interaction between the clients and servers is based on the Resource-Oriented manner [<cite><a class="bibref" href="#bib-ROA">ROA</a></cite>], or REST, with HTTP [<cite><a class="bibref" href="#bib-HTTP11">HTTP11</a></cite>]. For example, supplier B1 and B2 transform their PM (Project Management) data, B1-specific PM Data and B2-Specific PM Data, to the project-specific resource instance through their PROMCODE Servers. Then, acquirer A can translate the project-specific resource instance to the A-specific PM data through the PROMCODE Client, and collect the project management data of suppliers B1 and B2 which might be of different data models. Therefore, PROMCODE Specification can avoid the combinatorial complexity of transforming data across the different data models. With PROMCODE specification, acquirer can collect the project status in real-time with a high degree of traceability [<cite><a class="bibref" href="#bib-PROMCODE13">PROMCODE13</a></cite>].</p>
 <figure id="fig-PROMCODE-architecture">
-<img src="img/PROMCODEArchitecture.png" width="80%">
-<figcaption>Fig. <span class="figno">2</span> <span class="fig-title">
+<img src="img/PROMCODEArchitecture.png" width="60%">
+<figcaption>Fig. <span class="figno">3</span> <span class="fig-title">
 PROMCODE Architecture
 </span></figcaption>
 </figure>
+</section>
+<section id="rdf-namespaces" class="level2" typeof="bibo:Chapter" resource="#rdf-namespaces" rel="bibo:Chapter">
+<h3 aria-level="2" role="heading" id="h3_rdf-namespaces"><span class="secno">1.4 </span>RDF Namespaces</h3>
+<p>OSLC PROMCODE defines the namespace URI of http://open-services.net/ns/promcode# with a namespace prefix of oslc_promcode.</p>
+</section>
+<section id="typographical-conventions-and-use-of-rfc-terms" class="level2" typeof="bibo:Chapter" resource="#typographical-conventions-and-use-of-rfc-terms" rel="bibo:Chapter">
+<h3 aria-level="2" role="heading" id="h3_typographical-conventions-and-use-of-rfc-terms"><span class="secno">1.5 </span>Typographical Conventions and Use of RFC Terms</h3>
+<p>As well as sections marked as non-normative, all authoring guidelines, diagrams, examples, and notes in this specification are non-normative. Everything else in this specification is normative. The key words "<em class="rfc2119" title="MUST">MUST</em>", "<em class="rfc2119" title="MUST NOT">MUST NOT</em>", "<em class="rfc2119" title="REQUIRED">REQUIRED</em>", "<em class="rfc2119" title="SHALL">SHALL</em>", "<em class="rfc2119" title="SHALL NOT">SHALL NOT</em>", "<em class="rfc2119" title="SHOULD">SHOULD</em>", "<em class="rfc2119" title="SHOULD NOT">SHOULD NOT</em>", "<em class="rfc2119" title="RECOMMENDED">RECOMMENDED</em>", "<em class="rfc2119" title="MAY">MAY</em>", and "<em class="rfc2119" title="OPTIONAL">OPTIONAL</em>" in this specification are to be interpreted as described in IETF RFC 2119 [RFC2119].</p>
 </section>
 </section>
 
@@ -441,15 +454,13 @@ PROMCODE Architecture
 <li>Use Cases and Scenarios: <strong>non-normative</strong></li>
 </ol></li>
 <li><ol start="8" type="1">
-<li>Systems and Data Flow for Scenarios: <strong>non-normative</strong></li>
-</ol></li>
-<li><ol start="9" type="1">
 <li>Conformance: <strong>normative</strong></li>
 </ol></li>
-<li>A. Change History: <strong>non-normative</strong></li>
+<li>A. Systems and Data Flow for Scenarios: <strong>non-normative</strong></li>
+<li>Change History: <strong>non-normative</strong></li>
 <li>B. Acknowledgments: <strong>non-normative</strong></li>
-<li>C.1 Normative references: <strong>normative</strong></li>
-<li>C.2 Informative references: <strong>non-normative</strong></li>
+<li>C Change History: <strong>non-normative</strong></li>
+<li>D References: ** normative and non-normative**</li>
 </ul>
 </section>
 <section id="terminology" class="level1" typeof="bibo:Chapter" resource="#terminology" rel="bibo:Chapter">
@@ -513,12 +524,12 @@ The key words <em title="MUST" class="rfc2119"><em class="rfc2119" title="MUST">
 <!--OddPage--><h2 aria-level="1" role="heading" id="h2_promcode-domain-model-specification"><span class="secno">4. </span>PROMCODE Domain Model Specification</h2><p><em>This section is non-normative.</em></p>
 <section id="domain-model" class="level2" typeof="bibo:Chapter" resource="#domain-model" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_domain-model"><span class="secno">4.1 </span>Domain Model</h3>
-<a href="#fig-domain-model" class="fig-ref">Fig. <span class="figno">3</span> <span class="fig-title">
+<a href="#fig-domain-model" class="fig-ref">Fig. <span class="figno">4</span> <span class="fig-title">
 PROMCODE Domain Model
 </span></a> illustrates PROMCODE Domain Model denoted by a UML class diagram.
 <figure id="fig-domain-model">
 <img src="img/DomainModel.png" width="100%">
-<figcaption>Fig. <span class="figno">3</span> <span class="fig-title">
+<figcaption>Fig. <span class="figno">4</span> <span class="fig-title">
 PROMCODE Domain Model
 </span></figcaption>
 </figure>
@@ -1109,12 +1120,12 @@ Actual
 </tr>
 </tbody></table>
 </center>
-<p><a href="#fig-example-project-model" class="fig-ref">Fig. <span class="figno">4</span> <span class="fig-title">
+<p><a href="#fig-example-project-model" class="fig-ref">Fig. <span class="figno">5</span> <span class="fig-title">
 Example of Project Model for Progress Management
 </span></a> illustrates the corresponding project model. Function and Sub Function are subclasses of ScopeItem, and the Analysis, Design, and Coding activities are subclasses of WorkItem. A Function is decomposed into a collection of Sub Functions which have three kinds of required WorkItems for implementation. This structure indicates that all project management data in Table 1 can be represented as instances of the PROMCODE Domain Model classes of ScopeItem and WorkItem.</p>
 <figure id="fig-example-project-model">
 <img src="img/example-project-model.png">
-<figcaption>Fig. <span class="figno">4</span> <span class="fig-title">
+<figcaption>Fig. <span class="figno">5</span> <span class="fig-title">
 Example of Project Model for Progress Management
 </span></figcaption>
 </figure>
@@ -1264,12 +1275,12 @@ M2-2
 </tr>
 </tbody></table>
 </center>
-<p><a href="#fig-example-project-model-quality" class="fig-ref">Fig. <span class="figno">5</span> <span class="fig-title">
+<p><a href="#fig-example-project-model-quality" class="fig-ref">Fig. <span class="figno">6</span> <span class="fig-title">
 Example of Project Model for Quality Management
 </span></a> illustrates the corresponding project model. Requirement is a subclass of ScopeItem and Module is a subclass of Artifact. A Requirement is used to group Modules that implement it. The structure indicates that all project management data in Table 2 can be represented as instances of PROMCODE Domain Model classes of ScopeItem, Artifact, and Measure.</p>
 <figure id="fig-example-project-model-quality">
 <img src="img/example-project-model-quality.png">
-<figcaption>Fig. <span class="figno">5</span> <span class="fig-title">
+<figcaption>Fig. <span class="figno">6</span> <span class="fig-title">
 Example of Project Model for Quality Management
 </span></figcaption>
 </figure>
@@ -1299,7 +1310,7 @@ Example of Project Model for Quality Management
 <p>A PROMCODE server which supports dynamic incremental discovery <em class="rfc2119" title="MUST">MUST</em> provide a set of LDP containers. The diagram below illustrates the PROMCODE LDP containers and relationships with PROMCODE resources.</p>
 <figure id="fig-containers">
 <img src="img/containers.png" width="100%">
-<figcaption>Fig. <span class="figno">6</span> <span class="fig-title">
+<figcaption>Fig. <span class="figno">7</span> <span class="fig-title">
 <code>PROMCODE LDP Containers</code>
 </span></figcaption>
 </figure>
@@ -2181,7 +2192,7 @@ Deletes the resource.
   <td>Zero-or-one</td>
   <td>unspecified</td>
   <td>Resource</td>
-  <td>Reference</td>
+  <td>Inline</td>
   <td><code>oslc_promcode:Measurement</code></td>
   <td>latestMeasurement is a relation between an Artifact and Measurement which is latest.</td>
 </tr>
@@ -2774,9 +2785,32 @@ Deletes the resource.
 <section id="plan-1" class="level3" typeof="bibo:Chapter" resource="#plan-1" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_plan-1"><span class="secno">6.2.22 </span>Plan</h4>
 <p>A <code>Plan</code> is a <code>ManagedItemCollection</code> which collects <code>ScopeItems</code>, <code>WorkItems</code>, and <code>Artifacts</code> together with the <code>Measures</code>.</p>
-<div title="Shape of Plan">
 
-</div>
+<ul>
+<li><strong>Name:</strong> <code>promcode#Plan</code></li>
+<li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#Plan</code></li>
+<li><strong>Summary:</strong> Shape resource of a Plan which has ext:extendsShape relation to ManagedItemCollection</li>
+
+</ul>
+
+
+<b>promcode#Plan Properties</b>
+
+<table class="simple">
+<thead>
+<tr>
+  <th><em>Prefixed Name</em></th>
+  <th><em>Occurs</em></th>
+  <th><em>Read-only</em></th>
+  <th><em>Value-type</em></th>
+  <th><em>Representation</em></th>
+  <th><em>Range</em></th>
+  <th><em>Description</em></th>
+</tr>
+</thead>
+<tbody>
+
+</tbody></table>
 </section>
 <section id="reportcontainer" class="level3" typeof="bibo:Chapter" resource="#reportcontainer" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_reportcontainer"><span class="secno">6.2.23 </span>ReportContainer</h4>
@@ -3793,7 +3827,7 @@ The property sequenceNumber is motivated by the need to visually display a list 
 <p>We assume shared server environment in our description of the use cases as mentioned above. For non-shared environment, similar sequence can be used to guide activities of an acquirer and a suppler, and differences on activities will be described in relevant portions in the sequence.</p>
 <figure id="scope-of-use-cases">
 <img src="img/scope-of-use-cases.png" width="50%">
-<figcaption>Fig. <span class="figno">7</span> <span class="fig-title">
+<figcaption>Fig. <span class="figno">8</span> <span class="fig-title">
 Scope of Use Cases
 </span></figcaption>
 </figure>
@@ -4161,7 +4195,7 @@ Content-Length: 0 </code></pre></div>
 </ol>
 <figure id="fig-data-xls">
 <img src="img/data-xls.png" style="width:auto">
-<figcaption>Fig. <span class="figno">8</span> <span class="fig-title">
+<figcaption>Fig. <span class="figno">9</span> <span class="fig-title">
 Data in the PROMCODE client
 </span></figcaption>
 </figure>
@@ -4321,7 +4355,7 @@ Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type" </code></pre></div>
 <p>The following sequence diagram summarizes Project Planning scenario:</p>
 <figure id="project-planning">
 <img src="img/project-planning.png" style="width:auto">
-<figcaption>Fig. <span class="figno">9</span> <span class="fig-title">
+<figcaption>Fig. <span class="figno">10</span> <span class="fig-title">
 Project planning with PROMCODE
 </span></figcaption>
 </figure>
@@ -4428,7 +4462,7 @@ ETag: W/'123456789'
 <p>The following sequence diagram summarizes Project Start scenario:</p>
 <figure id="project-start-with-promcode">
 <img src="img/project-start-with-promcode.png" style="width:auto">
-<figcaption>Fig. <span class="figno">10</span> <span class="fig-title">
+<figcaption>Fig. <span class="figno">11</span> <span class="fig-title">
 Project start with PROMCODE
 </span></figcaption>
 </figure>
@@ -4588,7 +4622,7 @@ Content-Length: 0 </code></pre></div>
 <p>The following sequence diagram summarizes Status reporting scenario:</p>
 <figure id="status-reporting">
 <img src="img/status-reporting.png" style="width:auto">
-<figcaption>Fig. <span class="figno">11</span> <span class="fig-title">
+<figcaption>Fig. <span class="figno">12</span> <span class="fig-title">
 Status Reporting
 </span></figcaption>
 </figure>
@@ -4737,7 +4771,7 @@ Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type" </code></pre></div>
 <p>The following sequence diagram summarizes Risk Management scenario:</p>
 <figure id="risk-management">
 <img src="img/risk-management.png" style="width:auto">
-<figcaption>Fig. <span class="figno">12</span> <span class="fig-title">
+<figcaption>Fig. <span class="figno">13</span> <span class="fig-title">
 Risk Management
 </span></figcaption>
 </figure>
@@ -4870,7 +4904,7 @@ Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type" </code></pre></div>
 <p>The following sequence diagram summarizes Issue Management scenario:</p>
 <figure id="issue-management">
 <img src="img/issue-management.png" style="width:auto">
-<figcaption>Fig. <span class="figno">13</span> <span class="fig-title">
+<figcaption>Fig. <span class="figno">14</span> <span class="fig-title">
 Issue Management
 </span></figcaption>
 </figure>
@@ -4990,7 +5024,7 @@ Content-Length: 0 </code></pre></div>
 <p>The following sequence diagram summarizes Plan Change scenario:</p>
 <figure id="plan-change">
 <img src="img/plan-change.png" style="width:auto">
-<figcaption>Fig. <span class="figno">14</span> <span class="fig-title">
+<figcaption>Fig. <span class="figno">15</span> <span class="fig-title">
 Plan Change
 </span></figcaption>
 </figure>
