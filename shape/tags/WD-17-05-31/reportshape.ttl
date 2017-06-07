@@ -1,0 +1,26 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix oslc: <http://open-services.net/ns/core#> .
+@prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
+@prefix shapebase: <http://open-services.net/ns/promcode/shapes/1.0/shape/> .
+
+@base <http://open-services.net/ns/promcode/shapes/1.0/Report>.
+
+<> a oslc:ResourceShape ;
+    dcterms:title "Shape resource of a Report which has ext:extendsShape relation to ManagedItemCollection."^^rdf:XMLLiteral ;
+    oslc:describes oslc_promcode:Report ;
+    ext:extendsShape shapebase:ManagedItemCollection;
+    oslc:property <#correspondsTo>
+    .
+<#correspondsTo> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:correspondsTo ;
+    dcterms:description "correspondsTo is a relation between a Report and a Plan. A Report has at most one correspondsTo relation to the corresponding Plan. If the Plan is changed, a Report is submitted to the new Plan" ;
+    oslc:name "correspondsTo" ;
+    oslc:occurs oslc:Zero-or-one;
+    oslc:valueType oslc:Resource ;
+    oslc:range oslc_promcode:Plan ;
+    oslc:valueShape shapebase:Plan ;
+    oslc:representation oslc:Reference
+    .
