@@ -46,7 +46,7 @@ The diagram below illustrates the PROMCODE LDP containers and relationships with
 
 Black boxes are PROMCODE resources, orange boxes are PROMCODE LDP containers, and lightblue box is an inline resource.
 
-Chapter 6 gives definitions of all these resources. In addition to these resources, there are two additional definitions: ManagedItem and ManagedItemCollection. These are used only as schemas that abstract common properties of other schemas to define resources. Therefore, Fig. 6 does not contain these "abstract" schemas.
+Chapter 6 gives definitions of all these resources. In addition to these resources, there are two additional schema definitions: ManagedItem and ManagedItemCollection. These are used only as schemas that abstract common properties of other schemas.  Therefore, Fig. 6 does not contain these "abstract" schemas.
 
 All PROMCODE LDP containers MUST be an [LDP Basic Container](http://www.w3.org/TR/ldp/#ldpbc).
 

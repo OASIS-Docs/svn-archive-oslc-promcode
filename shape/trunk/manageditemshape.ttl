@@ -1,8 +1,8 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix oslc: <http://open-services.net/ns/core#> .
-@prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
 @prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 
 @base <http://open-services.net/ns/promcode/shapes/1.0/shape/ManagedItem>.
@@ -14,7 +14,8 @@
     <#dcterms-identifier> ,
     <#oslc_promcode-sequenceNumber> ,
     <#dcterms-title> ,
-    <#dcterms-description>
+    <#dcterms-description>,
+    <#rdf-type>
 .
 
 <#dcterms-identifier> a oslc:Property ;
@@ -35,12 +36,21 @@
     oslc:propertyDefinition dcterms:title ;
     dcterms:description "A title string for a ManagedItem and ManagedItemCollection.";
 	oslc:name "title" ;
-	oslc:valueType xsd:string ;
+	oslc:valueType rdf:XMLLiteral ;
 	oslc:occurs oslc:Zero-or-one .
 
 <#dcterms-description> a oslc:Property ;
 	oslc:propertyDefinition dcterms:description ;
 	dcterms:description "description is a property of ManagedItem to help human to understand the abstract of the item.";
 	oslc:name "description" ;
-	oslc:valueType xsd:string ;
+	oslc:valueType rdf:XMLLiteral ;
 	oslc:occurs oslc:Zero-or-one .
+
+<#rdf-type> a oslc:Property ;
+    oslc:name "type" ;
+    oslc:range rdfs:Class ;
+    oslc:propertyDefinition rdf:type  ;
+    oslc:occurs oslc:Zero-or-many;
+    dcterms:description "The resource type URIs."^^rdf:XMLLiteral ;
+    oslc:valueType oslc:Resource ;
+    oslc:representation oslc:Reference .

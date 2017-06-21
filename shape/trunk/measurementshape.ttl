@@ -1,8 +1,8 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix oslc: <http://open-services.net/ns/core#> .
-@prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
 @prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 @prefix shapebase: <http://open-services.net/ns/promcode/shapes/1.0/> .
 @prefix ems: <http://open-services.net/ns/ems#> .
@@ -15,18 +15,19 @@
     oslc:property
         <#dcterms-date> ,
         <#measures> ,
-        <#observes>
+        <#observes> ,
+        <#rdf-type>
     .
 <#dcterms-date> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:date ;
-    dcterms:description "date is either a property of Measurements or a property of ManagementItemCollection. It is the date on which the measurement was made when it is used in Measurements. It is the date on which the collection is held when it is used in ManagedItemCollection. " ;
+    dcterms:description "date is either a property of Measurement resources or a property of ManagementItemCollection. It is the date on which the measurement was made when it is used in Measurement resources. It is the date on which the collection is held when it is used in ManagedItemCollection resources. " ;
     oslc:name "date" ;
     oslc:occurs oslc:Exactly-one ;
     oslc:valueType xsd:dateTime    
     .
 <#measures> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:measures;
-    dcterms:description "measures is a relation between measurements and artifacts. A measurement measures an artifact." ;
+    dcterms:description "measures is a relation between a Measurement resource and an Artifact. A measurement measures an artifact." ;
     oslc:name "measures";
     oslc:occurs oslc:Exactly-one;
     oslc:valueType oslc:Resource;
@@ -37,7 +38,7 @@
 
 <#observes> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:observes;
-    dcterms:description "observes is a relation bewteen a Measurement and a Measure. One Measurement observes zero or many Measures. These Measures are inline resoures of a Measurement." ;
+    dcterms:description "observes is a relation bewteen a Measurement resource and a Measure resource. One Measurement resource observes zero or many Measure resources. These Measure resources are inline resources of a Measurement resources." ;
     oslc:name "observes";
     oslc:occurs oslc:Zero-or-many;
     oslc:valueType oslc:Resource;
@@ -45,3 +46,11 @@
     oslc:range oslc_promcode:Measure;
     oslc:valueShape shapebase:Measure
     .
+<#rdf-type> a oslc:Property ;
+    oslc:name "type" ;
+    oslc:range rdfs:Class ;
+    oslc:propertyDefinition rdf:type  ;
+    oslc:occurs oslc:Zero-or-many;
+    dcterms:description "The resource type URIs."^^rdf:XMLLiteral ;
+    oslc:valueType oslc:Resource ;
+    oslc:representation oslc:Reference .

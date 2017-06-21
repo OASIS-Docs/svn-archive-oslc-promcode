@@ -1,8 +1,8 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix oslc: <http://open-services.net/ns/core#> .
-@prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
 @prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 @prefix shapebase: <http://open-services.net/ns/promcode/shapes/1.0/> .
 @base <http://open-services.net/ns/promcode/shapes/1.0/Artifact> .
@@ -10,13 +10,17 @@
 <> a oslc:ResourceShape ;
     dcterms:title "Shape resource of an Artifact."^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:Artifact ;
-    ext:extendsShape shapebase:ManagedItem ;
-    oslc:property <#measurementContainer>, <#producedFor>, <#isPartOf>, <#targets>, <#latestMeasurement>
+    oslc:property <#measurementContainer>, <#producedFor>, <#isPartOf>, <#targets>, <#latestMeasurement>,
+        <#dcterms-identifier> ,
+        <#oslc_promcode-sequenceNumber> ,
+        <#dcterms-title> ,
+        <#dcterms-description>,
+        <#rdf-type>
     .
 
 <#targets> a oslc:Property;
     oslc:propertyDefinition oslc_promcode:targets;
-    dcterms:description "targets is a relation between an Artifact and Measure. The Measure is an inline resource of the Artifact.";
+    dcterms:description "targets is a relation between an Artifact resource and a Measure resource. The Measure is an inline resource of the Artifact resourece.";
     oslc:name "targets" ;
     oslc:occurs oslc:Zero-or-many ;
     oslc:valueType oslc:Resource ;
@@ -27,7 +31,7 @@
     
 <#measurementContainer> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:measurementContainer;
-    dcterms:description "measurementContainer is a relation between an Artifact and MeasurementContainer.";
+    dcterms:description "measurementContainer is a relation between an Artifact resource and a MeasurementContainer resource.";
     oslc:name "measurementContainer" ;
     oslc:occurs oslc:Zero-or-one ;
     oslc:valueType oslc:Resource ;
@@ -39,7 +43,7 @@
 
 <#latestMeasurement> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:latestMeasurement;
-    dcterms:description "latestMeasurement is a relation between an Artifact and Measurement which is latest.";
+    dcterms:description "latestMeasurement is a relation between an Artifact resourece and a Measurement resource which is latest.";
     oslc:name "latestMeasurement" ;
     oslc:occurs oslc:Zero-or-one ;
     oslc:valueType oslc:Resource ;
@@ -51,7 +55,7 @@
 
 <#isPartOf> a oslc:Property ;
     oslc:propertyDefinition dcterms:isPartOf;
-    dcterms:description "isPartOf is a relation between a child Artifact and its parent Artifact. An Artifact may have multiple child WorkItems.";
+    dcterms:description "isPartOf is a relation between a child Artifact resource and its parent Artifact resource. An Artifact may have multiple child WorkItem resources.";
     oslc:name "isPartOf" ;
     oslc:occurs oslc:Zero-or-one ;
     oslc:valueType oslc:Resource ;
@@ -62,7 +66,7 @@
 
 <#producedFor> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:producedFor;
-    dcterms:description "producedFor is a relation between an Artifact and a ScopeItem or WorkItems. Artifacts are produced in the course of implementing scope or doing work items." ;
+    dcterms:description "producedFor is a relation between an Artifact resource and a ScopeItem resource or WorkItem resorces. Artifacts are produced in the course of implementing scope or doing work items." ;
     oslc:name "producedFor" ;
     oslc:occurs oslc:Zeor-or-many ;
     oslc:valueType oslc:Resource ;
@@ -70,3 +74,40 @@
     oslc:valueShape shapebase:ScopeItem, shapebase:WorkItem ;
     oslc:representation oslc:Reference
     .
+
+<#oslc_promcode-sequenceNumber> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:sequenceNumber ;
+    dcterms:description "A unique number which represents an order of each subclass of this ManagedItem.";
+	oslc:name "sequenceNumber" ;
+	oslc:valueType xsd:decimal ;
+	oslc:occurs oslc:Zero-or-one .
+
+<#dcterms-title> a oslc:Property ;
+    oslc:propertyDefinition dcterms:title ;
+    dcterms:description "A title string for a ManagedItem resource and ManagedItemCollection resource.";
+	oslc:name "title" ;
+	oslc:valueType rdf:XMLLiteral ;
+	oslc:occurs oslc:Zero-or-one .
+
+<#dcterms-description> a oslc:Property ;
+	oslc:propertyDefinition dcterms:description ;
+	dcterms:description "description is a property of a ManagedItem resource to help human to understand the abstract of the item.";
+	oslc:name "description" ;
+	oslc:valueType rdf:XMLLiteral ;
+	oslc:occurs oslc:Zero-or-one .
+
+<#dcterms-identifier> a oslc:Property ;
+    oslc:propertyDefinition dcterms:identifier ;
+    dcterms:description "A unique identifier for a ManagedItem resource, a ManagedItemCollection resource and a Project resource. ";
+	oslc:name "identifier" ;
+	oslc:valueType xsd:string;
+	oslc:occurs oslc:Exactly-one .
+
+<#rdf-type> a oslc:Property ;
+    oslc:name "type" ;
+    oslc:range rdfs:Class ;
+    oslc:propertyDefinition rdf:type  ;
+    oslc:occurs oslc:Zero-or-many;
+    dcterms:description "The resource type URIs."^^rdf:XMLLiteral ;
+    oslc:valueType oslc:Resource ;
+    oslc:representation oslc:Reference .

@@ -1,8 +1,8 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix oslc: <http://open-services.net/ns/core#> .
-@prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
 @prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 @prefix shapebase: <http://open-services.net/ns/promcode/shapes/1.0/> .
 
@@ -11,12 +11,16 @@
 <> a oslc:ResourceShape ;
     dcterms:title "Shape resource of an IssueCollection."^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:IssueCollection ;
-    ext:extendsShape shapebase:ManagedItemCollection;
-    oslc:property <#collects>
+    oslc:property     <#dcterms-identifier> ,
+<#dcterms-title> ,
+<#dcterms-date> ,
+<#belongsTo> ,
+<#collects>,
+        <#rdf-type>
     .
 <#collects> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:collects ;
-    dcterms:description "collects is a relation between IssueCollection and Issue. IssueCollection collects only Issues." ;
+    dcterms:description "collects is a relation between an IssueCollection resource and an Issue resource. An IssueCollection resource collects only Issue resources." ;
     oslc:name "collects" ;
     oslc:occurs oslc:Zero-or-many ;
     oslc:valueType oslc:Resource ;
@@ -24,3 +28,39 @@
     oslc:valueShape shapebase:Issue ;
     oslc:representation oslc:Reference
     .
+
+<#dcterms-identifier> a oslc:Property ;
+    oslc:propertyDefinition dcterms:identifier ;
+    dcterms:description "An identifier for a ManagedItemCollection resources." ;
+    oslc:name "identifier" ;
+    oslc:valueType xsd:string ;
+    oslc:occurs oslc:Exactly-one .
+<#dcterms-title> a oslc:Property ;
+    oslc:propertyDefinition dcterms:title ;
+    dcterms:description "A name of this ManagedItemCollection resources." ;
+    oslc:name "title" ;
+    oslc:valueType rdf:XMLLiteral ;
+    oslc:occurs oslc:Zero-or-one .
+<#dcterms-date> a oslc:Property ;
+    oslc:propertyDefinition dcterms:date ;
+    dcterms:description "A date on which this ManagedItemCollection resources collects ManagedItems resources." ;
+    oslc:name "date" ;
+    oslc:valueType xsd:dateTime ;
+    oslc:occurs oslc:Zero-or-one .
+<#belongsTo> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:belongsTo ;
+    dcterms:description "belongsTo is a relation between ManagedItemCollection resources and a Project resources. A project has several snapshots until completion. Sometimes a supplier or an acquirer operates several projects in parallel. The supplier or the acquirer identifies which snapshot should belong to a project. " ;
+    oslc:name "belongsTo" ;
+    oslc:valueType oslc:Resource ;
+    oslc:range oslc_promcode:Project ;
+    oslc:valueShape shapebase:Project ;
+    oslc:occurs oslc:Exactly-one ;
+    oslc:representation oslc:Reference .
+<#rdf-type> a oslc:Property ;
+    oslc:name "type" ;
+    oslc:range rdfs:Class ;
+    oslc:propertyDefinition rdf:type  ;
+    oslc:occurs oslc:Zero-or-many;
+    dcterms:description "The resource type URIs."^^rdf:XMLLiteral ;
+    oslc:valueType oslc:Resource ;
+    oslc:representation oslc:Reference .

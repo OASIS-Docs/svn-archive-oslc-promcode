@@ -1,8 +1,8 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix oslc: <http://open-services.net/ns/core#> .
-@prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
 @prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 @prefix shapebase: <http://open-services.net/ns/promcode/shapes/1.0/> .
 
@@ -16,30 +16,31 @@
 <#dcterms-title> ,
 <#dcterms-date> ,
 <#belongsTo> ,
-<#collects>
+<#collects>,
+        <#rdf-type>
     .
 
 <#dcterms-identifier> a oslc:Property ;
     oslc:propertyDefinition dcterms:identifier ;
-    dcterms:description "An identifier for a ManagedItemCollection." ;
+    dcterms:description "An identifier for a ManagedItemCollection resource." ;
     oslc:name "identifier" ;
     oslc:valueType xsd:string ;
     oslc:occurs oslc:Exactly-one .
 <#dcterms-title> a oslc:Property ;
     oslc:propertyDefinition dcterms:title ;
-    dcterms:description "A name of this ManagedItemCollection." ;
+    dcterms:description "A name of this ManagedItemCollection resource." ;
     oslc:name "title" ;
-    oslc:valueType xsd:string ;
+    oslc:valueType rdf:XMLLiteral ;
     oslc:occurs oslc:Zero-or-one .
 <#dcterms-date> a oslc:Property ;
     oslc:propertyDefinition dcterms:date ;
-    dcterms:description "A date on which this ManagedItemCollection collects ManagedItems." ;
+    dcterms:description "A date on which this ManagedItemCollection resource collects ManagedItem resources." ;
     oslc:name "date" ;
     oslc:valueType xsd:dateTime ;
     oslc:occurs oslc:Zero-or-one .
 <#belongsTo> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:belongsTo ;
-    dcterms:description "belongsTo is a relation between ManagedItemCollections and a Project. A project has several snapshots until completion. Sometimes a supplier or an acquirer operates several projects in parallel. The supplier or the acquirer identifies which snapshot should belong to a Project. " ;
+    dcterms:description "belongsTo is a relation between ManagedItemCollection resources and a Project resources. A project has several snapshots until completion. Sometimes a supplier or an acquirer operates several projects in parallel. The supplier or the acquirer identifies which snapshot should belong to a project. " ;
     oslc:name "belongsTo" ;
     oslc:valueType oslc:Resource ;
     oslc:range oslc_promcode:Project ;
@@ -48,7 +49,7 @@
     oslc:representation oslc:Reference .
 <#collects> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:collects;
-    dcterms:description "ManagedItems included in this ManagedItemCollection. A ManagedItemCollection collects any type of ManagedItems such as ScopeItems, WorkItems, Artifacts, Risks, or Issues." ;
+    dcterms:description "ManagedItems included in this ManagedItemCollection. A ManagedItemCollection resource collects any type of ManagedItem resources such as ScopeItem resources, WorkItem resources, Artifact resources, Risk resources, or Issue resources." ;
     oslc:name "collects" ;
     oslc:valueType oslc:Resource ;
     oslc:occurs oslc:Zero-or-many ;
@@ -56,3 +57,11 @@
     oslc:valueShape shapebase:ManagedItem ;
     oslc:representation oslc:Either
     .
+<#rdf-type> a oslc:Property ;
+    oslc:name "type" ;
+    oslc:range rdfs:Class ;
+    oslc:propertyDefinition rdf:type  ;
+    oslc:occurs oslc:Zero-or-many;
+    dcterms:description "The resource type URIs."^^rdf:XMLLiteral ;
+    oslc:valueType oslc:Resource ;
+    oslc:representation oslc:Reference .

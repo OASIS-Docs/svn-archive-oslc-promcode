@@ -1,8 +1,8 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix oslc: <http://open-services.net/ns/core#> .
-@prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
 @prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 @prefix shapebase: <http://open-services.net/ns/promcode/shapes/1.0/> .
 
@@ -28,30 +28,31 @@
 <#actualEndDate> ,
 <#dcterms-identifier> ,
 <#dcterms-title> ,
-<#dcterms-description>
+<#dcterms-description>,
+<#rdf-type>
     .
     
 
 <#dcterms-identifier> a oslc:Property ;
     oslc:propertyDefinition dcterms:identifier;
-    dcterms:description "A unique identifier for a Project." ;
+    dcterms:description "A unique identifier for a Project resource." ;
     oslc:name "identifier";
     oslc:occurs oslc:Exactly-one;
     oslc:valueType xsd:string
     .
 <#dcterms-title> a oslc:Property ;
     oslc:propertyDefinition dcterms:title;
-    dcterms:description "A title string for a Project." ;
+    dcterms:description "A title string for a Project resource." ;
     oslc:name "title";
     oslc:occurs oslc:Zero-or-one;
-    oslc:valueType xsd:string
+    oslc:valueType rdf:XMLLiteral 
     .
 <#dcterms-description> a oslc:Property ;
     oslc:propertyDefinition dcterms:description;
-    dcterms:description "description is a property of Projects to help human to understand the abstract of the Project." ;
+    dcterms:description "description is a property of Projects to help human to understand the abstract of the Project resource." ;
     oslc:name "description";
     oslc:occurs oslc:Zero-or-one;
-    oslc:valueType xsd:string
+    oslc:valueType rdf:XMLLiteral ;
     .
 <#plannedStartDate> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:plannedStartDate;
@@ -69,7 +70,7 @@
     .
 <#plannedEndDate> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:plannedEndDate;
-    dcterms:description "plannedEndDate is a property of a Project. It is the planned end date of the project. Its value is a date-time." ;
+    dcterms:description "plannedEndDate is a property of a Project resource. It is the planned end date of the project. Its value is a date-time." ;
     oslc:name "plannedEndDate";
     oslc:occurs oslc:Zero-or-one;
     oslc:valueType xsd:dateTime
@@ -83,21 +84,21 @@
     .
 <#metricOfScopeItemSize> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:metricOfScopeItemSize;
-    dcterms:description "metricOfScopeItemSize is a relation between a Project and a Metric. It defines a metric of size which all the ScopeItems in the project refer to." ;
+    dcterms:description "metricOfScopeItemSize is a relation between a Project resource and a Metric. It defines a metric of size which all the ScopeItem resources in the project refer to." ;
     oslc:name "metricOfScopeItemSize";
     oslc:occurs oslc:Zero-or-one;
     oslc:valueType oslc:Resource
     .
 <#unitOfScopeItemSize> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:unitOfScopeItemSize;
-    dcterms:description "unitOfScopeItemSize is a relation between a Project and a UnitOfMeasure. It is unit of volume. It defines volume of size which all the ScopeItems in the Project refer to. " ;
+    dcterms:description "unitOfScopeItemSize is a relation between a Project resources and a UnitOfMeasure. It is unit of volume. It defines volume of size which all the ScopeItems in the project refer to. " ;
     oslc:name "unitOfScopeItemSize";
     oslc:occurs oslc:Zero-or-one;
     oslc:valueType oslc:Resource
     .
 <#planContainer> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:planContainer ;
-    dcterms:description "planContainer is a relation between a Project and PlanContainer." ;
+    dcterms:description "planContainer is a relation between a Project resource and PlanContainer resource." ;
     oslc:name "planContainer" ;
     oslc:occurs oslc:Zero-or-one ;
     oslc:valueType oslc:Resource ;
@@ -108,7 +109,7 @@
     .
 <#reportContainer> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:reportContainer ;
-    dcterms:description "reportContainer is a relation between a Project and Report." ;
+    dcterms:description "reportContainer is a relation between a Project resource and Report resource." ;
     oslc:name "reportContainer" ;
     oslc:occurs oslc:Zero-or-one ;
     oslc:valueType oslc:Resource ;
@@ -119,7 +120,7 @@
     .
 <#artifactContainer> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:artifactContainer ;
-    dcterms:description "artifactContainer is a relation between a Project and ArtifactContainer." ;
+    dcterms:description "artifactContainer is a relation between a Project resource and ArtifactContainer resource." ;
     oslc:name "artifactContainer" ;
     oslc:occurs oslc:Zero-or-one ;
     oslc:valueType oslc:Resource ;
@@ -130,7 +131,7 @@
     .
 <#scopeItemContainer> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:scopeItemContainer ;
-    dcterms:description "scopeItemContainer is a relation between a Project and ScopeItemContainer." ;
+    dcterms:description "scopeItemContainer is a relation between a Project resource and ScopeItemContainer resorce." ;
     oslc:name "scopeItemContainer" ;
     oslc:occurs oslc:Zero-or-one ;
     oslc:valueType oslc:Resource ;
@@ -141,7 +142,7 @@
     .
 <#workItemContainer> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:workItemContainer ;
-    dcterms:description "workItemContainer is a relation between a Project and WorkItemContainer." ;
+    dcterms:description "workItemContainer is a relation between a Project resource and WorkItemContainer resource." ;
     oslc:name "workItemContainer" ;
     oslc:occurs oslc:Zero-or-one ;
     oslc:valueType oslc:Resource ;
@@ -152,7 +153,7 @@
     .
 <#riskContainer> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:riskContainer ;
-    dcterms:description "riskContainer is a relation between a Project and RiskContainer." ;
+    dcterms:description "riskContainer is a relation between a Project resource and RiskContainer resource." ;
     oslc:name "riskContainer" ;
     oslc:occurs oslc:Zero-or-one ;
     oslc:valueType oslc:Resource ;
@@ -163,7 +164,7 @@
     .
 <#issueContainer> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:issueContainer ;
-    dcterms:description "issueContainer is a relation between a Project and IssueContainer." ;
+    dcterms:description "issueContainer is a relation between a Project resource and IssueContainer resource." ;
     oslc:name "issueContainer" ;
     oslc:occurs oslc:Zero-or-one ;
     oslc:valueType oslc:Resource ;
@@ -174,7 +175,7 @@
     .
 <#riskCollectionContainer> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:riskCollectionContainer ;
-    dcterms:description "riskCollectionContainer is a relation between a Project and RiskCollectionContainer." ;
+    dcterms:description "riskCollectionContainer is a relation between a Project resource and RiskCollectionContainer resource." ;
     oslc:name "riskCollectionContainer" ;
     oslc:occurs oslc:Zero-or-one ;
     oslc:valueType oslc:Resource ;
@@ -185,7 +186,7 @@
     .
 <#issueCollectionContainer> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:issueCollectionContainer ;
-    dcterms:description "issueCollectionContainer is a relation between a Project and IssueCollectionContainer." ;
+    dcterms:description "issueCollectionContainer is a relation between a Project resource and IssueCollectionContainer resource." ;
     oslc:name "issueCollectionContainer" ;
     oslc:occurs oslc:Zero-or-one ;
     oslc:valueType oslc:Resource ;
@@ -195,3 +196,11 @@
     oslc:representation oslc:Reference
     .
 
+<#rdf-type> a oslc:Property ;
+    oslc:name "type" ;
+    oslc:range rdfs:Class ;
+    oslc:propertyDefinition rdf:type  ;
+    oslc:occurs oslc:Zero-or-many;
+    dcterms:description "The resource type URIs."^^rdf:XMLLiteral ;
+    oslc:valueType oslc:Resource ;
+    oslc:representation oslc:Reference .

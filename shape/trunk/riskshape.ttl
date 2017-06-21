@@ -1,22 +1,26 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix oslc: <http://open-services.net/ns/core#> .
-@prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
 @prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 @prefix shapebase: <http://open-services.net/ns/promcode/shapes/1.0/> .
 @base <http://open-services.net/ns/promcode/shapes/1.0/Risk>.
 
 <> a oslc:ResourceShape ;
-    dcterms:title "Shape resource of a Risk which has ext:extendsShape relation to ManagedItem."^^rdf:XMLLiteral ;
+    dcterms:title "Shape resource of a Risk."^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:Risk ;
-    ext:extendsShape shapebase:ManagedItem ;
-    oslc:property  <#identifiedBy>, <#identifiedDate>, <#stateOfRisk>
+    oslc:property  <#identifiedBy>, <#identifiedDate>, <#stateOfRisk>,
+        <#dcterms-identifier> ,
+        <#oslc_promcode-sequenceNumber> ,
+        <#dcterms-title> ,
+        <#dcterms-description>,
+        <#rdf-type>
     .
 
 <#identifiedBy> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:identifiedBy;
-    dcterms:description "identifiedBy is a relation between a Risk and ManagedItems. A Risk may be identified by one or more ManagedItems." ;
+    dcterms:description "identifiedBy is a relation between a Risk resource and ScopeItem resources, WorkItem resources, or Artifact resources. A Risk may be identified by one or more resources." ;
     oslc:name "identifiedBy" ;
     oslc:occurs oslc:Zero-or-many ;
     oslc:valueType oslc:Resource ;
@@ -27,7 +31,7 @@
 
 <#identifiedDate> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:identifiedDate;
-    dcterms:description "identifiedDate is an optional property of a Risk. It is the identified date of the Risk" ;
+    dcterms:description "identifiedDate is an optional property of a Risk resources. It is the identified date of the risk" ;
     oslc:name "identifiedDate";
     oslc:occurs oslc:Zero-or-one;
     oslc:valueType xsd:dateTime
@@ -35,9 +39,45 @@
 
 <#stateOfRisk> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:stateOfRisk;
-    dcterms:description "stateOfRisk is a relation between a Risk and a State. The State resource defines a set of values which represent the state of Risk." ;
+    dcterms:description "stateOfRisk is a relation between a Risk resource and a State resource. The State resource defines a set of values which represent the state of risk." ;
     oslc:name "stateOfRisk";
     oslc:occurs oslc:exactly-one;
     oslc:valueType oslc:AnyResource
     .
-    
+
+<#oslc_promcode-sequenceNumber> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:sequenceNumber ;
+    dcterms:description "A unique number which represents an order of each subclass of this ManagedItem.";
+	oslc:name "sequenceNumber" ;
+	oslc:valueType xsd:decimal ;
+	oslc:occurs oslc:Zero-or-one .
+
+<#dcterms-title> a oslc:Property ;
+    oslc:propertyDefinition dcterms:title ;
+    dcterms:description "A title string for a ManagedItem and ManagedItemCollection.";
+	oslc:name "title" ;
+	oslc:valueType rdf:XMLLiteral ;
+	oslc:occurs oslc:Zero-or-one .
+
+<#dcterms-description> a oslc:Property ;
+	oslc:propertyDefinition dcterms:description ;
+	dcterms:description "description is a property of ManagedItem to help human to understand the abstract of the item.";
+	oslc:name "description" ;
+	oslc:valueType rdf:XMLLiteral ;
+	oslc:occurs oslc:Zero-or-one .
+
+<#dcterms-identifier> a oslc:Property ;
+    oslc:propertyDefinition dcterms:identifier ;
+    dcterms:description "A unique identifier for a ManagedItem, ManagedItemCollection and Project. ";
+	oslc:name "identifier" ;
+	oslc:valueType xsd:string;
+	oslc:occurs oslc:Exactly-one .
+
+<#rdf-type> a oslc:Property ;
+    oslc:name "type" ;
+    oslc:range rdfs:Class ;
+    oslc:propertyDefinition rdf:type  ;
+    oslc:occurs oslc:Zero-or-many;
+    dcterms:description "The resource type URIs."^^rdf:XMLLiteral ;
+    oslc:valueType oslc:Resource ;
+    oslc:representation oslc:Reference .

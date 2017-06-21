@@ -1,22 +1,26 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix oslc: <http://open-services.net/ns/core#> .
-@prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
 @prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 @prefix shapebase: <http://open-services.net/ns/promcode/shapes/1.0/> .
 @base <http://open-services.net/ns/promcode/shapes/1.0/Issue>.
 
 <> a oslc:ResourceShape ;
-    dcterms:title "Shape resource of an Issue which has ext:extendsShape relation to ManagedItem."^^rdf:XMLLiteral ;
+    dcterms:title "Shape resource of an Issue."^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:Issue ;
-    ext:extendsShape shapebase:ManagedItem ;
-    oslc:property  <#raisedBy>, <#raisedDate>, <#stateOfIssue>
+    oslc:property  <#raisedBy>, <#raisedDate>, <#stateOfIssue>,
+        <#dcterms-identifier> ,
+        <#oslc_promcode-sequenceNumber> ,
+        <#dcterms-title> ,
+        <#dcterms-description>,
+        <#rdf-type>
     .
 
 <#raisedBy> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:raisedBy;
-    dcterms:description "raisedBy is a relation between an Issue and ManagedItems. An Issue may be raised by one or more ManagedItems." ;
+    dcterms:description "raisedBy is a relation between an Issue resource  and ScopeItem resources, WorkItem resources or Artifact resources. An Issue may be raised by one or more resources." ;
     oslc:name "raisedBy" ;
     oslc:occurs oslc:Zero-or-many ;
     oslc:valueType oslc:Resource ;
@@ -27,7 +31,7 @@
 
 <#raisedDate> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:raisedDate;
-    dcterms:description "raisedDate is an optional property of an Issue. It is the raised date of the Issue. Its value is a date-time." ;
+    dcterms:description "raisedDate is an optional property of an Issue resources. It is the raised date of the Issue resource. Its value is a date-time." ;
     oslc:name "raisedDate";
     oslc:occurs oslc:Zero-or-one;
     oslc:valueType xsd:dateTime
@@ -35,9 +39,45 @@
 
 <#stateOfIssue> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:stateOfIssue;
-    dcterms:description "stateOfIssue is a relation between an Issue and a State. The State resource defines a set of values which represent the state of Issue." ;
+    dcterms:description "stateOfIssue is a relation between an Issue resource and a State resource. The State resource defines a set of values which represent the state of issue." ;
     oslc:name "stateOfIssue";
     oslc:occurs oslc:Zero-or-one;
     oslc:valueType oslc:AnyResource
     .
-    
+
+<#oslc_promcode-sequenceNumber> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:sequenceNumber ;
+    dcterms:description "A unique number which represents an order of each subclass of this ManagedItem.";
+	oslc:name "sequenceNumber" ;
+	oslc:valueType xsd:decimal ;
+	oslc:occurs oslc:Zero-or-one .
+
+<#dcterms-title> a oslc:Property ;
+    oslc:propertyDefinition dcterms:title ;
+    dcterms:description "A title string for a ManagedItem resource and ManagedItemCollection resource.";
+	oslc:name "title" ;
+	oslc:valueType rdf:XMLLiteral ;
+	oslc:occurs oslc:Zero-or-one .
+
+<#dcterms-description> a oslc:Property ;
+	oslc:propertyDefinition dcterms:description ;
+	dcterms:description "description is a property of ManagedItem resource to help human to understand the abstract of the item.";
+	oslc:name "description" ;
+	oslc:valueType rdf:XMLLiteral ;
+	oslc:occurs oslc:Zero-or-one .
+
+<#dcterms-identifier> a oslc:Property ;
+    oslc:propertyDefinition dcterms:identifier ;
+    dcterms:description "A unique identifier for a ManagedItem resource, a ManagedItemCollection resource and a Project resource. ";
+	oslc:name "identifier" ;
+	oslc:valueType xsd:string;
+	oslc:occurs oslc:Exactly-one .
+
+<#rdf-type> a oslc:Property ;
+    oslc:name "type" ;
+    oslc:range rdfs:Class ;
+    oslc:propertyDefinition rdf:type  ;
+    oslc:occurs oslc:Zero-or-many;
+    dcterms:description "The resource type URIs."^^rdf:XMLLiteral ;
+    oslc:valueType oslc:Resource ;
+    oslc:representation oslc:Reference .
