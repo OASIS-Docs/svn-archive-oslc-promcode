@@ -74,14 +74,14 @@
     oslc:propertyDefinition dcterms:identifier ;
     dcterms:description "A unique identifier for a ManagedItem resource, a ManagedItemCollection resource and a Project resource. ";
 	oslc:name "identifier" ;
-	oslc:valueType rdf:XMLLiteral ;
+	oslc:valueType xsd:string ;
 	oslc:occurs oslc:Exactly-one .
 
 <#rdf-type> a oslc:Property ;
     oslc:name "type" ;
     oslc:range rdfs:Class ;
     oslc:propertyDefinition rdf:type  ;
-    oslc:occurs oslc:Zero-or-many;
+    oslc:occurs oslc:One-or-many;
     dcterms:description "The resource type URIs."^^rdf:XMLLiteral ;
     oslc:valueType oslc:Resource ;
     oslc:representation oslc:Reference .

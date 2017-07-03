@@ -154,7 +154,7 @@ to a `ProjectContainer` resource.
  data-include-format='html'></div> 
 
 ### Project
-A `Project` represents the information of the whole project such as the name of the project, the descriptions of the project, and progress of the whole project.
+A `Project` resource represents the information of the whole project such as the name of the project, the descriptions of the project, and progress of the project.
 
 <div title='Shape of Project' 
  data-include='./projectshape.ttl' 
@@ -165,7 +165,7 @@ A `Project` represents the information of the whole project such as the name of 
 
 ### ManagedItem
 
-`ManagedItem` is a super class which abstracts five kinds of managed entities, that is, `ScopeItem`, `WorkItem`, `Artifact`, `Risk`, and `Issue`.
+`ManagedItem` is a resource shape that represents a super class which abstracts five kinds of managed entities, that is, `ScopeItem`, `WorkItem`, `Artifact`, `Risk`, and `Issue`.
 
 <div title='Shape of ManagedItem' 
  data-include='./manageditemshape.ttl' 
@@ -191,7 +191,7 @@ resource.
 
 ### ScopeItem
 
-A `ScopeItem` defines the work to be included in the `Project`.
+A `ScopeItem` resource defines the work to be included in the `Project`.
 It defines the boundaries of the `Project`.
 
 <div title='Shape of ScopeItem' 
@@ -218,18 +218,18 @@ resource.
 
 ### WorkItem
 
-A `WorkItem` describes an activity to be performed in a software
+A `WorkItem` resource describes an activity to be performed in a software
 development contract. It adds details to the description of the work that
-is described by a `ScopeItem`. These details typically include cost,
+is described by a `ScopeItem` resource. These details typically include cost,
 schedule, and resource requirements. The set of all `WorkItem`s in a
 project forms a work breakdown structure.
 
-A `WorkItem` is a managed unit of activity required to implement a
-`ScopeItem` or to produce an `Artifact`.
+A `WorkItem` resource is a managed unit of activity required to implement work described by a
+`ScopeItem` resource and/or to produce a work product described by an `Artifact` resource.
 
-A `WorkItem` can be decomposed into finer grained `WorkItem`s to be
-used in detailed management. A coarse grained `WorkItem` is used to
-aggregate a set of finer grained `WorkItem`s.
+A `WorkItem` resource can be decomposed into finer grained `WorkItem` resources to be
+used in detailed management. A coarse grained `WorkItem` resource is used to
+aggregate the information described by a set of finer grained `WorkItem` resources.
 
 <div title='Shape of WorkItem' 
  data-include='./workitemshape.ttl' 
@@ -254,8 +254,8 @@ resource.
 
 ### Artifact
 
-An `Artifact` is a work product that is produced in a project such as design documents,
-source code, test report, and so on. An `Artifact` may be physical or digital.
+An `Artifact` resource descrbes a work product that is produced in a project such as design documents,
+source code, test report, and so on. A work product described by an `Artifact` resource may be physical or digital.
 
 <div title='Shape of Artifact' 
  data-include='./artifactshape.ttl' 
@@ -266,7 +266,7 @@ source code, test report, and so on. An `Artifact` may be physical or digital.
 
 ### Measure
 
-A `Measure` is an observation of some measurable quality aspect of an `Artifact`.
+A `Measure` resource describes an observed result of measurable quality of a work product described by an `Artifact` resource.
 
 <div title='Shape of Measure' 
  data-include='./measureshape.ttl' 
@@ -290,10 +290,10 @@ resource.
  data-include-format='html'></div> 
 
 ### Risk
-`Risk` is a potential problem that must be controlled before it occurs in order to meet the objectives of the `Project`.
-Failure to control the situation may result in negative consequences for the `Project`, such as a schedule delay.
+A `Risk` resource represents a potential problem that must be controlled before it occurs in order to meet the objectives of the project described by a `Project` resource.
+Failure to control the risk may result in a situation that can negatively impact the project such as a schedule delay and quality problems.
 
-After a `Risk` actually occurs, it typically becomes an `Issue`.
+If a risk described by a `Risk` resource causes the situation to occer, it typically becomes an issue causing the creation of an  `Issue` resource.
 
 <div title='Shape of Risk' 
  data-include='./riskshape.ttl' 
@@ -318,7 +318,7 @@ resource.
 
 ### Issue
 
-An `Issue` is a situation that must be resolved in order to meet the objectives of a project. Failure to resolve the situation may result in negative consequences for the project, such as a schedule delay.
+An `Issue` resource represents a situation that must be resolved to avoid negative impact to the project.  Failure to resolve an issue may result in negative consequences for the project, such as a schedule delay and not meeting quality goals.
 
 <div title='Shape of Issue' 
  data-include='./issueshape.ttl' 
@@ -343,7 +343,7 @@ resource.
 
 ### ManagedItemCollection
 
-`ManagedItemCollection` is a super class which abstracts four kinds of collections of managed entities, that is, `Plan`, `Report`, `RiskCollection`, and `IssueCollection`. A `ManagedItemCollection` must belong to a `Project`.
+`ManagedItemCollection` is a resource shape that represents a super class which abstracts four kinds of collections of managed entities, that is, `Plan`, `Report`, `RiskCollection`, and `IssueCollection`. A `ManagedItemCollection` must belong to a `Project`.
 
 <div title='Shape of ManagedItemCollection' 
  data-include='./manageditemcollectionshape.ttl' 
@@ -353,9 +353,9 @@ resource.
  data-include-format='html'></div> 
 
 ### RiskCollection
-A `RiskCollection` is a collection, or a snapshot, of `Risk`s.
+A `RiskCollection` is a collection, or a snapshot, of `Risk` resources.
 
-Only `Risk`s can be collected in a `RiskCollection`. Examples are a collection of all `Risk`s of the `Project` on a specific date, a collection of `Risk`s of some category, such as status, priority, related `ScopeItem`, and so on.
+Only `Risk` resources can be collected in a `RiskCollection` resource. Examples are a collection of all `Risk`s of the `Project` on a specific date, a collection of `Risk` resources of some category, such as status, priority, related to specific `ScopeItem` resource, and so on.
 
 <div title='Shape of RiskCollection' 
  data-include='./riskcollectionshape.ttl' 
@@ -367,7 +367,7 @@ Only `Risk`s can be collected in a `RiskCollection`. Examples are a collection o
 ### IssueCollectionContainer
 
 An `IssueCollectionContainer` resource is a container for an
-`IssueCollection` resource. An `IssueCollection` resource can be
+`IssueCollection` resources. An `IssueCollection` resource can be
 created by sending an `HTTP POST` request to an
 `IssueCollectionContainer` resource.
 
@@ -379,9 +379,9 @@ created by sending an `HTTP POST` request to an
  data-include-format='html'></div> 
 
 ### IssueCollection
-An `IssueCollection` is a collection, or a snapshot, of issues.
+An `IssueCollection` resource is a collection, or a snapshot, of `Issue` resources.
 
-Only `Issue`s can be collected in an `IssueCollection`. Examples are a collection of all `Issue`s of the `Project` on a specific date, a collection of `Issue`s of some category, such as status, priority, related `ScopeItem`, and so on.
+Only `Issue` resources can be collected in an `IssueCollection` resource. Examples are a collection of all `Issue` resources of the project described by a `Project` resource on a specific date, a collection of `Issue` resources of some category, such as status, priority, related to specific `ScopeItem` resource, and so on.
 
 <div title='Shape of IssueCollection' 
  data-include='./issuecollectionshape.ttl' 
@@ -405,7 +405,7 @@ A `PlanContainer` resource is a container for `Plan` resources. A
 
 ### Plan
 
-A `Plan` is a `ManagedItemCollection` which collects `ScopeItems`, `WorkItems`, and `Artifacts` together with the `Measures`.
+A `Plan` resource is a `ManagedItemCollection` resource which collects `ScopeItems` resources, `WorkItems` resources, and `Artifacts` resources together with `Measures` resources.
 
 <div title='Shape of Plan' 
  data-include='./planshape.ttl' 
@@ -429,9 +429,9 @@ a `ReportContainer` resource.
 
 ### Report
 
-A `Report` is a collection, or a snapshot, of managed entities which is submitted by a supplier for project monitoring.
+A `Report` resource is a collection, or a snapshot, of `ManagedItem` resources  which is submitted by a supplier for project monitoring.
 
-A `Report` is a `ManagedItemCollection` which collects `ScopeItems`, `WorkItems`, and `Artifacts` together with associated `Measurements` and `Measures`. It represents the situation of the `Project` on a specific date.
+A `Report` resource is a `ManagedItemCollection` which collects `ScopeItems` resources, `WorkItems` resources, and `Artifacts` resources together with associated `Measurements` resources and `Measures` resources. It represents the situation of the project described by the `Project` resource on a specific date.
 
 <div title='Shape of Report' 
  data-include='./reportshape.ttl' 
@@ -443,8 +443,7 @@ A `Report` is a `ManagedItemCollection` which collects `ScopeItems`, `WorkItems`
 ### MeasurementContainer
 
 A `MeasurementContainer` resource is a container for `Measurement`
-resources. A `Measurement` resource can be created by sending an `HTTP
-POST` request to a `MeasurementContainer` resource.
+resources. A `Measurement` resource can be created by sending an `HTTP POST` request to a `MeasurementContainer` resource.
 
 <div title='Shape of MeasurementContainer' 
  data-include='./measurementcontainershape.ttl' 
@@ -454,7 +453,7 @@ POST` request to a `MeasurementContainer` resource.
  data-include-format='html'></div> 
 
 ### Measurement
-A `Measurement` links between an `Artifact` and its actual measures. It also represents the date on which the measures are taken.
+A `Measurement` resource links an `Artifact` resource to `Measure` resources that represent actual measures.  It also has the date on which the measures are taken.
 
 <div title='Shape of Measurement' 
  data-include='./measurementshape.ttl' 
@@ -473,5 +472,5 @@ A `Measurement` links between an `Artifact` and its actual measures. It also rep
  data-include-format='html'></div>
  
 <p class="note" title="Non-normative note on sequenceNumber">
-The property sequenceNumber is motivated by the need to visually display a list of some ManagedItems (such as a list of ScopeItems, a list of some WorkItems a list of Issues, and so forth) by a management tool such as spreadsheet during the course of project management. When such a list is displayed, it is natural to require that a list follows some order for consistency and for a better user experience. The property is introduced for that. It is required that sequenceNumber is unique in all the resources of the same resource type of ManagedItem, i.e., ScopItem, WorkItem, Artifact, Issues and Risk. Actual values and how they are assigned are not specified by the standard.
+The property sequenceNumber is motivated by the need to visually display a list of some ManagedItem resources (such as a list of ScopeItem resources, a list of some WorkItem resources,  a list of Issue resources, and so forth) by a management tool such as spreadsheet during the course of project management. When such a list is displayed, it is natural to require that a list follows some order for consistency and for a better user experience. The property is introduced for that. It is required that sequenceNumber is unique in all the resources of the same resource type of ManagedItem, i.e., ScopItem, WorkItem, Artifact, Issues and Risk. Actual values and how they are assigned are not specified by the standard.
 </p>

@@ -119,7 +119,7 @@
     oslc:name "type" ;
     oslc:range rdfs:Class ;
     oslc:propertyDefinition rdf:type  ;
-    oslc:occurs oslc:Zero-or-many;
+    oslc:occurs oslc:One-or-many;
     dcterms:description "The resource type URIs."^^rdf:XMLLiteral ;
     oslc:valueType oslc:Resource ;
     oslc:representation oslc:Reference .

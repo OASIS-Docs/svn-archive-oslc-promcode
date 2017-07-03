@@ -19,7 +19,7 @@ described as such in the subsequent part of this section.
 
 A scope item represents a scope of work from the
 acquirer's view of a software development contract. It represents a
-unit of value to be accomplished by the software suppliers in the
+unit of value to be accomplished by the software supplier in the
 contract will develop. For example, it may represent a function
 required, a use case in which the software will be used, a requirement
 which the acquirer expects, or a screen which will provide some
@@ -47,7 +47,7 @@ aggregate a set of finer grained ScopeItem entities.
     - ManagedItem
 - Attributes
     - plannedSize: Decimal [0 .. 1]
-        - An estimated size agreed by both an acquirer and a supplier. The metric and unit of size should be preliminarily agreed on between an acquirer and a supplier. They can be specified as metricOfScopeItemSize and unitOfScopeItemSize of a Project entity if necessary.
+        - An estimated size agreed by both an acquirer and a supplier. The metric and the unit of size should be preliminarily agreed on between an acquirer and a supplier. They can be specified as metricOfScopeItemSize and unitOfScopeItemSize of a Project entity if necessary.
     - actualSize: Decimal [0 .. 1]
         - An actual size agreed by both an acquirer and a supplier.
 - Links
@@ -86,13 +86,13 @@ A WorkItem entity can be decomposed into finer grained WorkItem entities to be u
     - isPartOf: WorkItem [0 .. 1]
         - An ancestor of this WorkItem entity.
     - requiredBy: ScopeItem [0 .. 1]
-        - A ScopeItem entity such that this WorkItem entity is required to implement it.
+        - A ScopeItem entity whicht this WorkItem entity is required to implement.
     - requiredBy: Artifact [*]
-        - Artifact entities such that this WorkItem entity is required to produce them. For example, producing specification documents requires interviewing users, writing the initial version, reviewing, reflecting the review comments, approving, and so on.
+        - Artifact entities which this WorkItem entity is required to produce. For example, producing specification documents requires interviewing users, writing the initial version, reviewing, reflecting the review comments, approving, and so on.
 
 ### Artifact
 
-An artifact is a work product that is produced in a project such as design documents, source code, test report, and so on. An artifact may be physical or digital. An artifact is produced for a WorkItem or a ScopeItem.
+An artifact is a work product that is produced in a project such as design documents, source code, test report, and so on. An artifact may be physical or digital. An artifact is produced for a WorkItem entity or a ScopeItem entity.
 
 An Artifact entity can be measured using Measure entities, and their measured values may vary at each point of time on a project. The quality of an Artifact entity is managed by comparing targeted and actual Measure entities.
 
@@ -108,13 +108,13 @@ An Artifact entity can be decomposed into finer grained Artifact entities to be 
     - producedFor: ScopeItem [*]
         - ScopeItem entities which require to produce this Artifact entity.
     - targets: Measure [*]
-        - Measure entities planned for this Artifact entity. Before project execution, the acquirer and the supplier determine which type of measure should be used. Once selected, the measures are traced until project completion. One Artifact entity can target zero or more Measure entities.
+        - Measure entities planned for this Artifact entity. Before project execution, the acquirer and the supplier determine what measure should be used. Once determined, the measures are used as targets of the Artifact entity until project completion. An Artifact entity can have zero or more Measure entities as targets.
 
 ### Risk
 
 A risk is a potential problem that must be controlled before it occurs in order to meet the objectives of a project. 
-Failure to control the situation may result in negative consequences for the project, such as a schedule delay. 
-After a risk actually occurs, it typically becomes an issue.
+Failure to control the risk may result in a situation that can negatively impact the project, such as a schedule delay and quality problems. 
+If a risk actually causes the situation to occur, it typically becomes an issue.
 
 - Super Class
     - ManagedItem
@@ -129,7 +129,7 @@ After a risk actually occurs, it typically becomes an issue.
 
 ### Issue
 
-An issue is a situation that must be resolved in order to meet the objectives of the project. Failure to resolve the situation may result in negative consequences for the project, such as a schedule delay.
+An issue is a situation that must be resolved ito avoid negative impact to the project. Failure to resolve the issue may result in negative consequences for the project, such as a schedule delay and not meeting quality goals.
 
 - Super Class
     - ManagedItem
@@ -178,7 +178,7 @@ A Report entity is a ManagedItemCollection entity which is a collection of Scope
     - ManagedItemCollection
 - Links
     - correspondsTo: Plan [0 .. 1]
-        - A Plan entity of this Report entity. A Report entity is created to the corresponding Plan entity. If the Plan entity is changed, the Report entity is created to the new Plan entity.
+        - A Plan entity of this Report entity. A Report entity is created to the corresponding Plan entity. If the Plan entity is changed, the Report entity is created to link to the new Plan entity.
 
 ### RiskCollection
 
@@ -186,7 +186,7 @@ A risk collection is a collection, or a snapshot, of risks.
 
 Only Risk entities can be collected in a RiskCollection entity. It may collect all
 Risk entities of the project on a specific date, all Risk entities of some category
-such as in certain state or with priority above some value, and all
+such as those in certain state or those with priority above some value, and all
 Risk entities related to specific ScopeItem entity.
 
 - Super Class
@@ -198,7 +198,7 @@ An issue collection is a collection, or a snapshot, of issues.
 
 Only Issue entities can be collected in an IssueCollection entity. It may collect all
 Issue entities of the project on a specific date, all Issue entities of some category
-such as in certain state or with priority above some value, and all
+such as those in certain state or those with priority above some value, and all
 Issue entities related to specific ScopeItem entity.
 
 - Super Class
@@ -206,7 +206,7 @@ Issue entities related to specific ScopeItem entity.
 
 ### ManagedItemCollection
 
-A managed item collection is one of a play, a report, a rist collection, or an issue collection.
+A managed item collection is a collection of managed items. Four kinds of such a collection are used: a plan, a report, a rist collection, and an issue collection.
 
 ManagedItemCollection is a super class which abstracts four kinds of collections of managed items, that is, Plan, Report, RiskCollection, and IssueCollection. A ManagedItemCollection entity must collect managed items belonging to only one project. 
 
@@ -221,11 +221,11 @@ ManagedItemCollection is a super class which abstracts four kinds of collections
     - collects: ManagedItem [*]
         - ManagedItem entities included in this ManagedItemCollection entity. A ManagedItemCollection entity collects any type of ManagedItem entities such as ScopeItem, WorkItem, Artifact, Risk, and Issue entities.
     - belongsTo: Project [1]
-        - A Project entity which this ManagedItemCollection entity belongs to. A Project entity has several snapshots until completion. Sometimes a supplier or an acquirer operates several Project entities in parallel. The supplier or the acquirer needs to identify which snapshot belongs to which Project entity.
+        - A Project entity which this ManagedItemCollection entity belongs to. A Project entity has multiple snapshots until completion. Sometimes a supplier or an acquirer may operate several Project entities in parallel. The supplier or the acquirer needs to identify which Project entity each snapshot belongs to.
 
 ### Measure
 
-A measure is an observation of some measurable quality aspect of an artifact.
+A measure is an observation of measurable quality of an artifact.
 
 A Measure entity has a metric such as "number of lines of codes (LOC)", "number of found bugs", and so on.
 
@@ -244,7 +244,7 @@ It also has a unit which defines the unit of the numbered value, for example, "1
 
 ### Measurement
 
-A Measurement entity links between an Artifact entity and actual Measure entities of it. It also represents the date on which the Measure entities are taken.
+A Measurement entity links between an Artifact entity and its actual Measure entities. It also represents the date on which the Measure entities are taken.
 
 - Attributes
     - date: DateTime [1]
@@ -257,7 +257,7 @@ A Measurement entity links between an Artifact entity and actual Measure entitie
 
 ### Project
 
-A software development project is a collaborative activity to be executed in a fixed time period and to produce software systems and/or products.
+A software development project is a collaborative activity to be executed in a fixed time period to produce software systems and/or products.
 
 A Project entity represents the information of the whole project such as the name of the project, the descriptions of the project, and progress of the whole project. 
 A Project entity also specifies the Metric entity and the unit of size of ScopeItem entities because they should be unique in a project.
@@ -291,7 +291,7 @@ A String entity represents a character string.
 
 A DateTime entity represents a date and time.
 
-## Decimal
+### Decimal
 
 A Decimal entity represents a decimal number.
 
