@@ -4,8 +4,8 @@ Figure 3 illustrates an abstract model of the PROMCODE architecture derived from
 
 The PROMCODE architecture assumes OSLC Core 3.0 [[OSLCCore3]] as the underlying platform. Therefore, the PROMCODE resource is defined based on the OSLC Core 3.0. In particular, the PROMCODE architecture follows the version compatibility described in the OASIS OSLC Core Version 3.0.
 
-The PROMCODE client and server are adapters to coordinate the transformation of the organization-specific data instances from and to the instance of the project-specific PROMCODE Resource Definition. The interaction between the clients and servers is based on the Resource-Oriented manner [[ROA]], or REST, with HTTP [[HTTP11]]. 
-For example, supplier B1 and B2 transform their PM (Project Management) data, B1-specific PM Data and B2-Specific PM Data, to the project-specific resource instance through their PROMCODE Servers. Then, acquirer A can translate the project-specific resource instance to the A-specific PM data through the PROMCODE Client, and collect the project management data of suppliers B1 and B2 which might be of different data models. Therefore, PROMCODE Specification can avoid the combinatorial complexity of transforming data across the different data models. With PROMCODE specification, acquirer can collect the project status in real-time with a high degree of traceability [[PROMCODE13]].
+The PROMCODE client and server are adapters, which coordinate the transformation of the organization-specific data instances from and to the instance of the project-specific PROMCODE Resource Definition. The interaction between the clients and servers is based on the Resource-Oriented manner [[ROA]], or REST, with HTTP [[HTTP11]]. 
+For example, supplier B1 and B2 transform their PM data, B1-specific PM Data and B2-Specific PM Data, to the project-specific resource instance through their PROMCODE Servers. Then, acquirer A can translate the project-specific resource instance to the A-specific PM data through the PROMCODE Client, and collect the project management data of suppliers B1 and B2 which might be of different data models. Therefore, PROMCODE Specification can avoid the combinatorial complexity of transforming data across the different data models. With PROMCODE specification, acquirer can collect the project status in a timely manner [[PROMCODE13]].
 
 <figure id="fig-PROMCODE-architecture">
 <img src="img/PROMCODEArchitecture.png" width="60%"/>
@@ -63,7 +63,7 @@ Terminology is based on OSLC Core 3.0 [[OSLCCore3]], W3C Linked Data Platform [[
 <dd>Project Management is the application of knowledge, skills, tools, techniques, to project activities to meet project requirements [[PMBOK5]].</dd>
 
 <dt>PROMCODE Resource</dt>
-<dd>PROMCODE Resource is an LDP Resource [[LDP]] to represent project management data.</dd>
+<dd>PROMCODE Resource is an OSLC Resource [[OSLCCore3]] to represent project management data.</dd>
 
 <dt>PROMCODE Service</dt>
 <dd>PROMCODE service is a service to exchange project management data defined by the PROMCODE resource.</dd>

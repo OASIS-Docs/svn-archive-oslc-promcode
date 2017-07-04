@@ -1,4 +1,4 @@
-﻿#Conformance{#oasis_conformance}
+#Conformance{#oasis_conformance}
 
 ## Conformance Targets
 The PROMCODE specification defines conformance for PROMCODE server implementations and PROMCOE Client Implementations
@@ -17,7 +17,7 @@ Three subsets of resources are used often in many project management activities:
 
 A PROMOCODE server is a *standard resource server*, or *standard server* for short, if it is a *basic server* that implements at least ScopeItem, WorkItem and Artifact. A PROMOCODE server is a *plan and report server*, or *report server* for short, if it is a *basic server* that implements at least Plan and Report. A PROMCODE server is an *issue and risk server*, or *issue server* for short, if it is a *basic server* that implements at least Issue and Risk.
 
-## PROMCODE Client
+## PROMCODE client
 A PROMCODE client conforms this specification if it satisfies the following:
 
 *   •	It conforms to OSLC Client. [OSLCCore3]
