@@ -1,5 +1,5 @@
-﻿<section id='abstract'>
-Defines the overall approach to PROMCODE (PROject Management of COntracted DElivery) based on the Open Services for Lifecycle Collaboration (OSLC) Core 3.0 [[OSLCCore3]] Specification. 
+<section id='abstract'>
+Defines the overall approach to PROMCODE (PROject Management of COntracted DElivery) based on the Open Services for Lifecycle Collaboration (OSLC) Core 3.0 [[!OSLCCore3]] Specification. 
 PROMCODE specification constitutes the approach outlined in this document and interface definitions referenced in other documents.
 </section>
 
@@ -23,7 +23,7 @@ PROMCODE leverages OSLC Core specification [[OSLCCore3]] and defines a common in
 
 The PROMCODE specification is intended to provide a common interface to exchange the management data across the organizational boundaries. 
 Figure 1 illustrates a generic model of collaborative software development. 
-A set of organizations, including A, B1, …, Bn, C11, …, C1m, …Cnm, are working together to deliver a software system. Each organization employs own management process, tools and data model. Therefore, we assume the schema of management data and its management tool of each organization is different.
+A set of organizations, including *A, B<sub>1</sub>, …, B<sub>n</sub>, C<sub>1,1</sub>, …, C<sub>1,m</sub>, …,C<sub>n,m</sub>,* are working together to deliver a software system. Each organization employs own management process, tools and data model. Therefore, we assume the schema of management data and its management tool of each organization is different.
 As a generic collaboration model, two roles are assumed between any two organizations working together, that is, acquirer and supplier. 
 The goal of PROMCODE specification is to provide an open standard interface to exchange the management data between an acquirer and a supplier. In many real situations, each organization uses its own management data schema and management tools.
 
@@ -33,9 +33,9 @@ The goal of PROMCODE specification is to provide an open standard interface to e
 </figure>
 
 To meet the goal, the PROMCODE specification defines a solution framework of two layers as illustrated in Figure 2. It is a big picture of how to use the PROMCODE Domain Model and PROMCODE Resource Definition in the exchange of project management data. 
-The left-hand column represents the project management space and right-hand column does the corresponding OSLC Resource Definition in RDF. The upper layer is the PROMCODE specification and the lower layer is the concrete data for a specific project.
-The PROMCODE Domain Model is an abstract definition of the structure of the project management data to be exchanged. The Domain Model is derived from common knowledge of project management [PMBOK5] and practice of contracted delivery of software and systems [PROMCODE13, PROMCODE14].
-The PROMCODE Resource Definition is a representation of the PROMCODE Domain Model in terms of OSLC Resource Definition in RDF [RDF].
+The left-hand column represents the project management space and right-hand column does the corresponding OSLC Resource Definition in RDF [[!rdf11-concepts]]. The upper layer is the PROMCODE specification and the lower layer is the concrete data for a specific project.
+The PROMCODE Domain Model is an abstract definition of the structure of the project management data to be exchanged. The Domain Model is derived from common knowledge of project management [[PMBOK5]] and practice of contracted delivery of software and systems [[PROMCODE13]],[[PROMCODE14]].
+The PROMCODE Resource Definition is a representation of the PROMCODE Domain Model in terms of OSLC Resource Definition in RDF.
 For a specific project, the PROMCODE Domain Model is specialized to the Project-Specific Data Model, which extends the PROMCODE Domain Model, if necessary. 	
 Similarly, the PROMCODE Resource Definition is specialized to the Project-Specific Resource Definition for a specific project.
 By this framework, different data in the different project management tools can be exchanged through the Project-Specific Resource Definition.

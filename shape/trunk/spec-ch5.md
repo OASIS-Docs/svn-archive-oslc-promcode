@@ -1,14 +1,14 @@
 # PROMCODE Resource Definitions
 
 Property value types that are not defined in the following sections,
-are defined in [[OSLCCore3]].
-Descriptions of resources in this chapter assume LDP.
+are defined in [[!OSLCCore3]].
+Descriptions of resources in this chapter assume the use of LDP containers [[!LDP]]. 
 For implementation based on OSLC 2.0, resources needed are the subset of all the resources except containers.
 
 ## HTTP Requests on PROMCODE Resources
 
-PROMCODE resources are categorized into three kinds: containers when LDP is used,
-inline resources and top-level resources.
+Class as defined in [[!rdf-schema]] is used as a grouping of resources in PROMCODE.  Every PROMCODE resource is a member of some class and has a type property whose value is the class it belongs to.  PROMCODE resources are categorized into three kinds: containers when they are used,
+inline resources, and top-level resources.
 
 Containers are LDP container resources. Containers MUST accept GET
 requests which returns the resource with their contents URI as
@@ -127,7 +127,7 @@ If the flag is set to false, it returns the representation of the property of th
 
 ### Conventions
 
-In this section, Resource Shape is represented in RDF+Turtle format. The following common URI prefixes are used throughout this section.
+In this section, Resource Shape is represented in RDF+Turtle format[[!turtle-20140225]].  The following common URI prefixes are used throughout this section.
 
 ~~~~~{.example}
     @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .

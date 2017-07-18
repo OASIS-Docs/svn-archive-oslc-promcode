@@ -1,20 +1,19 @@
 # PROMCODE Service Specification
 
 PROMCODE services are a set of services to exchange project management data
-defined by the PROMCODE resource definitions described in section
-6.
+defined by the PROMCODE resource definitions given in Chapter 6.
 
-This specification is based on OSLC Core 3.0 [[OSLCCore3]].
+This specification is based on OSLC Core 3.0 [[!OSLCCore3]].
 PROMCODE servers and clients MUST be compliant with both the
-[[OSLCCore3]] specification and this PROMCODE specification, 
+[[!OSLCCore3]] specification and this PROMCODE specification, 
 and SHOULD follow all the guidelines and recommendations in both of these specifications. 
 
-The following sections describe further restrictions and guidance  on requirements of [[OSLCCore3]]. 
+The following sections describe further restrictions and guidance  on requirements of [[!OSLCCore3]]. 
 
 ## Namespaces
 
 In addition to the namespace URIs and namespace prefixes oslc, rdf,
-dcterms and foaf defined in the [[OSLCCore3]], PROMCODE defines the
+dcterms and foaf defined in the [[!OSLCCore3]], PROMCODE defines the
 namespace URI of http://open-services.net/ns/promcode\# with a preferred
 namespace prefix oslc\_promcode. 
 Prefix promcode is used in this specification.
@@ -22,8 +21,8 @@ Prefix promcode is used in this specification.
 ## Service Discovery
 
 There are two approaches described in the OSLC Core Version 3.0 Discovery specification [[OSLC-Discovery-3.0]]. 
-A PROMCODE server SHOULD support dynamic incremental discovery which is utilizing [[LDP]], 
-and MAY support static up-front discovery which is compatible with [[OSLCCore2]].
+A PROMCODE server SHOULD support dynamic incremental discovery which utilizes LDP containers [[!LDP]], 
+and MAY support static up-front discovery which is compatible with [[!OSLCCore2]].
 
 ### Root Resource
 
@@ -65,7 +64,7 @@ For discovery of measurement container, an artifact resource needs to exist and 
 Once the existence of each container is assured, the client can send an http OPTIONS message to the container to get a list of all the services supported for the resource created by the container. 
 In this way, a PROMCODE client communicates with a PROMCODE server to get the information on all the resource types the server supports and all the services supported for each of such resource types.
 
-Discovery for static up-front discovery is done as described in OSLC Core 2.0 [[OSLCCore2]].
+Discovery for static up-front discovery is done as described in OSLC Core 2.0 [[!OSLCCore2]].
 
 ## Resource Operations
 
@@ -85,13 +84,13 @@ In a PROMCODE server which supports dynamic incremental discovery,
 
 ### Update Resources
 
-A PROMCODE server MAY support HTTP PUT or HTTP PATCH method to update resources. The detailed behavior is described in [[LDP]].
+A PROMCODE server MAY support HTTP PUT or HTTP PATCH method to update resources. The detailed behavior is described in [[!LDP]].
 
 Because a measure is an inline resource, updating the resource in an artifact resource is done by using HTTP PUT or PATCH method of the artifact resource. Updating a measure resource in a measurement resource is done by using HTTP PUT or PATCH method of the measurement resource. 
 
 ### Delete Resources
 
-A PROMCODE server MAY support HTTP DELETE method to delete resources. The detailed behavior is described in [[LDP]].
+A PROMCODE server MAY support HTTP DELETE method to delete resources. The detailed behavior is described in [[!LDP]].
 
 Because a measure is an inline resource, deleting an artifact resource or a measurement resource results in deleting the measure resources implicitly. 
 

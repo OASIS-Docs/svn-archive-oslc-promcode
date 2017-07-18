@@ -1,26 +1,26 @@
 #Conformance{#oasis_conformance}
 
 ## Conformance Targets
-The PROMCODE specification defines conformance for PROMCODE server implementations and PROMCOE Client Implementations
+The PROMCODE specification defines conformance for PROMCODE server implementations and PROMCOE client Implementations
 
-## PROMCODE server
+## PROMCODE Server
 Chapters 5 and 6 define resources that represent comprehensive range of activities in project management. In practice, it is common that some subset of resources is used in project management. To address the situation, conformance level is introduced. 
 
 A PROMCODE server is a *basic server* if it satisfies the following.:
 
-*   If the server is an LDP server, it further requires that it implements ProjectContainer and its MUST level resource operations as described in Chapters 5 and 6. 
-*   If a server is not an LDP server, conformance to OSLC Core is the only requirement since such a server has sufficient capabilities needed including resource and service discovery.
+*   If the server supports LDP containers, it further requires that it implements ProjectContainer and its MUST level resource operations as described in Chapters 5 and 6. 
+*   If the server does not support LDP containers, conformance to OSLC Core is the only requirement since such a server has sufficient capabilities needed including resource and service discovery.
 
-A PROMOCODE server is a *full server* if it is a *basic server* and implements all the resources and their must level operations defined in Chapters 5 and 6 except all the container resources if the server is not an LDP server. If the server is an LDP server, it must also implement all the container resources and their operations in Chapters 5 and 6.
+A PROMOCODE server is a *full server* if it is a *basic server* and implements all the resources and their must level operations defined in Chapters 5 and 6 except all the container resources if the server does not support LDP containers. If the server supports LDP containers, it must also implement all the container resources and their operations in Chapters 5 and 6.
 
 Three subsets of resources are used often in many project management activities: the set of scope item resources, work item resources and artifact resources, the set of plan resources and report resources, and the set of issue and risk resources. Therefore, the following servers are also defined.
 
 A PROMOCODE server is a *standard resource server*, or *standard server* for short, if it is a *basic server* that implements at least ScopeItem, WorkItem and Artifact. A PROMOCODE server is a *plan and report server*, or *report server* for short, if it is a *basic server* that implements at least Plan and Report. A PROMCODE server is an *issue and risk server*, or *issue server* for short, if it is a *basic server* that implements at least Issue and Risk.
 
-## PROMCODE client
+## PROMCODE Client
 A PROMCODE client conforms this specification if it satisfies the following:
 
-*   •	It conforms to OSLC Client. [OSLCCore3]
+*   •	It conforms to OSLC Client. [[!OSLCCore3]]
 
 It implements all of 'MUST' level client side resource operations as defined in Chapter 6 for the resources used by the client. These operations are used for obtaining resources from a PROMCODE server.
 
