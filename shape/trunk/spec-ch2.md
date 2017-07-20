@@ -68,10 +68,10 @@ Terminology is based on OSLC Core 3.0 [[!OSLCCore3]], W3C Linked Data Platform [
 <dd>PROMCODE service is a service to exchange project management data defined by the PROMCODE resource.</dd>
 
 <dt>PROMCODE Server</dt>
-<dd>PROMCODE Server is an OSLC Server [[!OSLCCore3]], which complies with the LDP Server that also supports the capabilities defined by the PROMCODE specification. See Server [[!HTTP11]] and LDP Server [[!LDP]].</dd>
+<dd>PROMCODE Server is an OSLC Server [[!OSLCCore3]] that also supports the capabilities defined by the PROMCODE specification. See Server [[!OSLCCore3]].</dd>
 
 <dt>PROMCODE Client</dt>
-<dd>PROMCODE Client is an OSLC Client [[!OSLCCore3]], which complies with the LDP Client that uses the capabilities defined by the PROMCODE specification. See Client [[!HTTP11]] and LDP Client [[!LDP]].</dd>
+<dd>PROMCODE Client is an OSLC Client [[!OSLCCore3]]that also supports the capabilities defined by the PROMCODE specification. See Client [[!OSLCCore3]].</dd>
 
 </dl>
 

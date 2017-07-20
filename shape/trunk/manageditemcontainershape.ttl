@@ -10,14 +10,14 @@
 @base <http://open-services.net/ns/promcode/shapes/1.0/ManagedItemContainer>.
 
 <> a oslc:ResourceShape ;
-    dcterms:title "Shape resource of a ManagedItemContainer."^^rdf:XMLLiteral ;
+    dcterms:title "Shape resource of a ManagedItemContainer resource."^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:ManagedItemContainer ;
     oslc:property <#contains>,
         <#rdf-type>
     .
 <#contains> a oslc:Property ;
     oslc:propertyDefinition ldp:contains ;
-    dcterms:description "contains is a relation between a ManagedItemContainer and one of subclass resources of ManagedItem, such as ScopeItem, WorkItem, Artifact, Risk, or Issues.";
+    dcterms:description "contains is a relation between a ManagedItemContainer and resources of type ScopeItem, WorkItem, Artifact, Risk, and Issues.";
     oslc:name "contains" ;
     oslc:occurs oslc:Zero-or-many ;
     oslc:valueType oslc:Resource ;

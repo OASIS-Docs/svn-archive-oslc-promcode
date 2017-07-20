@@ -9,7 +9,7 @@
 @base <http://open-services.net/ns/promcode/shapes/1.0/WorkItem>.
 
 <> a oslc:ResourceShape ;
-    dcterms:title "Shape resource of a WorkItem" ;
+    dcterms:title "Shape resource of a WorkItem resource" ;
     oslc:name "WorkItem" ;
     oslc:describes oslc_promcode:WorkItem ;
     oslc:property
@@ -36,21 +36,21 @@
     .
 <#actualStartDate> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:actualStartDate;
-    dcterms:description "actualStartDate is a property of a WorkItem resource. It is the actual start date of the work item. Its value is a date-time.";
+    dcterms:description "actualStartDate is a property of a WorkItem resource. It is the actual start date of the work item. Its value is a dateTime.";
     oslc:name "actualStartDate" ;
     oslc:valueType xsd:dateTime ;
     oslc:occurs oslc:Zero-or-one
     .
 <#plannedEndDate> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:plannedEndDate;
-    dcterms:description "plannedEndDate plannedStartDate is a property of WorkItem resource. It is the planned end date of the work item. Its value is a date-time." ;
+    dcterms:description "plannedEndDate plannedStartDate is a property of WorkItem resource. It is the planned end date of the work item. Its value is a dateTime." ;
     oslc:name "plannedEndDate" ;
     oslc:valueType xsd:dateTime ;
     oslc:occurs oslc:Zero-or-one
     .
 <#actualEndDate> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:actualEndDate;
-    dcterms:description "actualStartDate is a property of a WorkItem resource. It is the actual end date of the work item. Its value is a date-time." ;
+    dcterms:description "actualStartDate is a property of a WorkItem resource. It is the actual end date of the work item. Its value is a dateTime." ;
     oslc:name "actualEndDate" ;
     oslc:valueType xsd:dateTime ;
     oslc:occurs oslc:Zero-or-one
@@ -89,28 +89,28 @@
     .
 <#oslc_promcode-sequenceNumber> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:sequenceNumber ;
-    dcterms:description "A unique number which represents an order of each subclass of this ManagedItem.";
+    dcterms:description "A unique number which represents an order of the WorkItem resource in all the WorkItem resource.";
 	oslc:name "sequenceNumber" ;
 	oslc:valueType xsd:decimal ;
 	oslc:occurs oslc:Zero-or-one .
 
 <#dcterms-title> a oslc:Property ;
     oslc:propertyDefinition dcterms:title ;
-    dcterms:description "A title string for a ManagedItem resource and ManagedItemCollection resource.";
+    dcterms:description "A title string for the WorkItem resource.";
 	oslc:name "title" ;
 	oslc:valueType rdf:XMLLiteral ;
 	oslc:occurs oslc:Zero-or-one .
 
 <#dcterms-description> a oslc:Property ;
 	oslc:propertyDefinition dcterms:description ;
-	dcterms:description "description is a property of a ManagedItem resource to help human to understand the abstract of the item.";
+	dcterms:description "description is a property to help human understand the resource.";
 	oslc:name "description" ;
 	oslc:valueType rdf:XMLLiteral ;
 	oslc:occurs oslc:Zero-or-one .
 
 <#dcterms-identifier> a oslc:Property ;
     oslc:propertyDefinition dcterms:identifier ;
-    dcterms:description "A unique identifier for a ManagedItem resource, a ManagedItemCollection resource and a Project resource. ";
+    dcterms:description "A unique identifier for the WorkItem resource. ";
 	oslc:name "identifier" ;
 	oslc:valueType xsd:string ;
 	oslc:occurs oslc:Exactly-one .

@@ -11,7 +11,7 @@
 @base <http://open-services.net/ns/promcode/shapes/1.0/MeasurementContainer>.
 
 <> a oslc:ResourceShape ;
-    dcterms:title "Shape resource of a MeasurementContainer."^^rdf:XMLLiteral ;
+    dcterms:title "Shape resource of a MeasurementContainer resource."^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:MeasurementContainer ;
     oslc:property <#contains>,
         <#rdf-type>

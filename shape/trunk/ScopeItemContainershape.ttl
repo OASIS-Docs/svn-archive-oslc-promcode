@@ -10,7 +10,7 @@
 @base <http://open-services.net/ns/promcode/shapes/1.0/ScopeItemContainer>.
 
 <> a oslc:ResourceShape ;
-    dcterms:title "Shape resource of a ScopeItemContainer."^^rdf:XMLLiteral ;
+    dcterms:title "Shape resource of a ScopeItemContainer resource."^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:ScopeItemContainer ;
     oslc:property <#contains>,
         <#rdf-type>

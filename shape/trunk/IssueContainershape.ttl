@@ -10,7 +10,7 @@
 @base <http://open-services.net/ns/promcode/shapes/1.0/IssueContainer>.
 
 <> a oslc:ResourceShape ;
-    dcterms:title "Shape resource of a IssueContainer."^^rdf:XMLLiteral ;
+    dcterms:title "Shape resource of a IssueContainer resource."^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:IssueContainer ;
     oslc:property <#contains>,
         <#rdf-type>

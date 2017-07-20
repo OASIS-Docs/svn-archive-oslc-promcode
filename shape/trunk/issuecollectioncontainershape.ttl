@@ -10,7 +10,7 @@
 @base <http://open-services.net/ns/promcode/shapes/1.0/IssueCollection>.
 
 <> a oslc:ResourceShape ;
-    dcterms:title "Shape resource of an IssueCollection."^^rdf:XMLLiteral ;
+    dcterms:title "Shape resource of an IssueCollection resource."^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:IssueCollection ;
     oslc:property <#contains>,
         <#rdf-type>

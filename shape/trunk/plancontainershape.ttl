@@ -10,14 +10,14 @@
 @base <http://open-services.net/ns/promcode/shapes/1.0/PlanContainer>.
 
 <> a oslc:ResourceShape ;
-    dcterms:title "Shape resource of a PlanContainer."^^rdf:XMLLiteral ;
+    dcterms:title "Shape resource of a PlanContainer resource."^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:PlanContainer ;
     oslc:property <#contains>,
         <#rdf-type>
     .
 <#contains> a oslc:Property ;
     oslc:propertyDefinition ldp:contains ;
-    dcterms:description "contains is a relation between a PlanContainer and a Plan.";
+    dcterms:description "contains is a relation between a PlanContainer resource and a Plan resource.";
     oslc:name "contains" ;
     oslc:occurs oslc:Zero-or-many ;
     oslc:valueType oslc:Resource ;

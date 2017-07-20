@@ -207,7 +207,7 @@ span.note, span.issue { padding: .1em .5em .15em; }
   <p></p>
   <h1 class="title" id="title" property="dcterms:title">OSLC PROMCODE Interface Specification Version 1.0 –</h1>
   
-  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2017-07-18T23:26:06.000Z" id="x19-july-2017"><time class="dt-published" datetime="2017-07-19">19 July 2017</time></h2>
+  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2017-07-20T09:10:40.000Z" id="x20-july-2017"><time class="dt-published" datetime="2017-07-20">20 July 2017</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -505,13 +505,13 @@ PROMCODE service is a service to exchange project management data defined by the
 PROMCODE Server
 </dt>
 <dd>
-PROMCODE Server is an OSLC Server [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>], which complies with the LDP Server that also supports the capabilities defined by the PROMCODE specification. See Server [<cite><a class="bibref" href="#bib-HTTP11">HTTP11</a></cite>] and LDP Server [<cite><a class="bibref" href="#bib-LDP">LDP</a></cite>].
+PROMCODE Server is an OSLC Server [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>] that also supports the capabilities defined by the PROMCODE specification. See Server [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>].
 </dd>
 <dt>
 PROMCODE Client
 </dt>
 <dd>
-PROMCODE Client is an OSLC Client [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>], which complies with the LDP Client that uses the capabilities defined by the PROMCODE specification. See Client [<cite><a class="bibref" href="#bib-HTTP11">HTTP11</a></cite>] and LDP Client [<cite><a class="bibref" href="#bib-LDP">LDP</a></cite>].
+PROMCODE Client is an OSLC Client [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>]that also supports the capabilities defined by the PROMCODE specification. See Client [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>].
 </dd>
 </dl>
 <p>
@@ -1563,7 +1563,7 @@ Deletes the resource.
 <ul>
 <li><strong>Name:</strong> <code>promcode#ProjectContainer</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#ProjectContainer</code></li>
-<li><strong>Summary:</strong> Shape resource of a ProjectContainer.</li>
+<li><strong>Summary:</strong> Shape resource of a ProjectContainer resource.</li>
 
 </ul>
 
@@ -1608,12 +1608,12 @@ Deletes the resource.
 </section>
 <section id="project-1" class="level3" typeof="bibo:Chapter" resource="#project-1" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_project-1"><span class="secno">6.2.3 </span>Project</h4>
-<p>A <code>Project</code> resource represents the information of the whole project such as the name of the project, the descriptions of the project, and progress of the project.</p>
+<p>A <code>Project</code> resource represents the information of a project including the project description, a project identifier, its description, planned and actual dates of its duration and other information.</p>
 
 <ul>
 <li><strong>Name:</strong> <code>promcode#Project</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#Project</code></li>
-<li><strong>Summary:</strong> Shape resource of a Project</li>
+<li><strong>Summary:</strong> Shape resource of a Project resource.</li>
 
 </ul>
 
@@ -1641,7 +1641,7 @@ Deletes the resource.
   <td>XMLLiteral</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>description is a property of Projects to help human to understand the abstract of the Project resource.</td>
+  <td>description is a property of a Project resource to help human to understand the project.</td>
 </tr>
 
 <tr>
@@ -1671,7 +1671,7 @@ Deletes the resource.
   <td>dateTime</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>actualEndDate is a property of Project that stands for actual end date of the project. Its value is a date-time.</td>
+  <td>actualEndDate is a property of Project resource that describes actual end date of the project. Its value is a dateTime.</td>
 </tr>
 
 <tr>
@@ -1681,7 +1681,7 @@ Deletes the resource.
   <td>dateTime</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>actualStartDate is a property of Project. It is the actual start date of the project. Its value is a date-time.</td>
+  <td>actualStartDate is a property of a Project resource. It is the actual start date of the project. Its value is a dateTime.</td>
 </tr>
 
 <tr>
@@ -1691,7 +1691,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:ArtifactContainer</code></td>
-  <td>artifactContainer is a relation between a Project resource and ArtifactContainer resource.</td>
+  <td>artifactContainer is a relation between a Project resource and an ArtifactContainer resource.</td>
 </tr>
 
 <tr>
@@ -1701,7 +1701,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:IssueCollectionContainer</code></td>
-  <td>issueCollectionContainer is a relation between a Project resource and IssueCollectionContainer resource.</td>
+  <td>issueCollectionContainer is a relation between a Project resource and an IssueCollectionContainer resource.</td>
 </tr>
 
 <tr>
@@ -1711,7 +1711,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:IssueContainer</code></td>
-  <td>issueContainer is a relation between a Project resource and IssueContainer resource.</td>
+  <td>issueContainer is a relation between a Project resource and an IssueContainer resource.</td>
 </tr>
 
 <tr>
@@ -1721,7 +1721,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Either</td>
   <td>Unspecified</td>
-  <td>metricOfScopeItemSize is a relation between a Project resource and a Metric. It defines a metric of size which all the ScopeItem resources in the project refer to.</td>
+  <td>metricOfScopeItemSize is a relation between a Project resource and a Metric resource. It defines a metric of size which all the ScopeItem resources in the project refer to.</td>
 </tr>
 
 <tr>
@@ -1731,7 +1731,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:PlanContainer</code></td>
-  <td>planContainer is a relation between a Project resource and PlanContainer resource.</td>
+  <td>planContainer is a relation between a Project resource and a PlanContainer resource.</td>
 </tr>
 
 <tr>
@@ -1741,7 +1741,7 @@ Deletes the resource.
   <td>dateTime</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>plannedEndDate is a property of a Project resource. It is the planned end date of the project. Its value is a date-time.</td>
+  <td>plannedEndDate is a property of a Project resource. It is the planned end date of the project. Its value is a dateTime.</td>
 </tr>
 
 <tr>
@@ -1751,7 +1751,7 @@ Deletes the resource.
   <td>dateTime</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>plannedStartDate is a property of Project. It is the planned start date of the project. Its value is a date-time.</td>
+  <td>plannedStartDate is a property of a Project resource. It is the planned start date of the project. Its value is a dateTime.</td>
 </tr>
 
 <tr>
@@ -1761,7 +1761,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:ReportContainer</code></td>
-  <td>reportContainer is a relation between a Project resource and Report resource.</td>
+  <td>reportContainer is a relation between a Project resource and a Report resource.</td>
 </tr>
 
 <tr>
@@ -1771,7 +1771,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:RiskCollectionContainer</code></td>
-  <td>riskCollectionContainer is a relation between a Project resource and RiskCollectionContainer resource.</td>
+  <td>riskCollectionContainer is a relation between a Project resource and a RiskCollectionContainer resource.</td>
 </tr>
 
 <tr>
@@ -1781,7 +1781,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:RiskContainer</code></td>
-  <td>riskContainer is a relation between a Project resource and RiskContainer resource.</td>
+  <td>riskContainer is a relation between a Project resource and a RiskContainer resource.</td>
 </tr>
 
 <tr>
@@ -1791,7 +1791,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:ScopeItemContainer</code></td>
-  <td>scopeItemContainer is a relation between a Project resource and ScopeItemContainer resorce.</td>
+  <td>scopeItemContainer is a relation between a Project resource and a ScopeItemContainer resorce.</td>
 </tr>
 
 <tr>
@@ -1801,7 +1801,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Either</td>
   <td>Unspecified</td>
-  <td>unitOfScopeItemSize is a relation between a Project resources and a UnitOfMeasure. It is unit of volume. It defines volume of size which all the ScopeItems in the project refer to. </td>
+  <td>unitOfScopeItemSize is a relation between a Project resources and a UnitOfMeasure resource. It specifies whether the metric is a rate, a ratio, a quantity, a time, and so on for all the ScopeItems in the project. </td>
 </tr>
 
 <tr>
@@ -1811,7 +1811,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:WorkItemContainer</code></td>
-  <td>workItemContainer is a relation between a Project resource and WorkItemContainer resource.</td>
+  <td>workItemContainer is a relation between a Project resource and a WorkItemContainer resource.</td>
 </tr>
 
 <tr>
@@ -1828,12 +1828,12 @@ Deletes the resource.
 </section>
 <section id="manageditem-1" class="level3" typeof="bibo:Chapter" resource="#manageditem-1" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_manageditem-1"><span class="secno">6.2.4 </span>ManagedItem</h4>
-<p><code>ManagedItem</code> is a resource shape that represents a super class which abstracts five kinds of managed entities, that is, <code>ScopeItem</code>, <code>WorkItem</code>, <code>Artifact</code>, <code>Risk</code>, and <code>Issue</code>.</p>
+<p><code>ManagedItem</code> represents resource shape that describes properties common to five specific kinds of managed entities, i.e., <code>ScopeItem</code>, <code>WorkItem</code>, <code>Artifact</code>, <code>Risk</code>, and <code>Issue</code>.</p>
 
 <ul>
 <li><strong>Name:</strong> <code>promcode#ManagedItem</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#ManagedItem</code></li>
-<li><strong>Summary:</strong> Shape resource of a ManagedItem.</li>
+<li><strong>Summary:</strong> Shape resource for ManagedItem.</li>
 
 </ul>
 
@@ -1861,7 +1861,7 @@ Deletes the resource.
   <td>XMLLiteral</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>description is a property of ManagedItem to help human to understand the abstract of the item.</td>
+  <td>description is a property to help human understand the resource.</td>
 </tr>
 
 <tr>
@@ -1871,7 +1871,7 @@ Deletes the resource.
   <td>string</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A unique identifier for a ManagedItem, ManagedItemCollection and Project. </td>
+  <td>A unique identifier for a ManagedItem resource. </td>
 </tr>
 
 <tr>
@@ -1881,7 +1881,7 @@ Deletes the resource.
   <td>XMLLiteral</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A title string for a ManagedItem and ManagedItemCollection.</td>
+  <td>A title string for a ManagedItem resource.</td>
 </tr>
 
 <tr>
@@ -1891,7 +1891,7 @@ Deletes the resource.
   <td>decimal</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A unique number which represents an order of each subclass of this ManagedItem.</td>
+  <td>A unique number which represents an order of each resource of type ManagedItem.</td>
 </tr>
 
 <tr>
@@ -1913,7 +1913,7 @@ Deletes the resource.
 <ul>
 <li><strong>Name:</strong> <code>promcode#ScopeItemContainer</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#ScopeItemContainer</code></li>
-<li><strong>Summary:</strong> Shape resource of a ScopeItemContainer.</li>
+<li><strong>Summary:</strong> Shape resource of a ScopeItemContainer resource.</li>
 
 </ul>
 
@@ -1958,12 +1958,12 @@ Deletes the resource.
 </section>
 <section id="scopeitem-1" class="level3" typeof="bibo:Chapter" resource="#scopeitem-1" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_scopeitem-1"><span class="secno">6.2.6 </span>ScopeItem</h4>
-<p>A <code>ScopeItem</code> resource defines the work to be included in the <code>Project</code>. It defines the boundaries of the <code>Project</code>.</p>
+<p>A <code>ScopeItem</code> resource defines the scope of the work to be performed by the <code>Project</code>. It defines the boundaries of <code>Project</code>.</p>
 
 <ul>
 <li><strong>Name:</strong> <code>promcode#ScopeItem</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#ScopeItem</code></li>
-<li><strong>Summary:</strong> Shape resource of a ScopeItem</li>
+<li><strong>Summary:</strong> Shape resource of a ScopeItem resource</li>
 
 </ul>
 
@@ -1991,7 +1991,7 @@ Deletes the resource.
   <td>XMLLiteral</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>description is a property of a ManagedItem resource to help human to understand the abstract of the item.</td>
+  <td>description is a property to help human understand the resource.</td>
 </tr>
 
 <tr>
@@ -2001,7 +2001,7 @@ Deletes the resource.
   <td>string</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A unique identifier for a ManagedItem resource, a ManagedItemCollection resource and a Project resource. </td>
+  <td>A unique identifier for a ScopeItemresource. </td>
 </tr>
 
 <tr>
@@ -2011,7 +2011,7 @@ Deletes the resource.
   <td>XMLLiteral</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A title string for a ManagedItem resource and ManagedItemCollection resource.</td>
+  <td>A title string for a ScopeItem resource.</td>
 </tr>
 
 <tr>
@@ -2021,7 +2021,7 @@ Deletes the resource.
   <td>decimal</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>actualSize is a property stands for actual development scale for a ScopItem resource.</td>
+  <td>actualSize is a property for actual development size for a ScopItem resource.</td>
 </tr>
 
 <tr>
@@ -2041,7 +2041,7 @@ Deletes the resource.
   <td>decimal</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>plannedSize is a property stands for estimated development scale for a ScopItem resource.</td>
+  <td>plannedSize is a property for estimated development size for a ScopItem resource.</td>
 </tr>
 
 <tr>
@@ -2051,7 +2051,7 @@ Deletes the resource.
   <td>decimal</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A unique number which represents an order of each subclass of this ManagedItem.</td>
+  <td>A unique number which represents an order of the reesource in all the ScopeItem resources of the project.</td>
 </tr>
 
 <tr>
@@ -2073,7 +2073,7 @@ Deletes the resource.
 <ul>
 <li><strong>Name:</strong> <code>promcode#WorkItemContainer</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#WorkItemContainer</code></li>
-<li><strong>Summary:</strong> Shape resource of a WorkItemContainer.</li>
+<li><strong>Summary:</strong> Shape resource of a WorkItemContainer resource.</li>
 
 </ul>
 
@@ -2118,14 +2118,13 @@ Deletes the resource.
 </section>
 <section id="workitem-1" class="level3" typeof="bibo:Chapter" resource="#workitem-1" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_workitem-1"><span class="secno">6.2.8 </span>WorkItem</h4>
-<p>A <code>WorkItem</code> resource describes an activity to be performed in a software development contract. It adds details to the description of the work that is described by a <code>ScopeItem</code> resource. These details typically include cost, schedule, and resource requirements. The set of all <code>WorkItem</code>s in a project forms a work breakdown structure.</p>
-<p>A <code>WorkItem</code> resource is a managed unit of activity required to implement work described by a <code>ScopeItem</code> resource and/or to produce a work product described by an <code>Artifact</code> resource.</p>
+<p>A <code>WorkItem</code> resource describes an activity to be performed in a software development contract. It contains details that are needed to perform the work defined by a <code>ScopeItem</code> resource and/or to deliver an <code>Artifact</code> resource. Such details typically include cost, schedule, and resource requirements.</p>
 <p>A <code>WorkItem</code> resource can be decomposed into finer grained <code>WorkItem</code> resources to be used in detailed management. A coarse grained <code>WorkItem</code> resource is used to aggregate the information described by a set of finer grained <code>WorkItem</code> resources.</p>
 
 <ul>
 <li><strong>Name:</strong> <code>promcode#WorkItem</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#WorkItem</code></li>
-<li><strong>Summary:</strong> Shape resource of a WorkItem</li>
+<li><strong>Summary:</strong> Shape resource of a WorkItem resource</li>
 
 </ul>
 
@@ -2153,7 +2152,7 @@ Deletes the resource.
   <td>XMLLiteral</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>description is a property of a ManagedItem resource to help human to understand the abstract of the item.</td>
+  <td>description is a property to help human understand the resource.</td>
 </tr>
 
 <tr>
@@ -2163,7 +2162,7 @@ Deletes the resource.
   <td>string</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A unique identifier for a ManagedItem resource, a ManagedItemCollection resource and a Project resource. </td>
+  <td>A unique identifier for the WorkItem resource. </td>
 </tr>
 
 <tr>
@@ -2173,7 +2172,7 @@ Deletes the resource.
   <td>XMLLiteral</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A title string for a ManagedItem resource and ManagedItemCollection resource.</td>
+  <td>A title string for the WorkItem resource.</td>
 </tr>
 
 <tr>
@@ -2183,7 +2182,7 @@ Deletes the resource.
   <td>dateTime</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>actualStartDate is a property of a WorkItem resource. It is the actual end date of the work item. Its value is a date-time.</td>
+  <td>actualStartDate is a property of a WorkItem resource. It is the actual end date of the work item. Its value is a dateTime.</td>
 </tr>
 
 <tr>
@@ -2193,7 +2192,7 @@ Deletes the resource.
   <td>dateTime</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>actualStartDate is a property of a WorkItem resource. It is the actual start date of the work item. Its value is a date-time.</td>
+  <td>actualStartDate is a property of a WorkItem resource. It is the actual start date of the work item. Its value is a dateTime.</td>
 </tr>
 
 <tr>
@@ -2213,7 +2212,7 @@ Deletes the resource.
   <td>dateTime</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>plannedEndDate plannedStartDate is a property of WorkItem resource. It is the planned end date of the work item. Its value is a date-time.</td>
+  <td>plannedEndDate plannedStartDate is a property of WorkItem resource. It is the planned end date of the work item. Its value is a dateTime.</td>
 </tr>
 
 <tr>
@@ -2253,7 +2252,7 @@ Deletes the resource.
   <td>decimal</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A unique number which represents an order of each subclass of this ManagedItem.</td>
+  <td>A unique number which represents an order of the WorkItem resource in all the WorkItem resource.</td>
 </tr>
 
 <tr>
@@ -2270,12 +2269,12 @@ Deletes the resource.
 </section>
 <section id="artifactcontainer" class="level3" typeof="bibo:Chapter" resource="#artifactcontainer" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_artifactcontainer"><span class="secno">6.2.9 </span>ArtifactContainer</h4>
-<p>A <code>ArtifactContainer</code> resource is a container for <code>Artifact</code> resources. An <code>Artifact</code> resource can be created by sending an <code>HTTP POST</code> request to a <code>ArtifactContainer</code> resource.</p>
+<p>An <code>ArtifactContainer</code> resource is a container for <code>Artifact</code> resources. An <code>Artifact</code> resource can be created by sending an <code>HTTP POST</code> request to a <code>ArtifactContainer</code> resource.</p>
 
 <ul>
 <li><strong>Name:</strong> <code>promcode#ArtifactContainer</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#ArtifactContainer</code></li>
-<li><strong>Summary:</strong> Shape resource of a ArtifactContainer.</li>
+<li><strong>Summary:</strong> Shape resource of a ArtifactContainer resource.</li>
 
 </ul>
 
@@ -2320,12 +2319,12 @@ Deletes the resource.
 </section>
 <section id="artifact-1" class="level3" typeof="bibo:Chapter" resource="#artifact-1" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_artifact-1"><span class="secno">6.2.10 </span>Artifact</h4>
-<p>An <code>Artifact</code> resource descrbes a work product that is produced in a project such as design documents, source code, test report, and so on. A work product described by an <code>Artifact</code> resource may be physical or digital.</p>
+<p>An <code>Artifact</code> resource describes a work product that is produced in a project such as design documents, source code, test report, and so on. A work product described by an <code>Artifact</code> resource may be physical or digital.</p>
 
 <ul>
 <li><strong>Name:</strong> <code>promcode#Artifact</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#Artifact</code></li>
-<li><strong>Summary:</strong> Shape resource of an Artifact.</li>
+<li><strong>Summary:</strong> Shape resource of an Artifact resource.</li>
 
 </ul>
 
@@ -2353,7 +2352,7 @@ Deletes the resource.
   <td>XMLLiteral</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>description is a property of a ManagedItem resource to help human to understand the abstract of the item.</td>
+  <td>description is a property to help human understand the resource.</td>
 </tr>
 
 <tr>
@@ -2363,7 +2362,7 @@ Deletes the resource.
   <td>string</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A unique identifier for a ManagedItem resource, a ManagedItemCollection resource and a Project resource. </td>
+  <td>A unique identifier for an Artifact resource.</td>
 </tr>
 
 <tr>
@@ -2383,7 +2382,7 @@ Deletes the resource.
   <td>XMLLiteral</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A title string for a ManagedItem resource and ManagedItemCollection resource.</td>
+  <td>A title string of the Artifact resource.</td>
 </tr>
 
 <tr>
@@ -2393,7 +2392,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Inline</td>
   <td><code>oslc_promcode:Measurement</code></td>
-  <td>latestMeasurement is a relation between an Artifact resourece and a Measurement resource which is latest.</td>
+  <td>latestMeasurement is a relation between an Artifact resourece and a Measurement resource which has the latest date property.</td>
 </tr>
 
 <tr>
@@ -2413,7 +2412,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:WorkItem</code>, <code>oslc_promcode:ScopeItem</code></td>
-  <td>producedFor is a relation between an Artifact resource and a ScopeItem resource or WorkItem resorces. Artifacts are produced in the course of implementing scope or doing work items.</td>
+  <td>producedFor is a relation between an Artifact resource and a ScopeItem resource or WorkItem resorces. Artifact is produced as implementation of the ScopeItem or as a deliverable of the WorkItem.</td>
 </tr>
 
 <tr>
@@ -2423,7 +2422,7 @@ Deletes the resource.
   <td>decimal</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A unique number which represents an order of each subclass of this ManagedItem.</td>
+  <td>A unique number which represents an order of all Artifact resources of the project.</td>
 </tr>
 
 <tr>
@@ -2455,7 +2454,7 @@ Deletes the resource.
 <ul>
 <li><strong>Name:</strong> <code>ems#Measure</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/ems#Measure</code></li>
-<li><strong>Summary:</strong> Shape resource of a Measure</li>
+<li><strong>Summary:</strong> Shape resource of a Measure resource</li>
 
 </ul>
 
@@ -2483,7 +2482,7 @@ Deletes the resource.
   <td>XMLLiteral</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A name of this Measure.</td>
+  <td>A name of this Measure resource.</td>
 </tr>
 
 <tr>
@@ -2493,7 +2492,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Either</td>
   <td>Unspecified</td>
-  <td>metric is a relation between a Measure resource and a Metric resource. It defines the type of size of a Measure resource.</td>
+  <td>metric is a relation between a Measure resource and a Metric resource. It defines metric of a Measure resource.</td>
 </tr>
 
 <tr>
@@ -2503,7 +2502,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Either</td>
   <td>Unspecified</td>
-  <td>unitOfMeasure is a relation between a Measure resource and a UnitOfMeasure resource. It is a unit of volume. If an acquirer sums up the same type of measures in the report, the value should be converted according to the unit.</td>
+  <td>unitOfMeasure is a relation between a Measure resource and a UnitOfMeasure resource. UnitOfMeaure specifies whether the metric is a rate, a ratio, a quantity, a time, etc.</td>
 </tr>
 
 <tr>
@@ -2513,7 +2512,7 @@ Deletes the resource.
   <td>decimal</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>value is a property of a Measure resource. It is either the actual value of a Measurement resourece or the criteria value of a target Artifact resource.</td>
+  <td>value is a property of a Measure resource. It is either the actual value of a Measurement resourece or the target value of an Artifact resource.</td>
 </tr>
 
 <tr>
@@ -2535,7 +2534,7 @@ Deletes the resource.
 <ul>
 <li><strong>Name:</strong> <code>promcode#RiskContainer</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#RiskContainer</code></li>
-<li><strong>Summary:</strong> Shape resource of a RiskContainer.</li>
+<li><strong>Summary:</strong> Shape resource of a RiskContainer resource.</li>
 
 </ul>
 
@@ -2581,12 +2580,12 @@ Deletes the resource.
 <section id="risk-1" class="level3" typeof="bibo:Chapter" resource="#risk-1" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_risk-1"><span class="secno">6.2.13 </span>Risk</h4>
 <p>A <code>Risk</code> resource represents a potential problem that must be controlled before it occurs in order to meet the objectives of the project described by a <code>Project</code> resource. Failure to control the risk may result in a situation that can negatively impact the project such as a schedule delay and quality problems.</p>
-<p>If a risk described by a <code>Risk</code> resource causes the situation to occer, it typically becomes an issue causing the creation of an <code>Issue</code> resource.</p>
+<p>If a risk described by a <code>Risk</code> resource causes the situation to occur, it typically becomes an issue causing the creation of an <code>Issue</code> resource.</p>
 
 <ul>
 <li><strong>Name:</strong> <code>promcode#Risk</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#Risk</code></li>
-<li><strong>Summary:</strong> Shape resource of a Risk.</li>
+<li><strong>Summary:</strong> Shape resource of a Risk resource.</li>
 
 </ul>
 
@@ -2614,7 +2613,7 @@ Deletes the resource.
   <td>XMLLiteral</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>description is a property of ManagedItem to help human to understand the abstract of the item.</td>
+  <td>description is a property to help human to understand the resource.</td>
 </tr>
 
 <tr>
@@ -2624,7 +2623,7 @@ Deletes the resource.
   <td>string</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A unique identifier for a ManagedItem, ManagedItemCollection and Project. </td>
+  <td>A unique identifier for a Risk resource. </td>
 </tr>
 
 <tr>
@@ -2634,7 +2633,7 @@ Deletes the resource.
   <td>XMLLiteral</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A title string for a ManagedItem and ManagedItemCollection.</td>
+  <td>A title string for a Risk resource.</td>
 </tr>
 
 <tr>
@@ -2644,7 +2643,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Either</td>
   <td><code>oslc_promcode:ManagedItem</code></td>
-  <td>identifiedBy is a relation between a Risk resource and ScopeItem resources, WorkItem resources, or Artifact resources. A Risk may be identified by one or more resources.</td>
+  <td>identifiedBy is a relation between a Risk resource and a resource of tyep ScopeItem, WorkItem, Artifact, Risk or Issue. A Risk may be identified by one or more resources.</td>
 </tr>
 
 <tr>
@@ -2654,7 +2653,7 @@ Deletes the resource.
   <td>dateTime</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>identifiedDate is an optional property of a Risk resources. It is the identified date of the risk</td>
+  <td>identifiedDate is the date on which the risk was identified. It is the identified.</td>
 </tr>
 
 <tr>
@@ -2664,7 +2663,7 @@ Deletes the resource.
   <td>decimal</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A unique number which represents an order of each subclass of this ManagedItem.</td>
+  <td>A unique number which represents an order of each risk in all the Risk resources of the project.</td>
 </tr>
 
 <tr>
@@ -2674,7 +2673,7 @@ Deletes the resource.
   <td>AnyResource</td>
   <td>Either</td>
   <td>Unspecified</td>
-  <td>stateOfRisk is a relation between a Risk resource and a State resource. The State resource defines a set of values which represent the state of risk.</td>
+  <td>stateOfRisk is a relation between a Risk resource and a State resource. The State resource defines a set of values to represent the state of risk.</td>
 </tr>
 
 <tr>
@@ -2696,7 +2695,7 @@ Deletes the resource.
 <ul>
 <li><strong>Name:</strong> <code>promcode#IssueContainer</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#IssueContainer</code></li>
-<li><strong>Summary:</strong> Shape resource of a IssueContainer.</li>
+<li><strong>Summary:</strong> Shape resource of a IssueContainer resource.</li>
 
 </ul>
 
@@ -2746,7 +2745,7 @@ Deletes the resource.
 <ul>
 <li><strong>Name:</strong> <code>promcode#Issue</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#Issue</code></li>
-<li><strong>Summary:</strong> Shape resource of an Issue.</li>
+<li><strong>Summary:</strong> Shape resource of an Issue resource.</li>
 
 </ul>
 
@@ -2774,7 +2773,7 @@ Deletes the resource.
   <td>XMLLiteral</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>description is a property of ManagedItem resource to help human to understand the abstract of the item.</td>
+  <td>description is a property to help human understand the Issue resource.</td>
 </tr>
 
 <tr>
@@ -2784,7 +2783,7 @@ Deletes the resource.
   <td>string</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A unique identifier for a ManagedItem resource, a ManagedItemCollection resource and a Project resource. </td>
+  <td>A unique identifier for the Issue resource. </td>
 </tr>
 
 <tr>
@@ -2794,7 +2793,7 @@ Deletes the resource.
   <td>XMLLiteral</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A title string for a ManagedItem resource and ManagedItemCollection resource.</td>
+  <td>A title string for an Issue resource.</td>
 </tr>
 
 <tr>
@@ -2804,7 +2803,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Either</td>
   <td><code>oslc_promcode:ManagedItem</code></td>
-  <td>raisedBy is a relation between an Issue resource  and ScopeItem resources, WorkItem resources or Artifact resources. An Issue may be raised by one or more resources.</td>
+  <td>raisedBy is a relation between an Issue resource and other resources of type ScopeItem, WorkItem, Artifact, Risk and Issue. An Issue may be raised by one or more resources.</td>
 </tr>
 
 <tr>
@@ -2814,7 +2813,7 @@ Deletes the resource.
   <td>dateTime</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>raisedDate is an optional property of an Issue resources. It is the raised date of the Issue resource. Its value is a date-time.</td>
+  <td>raisedDate is an optional property of an Issue resource. It is the raised date of the Issue resource. Its value is a dateTime.</td>
 </tr>
 
 <tr>
@@ -2824,7 +2823,7 @@ Deletes the resource.
   <td>decimal</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A unique number which represents an order of each subclass of this ManagedItem.</td>
+  <td>A unique number which represents an order of each Issue resource in the set of all the Issue resources in the project.</td>
 </tr>
 
 <tr>
@@ -2834,7 +2833,7 @@ Deletes the resource.
   <td>AnyResource</td>
   <td>Either</td>
   <td>Unspecified</td>
-  <td>stateOfIssue is a relation between an Issue resource and a State resource. The State resource defines a set of values which represent the state of issue.</td>
+  <td>stateOfIssue is a relation between an Issue resource and a State resource. The State resource defines a set of values to represent the state of issue.</td>
 </tr>
 
 <tr>
@@ -2856,7 +2855,7 @@ Deletes the resource.
 <ul>
 <li><strong>Name:</strong> <code>promcode#RiskCollectionContainer</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#RiskCollectionContainer</code></li>
-<li><strong>Summary:</strong> Shape resource of a RiskCollectionContainer.</li>
+<li><strong>Summary:</strong> Shape resource of a RiskCollectionContainer resource.</li>
 
 </ul>
 
@@ -2901,12 +2900,12 @@ Deletes the resource.
 </section>
 <section id="manageditemcollection-1" class="level3" typeof="bibo:Chapter" resource="#manageditemcollection-1" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_manageditemcollection-1"><span class="secno">6.2.17 </span>ManagedItemCollection</h4>
-<p><code>ManagedItemCollection</code> is a resource shape that represents a super class which abstracts four kinds of collections of managed entities, that is, <code>Plan</code>, <code>Report</code>, <code>RiskCollection</code>, and <code>IssueCollection</code>. A <code>ManagedItemCollection</code> must belong to a <code>Project</code>.</p>
+<p><code>ManagedItemCollection</code> represents common properties of four kinds of collections of managed entities, i.e., <code>Plan</code>, <code>Report</code>, <code>RiskCollection</code>, and <code>IssueCollection</code>. A <code>ManagedItemCollection</code> must belong to a <code>Project</code>.</p>
 
 <ul>
 <li><strong>Name:</strong> <code>promcode#ManagedItemCollection</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#ManagedItemCollection</code></li>
-<li><strong>Summary:</strong> Shape resource of a ManagedItemCollection.</li>
+<li><strong>Summary:</strong> Shape resource of ManagedItemCollection.</li>
 
 </ul>
 
@@ -2934,7 +2933,7 @@ Deletes the resource.
   <td>dateTime</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A date on which this ManagedItemCollection resource collects ManagedItem resources.</td>
+  <td>A date on which this ManagedItemCollection resource collects member resources.</td>
 </tr>
 
 <tr>
@@ -2964,7 +2963,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:Project</code></td>
-  <td>belongsTo is a relation between ManagedItemCollection resources and a Project resources. A project has several snapshots until completion. Sometimes a supplier or an acquirer operates several projects in parallel. The supplier or the acquirer identifies which snapshot should belong to a project. </td>
+  <td>belongsTo is a relation between ManagedItemCollection resources and a Project resources. </td>
 </tr>
 
 <tr>
@@ -2974,7 +2973,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Either</td>
   <td><code>oslc_promcode:Issues</code>, <code>oslc_promcode:Risk</code>, <code>oslc_promcode:Artifact</code>, <code>oslc_promcode:WorkItem</code>, <code>oslc_promcode:ScopeItem</code></td>
-  <td>ManagedItems included in this ManagedItemCollection. A ManagedItemCollection resource collects any type of ManagedItem resources such as ScopeItem resources, WorkItem resources, Artifact resources, Risk resources, or Issue resources.</td>
+  <td>ManagedItems included in this ManagedItemCollection. A ManagedItemCollection resource collects resources of type ScopeItem, WorkItem, Artifact, Risk, and Issue.</td>
 </tr>
 
 <tr>
@@ -2991,13 +2990,12 @@ Deletes the resource.
 </section>
 <section id="riskcollection-1" class="level3" typeof="bibo:Chapter" resource="#riskcollection-1" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_riskcollection-1"><span class="secno">6.2.18 </span>RiskCollection</h4>
-<p>A <code>RiskCollection</code> is a collection, or a snapshot, of <code>Risk</code> resources.</p>
-<p>Only <code>Risk</code> resources can be collected in a <code>RiskCollection</code> resource. Examples are a collection of all <code>Risk</code>s of the <code>Project</code> on a specific date, a collection of <code>Risk</code> resources of some category, such as status, priority, related to specific <code>ScopeItem</code> resource, and so on.</p>
+<p>A <code>RiskCollection</code> is a collection of <code>Risk</code> resources. Examples of some useful collections are a collection of all <code>Risk</code>s of the <code>Project</code> on a specific date, a collection of <code>Risk</code> resources of some category, such as status, priority, related to specific <code>ScopeItem</code> resource, and so on.</p>
 
 <ul>
 <li><strong>Name:</strong> <code>promcode#RiskCollection</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#RiskCollection</code></li>
-<li><strong>Summary:</strong> Shape resource of a RiskCollection.</li>
+<li><strong>Summary:</strong> Shape resource of a RiskCollection resource.</li>
 
 </ul>
 
@@ -3025,7 +3023,7 @@ Deletes the resource.
   <td>dateTime</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A date on which this ManagedItemCollection resources collects ManagedItems resources.</td>
+  <td>A date on which this RiskCollection resource collects Member resources.</td>
 </tr>
 
 <tr>
@@ -3035,7 +3033,7 @@ Deletes the resource.
   <td>string</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>An identifier for a ManagedItemCollection resources.</td>
+  <td>An identifier for a RiskCollection resource.</td>
 </tr>
 
 <tr>
@@ -3045,7 +3043,7 @@ Deletes the resource.
   <td>XMLLiteral</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A name of this ManagedItemCollection resources.</td>
+  <td>A name of this RiskCollection resource.</td>
 </tr>
 
 <tr>
@@ -3055,7 +3053,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:Project</code></td>
-  <td>belongsTo is a relation between ManagedItemCollection resources and a Project resources. A project has several snapshots until completion. Sometimes a supplier or an acquirer operates several projects in parallel. The supplier or the acquirer identifies which snapshot should belong to a project. </td>
+  <td>belongsTo is a relation between  the RiskCollection resource and a Project resource.</td>
 </tr>
 
 <tr>
@@ -3065,7 +3063,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:Risk</code></td>
-  <td>collects is a relation between a RiskCollection resource and a Risk resource. RiskCollection collects only Risks.</td>
+  <td>collects is a relation between a RiskCollection resource and a Risk resource.</td>
 </tr>
 
 <tr>
@@ -3087,7 +3085,7 @@ Deletes the resource.
 <ul>
 <li><strong>Name:</strong> <code>promcode#IssueCollection</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#IssueCollection</code></li>
-<li><strong>Summary:</strong> Shape resource of an IssueCollection.</li>
+<li><strong>Summary:</strong> Shape resource of an IssueCollection resource.</li>
 
 </ul>
 
@@ -3132,13 +3130,12 @@ Deletes the resource.
 </section>
 <section id="issuecollection-1" class="level3" typeof="bibo:Chapter" resource="#issuecollection-1" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_issuecollection-1"><span class="secno">6.2.20 </span>IssueCollection</h4>
-<p>An <code>IssueCollection</code> resource is a collection, or a snapshot, of <code>Issue</code> resources.</p>
-<p>Only <code>Issue</code> resources can be collected in an <code>IssueCollection</code> resource. Examples are a collection of all <code>Issue</code> resources of the project described by a <code>Project</code> resource on a specific date, a collection of <code>Issue</code> resources of some category, such as status, priority, related to specific <code>ScopeItem</code> resource, and so on.</p>
+<p>An <code>IssueCollection</code> resource is a collection of <code>Issue</code> resources. Examples of some useful collections are a collection of all <code>Issue</code> resources of the project described by a <code>Project</code> resource on a specific date, a collection of <code>Issue</code> resources of some category, such as status, priority, related to specific <code>ScopeItem</code> resource, and so on.</p>
 
 <ul>
 <li><strong>Name:</strong> <code>promcode#IssueCollection</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#IssueCollection</code></li>
-<li><strong>Summary:</strong> Shape resource of an IssueCollection.</li>
+<li><strong>Summary:</strong> Shape resource of an IssueCollection resource.</li>
 
 </ul>
 
@@ -3166,7 +3163,7 @@ Deletes the resource.
   <td>dateTime</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A date on which this ManagedItemCollection resources collects ManagedItems resources.</td>
+  <td>A date on which this IssueCollection resource collects Issue resources.</td>
 </tr>
 
 <tr>
@@ -3176,7 +3173,7 @@ Deletes the resource.
   <td>string</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>An identifier for a ManagedItemCollection resources.</td>
+  <td>An identifier for a IssueCollection resource.</td>
 </tr>
 
 <tr>
@@ -3186,7 +3183,7 @@ Deletes the resource.
   <td>XMLLiteral</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A name of this ManagedItemCollection resources.</td>
+  <td>A name of this IssueCollection resource.</td>
 </tr>
 
 <tr>
@@ -3196,7 +3193,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:Project</code></td>
-  <td>belongsTo is a relation between ManagedItemCollection resources and a Project resources. A project has several snapshots until completion. Sometimes a supplier or an acquirer operates several projects in parallel. The supplier or the acquirer identifies which snapshot should belong to a project. </td>
+  <td>belongsTo is a relation between IssueCollection resource and a Project resource. A project has several snapshots until completion. Sometimes a supplier or an acquirer operates several projects in parallel. The supplier or the acquirer identifies which snapshot should belong to a project. </td>
 </tr>
 
 <tr>
@@ -3228,7 +3225,7 @@ Deletes the resource.
 <ul>
 <li><strong>Name:</strong> <code>promcode#PlanContainer</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#PlanContainer</code></li>
-<li><strong>Summary:</strong> Shape resource of a PlanContainer.</li>
+<li><strong>Summary:</strong> Shape resource of a PlanContainer resource.</li>
 
 </ul>
 
@@ -3256,7 +3253,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:Plan</code></td>
-  <td>contains is a relation between a PlanContainer and a Plan.</td>
+  <td>contains is a relation between a PlanContainer resource and a Plan resource.</td>
 </tr>
 
 <tr>
@@ -3273,12 +3270,12 @@ Deletes the resource.
 </section>
 <section id="plan-1" class="level3" typeof="bibo:Chapter" resource="#plan-1" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_plan-1"><span class="secno">6.2.22 </span>Plan</h4>
-<p>A <code>Plan</code> resource is a <code>ManagedItemCollection</code> resource which collects <code>ScopeItems</code> resources, <code>WorkItems</code> resources, and <code>Artifacts</code> resources together with <code>Measures</code> resources.</p>
+<p>A <code>Plan</code> resource is a collection in a project that collects <code>ScopeItems</code> resources, <code>WorkItems</code> resources, and <code>Artifacts</code> resources. Each <code>Artifacts</code> resource in the collection has association with <code>Measures</code> resources.</p>
 
 <ul>
 <li><strong>Name:</strong> <code>promcode#Plan</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#Plan</code></li>
-<li><strong>Summary:</strong> Shape resource of a Plan</li>
+<li><strong>Summary:</strong> Shape resource of a Plan resource</li>
 
 </ul>
 
@@ -3306,7 +3303,7 @@ Deletes the resource.
   <td>dateTime</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A date on which this ManagedItemCollection resource collects ManagedItem resources.</td>
+  <td>A date on which this Plan resource collects member resources.</td>
 </tr>
 
 <tr>
@@ -3316,7 +3313,7 @@ Deletes the resource.
   <td>string</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>An identifier for a ManagedItemCollection resource.</td>
+  <td>An identifier for a Plan resource.</td>
 </tr>
 
 <tr>
@@ -3326,7 +3323,7 @@ Deletes the resource.
   <td>XMLLiteral</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A name of this ManagedItemCollection resource.</td>
+  <td>A name of this Plan resource.</td>
 </tr>
 
 <tr>
@@ -3336,7 +3333,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:Project</code></td>
-  <td>belongsTo is a relation between ManagedItemCollection resources and a Project resource. A project has several snapshots until completion. Sometimes a supplier or an acquirer operates several projects in parallel. The supplier or the acquirer identifies which snapshot should belong to a Project. </td>
+  <td>belongsTo is a relation between a Plan resource and a Project resource. A project has several snapshots until completion. Sometimes a supplier or an acquirer operates several projects in parallel. The supplier or the acquirer identifies which snapshot should belong to a Project. </td>
 </tr>
 
 <tr>
@@ -3346,7 +3343,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Either</td>
   <td><code>oslc_promcode:Artifact</code>, <code>oslc_promcode:WorkItem</code>, <code>oslc_promcode:ScopeItem</code></td>
-  <td>collects is a relation between a Plan resurce and a Scopeitem resource, a Workitem resource and an Artifact resource.</td>
+  <td>collects is a relation between a Plan resurce and a resource of type Scopeitem, aWorkitem and Artifact.</td>
 </tr>
 
 <tr>
@@ -3368,7 +3365,7 @@ Deletes the resource.
 <ul>
 <li><strong>Name:</strong> <code>promcode#ReportContainer</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#ReportContainer</code></li>
-<li><strong>Summary:</strong> Shape resource of a ReportContainer.</li>
+<li><strong>Summary:</strong> Shape resource of a ReportContainer resource.</li>
 
 </ul>
 
@@ -3413,13 +3410,13 @@ Deletes the resource.
 </section>
 <section id="report-1" class="level3" typeof="bibo:Chapter" resource="#report-1" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_report-1"><span class="secno">6.2.24 </span>Report</h4>
-<p>A <code>Report</code> resource is a collection, or a snapshot, of <code>ManagedItem</code> resources which is submitted by a supplier for project monitoring.</p>
-<p>A <code>Report</code> resource is a <code>ManagedItemCollection</code> which collects <code>ScopeItems</code> resources, <code>WorkItems</code> resources, and <code>Artifacts</code> resources together with associated <code>Measurements</code> resources and <code>Measures</code> resources. It represents the situation of the project described by the <code>Project</code> resource on a specific date.</p>
+<p>A <code>Report</code> resource is a collection in a project that collects <code>ScopeItems</code> resources, <code>WorkItems</code> resources, and <code>Artifacts</code> resources. Each <code>Artifacts</code> resource has association with <code>Measurements</code> resources and <code>Measures</code> resources. A <code>Report</code> resource has a link to a <code>Plan</code> resource for correspondence. This means that the resources in the collection of the <code>Report</code> resource must be exactly the same as those in the collection defined by the <code>Plan</code> resource.</p>
+<p>A <code>Report</code> resource is used to represent the situation of the project described by the <code>Project</code> resource on a specific date with progress information in the form of actual values of date properties of <code>WorkItems</code> resources and measurements of <code>Artifacts</code> resources.</p>
 
 <ul>
 <li><strong>Name:</strong> <code>promcode#Report</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#Report</code></li>
-<li><strong>Summary:</strong> Shape resource of a Report</li>
+<li><strong>Summary:</strong> Shape resource of a Report resource</li>
 
 </ul>
 
@@ -3447,7 +3444,7 @@ Deletes the resource.
   <td>dateTime</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A date on which this ManagedItemCollection resource collects ManagedItem resoruces.</td>
+  <td>A date on which this Report resource collects member resoruces.</td>
 </tr>
 
 <tr>
@@ -3457,7 +3454,7 @@ Deletes the resource.
   <td>string</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>An identifier for a ManagedItemCollection resource.</td>
+  <td>An identifier for a Report resource.</td>
 </tr>
 
 <tr>
@@ -3467,7 +3464,7 @@ Deletes the resource.
   <td>XMLLiteral</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A name of this ManagedItemCollection resource.</td>
+  <td>A name of this Report resource.</td>
 </tr>
 
 <tr>
@@ -3477,7 +3474,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:Project</code></td>
-  <td>belongsTo is a relation between ManagedItemCollection resources and a Project resources. A project has several snapshots until completion. Sometimes a supplier or an acquirer operates several projects in parallel. The supplier or the acquirer identifies which snapshot should belong to a project. </td>
+  <td>belongsTo is a relation between this Report resource and a Project resources. </td>
 </tr>
 
 <tr>
@@ -3487,7 +3484,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Either</td>
   <td><code>oslc_promcode:Artifact</code>, <code>oslc_promcode:WorkItem</code>, <code>oslc_promcode:ScopeItem</code></td>
-  <td>collects is a relation between Report and Scopeitem, Workitem and Artifact.</td>
+  <td>collects is a relation between the Report resource and other resources of type Scopeitem, Workitem and Artifact.</td>
 </tr>
 
 <tr>
@@ -3519,7 +3516,7 @@ Deletes the resource.
 <ul>
 <li><strong>Name:</strong> <code>promcode#MeasurementContainer</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#MeasurementContainer</code></li>
-<li><strong>Summary:</strong> Shape resource of a MeasurementContainer.</li>
+<li><strong>Summary:</strong> Shape resource of a MeasurementContainer resource.</li>
 
 </ul>
 
@@ -3564,12 +3561,12 @@ Deletes the resource.
 </section>
 <section id="measurement-1" class="level3" typeof="bibo:Chapter" resource="#measurement-1" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_measurement-1"><span class="secno">6.2.26 </span>Measurement</h4>
-<p>A <code>Measurement</code> resource links an <code>Artifact</code> resource to <code>Measure</code> resources that represent actual measures. It also has the date on which the measures are taken.</p>
+<p>A <code>Measurement</code> resource links an <code>Artifact</code> resource to <code>Measure</code> resources that represent actual measures. It has the date on which the measures are taken.</p>
 
 <ul>
 <li><strong>Name:</strong> <code>promcode#Measurement</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#Measurement</code></li>
-<li><strong>Summary:</strong> Shape resource of a Measurement</li>
+<li><strong>Summary:</strong> Shape resource of a Measurement resource</li>
 
 </ul>
 
@@ -3597,7 +3594,7 @@ Deletes the resource.
   <td>dateTime</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>date is either a property of Measurement resources or a property of ManagementItemCollection. It is the date on which the measurement was made when it is used in Measurement resources. It is the date on which the collection is held when it is used in ManagedItemCollection resources. </td>
+  <td>date is a property of a Measurement resource. It is the date on which the measurement was made.  </td>
 </tr>
 
 <tr>

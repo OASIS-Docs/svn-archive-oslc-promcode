@@ -10,7 +10,7 @@
 @base <http://open-services.net/ns/promcode/shapes/1.0/Measurement>.
 
 <> a oslc:ResourceShape ;
-    dcterms:title "Shape resource of a Measurement"^^rdf:XMLLiteral ;
+    dcterms:title "Shape resource of a Measurement resource"^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:Measurement ;
     oslc:property
         <#dcterms-date> ,
@@ -20,7 +20,7 @@
     .
 <#dcterms-date> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:date ;
-    dcterms:description "date is either a property of Measurement resources or a property of ManagementItemCollection. It is the date on which the measurement was made when it is used in Measurement resources. It is the date on which the collection is held when it is used in ManagedItemCollection resources. " ;
+    dcterms:description "date is a property of a Measurement resource. It is the date on which the measurement was made.  " ;
     oslc:name "date" ;
     oslc:occurs oslc:Exactly-one ;
     oslc:valueType xsd:dateTime    

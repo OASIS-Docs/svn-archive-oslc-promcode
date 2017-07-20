@@ -9,7 +9,7 @@
 @base <http://open-services.net/ns/promcode/shapes/1.0/ManagedItemCollection>.
 
 <> a oslc:ResourceShape ;
-    dcterms:title "Shape resource of a ManagedItemCollection."^^rdf:XMLLiteral ;
+    dcterms:title "Shape resource of ManagedItemCollection."^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:ManagedItemCollection ;
     oslc:property
 <#dcterms-identifier> ,
@@ -34,13 +34,13 @@
     oslc:occurs oslc:Zero-or-one .
 <#dcterms-date> a oslc:Property ;
     oslc:propertyDefinition dcterms:date ;
-    dcterms:description "A date on which this ManagedItemCollection resource collects ManagedItem resources." ;
+    dcterms:description "A date on which this ManagedItemCollection resource collects member resources." ;
     oslc:name "date" ;
     oslc:valueType xsd:dateTime ;
     oslc:occurs oslc:Zero-or-one .
 <#belongsTo> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:belongsTo ;
-    dcterms:description "belongsTo is a relation between ManagedItemCollection resources and a Project resources. A project has several snapshots until completion. Sometimes a supplier or an acquirer operates several projects in parallel. The supplier or the acquirer identifies which snapshot should belong to a project. " ;
+    dcterms:description "belongsTo is a relation between ManagedItemCollection resources and a Project resources. " ;
     oslc:name "belongsTo" ;
     oslc:valueType oslc:Resource ;
     oslc:range oslc_promcode:Project ;
@@ -49,7 +49,7 @@
     oslc:representation oslc:Reference .
 <#collects> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:collects;
-    dcterms:description "ManagedItems included in this ManagedItemCollection. A ManagedItemCollection resource collects any type of ManagedItem resources such as ScopeItem resources, WorkItem resources, Artifact resources, Risk resources, or Issue resources." ;
+    dcterms:description "ManagedItems included in this ManagedItemCollection. A ManagedItemCollection resource collects resources of type ScopeItem, WorkItem, Artifact, Risk, and Issue." ;
     oslc:name "collects" ;
     oslc:valueType oslc:Resource ;
     oslc:occurs oslc:Zero-or-many ;

@@ -154,7 +154,7 @@ to a `ProjectContainer` resource.
  data-include-format='html'></div> 
 
 ### Project
-A `Project` resource represents the information of the whole project such as the name of the project, the descriptions of the project, and progress of the project.
+A `Project` resource represents the information of a project including the project description, a project identifier, its description, planned and actual dates of its duration and other information.
 
 <div title='Shape of Project' 
  data-include='./projectshape.ttl' 
@@ -165,7 +165,7 @@ A `Project` resource represents the information of the whole project such as the
 
 ### ManagedItem
 
-`ManagedItem` is a resource shape that represents a super class which abstracts five kinds of managed entities, that is, `ScopeItem`, `WorkItem`, `Artifact`, `Risk`, and `Issue`.
+`ManagedItem` represents resource shape that describes properties common to five specific kinds of managed entities, i.e., `ScopeItem`, `WorkItem`, `Artifact`, `Risk`, and `Issue`.
 
 <div title='Shape of ManagedItem' 
  data-include='./manageditemshape.ttl' 
@@ -191,8 +191,8 @@ resource.
 
 ### ScopeItem
 
-A `ScopeItem` resource defines the work to be included in the `Project`.
-It defines the boundaries of the `Project`.
+A `ScopeItem` resource defines the scope of the work to be performed by the `Project`.
+It defines the boundaries of `Project`.
 
 <div title='Shape of ScopeItem' 
  data-include='./scopeitemshape.ttl' 
@@ -219,13 +219,8 @@ resource.
 ### WorkItem
 
 A `WorkItem` resource describes an activity to be performed in a software
-development contract. It adds details to the description of the work that
-is described by a `ScopeItem` resource. These details typically include cost,
-schedule, and resource requirements. The set of all `WorkItem`s in a
-project forms a work breakdown structure.
-
-A `WorkItem` resource is a managed unit of activity required to implement work described by a
-`ScopeItem` resource and/or to produce a work product described by an `Artifact` resource.
+development contract. It contains details that are needed to perform the work defined by a `ScopeItem` resource and/or to deliver an `Artifact` resource. Such details typically include cost,
+schedule, and resource requirements. 
 
 A `WorkItem` resource can be decomposed into finer grained `WorkItem` resources to be
 used in detailed management. A coarse grained `WorkItem` resource is used to
@@ -240,7 +235,7 @@ aggregate the information described by a set of finer grained `WorkItem` resourc
 
 ### ArtifactContainer
 
-A `ArtifactContainer` resource is a container for 
+An `ArtifactContainer` resource is a container for 
 `Artifact` resources. An `Artifact` resource can be created
 by sending an `HTTP POST` request to a `ArtifactContainer`
 resource.
@@ -254,7 +249,7 @@ resource.
 
 ### Artifact
 
-An `Artifact` resource descrbes a work product that is produced in a project such as design documents,
+An `Artifact` resource describes a work product that is produced in a project such as design documents,
 source code, test report, and so on. A work product described by an `Artifact` resource may be physical or digital.
 
 <div title='Shape of Artifact' 
@@ -293,7 +288,7 @@ resource.
 A `Risk` resource represents a potential problem that must be controlled before it occurs in order to meet the objectives of the project described by a `Project` resource.
 Failure to control the risk may result in a situation that can negatively impact the project such as a schedule delay and quality problems.
 
-If a risk described by a `Risk` resource causes the situation to occer, it typically becomes an issue causing the creation of an  `Issue` resource.
+If a risk described by a `Risk` resource causes the situation to occur, it typically becomes an issue causing the creation of an  `Issue` resource.
 
 <div title='Shape of Risk' 
  data-include='./riskshape.ttl' 
@@ -343,7 +338,7 @@ resource.
 
 ### ManagedItemCollection
 
-`ManagedItemCollection` is a resource shape that represents a super class which abstracts four kinds of collections of managed entities, that is, `Plan`, `Report`, `RiskCollection`, and `IssueCollection`. A `ManagedItemCollection` must belong to a `Project`.
+`ManagedItemCollection` represents common properties of four kinds of collections of managed entities, i.e., `Plan`, `Report`, `RiskCollection`, and `IssueCollection`. A `ManagedItemCollection` must belong to a `Project`.
 
 <div title='Shape of ManagedItemCollection' 
  data-include='./manageditemcollectionshape.ttl' 
@@ -353,9 +348,8 @@ resource.
  data-include-format='html'></div> 
 
 ### RiskCollection
-A `RiskCollection` is a collection, or a snapshot, of `Risk` resources.
-
-Only `Risk` resources can be collected in a `RiskCollection` resource. Examples are a collection of all `Risk`s of the `Project` on a specific date, a collection of `Risk` resources of some category, such as status, priority, related to specific `ScopeItem` resource, and so on.
+A `RiskCollection` is a collection of `Risk` resources.
+Examples of some useful collections are a collection of all `Risk`s of the `Project` on a specific date, a collection of `Risk` resources of some category, such as status, priority, related to specific `ScopeItem` resource, and so on.
 
 <div title='Shape of RiskCollection' 
  data-include='./riskcollectionshape.ttl' 
@@ -379,9 +373,8 @@ created by sending an `HTTP POST` request to an
  data-include-format='html'></div> 
 
 ### IssueCollection
-An `IssueCollection` resource is a collection, or a snapshot, of `Issue` resources.
-
-Only `Issue` resources can be collected in an `IssueCollection` resource. Examples are a collection of all `Issue` resources of the project described by a `Project` resource on a specific date, a collection of `Issue` resources of some category, such as status, priority, related to specific `ScopeItem` resource, and so on.
+An `IssueCollection` resource is a collection of `Issue` resources.
+Examples of some useful collections are a collection of all `Issue` resources of the project described by a `Project` resource on a specific date, a collection of `Issue` resources of some category, such as status, priority, related to specific `ScopeItem` resource, and so on.
 
 <div title='Shape of IssueCollection' 
  data-include='./issuecollectionshape.ttl' 
@@ -405,7 +398,7 @@ A `PlanContainer` resource is a container for `Plan` resources. A
 
 ### Plan
 
-A `Plan` resource is a `ManagedItemCollection` resource which collects `ScopeItems` resources, `WorkItems` resources, and `Artifacts` resources together with `Measures` resources.
+A `Plan` resource is a collection in a project that collects `ScopeItems` resources, `WorkItems` resources, and `Artifacts` resources. Each `Artifacts` resource in the collection has association with `Measures` resources.
 
 <div title='Shape of Plan' 
  data-include='./planshape.ttl' 
@@ -429,9 +422,9 @@ a `ReportContainer` resource.
 
 ### Report
 
-A `Report` resource is a collection, or a snapshot, of `ManagedItem` resources  which is submitted by a supplier for project monitoring.
+A `Report` resource is a collection in a project that collects `ScopeItems` resources, `WorkItems` resources, and `Artifacts` resources. Each `Artifacts` resource has association with `Measurements` resources and `Measures` resources. A `Report` resource has a link to a `Plan` resource for correspondence. This means that the resources in the collection of the `Report` resource must be exactly the same as those in the collection defined by the `Plan` resource.
 
-A `Report` resource is a `ManagedItemCollection` which collects `ScopeItems` resources, `WorkItems` resources, and `Artifacts` resources together with associated `Measurements` resources and `Measures` resources. It represents the situation of the project described by the `Project` resource on a specific date.
+A `Report` resource is used to represent the situation of the project described by the `Project` resource on a specific date with progress information in the form of actual values of date properties of `WorkItems` resources and measurements of `Artifacts` resources.
 
 <div title='Shape of Report' 
  data-include='./reportshape.ttl' 
@@ -453,7 +446,7 @@ resources. A `Measurement` resource can be created by sending an `HTTP POST` req
  data-include-format='html'></div> 
 
 ### Measurement
-A `Measurement` resource links an `Artifact` resource to `Measure` resources that represent actual measures.  It also has the date on which the measures are taken.
+A `Measurement` resource links an `Artifact` resource to `Measure` resources that represent actual measures.  It has the date on which the measures are taken.
 
 <div title='Shape of Measurement' 
  data-include='./measurementshape.ttl' 

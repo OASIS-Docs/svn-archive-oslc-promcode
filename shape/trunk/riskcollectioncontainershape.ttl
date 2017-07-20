@@ -10,7 +10,7 @@
 @base <http://open-services.net/ns/promcode/shapes/1.0/RiskCollectionContainer>.
 
 <> a oslc:ResourceShape ;
-    dcterms:title "Shape resource of a RiskCollectionContainer."^^rdf:XMLLiteral ;
+    dcterms:title "Shape resource of a RiskCollectionContainer resource."^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:RiskCollectionContainer ;
     oslc:property <#contains>,
         <#rdf-type>

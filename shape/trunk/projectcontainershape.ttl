@@ -10,7 +10,7 @@
 @base <http://open-services.net/ns/promcode/shapes/1.0/ProjectContainer>.
 
 <> a oslc:ResourceShape ;
-    dcterms:title "Shape resource of a ProjectContainer."^^rdf:XMLLiteral ;
+    dcterms:title "Shape resource of a ProjectContainer resource."^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:ProjectContainer ;
     oslc:property <#contains>, <#rdf-type>
     .

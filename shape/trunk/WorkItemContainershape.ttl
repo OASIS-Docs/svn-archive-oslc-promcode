@@ -10,7 +10,7 @@
 @base <http://open-services.net/ns/promcode/shapes/1.0/WorkItemContainer>.
 
 <> a oslc:ResourceShape ;
-    dcterms:title "Shape resource of a WorkItemContainer."^^rdf:XMLLiteral ;
+    dcterms:title "Shape resource of a WorkItemContainer resource."^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:WorkItemContainer ;
     oslc:property <#contains>, <#rdf-type>
     .

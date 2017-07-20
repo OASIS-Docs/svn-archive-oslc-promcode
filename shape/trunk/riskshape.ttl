@@ -8,7 +8,7 @@
 @base <http://open-services.net/ns/promcode/shapes/1.0/Risk>.
 
 <> a oslc:ResourceShape ;
-    dcterms:title "Shape resource of a Risk."^^rdf:XMLLiteral ;
+    dcterms:title "Shape resource of a Risk resource."^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:Risk ;
     oslc:property  <#identifiedBy>, <#identifiedDate>, <#stateOfRisk>,
         <#dcterms-identifier> ,
@@ -20,7 +20,7 @@
 
 <#identifiedBy> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:identifiedBy;
-    dcterms:description "identifiedBy is a relation between a Risk resource and ScopeItem resources, WorkItem resources, or Artifact resources. A Risk may be identified by one or more resources." ;
+    dcterms:description "identifiedBy is a relation between a Risk resource and a resource of tyep ScopeItem, WorkItem, Artifact, Risk or Issue. A Risk may be identified by one or more resources." ;
     oslc:name "identifiedBy" ;
     oslc:occurs oslc:Zero-or-many ;
     oslc:valueType oslc:Resource ;
@@ -31,7 +31,7 @@
 
 <#identifiedDate> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:identifiedDate;
-    dcterms:description "identifiedDate is an optional property of a Risk resources. It is the identified date of the risk" ;
+    dcterms:description "identifiedDate is the date on which the risk was identified. It is the identified." ;
     oslc:name "identifiedDate";
     oslc:occurs oslc:Zero-or-one;
     oslc:valueType xsd:dateTime
@@ -39,7 +39,7 @@
 
 <#stateOfRisk> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:stateOfRisk;
-    dcterms:description "stateOfRisk is a relation between a Risk resource and a State resource. The State resource defines a set of values which represent the state of risk." ;
+    dcterms:description "stateOfRisk is a relation between a Risk resource and a State resource. The State resource defines a set of values to represent the state of risk." ;
     oslc:name "stateOfRisk";
     oslc:occurs oslc:exactly-one;
     oslc:valueType oslc:AnyResource
@@ -47,28 +47,28 @@
 
 <#oslc_promcode-sequenceNumber> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:sequenceNumber ;
-    dcterms:description "A unique number which represents an order of each subclass of this ManagedItem.";
+    dcterms:description "A unique number which represents an order of each risk in all the Risk resources of the project.";
 	oslc:name "sequenceNumber" ;
 	oslc:valueType xsd:decimal ;
 	oslc:occurs oslc:Zero-or-one .
 
 <#dcterms-title> a oslc:Property ;
     oslc:propertyDefinition dcterms:title ;
-    dcterms:description "A title string for a ManagedItem and ManagedItemCollection.";
+    dcterms:description "A title string for a Risk resource.";
 	oslc:name "title" ;
 	oslc:valueType rdf:XMLLiteral ;
 	oslc:occurs oslc:Zero-or-one .
 
 <#dcterms-description> a oslc:Property ;
 	oslc:propertyDefinition dcterms:description ;
-	dcterms:description "description is a property of ManagedItem to help human to understand the abstract of the item.";
+	dcterms:description "description is a property to help human to understand the resource.";
 	oslc:name "description" ;
 	oslc:valueType rdf:XMLLiteral ;
 	oslc:occurs oslc:Zero-or-one .
 
 <#dcterms-identifier> a oslc:Property ;
     oslc:propertyDefinition dcterms:identifier ;
-    dcterms:description "A unique identifier for a ManagedItem, ManagedItemCollection and Project. ";
+    dcterms:description "A unique identifier for a Risk resource. ";
 	oslc:name "identifier" ;
 	oslc:valueType xsd:string;
 	oslc:occurs oslc:Exactly-one .
