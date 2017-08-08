@@ -14,7 +14,20 @@ For example, supplier B1 and B2 transform their PM data, B1-specific PM Data and
 
 ## RDF Namespaces
 
-OSLC PROMCODE defines the namespace URI of http://open-services.net/ns/promcode# with a namespace prefix of oslc_promcode.
+OSLC PROMCODE defines the namespace URI of `http://open-services.net/ns/promcode#` with a namespace prefix of `oslc_promcode`.
+
+In addition, OSLC PROMCODE uses the following prefixes:
+
+
+ <table > >
+     <tr><th>Prefix</th><th>Namespace</th></tr>
+     <tr><td>`dcterms `</td><td><a href="http://purl.org/dc/terms/" target="_blank">http://purl.org/dc/terms/</a></td></tr>
+     <tr><td>`foaf`</td><td><a href="http://xmlns.com/foaf/0.1/" target="_blank">http://xmlns.com/foaf/0.1/</a></td></tr>
+     <tr><td>`ldp`</td><td><a href="http://www.w3.org/ns/ldp#" target="_blank">http://www.w3.org/ns/ldp#</a></td></tr> 
+     <tr><td>`rdf`</td><td><a href="http://www.w3.org/1999/02/22-rdf-syntax-ns#" target="_blank">http://www.w3.org/1999/02/22-rdf-syntax-ns#</a></td></tr>
+     <tr><td>`rdfs`</td><td><a href="http://www.w3.org/2000/01/rdf-schema#" target="_blank">http://www.w3.org/2000/01/rdf-schema#</a></td></tr>
+     <tr><td>`xsd`</td><td><a href="http://www.w3.org/2001/XMLSchema#" target="_blank">http://www.w3.org/2001/XMLSchema#</a></td></tr>
+</table>
 
 ## Typographical Conventions and Use of RFC Terms
 

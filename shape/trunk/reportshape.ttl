@@ -9,7 +9,7 @@
 @base <http://open-services.net/ns/promcode/shapes/1.0/Report>.
 
 <> a oslc:ResourceShape ;
-    dcterms:title "Shape resource of a Report resource"^^rdf:XMLLiteral ;
+    dcterms:title "Shape resource of a <code>Report</code> resource"^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:Report ;
     oslc:property <#correspondsTo>,
 <#dcterms-identifier> ,
@@ -22,7 +22,7 @@
     
 <#correspondsTo> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:correspondsTo ;
-    dcterms:description "correspondsTo is a relation between a Report resource and a Plan resource. A Report resource has at most one correspondsTo relation to the corresponding a Plan resource. If the plan is changed, a report is submitted to the new plan" ;
+    dcterms:description "<code>correspondsTo</code> is a relation between a <code>Report</code> resource and a <code>Plan</code> resource. A <code>Report</code> resource has at most one <code>correspondsTo</code> relation to the corresponding a <code>Plan</code> resource. If the plan is changed, a report is submitted to the new plan." ;
     oslc:name "correspondsTo" ;
     oslc:occurs oslc:Zero-or-one;
     oslc:valueType oslc:Resource ;
@@ -33,25 +33,25 @@
 
 <#dcterms-identifier> a oslc:Property ;
     oslc:propertyDefinition dcterms:identifier ;
-    dcterms:description "An identifier for a Report resource." ;
+    dcterms:description "An identifier for a <code>Report</code> resource." ;
     oslc:name "identifier" ;
     oslc:valueType xsd:string ;
     oslc:occurs oslc:Exactly-one .
 <#dcterms-title> a oslc:Property ;
     oslc:propertyDefinition dcterms:title ;
-    dcterms:description "A name of this Report resource." ;
+    dcterms:description "A name of this <code>Report</code> resource." ;
     oslc:name "title" ;
     oslc:valueType rdf:XMLLiteral ;
     oslc:occurs oslc:Zero-or-one .
 <#dcterms-date> a oslc:Property ;
     oslc:propertyDefinition dcterms:date ;
-    dcterms:description "A date on which this Report resource collects member resoruces." ;
+    dcterms:description "A date on which this <code>Report</code> resource collects member resoruces." ;
     oslc:name "date" ;
     oslc:valueType xsd:dateTime ;
     oslc:occurs oslc:Zero-or-one .
 <#belongsTo> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:belongsTo ;
-    dcterms:description "belongsTo is a relation between this Report resource and a Project resources. " ;
+    dcterms:description "<code>belongsTo</code> is a relation between this <code>Report</code> resource and a <code>Project</code> resources. " ;
     oslc:name "belongsTo" ;
     oslc:valueType oslc:Resource ;
     oslc:range oslc_promcode:Project ;
@@ -60,7 +60,7 @@
     oslc:representation oslc:Reference .
 <#collects> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:collects;
-    dcterms:description "collects is a relation between the Report resource and other resources of type Scopeitem, Workitem and Artifact." ;
+    dcterms:description "<code>collects</code> is a relation between the <code>Report</code> resource and other resources of type <code>Scopeitem</code>, <code>Workitem</code> and <code>Artifact</code>. The <code>Report</code> resource collects exactly the same set of resources collected by the <code>Plan</code> resource that is linked by <code>correspondsTo</code> property." ;
     oslc:name "collects" ;
     oslc:valueType oslc:Resource ;
     oslc:occurs oslc:Zero-or-many ;

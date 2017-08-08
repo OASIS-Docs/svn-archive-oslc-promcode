@@ -10,14 +10,14 @@
 @base <http://open-services.net/ns/promcode/shapes/1.0/IssueCollection>.
 
 <> a oslc:ResourceShape ;
-    dcterms:title "Shape resource of an IssueCollection resource."^^rdf:XMLLiteral ;
+    dcterms:title "Shape resource of an <code>IssueCollection</code> resource."^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:IssueCollection ;
     oslc:property <#contains>,
         <#rdf-type>
     .
 <#contains> a oslc:Property ;
     oslc:propertyDefinition ldp:contains ;
-    dcterms:description "contains is a relation between an IssueCollectionContainer resource and an IssueCollection resource.";
+    dcterms:description "<code>ldp:contains</code> is a relation between an <code>IssueCollectionContainer</code> resource and an <code>IssueCollection</code> resource.";
     oslc:name "contains" ;
     oslc:occurs oslc:Zero-or-many ;
     oslc:valueType oslc:Resource ;

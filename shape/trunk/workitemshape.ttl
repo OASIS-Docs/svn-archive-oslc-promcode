@@ -9,7 +9,7 @@
 @base <http://open-services.net/ns/promcode/shapes/1.0/WorkItem>.
 
 <> a oslc:ResourceShape ;
-    dcterms:title "Shape resource of a WorkItem resource" ;
+    dcterms:title "Shape resource of a <code>WorkItem</code> resource" ;
     oslc:name "WorkItem" ;
     oslc:describes oslc_promcode:WorkItem ;
     oslc:property
@@ -29,28 +29,28 @@
 
 <#plannedStartDate> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:plannedStartDate;
-    dcterms:description "plannedStartDate is a property of WorkItem resource. It is the planned start date of the work item. Its value is a date-time." ;
+    dcterms:description "<code>plannedStartDate</code> is a property of WorkItem resource. It is the planned start date of the work item. Its value is of type <code>xsd：date-time</code>." ;
     oslc:name "plannedStartDate" ;
     oslc:valueType xsd:dateTime ;
     oslc:occurs oslc:Zero-or-one
     .
 <#actualStartDate> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:actualStartDate;
-    dcterms:description "actualStartDate is a property of a WorkItem resource. It is the actual start date of the work item. Its value is a dateTime.";
+    dcterms:description "<code>actualStartDate</code> is a property of a <code>WorkItem</code> resource. It is the actual start date of the work item. Its value is of type <code>xsd：dateTime</code>.";
     oslc:name "actualStartDate" ;
     oslc:valueType xsd:dateTime ;
     oslc:occurs oslc:Zero-or-one
     .
 <#plannedEndDate> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:plannedEndDate;
-    dcterms:description "plannedEndDate plannedStartDate is a property of WorkItem resource. It is the planned end date of the work item. Its value is a dateTime." ;
+    dcterms:description "<code>plannedEndDate</code> is a property of a <code>WorkItem</code> resource. It is the planned end date of the work item. Its value is of type <code>xsd：dateTime</code>." ;
     oslc:name "plannedEndDate" ;
     oslc:valueType xsd:dateTime ;
     oslc:occurs oslc:Zero-or-one
     .
 <#actualEndDate> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:actualEndDate;
-    dcterms:description "actualStartDate is a property of a WorkItem resource. It is the actual end date of the work item. Its value is a dateTime." ;
+    dcterms:description "<code>actualStartDate</code> is a property of a <code>WorkItem</code> resource. It is the actual end date of the work item. Its value is of type <code>xsd：dateTime</code>." ;
     oslc:name "actualEndDate" ;
     oslc:valueType xsd:dateTime ;
     oslc:occurs oslc:Zero-or-one
@@ -58,7 +58,7 @@
 
 <#isPartOf> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:isPartOf;
-    dcterms:description "isPartOf is a relation between a child WorkItem resource and its parent WorkItem resource. A WorkItem may have multiple child WorkItem resources." ;
+    dcterms:description "<code>isPartOf</code> is a relation between a child <code>WorkItem</code> resource and its parent <code>WorkItem</code> resource. A <code>WorkItem</code> may have multiple child <code>WorkItem</code> resources." ;
     oslc:name "isPartOf" ;
     oslc:occurs oslc:Zero-or-one ;
     oslc:valueType oslc:Resource ;
@@ -69,7 +69,7 @@
 
 <#requiredBy> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:requiredBy;
-    dcterms:description "requiredBy is a relation between a WorkItem resoruce and a ScopeItem resourece or an Artifact resource. A work item may be required by a scope item or an artifact." ;
+    dcterms:description "<code>requiredBy</code> is a relation between this <code>WorkItem</code> resoruce and a <code>ScopeItem</code> resource or an <code>Artifact</code> resource." ;
     oslc:name "requiredBy" ;
     oslc:occurs oslc:Zero-or-many ;
     oslc:valueType oslc:Resource ;
@@ -82,35 +82,35 @@
 
 <#representedBy> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:representedBy;
-    dcterms:description "representedBy is a relation between a WorkItem resource and people. A work item may be represented by a person who acts as the contact for the work item. This person is responsible for the progress of this work item. This person may or may not actually do the required work." ;
+    dcterms:description "<code>representedBy</code> is a relation between the <code>WorkItem</code> resource and a <code>xsd:Person</code> resource. The <code>foaf:Person</code> resource represents a person to contact on the work described by the <code>WorkItem</code> resource." ;
     oslc:name "representedBy" ;
     oslc:occurs oslc:Zero-or-one;
     oslc:valueType oslc:AnyResource
     .
 <#oslc_promcode-sequenceNumber> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:sequenceNumber ;
-    dcterms:description "A unique number which represents an order of the WorkItem resource in all the WorkItem resource.";
+    dcterms:description "A unique number assigned to this resource which represents a position in the sequential order of all the <code>WorkItem</code> resources of the project.";
 	oslc:name "sequenceNumber" ;
 	oslc:valueType xsd:decimal ;
 	oslc:occurs oslc:Zero-or-one .
 
 <#dcterms-title> a oslc:Property ;
     oslc:propertyDefinition dcterms:title ;
-    dcterms:description "A title string for the WorkItem resource.";
+    dcterms:description "A title string for the <code>WorkItem</code> resource.";
 	oslc:name "title" ;
 	oslc:valueType rdf:XMLLiteral ;
 	oslc:occurs oslc:Zero-or-one .
 
 <#dcterms-description> a oslc:Property ;
 	oslc:propertyDefinition dcterms:description ;
-	dcterms:description "description is a property to help human understand the resource.";
+	dcterms:description "<code>dcterms:description</code> is a property to help human understand the resource.";
 	oslc:name "description" ;
 	oslc:valueType rdf:XMLLiteral ;
 	oslc:occurs oslc:Zero-or-one .
 
 <#dcterms-identifier> a oslc:Property ;
     oslc:propertyDefinition dcterms:identifier ;
-    dcterms:description "A unique identifier for the WorkItem resource. ";
+    dcterms:description "A unique identifier for the <code>WorkItem</code> resource. ";
 	oslc:name "identifier" ;
 	oslc:valueType xsd:string ;
 	oslc:occurs oslc:Exactly-one .

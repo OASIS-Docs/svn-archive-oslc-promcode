@@ -9,7 +9,7 @@
 @base <http://open-services.net/ns/promcode/shapes/1.0/IssueCollection>.
 
 <> a oslc:ResourceShape ;
-    dcterms:title "Shape resource of an IssueCollection resource."^^rdf:XMLLiteral ;
+    dcterms:title "Shape resource of an <code>IssueCollection</code> resource."^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:IssueCollection ;
     oslc:property     <#dcterms-identifier> ,
 <#dcterms-title> ,
@@ -20,7 +20,7 @@
     .
 <#collects> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:collects ;
-    dcterms:description "collects is a relation between an IssueCollection resource and an Issue resource. An IssueCollection resource collects only Issue resources." ;
+    dcterms:description "<code>collects</code> is a relation between an <code>IssueCollection</code> resource and an <code>Issue</code> resource. An <code>IssueCollection</code> resource collects only <code>Issue</code> resources." ;
     oslc:name "collects" ;
     oslc:occurs oslc:Zero-or-many ;
     oslc:valueType oslc:Resource ;
@@ -31,25 +31,25 @@
 
 <#dcterms-identifier> a oslc:Property ;
     oslc:propertyDefinition dcterms:identifier ;
-    dcterms:description "An identifier for a IssueCollection resource." ;
+    dcterms:description "An identifier of the resource." ;
     oslc:name "identifier" ;
     oslc:valueType xsd:string ;
     oslc:occurs oslc:Exactly-one .
 <#dcterms-title> a oslc:Property ;
     oslc:propertyDefinition dcterms:title ;
-    dcterms:description "A name of this IssueCollection resource." ;
+    dcterms:description "A name of this <code>IssueCollection</code> resource." ;
     oslc:name "title" ;
     oslc:valueType rdf:XMLLiteral ;
     oslc:occurs oslc:Zero-or-one .
 <#dcterms-date> a oslc:Property ;
     oslc:propertyDefinition dcterms:date ;
-    dcterms:description "A date on which this IssueCollection resource collects Issue resources." ;
+    dcterms:description "A date on which this <code>IssueCollection</code> resource collects <code>Issue</code> resources." ;
     oslc:name "date" ;
     oslc:valueType xsd:dateTime ;
     oslc:occurs oslc:Zero-or-one .
 <#belongsTo> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:belongsTo ;
-    dcterms:description "belongsTo is a relation between IssueCollection resource and a Project resource. A project has several snapshots until completion. Sometimes a supplier or an acquirer operates several projects in parallel. The supplier or the acquirer identifies which snapshot should belong to a project. " ;
+    dcterms:description "<code>belongsTo</code> is a relation between the <code>IssueCollection</code> resource and a <code>Project</code> resource. An acquirer and/a supplier may have multiple projects in operation. The Project resource linked is used to identify the project this <code>IssuCollection</code> resource belongs to. " ;
     oslc:name "belongsTo" ;
     oslc:valueType oslc:Resource ;
     oslc:range oslc_promcode:Project ;

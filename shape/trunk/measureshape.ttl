@@ -9,7 +9,7 @@
 @base <http://open-services.net/ns/promcode/shapes/1.0/Measure>.
 
 <> a oslc:ResourceShape ;
-    dcterms:title "Shape resource of a Measure resource"^^rdf:XMLLiteral ;
+    dcterms:title "Shape resource of a <code>Measure</code> resource"^^rdf:XMLLiteral ;
     oslc:describes ems:Measure ;
     oslc:property <#dcterms-title>, <#value>,<#unitOfMeasure>, <#metric>,
         <#rdf-type>
@@ -17,28 +17,28 @@
 
 <#dcterms-title> a oslc:Property ;
     oslc:propertyDefinition dcterms:title ;
-    dcterms:description "A name of this Measure resource.";
+    dcterms:description "A name of this <code>Measure</code> resource.";
     oslc:name "title" ;
     oslc:valueType rdf:XMLLiteral ;
     oslc:occurs oslc:Zero-or-one .
 
 <#value> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:value ;
-    dcterms:description "value is a property of a Measure resource. It is either the actual value of a Measurement resourece or the target value of an Artifact resource.";
+    dcterms:description "<code>value</code> is a property of a <code>Measure</code> resource. It is either the actual value of a <code>Measurement</code> resoure or the target value of an <code>Artifact</code> resource.";
     oslc:name "value" ;
     oslc:valueType xsd:decimal ;
     oslc:occurs oslc:Exactly-one .
 
 <#unitOfMeasure> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:unitOfMeasure ;
-    dcterms:description "unitOfMeasure is a relation between a Measure resource and a UnitOfMeasure resource. UnitOfMeaure specifies whether the metric is a rate, a ratio, a quantity, a time, etc.";
+    dcterms:description "<code>unitOfMeasure</code> is a relation between a <code>Measure</code> resource and a <code>UnitOfMeasure</code> resource. <code>UnitOfMeaure</code> specifies whether the metric is a rate, a ratio, a quantity, a time, etc.";
     oslc:name "unitOfMeasure" ;
     oslc:occurs oslc:Zero-or-one ;
     oslc:valueType oslc:Resource
     .
 <#metric> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:metric ;
-    dcterms:description "metric is a relation between a Measure resource and a Metric resource. It defines metric of a Measure resource.";
+    dcterms:description "<code>metric</code> is a relation between a <code>Measure</code> resource and a <code>Metric</code> resource. It defines the metric of a <code>Measure</code> resource.";
     oslc:name "metric" ;
     oslc:occurs oslc:Zero-or-one ;
     oslc:valueType oslc:Resource

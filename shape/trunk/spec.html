@@ -201,13 +201,13 @@ span.note, span.issue { padding: .1em .5em .15em; }
 <body class="h-entry" role="document" id="respecDocument"><div class="head" role="contentinfo" id="respecHeader">
   <p class="logo">
     
-      <a href="http://www.oasis-open.org/"><img src="http://docs.oasis-open.org/templates/OASISLogo.jpg" alt="OASIS" width="203" border="0" height="54"></a>
+      <a href="http://www.oasis-open.org/"><img src="http://docs.oasis-open.org/templates/OASISLogo.jpg" alt="OASIS" border="0" height="54" width="203"></a>
       </p><hr>
     
   <p></p>
   <h1 class="title" id="title" property="dcterms:title">OSLC PROMCODE Interface Specification Version 1.0 –</h1>
   
-  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2017-07-20T09:10:40.000Z" id="x20-july-2017"><time class="dt-published" datetime="2017-07-20">20 July 2017</time></h2>
+  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2017-08-08T02:45:46.000Z" id="x08-august-2017"><time class="dt-published" datetime="2017-08-08">08 August 2017</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -418,7 +418,68 @@ PROMCODE Architecture
 </section>
 <section id="rdf-namespaces" class="level2" typeof="bibo:Chapter" resource="#rdf-namespaces" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_rdf-namespaces"><span class="secno">1.4 </span>RDF Namespaces</h3>
-<p>OSLC PROMCODE defines the namespace URI of http://open-services.net/ns/promcode# with a namespace prefix of oslc_promcode.</p>
+<p>OSLC PROMCODE defines the namespace URI of <code>http://open-services.net/ns/promcode#</code> with a namespace prefix of <code>oslc_promcode</code>.</p>
+<p>In addition, OSLC PROMCODE uses the following prefixes:</p>
+<blockquote>
+</blockquote><table>
+<tbody><tr>
+<th>
+Prefix
+</th>
+<th>
+Namespace
+</th>
+</tr>
+<tr>
+<td>
+<code>dcterms</code>
+</td>
+<td>
+<a href="http://purl.org/dc/terms/" target="_blank">http://purl.org/dc/terms/</a>
+</td>
+</tr>
+<tr>
+<td>
+<code>foaf</code>
+</td>
+<td>
+<a href="http://xmlns.com/foaf/0.1/" target="_blank">http://xmlns.com/foaf/0.1/</a>
+</td>
+</tr>
+<tr>
+<td>
+<code>ldp</code>
+</td>
+<td>
+<a href="http://www.w3.org/ns/ldp#" target="_blank">http://www.w3.org/ns/ldp#</a>
+</td>
+</tr>
+<tr>
+<td>
+<code>rdf</code>
+</td>
+<td>
+<a href="http://www.w3.org/1999/02/22-rdf-syntax-ns#" target="_blank">http://www.w3.org/1999/02/22-rdf-syntax-ns#</a>
+</td>
+</tr>
+<tr>
+<td>
+<code>rdfs</code>
+</td>
+<td>
+<a href="http://www.w3.org/2000/01/rdf-schema#" target="_blank">http://www.w3.org/2000/01/rdf-schema#</a>
+</td>
+</tr>
+<tr>
+<td>
+<code>xsd</code>
+</td>
+<td>
+<a href="http://www.w3.org/2001/XMLSchema#" target="_blank">http://www.w3.org/2001/XMLSchema#</a>
+</td>
+</tr>
+
+</tbody></table>
 </section>
 <section id="typographical-conventions-and-use-of-rfc-terms" class="level2" typeof="bibo:Chapter" resource="#typographical-conventions-and-use-of-rfc-terms" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_typographical-conventions-and-use-of-rfc-terms"><span class="secno">1.5 </span>Typographical Conventions and Use of RFC Terms</h3>
@@ -1303,15 +1364,15 @@ Example of Project Model for Quality Management
 <p>The following sections describe further restrictions and guidance on requirements of [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>].</p>
 <section id="namespaces" class="level2" typeof="bibo:Chapter" resource="#namespaces" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_namespaces"><span class="secno">5.1 </span>Namespaces</h3>
-<p>In addition to the namespace URIs and namespace prefixes oslc, rdf, dcterms and foaf defined in the [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>], PROMCODE defines the namespace URI of http://open-services.net/ns/promcode# with a preferred namespace prefix oslc_promcode. Prefix promcode is used in this specification.</p>
+<p>As defined in <a href="#rdf-namespaces">RDF Namespaces</a>, PROMCODE defines the namespace URI of <code>http://open-services.net/ns/promcode\#</code> with a preferred namespace prefix <code>oslc_promcode</code>. Also, the common URL prefixes given there are used when they are needed.</p>
 </section>
 <section id="service-discovery" class="level2" typeof="bibo:Chapter" resource="#service-discovery" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_service-discovery"><span class="secno">5.2 </span>Service Discovery</h3>
 <p>There are two approaches described in the OSLC Core Version 3.0 Discovery specification [[OSLC-Discovery-3.0]]. A PROMCODE server <em class="rfc2119" title="SHOULD">SHOULD</em> support dynamic incremental discovery which utilizes LDP containers [<cite><a class="bibref" href="#bib-LDP">LDP</a></cite>], and <em class="rfc2119" title="MAY">MAY</em> support static up-front discovery which is compatible with [<cite><a class="bibref" href="#bib-OSLCCore2">OSLCCore2</a></cite>].</p>
 <section id="root-resource" class="level3" typeof="bibo:Chapter" resource="#root-resource" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_root-resource"><span class="secno">5.2.1 </span>Root Resource</h4>
-<p>A PROMCODE server which supports dynamic incremental discovery <em class="rfc2119" title="MUST">MUST</em> sprovide a <a href="#projectcontainer">project container resource</a> as a root resource. The project container resource <em class="rfc2119" title="MUST">MUST</em> be an <a href="http://www.w3.org/TR/ldp/#ldpbc">LDP basic container</a> for <a href="#project-1">project</a> resources.</p>
-<p>A PROMCODE server which supports static up-front discovery <em class="rfc2119" title="MUST">MUST</em> provide service provider catalog as a root resource that has its oslc:domain property set as http://open-services.net/ns/promcode#.</p>
+<p>A PROMCODE server which supports dynamic incremental discovery <em class="rfc2119" title="MUST">MUST</em> provide a <a href="#projectcontainer">ProjectContainer resource</a> as a root resource. The ProjectContainer resource <em class="rfc2119" title="MUST">MUST</em> be an <a href="http://www.w3.org/TR/ldp/#ldpbc">LDP basic container</a> for <a href="#project-1">Project</a> resources.</p>
+<p>A PROMCODE server which supports static up-front discovery <em class="rfc2119" title="MUST">MUST</em> provide service provider catalog as a root resource that has its oslc:domain property set as <code>http://open-services.net/ns/promcode\#</code>.</p>
 <p>The root resource can be retrieved at an implementation dependent URI.</p>
 </section>
 <section id="promcode-ldp-containers" class="level3" typeof="bibo:Chapter" resource="#promcode-ldp-containers" rel="bibo:Chapter">
@@ -1324,13 +1385,13 @@ Example of Project Model for Quality Management
 </span></figcaption>
 </figure>
 <p>Black boxes are PROMCODE resources, orange boxes are PROMCODE LDP containers, and lightblue box is an inline resource.</p>
-<p>Chapter 6 gives definitions of all these resources. In addition to these resources, there are two additional schema definitions: ManagedItem and ManagedItemCollection. These are used only as schemas that abstract common properties of other schemas. Therefore, Fig. 6 does not contain these "abstract" schemas.</p>
+<p>Chapter 6 gives definitions of all these resources. In addition to these resources, there are two additional schema definitions: <a href="#manageditem">ManagedItem</a> and <a href="#manageditemcollection">ManagedItemCollection</a>. These are used only as schemas that abstract common properties of other schemas. Therefore, Fig. 6 does not contain these "abstract" schemas.</p>
 <p>All PROMCODE LDP containers <em class="rfc2119" title="MUST">MUST</em> be an <a href="http://www.w3.org/TR/ldp/#ldpbc">LDP Basic Container</a>.</p>
 </section>
 <section id="discovery" class="level3" typeof="bibo:Chapter" resource="#discovery" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_discovery"><span class="secno">5.2.3 </span>Discovery</h4>
 <p><em>This section is non-normative.</em></p>
-<p>Steps with dynamic incremental discovery proceed as follows. A PROMCODE client sends an http request to a PROMCODE server to access the project container, the top-level resource the server manages. After getting a list of project resources from the container, it can select the project resource of interest. Then, the client can determine if there is a link from the project resource to each of container resources as in Figure 6 (explained in Section 5.4). If a　link to a container exists, resources created by the container are supported by the server. If not, the resources are not supported. For discovery of measurement container, an artifact resource needs to exist and then, the container is obtained by following a link from the artifact resource. Once the existence of each container is assured, the client can send an http OPTIONS message to the container to get a list of all the services supported for the resource created by the container. In this way, a PROMCODE client communicates with a PROMCODE server to get the information on all the resource types the server supports and all the services supported for each of such resource types.</p>
+<p>Steps with dynamic incremental discovery proceed as follows. A PROMCODE client sends an http request to a PROMCODE server to access the project container, the top-level resource the server manages. After getting a list of project resources from the container, it can select the project resource of interest. Then, the client can determine if there is a link from the project resource to each of container resources as in Figure 6 (explained in Section 5.4). If a　link to a container exists, resources created by the container are supported by the server. If not, the resources are not supported. For discovery of <a href="#measurementcontainer">MeasurementContainer</a>, an Artifact resource needs to exist and then, the container is obtained by following a link from the Artifact resource. Once the existence of each container is assured, the client can send an http OPTIONS message to the container to get a list of all the services supported for the resource created by the container. In this way, a PROMCODE client communicates with a PROMCODE server to get the information on all the resource types the server supports and all the services supported for each of such resource types.</p>
 <p>Discovery for static up-front discovery is done as described in OSLC Core 2.0 [<cite><a class="bibref" href="#bib-OSLCCore2">OSLCCore2</a></cite>].</p>
 </section>
 </section>
@@ -1339,24 +1400,24 @@ Example of Project Model for Quality Management
 <p>This section describes frequently used resource operations.</p>
 <section id="create-resources" class="level3" typeof="bibo:Chapter" resource="#create-resources" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_create-resources"><span class="secno">5.3.1 </span>Create Resources</h4>
-<p>A PROMCODE client can create a PROMCODE resource through a corresponding PROMCODE LDP container if the server supports the dynamic incremental discovery or through a corresponding creation factory if the server supports the static up-front discovery. For example, <a href="#plan-1">Plan</a> resource can be created by sending an HTTP POST request to the plan container resource or to an URL of creation factory for Plan resource advertized in Service resource.</p>
-<p>Creation of a measure resource is done as part of creation of an artifact or a measurement as inline resource. Therefore there is no need to use a container for measure resources.</p>
+<p>A PROMCODE client can create a PROMCODE resource through a corresponding PROMCODE LDP container if the server supports the dynamic incremental discovery or through a corresponding creation factory if the server supports the static up-front discovery. For example, <a href="#plan-1">Plan</a> resource can be created by sending an HTTP POST request to the <a href="#plancontainer">PlanContainer</a> resource or to an URL of creation factory for Plan resource advertised in Service resource.</p>
+<p>Creation of a <a href="#measure">Measure</a> resource is done as part of creation of an Artifact resource or a <a href="#measurement">Measurement</a> resource as inline resource. Therefore there is no need to use a container for Measure resources.</p>
 <p>In a PROMCODE server which supports dynamic incremental discovery,</p>
 <ul>
-<li>all the container resources for PlanContainer, ReportContainer, ScopeItemContainer, WorkItemContainer, ArtifactContainer, RiskContainer, IssueContainer, RiskCollectionContainer, and IssueCollectionContainer are created implicitly when a project resource is created, and</li>
-<li>a measurement container resource is created implicitly when an artifact resource is created.</li>
+<li>all the container resources for <a href="#plancontainer">PlanContainer</a>, <a href="#reportcontainer">ReportContainer</a>, <a href="#scopeitemcontainer">ScopeItemContainer</a>, <a href="#workitemcontainer">WorkItemContainer</a>, <a href="#artifactcontainer">ArtifactContainer</a>, <a href="#riskcontainer">RiskContainer</a>, <a href="#issuecontainer">IssueContainer</a>, <a href="#riskcollectioncontainer">RiskCollectionContainer</a>, and <a href="#issuecollectioncontainer">IssueCollectionContainer</a> are created implicitly when a Project resource is created, and</li>
+<li>a <a href="#measurementcontainer">MeasurementContainer</a> resource is created implicitly when an Artifact resource is created.</li>
 </ul>
 </section>
 <section id="update-resources" class="level3" typeof="bibo:Chapter" resource="#update-resources" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_update-resources"><span class="secno">5.3.2 </span>Update Resources</h4>
 <p>A PROMCODE server <em class="rfc2119" title="MAY">MAY</em> support HTTP PUT or HTTP PATCH method to update resources. The detailed behavior is described in [<cite><a class="bibref" href="#bib-LDP">LDP</a></cite>].</p>
-<p>Because a measure is an inline resource, updating the resource in an artifact resource is done by using HTTP PUT or PATCH method of the artifact resource. Updating a measure resource in a measurement resource is done by using HTTP PUT or PATCH method of the measurement resource.</p>
+<p>Because a <a href="#measure">Measure</a> resource is an inline resource, updating the resource in an Artifact resource is done by using HTTP PUT or PATCH method of the artifact resource. Updating a Measure resource in a Measurement resource is done by using HTTP PUT or PATCH method of the Measurement resource.</p>
 </section>
 <section id="delete-resources" class="level3" typeof="bibo:Chapter" resource="#delete-resources" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_delete-resources"><span class="secno">5.3.3 </span>Delete Resources</h4>
 <p>A PROMCODE server <em class="rfc2119" title="MAY">MAY</em> support HTTP DELETE method to delete resources. The detailed behavior is described in [<cite><a class="bibref" href="#bib-LDP">LDP</a></cite>].</p>
-<p>Because a measure is an inline resource, deleting an artifact resource or a measurement resource results in deleting the measure resources implicitly.</p>
-<p>Container resources for PlanContainer, ReportContainer, ScopeItemContainer, WorkItemContainer, ArtifactContainer, RiskContainer, IssueContainer, RiskCollectionContainer, and IssueCollectionContainer are deleted implicitly when the project resource which links to the container resources is deleted. A measurement container resource is deleted implicitly when the artifact resource which has the measurement Container resource is deleted.</p>
+<p>Because a <a href="#measure">Measure</a> resource is an inline resource, deleting an Artifact resource or a Measurement resource results in deleting the Measure resource implicitly.</p>
+<p>Container resources for PlanContainer, ReportContainer, ScopeItemContainer, WorkItemContainer, ArtifactContainer, RiskContainer, IssueContainer, RiskCollectionContainer, and IssueCollectionContainer are deleted implicitly when the Project resource which links to the container resources is deleted. A MeasurementContainer resource is deleted implicitly when the artifact resource which has the MeasurementContainer resource is deleted.</p>
 </section>
 </section>
 <section id="query-capabilities" class="level2" typeof="bibo:Chapter" resource="#query-capabilities" rel="bibo:Chapter">
@@ -1373,7 +1434,7 @@ Example of Project Model for Quality Management
 <h3 aria-level="2" role="heading" id="h3_http-requests-on-promcode-resources"><span class="secno">6.1 </span>HTTP Requests on PROMCODE Resources</h3>
 <p>Class as defined in [<cite><a class="bibref" href="#bib-rdf-schema">rdf-schema</a></cite>] is used as a grouping of resources in PROMCODE. Every PROMCODE resource is a member of some class and has a type property whose value is the class it belongs to. PROMCODE resources are categorized into three kinds: containers when they are used, inline resources, and top-level resources.</p>
 <p>Containers are LDP container resources. Containers <em class="rfc2119" title="MUST">MUST</em> accept GET requests which returns the resource with their contents URI as <code>ldp:contains</code> range. Containers <em class="rfc2119" title="MAY">MAY</em> accept POST requests to generate new corresponding resource as their contents.</p>
-<p>A <code>Measure</code> is an inline resource which can exist inside of an <code>Artifact</code> or a <code>Measurement</code> resource. Thus it only accepts GET request which returns the contents. To provide support of updating <code>Measure</code> resources, PROMCODE servers <em class="rfc2119" title="MAY">MAY</em> support PUT or PATCH (or both) on <code>Artifact</code> or <code>Measurement</code> resources.</p>
+<p>A <code>Measure</code> resource is an inline resource which can exist inside of an <code>Artifact</code> resource or a <code>Measurement</code> resource. Thus it only accepts GET request which returns the contents. To provide support of updating <code>Measure</code> resources, PROMCODE servers <em class="rfc2119" title="MAY">MAY</em> support PUT or PATCH (or both) on <code>Artifact</code> or <code>Measurement</code> resources.</p>
 <p>Top-level resources are represented as references for the range of properties. PROMCODE servers <em class="rfc2119" title="MAY">MAY</em> support POST request on corresponding containers to create, PUT/PATCH request on their URL to update, DELETE on their URL to remove them. PROMCODE servers <em class="rfc2119" title="MUST">MUST</em> provide GET request support to provide the contents.</p>
 <p>PROMCODE servers support following HTTP requests for PROMCODE resources. PROMCODE servers <em class="rfc2119" title="MUST">MUST</em> support GET requests and <em class="rfc2119" title="MAY">MAY</em> support PUT, POST, PATCH and DELETE requests.</p>
 <table class="simple" width="70%">
@@ -1529,8 +1590,8 @@ Deletes the resource.
 </td>
 </tr>
 </tbody></table>
-<p>In addition to these resources explained, there are two additional resources used in this specification: ManagedItem and ManagedItemCollection. These are used as "abstract class" of some top-level resources. More specifically, ManagedItem is a resource that abstracts common properties of ScopeItem, WorkItem, Artifact, Issue and Risks. ManagedItemCollection abstracts common properties of Plan, Report, RiskCollection and IssueCollection. ManagedItem and ManagedItemCollection do not have containers. These resources exist when server starts its operations. These resources are used to define "subclass resources" by using property extension of resource shape of the "subclass resources".</p>
-<p>GET operations of ManagedItemCollection should support a flag generateDocument to return document representation of the collection. This applies to GET operations of Plan, Report, RiskCollection and IssueCollection. When the flag is set to True, GET returns a document that represents the collection regardless of its representation. If the flag is set to false, it returns the representation of the property of the collection defined.</p>
+<p>In addition to these resources explained, there are two additional resources used in this specification: <code>ManagedItem</code> and <code>ManagedItemCollection</code>. These are used as "abstract class" of some top-level resources. More specifically, <code>ManagedItem</code> is a resource that abstracts common properties of <code>ScopeItem</code>, <code>WorkItem</code>, <code>Artifact</code>, <code>Issue</code> and <code>Risk</code>. Also, <code>ManagedItemCollection</code> abstracts common properties of <code>Plan</code>, <code>Report</code>, <code>RiskCollection</code> and <code>IssueCollection</code>. Neither <code>ManagedItem</code> nor <code>ManagedItemCollection</code> has a container. These resources exist when server starts its operations. These resources are used to define "subclass resources" by extending their properties in the resource shapes of their subclass resources.</p>
+<p>GET operations of <code>ManagedItemCollection</code> should support a flag generateDocument to return document representation of the collection. This applies to GET operations of <code>Plan</code>, <code>Report</code>, <code>RiskCollection</code> and <code>IssueCollection</code>. When the flag is set to True, GET returns a document that represents the collection regardless of its representation. If the flag is set to false, it returns the representation of the property of the collection defined.</p>
 </section>
 <section id="resource-shape" class="level2" typeof="bibo:Chapter" resource="#resource-shape" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_resource-shape"><span class="secno">6.2 </span>Resource Shape</h3>
@@ -1546,12 +1607,11 @@ Deletes the resource.
 </p>
 
 <h4 id="conventions-1">Conventions</h4>
-<p>In this section, Resource Shape is represented in RDF+Turtle format[<cite><a class="bibref" href="#bib-turtle-20140225">turtle-20140225</a></cite>]. The following common URI prefixes are used throughout this section.</p>
+<p>In this section, Resource Shape is represented in RDF+Turtle format [<cite><a class="bibref" href="#bib-turtle-20140225">turtle-20140225</a></cite>]. The common URI prefixes given in <a href="#rdf-namespaces">RDF Namespaces</a> are used throughout this section. When there is no prefix, it is assumed that there is a prefix <code>oslc-promde:</code>.</p>
 <div class="example"><div class="example-title"><span>Example 3</span></div><pre class="example"><code>    @prefix rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
     @prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
     @prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
     @prefix oslc: &lt;http://open-services.net/ns/core#&gt; .
-    @prefix ext: &lt;http://ww.w3.org/TODO:extendsShapeNameSpace&gt; .
     @prefix ems: &lt;http://open-services.net/ns/ems#&gt; .
     @prefix ldp: &lt;http://www.w3.org/ns/ldp#&gt; .
     @prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .</code></pre></div>
@@ -1563,7 +1623,7 @@ Deletes the resource.
 <ul>
 <li><strong>Name:</strong> <code>promcode#ProjectContainer</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#ProjectContainer</code></li>
-<li><strong>Summary:</strong> Shape resource of a ProjectContainer resource.</li>
+<li><strong>Summary:</strong> Shape resource of a <code>ProjectContainer</code> resource.</li>
 
 </ul>
 
@@ -1591,7 +1651,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:Project</code></td>
-  <td>contains is a relation between a ProjectContainer resource and a Project resource.</td>
+  <td><code>ldp:contains</code> is a relation between a <code>ProjectContainer</code> resource and a <code>Project</code> resource.</td>
 </tr>
 
 <tr>
@@ -1613,7 +1673,7 @@ Deletes the resource.
 <ul>
 <li><strong>Name:</strong> <code>promcode#Project</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#Project</code></li>
-<li><strong>Summary:</strong> Shape resource of a Project resource.</li>
+<li><strong>Summary:</strong> Shape resource of a <code>Project</code> resource.</li>
 
 </ul>
 
@@ -1641,7 +1701,7 @@ Deletes the resource.
   <td>XMLLiteral</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>description is a property of a Project resource to help human to understand the project.</td>
+  <td><code>dcterms:description</code> is a property of a <code>Project</code> resource to help human understand the project.</td>
 </tr>
 
 <tr>
@@ -1651,7 +1711,7 @@ Deletes the resource.
   <td>string</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A unique identifier for a Project resource.</td>
+  <td>A unique identifier for a <code>Project</code> resource.</td>
 </tr>
 
 <tr>
@@ -1661,7 +1721,7 @@ Deletes the resource.
   <td>XMLLiteral</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A title string for a Project resource.</td>
+  <td>A title string for a <code>Project</code> resource.</td>
 </tr>
 
 <tr>
@@ -1671,7 +1731,7 @@ Deletes the resource.
   <td>dateTime</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>actualEndDate is a property of Project resource that describes actual end date of the project. Its value is a dateTime.</td>
+  <td><code>actualEndDate</code> is a property of <code>Project</code> resource that describes actual end date of the project. Its value is of type <code>xsd：dateTime</code>.</td>
 </tr>
 
 <tr>
@@ -1681,7 +1741,7 @@ Deletes the resource.
   <td>dateTime</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>actualStartDate is a property of a Project resource. It is the actual start date of the project. Its value is a dateTime.</td>
+  <td><code>actualStartDate</code> is a property of a <code>Project</code> resource. It is the actual start date of the project. Its value is of type <code>xsd：dateTime</code>.</td>
 </tr>
 
 <tr>
@@ -1691,7 +1751,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:ArtifactContainer</code></td>
-  <td>artifactContainer is a relation between a Project resource and an ArtifactContainer resource.</td>
+  <td><code>artifactContainer</code> is a relation between a <code>Project</code> resource and an <code>ArtifactContainer</code> resource.</td>
 </tr>
 
 <tr>
@@ -1701,7 +1761,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:IssueCollectionContainer</code></td>
-  <td>issueCollectionContainer is a relation between a Project resource and an IssueCollectionContainer resource.</td>
+  <td><code>issueCollectionContainer</code> is a relation between a <code>Project</code> resource and an <code>IssueCollectionContainer</code> resource.</td>
 </tr>
 
 <tr>
@@ -1711,7 +1771,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:IssueContainer</code></td>
-  <td>issueContainer is a relation between a Project resource and an IssueContainer resource.</td>
+  <td><code>issueContainer</code> is a relation between a <code>Project</code> resource and an <code>IssueContainer</code> resource.</td>
 </tr>
 
 <tr>
@@ -1721,7 +1781,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Either</td>
   <td>Unspecified</td>
-  <td>metricOfScopeItemSize is a relation between a Project resource and a Metric resource. It defines a metric of size which all the ScopeItem resources in the project refer to.</td>
+  <td><code>metricOfScopeItemSize</code> is a relation between a <code>Project</code> resource and a <code>Metric</code> resource. It defines a metric of size which all the <code>ScopeItem</code> resources refer to in the project.</td>
 </tr>
 
 <tr>
@@ -1731,7 +1791,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:PlanContainer</code></td>
-  <td>planContainer is a relation between a Project resource and a PlanContainer resource.</td>
+  <td><code>planContainer</code> is a relation between a <code>Project</code> resource and a <code>PlanContainer</code> resource.</td>
 </tr>
 
 <tr>
@@ -1741,7 +1801,7 @@ Deletes the resource.
   <td>dateTime</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>plannedEndDate is a property of a Project resource. It is the planned end date of the project. Its value is a dateTime.</td>
+  <td><code>plannedEndDate</code> is a property of a <code>Project</code> resource. It is the planned end date of the project. Its value is of type <code>xsd：dateTime</code>.</td>
 </tr>
 
 <tr>
@@ -1751,7 +1811,7 @@ Deletes the resource.
   <td>dateTime</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>plannedStartDate is a property of a Project resource. It is the planned start date of the project. Its value is a dateTime.</td>
+  <td><code>plannedStartDate</code> is a property of a <code>Project</code> resource. It is the planned start date of the project. Its value is of type <code>xsd：dateTime</code>.</td>
 </tr>
 
 <tr>
@@ -1761,7 +1821,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:ReportContainer</code></td>
-  <td>reportContainer is a relation between a Project resource and a Report resource.</td>
+  <td><code>reportContainer</code> is a relation between a <code>Project</code> resource and a <code>Report</code> resource.</td>
 </tr>
 
 <tr>
@@ -1771,7 +1831,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:RiskCollectionContainer</code></td>
-  <td>riskCollectionContainer is a relation between a Project resource and a RiskCollectionContainer resource.</td>
+  <td><code>riskCollectionContainer</code> is a relation between a <code>Project</code> resource and a <code>RiskCollectionContainer</code> resource.</td>
 </tr>
 
 <tr>
@@ -1781,7 +1841,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:RiskContainer</code></td>
-  <td>riskContainer is a relation between a Project resource and a RiskContainer resource.</td>
+  <td><code>riskContainer</code> is a relation between a <code>Project</code> resource and a <code>RiskContainer</code> resource.</td>
 </tr>
 
 <tr>
@@ -1791,7 +1851,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:ScopeItemContainer</code></td>
-  <td>scopeItemContainer is a relation between a Project resource and a ScopeItemContainer resorce.</td>
+  <td><code>scopeItemContainer</code> is a relation between a <code>Project</code> resource and a <code>ScopeItemContainer</code> resorce.</td>
 </tr>
 
 <tr>
@@ -1801,7 +1861,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Either</td>
   <td>Unspecified</td>
-  <td>unitOfScopeItemSize is a relation between a Project resources and a UnitOfMeasure resource. It specifies whether the metric is a rate, a ratio, a quantity, a time, and so on for all the ScopeItems in the project. </td>
+  <td><code>unitOfScopeItemSize</code> is a relation between a <code>Project</code> resources and a <code>UnitOfMeasure</code> resource. It specifies whether the metric is a rate, a ratio, a quantity, a time, and so on for all the <code>ScopeItem</code> resources in the project. </td>
 </tr>
 
 <tr>
@@ -1811,7 +1871,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:WorkItemContainer</code></td>
-  <td>workItemContainer is a relation between a Project resource and a WorkItemContainer resource.</td>
+  <td><code>workItemContainer</code> is a relation between a <code>Project</code> resource and a <code>WorkItemContainer</code> resource.</td>
 </tr>
 
 <tr>
@@ -1833,7 +1893,7 @@ Deletes the resource.
 <ul>
 <li><strong>Name:</strong> <code>promcode#ManagedItem</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#ManagedItem</code></li>
-<li><strong>Summary:</strong> Shape resource for ManagedItem.</li>
+<li><strong>Summary:</strong> Shape resource for <code>ManagedItem</code>.</li>
 
 </ul>
 
@@ -1861,7 +1921,7 @@ Deletes the resource.
   <td>XMLLiteral</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>description is a property to help human understand the resource.</td>
+  <td><code>dcterms:description</code> is a property to help human understand the resource.</td>
 </tr>
 
 <tr>
@@ -1871,7 +1931,7 @@ Deletes the resource.
   <td>string</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A unique identifier for a ManagedItem resource. </td>
+  <td>A unique identifier for a <code>ManagedItem</code> resource. </td>
 </tr>
 
 <tr>
@@ -1881,7 +1941,7 @@ Deletes the resource.
   <td>XMLLiteral</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A title string for a ManagedItem resource.</td>
+  <td>A title string for a <code>ManagedItem</code> resource.</td>
 </tr>
 
 <tr>
@@ -1891,7 +1951,7 @@ Deletes the resource.
   <td>decimal</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A unique number which represents an order of each resource of type ManagedItem.</td>
+  <td>A unique number assigned to the resource which represents a position in the sequential order of resources of the same type of <code>ManagedItem</code>.</td>
 </tr>
 
 <tr>
@@ -1913,7 +1973,7 @@ Deletes the resource.
 <ul>
 <li><strong>Name:</strong> <code>promcode#ScopeItemContainer</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#ScopeItemContainer</code></li>
-<li><strong>Summary:</strong> Shape resource of a ScopeItemContainer resource.</li>
+<li><strong>Summary:</strong> Shape resource of a <code>ScopeItemContainer</code> resource.</li>
 
 </ul>
 
@@ -1941,7 +2001,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:ScopeItem</code></td>
-  <td>contains is a relation between a ScopeItemContainer resource and a ScopeItem resource.</td>
+  <td><code>ldp:contains</code> is a relation between a <code>ScopeItemContainer</code> resource and a <code>ScopeItem</code> resource.</td>
 </tr>
 
 <tr>
@@ -1963,7 +2023,7 @@ Deletes the resource.
 <ul>
 <li><strong>Name:</strong> <code>promcode#ScopeItem</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#ScopeItem</code></li>
-<li><strong>Summary:</strong> Shape resource of a ScopeItem resource</li>
+<li><strong>Summary:</strong> Shape resource of a <code>ScopeItem</code> resource</li>
 
 </ul>
 
@@ -1991,7 +2051,7 @@ Deletes the resource.
   <td>XMLLiteral</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>description is a property to help human understand the resource.</td>
+  <td><code>dcterms:description</code> is a property to help human understand the resource.</td>
 </tr>
 
 <tr>
@@ -2001,7 +2061,7 @@ Deletes the resource.
   <td>string</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A unique identifier for a ScopeItemresource. </td>
+  <td>A unique identifier for a <code>ScopeItem</code> resource. </td>
 </tr>
 
 <tr>
@@ -2011,7 +2071,7 @@ Deletes the resource.
   <td>XMLLiteral</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A title string for a ScopeItem resource.</td>
+  <td>A title string for a <code>ScopeItem</code> resource.</td>
 </tr>
 
 <tr>
@@ -2021,7 +2081,7 @@ Deletes the resource.
   <td>decimal</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>actualSize is a property for actual development size for a ScopItem resource.</td>
+  <td><code>actualSize</code> is a property for actual development size for a <code>ScopItem</code> resource.</td>
 </tr>
 
 <tr>
@@ -2031,7 +2091,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:ScopeItem</code></td>
-  <td>isPartOf is a relation between a child ScopeItem resource and its parent ScopeItem resource. A ScopeItem resource may have multiple child ScopeItem resources.</td>
+  <td><code>isPartOf</code> is a relation between a child <code>ScopeItem</code> resource and its parent <code>ScopeItem</code> resource. A <code>ScopeItem</code> resource may have multiple child <code>ScopeItem</code> resources.</td>
 </tr>
 
 <tr>
@@ -2041,7 +2101,7 @@ Deletes the resource.
   <td>decimal</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>plannedSize is a property for estimated development size for a ScopItem resource.</td>
+  <td><code>plannedSize</code> is a property for estimated development size for a <code>ScopItem</code> resource.</td>
 </tr>
 
 <tr>
@@ -2051,7 +2111,7 @@ Deletes the resource.
   <td>decimal</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A unique number which represents an order of the reesource in all the ScopeItem resources of the project.</td>
+  <td>A unique number assigned to this resource which represents a position in the sequential order of all the <code>ScopeItem</code> resources of the project.</td>
 </tr>
 
 <tr>
@@ -2073,7 +2133,7 @@ Deletes the resource.
 <ul>
 <li><strong>Name:</strong> <code>promcode#WorkItemContainer</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#WorkItemContainer</code></li>
-<li><strong>Summary:</strong> Shape resource of a WorkItemContainer resource.</li>
+<li><strong>Summary:</strong> Shape resource of a <code>WorkItemContainer</code> resource.</li>
 
 </ul>
 
@@ -2101,7 +2161,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:WorkItem</code></td>
-  <td>contains is a relation between a WorkItemContainer resource and a WorkItem resource.</td>
+  <td><code>ldp:contains</code> is a relation between a <code>WorkItemContainer</code> resource and a <code>WorkItem</code> resource.</td>
 </tr>
 
 <tr>
@@ -2124,7 +2184,7 @@ Deletes the resource.
 <ul>
 <li><strong>Name:</strong> <code>promcode#WorkItem</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#WorkItem</code></li>
-<li><strong>Summary:</strong> Shape resource of a WorkItem resource</li>
+<li><strong>Summary:</strong> Shape resource of a <code>WorkItem</code> resource</li>
 
 </ul>
 
@@ -2152,7 +2212,7 @@ Deletes the resource.
   <td>XMLLiteral</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>description is a property to help human understand the resource.</td>
+  <td><code>dcterms:description</code> is a property to help human understand the resource.</td>
 </tr>
 
 <tr>
@@ -2162,7 +2222,7 @@ Deletes the resource.
   <td>string</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A unique identifier for the WorkItem resource. </td>
+  <td>A unique identifier for the <code>WorkItem</code> resource. </td>
 </tr>
 
 <tr>
@@ -2172,7 +2232,7 @@ Deletes the resource.
   <td>XMLLiteral</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A title string for the WorkItem resource.</td>
+  <td>A title string for the <code>WorkItem</code> resource.</td>
 </tr>
 
 <tr>
@@ -2182,7 +2242,7 @@ Deletes the resource.
   <td>dateTime</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>actualStartDate is a property of a WorkItem resource. It is the actual end date of the work item. Its value is a dateTime.</td>
+  <td><code>actualStartDate</code> is a property of a <code>WorkItem</code> resource. It is the actual end date of the work item. Its value is of type <code>xsd：dateTime</code>.</td>
 </tr>
 
 <tr>
@@ -2192,7 +2252,7 @@ Deletes the resource.
   <td>dateTime</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>actualStartDate is a property of a WorkItem resource. It is the actual start date of the work item. Its value is a dateTime.</td>
+  <td><code>actualStartDate</code> is a property of a <code>WorkItem</code> resource. It is the actual start date of the work item. Its value is of type <code>xsd：dateTime</code>.</td>
 </tr>
 
 <tr>
@@ -2202,7 +2262,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:WorkItem</code></td>
-  <td>isPartOf is a relation between a child WorkItem resource and its parent WorkItem resource. A WorkItem may have multiple child WorkItem resources.</td>
+  <td><code>isPartOf</code> is a relation between a child <code>WorkItem</code> resource and its parent <code>WorkItem</code> resource. A <code>WorkItem</code> may have multiple child <code>WorkItem</code> resources.</td>
 </tr>
 
 <tr>
@@ -2212,7 +2272,7 @@ Deletes the resource.
   <td>dateTime</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>plannedEndDate plannedStartDate is a property of WorkItem resource. It is the planned end date of the work item. Its value is a dateTime.</td>
+  <td><code>plannedEndDate</code> is a property of a <code>WorkItem</code> resource. It is the planned end date of the work item. Its value is of type <code>xsd：dateTime</code>.</td>
 </tr>
 
 <tr>
@@ -2222,7 +2282,7 @@ Deletes the resource.
   <td>dateTime</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>plannedStartDate is a property of WorkItem resource. It is the planned start date of the work item. Its value is a date-time.</td>
+  <td><code>plannedStartDate</code> is a property of WorkItem resource. It is the planned start date of the work item. Its value is of type <code>xsd：date-time</code>.</td>
 </tr>
 
 <tr>
@@ -2232,7 +2292,7 @@ Deletes the resource.
   <td>AnyResource</td>
   <td>Either</td>
   <td>Unspecified</td>
-  <td>representedBy is a relation between a WorkItem resource and people. A work item may be represented by a person who acts as the contact for the work item. This person is responsible for the progress of this work item. This person may or may not actually do the required work.</td>
+  <td><code>representedBy</code> is a relation between the <code>WorkItem</code> resource and a <code>xsd:Person</code> resource. The <code>foaf:Person</code> resource represents a person to contact on the work described by the <code>WorkItem</code> resource.</td>
 </tr>
 
 <tr>
@@ -2242,7 +2302,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:Artifact</code>, <code>oslc_promcode:ScopeItem</code></td>
-  <td>requiredBy is a relation between a WorkItem resoruce and a ScopeItem resourece or an Artifact resource. A work item may be required by a scope item or an artifact.</td>
+  <td><code>requiredBy</code> is a relation between this <code>WorkItem</code> resoruce and a <code>ScopeItem</code> resource or an <code>Artifact</code> resource.</td>
 </tr>
 
 <tr>
@@ -2252,7 +2312,7 @@ Deletes the resource.
   <td>decimal</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A unique number which represents an order of the WorkItem resource in all the WorkItem resource.</td>
+  <td>A unique number assigned to this resource which represents a position in the sequential order of all the <code>WorkItem</code> resources of the project.</td>
 </tr>
 
 <tr>
@@ -2274,7 +2334,7 @@ Deletes the resource.
 <ul>
 <li><strong>Name:</strong> <code>promcode#ArtifactContainer</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#ArtifactContainer</code></li>
-<li><strong>Summary:</strong> Shape resource of a ArtifactContainer resource.</li>
+<li><strong>Summary:</strong> Shape resource of a <code>ArtifactContainer</code> resource.</li>
 
 </ul>
 
@@ -2302,7 +2362,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:Artifact</code></td>
-  <td>contains is a relation between a ArtifactContainer resourece and Artifact resource.</td>
+  <td><code>ldp:contains</code> is a relation between the <code>ArtifactContainer</code> resource and <code>Artifact</code> resources.</td>
 </tr>
 
 <tr>
@@ -2324,7 +2384,7 @@ Deletes the resource.
 <ul>
 <li><strong>Name:</strong> <code>promcode#Artifact</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#Artifact</code></li>
-<li><strong>Summary:</strong> Shape resource of an Artifact resource.</li>
+<li><strong>Summary:</strong> Shape resource of an <code>Artifact</code> resource.</li>
 
 </ul>
 
@@ -2352,7 +2412,7 @@ Deletes the resource.
   <td>XMLLiteral</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>description is a property to help human understand the resource.</td>
+  <td><code>dcterms:description</code> is a property to help human understand the resource.</td>
 </tr>
 
 <tr>
@@ -2362,7 +2422,7 @@ Deletes the resource.
   <td>string</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A unique identifier for an Artifact resource.</td>
+  <td>A unique identifier for the resource.</td>
 </tr>
 
 <tr>
@@ -2372,7 +2432,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:Artifact</code></td>
-  <td>isPartOf is a relation between a child Artifact resource and its parent Artifact resource. An Artifact may have multiple child WorkItem resources.</td>
+  <td><code>isPartOf</code> is a relation between a child <code>Artifact</code> resource and its parent <code>Artifact</code> resource. An <code>Artifact</code> resource may have multiple child <code>WorkItem</code> resources.</td>
 </tr>
 
 <tr>
@@ -2382,7 +2442,7 @@ Deletes the resource.
   <td>XMLLiteral</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A title string of the Artifact resource.</td>
+  <td>A title string of the resource.</td>
 </tr>
 
 <tr>
@@ -2392,7 +2452,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Inline</td>
   <td><code>oslc_promcode:Measurement</code></td>
-  <td>latestMeasurement is a relation between an Artifact resourece and a Measurement resource which has the latest date property.</td>
+  <td><code>latestMeasurement</code> is a relation between an <code>Artifact</code> resourece and a <code>Measurement</code> resource which has the latest date property.</td>
 </tr>
 
 <tr>
@@ -2402,7 +2462,8 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:MeasurementContainer</code></td>
-  <td>measurementContainer is a relation between an Artifact resource and a MeasurementContainer resource.</td>
+  <td><code>measurementContainer</code> is a relation between an <code>Artifact</code> resource and a <code>MeasurementContainer</code> resource.,
+    code&gt;MeasurementContainer resource.</td>
 </tr>
 
 <tr>
@@ -2412,7 +2473,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:WorkItem</code>, <code>oslc_promcode:ScopeItem</code></td>
-  <td>producedFor is a relation between an Artifact resource and a ScopeItem resource or WorkItem resorces. Artifact is produced as implementation of the ScopeItem or as a deliverable of the WorkItem.</td>
+  <td><code>producedFor</code> is a relation between an <code>Artifact</code> resource and a <code>ScopeItem</code> resource or a <code>WorkItem</code> resorce. <code>Artifact</code> is produced as a result of implementation of the <code>ScopeItem</code> resources or as a result of the work described by the <code>WorkItem</code> resource.</td>
 </tr>
 
 <tr>
@@ -2422,7 +2483,7 @@ Deletes the resource.
   <td>decimal</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A unique number which represents an order of all Artifact resources of the project.</td>
+  <td>A unique number assigned to this resource which represents a position in the sequential order of all <code>Artifact</code> resources of the project.</td>
 </tr>
 
 <tr>
@@ -2432,7 +2493,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Inline</td>
   <td><code>oslc_promcode:Measure</code></td>
-  <td>targets is a relation between an Artifact resource and a Measure resource. The Measure is an inline resource of the Artifact resourece.</td>
+  <td><code>targets</code> is a relation between an <code>Artifact</code> resource and a <code>Measure</code> resource. The <code>Measure</code> is an inline resource of the <code>Artifact</code> resource.</td>
 </tr>
 
 <tr>
@@ -2454,7 +2515,7 @@ Deletes the resource.
 <ul>
 <li><strong>Name:</strong> <code>ems#Measure</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/ems#Measure</code></li>
-<li><strong>Summary:</strong> Shape resource of a Measure resource</li>
+<li><strong>Summary:</strong> Shape resource of a <code>Measure</code> resource</li>
 
 </ul>
 
@@ -2482,7 +2543,7 @@ Deletes the resource.
   <td>XMLLiteral</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A name of this Measure resource.</td>
+  <td>A name of this <code>Measure</code> resource.</td>
 </tr>
 
 <tr>
@@ -2492,7 +2553,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Either</td>
   <td>Unspecified</td>
-  <td>metric is a relation between a Measure resource and a Metric resource. It defines metric of a Measure resource.</td>
+  <td><code>metric</code> is a relation between a <code>Measure</code> resource and a <code>Metric</code> resource. It defines the metric of a <code>Measure</code> resource.</td>
 </tr>
 
 <tr>
@@ -2502,7 +2563,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Either</td>
   <td>Unspecified</td>
-  <td>unitOfMeasure is a relation between a Measure resource and a UnitOfMeasure resource. UnitOfMeaure specifies whether the metric is a rate, a ratio, a quantity, a time, etc.</td>
+  <td><code>unitOfMeasure</code> is a relation between a <code>Measure</code> resource and a <code>UnitOfMeasure</code> resource. <code>UnitOfMeaure</code> specifies whether the metric is a rate, a ratio, a quantity, a time, etc.</td>
 </tr>
 
 <tr>
@@ -2512,7 +2573,7 @@ Deletes the resource.
   <td>decimal</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>value is a property of a Measure resource. It is either the actual value of a Measurement resourece or the target value of an Artifact resource.</td>
+  <td><code>value</code> is a property of a <code>Measure</code> resource. It is either the actual value of a <code>Measurement</code> resoure or the target value of an <code>Artifact</code> resource.</td>
 </tr>
 
 <tr>
@@ -2534,7 +2595,7 @@ Deletes the resource.
 <ul>
 <li><strong>Name:</strong> <code>promcode#RiskContainer</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#RiskContainer</code></li>
-<li><strong>Summary:</strong> Shape resource of a RiskContainer resource.</li>
+<li><strong>Summary:</strong> Shape resource of a <code>RiskContainer</code> resource.</li>
 
 </ul>
 
@@ -2562,7 +2623,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:Risk</code></td>
-  <td>contains is a relation between a RiskContainer resource and a Risk resource.</td>
+  <td><code>ldp:contains</code> is a relation between a <code>RiskContainer</code> resource and a <code>Risk</code> resource.</td>
 </tr>
 
 <tr>
@@ -2585,7 +2646,7 @@ Deletes the resource.
 <ul>
 <li><strong>Name:</strong> <code>promcode#Risk</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#Risk</code></li>
-<li><strong>Summary:</strong> Shape resource of a Risk resource.</li>
+<li><strong>Summary:</strong> Shape resource of a <code>Risk</code> resource.</li>
 
 </ul>
 
@@ -2613,7 +2674,7 @@ Deletes the resource.
   <td>XMLLiteral</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>description is a property to help human to understand the resource.</td>
+  <td><code>dcterms:description</code> is a property to help human to understand the resource.</td>
 </tr>
 
 <tr>
@@ -2623,7 +2684,7 @@ Deletes the resource.
   <td>string</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A unique identifier for a Risk resource. </td>
+  <td>A unique identifier for a <code>Risk</code> resource. </td>
 </tr>
 
 <tr>
@@ -2633,7 +2694,7 @@ Deletes the resource.
   <td>XMLLiteral</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A title string for a Risk resource.</td>
+  <td>A title string for a <code>Risk</code> resource.</td>
 </tr>
 
 <tr>
@@ -2643,7 +2704,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Either</td>
   <td><code>oslc_promcode:ManagedItem</code></td>
-  <td>identifiedBy is a relation between a Risk resource and a resource of tyep ScopeItem, WorkItem, Artifact, Risk or Issue. A Risk may be identified by one or more resources.</td>
+  <td><code>identifiedBy</code> is a relation between a <code>Risk</code> resource and a resource of tyep <code>ScopeItem</code>, <code>WorkItem</code>, <code>Artifact</code>, <code>Risk</code> or <code>Issue</code>. A <code>Risk</code> resource may be identified by one or more resources.</td>
 </tr>
 
 <tr>
@@ -2653,7 +2714,7 @@ Deletes the resource.
   <td>dateTime</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>identifiedDate is the date on which the risk was identified. It is the identified.</td>
+  <td><code>identifiedDate</code> is the date on which the risk was identified.</td>
 </tr>
 
 <tr>
@@ -2663,7 +2724,7 @@ Deletes the resource.
   <td>decimal</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A unique number which represents an order of each risk in all the Risk resources of the project.</td>
+  <td>A unique number assigned to this resource which represents a position in the sequential order of all the <code>Risk</code> resources of the project.</td>
 </tr>
 
 <tr>
@@ -2673,7 +2734,7 @@ Deletes the resource.
   <td>AnyResource</td>
   <td>Either</td>
   <td>Unspecified</td>
-  <td>stateOfRisk is a relation between a Risk resource and a State resource. The State resource defines a set of values to represent the state of risk.</td>
+  <td><code>stateOfRisk</code> is a relation between a <code>Risk</code> resource and a <code>State</code> resource. The <code>State</code> resource defines a set of values to represent the state of risk.</td>
 </tr>
 
 <tr>
@@ -2695,7 +2756,7 @@ Deletes the resource.
 <ul>
 <li><strong>Name:</strong> <code>promcode#IssueContainer</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#IssueContainer</code></li>
-<li><strong>Summary:</strong> Shape resource of a IssueContainer resource.</li>
+<li><strong>Summary:</strong> Shape resource of an <code>IssueContainer</code> resource.</li>
 
 </ul>
 
@@ -2723,7 +2784,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:Issue</code></td>
-  <td>contains is a relation between a IssueContainer resource and an Issue resource.</td>
+  <td><code>ldp:contains</code> is a relation between an <code>IssueContainer</code> resource and an <code>Issue</code> resource.</td>
 </tr>
 
 <tr>
@@ -2745,7 +2806,7 @@ Deletes the resource.
 <ul>
 <li><strong>Name:</strong> <code>promcode#Issue</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#Issue</code></li>
-<li><strong>Summary:</strong> Shape resource of an Issue resource.</li>
+<li><strong>Summary:</strong> Shape resource of an <code>Issue</code> resource.</li>
 
 </ul>
 
@@ -2773,7 +2834,7 @@ Deletes the resource.
   <td>XMLLiteral</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>description is a property to help human understand the Issue resource.</td>
+  <td><code>dcterms:description</code> is a property to help human understand the <code>Issue</code> resource.</td>
 </tr>
 
 <tr>
@@ -2783,7 +2844,7 @@ Deletes the resource.
   <td>string</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A unique identifier for the Issue resource. </td>
+  <td>A unique identifier for the <code>Issue</code> resource. </td>
 </tr>
 
 <tr>
@@ -2793,7 +2854,7 @@ Deletes the resource.
   <td>XMLLiteral</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A title string for an Issue resource.</td>
+  <td>A title string for the resource.</td>
 </tr>
 
 <tr>
@@ -2803,7 +2864,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Either</td>
   <td><code>oslc_promcode:ManagedItem</code></td>
-  <td>raisedBy is a relation between an Issue resource and other resources of type ScopeItem, WorkItem, Artifact, Risk and Issue. An Issue may be raised by one or more resources.</td>
+  <td><code>raisedBy</code> is a relation between an <code>Issue</code> resource and other resources of type <code>ScopeItem</code>, <code>WorkItem</code>, <code>Artifact</code>, <code>Risk</code> and <code>Issue</code>. An <code>Issue</code> resource may be raised by one or more resources.</td>
 </tr>
 
 <tr>
@@ -2813,7 +2874,7 @@ Deletes the resource.
   <td>dateTime</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>raisedDate is an optional property of an Issue resource. It is the raised date of the Issue resource. Its value is a dateTime.</td>
+  <td><code>raisedDate</code> is an optional property of an <code>Issue</code> resource. It is the raised date of the <code>xsd:Issue</code> resource. Its value is a <code>dateTime</code>.</td>
 </tr>
 
 <tr>
@@ -2823,7 +2884,7 @@ Deletes the resource.
   <td>decimal</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A unique number which represents an order of each Issue resource in the set of all the Issue resources in the project.</td>
+  <td>A unique number assigned to this resource which represents a position in the sequential order of all the <code>Issue</code> resources in the project.</td>
 </tr>
 
 <tr>
@@ -2833,7 +2894,7 @@ Deletes the resource.
   <td>AnyResource</td>
   <td>Either</td>
   <td>Unspecified</td>
-  <td>stateOfIssue is a relation between an Issue resource and a State resource. The State resource defines a set of values to represent the state of issue.</td>
+  <td><code>stateOfIssue</code> is a relation between an <code>Issue</code> resource and a <code>State</code> resource. The <code>State</code> resource defines a set of values to represent the state of issue.</td>
 </tr>
 
 <tr>
@@ -2855,7 +2916,7 @@ Deletes the resource.
 <ul>
 <li><strong>Name:</strong> <code>promcode#RiskCollectionContainer</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#RiskCollectionContainer</code></li>
-<li><strong>Summary:</strong> Shape resource of a RiskCollectionContainer resource.</li>
+<li><strong>Summary:</strong> Shape resource of a <code>RiskCollectionContainer</code> resource.</li>
 
 </ul>
 
@@ -2883,7 +2944,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:RiskCollection</code></td>
-  <td>contains is a relation between a RiskCollectionContainer and a RiskCollection.</td>
+  <td><code>ldp:contains</code> is a relation between a <code>RiskCollectionContainer</code> resource and a <code>RiskCollection</code> resource.</td>
 </tr>
 
 <tr>
@@ -2905,7 +2966,7 @@ Deletes the resource.
 <ul>
 <li><strong>Name:</strong> <code>promcode#ManagedItemCollection</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#ManagedItemCollection</code></li>
-<li><strong>Summary:</strong> Shape resource of ManagedItemCollection.</li>
+<li><strong>Summary:</strong> Shape resource of <code>ManagedItemCollection</code>.</li>
 
 </ul>
 
@@ -2933,7 +2994,7 @@ Deletes the resource.
   <td>dateTime</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A date on which this ManagedItemCollection resource collects member resources.</td>
+  <td>A date on which this <code>ManagedItemCollection </code>resource collects member resources.</td>
 </tr>
 
 <tr>
@@ -2943,7 +3004,7 @@ Deletes the resource.
   <td>string</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>An identifier for a ManagedItemCollection resource.</td>
+  <td>An identifier for a <code>ManagedItemCollection</code> resource.</td>
 </tr>
 
 <tr>
@@ -2953,7 +3014,7 @@ Deletes the resource.
   <td>XMLLiteral</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A name of this ManagedItemCollection resource.</td>
+  <td>A name of this <code>ManagedItemCollection</code> resource.</td>
 </tr>
 
 <tr>
@@ -2963,7 +3024,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:Project</code></td>
-  <td>belongsTo is a relation between ManagedItemCollection resources and a Project resources. </td>
+  <td><code>belongsTo</code> is a relation between the <code>ManagedItemCollection</code> resource and a <code>Project</code> resource. </td>
 </tr>
 
 <tr>
@@ -2973,7 +3034,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Either</td>
   <td><code>oslc_promcode:Issues</code>, <code>oslc_promcode:Risk</code>, <code>oslc_promcode:Artifact</code>, <code>oslc_promcode:WorkItem</code>, <code>oslc_promcode:ScopeItem</code></td>
-  <td>ManagedItems included in this ManagedItemCollection. A ManagedItemCollection resource collects resources of type ScopeItem, WorkItem, Artifact, Risk, and Issue.</td>
+  <td><code>ManagedItem</code> resources included in this <code>ManagedItemCollection</code>. A <code>ManagedItemCollection</code> resource collects resources of type <code>ScopeItem</code>, <code>WorkItem</code>, <code>Artifact</code>, <code>Risk</code>, and <code>Issue</code>.</td>
 </tr>
 
 <tr>
@@ -2995,7 +3056,7 @@ Deletes the resource.
 <ul>
 <li><strong>Name:</strong> <code>promcode#RiskCollection</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#RiskCollection</code></li>
-<li><strong>Summary:</strong> Shape resource of a RiskCollection resource.</li>
+<li><strong>Summary:</strong> Shape resource of a <code>RiskCollection</code> resource.</li>
 
 </ul>
 
@@ -3023,7 +3084,7 @@ Deletes the resource.
   <td>dateTime</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A date on which this RiskCollection resource collects Member resources.</td>
+  <td>A date on which this <code>RiskCollection</code> resource collects member resources.</td>
 </tr>
 
 <tr>
@@ -3033,7 +3094,7 @@ Deletes the resource.
   <td>string</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>An identifier for a RiskCollection resource.</td>
+  <td>An identifier for a <code>RiskCollection</code> resource.</td>
 </tr>
 
 <tr>
@@ -3043,7 +3104,7 @@ Deletes the resource.
   <td>XMLLiteral</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A name of this RiskCollection resource.</td>
+  <td>A name of this <code>RiskCollection</code> resource.</td>
 </tr>
 
 <tr>
@@ -3053,7 +3114,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:Project</code></td>
-  <td>belongsTo is a relation between  the RiskCollection resource and a Project resource.</td>
+  <td><code>belongsTo</code> is a relation between the <code>RiskCollection</code> resource and a <code>Project</code> resource.</td>
 </tr>
 
 <tr>
@@ -3063,7 +3124,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:Risk</code></td>
-  <td>collects is a relation between a RiskCollection resource and a Risk resource.</td>
+  <td><code>collects</code> is a relation between a <code>RiskCollection</code> resource and a <code>Risk</code> resource.</td>
 </tr>
 
 <tr>
@@ -3085,7 +3146,7 @@ Deletes the resource.
 <ul>
 <li><strong>Name:</strong> <code>promcode#IssueCollection</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#IssueCollection</code></li>
-<li><strong>Summary:</strong> Shape resource of an IssueCollection resource.</li>
+<li><strong>Summary:</strong> Shape resource of an <code>IssueCollection</code> resource.</li>
 
 </ul>
 
@@ -3113,7 +3174,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:IssueCollection</code></td>
-  <td>contains is a relation between an IssueCollectionContainer resource and an IssueCollection resource.</td>
+  <td><code>ldp:contains</code> is a relation between an <code>IssueCollectionContainer</code> resource and an <code>IssueCollection</code> resource.</td>
 </tr>
 
 <tr>
@@ -3135,7 +3196,7 @@ Deletes the resource.
 <ul>
 <li><strong>Name:</strong> <code>promcode#IssueCollection</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#IssueCollection</code></li>
-<li><strong>Summary:</strong> Shape resource of an IssueCollection resource.</li>
+<li><strong>Summary:</strong> Shape resource of an <code>IssueCollection</code> resource.</li>
 
 </ul>
 
@@ -3163,7 +3224,7 @@ Deletes the resource.
   <td>dateTime</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A date on which this IssueCollection resource collects Issue resources.</td>
+  <td>A date on which this <code>IssueCollection</code> resource collects <code>Issue</code> resources.</td>
 </tr>
 
 <tr>
@@ -3173,7 +3234,7 @@ Deletes the resource.
   <td>string</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>An identifier for a IssueCollection resource.</td>
+  <td>An identifier of the resource.</td>
 </tr>
 
 <tr>
@@ -3183,7 +3244,7 @@ Deletes the resource.
   <td>XMLLiteral</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A name of this IssueCollection resource.</td>
+  <td>A name of this <code>IssueCollection</code> resource.</td>
 </tr>
 
 <tr>
@@ -3193,7 +3254,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:Project</code></td>
-  <td>belongsTo is a relation between IssueCollection resource and a Project resource. A project has several snapshots until completion. Sometimes a supplier or an acquirer operates several projects in parallel. The supplier or the acquirer identifies which snapshot should belong to a project. </td>
+  <td><code>belongsTo</code> is a relation between the <code>IssueCollection</code> resource and a <code>Project</code> resource. An acquirer and/a supplier may have multiple projects in operation. The Project resource linked is used to identify the project this <code>IssuCollection</code> resource belongs to. </td>
 </tr>
 
 <tr>
@@ -3203,7 +3264,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:Issue</code></td>
-  <td>collects is a relation between an IssueCollection resource and an Issue resource. An IssueCollection resource collects only Issue resources.</td>
+  <td><code>collects</code> is a relation between an <code>IssueCollection</code> resource and an <code>Issue</code> resource. An <code>IssueCollection</code> resource collects only <code>Issue</code> resources.</td>
 </tr>
 
 <tr>
@@ -3225,7 +3286,7 @@ Deletes the resource.
 <ul>
 <li><strong>Name:</strong> <code>promcode#PlanContainer</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#PlanContainer</code></li>
-<li><strong>Summary:</strong> Shape resource of a PlanContainer resource.</li>
+<li><strong>Summary:</strong> Shape resource of a <code>PlanContainer</code> resource.</li>
 
 </ul>
 
@@ -3253,7 +3314,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:Plan</code></td>
-  <td>contains is a relation between a PlanContainer resource and a Plan resource.</td>
+  <td><code>ldp:contains</code> is a relation between a <code>PlanContainer</code> resource and a <code>Plan</code> resource.</td>
 </tr>
 
 <tr>
@@ -3275,7 +3336,7 @@ Deletes the resource.
 <ul>
 <li><strong>Name:</strong> <code>promcode#Plan</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#Plan</code></li>
-<li><strong>Summary:</strong> Shape resource of a Plan resource</li>
+<li><strong>Summary:</strong> Shape resource of a <code>Plan</code> resource</li>
 
 </ul>
 
@@ -3303,7 +3364,7 @@ Deletes the resource.
   <td>dateTime</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A date on which this Plan resource collects member resources.</td>
+  <td>A date on which this <code>Plan</code> resource collects member resources.</td>
 </tr>
 
 <tr>
@@ -3313,7 +3374,7 @@ Deletes the resource.
   <td>string</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>An identifier for a Plan resource.</td>
+  <td>An identifier for a <code>Plan</code> resource.</td>
 </tr>
 
 <tr>
@@ -3323,7 +3384,7 @@ Deletes the resource.
   <td>XMLLiteral</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A name of this Plan resource.</td>
+  <td>A name of this <code>Plan</code> resource.</td>
 </tr>
 
 <tr>
@@ -3333,7 +3394,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:Project</code></td>
-  <td>belongsTo is a relation between a Plan resource and a Project resource. A project has several snapshots until completion. Sometimes a supplier or an acquirer operates several projects in parallel. The supplier or the acquirer identifies which snapshot should belong to a Project. </td>
+  <td><code>belongsTo</code> is a relation between a <code>Plan</code> resource and a <code>Project</code> resource. </td>
 </tr>
 
 <tr>
@@ -3343,7 +3404,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Either</td>
   <td><code>oslc_promcode:Artifact</code>, <code>oslc_promcode:WorkItem</code>, <code>oslc_promcode:ScopeItem</code></td>
-  <td>collects is a relation between a Plan resurce and a resource of type Scopeitem, aWorkitem and Artifact.</td>
+  <td><code>collects</code> is a relation between a <code>Plan</code> resource and a resource of type <code>Scopeitem</code>, <code>Workitem</code> and <code>Artifact</code>.</td>
 </tr>
 
 <tr>
@@ -3365,7 +3426,7 @@ Deletes the resource.
 <ul>
 <li><strong>Name:</strong> <code>promcode#ReportContainer</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#ReportContainer</code></li>
-<li><strong>Summary:</strong> Shape resource of a ReportContainer resource.</li>
+<li><strong>Summary:</strong> Shape resource of a <code>ReportContainer</code> resource.</li>
 
 </ul>
 
@@ -3393,7 +3454,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:Report</code></td>
-  <td>contains is a relation between a ReportContainer resource and a Report resource.</td>
+  <td><code>ldp:contains</code> is a relation between a <code>ReportContainer</code> resource and a <code>Report</code> resource.</td>
 </tr>
 
 <tr>
@@ -3416,7 +3477,7 @@ Deletes the resource.
 <ul>
 <li><strong>Name:</strong> <code>promcode#Report</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#Report</code></li>
-<li><strong>Summary:</strong> Shape resource of a Report resource</li>
+<li><strong>Summary:</strong> Shape resource of a <code>Report</code> resource</li>
 
 </ul>
 
@@ -3444,7 +3505,7 @@ Deletes the resource.
   <td>dateTime</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A date on which this Report resource collects member resoruces.</td>
+  <td>A date on which this <code>Report</code> resource collects member resoruces.</td>
 </tr>
 
 <tr>
@@ -3454,7 +3515,7 @@ Deletes the resource.
   <td>string</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>An identifier for a Report resource.</td>
+  <td>An identifier for a <code>Report</code> resource.</td>
 </tr>
 
 <tr>
@@ -3464,7 +3525,7 @@ Deletes the resource.
   <td>XMLLiteral</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A name of this Report resource.</td>
+  <td>A name of this <code>Report</code> resource.</td>
 </tr>
 
 <tr>
@@ -3474,7 +3535,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:Project</code></td>
-  <td>belongsTo is a relation between this Report resource and a Project resources. </td>
+  <td><code>belongsTo</code> is a relation between this <code>Report</code> resource and a <code>Project</code> resources. </td>
 </tr>
 
 <tr>
@@ -3484,7 +3545,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Either</td>
   <td><code>oslc_promcode:Artifact</code>, <code>oslc_promcode:WorkItem</code>, <code>oslc_promcode:ScopeItem</code></td>
-  <td>collects is a relation between the Report resource and other resources of type Scopeitem, Workitem and Artifact.</td>
+  <td><code>collects</code> is a relation between the <code>Report</code> resource and other resources of type <code>Scopeitem</code>, <code>Workitem</code> and <code>Artifact</code>. The <code>Report</code> resource collects exactly the same set of resources collected by the <code>Plan</code> resource that is linked by <code>correspondsTo</code> property.</td>
 </tr>
 
 <tr>
@@ -3494,7 +3555,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:Plan</code></td>
-  <td>correspondsTo is a relation between a Report resource and a Plan resource. A Report resource has at most one correspondsTo relation to the corresponding a Plan resource. If the plan is changed, a report is submitted to the new plan</td>
+  <td><code>correspondsTo</code> is a relation between a <code>Report</code> resource and a <code>Plan</code> resource. A <code>Report</code> resource has at most one <code>correspondsTo</code> relation to the corresponding a <code>Plan</code> resource. If the plan is changed, a report is submitted to the new plan.</td>
 </tr>
 
 <tr>
@@ -3516,7 +3577,7 @@ Deletes the resource.
 <ul>
 <li><strong>Name:</strong> <code>promcode#MeasurementContainer</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#MeasurementContainer</code></li>
-<li><strong>Summary:</strong> Shape resource of a MeasurementContainer resource.</li>
+<li><strong>Summary:</strong> Shape resource of a <code>MeasurementContainer</code> resource.</li>
 
 </ul>
 
@@ -3544,7 +3605,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:Measurement</code></td>
-  <td>contains is a relation between a MeasurementContainer resource and a Measurement resource.</td>
+  <td><code>ldp:contains</code> is a relation between a <code>MeasurementContainer</code> resource and a <code>Measurement</code> resource.</td>
 </tr>
 
 <tr>
@@ -3566,7 +3627,7 @@ Deletes the resource.
 <ul>
 <li><strong>Name:</strong> <code>promcode#Measurement</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#Measurement</code></li>
-<li><strong>Summary:</strong> Shape resource of a Measurement resource</li>
+<li><strong>Summary:</strong> Shape resource of a <code>Measurement</code> resource</li>
 
 </ul>
 
@@ -3594,7 +3655,7 @@ Deletes the resource.
   <td>dateTime</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>date is a property of a Measurement resource. It is the date on which the measurement was made.  </td>
+  <td><code>date</code> is a property of a <code>Measurement</code> resource. It is the date on which the measurement was made.  </td>
 </tr>
 
 <tr>
@@ -3604,7 +3665,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:Artifact</code></td>
-  <td>measures is a relation between a Measurement resource and an Artifact. A measurement measures an artifact.</td>
+  <td><code>measures</code> is a relation between a <code>Measurement</code> resource and an <code>Artifact</code> resource. The measurement represented by the resource is on the artifact represented by the Artifact resource.</td>
 </tr>
 
 <tr>
@@ -3614,7 +3675,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Inline</td>
   <td><code>oslc_promcode:Measure</code></td>
-  <td>observes is a relation bewteen a Measurement resource and a Measure resource. One Measurement resource observes zero or many Measure resources. These Measure resources are inline resources of a Measurement resources.</td>
+  <td><code>observes</code> is a relation bewteen a <code>Measurement</code> resource and a <code>Measure</code> resource. One <code>Measurement</code> resource observes zero or many <code>Measure</code> resources. These <code>Measure</code> resources are inline resources of the <code>Measurement</code> resource.</td>
 </tr>
 
 <tr>
@@ -4750,16 +4811,16 @@ Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Type: text/turtle
 
 @prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
-@prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;&gt;
-  a promcode:Project ;
+  a oslc_promcode:Project ;
   dcterms:identifier "100" ;
   dcterms:title "PJ1" ;
-  promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
-  promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
-  promcode:metrixOfScopeItemSize &lt;http://open-services.net/ns/ems/metric#Effort&gt; ;
-  promcode:unitOfScopeItemSize &lt;http://open-services.net/ns/ems/unit#PersonMonth&gt; .</code></pre></div>
+  oslc_promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
+  oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
+  oslc_promcode:metrixOfScopeItemSize &lt;http://open-services.net/ns/ems/metric#Effort&gt; ;
+  oslc_promcode:unitOfScopeItemSize &lt;http://open-services.net/ns/ems/unit#PersonMonth&gt; .</code></pre></div>
 <ol start="5" type="1">
 <li>The PROMCODE server creates Project resource PJ1 and returns the URL to the PROMCODE client.</li>
 </ol>
@@ -4782,25 +4843,25 @@ Content-Length: 250
 ETag: W/'123456789'
 
 @prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
-@prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;http://example.com/pm/projects/100&gt;
-  a promcode:Project ;
+  a oslc_promcode:Project ;
   dcterms:identifier "100" ;
   dcterms:title "PJ1" ;
-  promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
-  promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
-  promcode:metrixOfScopeItemSize &lt;http://open-services.net/ns/ems/metric#Effort&gt; ;
-  promcode:unitOfScopeItemSize &lt;http://open-services.net/ns/ems/unit#PersonMonth&gt; ;
-  promcode:planContainer &lt;http://example.com/pm/projects/100/planContainer&gt; ;
-  promcode:reportContainer &lt;http://example.com/pm/projects/100/reportContainer&gt; ;
-  promcode:scopeItemContainer &lt;http://example.com/pm/projects/100/scopeItemContainer&gt; ;
-  promcode:workItemContainer &lt;http://example.com/pm/projects/100/workItemContainer&gt; ;
-  promcode:artifactContainer &lt;http://example.com/pm/projects/100/artifactContainer&gt; ;
-  promcode:riskContainer &lt;http://example.com/pm/projects/100/riskContainer&gt; ;
-  promcode:issueContainer &lt;http://example.com/pm/projects/100/issueContainer&gt; ;
-  promcode:riskCollectionContainer &lt;http://example.com/pm/projects/100/riskCollectionContainer&gt; ;
-  promcode:issueCollectionContainer &lt;http://example.com/pm/projects/100/issueCollectionContainer&gt; .
+  oslc_promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
+  oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
+  oslc_promcode:metrixOfScopeItemSize &lt;http://open-services.net/ns/ems/metric#Effort&gt; ;
+  oslc_promcode:unitOfScopeItemSize &lt;http://open-services.net/ns/ems/unit#PersonMonth&gt; ;
+  oslc_promcode:planContainer &lt;http://example.com/pm/projects/100/planContainer&gt; ;
+  oslc_promcode:reportContainer &lt;http://example.com/pm/projects/100/reportContainer&gt; ;
+  oslc_promcode:scopeItemContainer &lt;http://example.com/pm/projects/100/scopeItemContainer&gt; ;
+  oslc_promcode:workItemContainer &lt;http://example.com/pm/projects/100/workItemContainer&gt; ;
+  oslc_promcode:artifactContainer &lt;http://example.com/pm/projects/100/artifactContainer&gt; ;
+  oslc_promcode:riskContainer &lt;http://example.com/pm/projects/100/riskContainer&gt; ;
+  oslc_promcode:issueContainer &lt;http://example.com/pm/projects/100/issueContainer&gt; ;
+  oslc_promcode:riskCollectionContainer &lt;http://example.com/pm/projects/100/riskCollectionContainer&gt; ;
+  oslc_promcode:issueCollectionContainer &lt;http://example.com/pm/projects/100/issueCollectionContainer&gt; .
 </code></pre></div>
 <ol start="7" type="1">
 <li><p>The PROMCODE client creates a content of new Plan resource with title "PN1" in RDF with the information set in step 1.</p></li>
@@ -4812,12 +4873,12 @@ Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Type: text/turtle
 
 @prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
-@prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;&gt;
-  a promcode:Plan ;
+  a oslc_promcode:Plan ;
   dcterms:title "PN1" ;
-  promcode:belongsTo &lt;http://example.com/pm/projects/100&gt; .</code></pre></div>
+  oslc_promcode:belongsTo &lt;http://example.com/pm/projects/100&gt; .</code></pre></div>
 <ol start="9" type="1">
 <li>The PROMCODE server creates Plan PN1, and returns its URL to the acquirer.</li>
 </ol>
@@ -4850,13 +4911,13 @@ Content-Length: 250
 ETag: W/'123456789'
 
 @prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
-@prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;http://example.com/pm/plans/200&gt;
-  a promcode:Plan ;
+  a oslc_promcode:Plan ;
   dcterms:identifier "200" ;
   dcterms:title "PN1" ;
-  promcode:belongsTo &lt;http://example.com/pm/projects/100&gt; .</code></pre></div>
+  oslc_promcode:belongsTo &lt;http://example.com/pm/projects/100&gt; .</code></pre></div>
 <div class="example"><div class="example-title"><span>Example 17</span>: Request - retrieving project PJ1</div><pre class="example"><code>GET /pm/projects/100 HTTP/1.1
 Host: example.org
 Accept: text/turtle</code></pre></div>
@@ -4869,25 +4930,25 @@ Content-Length: 250
 ETag: W/'123456789'
 
 @prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
-@prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;http://example.com/pm/projects/100&gt;
-  a promcode:Project ;
+  a oslc_promcode:Project ;
   dcterms:identifier "100" ;
   dcterms:title "PJ1" ;
-  promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
-  promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
-  promcode:metrixOfScopeItemSize &lt;http://open-services.net/ns/ems/metric#Effort&gt; ;
-  promcode:unitOfScopeItemSize &lt;http://open-services.net/ns/ems/unit#PersonMonth&gt; ;
-  promcode:planContainer &lt;http://example.com/pm/projects/100/planContainer&gt; ;
-  promcode:reportContainer &lt;http://example.com/pm/projects/100/reportContainer&gt; ;
-  promcode:scopeItemContainer &lt;http://example.com/pm/projects/100/scopeItemContainer&gt; ;
-  promcode:workItemContainer &lt;http://example.com/pm/projects/100/workItemContainer&gt; ;
-  promcode:artifactContainer &lt;http://example.com/pm/projects/100/artifactContainer&gt; ;
-  promcode:riskContainer &lt;http://example.com/pm/projects/100/riskContainer&gt; ;
-  promcode:issueContainer &lt;http://example.com/pm/projects/100/issueContainer&gt; ;
-  promcode:riskCollectionContainer &lt;http://example.com/pm/projects/100/riskCollectionContainer&gt; ;
-  promcode:issueCollectionContainer &lt;http://example.com/pm/projects/100/issueCollectionContainer&gt; .
+  oslc_promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
+  oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
+  oslc_promcode:metrixOfScopeItemSize &lt;http://open-services.net/ns/ems/metric#Effort&gt; ;
+  oslc_promcode:unitOfScopeItemSize &lt;http://open-services.net/ns/ems/unit#PersonMonth&gt; ;
+  oslc_promcode:planContainer &lt;http://example.com/pm/projects/100/planContainer&gt; ;
+  oslc_promcode:reportContainer &lt;http://example.com/pm/projects/100/reportContainer&gt; ;
+  oslc_promcode:scopeItemContainer &lt;http://example.com/pm/projects/100/scopeItemContainer&gt; ;
+  oslc_promcode:workItemContainer &lt;http://example.com/pm/projects/100/workItemContainer&gt; ;
+  oslc_promcode:artifactContainer &lt;http://example.com/pm/projects/100/artifactContainer&gt; ;
+  oslc_promcode:riskContainer &lt;http://example.com/pm/projects/100/riskContainer&gt; ;
+  oslc_promcode:issueContainer &lt;http://example.com/pm/projects/100/issueContainer&gt; ;
+  oslc_promcode:riskCollectionContainer &lt;http://example.com/pm/projects/100/riskCollectionContainer&gt; ;
+  oslc_promcode:issueCollectionContainer &lt;http://example.com/pm/projects/100/issueCollectionContainer&gt; .
 </code></pre></div>
 <ol start="12" type="1">
 <li><p>The PROMCODE client converts the contents to ScopeItem resources, WorkItem resources, and Artifact resources in RDF. The PROMCODE client also creates the contents of Measure resources as a sub-resource of each Artifact resource in RDF.</p></li>
@@ -4899,12 +4960,12 @@ Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Type: text/turtle
 
 @prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
-@prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;&gt;
-  a promcode:ScopeItem ;
+  a oslc_promcode:ScopeItem ;
   dcterms:title "UI for making a reservation" ;
-  promcode:plannedSize "20" .</code></pre></div>
+  oslc_promcode:plannedSize "20" .</code></pre></div>
 <div class="example"><div class="example-title"><span>Example 20</span>: Response - creating a ScopeItem resource</div><pre class="example"><code>HTTP/1.1 201 Created
 Location: http://example.com/pm/scopeitems/1010
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
@@ -4915,27 +4976,27 @@ Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Type: text/turtle
 
 @prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
-@prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;&gt;
-  a promcode:Artifact ;
+  a oslc_promcode:Artifact ;
   dcterms:title "UI for making a reservation Source Code" ;
-  promcode:producedFor &lt;http://example.com/pm/scopeitem/1010&gt; .
-  promcode:targets &lt;#measure_1&gt;, &lt;#measure_2&gt; .
+  oslc_promcode:producedFor &lt;http://example.com/pm/scopeitem/1010&gt; .
+  oslc_promcode:targets &lt;#measure_1&gt;, &lt;#measure_2&gt; .
   
 &lt;#measure_1&gt;
-  a promcode:Measure ;
+  a oslc_promcode:Measure ;
   dcterms:title "Code size (kloc)" ;
-  promcode:value "10" ;
-  promcode:metricOfMeasure &lt;http://open-services.net/ns/ems/metric#Sloc&gt; ;
-  promcode:unitOfMeasure &lt;http://open-services.net/ns/ems/unit#Loc&gt; .
+  oslc_promcode:value "10" ;
+  oslc_promcode:metricOfMeasure &lt;http://open-services.net/ns/ems/metric#Sloc&gt; ;
+  oslc_promcode:unitOfMeasure &lt;http://open-services.net/ns/ems/unit#Loc&gt; .
 
 &lt;#measure_2&gt;
-  a promcode:Measure ;
+  a oslc_promcode:Measure ;
   dcterms:title "Number of defects" ;
-  promcode:value "10" ;
-  promcode:metricOfMeasure &lt;http://open-services.net/ns/ems/metric#Defects&gt; ;
-  promcode:unitOfMeasure &lt;http://open-services.net/ns/ems/unit#Defect&gt; .
+  oslc_promcode:value "10" ;
+  oslc_promcode:metricOfMeasure &lt;http://open-services.net/ns/ems/metric#Defects&gt; ;
+  oslc_promcode:unitOfMeasure &lt;http://open-services.net/ns/ems/unit#Defect&gt; .
   </code></pre></div>
 <div class="example"><div class="example-title"><span>Example 22</span>: Response - creating an Artifact resource with Measure resources</div><pre class="example"><code>HTTP/1.1 201 Created
 Location: http://example.com/pm/artifacts/2010
@@ -4947,15 +5008,15 @@ Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Type: text/turtle
 
 @prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
-@prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;&gt;
-  a promcode:WorkItem ;
+  a oslc_promcode:WorkItem ;
   dcterms:identifier "3010" ;
   dcterms:title "Implement UI for making a reservation" ;
-  promcode:plannedStartDate "2017-03-05T09:00:00Z" ;
-  promcode:plannedEndDate "2017-03-31T18:00:00Z" ;
-  promcode:requiredBy &lt;http://example.com/pm/artifacts/2010&gt; .</code></pre></div>
+  oslc_promcode:plannedStartDate "2017-03-05T09:00:00Z" ;
+  oslc_promcode:plannedEndDate "2017-03-31T18:00:00Z" ;
+  oslc_promcode:requiredBy &lt;http://example.com/pm/artifacts/2010&gt; .</code></pre></div>
 <div class="example"><div class="example-title"><span>Example 24</span>: Response - creating a WorkItem resource</div><pre class="example"><code>HTTP/1.1 201 Created
 Location: http://example.com/pm/workitems/3010
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
@@ -4970,14 +5031,14 @@ Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Type: text/turtle
 
 @prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
-@prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;http://example.com/pm/plans/200&gt;
-  a promcode:Plan ;
+  a oslc_promcode:Plan ;
   dcterms:identifier "200" ;
   dcterms:title "PN1" ;
-  promcode:belongsTo &lt;http://example.com/pm/projects/100&gt; ;
-  promcode:collects &lt;http://example.com/pm/scopeitems/1010&gt;, &lt;http://example.com/pm/scopeitems/1011&gt;, 
+  oslc_promcode:belongsTo &lt;http://example.com/pm/projects/100&gt; ;
+  oslc_promcode:collects &lt;http://example.com/pm/scopeitems/1010&gt;, &lt;http://example.com/pm/scopeitems/1011&gt;, 
                 &lt;http://example.com/pm/artifacts/2010&gt;, &lt;http://example.com/pm/artifacts/2011&gt;,
                 &lt;http://example.com/pm/workitems/3010&gt;, &lt;http://example.com/pm/scopeitems/3011&gt; .</code></pre></div>
 <div class="example"><div class="example-title"><span>Example 26</span>: Response - updating Plan resource PN1</div><pre class="example"><code>HTTP/1.1 204 No Content 
@@ -5016,26 +5077,26 @@ Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Type: text/turtle
 
 @prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
-@prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;http://example.com/pm/projects/100&gt;
-  a promcode:Project ;
+  a oslc_promcode:Project ;
   dcterms:identifier "100" ;
   dcterms:title "PJ1" ;
-  promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
-  promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
-  promcode:actualStartDate "2017-03-01T00:00:00Z" ;
-  promcode:metrixOfScopeItemSize &lt;http://open-services.net/ns/ems/metric#Effort&gt; ;
-  promcode:unitOfScopeItemSize &lt;http://open-services.net/ns/ems/unit#PersonMonth&gt; ;
-  promcode:planContainer &lt;http://example.com/pm/projects/100/planContainer&gt; ;
-  promcode:reportContainer &lt;http://example.com/pm/projects/100/reportContainer&gt; ;
-  promcode:scopeItemContainer &lt;http://example.com/pm/projects/100/scopeItemContainer&gt; ;
-  promcode:workItemContainer &lt;http://example.com/pm/projects/100/workItemContainer&gt; ;
-  promcode:artifactContainer &lt;http://example.com/pm/projects/100/artifactContainer&gt; ;
-  promcode:riskContainer &lt;http://example.com/pm/projects/100/riskContainer&gt; ;
-  promcode:issueContainer &lt;http://example.com/pm/projects/100/issueContainer&gt; ;
-  promcode:riskCollectionContainer &lt;http://example.com/pm/projects/100/riskCollectionContainer&gt; ;
-  promcode:issueCollectionContainer &lt;http://example.com/pm/projects/100/issueCollectionContainer&gt; .</code></pre></div>
+  oslc_promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
+  oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
+  oslc_promcode:actualStartDate "2017-03-01T00:00:00Z" ;
+  oslc_promcode:metrixOfScopeItemSize &lt;http://open-services.net/ns/ems/metric#Effort&gt; ;
+  oslc_promcode:unitOfScopeItemSize &lt;http://open-services.net/ns/ems/unit#PersonMonth&gt; ;
+  oslc_promcode:planContainer &lt;http://example.com/pm/projects/100/planContainer&gt; ;
+  oslc_promcode:reportContainer &lt;http://example.com/pm/projects/100/reportContainer&gt; ;
+  oslc_promcode:scopeItemContainer &lt;http://example.com/pm/projects/100/scopeItemContainer&gt; ;
+  oslc_promcode:workItemContainer &lt;http://example.com/pm/projects/100/workItemContainer&gt; ;
+  oslc_promcode:artifactContainer &lt;http://example.com/pm/projects/100/artifactContainer&gt; ;
+  oslc_promcode:riskContainer &lt;http://example.com/pm/projects/100/riskContainer&gt; ;
+  oslc_promcode:issueContainer &lt;http://example.com/pm/projects/100/issueContainer&gt; ;
+  oslc_promcode:riskCollectionContainer &lt;http://example.com/pm/projects/100/riskCollectionContainer&gt; ;
+  oslc_promcode:issueCollectionContainer &lt;http://example.com/pm/projects/100/issueCollectionContainer&gt; .</code></pre></div>
 <div class="example"><div class="example-title"><span>Example 28</span>: Response - updating Project resource PJ1</div><pre class="example"><code>HTTP/1.1 204 No Content 
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type" </code></pre></div>
 <ol start="5" type="1">
@@ -5058,14 +5119,14 @@ Content-Length: 250
 ETag: W/'123456789'
 
 @prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
-@prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;http://example.com/pm/plans/200&gt;
-  a promcode:Plan ;
+  a oslc_promcode:Plan ;
   dcterms:identifier "200" ;
   dcterms:title "PN1" ;
-  promcode:belongsTo &lt;http://example.com/pm/projects/100&gt; ;
-  promcode:collects &lt;http://example.com/pm/scopeitems/1010&gt;, &lt;http://example.com/pm/scopeitems/1011&gt;,
+  oslc_promcode:belongsTo &lt;http://example.com/pm/projects/100&gt; ;
+  oslc_promcode:collects &lt;http://example.com/pm/scopeitems/1010&gt;, &lt;http://example.com/pm/scopeitems/1011&gt;,
                 &lt;http://example.com/pm/artifacts/2010&gt;, &lt;http://example.com/pm/artifacts/2011&gt;,
                 &lt;http://example.com/pm/workitems/3010&gt;, &lt;http://example.com/pm/scopeitems/3011&gt; .</code></pre></div>
 <ol start="8" type="1">
@@ -5083,12 +5144,12 @@ Content-Length: 250
 ETag: W/'123456789'
 
 @prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
-@prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;http://example.com/pm/scopeitems/1010&gt;
-  a promcode:ScopeItem ;
+  a oslc_promcode:ScopeItem ;
   dcterms:title "UI for making a reservation" ;
-  promcode:plannedSize "20" .</code></pre></div>
+  oslc_promcode:plannedSize "20" .</code></pre></div>
 <ol start="9" type="1">
 <li>The supplier reviews the project plan and starts its execution.</li>
 </ol>
@@ -5129,14 +5190,14 @@ Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Type: text/turtle
 
 @prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
-@prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;&gt;
-  a promcode:Report ;
+  a oslc_promcode:Report ;
   dcterms:title "reportX" ;
   dcterms:date "2017-03-15T18:00:00Z" ;
-  promcode:belongsTo &lt;http://example.com/pm/projects/100&gt; ;
-  promcode:collects &lt;http://example.com/pm/scopeitems/1010&gt;, &lt;http://example.com/pm/scopeitems/1011&gt;,
+  oslc_promcode:belongsTo &lt;http://example.com/pm/projects/100&gt; ;
+  oslc_promcode:collects &lt;http://example.com/pm/scopeitems/1010&gt;, &lt;http://example.com/pm/scopeitems/1011&gt;,
                 &lt;http://example.com/pm/artifacts/2010&gt;, &lt;http://example.com/pm/artifacts/2011&gt;,
                 &lt;http://example.com/pm/workitems/3010&gt;, &lt;http://example.com/pm/scopeitems/3011&gt; .
   </code></pre></div>
@@ -5166,28 +5227,28 @@ Content-Length: 0 </code></pre></div>
 <li><p>The PROMCODE client extracts the URL of the MeasurementContainer resource for each Artifact resource, and submits HTTP POST request to the container with the content created in step 20.</p></li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 35</span>: Listing of an Artifact resource</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
-@prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;http://example.com/pm/artifacts/2010&gt;
-  a promcode:Artifact ;
+  a oslc_promcode:Artifact ;
   dcterms:title "UI for making a reservation Source Code" ;
-  promcode:measurementContainer &lt;http://example.com/pm/artifacts/2010/measurementContainer&gt; ;
-  promcode:producedFor &lt;http://example.com/pm/scopeitem/1010&gt; .
-  promcode:targets &lt;#measure_1&gt;, &lt;#measure_2&gt; .
+  oslc_promcode:measurementContainer &lt;http://example.com/pm/artifacts/2010/measurementContainer&gt; ;
+  oslc_promcode:producedFor &lt;http://example.com/pm/scopeitem/1010&gt; .
+  oslc_promcode:targets &lt;#measure_1&gt;, &lt;#measure_2&gt; .
   
 &lt;#measure_1&gt;
-  a promcode:Measure ;
+  a oslc_promcode:Measure ;
   dcterms:title "Code size (kloc)" ;
-  promcode:value "10" ;
-  promcode:metricOfMeasure &lt;http://open-services.net/ns/ems/metric#Sloc&gt; ;
-  promcode:unitOfMeasure &lt;http://open-services.net/ns/ems/unit#Loc&gt; .
+  oslc_promcode:value "10" ;
+  oslc_promcode:metricOfMeasure &lt;http://open-services.net/ns/ems/metric#Sloc&gt; ;
+  oslc_promcode:unitOfMeasure &lt;http://open-services.net/ns/ems/unit#Loc&gt; .
 
 &lt;#measure_2&gt;
-  a promcode:Measure ;
+  a oslc_promcode:Measure ;
   dcterms:title "Number of defects" ;
-  promcode:value "10" ;
-  promcode:metricOfMeasure &lt;http://open-services.net/ns/ems/metric#Defects&gt; ;
-  promcode:unitOfMeasure &lt;http://open-services.net/ns/ems/unit#Defect&gt; .
+  oslc_promcode:value "10" ;
+  oslc_promcode:metricOfMeasure &lt;http://open-services.net/ns/ems/metric#Defects&gt; ;
+  oslc_promcode:unitOfMeasure &lt;http://open-services.net/ns/ems/unit#Defect&gt; .
 </code></pre></div>
 <div class="example"><div class="example-title"><span>Example 36</span>: Request - creating a Measurement resource with Measure resources for an Artifact resource</div><pre class="example"><code>POST /pm/artifacts/2010/measurementContainer HTTP/1.1
 Host: example.org
@@ -5195,20 +5256,20 @@ Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Type: text/turtle
 
 @prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
-@prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;&gt;
-  a promcode:Measurement ;
+  a oslc_promcode:Measurement ;
   dcterms:date "2017-03-15T18:00:00Z" ;
-  promcode:measures &lt;http://example.com/pm/artifacts/2010&gt; ;
-  promcode:observes &lt;#measure_1&gt; .
+  oslc_promcode:measures &lt;http://example.com/pm/artifacts/2010&gt; ;
+  oslc_promcode:observes &lt;#measure_1&gt; .
   
 &lt;#measure_1&gt;
-  a promcode:Measure ;
+  a oslc_promcode:Measure ;
   dcterms:title "Code size (kloc)" ;
-  promcode:value "15" ;
-  promcode:metricOfMeasure &lt;http://open-services.net/ns/ems/metric#Sloc&gt; ;
-  promcode:unitOfMeasure &lt;http://open-services.net/ns/ems/unit#Loc&gt; .
+  oslc_promcode:value "15" ;
+  oslc_promcode:metricOfMeasure &lt;http://open-services.net/ns/ems/metric#Sloc&gt; ;
+  oslc_promcode:unitOfMeasure &lt;http://open-services.net/ns/ems/unit#Loc&gt; .
 </code></pre></div>
 <div class="example"><div class="example-title"><span>Example 37</span>: Response - creating a Measurement resource with Measure resources for an Artifact resource</div><pre class="example"><code>HTTP/1.1 201 Created
 Location: http://example.com/pm/measurements/5010
@@ -5219,25 +5280,25 @@ Content-Length: 0 </code></pre></div>
 </ol>
 <p>Listing of resources</p>
 <div class="example"><div class="example-title"><span>Example 38</span>: ScopeItem resource</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
-@prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;http://example.com/pm/scopeitems/1010&gt;
-  a promcode:ScopeItem ;
+  a oslc_promcode:ScopeItem ;
   dcterms:identifier "1010" ;
   dcterms:title "Reservation System" ;
-  promcode:plannedSize "20" ;
-  promcode:actualSize "25" .</code></pre></div>
+  oslc_promcode:plannedSize "20" ;
+  oslc_promcode:actualSize "25" .</code></pre></div>
 <div class="example"><div class="example-title"><span>Example 39</span>: WorkItem resource</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
-@prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;http://example.com/pm/workitems/3010&gt;
-  a promcode:WorkItem ;
+  a oslc_promcode:WorkItem ;
   dcterms:identifier "3010" ;
   dcterms:title "Implement Reservation System" ;
-  promcode:plannedStartDate "2017-03-05T09:00:00Z" ;
-  promcode:actualStartDate "2017-03-05T09:00:00Z" ;
-  promcode:plannedEndDate "2017-03-31T18:00:00Z" ;
-  promcode:requiredBy &lt;http://example.com/pm/artifacts/2010&gt; .</code></pre></div>
+  oslc_promcode:plannedStartDate "2017-03-05T09:00:00Z" ;
+  oslc_promcode:actualStartDate "2017-03-05T09:00:00Z" ;
+  oslc_promcode:plannedEndDate "2017-03-31T18:00:00Z" ;
+  oslc_promcode:requiredBy &lt;http://example.com/pm/artifacts/2010&gt; .</code></pre></div>
 <ol start="21" type="1">
 <li>The supplier notifies the acquirer of URL of RP1.</li>
 </ol>
@@ -5293,12 +5354,12 @@ Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Type: text/turtle
 
 @prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
-@prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;&gt;
-  a promcode:RiskCollection ;
+  a oslc_promcode:RiskCollection ;
   dcterms:title "RC1" ;
-  promcode:belongsTo &lt;http://example.com/pm/projects/100&gt; .</code></pre></div>
+  oslc_promcode:belongsTo &lt;http://example.com/pm/projects/100&gt; .</code></pre></div>
 <ol start="8" type="1">
 <li>The PROMCODE server returns the URL of RiskCollection RC1 to the PROMCODE client.</li>
 </ol>
@@ -5326,15 +5387,15 @@ Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Type: text/turtle
 
 @prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
-@prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;&gt;
-  a promcode:Risk ;
+  a oslc_promcode:Risk ;
   dcterms:title "RS1" ;
   dcterms:description "Work load for UI for making a reservation may exceed estimation" ;
-  promcode:raisedDate "2017-03-15T20:00:00Z" ;
-  promcode:identifiedFor &lt;http://example.com/pm/scopeitem/1010&gt; ;
-  promcode:stateOfRisk &lt;http://example.com/project/status#open&gt; .</code></pre></div>
+  oslc_promcode:raisedDate "2017-03-15T20:00:00Z" ;
+  oslc_promcode:identifiedFor &lt;http://example.com/pm/scopeitem/1010&gt; ;
+  oslc_promcode:stateOfRisk &lt;http://example.com/project/status#open&gt; .</code></pre></div>
 <ol start="15" type="1">
 <li>The PROMCODE server returns the URL of RS1 to the PROMCODE client.</li>
 </ol>
@@ -5351,14 +5412,14 @@ Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Type: text/turtle
 
 @prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
-@prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;http://example.com/pm/riskcollections/800&gt;
-  a promcode:RiskCollection ;
+  a oslc_promcode:RiskCollection ;
   dcterms:identifier "800" ;
   dcterms:title "RC1" ;
-  promcode:belongsTo &lt;http://example.com/pm/projects/100&gt; ;
-  promcode:collects &lt;http://example.com/pm/risks/8000&gt; .</code></pre></div>
+  oslc_promcode:belongsTo &lt;http://example.com/pm/projects/100&gt; ;
+  oslc_promcode:collects &lt;http://example.com/pm/risks/8000&gt; .</code></pre></div>
 <div class="example"><div class="example-title"><span>Example 45</span>: Response - updating a RiskCollection resource</div><pre class="example"><code>HTTP/1.1 204 No Content 
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type" </code></pre></div>
 <ol start="17" type="1">
@@ -5381,15 +5442,15 @@ Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type" </code></pre></div>
 <li><p>The PROMCODE client submits an HTTP PUT request to the PROMCODE server to update the statusOfRisk property of RS1.</p></li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 46</span>: Listing of a Risk resource</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
-@prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;http://example.com/pm/risks/8000&gt;
-  a promcode:Risk ;
+  a oslc_promcode:Risk ;
   dcterms:identifier "8000" ;
   dcterms:title "Work load for Make Reservation may exceed estimation" ;
-  promcode:raisedDate "2017-03-15T20:00:00Z" ;
-  promcode:identifiedFor &lt;http://example.com/pm/scopeitem/1010&gt; ;
-  promcode:stateOfRisk &lt;http://example.com/project/status#closed&gt; .</code></pre></div>
+  oslc_promcode:raisedDate "2017-03-15T20:00:00Z" ;
+  oslc_promcode:identifiedFor &lt;http://example.com/pm/scopeitem/1010&gt; ;
+  oslc_promcode:stateOfRisk &lt;http://example.com/project/status#closed&gt; .</code></pre></div>
 <ol start="28" type="1">
 <li>The PROMCODE server returns the closed RS1 to the PROMCODE client.</li>
 </ol>
@@ -5422,12 +5483,12 @@ Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Type: text/turtle
 
 @prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
-@prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;&gt;
-  a promcode:IssueCollection ;
+  a oslc_promcode:IssueCollection ;
   dcterms:title "IC1" ;
-  promcode:belongsTo &lt;http://example.com/pm/projects/100&gt; .</code></pre></div>
+  oslc_promcode:belongsTo &lt;http://example.com/pm/projects/100&gt; .</code></pre></div>
 <ol start="4" type="1">
 <li>The PROMCODE server returns the URL of IssueCollection resource IC1 to the PROMCODE client.</li>
 </ol>
@@ -5452,15 +5513,15 @@ Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Type: text/turtle
 
 @prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
-@prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;&gt;
-  a promcode:Issue ;
+  a oslc_promcode:Issue ;
   dcterms:title "IS1" ;
   dcterms:description "Estimation for UI for making a reservation needs to be updated" ;
-  promcode:raisedDate "2017-03-16T17:00:00Z" ;
-  promcode:raisedFor &lt;http://example.com/pm/scopeitem/1010&gt; ;
-  promcode:stateOfIssue &lt;http://example.com/project/status#open&gt; .</code></pre></div>
+  oslc_promcode:raisedDate "2017-03-16T17:00:00Z" ;
+  oslc_promcode:raisedFor &lt;http://example.com/pm/scopeitem/1010&gt; ;
+  oslc_promcode:stateOfIssue &lt;http://example.com/project/status#open&gt; .</code></pre></div>
 <ol start="11" type="1">
 <li>The PROMCODE server returns the URL of Issue resource IS1 to the PROMCODE client.</li>
 </ol>
@@ -5477,14 +5538,14 @@ Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Type: text/turtle
 
 @prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
-@prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;http://example.com/pm/issuecollections/710&gt;
-  a promcode:IssueCollection ;
+  a oslc_promcode:IssueCollection ;
   dcterms:identifier "710" ;
   dcterms:title "IC1" ;
-  promcode:belongsTo &lt;http://example.com/pm/projects/100&gt; ;
-  promcode:collects &lt;http://example.com/pm/issues/7010&gt; .</code></pre></div>
+  oslc_promcode:belongsTo &lt;http://example.com/pm/projects/100&gt; ;
+  oslc_promcode:collects &lt;http://example.com/pm/issues/7010&gt; .</code></pre></div>
 <div class="example"><div class="example-title"><span>Example 52</span>: Response - updating an IssueCollection resource</div><pre class="example"><code>HTTP/1.1 204 No Content 
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type" </code></pre></div>
 <ol start="13" type="1">
@@ -5508,15 +5569,15 @@ Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type" </code></pre></div>
 <li><p>The PROMCODE client changes the statusOfIssue property of IS1 to "Closed", and submits an HTTP PUT request to the PROMCODE server.</p></li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 53</span>: Listing of the Issue resource</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
-@prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;http://example.com/pm/issues/7010&gt;
-  a promcode:Issue ;
+  a oslc_promcode:Issue ;
   dcterms:identifier "7010" ;
   dcterms:title "Estimation for UI for making a reservation needs to be updated" ;
-  promcode:raisedDate "2017-03-16T17:00:00Z" ;
-  promcode:raisedFor &lt;http://example.com/pm/scopeitem/1010&gt; ;
-  promcode:stateOfIssue &lt;http://example.com/project/status#closed&gt; .</code></pre></div>
+  oslc_promcode:raisedDate "2017-03-16T17:00:00Z" ;
+  oslc_promcode:raisedFor &lt;http://example.com/pm/scopeitem/1010&gt; ;
+  oslc_promcode:stateOfIssue &lt;http://example.com/project/status#closed&gt; .</code></pre></div>
 <ol start="25" type="1">
 <li>The PROMCODE server returns the closed Issue resource IS1 to the PROMCODE client.</li>
 </ol>
@@ -5554,14 +5615,14 @@ Issue Management
 <li><p>The PROMCODE client submits an HTTP PUT request to the PROMCODE server and updates ScopeItem resources in Plan resource PN1.</p></li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 54</span>: Listing of ScopeItem resource</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
-@prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;http://example.com/pm/scopeitems/1010&gt;
-  a promcode:ScopeItem ;
+  a oslc_promcode:ScopeItem ;
   dcterms:identifier "1010" ;
   dcterms:title "Reservation System" ;
-  promcode:plannedSize "25" ;
-  promcode:actualSize "25" .</code></pre></div>
+  oslc_promcode:plannedSize "25" ;
+  oslc_promcode:actualSize "25" .</code></pre></div>
 <ol start="8" type="1">
 <li>The PROMCODE client creates a content of new Measure resource in RDF as a sub-resource of each Artifact resource.</li>
 <li>The PROMCODE client submit HTTP PUT request to the PROMCODE server to update the Artifact resource with new target value of code size.</li>
@@ -5572,27 +5633,27 @@ Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Type: text/turtle
 
 @prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
-@prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;http://example.com/pm/artifacts/2010&gt;
-  a promcode:Artifact ;
+  a oslc_promcode:Artifact ;
   dcterms:identifier "2010" ;
   dcterms:title "UI for making a reservation Source Code" ;
-  promcode:producedFor &lt;http://example.com/pm/scopeitem/1010&gt; .
-  promcode:targets &lt;#measure_1&gt;, &lt;#measure_2&gt; .
+  oslc_promcode:producedFor &lt;http://example.com/pm/scopeitem/1010&gt; .
+  oslc_promcode:targets &lt;#measure_1&gt;, &lt;#measure_2&gt; .
 
 &lt;#measure_1&gt;
-  a promcode:Measure ;
+  a oslc_promcode:Measure ;
   dcterms:title "Code size (kloc)" ;
-  promcode:value "15" ;
-  promcode:metricOfMeasure &lt;http://open-services.net/ns/ems/metric#Sloc&gt; ;
-  promcode:unitOfMeasure &lt;http://open-services.net/ns/ems/unit#Loc&gt; .
+  oslc_promcode:value "15" ;
+  oslc_promcode:metricOfMeasure &lt;http://open-services.net/ns/ems/metric#Sloc&gt; ;
+  oslc_promcode:unitOfMeasure &lt;http://open-services.net/ns/ems/unit#Loc&gt; .
 &lt;#measure_2&gt;
-  a promcode:Measure ;
+  a oslc_promcode:Measure ;
   dcterms:title "Number of defects" ;
-  promcode:value "10" ;
-  promcode:metricOfMeasure &lt;http://open-services.net/ns/ems/metric#Defects&gt; ;
-  promcode:unitOfMeasure &lt;http://open-services.net/ns/ems/unit#Defect&gt; .</code></pre></div>
+  oslc_promcode:value "10" ;
+  oslc_promcode:metricOfMeasure &lt;http://open-services.net/ns/ems/metric#Defects&gt; ;
+  oslc_promcode:unitOfMeasure &lt;http://open-services.net/ns/ems/unit#Defect&gt; .</code></pre></div>
 <div class="example"><div class="example-title"><span>Example 56</span>: Response - updating a Measure resource in the Artifact resource</div><pre class="example"><code>HTTP/1.1 204 No Content 
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type" </code></pre></div>
 <ol start="10" type="1">
@@ -5605,13 +5666,13 @@ Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Type: text/turtle
 
 @prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
-@prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;&gt;
-  a promcode:Plan ;
+  a oslc_promcode:Plan ;
   dcterms:title "PN2" ;
-  promcode:belongsTo &lt;http://example.com/pm/projects/100&gt; ;
-  promcode:collects &lt;http://example.com/pm/scopeitems/1010&gt;, &lt;http://example.com/pm/scopeitems/1011&gt;, 
+  oslc_promcode:belongsTo &lt;http://example.com/pm/projects/100&gt; ;
+  oslc_promcode:collects &lt;http://example.com/pm/scopeitems/1010&gt;, &lt;http://example.com/pm/scopeitems/1011&gt;, 
                 &lt;http://example.com/pm/artifacts/2010&gt;, &lt;http://example.com/pm/artifacts/2011&gt;,
                 &lt;http://example.com/pm/workitems/3010&gt;, &lt;http://example.com/pm/scopeitems/3011&gt; .</code></pre></div>
 <ol start="12" type="1">

@@ -10,7 +10,7 @@
 @base <http://open-services.net/ns/promcode/shapes/1.0/Measurement>.
 
 <> a oslc:ResourceShape ;
-    dcterms:title "Shape resource of a Measurement resource"^^rdf:XMLLiteral ;
+    dcterms:title "Shape resource of a <code>Measurement</code> resource"^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:Measurement ;
     oslc:property
         <#dcterms-date> ,
@@ -20,14 +20,14 @@
     .
 <#dcterms-date> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:date ;
-    dcterms:description "date is a property of a Measurement resource. It is the date on which the measurement was made.  " ;
+    dcterms:description "<code>date</code> is a property of a <code>Measurement</code> resource. It is the date on which the measurement was made.  " ;
     oslc:name "date" ;
     oslc:occurs oslc:Exactly-one ;
     oslc:valueType xsd:dateTime    
     .
 <#measures> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:measures;
-    dcterms:description "measures is a relation between a Measurement resource and an Artifact. A measurement measures an artifact." ;
+    dcterms:description "<code>measures</code> is a relation between a <code>Measurement</code> resource and an <code>Artifact</code> resource. The measurement represented by the resource is on the artifact represented by the Artifact resource." ;
     oslc:name "measures";
     oslc:occurs oslc:Exactly-one;
     oslc:valueType oslc:Resource;
@@ -38,7 +38,7 @@
 
 <#observes> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:observes;
-    dcterms:description "observes is a relation bewteen a Measurement resource and a Measure resource. One Measurement resource observes zero or many Measure resources. These Measure resources are inline resources of a Measurement resources." ;
+    dcterms:description "<code>observes</code> is a relation bewteen a <code>Measurement</code> resource and a <code>Measure</code> resource. One <code>Measurement</code> resource observes zero or many <code>Measure</code> resources. These <code>Measure</code> resources are inline resources of the <code>Measurement</code> resource." ;
     oslc:name "observes";
     oslc:occurs oslc:Zero-or-many;
     oslc:valueType oslc:Resource;

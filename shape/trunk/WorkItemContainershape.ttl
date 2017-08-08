@@ -10,13 +10,13 @@
 @base <http://open-services.net/ns/promcode/shapes/1.0/WorkItemContainer>.
 
 <> a oslc:ResourceShape ;
-    dcterms:title "Shape resource of a WorkItemContainer resource."^^rdf:XMLLiteral ;
+    dcterms:title "Shape resource of a <code>WorkItemContainer</code> resource."^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:WorkItemContainer ;
     oslc:property <#contains>, <#rdf-type>
     .
 <#contains> a oslc:Property ;
     oslc:propertyDefinition ldp:contains ;
-    dcterms:description "contains is a relation between a WorkItemContainer resource and a WorkItem resource.";
+    dcterms:description "<code>ldp:contains</code> is a relation between a <code>WorkItemContainer</code> resource and a <code>WorkItem</code> resource.";
     oslc:name "contains" ;
     oslc:occurs oslc:Zero-or-many ;
     oslc:valueType oslc:Resource ;

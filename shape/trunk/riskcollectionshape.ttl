@@ -9,7 +9,7 @@
 @base <http://open-services.net/ns/promcode/shapes/1.0/RiskCollection>.
 
 <> a oslc:ResourceShape ;
-    dcterms:title "Shape resource of a RiskCollection resource."^^rdf:XMLLiteral ;
+    dcterms:title "Shape resource of a <code>RiskCollection</code> resource."^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:RiskCollection ;
     oslc:property 
     <#dcterms-identifier> ,
@@ -22,7 +22,7 @@
     
 <#collects> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:collects ;
-    dcterms:description "collects is a relation between a RiskCollection resource and a Risk resource." ;
+    dcterms:description "<code>collects</code> is a relation between a <code>RiskCollection</code> resource and a <code>Risk</code> resource." ;
     oslc:name "collects" ;
     oslc:occurs oslc:Zero-or-many ;
     oslc:valueType oslc:Resource ;
@@ -33,25 +33,25 @@
 
 <#dcterms-identifier> a oslc:Property ;
     oslc:propertyDefinition dcterms:identifier ;
-    dcterms:description "An identifier for a RiskCollection resource." ;
+    dcterms:description "An identifier for a <code>RiskCollection</code> resource." ;
     oslc:name "identifier" ;
     oslc:valueType xsd:string ;
     oslc:occurs oslc:Exactly-one .
 <#dcterms-title> a oslc:Property ;
     oslc:propertyDefinition dcterms:title ;
-    dcterms:description "A name of this RiskCollection resource." ;
+    dcterms:description "A name of this <code>RiskCollection</code> resource." ;
     oslc:name "title" ;
     oslc:valueType rdf:XMLLiteral ;
     oslc:occurs oslc:Zero-or-one .
 <#dcterms-date> a oslc:Property ;
     oslc:propertyDefinition dcterms:date ;
-    dcterms:description "A date on which this RiskCollection resource collects Member resources." ;
+    dcterms:description "A date on which this <code>RiskCollection</code> resource collects member resources." ;
     oslc:name "date" ;
     oslc:valueType xsd:dateTime ;
     oslc:occurs oslc:Zero-or-one .
 <#belongsTo> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:belongsTo ;
-    dcterms:description "belongsTo is a relation between  the RiskCollection resource and a Project resource." ;
+    dcterms:description "<code>belongsTo</code> is a relation between the <code>RiskCollection</code> resource and a <code>Project</code> resource." ;
     oslc:valueType oslc:Resource ;
     oslc:range oslc_promcode:Project ;
     oslc:valueShape shapebase:Project ;

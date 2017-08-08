@@ -141,16 +141,16 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
 
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix promcode: <http://open-services.net/ns/promcode#> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 
 <>
-  a promcode:Project ;
+  a oslc_promcode:Project ;
   dcterms:identifier "100" ;
   dcterms:title "PJ1" ;
-  promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
-  promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
-  promcode:metrixOfScopeItemSize <http://open-services.net/ns/ems/metric#Effort> ;
-  promcode:unitOfScopeItemSize <http://open-services.net/ns/ems/unit#PersonMonth> .
+  oslc_promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
+  oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
+  oslc_promcode:metrixOfScopeItemSize <http://open-services.net/ns/ems/metric#Effort> ;
+  oslc_promcode:unitOfScopeItemSize <http://open-services.net/ns/ems/unit#PersonMonth> .
 ~~~~~
 
 5.  The PROMCODE server creates Project resource PJ1 and returns the URL to the PROMCODE client.
@@ -182,25 +182,25 @@ Content-Length: 250
 ETag: W/'123456789'
 
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix promcode: <http://open-services.net/ns/promcode#> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 
 <http://example.com/pm/projects/100>
-  a promcode:Project ;
+  a oslc_promcode:Project ;
   dcterms:identifier "100" ;
   dcterms:title "PJ1" ;
-  promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
-  promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
-  promcode:metrixOfScopeItemSize <http://open-services.net/ns/ems/metric#Effort> ;
-  promcode:unitOfScopeItemSize <http://open-services.net/ns/ems/unit#PersonMonth> ;
-  promcode:planContainer <http://example.com/pm/projects/100/planContainer> ;
-  promcode:reportContainer <http://example.com/pm/projects/100/reportContainer> ;
-  promcode:scopeItemContainer <http://example.com/pm/projects/100/scopeItemContainer> ;
-  promcode:workItemContainer <http://example.com/pm/projects/100/workItemContainer> ;
-  promcode:artifactContainer <http://example.com/pm/projects/100/artifactContainer> ;
-  promcode:riskContainer <http://example.com/pm/projects/100/riskContainer> ;
-  promcode:issueContainer <http://example.com/pm/projects/100/issueContainer> ;
-  promcode:riskCollectionContainer <http://example.com/pm/projects/100/riskCollectionContainer> ;
-  promcode:issueCollectionContainer <http://example.com/pm/projects/100/issueCollectionContainer> .
+  oslc_promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
+  oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
+  oslc_promcode:metrixOfScopeItemSize <http://open-services.net/ns/ems/metric#Effort> ;
+  oslc_promcode:unitOfScopeItemSize <http://open-services.net/ns/ems/unit#PersonMonth> ;
+  oslc_promcode:planContainer <http://example.com/pm/projects/100/planContainer> ;
+  oslc_promcode:reportContainer <http://example.com/pm/projects/100/reportContainer> ;
+  oslc_promcode:scopeItemContainer <http://example.com/pm/projects/100/scopeItemContainer> ;
+  oslc_promcode:workItemContainer <http://example.com/pm/projects/100/workItemContainer> ;
+  oslc_promcode:artifactContainer <http://example.com/pm/projects/100/artifactContainer> ;
+  oslc_promcode:riskContainer <http://example.com/pm/projects/100/riskContainer> ;
+  oslc_promcode:issueContainer <http://example.com/pm/projects/100/issueContainer> ;
+  oslc_promcode:riskCollectionContainer <http://example.com/pm/projects/100/riskCollectionContainer> ;
+  oslc_promcode:issueCollectionContainer <http://example.com/pm/projects/100/issueCollectionContainer> .
 
 ~~~~~
 
@@ -216,12 +216,12 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
 
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix promcode: <http://open-services.net/ns/promcode#> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 
 <>
-  a promcode:Plan ;
+  a oslc_promcode:Plan ;
   dcterms:title "PN1" ;
-  promcode:belongsTo <http://example.com/pm/projects/100> .
+  oslc_promcode:belongsTo <http://example.com/pm/projects/100> .
 ~~~~~
 
 9.  The PROMCODE server creates Plan PN1,
@@ -262,13 +262,13 @@ Content-Length: 250
 ETag: W/'123456789'
 
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix promcode: <http://open-services.net/ns/promcode#> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 
 <http://example.com/pm/plans/200>
-  a promcode:Plan ;
+  a oslc_promcode:Plan ;
   dcterms:identifier "200" ;
   dcterms:title "PN1" ;
-  promcode:belongsTo <http://example.com/pm/projects/100> .
+  oslc_promcode:belongsTo <http://example.com/pm/projects/100> .
 ~~~~~
 
 ~~~~~{.example title="Request - retrieving project PJ1"}
@@ -287,25 +287,25 @@ Content-Length: 250
 ETag: W/'123456789'
 
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix promcode: <http://open-services.net/ns/promcode#> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 
 <http://example.com/pm/projects/100>
-  a promcode:Project ;
+  a oslc_promcode:Project ;
   dcterms:identifier "100" ;
   dcterms:title "PJ1" ;
-  promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
-  promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
-  promcode:metrixOfScopeItemSize <http://open-services.net/ns/ems/metric#Effort> ;
-  promcode:unitOfScopeItemSize <http://open-services.net/ns/ems/unit#PersonMonth> ;
-  promcode:planContainer <http://example.com/pm/projects/100/planContainer> ;
-  promcode:reportContainer <http://example.com/pm/projects/100/reportContainer> ;
-  promcode:scopeItemContainer <http://example.com/pm/projects/100/scopeItemContainer> ;
-  promcode:workItemContainer <http://example.com/pm/projects/100/workItemContainer> ;
-  promcode:artifactContainer <http://example.com/pm/projects/100/artifactContainer> ;
-  promcode:riskContainer <http://example.com/pm/projects/100/riskContainer> ;
-  promcode:issueContainer <http://example.com/pm/projects/100/issueContainer> ;
-  promcode:riskCollectionContainer <http://example.com/pm/projects/100/riskCollectionContainer> ;
-  promcode:issueCollectionContainer <http://example.com/pm/projects/100/issueCollectionContainer> .
+  oslc_promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
+  oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
+  oslc_promcode:metrixOfScopeItemSize <http://open-services.net/ns/ems/metric#Effort> ;
+  oslc_promcode:unitOfScopeItemSize <http://open-services.net/ns/ems/unit#PersonMonth> ;
+  oslc_promcode:planContainer <http://example.com/pm/projects/100/planContainer> ;
+  oslc_promcode:reportContainer <http://example.com/pm/projects/100/reportContainer> ;
+  oslc_promcode:scopeItemContainer <http://example.com/pm/projects/100/scopeItemContainer> ;
+  oslc_promcode:workItemContainer <http://example.com/pm/projects/100/workItemContainer> ;
+  oslc_promcode:artifactContainer <http://example.com/pm/projects/100/artifactContainer> ;
+  oslc_promcode:riskContainer <http://example.com/pm/projects/100/riskContainer> ;
+  oslc_promcode:issueContainer <http://example.com/pm/projects/100/issueContainer> ;
+  oslc_promcode:riskCollectionContainer <http://example.com/pm/projects/100/riskCollectionContainer> ;
+  oslc_promcode:issueCollectionContainer <http://example.com/pm/projects/100/issueCollectionContainer> .
 
 ~~~~~
 
@@ -323,12 +323,12 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
 
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix promcode: <http://open-services.net/ns/promcode#> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 
 <>
-  a promcode:ScopeItem ;
+  a oslc_promcode:ScopeItem ;
   dcterms:title "UI for making a reservation" ;
-  promcode:plannedSize "20" .
+  oslc_promcode:plannedSize "20" .
 ~~~~~
 
 ~~~~~{.example title="Response - creating a ScopeItem resource"}
@@ -345,27 +345,27 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
 
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix promcode: <http://open-services.net/ns/promcode#> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 
 <>
-  a promcode:Artifact ;
+  a oslc_promcode:Artifact ;
   dcterms:title "UI for making a reservation Source Code" ;
-  promcode:producedFor <http://example.com/pm/scopeitem/1010> .
-  promcode:targets <#measure_1>, <#measure_2> .
+  oslc_promcode:producedFor <http://example.com/pm/scopeitem/1010> .
+  oslc_promcode:targets <#measure_1>, <#measure_2> .
   
 <#measure_1>
-  a promcode:Measure ;
+  a oslc_promcode:Measure ;
   dcterms:title "Code size (kloc)" ;
-  promcode:value "10" ;
-  promcode:metricOfMeasure <http://open-services.net/ns/ems/metric#Sloc> ;
-  promcode:unitOfMeasure <http://open-services.net/ns/ems/unit#Loc> .
+  oslc_promcode:value "10" ;
+  oslc_promcode:metricOfMeasure <http://open-services.net/ns/ems/metric#Sloc> ;
+  oslc_promcode:unitOfMeasure <http://open-services.net/ns/ems/unit#Loc> .
 
 <#measure_2>
-  a promcode:Measure ;
+  a oslc_promcode:Measure ;
   dcterms:title "Number of defects" ;
-  promcode:value "10" ;
-  promcode:metricOfMeasure <http://open-services.net/ns/ems/metric#Defects> ;
-  promcode:unitOfMeasure <http://open-services.net/ns/ems/unit#Defect> .
+  oslc_promcode:value "10" ;
+  oslc_promcode:metricOfMeasure <http://open-services.net/ns/ems/metric#Defects> ;
+  oslc_promcode:unitOfMeasure <http://open-services.net/ns/ems/unit#Defect> .
   
 ~~~~~
 
@@ -384,15 +384,15 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
 
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix promcode: <http://open-services.net/ns/promcode#> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 
 <>
-  a promcode:WorkItem ;
+  a oslc_promcode:WorkItem ;
   dcterms:identifier "3010" ;
   dcterms:title "Implement UI for making a reservation" ;
-  promcode:plannedStartDate "2017-03-05T09:00:00Z" ;
-  promcode:plannedEndDate "2017-03-31T18:00:00Z" ;
-  promcode:requiredBy <http://example.com/pm/artifacts/2010> .
+  oslc_promcode:plannedStartDate "2017-03-05T09:00:00Z" ;
+  oslc_promcode:plannedEndDate "2017-03-31T18:00:00Z" ;
+  oslc_promcode:requiredBy <http://example.com/pm/artifacts/2010> .
 ~~~~~
 
 ~~~~~{.example title="Response - creating a WorkItem resource"}
@@ -414,14 +414,14 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
 
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix promcode: <http://open-services.net/ns/promcode#> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 
 <http://example.com/pm/plans/200>
-  a promcode:Plan ;
+  a oslc_promcode:Plan ;
   dcterms:identifier "200" ;
   dcterms:title "PN1" ;
-  promcode:belongsTo <http://example.com/pm/projects/100> ;
-  promcode:collects <http://example.com/pm/scopeitems/1010>, <http://example.com/pm/scopeitems/1011>, 
+  oslc_promcode:belongsTo <http://example.com/pm/projects/100> ;
+  oslc_promcode:collects <http://example.com/pm/scopeitems/1010>, <http://example.com/pm/scopeitems/1011>, 
   				<http://example.com/pm/artifacts/2010>, <http://example.com/pm/artifacts/2011>,
   				<http://example.com/pm/workitems/3010>, <http://example.com/pm/scopeitems/3011> .
 ~~~~~
@@ -469,26 +469,26 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
 
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix promcode: <http://open-services.net/ns/promcode#> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 
 <http://example.com/pm/projects/100>
-  a promcode:Project ;
+  a oslc_promcode:Project ;
   dcterms:identifier "100" ;
   dcterms:title "PJ1" ;
-  promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
-  promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
-  promcode:actualStartDate "2017-03-01T00:00:00Z" ;
-  promcode:metrixOfScopeItemSize <http://open-services.net/ns/ems/metric#Effort> ;
-  promcode:unitOfScopeItemSize <http://open-services.net/ns/ems/unit#PersonMonth> ;
-  promcode:planContainer <http://example.com/pm/projects/100/planContainer> ;
-  promcode:reportContainer <http://example.com/pm/projects/100/reportContainer> ;
-  promcode:scopeItemContainer <http://example.com/pm/projects/100/scopeItemContainer> ;
-  promcode:workItemContainer <http://example.com/pm/projects/100/workItemContainer> ;
-  promcode:artifactContainer <http://example.com/pm/projects/100/artifactContainer> ;
-  promcode:riskContainer <http://example.com/pm/projects/100/riskContainer> ;
-  promcode:issueContainer <http://example.com/pm/projects/100/issueContainer> ;
-  promcode:riskCollectionContainer <http://example.com/pm/projects/100/riskCollectionContainer> ;
-  promcode:issueCollectionContainer <http://example.com/pm/projects/100/issueCollectionContainer> .
+  oslc_promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
+  oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
+  oslc_promcode:actualStartDate "2017-03-01T00:00:00Z" ;
+  oslc_promcode:metrixOfScopeItemSize <http://open-services.net/ns/ems/metric#Effort> ;
+  oslc_promcode:unitOfScopeItemSize <http://open-services.net/ns/ems/unit#PersonMonth> ;
+  oslc_promcode:planContainer <http://example.com/pm/projects/100/planContainer> ;
+  oslc_promcode:reportContainer <http://example.com/pm/projects/100/reportContainer> ;
+  oslc_promcode:scopeItemContainer <http://example.com/pm/projects/100/scopeItemContainer> ;
+  oslc_promcode:workItemContainer <http://example.com/pm/projects/100/workItemContainer> ;
+  oslc_promcode:artifactContainer <http://example.com/pm/projects/100/artifactContainer> ;
+  oslc_promcode:riskContainer <http://example.com/pm/projects/100/riskContainer> ;
+  oslc_promcode:issueContainer <http://example.com/pm/projects/100/issueContainer> ;
+  oslc_promcode:riskCollectionContainer <http://example.com/pm/projects/100/riskCollectionContainer> ;
+  oslc_promcode:issueCollectionContainer <http://example.com/pm/projects/100/issueCollectionContainer> .
 ~~~~~
 
 ~~~~~{.example title="Response - updating Project resource PJ1"}
@@ -521,14 +521,14 @@ Content-Length: 250
 ETag: W/'123456789'
 
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix promcode: <http://open-services.net/ns/promcode#> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 
 <http://example.com/pm/plans/200>
-  a promcode:Plan ;
+  a oslc_promcode:Plan ;
   dcterms:identifier "200" ;
   dcterms:title "PN1" ;
-  promcode:belongsTo <http://example.com/pm/projects/100> ;
-  promcode:collects <http://example.com/pm/scopeitems/1010>, <http://example.com/pm/scopeitems/1011>,
+  oslc_promcode:belongsTo <http://example.com/pm/projects/100> ;
+  oslc_promcode:collects <http://example.com/pm/scopeitems/1010>, <http://example.com/pm/scopeitems/1011>,
   				<http://example.com/pm/artifacts/2010>, <http://example.com/pm/artifacts/2011>,
   				<http://example.com/pm/workitems/3010>, <http://example.com/pm/scopeitems/3011> .
 ~~~~~
@@ -551,12 +551,12 @@ Content-Length: 250
 ETag: W/'123456789'
 
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix promcode: <http://open-services.net/ns/promcode#> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 
 <http://example.com/pm/scopeitems/1010>
-  a promcode:ScopeItem ;
+  a oslc_promcode:ScopeItem ;
   dcterms:title "UI for making a reservation" ;
-  promcode:plannedSize "20" .
+  oslc_promcode:plannedSize "20" .
 ~~~~~
 
 9.  The supplier reviews the project plan and starts its execution.
@@ -606,14 +606,14 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
 
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix promcode: <http://open-services.net/ns/promcode#> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 
 <>
-  a promcode:Report ;
+  a oslc_promcode:Report ;
   dcterms:title "reportX" ;
   dcterms:date "2017-03-15T18:00:00Z" ;
-  promcode:belongsTo <http://example.com/pm/projects/100> ;
-  promcode:collects <http://example.com/pm/scopeitems/1010>, <http://example.com/pm/scopeitems/1011>,
+  oslc_promcode:belongsTo <http://example.com/pm/projects/100> ;
+  oslc_promcode:collects <http://example.com/pm/scopeitems/1010>, <http://example.com/pm/scopeitems/1011>,
   				<http://example.com/pm/artifacts/2010>, <http://example.com/pm/artifacts/2011>,
   				<http://example.com/pm/workitems/3010>, <http://example.com/pm/scopeitems/3011> .
   
@@ -656,28 +656,28 @@ Next, the supplier publishes the updated resources to the PROMCODE server.
 
 ~~~~~{.example title="Listing of an Artifact resource"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix promcode: <http://open-services.net/ns/promcode#> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 
 <http://example.com/pm/artifacts/2010>
-  a promcode:Artifact ;
+  a oslc_promcode:Artifact ;
   dcterms:title "UI for making a reservation Source Code" ;
-  promcode:measurementContainer <http://example.com/pm/artifacts/2010/measurementContainer> ;
-  promcode:producedFor <http://example.com/pm/scopeitem/1010> .
-  promcode:targets <#measure_1>, <#measure_2> .
+  oslc_promcode:measurementContainer <http://example.com/pm/artifacts/2010/measurementContainer> ;
+  oslc_promcode:producedFor <http://example.com/pm/scopeitem/1010> .
+  oslc_promcode:targets <#measure_1>, <#measure_2> .
   
 <#measure_1>
-  a promcode:Measure ;
+  a oslc_promcode:Measure ;
   dcterms:title "Code size (kloc)" ;
-  promcode:value "10" ;
-  promcode:metricOfMeasure <http://open-services.net/ns/ems/metric#Sloc> ;
-  promcode:unitOfMeasure <http://open-services.net/ns/ems/unit#Loc> .
+  oslc_promcode:value "10" ;
+  oslc_promcode:metricOfMeasure <http://open-services.net/ns/ems/metric#Sloc> ;
+  oslc_promcode:unitOfMeasure <http://open-services.net/ns/ems/unit#Loc> .
 
 <#measure_2>
-  a promcode:Measure ;
+  a oslc_promcode:Measure ;
   dcterms:title "Number of defects" ;
-  promcode:value "10" ;
-  promcode:metricOfMeasure <http://open-services.net/ns/ems/metric#Defects> ;
-  promcode:unitOfMeasure <http://open-services.net/ns/ems/unit#Defect> .
+  oslc_promcode:value "10" ;
+  oslc_promcode:metricOfMeasure <http://open-services.net/ns/ems/metric#Defects> ;
+  oslc_promcode:unitOfMeasure <http://open-services.net/ns/ems/unit#Defect> .
 
 ~~~~~
 
@@ -688,20 +688,20 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
 
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix promcode: <http://open-services.net/ns/promcode#> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 
 <>
-  a promcode:Measurement ;
+  a oslc_promcode:Measurement ;
   dcterms:date "2017-03-15T18:00:00Z" ;
-  promcode:measures <http://example.com/pm/artifacts/2010> ;
-  promcode:observes <#measure_1> .
+  oslc_promcode:measures <http://example.com/pm/artifacts/2010> ;
+  oslc_promcode:observes <#measure_1> .
   
 <#measure_1>
-  a promcode:Measure ;
+  a oslc_promcode:Measure ;
   dcterms:title "Code size (kloc)" ;
-  promcode:value "15" ;
-  promcode:metricOfMeasure <http://open-services.net/ns/ems/metric#Sloc> ;
-  promcode:unitOfMeasure <http://open-services.net/ns/ems/unit#Loc> .
+  oslc_promcode:value "15" ;
+  oslc_promcode:metricOfMeasure <http://open-services.net/ns/ems/metric#Sloc> ;
+  oslc_promcode:unitOfMeasure <http://open-services.net/ns/ems/unit#Loc> .
 
 ~~~~~
 
@@ -718,28 +718,28 @@ Listing of resources
 
 ~~~~~{.example title="ScopeItem resource"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix promcode: <http://open-services.net/ns/promcode#> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 
 <http://example.com/pm/scopeitems/1010>
-  a promcode:ScopeItem ;
+  a oslc_promcode:ScopeItem ;
   dcterms:identifier "1010" ;
   dcterms:title "Reservation System" ;
-  promcode:plannedSize "20" ;
-  promcode:actualSize "25" .
+  oslc_promcode:plannedSize "20" ;
+  oslc_promcode:actualSize "25" .
 ~~~~~
 
 ~~~~~{.example title="WorkItem resource"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix promcode: <http://open-services.net/ns/promcode#> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 
 <http://example.com/pm/workitems/3010>
-  a promcode:WorkItem ;
+  a oslc_promcode:WorkItem ;
   dcterms:identifier "3010" ;
   dcterms:title "Implement Reservation System" ;
-  promcode:plannedStartDate "2017-03-05T09:00:00Z" ;
-  promcode:actualStartDate "2017-03-05T09:00:00Z" ;
-  promcode:plannedEndDate "2017-03-31T18:00:00Z" ;
-  promcode:requiredBy <http://example.com/pm/artifacts/2010> .
+  oslc_promcode:plannedStartDate "2017-03-05T09:00:00Z" ;
+  oslc_promcode:actualStartDate "2017-03-05T09:00:00Z" ;
+  oslc_promcode:plannedEndDate "2017-03-31T18:00:00Z" ;
+  oslc_promcode:requiredBy <http://example.com/pm/artifacts/2010> .
 ~~~~~
 
 
@@ -810,12 +810,12 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
 
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix promcode: <http://open-services.net/ns/promcode#> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 
 <>
-  a promcode:RiskCollection ;
+  a oslc_promcode:RiskCollection ;
   dcterms:title "RC1" ;
-  promcode:belongsTo <http://example.com/pm/projects/100> .
+  oslc_promcode:belongsTo <http://example.com/pm/projects/100> .
 ~~~~~
 
 8. The PROMCODE server returns the URL of RiskCollection RC1 to the PROMCODE client.
@@ -851,15 +851,15 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
 
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix promcode: <http://open-services.net/ns/promcode#> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 
 <>
-  a promcode:Risk ;
+  a oslc_promcode:Risk ;
   dcterms:title "RS1" ;
   dcterms:description "Work load for UI for making a reservation may exceed estimation" ;
-  promcode:raisedDate "2017-03-15T20:00:00Z" ;
-  promcode:identifiedFor <http://example.com/pm/scopeitem/1010> ;
-  promcode:stateOfRisk <http://example.com/project/status#open> .
+  oslc_promcode:raisedDate "2017-03-15T20:00:00Z" ;
+  oslc_promcode:identifiedFor <http://example.com/pm/scopeitem/1010> ;
+  oslc_promcode:stateOfRisk <http://example.com/project/status#open> .
 ~~~~~
 
 15. The PROMCODE server returns the URL of RS1 to the PROMCODE client.
@@ -880,14 +880,14 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
 
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix promcode: <http://open-services.net/ns/promcode#> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 
 <http://example.com/pm/riskcollections/800>
-  a promcode:RiskCollection ;
+  a oslc_promcode:RiskCollection ;
   dcterms:identifier "800" ;
   dcterms:title "RC1" ;
-  promcode:belongsTo <http://example.com/pm/projects/100> ;
-  promcode:collects <http://example.com/pm/risks/8000> .
+  oslc_promcode:belongsTo <http://example.com/pm/projects/100> ;
+  oslc_promcode:collects <http://example.com/pm/risks/8000> .
 ~~~~~
 
 ~~~~~{.example title="Response - updating a RiskCollection resource"}
@@ -923,15 +923,15 @@ The acquirer then closes Risk resource RS1.
 
 ~~~~~{.example title="Listing of a Risk resource"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix promcode: <http://open-services.net/ns/promcode#> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 
 <http://example.com/pm/risks/8000>
-  a promcode:Risk ;
+  a oslc_promcode:Risk ;
   dcterms:identifier "8000" ;
   dcterms:title "Work load for Make Reservation may exceed estimation" ;
-  promcode:raisedDate "2017-03-15T20:00:00Z" ;
-  promcode:identifiedFor <http://example.com/pm/scopeitem/1010> ;
-  promcode:stateOfRisk <http://example.com/project/status#closed> .
+  oslc_promcode:raisedDate "2017-03-15T20:00:00Z" ;
+  oslc_promcode:identifiedFor <http://example.com/pm/scopeitem/1010> ;
+  oslc_promcode:stateOfRisk <http://example.com/project/status#closed> .
 ~~~~~
 
 28. The PROMCODE server returns the closed RS1 to the PROMCODE client.
@@ -968,12 +968,12 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
 
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix promcode: <http://open-services.net/ns/promcode#> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 
 <>
-  a promcode:IssueCollection ;
+  a oslc_promcode:IssueCollection ;
   dcterms:title "IC1" ;
-  promcode:belongsTo <http://example.com/pm/projects/100> .
+  oslc_promcode:belongsTo <http://example.com/pm/projects/100> .
 ~~~~~
 
 4.  The PROMCODE server returns the URL of IssueCollection resource IC1 to the PROMCODE client.
@@ -1006,15 +1006,15 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
 
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix promcode: <http://open-services.net/ns/promcode#> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 
 <>
-  a promcode:Issue ;
+  a oslc_promcode:Issue ;
   dcterms:title "IS1" ;
   dcterms:description "Estimation for UI for making a reservation needs to be updated" ;
-  promcode:raisedDate "2017-03-16T17:00:00Z" ;
-  promcode:raisedFor <http://example.com/pm/scopeitem/1010> ;
-  promcode:stateOfIssue <http://example.com/project/status#open> .
+  oslc_promcode:raisedDate "2017-03-16T17:00:00Z" ;
+  oslc_promcode:raisedFor <http://example.com/pm/scopeitem/1010> ;
+  oslc_promcode:stateOfIssue <http://example.com/project/status#open> .
 ~~~~~
 
 11.  The PROMCODE server returns the URL of Issue resource IS1 to the PROMCODE client.
@@ -1035,14 +1035,14 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
 
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix promcode: <http://open-services.net/ns/promcode#> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 
 <http://example.com/pm/issuecollections/710>
-  a promcode:IssueCollection ;
+  a oslc_promcode:IssueCollection ;
   dcterms:identifier "710" ;
   dcterms:title "IC1" ;
-  promcode:belongsTo <http://example.com/pm/projects/100> ;
-  promcode:collects <http://example.com/pm/issues/7010> .
+  oslc_promcode:belongsTo <http://example.com/pm/projects/100> ;
+  oslc_promcode:collects <http://example.com/pm/issues/7010> .
 ~~~~~
 
 ~~~~~{.example title="Response - updating an IssueCollection resource"}
@@ -1080,15 +1080,15 @@ The acquirer then closes Issue resource IS1
 
 ~~~~~{.example title="Listing of the Issue resource"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix promcode: <http://open-services.net/ns/promcode#> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 
 <http://example.com/pm/issues/7010>
-  a promcode:Issue ;
+  a oslc_promcode:Issue ;
   dcterms:identifier "7010" ;
   dcterms:title "Estimation for UI for making a reservation needs to be updated" ;
-  promcode:raisedDate "2017-03-16T17:00:00Z" ;
-  promcode:raisedFor <http://example.com/pm/scopeitem/1010> ;
-  promcode:stateOfIssue <http://example.com/project/status#closed> .
+  oslc_promcode:raisedDate "2017-03-16T17:00:00Z" ;
+  oslc_promcode:raisedFor <http://example.com/pm/scopeitem/1010> ;
+  oslc_promcode:stateOfIssue <http://example.com/project/status#closed> .
 ~~~~~
 
 25.	The PROMCODE server returns the closed Issue resource IS1 to the PROMCODE client.
@@ -1132,14 +1132,14 @@ Next, the acquirer publishes the Plan resource to the PROMCODE server.
 
 ~~~~~{.example title="Listing of ScopeItem resource"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix promcode: <http://open-services.net/ns/promcode#> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 
 <http://example.com/pm/scopeitems/1010>
-  a promcode:ScopeItem ;
+  a oslc_promcode:ScopeItem ;
   dcterms:identifier "1010" ;
   dcterms:title "Reservation System" ;
-  promcode:plannedSize "25" ;
-  promcode:actualSize "25" .
+  oslc_promcode:plannedSize "25" ;
+  oslc_promcode:actualSize "25" .
 ~~~~~
 
 8.  The PROMCODE client creates a content of new Measure resource in RDF as a sub-resource of each Artifact resource.
@@ -1152,27 +1152,27 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
 
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix promcode: <http://open-services.net/ns/promcode#> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 
 <http://example.com/pm/artifacts/2010>
-  a promcode:Artifact ;
+  a oslc_promcode:Artifact ;
   dcterms:identifier "2010" ;
   dcterms:title "UI for making a reservation Source Code" ;
-  promcode:producedFor <http://example.com/pm/scopeitem/1010> .
-  promcode:targets <#measure_1>, <#measure_2> .
+  oslc_promcode:producedFor <http://example.com/pm/scopeitem/1010> .
+  oslc_promcode:targets <#measure_1>, <#measure_2> .
 
 <#measure_1>
-  a promcode:Measure ;
+  a oslc_promcode:Measure ;
   dcterms:title "Code size (kloc)" ;
-  promcode:value "15" ;
-  promcode:metricOfMeasure <http://open-services.net/ns/ems/metric#Sloc> ;
-  promcode:unitOfMeasure <http://open-services.net/ns/ems/unit#Loc> .
+  oslc_promcode:value "15" ;
+  oslc_promcode:metricOfMeasure <http://open-services.net/ns/ems/metric#Sloc> ;
+  oslc_promcode:unitOfMeasure <http://open-services.net/ns/ems/unit#Loc> .
 <#measure_2>
-  a promcode:Measure ;
+  a oslc_promcode:Measure ;
   dcterms:title "Number of defects" ;
-  promcode:value "10" ;
-  promcode:metricOfMeasure <http://open-services.net/ns/ems/metric#Defects> ;
-  promcode:unitOfMeasure <http://open-services.net/ns/ems/unit#Defect> .
+  oslc_promcode:value "10" ;
+  oslc_promcode:metricOfMeasure <http://open-services.net/ns/ems/metric#Defects> ;
+  oslc_promcode:unitOfMeasure <http://open-services.net/ns/ems/unit#Defect> .
 ~~~~~
 
 ~~~~~{.example title="Response - updating a Measure resource in the Artifact resource"}
@@ -1192,13 +1192,13 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
 
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix promcode: <http://open-services.net/ns/promcode#> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 
 <>
-  a promcode:Plan ;
+  a oslc_promcode:Plan ;
   dcterms:title "PN2" ;
-  promcode:belongsTo <http://example.com/pm/projects/100> ;
-  promcode:collects <http://example.com/pm/scopeitems/1010>, <http://example.com/pm/scopeitems/1011>, 
+  oslc_promcode:belongsTo <http://example.com/pm/projects/100> ;
+  oslc_promcode:collects <http://example.com/pm/scopeitems/1010>, <http://example.com/pm/scopeitems/1011>, 
   				<http://example.com/pm/artifacts/2010>, <http://example.com/pm/artifacts/2011>,
   				<http://example.com/pm/workitems/3010>, <http://example.com/pm/scopeitems/3011> .
 ~~~~~

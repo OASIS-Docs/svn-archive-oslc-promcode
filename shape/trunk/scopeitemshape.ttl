@@ -9,7 +9,7 @@
 @base <http://open-services.net/ns/promcode/shapes/1.0/ScopeItem>.
 
 <> a oslc:ResourceShape ;
-    dcterms:title "Shape resource of a ScopeItem resource"^^rdf:XMLLiteral ;
+    dcterms:title "Shape resource of a <code>ScopeItem</code> resource"^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:ScopeItem ;
     oslc:property
         <#plannedSize> ,
@@ -24,7 +24,7 @@
 
 <#plannedSize> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:plannedSize;
-    dcterms:description "plannedSize is a property for estimated development size for a ScopItem resource." ;
+    dcterms:description "<code>plannedSize</code> is a property for estimated development size for a <code>ScopItem</code> resource." ;
     oslc:name "plannedSize" ;
     oslc:occurs oslc:Zero-or-one ;
     oslc:valueType xsd:decimal
@@ -32,7 +32,7 @@
 
 <#actualSize> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:actualSize;
-    dcterms:description "actualSize is a property for actual development size for a ScopItem resource." ;
+    dcterms:description "<code>actualSize</code> is a property for actual development size for a <code>ScopItem</code> resource." ;
     oslc:name "actualSize" ;
     oslc:occurs oslc:Zero-or-one ;
     oslc:valueType xsd:decimal
@@ -40,7 +40,7 @@
 
 <#isPartOf> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:isPartOf;
-    dcterms:description "isPartOf is a relation between a child ScopeItem resource and its parent ScopeItem resource. A ScopeItem resource may have multiple child ScopeItem resources." ;
+    dcterms:description "<code>isPartOf</code> is a relation between a child <code>ScopeItem</code> resource and its parent <code>ScopeItem</code> resource. A <code>ScopeItem</code> resource may have multiple child <code>ScopeItem</code> resources." ;
     oslc:name "isPartOf" ;
     oslc:occurs oslc:Zero-or-one ;
     oslc:valueType oslc:Resource ;
@@ -51,28 +51,28 @@
 
 <#oslc_promcode-sequenceNumber> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:sequenceNumber ;
-    dcterms:description "A unique number which represents an order of the reesource in all the ScopeItem resources of the project.";
+    dcterms:description "A unique number assigned to this resource which represents a position in the sequential order of all the <code>ScopeItem</code> resources of the project.";
 	oslc:name "sequenceNumber" ;
 	oslc:valueType xsd:decimal ;
 	oslc:occurs oslc:Zero-or-one .
 
 <#dcterms-title> a oslc:Property ;
     oslc:propertyDefinition dcterms:title ;
-    dcterms:description "A title string for a ScopeItem resource.";
+    dcterms:description "A title string for a <code>ScopeItem</code> resource.";
 	oslc:name "title" ;
 	oslc:valueType rdf:XMLLiteral ;
 	oslc:occurs oslc:Zero-or-one .
 
 <#dcterms-description> a oslc:Property ;
 	oslc:propertyDefinition dcterms:description ;
-	dcterms:description "description is a property to help human understand the resource.";
+	dcterms:description "<code>dcterms:description</code> is a property to help human understand the resource.";
 	oslc:name "description" ;
 	oslc:valueType rdf:XMLLiteral ;
 	oslc:occurs oslc:Zero-or-one .
 
 <#dcterms-identifier> a oslc:Property ;
     oslc:propertyDefinition dcterms:identifier ;
-    dcterms:description "A unique identifier for a ScopeItemresource. ";
+    dcterms:description "A unique identifier for a <code>ScopeItem</code> resource. ";
 	oslc:name "identifier" ;
 	oslc:valueType xsd:string ;
 	oslc:occurs oslc:Exactly-one .

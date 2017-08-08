@@ -10,14 +10,14 @@
 @base <http://open-services.net/ns/promcode/shapes/1.0/ReportContainer>.
 
 <> a oslc:ResourceShape ;
-    dcterms:title "Shape resource of a ReportContainer resource."^^rdf:XMLLiteral ;
+    dcterms:title "Shape resource of a <code>ReportContainer</code> resource."^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:ReportContainer ;
     oslc:property <#contains>,
         <#rdf-type>
     .
 <#contains> a oslc:Property ;
     oslc:propertyDefinition ldp:contains ;
-    dcterms:description "contains is a relation between a ReportContainer resource and a Report resource." ;
+    dcterms:description "<code>ldp:contains</code> is a relation between a <code>ReportContainer</code> resource and a <code>Report</code> resource." ;
     oslc:name "contains" ;
     oslc:occurs oslc:Zero-or-many ;
     oslc:valueType oslc:Resource ;

@@ -15,8 +15,8 @@ requests which returns the resource with their contents URI as
 `ldp:contains` range. Containers MAY accept POST requests to generate
 new corresponding resource as their contents.
 
-A `Measure` is an inline resource which can exist inside of an
-`Artifact` or a `Measurement` resource. Thus it only accepts GET
+A `Measure` resource is an inline resource which can exist inside of an
+`Artifact` resource or a `Measurement` resource. Thus it only accepts GET
 request which returns the contents.  To provide support of updating
 `Measure` resources, PROMCODE servers MAY support PUT or PATCH (or
 both) on `Artifact` or `Measurement` resources.
@@ -110,16 +110,16 @@ PUT, POST, PATCH and DELETE requests.
  </tr>
 </table>
 
-In addition to these resources explained, there are two additional resources used in this specification: ManagedItem and ManagedItemCollection.
+In addition to these resources explained, there are two additional resources used in this specification: `ManagedItem` and `ManagedItemCollection`.
 These are used as "abstract class" of some top-level resources.
-More specifically, ManagedItem is a resource that abstracts common properties of ScopeItem, WorkItem, Artifact, Issue and Risks.
-ManagedItemCollection abstracts common properties of Plan, Report, RiskCollection and IssueCollection.
-ManagedItem and ManagedItemCollection do not have containers.
+More specifically, `ManagedItem` is a resource that abstracts common properties of `ScopeItem`, `WorkItem`, `Artifact`, `Issue` and `Risk`. 
+Also, `ManagedItemCollection` abstracts common properties of `Plan`, `Report`, `RiskCollection` and `IssueCollection`.
+Neither `ManagedItem` nor `ManagedItemCollection` has a container.
 These resources exist when server starts its operations.
-These resources are used to define "subclass resources" by using property extension of resource shape of the "subclass resources".
+These resources are used to define "subclass resources" by extending their properties in the resource shapes of their subclass resources.
 
-GET operations of ManagedItemCollection should support a flag generateDocument to return document representation of the collection. 
-This applies to GET operations of Plan, Report, RiskCollection and IssueCollection.
+GET operations of `ManagedItemCollection` should support a flag generateDocument to return document representation of the collection. 
+This applies to GET operations of `Plan`, `Report`, `RiskCollection` and `IssueCollection`.
 When the flag is set to True, GET returns a document that represents the collection regardless of its representation.
 If the flag is set to false, it returns the representation of the property of the collection defined.
 
@@ -127,14 +127,13 @@ If the flag is set to false, it returns the representation of the property of th
 
 ### Conventions
 
-In this section, Resource Shape is represented in RDF+Turtle format[[!turtle-20140225]].  The following common URI prefixes are used throughout this section.
+In this section, Resource Shape is represented in RDF+Turtle format [[!turtle-20140225]].  The common URI prefixes given in [RDF Namespaces](#rdf-namespaces) are used throughout this section. When there is no prefix, it is assumed that there is a prefix <code>oslc-promde:</code>. 
 
 ~~~~~{.example}
     @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
     @prefix dcterms: <http://purl.org/dc/terms/> .
     @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
     @prefix oslc: <http://open-services.net/ns/core#> .
-    @prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
     @prefix ems: <http://open-services.net/ns/ems#> .
 	@prefix ldp: <http://www.w3.org/ns/ldp#> .
 	@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .

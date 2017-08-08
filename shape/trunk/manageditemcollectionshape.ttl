@@ -9,7 +9,7 @@
 @base <http://open-services.net/ns/promcode/shapes/1.0/ManagedItemCollection>.
 
 <> a oslc:ResourceShape ;
-    dcterms:title "Shape resource of ManagedItemCollection."^^rdf:XMLLiteral ;
+    dcterms:title "Shape resource of <code>ManagedItemCollection</code>."^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:ManagedItemCollection ;
     oslc:property
 <#dcterms-identifier> ,
@@ -22,25 +22,25 @@
 
 <#dcterms-identifier> a oslc:Property ;
     oslc:propertyDefinition dcterms:identifier ;
-    dcterms:description "An identifier for a ManagedItemCollection resource." ;
+    dcterms:description "An identifier for a <code>ManagedItemCollection</code> resource." ;
     oslc:name "identifier" ;
     oslc:valueType xsd:string ;
     oslc:occurs oslc:Exactly-one .
 <#dcterms-title> a oslc:Property ;
     oslc:propertyDefinition dcterms:title ;
-    dcterms:description "A name of this ManagedItemCollection resource." ;
+    dcterms:description "A name of this <code>ManagedItemCollection</code> resource." ;
     oslc:name "title" ;
     oslc:valueType rdf:XMLLiteral ;
     oslc:occurs oslc:Zero-or-one .
 <#dcterms-date> a oslc:Property ;
     oslc:propertyDefinition dcterms:date ;
-    dcterms:description "A date on which this ManagedItemCollection resource collects member resources." ;
+    dcterms:description "A date on which this <code>ManagedItemCollection </code>resource collects member resources." ;
     oslc:name "date" ;
     oslc:valueType xsd:dateTime ;
     oslc:occurs oslc:Zero-or-one .
 <#belongsTo> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:belongsTo ;
-    dcterms:description "belongsTo is a relation between ManagedItemCollection resources and a Project resources. " ;
+    dcterms:description "<code>belongsTo</code> is a relation between the <code>ManagedItemCollection</code> resource and a <code>Project</code> resource. " ;
     oslc:name "belongsTo" ;
     oslc:valueType oslc:Resource ;
     oslc:range oslc_promcode:Project ;
@@ -49,7 +49,7 @@
     oslc:representation oslc:Reference .
 <#collects> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:collects;
-    dcterms:description "ManagedItems included in this ManagedItemCollection. A ManagedItemCollection resource collects resources of type ScopeItem, WorkItem, Artifact, Risk, and Issue." ;
+    dcterms:description "<code>ManagedItem</code> resources included in this <code>ManagedItemCollection</code>. A <code>ManagedItemCollection</code> resource collects resources of type <code>ScopeItem</code>, <code>WorkItem</code>, <code>Artifact</code>, <code>Risk</code>, and <code>Issue</code>." ;
     oslc:name "collects" ;
     oslc:valueType oslc:Resource ;
     oslc:occurs oslc:Zero-or-many ;

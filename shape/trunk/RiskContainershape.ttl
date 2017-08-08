@@ -10,14 +10,14 @@
 @base <http://open-services.net/ns/promcode/shapes/1.0/RiskContainer>.
 
 <> a oslc:ResourceShape ;
-    dcterms:title "Shape resource of a RiskContainer resource."^^rdf:XMLLiteral ;
+    dcterms:title "Shape resource of a <code>RiskContainer</code> resource."^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:RiskContainer ;
     oslc:property <#contains>,
         <#rdf-type>
     .
 <#contains> a oslc:Property ;
     oslc:propertyDefinition ldp:contains ;
-    dcterms:description "contains is a relation between a RiskContainer resource and a Risk resource.";
+    dcterms:description "<code>ldp:contains</code> is a relation between a <code>RiskContainer</code> resource and a <code>Risk</code> resource.";
     oslc:name "contains" ;
     oslc:occurs oslc:Zero-or-many ;
     oslc:valueType oslc:Resource ;
