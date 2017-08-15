@@ -10,7 +10,7 @@
 
 <> a oslc:ResourceShape ;
     dcterms:title "Shape resource of a <code>Measure</code> resource"^^rdf:XMLLiteral ;
-    oslc:describes ems:Measure ;
+    oslc:describes oslc_promcode:Measure ;
     oslc:property <#dcterms-title>, <#value>,<#unitOfMeasure>, <#metric>,
         <#rdf-type>
     .
@@ -24,21 +24,21 @@
 
 <#value> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:value ;
-    dcterms:description "<code>value</code> is a property of a <code>Measure</code> resource. It is either the actual value of a <code>Measurement</code> resoure or the target value of an <code>Artifact</code> resource.";
+    dcterms:description "<code>value</code> is a property of a <code>Measure</code> resource. It is either the actual value of a <code>Measurement</code> resourece or the target value of an <code>Artifact</code> resource.";
     oslc:name "value" ;
     oslc:valueType xsd:decimal ;
     oslc:occurs oslc:Exactly-one .
 
 <#unitOfMeasure> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:unitOfMeasure ;
-    dcterms:description "<code>unitOfMeasure</code> is a relation between a <code>Measure</code> resource and a <code>UnitOfMeasure</code> resource. <code>UnitOfMeaure</code> specifies whether the metric is a rate, a ratio, a quantity, a time, etc.";
+    dcterms:description "<code>unitOfMeasure</code> is property that defines a unit of measure of this <code>Measure</code> resource. The value is any resource, but is expected to have information on the unit of mesure of this <code>Measure</code> resource, describing whether the metric is a rate, a ratio, a quantity, a time, etc.";
     oslc:name "unitOfMeasure" ;
     oslc:occurs oslc:Zero-or-one ;
     oslc:valueType oslc:Resource
     .
 <#metric> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:metric ;
-    dcterms:description "<code>metric</code> is a relation between a <code>Measure</code> resource and a <code>Metric</code> resource. It defines the metric of a <code>Measure</code> resource.";
+    dcterms:description "<code>metric</code> is a property that defines a unit of measure of this resource. The value is any resource, but is expected to have information on the metric of this <code>Measure</code> resource." ;
     oslc:name "metric" ;
     oslc:occurs oslc:Zero-or-one ;
     oslc:valueType oslc:Resource

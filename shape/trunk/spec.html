@@ -207,7 +207,7 @@ span.note, span.issue { padding: .1em .5em .15em; }
   <p></p>
   <h1 class="title" id="title" property="dcterms:title">OSLC PROMCODE Interface Specification Version 1.0 –</h1>
   
-  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2017-08-08T02:45:46.000Z" id="x08-august-2017"><time class="dt-published" datetime="2017-08-08">08 August 2017</time></h2>
+  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2017-08-15T23:41:28.000Z" id="x16-august-2017"><time class="dt-published" datetime="2017-08-16">16 August 2017</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -452,6 +452,14 @@ Namespace
 </td>
 <td>
 <a href="http://www.w3.org/ns/ldp#" target="_blank">http://www.w3.org/ns/ldp#</a>
+</td>
+</tr>
+<tr>
+<td>
+<code>oslc</code>
+</td>
+<td>
+<a href="“http://open-services.net/ns/core#”" target="_blank">http://http://open-services.net/ns/core#</a>
 </td>
 </tr>
 <tr>
@@ -1372,7 +1380,7 @@ Example of Project Model for Quality Management
 <section id="root-resource" class="level3" typeof="bibo:Chapter" resource="#root-resource" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_root-resource"><span class="secno">5.2.1 </span>Root Resource</h4>
 <p>A PROMCODE server which supports dynamic incremental discovery <em class="rfc2119" title="MUST">MUST</em> provide a <a href="#projectcontainer">ProjectContainer resource</a> as a root resource. The ProjectContainer resource <em class="rfc2119" title="MUST">MUST</em> be an <a href="http://www.w3.org/TR/ldp/#ldpbc">LDP basic container</a> for <a href="#project-1">Project</a> resources.</p>
-<p>A PROMCODE server which supports static up-front discovery <em class="rfc2119" title="MUST">MUST</em> provide service provider catalog as a root resource that has its oslc:domain property set as <code>http://open-services.net/ns/promcode\#</code>.</p>
+<p>A PROMCODE server which supports static up-front discovery <em class="rfc2119" title="MUST">MUST</em> provide service provider catalog as a root resource that has its <code>oslc:domain</code> property set as <code>http://open-services.net/ns/promcode\#</code>.</p>
 <p>The root resource can be retrieved at an implementation dependent URI.</p>
 </section>
 <section id="promcode-ldp-containers" class="level3" typeof="bibo:Chapter" resource="#promcode-ldp-containers" rel="bibo:Chapter">
@@ -1607,7 +1615,7 @@ Deletes the resource.
 </p>
 
 <h4 id="conventions-1">Conventions</h4>
-<p>In this section, Resource Shape is represented in RDF+Turtle format [<cite><a class="bibref" href="#bib-turtle-20140225">turtle-20140225</a></cite>]. The common URI prefixes given in <a href="#rdf-namespaces">RDF Namespaces</a> are used throughout this section. When there is no prefix, it is assumed that there is a prefix <code>oslc-promde:</code>.</p>
+<p>In this section, Resource Shape is represented in RDF+Turtle format [<cite><a class="bibref" href="#bib-turtle-20140225">turtle-20140225</a></cite>]. The common URI prefixes given in <a href="#rdf-namespaces">RDF Namespaces</a> are used throughout this section. When there is no prefix, it is assumed that there is a prefix <code>oslc-promde:</code>. Declaring prefixes is done as in the following example.</p>
 <div class="example"><div class="example-title"><span>Example 3</span></div><pre class="example"><code>    @prefix rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
     @prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
     @prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
@@ -1776,12 +1784,12 @@ Deletes the resource.
 
 <tr>
   <td><code>oslc_promcode:metricOfScopeItemSize</code></td>
-  <td>Zero-or-one</td>
+  <td>Zero-or-many</td>
   <td>unspecified</td>
-  <td>Resource</td>
+  <td>unspecified</td>
   <td>Either</td>
   <td>Unspecified</td>
-  <td><code>metricOfScopeItemSize</code> is a relation between a <code>Project</code> resource and a <code>Metric</code> resource. It defines a metric of size which all the <code>ScopeItem</code> resources refer to in the project.</td>
+  <td><code>metricOfScopeItemSize</code> is a property that describes a metric of properties of <code>plannedSize.</code> and <code>actualSize</code> of <code>ScopeItem</code>.  The value can be any resource, but it is expected to have information on the desired metric for all the <code>ScopItem</code> resources of the project.</td>
 </tr>
 
 <tr>
@@ -1861,7 +1869,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Either</td>
   <td>Unspecified</td>
-  <td><code>unitOfScopeItemSize</code> is a relation between a <code>Project</code> resources and a <code>UnitOfMeasure</code> resource. It specifies whether the metric is a rate, a ratio, a quantity, a time, and so on for all the <code>ScopeItem</code> resources in the project. </td>
+  <td><code>unitOfScopeItemSize</code> is a property that describes a unit of size of properties of <code>plannedSize.</code> and <code>actualSize</code> of <code>ScopeItem</code>.  The value can be any resource, but it is expected to have information on the desired unit of size, describing whether the metric is a rate, a ratio, a quantity, a time, and so on for all the <code>ScopeItem</code> resources in the project. </td>
 </tr>
 
 <tr>
@@ -2292,7 +2300,7 @@ Deletes the resource.
   <td>AnyResource</td>
   <td>Either</td>
   <td>Unspecified</td>
-  <td><code>representedBy</code> is a relation between the <code>WorkItem</code> resource and a <code>xsd:Person</code> resource. The <code>foaf:Person</code> resource represents a person to contact on the work described by the <code>WorkItem</code> resource.</td>
+  <td><code>representedBy</code> is a relation between the <code>WorkItem</code> resource and a resource that represents a person responsible for the progress of the work descried by this resource. The value is any resource, but is expected to descrive a person such as a <code>foaf:Person</code> resource. </td>
 </tr>
 
 <tr>
@@ -2513,14 +2521,14 @@ Deletes the resource.
 <p>A <code>Measure</code> resource describes an observed result of measurable quality of a work product described by an <code>Artifact</code> resource.</p>
 
 <ul>
-<li><strong>Name:</strong> <code>ems#Measure</code></li>
-<li><strong>Type URI: </strong> <code>http://open-services.net/ns/ems#Measure</code></li>
+<li><strong>Name:</strong> <code>promcode#Measure</code></li>
+<li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#Measure</code></li>
 <li><strong>Summary:</strong> Shape resource of a <code>Measure</code> resource</li>
 
 </ul>
 
 
-<b>ems#Measure Properties</b>
+<b>promcode#Measure Properties</b>
 
 <table class="simple">
 <thead>
@@ -2553,7 +2561,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Either</td>
   <td>Unspecified</td>
-  <td><code>metric</code> is a relation between a <code>Measure</code> resource and a <code>Metric</code> resource. It defines the metric of a <code>Measure</code> resource.</td>
+  <td><code>metric</code> is a property that defines a unit of measure of this resource. The value is any resource, but is expected to have information on the metric of this <code>Measure</code> resource.</td>
 </tr>
 
 <tr>
@@ -2563,7 +2571,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Either</td>
   <td>Unspecified</td>
-  <td><code>unitOfMeasure</code> is a relation between a <code>Measure</code> resource and a <code>UnitOfMeasure</code> resource. <code>UnitOfMeaure</code> specifies whether the metric is a rate, a ratio, a quantity, a time, etc.</td>
+  <td><code>unitOfMeasure</code> is property that defines a unit of measure of this <code>Measure</code> resource. The value is any resource, but is expected to have information on the unit of mesure of this <code>Measure</code> resource, describing whether the metric is a rate, a ratio, a quantity, a time, etc.</td>
 </tr>
 
 <tr>
@@ -2573,7 +2581,7 @@ Deletes the resource.
   <td>decimal</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td><code>value</code> is a property of a <code>Measure</code> resource. It is either the actual value of a <code>Measurement</code> resoure or the target value of an <code>Artifact</code> resource.</td>
+  <td><code>value</code> is a property of a <code>Measure</code> resource. It is either the actual value of a <code>Measurement</code> resourece or the target value of an <code>Artifact</code> resource.</td>
 </tr>
 
 <tr>
@@ -2587,6 +2595,7 @@ Deletes the resource.
 </tr>
 
 </tbody></table>
+<p>There is work by the OSLC working group on estimation and measurement [<cite><a class="bibref" href="#bib-EMS">EMS</a></cite>]. The work, however, has not reached the level of approved standard by OSLC, and is currently inactive. PROMCODE uses its framework and therefore, definitions of <code>Measure</code> with its properties are included in the resource definition as well as in the vocabulary of PROMCODE.</p>
 </section>
 <section id="riskcontainer" class="level3" typeof="bibo:Chapter" resource="#riskcontainer" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_riskcontainer"><span class="secno">6.2.12 </span>RiskContainer</h4>
@@ -2734,7 +2743,7 @@ Deletes the resource.
   <td>AnyResource</td>
   <td>Either</td>
   <td>Unspecified</td>
-  <td><code>stateOfRisk</code> is a relation between a <code>Risk</code> resource and a <code>State</code> resource. The <code>State</code> resource defines a set of values to represent the state of risk.</td>
+  <td><code>stateOfRisk</code> is a property that defines the state of a <code>Risk</code> resource. The value is any resource, but is expected to describe its state such as open, action taken, monitored and closed, to represent the state of risk.</td>
 </tr>
 
 <tr>
@@ -2894,7 +2903,7 @@ Deletes the resource.
   <td>AnyResource</td>
   <td>Either</td>
   <td>Unspecified</td>
-  <td><code>stateOfIssue</code> is a relation between an <code>Issue</code> resource and a <code>State</code> resource. The <code>State</code> resource defines a set of values to represent the state of issue.</td>
+  <td><code>stateOfIssue</code> is a property that defines the state of an <code>Issue</code> resource. The value is any resource, but is expected to describe its state such as open, ation taken, monitored and closed, to represent the state of issue.</td>
 </tr>
 
 <tr>
@@ -3728,8 +3737,7 @@ In contracted delivery, an acquirer specifies the work to be performed by a supp
 
 <p><verbatim>http://open-services.net/ns/promcode#Artifact</verbatim></p>
 <p><em>Artifact</em> is an RDFS class.</p>
-<p>Artifact is a subclass of ManagedItem class. An Artifact resource is a work product that is produced in a Project such as design documents, source code, test report, and so on.
-An artifact may be physical or digital.</p>
+<p>Artifact is a subclass of ManagedItem class. An Artifact resource is a work product that is produced in a project such as design documents, source code, test report, and so on.</p>
 
 
 </section>
@@ -3741,7 +3749,7 @@ An artifact may be physical or digital.</p>
 <p><verbatim>http://open-services.net/ns/promcode#ArtifactContainer</verbatim></p>
 <p><em>ArtifactContainer</em> is an RDFS class.</p>
 <p>An ArtifactContainer resource is a container for Artifact resources. 
-An Artifact resrouce can be created by sending an HTTP POST request to a ArtifactContainer resource.</p>
+An Artifact resource can be created by sending an HTTP POST request to a ArtifactContainer resource.</p>
 
 
 </section>
@@ -3752,9 +3760,9 @@ An Artifact resrouce can be created by sending an HTTP POST request to a Artifac
 
 <p><verbatim>http://open-services.net/ns/promcode#Issue</verbatim></p>
 <p><em>Issue</em> is an RDFS class.</p>
-<p>Issue is a subclass of ManagedItem. An Issue resource is a situation that must be resolved in order to meet the objectives
-of a project. Shared issues between an acquirer and a supplier must be managed.
-Internal issues which can be resolved only by supplier may not be shared.
+<p>Issue is a subclass of ManagedItem. An Issue resource represents a situation that must be resolved in order to meet the objectives
+of a project. Issue resources shared between an acquirer and a supplier must be managed.
+Internal issues which must be resolved by supplier alone may not be shared.
 Failure to resolve the situation may result in negative
 consequences for the Project, such as a schedule delay.</p>
 
@@ -3767,10 +3775,8 @@ consequences for the Project, such as a schedule delay.</p>
 
 <p><verbatim>http://open-services.net/ns/promcode#IssueCollection</verbatim></p>
 <p><em>IssueCollection</em> is an RDFS class.</p>
-<p>IssueCollection is a subclass of ManagedItemCollection. An IssueCollection resource is a collection of shared issues.
-Shared issues of resolved status continue to be included in the collection.
-Only issue resources can be hold in an IssueCollection as a snapshot.
-It may collect all Issues of the Project on a specific date, however, it also may collect Issues of some category, such as status, priority, related ScopeItem, and so on.</p>
+<p>IssueCollection is a subclass of ManagedItemCollection. An IssueCollection resource is a collection of Issue resources. Once an Issue resource is collected, it continues to be included in the collection regardless of its state value.
+A collection  may collect all Issues resources to be shared in the project on a specific date, It also may collect certain Issues resources of some category, such as certain status, priority, those related to anScopeItem resource, and so on.</p>
 
 
 </section>
@@ -3781,7 +3787,7 @@ It may collect all Issues of the Project on a specific date, however, it also ma
 
 <p><verbatim>http://open-services.net/ns/promcode#IssueCollectionContainer</verbatim></p>
 <p><em>IssueCollectionContainer</em> is an RDFS class.</p>
-<p>An IssueCollectionContainer resource is a container for an IssueCollection resource. 
+<p>An IssueCollectionContainer resource is a container for IssueCollection resources. 
 An IssueCollection resource can be created by sending an HTTP POST request to an IssueCollectionContainer resource.</p>
 
 
@@ -3805,7 +3811,7 @@ An Issue resource can be created by sending an HTTP POST request to an IssueCona
 
 <p><verbatim>http://open-services.net/ns/promcode#ManagedItem</verbatim></p>
 <p><em>ManagedItem</em> is an RDFS class.</p>
-<p>A ManageItem resource is a super class which abstracts five kinds of managed entities, that is, ScopeItem, WorkItem, Artifact, Issue, and Risk.</p>
+<p>ManageItem is a super class which abstracts its five concrete subclasses, that are, ScopeItem, WorkItem, Artifact, Issue, and Risk.</p>
 
 
 </section>
@@ -3816,9 +3822,10 @@ An Issue resource can be created by sending an HTTP POST request to an IssueCona
 
 <p><verbatim>http://open-services.net/ns/promcode#ManagedItemCollection</verbatim></p>
 <p><em>ManagedItemCollection</em> is an RDFS class.</p>
-<p>A ManagedItemCollection resource is a collection of ManagedItems with a specific concern. 
-Any type of ManagedItems, that is, ScopeItems, WorkItems, Artifacts, Issues, or Risks can be collected in a ManagedItemCollection as a snapshot on a specified date. 
-ManagedItemCollection has four subclasses such as Plan, Report, IssueCollection, and RiskCollection. A ManagedItemCollection must belong to a Project.</p>
+<p>A ManagedItemCollection resource is a collection of ManagedItems of a specific interest. 
+A resource in the collection can be of any subclass of ManagedItems, that is, ScopeItem, WorkItem, Artifact, Issue, or Risk.  
+ManagedItemCollection has four concrete subclasses which are Plan, Report, IssueCollection, and RiskCollection. 
+A ManagedItemCollection resource is linked to a Project resource it belongs to. </p>
 
 
 </section>
@@ -3829,7 +3836,7 @@ ManagedItemCollection has four subclasses such as Plan, Report, IssueCollection,
 
 <p><verbatim>http://open-services.net/ns/promcode#Measure</verbatim></p>
 <p><em>Measure</em> is an RDFS class.</p>
-<p>A Measure resource is an observation of some measurable aspect of an Artifact. </p>
+<p>A Measure resource represents an observation of some measurable aspect of an Artifact. </p>
 
 
 </section>
@@ -3840,7 +3847,7 @@ ManagedItemCollection has four subclasses such as Plan, Report, IssueCollection,
 
 <p><verbatim>http://open-services.net/ns/promcode#Measurement</verbatim></p>
 <p><em>Measurement</em> is an RDFS class.</p>
-<p>A Measurement resource links between an Artifact and actual measures of it. It also represents the date on which the measures are taken.</p>
+<p>A Measurement resource links between an Artifact resource and its actual measures. It also has the date on which the measures are taken.</p>
 
 
 </section>
@@ -3863,7 +3870,8 @@ A Measurement resource can be created by sending an HTTP POST request to a Measu
 
 <p><verbatim>http://open-services.net/ns/promcode#Plan</verbatim></p>
 <p><em>Plan</em> is an RDFS class.</p>
-<p>Plan is a subclass of ManagedItemCollection. A Plan resource is a collection, or a snapshot, of ManagedItems which is agreed between the acquirer and suppliers at project initiation. A Plan is a ManagedItemCollection which collects ScopeItems, WorkItems, and Artifacts together with associated Measures.</p>
+<p>A Plan resource is a collection of ScopeItem resources, WorkItem resources and Artifact resources with associated Measure resources that is agreed on between the acquirer and suppliers at project initiation.
+	Plan is a subclass of ManagedItemCollection. </p>
 
 
 </section>
@@ -3886,8 +3894,8 @@ A Plan resource can be created by sending an HTTP POST request to a PlanContaine
 
 <p><verbatim>http://open-services.net/ns/promcode#Project</verbatim></p>
 <p><em>Project</em> is an RDFS class.</p>
-<p>A Project resource represents the information of the whole project such as the name of the project, the descriptions of the project, and progress of the whole project. 
-A Project also specifies the metric and the unit type of size of ScopeItems because they should be unique in a project.</p>
+<p>A Project resource represents the information of the project including the name of the project, the descriptions of the project, and progress of the project.
+A Project resource also specifies the metric and the unit type of size of ScopeItem resources because they should be unique in a project. </p>
 
 
 </section>
@@ -3910,7 +3918,9 @@ A Project resource can be created by sending an HTTP POST request to a ProjectCo
 
 <p><verbatim>http://open-services.net/ns/promcode#Report</verbatim></p>
 <p><em>Report</em> is an RDFS class.</p>
-<p>Report is a subclass of ManagedItemCollection. A Report resource is a collection, or a snapshot, of ManagedItems which is submitted by a supplier for project monitoring. A Report is a ManagedItemCollection which collects ScopeItems, WorkItems, and Artifacts together with associated Measurements and Measures. It represents the situation of the Project on a specific date.</p>
+<p>A Report resource is a collection, or a snapshot, of ManagedItems which is submitted by a supplier for project report. 
+A Report resource is a ManagedItemCollection resource which collects ScopeItem resources, WorkItem resources, and Artifact resources together with associated Measurements and Measures.
+It represents the status of the project on a given date as a collection of the resources selected with the latest content. </p>
 
 
 </section>
@@ -3933,12 +3943,11 @@ A Report resource can be created by sending an HTTP POST request to a ReportCont
 
 <p><verbatim>http://open-services.net/ns/promcode#Risk</verbatim></p>
 <p><em>Risk</em> is an RDFS class.</p>
-<p>Risk is a subclass of ManagedItem. A Risk resource is a potential problem that must be controlled in order to meet the objectives
-of a Project. 
-Shared risks between an acquirer and a supplier must be managed.
-Internal risks which can be resolved only by supplier may not be shared.
-Failure to control the situation may result in negative
-consequences for the Project, such as a schedule delay.</p>
+<p>Risk is a subclass of ManagedItem. A Risk resource represents a potential problem that must be controlled in order to meet the objectives&amp;#13;
+of a project. Shared risks between an acquirer and a supplier must be managed.
+Internal risks which must be resolved by a supplier alone may not be shared.
+Failure to control the situation may result in negative 
+consequences for the project, such as a schedule delay.</p>
 
 
 </section>
@@ -3951,8 +3960,8 @@ consequences for the Project, such as a schedule delay.</p>
 <p><em>RiskCollection</em> is an RDFS class.</p>
 <p>RiskCollection is a subclass of ManagedItemCollection. A RiskCollection resource is a collection, or a snapshot of shared risks.
 Shared risks of resolved status continue to be included in the collection.
-Only risk resources can be collected in a RiskCollection.
-Examples are a collection of all Risks of the Project on a specific date, a collection of Risks of some category, such as status, priority, related ScopeItem, and so on.</p>
+Only Risk resources can be collected in a RiskCollection resource.
+Examples are a collection of all Risk resources of the project on a specific date, a collection of Risk resources of some category, such as certain status, certain priority, related ScopeItem, and so on.</p>
 
 
 </section>
@@ -3987,8 +3996,8 @@ A Risk resource can be created by sending an HTTP POST request to a RiskContaine
 
 <p><verbatim>http://open-services.net/ns/promcode#ScopeItem</verbatim></p>
 <p><em>ScopeItem</em> is an RDFS class.</p>
-<p>ScopeItem is a subclass of ManagedItem. A ScopeItem resource defines the work to be included in a project. 
-It defines the boundaries of the project.</p>
+<p>ScopeItem is a subclass of ManagedItem. A ScopeItem resource defines the scope of the work to be included in or excluded in a project. 
+It defines the binding between an acquirer and a supplier for the project.</p>
 
 
 </section>
@@ -4011,10 +4020,10 @@ A ScopeItem resource can be created by sending an HTTP POST request to a ScopeIt
 
 <p><verbatim>http://open-services.net/ns/promcode#WorkItem</verbatim></p>
 <p><em>WorkItem</em> is an RDFS class.</p>
-<p>WorkItem is a subclass of ManagedItem. A WorkItem resource describes an activity to be performed in a software development contract. 
-It adds detail to the description of the work that is described by a ScopeItem.
+<p>WorkItem is a subclass of ManagedItem. A WorkItem resource describes the work to be performed in a contract. 
+It adds details to the description of work that is described by a ScopeItem resource.
 These details typically include cost, schedule, and resource requirements.
-The set of all WorkItem resources in a Project form a work breakdown structure.</p>
+The set of all WorkItem resources in a project may form a work breakdown structure.</p>
 
 
 </section>
@@ -4039,7 +4048,7 @@ A WorkItem resource can be created by sending an HTTP POST request to a WorkItem
 
 <p><verbatim>http://open-services.net/ns/promcode#actualEndDate</verbatim></p>
 <p><em>actualEndDate</em> is an RDF property.</p>
-<p>actualEndDate is either a property of a WorkItem resource or a Project resource. It is the actual end date of the work item or the project. Its value is a date-time.</p>
+<p>actualEndDate is either a property of a WorkItem resource or a Project resource. It is the actual end date of the work described by the WorkItem resource or of the project described by the Project resource. Its value is a dateTime.</p>
 
 
 </section>
@@ -4050,7 +4059,7 @@ A WorkItem resource can be created by sending an HTTP POST request to a WorkItem
 
 <p><verbatim>http://open-services.net/ns/promcode#actualSize</verbatim></p>
 <p><em>actualSize</em> is an RDF property.</p>
-<p>actualSize is a property actual development scale for a ScopItem resource.</p>
+<p>actualSize is a property actual development size of the scope described by the ScopItem resource.</p>
 
 
 </section>
@@ -4062,7 +4071,7 @@ A WorkItem resource can be created by sending an HTTP POST request to a WorkItem
 <p><verbatim>http://open-services.net/ns/promcode#actualStartDate</verbatim></p>
 <p><em>actualStartDate</em> is an RDF property.</p>
 <p>actualStartDate is  either a property of a WorkItem resource or a Project resourece.
-It is the actual start date of the work item or the project.
+It is the actual start date of the work described by the WorkItem resource or of the project described by the Project resource.
 Its value is a date-time.</p>
 
 
@@ -4087,8 +4096,8 @@ Its value is a date-time.</p>
 <p><em>belongsTo</em> is an RDF property.</p>
 <p>belongsTo is a relation between ManagedItemCollections and a Project resource. 
 A project has several snapshots until completion. 
-Sometimes a supplier or an acquirer operates several projects in parallel. 
-The supplier or the acquirer identifies which snapshot should belong to a Project. </p>
+An acquirer and a supplier may operate several projects in parallel. 
+This relation is used to identify which collection belongs to which project.</p>
 
 
 </section>
@@ -4099,9 +4108,9 @@ The supplier or the acquirer identifies which snapshot should belong to a Projec
 
 <p><verbatim>http://open-services.net/ns/promcode#collects</verbatim></p>
 <p><em>collects</em> is an RDF property.</p>
-<p>collects is a relation between a ManagedItemCollection and ManagedItems. 
-A subclass of ManagedItemCollection such as Plan or Report collects any combination of subclasses such as ScopeItem, WorkItem and Artifact.
-On the other hand, IssueCollection collects only Issues. RiskCollection collects only Risks.</p>
+<p>collects is a relation between a ManagedItemCollection resource and ManagedItem resources. 
+A Plan resource and a Report resource collects any combination of resources of ScopeItem, WorkItem and Artifact.
+An IssueCollection resource collects only Issue resources and a RiskCollection collects only Risk resources.</p>
 
 
 </section>
@@ -4113,8 +4122,8 @@ On the other hand, IssueCollection collects only Issues. RiskCollection collects
 <p><verbatim>http://open-services.net/ns/promcode#correspondsTo</verbatim></p>
 <p><em>correspondsTo</em> is an RDF property.</p>
 <p>correspondsTo is a relation between a Plan resource and a Report resource. 
-A Report has at most one correspondsTo relation to the corresponding Plan. 
-If the Plan is changed, a Report is submitted to the new Plan</p>
+	A Report resource has at most one correspondsTo relation to the corresponding a Plan resource.
+If the Plan resource is changed, a Report resource is submitted to the new Plan resource.</p>
 
 
 </section>
@@ -4127,7 +4136,7 @@ If the Plan is changed, a Report is submitted to the new Plan</p>
 <p><em>date</em> is an RDF property.</p>
 <p>date is either a property of a Measurement resource or a ManagementItemCollection resource.
 It is the date on which an Artifact resource is measured in case of a Measurement resource.
-It is the date on which ManagedItemCollection collects ManagedItems.</p>
+For ManagementItemCollection, it is the date on which ManagedItemCollection collects ManagedItems.</p>
 
 
 </section>
@@ -4139,7 +4148,7 @@ It is the date on which ManagedItemCollection collects ManagedItems.</p>
 <p><verbatim>http://open-services.net/ns/promcode#identifiedBy</verbatim></p>
 <p><em>identifiedBy</em> is an RDF property.</p>
 <p>identifiedBy is a relation between a Risk resource and ManagedItem resources.
-A Risk may be identified by one or more ManagedItems.</p>
+A Risk may be identified by one or more ManagedItem resources.</p>
 
 
 </section>
@@ -4174,7 +4183,7 @@ Its value is a date-time.</p>
 
 <p><verbatim>http://open-services.net/ns/promcode#issueContainer</verbatim></p>
 <p><em>issueContainer</em> is an RDF property.</p>
-<p>issueContainer is a relation between a Project and an IssueContainer resource.</p>
+<p>issueContainer is a relation between a Project resource and an IssueContainer resource.</p>
 
 
 </section>
@@ -4185,7 +4194,7 @@ Its value is a date-time.</p>
 
 <p><verbatim>http://open-services.net/ns/promcode#latestMeasurement</verbatim></p>
 <p><em>latestMeasurement</em> is an RDF property.</p>
-<p>latestMeasurement is a relation between an Artifact resource and a Measurement resource which is latest.</p>
+<p>latestMeasurement is a relation between an Artifact resource and a Measurement resource. The Measurement resource represents the lastest measurement.</p>
 
 
 </section>
@@ -4196,7 +4205,7 @@ Its value is a date-time.</p>
 
 <p><verbatim>http://open-services.net/ns/promcode#measurementContainer</verbatim></p>
 <p><em>measurementContainer</em> is an RDF property.</p>
-<p>measurementContainer is a relation between an Artifact and a MeasurementContainer.</p>
+<p>measurementContainer is a relation between an Artifact resource and a MeasurementContainer resource.</p>
 
 
 </section>
@@ -4231,7 +4240,7 @@ It defines the type of size of Measure. </p>
 
 <p><verbatim>http://open-services.net/ns/promcode#metricOfScopeItemSize</verbatim></p>
 <p><em>metricOfScopeItemSize</em> is an RDF property.</p>
-<p>metricOfScopeItemSize is a relation between a Project and a Metric.
+<p>metricOfScopeItemSize is a relation between a Project resource and a Metric resource.
 It defines a metric of a size which all the ScopeItem resources in the project refer to. </p>
 
 
@@ -4266,9 +4275,9 @@ One Measurement observes zero or many Measures.</p>
 
 <p><verbatim>http://open-services.net/ns/promcode#plannedEndDate</verbatim></p>
 <p><em>plannedEndDate</em> is an RDF property.</p>
-<p>plannedEndDate is  either a property of a WorkItem resource or a Project resource.
-It is the planned end date of the work item or the project.
-Its value is a date-time.</p>
+<p>plannedEndDate is either a property of a WorkItem resource or a Project resource.
+It is the planned end date of the work described by the WorkItem resource or of the project described by the Projet resource.
+Its value is a dateTime.</p>
 
 
 </section>
@@ -4279,7 +4288,7 @@ Its value is a date-time.</p>
 
 <p><verbatim>http://open-services.net/ns/promcode#plannedSize</verbatim></p>
 <p><em>plannedSize</em> is an RDF property.</p>
-<p>plannedSize is a property stands for estimated development scale for a ScopItem resource.</p>
+<p>plannedSize is a property on the estimated development size of the scope described by a ScopItem resource.</p>
 
 
 </section>
@@ -4291,8 +4300,8 @@ Its value is a date-time.</p>
 <p><verbatim>http://open-services.net/ns/promcode#plannedStartDate</verbatim></p>
 <p><em>plannedStartDate</em> is an RDF property.</p>
 <p>plannedStartDate is either a property of a WorkItem resource or a Project resource.
-It is the planned start date of the work item or the project.
-Its value is a date-time.</p>
+It is the planned start date of the work described by the WorkItem resource or of the project described by the Projet resource.
+Its value is a dateTime.</p>
 
 
 </section>
@@ -4303,8 +4312,8 @@ Its value is a date-time.</p>
 
 <p><verbatim>http://open-services.net/ns/promcode#producedFor</verbatim></p>
 <p><em>producedFor</em> is an RDF property.</p>
-<p>producedFor is a relation between an Artifact resource and a ScopeItem resource or a WorkItem resources.
-Artifacts are produced in the course of implementing scope or doing work items. </p>
+<p>producedFor is a relation between an Artifact resource and a ScopeItem resource or a WorkItem resource.
+Artifact resources are produced as deliverables of the scope defined by a ScopeItem resource or the result of implementing the work described by a WorkItem resource.</p>
 
 
 </section>
@@ -4327,9 +4336,9 @@ An Issue may be raised by one or more ManagedItem resources.</p>
 
 <p><verbatim>http://open-services.net/ns/promcode#raisedDate</verbatim></p>
 <p><em>raisedDate</em> is an RDF property.</p>
-<p>raisedDate is an optional property of an Issue resources.
-It is the raised date of the Issue resources.
-Its value is a date-time.</p>
+<p>raisedDate is an optional property of an Issue resource.
+It is the raised date of the Issue resource.
+Its value is a dateTime.</p>
 
 
 </section>
@@ -4351,9 +4360,9 @@ Its value is a date-time.</p>
 
 <p><verbatim>http://open-services.net/ns/promcode#representedBy</verbatim></p>
 <p><em>representedBy</em> is an RDF property.</p>
-<p>representedBy is a relation between a WorkItem resource and the person in charge.
+<p>representedBy is a relation between a WorkItem resource and a person in charge.
 A work item may be represented by a person who acts as the contact for the work item.
-This person is responsible for the progress of the work item.
+This person is responsible for the progress of the work described by the WorkItem resource.
 This person may or may not actually do the required work.</p>
 
 
@@ -4366,9 +4375,8 @@ This person may or may not actually do the required work.</p>
 <p><verbatim>http://open-services.net/ns/promcode#requiredBy</verbatim></p>
 <p><em>requiredBy</em> is an RDF property.</p>
 <p>requiredBy is a relation either between a WorkItem resource and an Artifact resource, or between a WorkItem resource and a ScopeItem resource.
-A work item, such as reviewing the design, is required by producing artifacts such as reviewing records.
-The work item is required by implementing scopes.
-</p>
+A WorkItem resource, such as reviewing design, is required by producing an Artifact resource such as a review record.
+A WorkItem resource may also be required to implement the scope described by a ScopeItem resource.</p>
 
 
 </section>
@@ -4390,7 +4398,7 @@ The work item is required by implementing scopes.
 
 <p><verbatim>http://open-services.net/ns/promcode#riskContainer</verbatim></p>
 <p><em>riskContainer</em> is an RDF property.</p>
-<p>riskContainer is a relation between a Project and a RiskContainer resource.</p>
+<p>riskContainer is a relation between a Project resource and a RiskContainer resource.</p>
 
 
 </section>
@@ -4412,7 +4420,7 @@ The work item is required by implementing scopes.
 
 <p><verbatim>http://open-services.net/ns/promcode#sequenceNumber</verbatim></p>
 <p><em>sequenceNumber</em> is an RDF property.</p>
-<p>sequenceNumber is a unique number which represents an order of each subclass of this ManagedItem.</p>
+<p>sequenceNumber is a unique number which represents the postion of the resource in a sequential order of all the resources of each subclass of ManagedItem.</p>
 
 
 </section>
@@ -4424,7 +4432,7 @@ The work item is required by implementing scopes.
 <p><verbatim>http://open-services.net/ns/promcode#stateOfIssue</verbatim></p>
 <p><em>stateOfIssue</em> is an RDF property.</p>
 <p>stateOfIssue is a relation between an Issue resource and a State resource.
-The State resource defines a set of values which represent the state of an issue.</p>
+The State resource defines a set of values which represent the state of an issue resource.</p>
 
 
 </section>
@@ -4436,7 +4444,7 @@ The State resource defines a set of values which represent the state of an issue
 <p><verbatim>http://open-services.net/ns/promcode#stateOfRisk</verbatim></p>
 <p><em>stateOfRisk</em> is an RDF property.</p>
 <p>stateOfRisk is a relation between a Risk resource and a State resource.
-The State resource defines a set of values which represent the state of a risk.</p>
+The State resource defines a set of values which represent the state of a Risk resource.</p>
 
 
 </section>
@@ -4460,7 +4468,7 @@ The State resource defines a set of values which represent the state of a risk.<
 <p><em>unitOfMeasure</em> is an RDF property.</p>
 <p>unitOfMeasure is a relation between a Measure resource and a UnitOfMeasure resource. 
 It is a unit of volume. 
-If an acquirer sums up the same type of measures in report, the value should be converted according to the unit.</p>
+If an acquirer sums up the same type of measures in a report, the value should be converted according to the unit.</p>
 
 
 </section>
@@ -4473,7 +4481,7 @@ If an acquirer sums up the same type of measures in report, the value should be 
 <p><em>unitOfScopeItemSize</em> is an RDF property.</p>
 <p>unitOfScopeItemSize is a relation between a Project resource and a UnitOfMeasure resource. 
 It is a unit of volume. 
-It defines a volume of size which all the scope item in the project refer to. </p>
+It defines a volume of size which all the ScopeItem resources in the project refer to. </p>
 
 
 </section>
@@ -4484,8 +4492,8 @@ It defines a volume of size which all the scope item in the project refer to. </
 
 <p><verbatim>http://open-services.net/ns/promcode#value</verbatim></p>
 <p><em>value</em> is an RDF property.</p>
-<p>value is a property of a Measure.
-It is either the actual value of a Measurement resource or the criteria value of an Artifact resource.</p>
+<p>value is a property of a Measure resource.
+It is either the actual value of a Measurement resource or a target value of an Artifact resource.</p>
 
 
 </section>
@@ -4496,7 +4504,7 @@ It is either the actual value of a Measurement resource or the criteria value of
 
 <p><verbatim>http://open-services.net/ns/promcode#workItemContainer</verbatim></p>
 <p><em>workItemContainer</em> is an RDF property.</p>
-<p>workItemContainer is a relation between a Project and a WorkItemContainer resource.</p>
+<p>workItemContainer is a relation between a Project resource and a WorkItemContainer resource.</p>
 
 
 </section>
@@ -4519,7 +4527,7 @@ The property sequenceNumber is motivated by the need to visually display a list 
 <p>In this chapter and in Appendix A, we use the term <em>acquirer</em> and <em>supplier</em> to refer to the project manager responsible for each organization to manage the project.</p>
 <section id="scope-of-use-cases" class="level2" typeof="bibo:Chapter" resource="#scope-of-use-cases" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_scope-of-use-cases"><span class="secno">7.1 </span>Scope of Use Cases</h3>
-<p>There are three use cases as shown in Figure 3: project planning, project execution and control, and project closing. Each use case can contain multiple use case scenarios, each of which represents a single path of sequential activtieis to achieve its goal. Details of each use case scenario depend on things such as relationships between an acquirer and a supplier, how much information is shared between then, and tools used and project management environment of an acquirer and a supplier. In this chapter, we will describe simple cases we often see. The environment we assume here is that there is a PROMOCODE server available that can be accessed by both an acquirer and a supplier. We call this environment shared server environment. Each of an acquirer and a supplier uses its own tool to manage their work, and information sharing between them is done by using common PROMCODE server. For simplicity, we assume that the common PROMOCODE server supports all the resources and resource operations described in the PROMCODE specification. This is called PROMCODE full server, as defined in <a href="#oasis_conformance">Chapter 8</a>.</p>
+<p>There are three use cases as shown in Figure 3: project planning, project execution and control, and project closing. Each use case can contain multiple use case scenarios, each of which represents a single path of sequential activities to achieve its goal. Details of each use case scenario depend on things such as relationships between an acquirer and a supplier, how much information is shared between then, and tools used and project management environment of an acquirer and a supplier. In this chapter, we will describe simple cases we often see. The environment we assume here is that there is a PROMOCODE server available that can be accessed by both an acquirer and a supplier. We call this environment shared server environment. Each of an acquirer and a supplier uses its own tool to manage their work, and information sharing between them is done by using common PROMCODE server. For simplicity, we assume that the common PROMOCODE server supports all the resources and resource operations described in the PROMCODE specification. This is called PROMCODE full server, as defined in <a href="#oasis_conformance">Chapter 8</a>.</p>
 <p>Another common case is an environment where there is no common server available between an acquirer and a supplier, and information sharing is done by sending and receiving messages and documents explicitly. We call this environment non-shared environment. A PROMCODE report server as defined in Chapter 8 can be used in such cases. Depending on the information shared between an acquirer and a supplier, other server such as PROMOCE issue server, also defined in Chapter 8, can be used in a similar fashion.</p>
 <p>We assume shared server environment in our description of the use cases as mentioned above. For non-shared environment, similar sequence can be used to guide activities of an acquirer and a suppler, and differences on activities will be described in relevant portions in the sequence.</p>
 <figure id="scope-of-use-cases">
@@ -4533,20 +4541,20 @@ Scope of Use Cases
 <h3 aria-level="2" role="heading" id="h3_project-planning"><span class="secno">7.2 </span>Project Planning</h3>
 <p>This use case has a single use case scenario.</p>
 <p><strong>Preconditions</strong></p>
-<p>Project initiation is already completed. Project plan and target goal are agreed on by all the stakeholders. The plan includes the project definiton, scope items that define the work by a supplier, work items to describe the work by the supplier, artifacts to be produced by the supplier and target quality of the artifacts. An acquirer and a supplier also agree on metric and unit size of scope items.</p>
+<p>Project initiation is already completed. Project plan and target goal are agreed on by all the stakeholders. The plan includes the project definition, scope items that define the work by a supplier, work items to describe the work by the supplier, artifacts to be produced by the supplier and target quality of the artifacts. An acquirer and a supplier also agree on metric and unit size of scope items.</p>
 <p><strong>Scenario</strong></p>
 <ol type="1">
-<li><p>An acquirer creates a Project resource and a Plan resource.</p></li>
-<li><p>The acquirer then creates resources that need to be included in the Plan resource such as ScopeItem resources, WorkItem resources, Artifact resources with Measure resources as their target values using acquirer's project management tool.</p></li>
+<li><p>An acquirer creates a <code>Project</code> resource and a Plan resource.</p></li>
+<li><p>The acquirer then creates resources that need to be included in the <code>Plan</code> resource such as <code>ScopeItem</code> resources, <code>WorkItem</code> resources, <code>Artifact</code> resources with <code>Measure</code> resources as their target values using acquirer's project management tool.</p></li>
 <li><p>The acquirer publishes these resources to the PROMCODE server using the project management tool it uses.</p></li>
 <li><p>The PROMCODE server accepts PROMCODE resources and generates the URL for each resource.</p></li>
 <li><p>The acquirer obtains URLs of these resource and notifies the supplier of the URLs when needed.</p></li>
 </ol>
-<p>In non-shared environment, steps 3-5 will be different. In typical case, sharing is done using a Plan resource and a Report resource. Each of an acquirer and a supplier uses its own report server that can be accessed by its partner. Then, the first step is for the acquirer to create a Project resource and a Plan resources and publish them on its PROMOCODE report server. Then, the suppler reads them from the acquirer’s report server and creates the same resources in its own report server. Creating a Plan and a Report resources will require creation of other resources such as ScopeItem resources, WorkItem resources, Artifact resources and Measure resources that are included in the Plan resource. If the supplier's report server does not support explicit handling of these resources, the server ensures that these resources can be included in a Plan and a Report resources by collaborating with supplier's project management tool.</p>
+<p>In non-shared environment, steps 3-5 will be different. In typical case, sharing is done using a <code>Plan</code> resource and a <code>Report</code> resource. Each of an acquirer and a supplier uses its own report server that can be accessed by its partner. Then, the first step is for the acquirer to create a <code>Project</code> resource and a <code>Plan</code> resources and publish them on its PROMOCODE report server. Then, the suppler reads them from the acquirer’s report server and creates the same resources in its own report server. Creating a <code>Plan</code> and a <code>Report</code> resources will require creation of other resources such as <code>ScopeItem</code> resources, <code>WorkItem</code> resources, <code>Artifact</code> resources and <code>Measure</code> resources that are included in the <code>Plan</code> resource. If the supplier's report server does not support explicit handling of these resources, the server ensures that these resources can be included in a <code>Plan</code> resource and a <code>Report</code> resources by collaborating with supplier's project management tool.</p>
 </section>
 <section id="project-execution-and-control" class="level2" typeof="bibo:Chapter" resource="#project-execution-and-control" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_project-execution-and-control"><span class="secno">7.3 </span>Project Execution and Control</h3>
-<p>In the project execution and control use case, there are seven scenarios, i.e., project start, status reporting, review and actions for schedule problems, review and actions for quality problmes, plan change, risk management and issue management. As in the case of Project Planning section of 7.2, scenario descriptions in the subsequent subsections assume the use of common PROMCODE full server shared by the acquirer and the supplier. For non-shared environment, description will be given on the different portions when relevant.</p>
+<p>In the project execution and control use case, there are seven scenarios, i.e., project start, status reporting, review and actions for schedule problems, review and actions for quality problems, plan change, risk management and issue management. As in the case of Project Planning section of 7.2, scenario descriptions in the subsequent subsections assume the use of common PROMCODE full server shared by the acquirer and the supplier. For non-shared environment, description will be given on the different portions when relevant.</p>
 <section id="project-start" class="level3" typeof="bibo:Chapter" resource="#project-start" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_project-start"><span class="secno">7.3.1 </span>Project Start</h4>
 <p>Project start scenario is the first step of the project execution and control use case. Systems and data flow of the scenario are described in <a href="#project-start-1">Project start</a>.</p>
@@ -4556,7 +4564,7 @@ Each tool needs to convert project information to PROMCODE resources and should 
 <p>Before the project starts, an acquirer and a supplier need to agree on rules and guidance to run and manage the project. This includes reporting frequency and timing, and criteria used for raising and managing issues and risks.</p>
 <p><strong>Scenario</strong></p>
 <ol type="1">
-<li><p>An acquirer fills in actual starting date of the Project resource with the acquirer's project management tool and submits it to the PROMCODE server.</p></li>
+<li><p>An acquirer fills in <code>actualStartDate</code> of the <code>Project</code> resource with the acquirer's project management tool and submits it to the PROMCODE server.</p></li>
 <li><p>The PROMCODE server updates the PROMCODE resource.</p></li>
 <li><p>A supplier retrieves the resource and imports the information to supplier's project management tool.</p></li>
 <li><p>The supplier starts execution and control of the project using its own project management tool that understands the information.</p></li>
@@ -4565,15 +4573,15 @@ Each tool needs to convert project information to PROMCODE resources and should 
 </section>
 <section id="status-reporting" class="level3" typeof="bibo:Chapter" resource="#status-reporting" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_status-reporting"><span class="secno">7.3.2 </span>Status Reporting</h4>
-<p>Status reporting scenario describes reporting activties that take place periodically at pre-agreed timing during the project execution. Systems and data flow of the scenario are described in <a href="#status-reporting-1">Status reporting</a>.</p>
+<p>Status reporting scenario describes reporting activities that take place periodically at pre-agreed timing during the project execution. Systems and data flow of the scenario are described in <a href="#status-reporting-1">Status reporting</a>.</p>
 <p><strong>Preconditions</strong></p>
-<p>The acquirer and the supplier agree on reporting information and its timing. Each time the supplier reports the information, a new Report resource is created in the PROMCODE server. The acquire retrieves it to review the information. As in the previous sections, the acquirer and the supplier may use their own propriety project tools for their own management activities.</p>
+<p>The acquirer and the supplier agree on reporting information and its timing. Each time the supplier reports the information, a new <code>Report</code> resource is created in the PROMCODE server. The acquire retrieves it to review the information. As in the previous sections, the acquirer and the supplier may use their own propriety project tools for their own management activities.</p>
 <p><strong>Scenario</strong></p>
 <ol type="1">
-<li><p>The supplier creates a Report resource at agreed timing based on the agreed plan. A Report resource collects exactly the same set of resources as the Plan resource with updated properties of some of the resources in the collection. More specifically, actual start date and actual end date properties of WorkItem resources and latest measurement property of Artifact resources are the updated information in each report. The supplier enters the Report resource into the PROMCODE server with supplier's project management tool.</p></li>
-<li><p>The acquirer's project management tool retrieves the Report resource and the resources included in the Report resource from the PROMCODE server.</p></li>
+<li><p>The supplier creates a <code>Report</code> resource at agreed timing based on the agreed plan. A <code>Report</code> resource collects exactly the same set of resources as the <code>Plan</code> resource with updated properties of some of the resources in the collection. More specifically, <code>actualStartDate</code> and <code>actuaEndDate</code> properties of <code>WorkItem</code> resources and <code>latestMeasurement</code> property of <code>Artifact</code> resources are the updated information in each report. The supplier enters the <code>Report</code> resource into the PROMCODE server with supplier's project management tool.</p></li>
+<li><p>The acquirer's project management tool retrieves the <code>Report</code> resource and the resources included in the <code>Report</code> resource from the PROMCODE server.</p></li>
 </ol>
-<p>In non-shared environment, this is done by the supplier creating a new Report resource into its own report server, and the acquirer accessing it and storing it into the acquirer's report server.</p>
+<p>In non-shared environment, this is done by the supplier creating a new <code>Report</code> resource into its own report server, and the acquirer accessing it and storing it into the acquirer's report server.</p>
 </section>
 <section id="review-and-actions-for-schedule-problems" class="level3" typeof="bibo:Chapter" resource="#review-and-actions-for-schedule-problems" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_review-and-actions-for-schedule-problems"><span class="secno">7.3.3 </span>Review and Actions for Schedule Problems</h4>
@@ -4582,7 +4590,7 @@ Each tool needs to convert project information to PROMCODE resources and should 
 <p>Status reporting is done from the supplier to the acquirer at pre-agreed timing.</p>
 <p><strong>Scenario</strong></p>
 <ol type="1">
-<li><p>The acquirer reviews the difference between the previous Report resource and the current Report resource, and raises a concern if the following is observed.</p>
+<li><p>The acquirer reviews the difference between the previous <code>Report</code> resource and the current <code>Report</code> resource, and raises a concern if the following is observed.</p>
 <ul>
 <li><p>Condition 1: Progress is not sufficient.</p></li>
 <li><p>Condition 2: Risk of not meeting a schedule emerges with the current pace of progress. The acquirer may use past project data for risk identification.</p></li>
@@ -4595,7 +4603,7 @@ Each tool needs to convert project information to PROMCODE resources and should 
 <li><p>Based on the interaction, the acquirer takes one of the following actions.</p>
 <ol type="1">
 <li><p>No formal action, but continue to monitor the situation.</p></li>
-<li><p>Take an action to mitigate the problem raised by the supplier without plan change. This may include new risk to be identified that results in creation of a Risk resource.</p></li>
+<li><p>Take an action to mitigate the problem raised by the supplier without plan change. This may include new risk to be identified that results in creation of a <code>Risk</code> resource.</p></li>
 <li><p>Escalate the situation to stakeholders for possible plan change.</p></li>
 </ol></li>
 <li><p>If plan change is necessary, it will trigger the scenario of plan change. See details in the <a href="#plan-change" class="fig-ref">Plan Change</a> scenario.</p></li>
@@ -4608,7 +4616,7 @@ Each tool needs to convert project information to PROMCODE resources and should 
 <p>Status reporting is done from suppliers to the acquirer at pre-agreed timing.</p>
 <p><strong>Scenario</strong></p>
 <ol type="1">
-<li><p>The acquirer compares the previous Report resource and current Report resource and reviews the difference.</p></li>
+<li><p>The acquirer compares the previous <code>Report</code> resource and current <code>Report</code> resource and reviews the difference.</p></li>
 <li><p>The acquirer raises a concern if the progress is not sufficient and there is a risk of not meeting quality goals.</p></li>
 <li><p>The acquirer interacts with the supplier on further update.</p>
 <ol type="1">
@@ -4619,7 +4627,7 @@ Each tool needs to convert project information to PROMCODE resources and should 
 <li><p>Based on the interaction, the acquirer takes one of the following actions.</p>
 <ol type="1">
 <li><p>Stay with the current plan and monitor the situation.</p></li>
-<li><p>Take an action to mitigate the problem raised by the supplier without plan change. This may include new risk to be identified that results in creation of a Risk resource.</p></li>
+<li><p>Take an action to mitigate the problem raised by the supplier without plan change. This may include new risk to be identified that results in creation of a <code>Risk</code> resource.</p></li>
 <li><p>Escalate the situation to stakeholders for possible plan change.</p></li>
 </ol></li>
 <li><p>If plan change is necessary, it will trigger the scenario of plan change. See details in the <a href="#plan-change" class="fig-ref">Plan Change</a> scenario.</p></li>
@@ -4635,39 +4643,39 @@ Each tool needs to convert project information to PROMCODE resources and should 
 <li><p>The acquirer decides to change a current plan. The acquirer notifies the supplier of the plan change and proposes a revised plan.</p></li>
 <li><p>A supplier reviews a revised plan. The acquirer interacts with the supplier for the change, and updates it if necessary.</p></li>
 <li><p>The acquirer and the supplier agree.</p></li>
-<li><p>The acquirer creates a new Plan resource to represent a revised plan and enters it to the PROMCODE server.</p></li>
-<li><p>A supplier retrieves the new Plan resource from the PROMCODE server.</p></li>
+<li><p>The acquirer creates a new <code>Plan</code> resource to represent a revised plan and enters it to the PROMCODE server.</p></li>
+<li><p>A supplier retrieves the new <code>Plan</code> resource from the PROMCODE server.</p></li>
 </ol>
 </section>
 <section id="risk-management" class="level3" typeof="bibo:Chapter" resource="#risk-management" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_risk-management"><span class="secno">7.3.6 </span>Risk Management</h4>
 <p>Risk is an event that may or may not happen in the future with adverse effect to the project. Risk may typically be concerned with project cost, project schedule, project scope, quality, and so forth. Systems and data flow of the scenario are described in <a href="#risk-management-1">Risk management</a>.</p>
 <p><strong>Preconditions</strong></p>
-<p>Risks are examined by reviewing the information of ScopeItem resources, WorkItem resources and Artifact resourcess with their values of properties. The acquirer identifies a collection of risks to be managed for the project.</p>
+<p>Risks are examined by reviewing the information of <code>ScopeItem</code> resources, <code>WorkItem</code> resources and <code>Artifact</code> resources with their values of properties. The acquirer identifies a collection of risks to be managed for the project.</p>
 <p><strong>Scenario</strong></p>
 <ol type="1">
 <li><p>The acquirer evaluates each risk, such as cost overrun, schedule delay and shortage of skills for the project.</p></li>
-<li><p>The acquirer asks a supplier to create a Risk resource by examining the information contained in the previous and current Report resources in the PROMCODE server.</p></li>
-<li><p>The supplier creates a Risk resource for each identified risk and registers it in the PROMCODE server. The Risk resource has links to other resources that caused the risk to be raised.</p></li>
-<li><p>The supplier notifies the registration of Risk resources to the acquirer.</p></li>
-<li><p>The acquirer obtains the information on each Risk resource registered from the PROMCODE server.</p></li>
-<li><p>The acquirer reviews a risk represented by each Risk resource and determines what action is needed. An action can be to monitor it, to take a mitigation action, or to close it for now. Risk resources reviewed include all Risk resources including non-closed Risk resources registered at previous risk review activities.</p></li>
+<li><p>The acquirer asks a supplier to create a <code>Risk</code> resource by examining the information contained in the previous and current <code>Report</code> resources in the PROMCODE server.</p></li>
+<li><p>The supplier creates a Risk resource for each identified risk and registers it in the PROMCODE server. The <code>Risk</code> resource has links to other resources that caused the risk to be raised.</p></li>
+<li><p>The supplier notifies the registration of <code>Risk</code> resources to the acquirer.</p></li>
+<li><p>The acquirer obtains the information on each <code>Risk</code> resource registered from the PROMCODE server.</p></li>
+<li><p>The acquirer reviews a risk represented by each <code>Risk</code> resource and determines what action is needed. An action can be to monitor it, to take a mitigation action, or to close it for now. <code>Risk</code> resources reviewed include all <code>Risk</code> resources including non-closed <code>Risk</code> resources registered at previous risk review activities.</p></li>
 </ol>
-<p>In non-shared environment, identifying, reporting and managing risks are done by using PROMCODE issue server, a server that supports Risk and Issue resources. The server may be different from a report server, or the same server may support both plan/report and risk/issue resources. Its use is similar to that of report server, i.e., either one of an acquirer or a supplier creating Risk and/or Issue resources, and publishing them in its own issue server and the other retrieving them.</p>
+<p>In non-shared environment, identifying, reporting and managing risks are done by using PROMCODE issue server, a server that supports <code>Risk</code> and <code>Issue</code> resources. The server may be different from a report server, or the same server may support both plan/report and risk/issue resources. Its use is similar to that of report server, i.e., either one of an acquirer or a supplier creating Risk and/or Issue resources, and publishing them in its own issue server and the other retrieving them.</p>
 </section>
 <section id="issue-management" class="level3" typeof="bibo:Chapter" resource="#issue-management" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_issue-management"><span class="secno">7.3.7 </span>Issue Management</h4>
 <p>In contrast to risk, issue is an event that already took place that requires attention and resolution to minimize negative impact to the project. Issue management scenario can take place after status reporting scenario, or it can take place on as needed basis during project execution. Systems and data flow of the scenario are described in <a href="#issue-management-1">Issue management</a>.</p>
 <p><strong>Preconditions</strong></p>
-<p>Issues are raised by examining the information of ScopeItem reources, WorkItem resources and Artifact resources with their values of properties. The acquirer determines a collection of issues to be managed for the project.</p>
+<p>Issues are raised by examining the information of <code>ScopeItem</code> resources, <code>WorkItem</code> resources and <code>Artifact</code> resources with their values of properties. The acquirer determines a collection of issues to be managed for the project.</p>
 <p><strong>Scenario</strong></p>
 <ol type="1">
 <li><p>The acquirer evaluates each issue and determines the issues to be managed for the project. The acquirer interacts with the supplier for the evaluation if necessary.</p></li>
-<li><p>The acquirer asks a supplier to create an Issue resource for each issue to be managed by examining the information contained in the previous and current Report resources in the PROMCODE server.</p></li>
-<li><p>The supplier creates Issue resources and registers them to the PROMCODE server. Each Issue resource has links to other resources that caused the issue to be raised.</p></li>
-<li><p>The supplier notifies the acquirer of the registration of the Issue resources.</p></li>
+<li><p>The acquirer asks a supplier to create an Issue resource for each issue to be managed by examining the information contained in the previous and current <code>Report</code> resources in the PROMCODE server.</p></li>
+<li><p>The supplier creates <code>Issue</code> resources and registers them to the PROMCODE server. Each <code>Issue</code> resource has links to other resources that caused the issue to be raised.</p></li>
+<li><p>The supplier notifies the acquirer of the registration of the <code>Issue</code> resources.</p></li>
 <li><p>The acquirer obtains the information on each registered Issue resource from the PROMCODE server.</p></li>
-<li><p>The acquirer reviews the situation represented by each Issue resource and decides what action is needed for it. An actions can be to take an action to resolve the situation, simply to monitor the situation, or to close it. Issue resources to be reviewed include all non-closed Issue resources including Issue resources registered at previous issue review activities.</p></li>
+<li><p>The acquirer reviews the situation represented by each <code>Issue</code> resource and decides what action is needed for it. An action can be to take an action to resolve the situation, simply to monitor the situation, or to close it. Issue resources to be reviewed include all non-closed Issue resources including <code>Issue</code> resources registered at previous issue review activities.</p></li>
 <li><p>An issue is closed if the acquirer decides that no resolution action nor monitoring is needed for it.</p></li>
 </ol>
 <p>Activities in non-shared environment are similar to those in Risk Management.</p>
@@ -4677,10 +4685,10 @@ Each tool needs to convert project information to PROMCODE resources and should 
 <h3 aria-level="2" role="heading" id="h3_project-closing"><span class="secno">7.4 </span>Project Closing</h3>
 <p>Use case for project closing has a single scenario closes the project.</p>
 <p><strong>Preconditions</strong></p>
-<p>All the target of Artifact resources has been achieved. All the Risk resources and Issue resources are closed.</p>
+<p>All the target of <code>Artifact</code> resources has been achieved. All the <code>Risk</code> resources and <code>Issue</code> resources are closed.</p>
 <p><strong>Scenario</strong></p>
 <ol type="1">
-<li><p>A supplier registers actual end date and actual size of the Project resource to the PROMCODE server.</p></li>
+<li><p>A supplier registers <code>actualEndDate</code> of the <code>Project</code> resource and <code>actualSize</code> of all the <code>ScopeItem</code> resources to the PROMCODE server.</p></li>
 <li><p>The supplier notifies the registration of the data to the acquirer.</p></li>
 <li><p>The acquirer obtains the published actual data from PROMCODE server.</p></li>
 <li><p>The acquirer preserves the whole project information for future work such as project analysis.</p></li>
@@ -5748,7 +5756,8 @@ Plan Change
 </dd><dt id="bib-rdf-schema">[rdf-schema]</dt><dd rel="dcterms:requires">Dan Brickley; Ramanathan Guha. <a href="https://www.w3.org/TR/rdf-schema/"><cite>RDF Schema 1.1</cite></a>. 25 February 2014. W3C Recommendation. URL: <a href="https://www.w3.org/TR/rdf-schema/">https://www.w3.org/TR/rdf-schema/</a>
 </dd><dt id="bib-rdf11-concepts">[rdf11-concepts]</dt><dd rel="dcterms:requires">Richard Cyganiak; David Wood; Markus Lanthaler. <a href="http://www.w3.org/TR/rdf11-concepts/"><cite>RDF 1.1 Concepts and Abstract Syntax</cite></a>. URL: <a href="http://www.w3.org/TR/rdf11-concepts/">http://www.w3.org/TR/rdf11-concepts/</a>
 </dd><dt id="bib-turtle-20140225">[turtle-20140225]</dt><dd rel="dcterms:requires">Eric Prud'hommeaux; Gavin Carothers. <a href="https://www.w3.org/TR/2014/REC-turtle-20140225/"><cite>RDF 1.1 Turtle</cite></a>. 25 February 2014. W3C Recommendation. URL: <a href="https://www.w3.org/TR/2014/REC-turtle-20140225/">https://www.w3.org/TR/2014/REC-turtle-20140225/</a>
-</dd></dl></section><section id="informative-references" typeof="bibo:Chapter" resource="#informative-references" rel="bibo:Chapter"><h3 aria-level="2" role="heading" id="h3_informative-references"><span class="secno">D.2 </span>Informative references</h3><dl class="bibliography" about=""><dt id="bib-PMBOK5">[PMBOK5]</dt><dd rel="dcterms:references"><a href="http://www.pmi.org/"><cite>A Guide to Project Management Body of Knowledge, 5th ed.</cite></a>. URL: <a href="http://www.pmi.org/">http://www.pmi.org/</a>
+</dd></dl></section><section id="informative-references" typeof="bibo:Chapter" resource="#informative-references" rel="bibo:Chapter"><h3 aria-level="2" role="heading" id="h3_informative-references"><span class="secno">D.2 </span>Informative references</h3><dl class="bibliography" about=""><dt id="bib-EMS">[EMS]</dt><dd rel="dcterms:references">Arthur Ryman. <a href="http://open-services.net/wiki/estimation-and-measurement/Estimation-and-Measurement-Service-Version-1.0:-REST-API/"><cite>Estimationa nd Measurement Services Version 1.0</cite></a>. September 2012. URL: <a href="http://open-services.net/wiki/estimation-and-measurement/Estimation-and-Measurement-Service-Version-1.0:-REST-API/">http://open-services.net/wiki/estimation-and-measurement/Estimation-and-Measurement-Service-Version-1.0:-REST-API/</a>
+</dd><dt id="bib-PMBOK5">[PMBOK5]</dt><dd rel="dcterms:references"><a href="http://www.pmi.org/"><cite>A Guide to Project Management Body of Knowledge, 5th ed.</cite></a>. URL: <a href="http://www.pmi.org/">http://www.pmi.org/</a>
 </dd><dt id="bib-PROMCODE13">[PROMCODE13]</dt><dd rel="dcterms:references"><a href="http://www.promcode.org/"><cite>PROMCODE (PROject Management of COntracted Delivery), Interface Specification, Version 1</cite></a>. URL: <a href="http://www.promcode.org/">http://www.promcode.org/</a>
 </dd><dt id="bib-PROMCODE14">[PROMCODE14]</dt><dd rel="dcterms:references">M. Aoyama; K. Yabuta; T. Kamimura; S. Inomata; T. Chiba; T. Niwa; K Sakata. <a href="http://ieeexplore.ieee.org/xpl/login.jsp?tp=&amp;arnumber=6928949&amp;url=http%3A%2F%2Fieeexplore.ieee.org%2Fxpls%2Fabs_all.jsp%3Farnumber%3D6928949"><cite>A Resource-Oriented Services Platform for Managing Software Supply Chains and its Experience</cite></a>. URL: <a href="http://ieeexplore.ieee.org/xpl/login.jsp?tp=&amp;arnumber=6928949&amp;url=http%3A%2F%2Fieeexplore.ieee.org%2Fxpls%2Fabs_all.jsp%3Farnumber%3D6928949">http://ieeexplore.ieee.org/xpl/login.jsp?tp=&amp;arnumber=6928949&amp;url=http%3A%2F%2Fieeexplore.ieee.org%2Fxpls%2Fabs_all.jsp%3Farnumber%3D6928949</a>
 </dd><dt id="bib-ROA">[ROA]</dt><dd rel="dcterms:references">Roy T. Fielding; Richard N. Taylor. <a href="https://www.ics.uci.edu/~taylor/documents/2002-REST-TOIT.pdf"><cite>Principled Design of the Modern Web Architecture</cite></a>. May 2002. URL: <a href="https://www.ics.uci.edu/~taylor/documents/2002-REST-TOIT.pdf">https://www.ics.uci.edu/~taylor/documents/2002-REST-TOIT.pdf</a>

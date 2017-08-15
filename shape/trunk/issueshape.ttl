@@ -39,7 +39,7 @@
 
 <#stateOfIssue> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:stateOfIssue;
-    dcterms:description "<code>stateOfIssue</code> is a relation between an <code>Issue</code> resource and a <code>State</code> resource. The <code>State</code> resource defines a set of values to represent the state of issue." ;
+    dcterms:description "<code>stateOfIssue</code> is a property that defines the state of an <code>Issue</code> resource. The value is any resource, but is expected to describe its state such as open, ation taken, monitored and closed, to represent the state of issue." ;
     oslc:name "stateOfIssue";
     oslc:occurs oslc:Zero-or-one;
     oslc:valueType oslc:AnyResource

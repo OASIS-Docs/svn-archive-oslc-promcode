@@ -40,7 +40,7 @@ This is a DRAFT vocabulary. It is under review by the OASIS OSLC PROMCODE Techni
 
 ###actualEndDate{#vocab_actualEndDate}
 <p>
-<a href="#vocab_actualEndDate">oslc_promcode:actualEndDate</a> is an RDF property.</p><p>actualEndDate is either a property of a WorkItem or a Project. It is the actual end date of the work item or the project. Its value is a date-time.</p><div class="has-domain">
+<a href="#vocab_actualEndDate">oslc_promcode:actualEndDate</a> is an RDF property.</p><p>actualEndDate is either a property of a WorkItem resource or a Project resource. It is the actual end date of the work described by the WorkItem resource or of the project described by the Project resource. Its value is a dateTime.</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
@@ -54,7 +54,7 @@ This is a DRAFT vocabulary. It is under review by the OASIS OSLC PROMCODE Techni
 
 ###actualSize{#vocab_actualSize}
 <p>
-<a href="#vocab_actualSize">oslc_promcode:actualSize</a> is an RDF property.</p><p>actualSize is a property actual development scale for a ScopItem.</p><div class="has-domain">
+<a href="#vocab_actualSize">oslc_promcode:actualSize</a> is an RDF property.</p><p>actualSize is a property of actual development size of the scope described by a ScopeItem resource.</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
@@ -65,9 +65,9 @@ This is a DRAFT vocabulary. It is under review by the OASIS OSLC PROMCODE Techni
 
 ###actualStartDate{#vocab_actualStartDate}
 <p>
-<a href="#vocab_actualStartDate">oslc_promcode:actualStartDate</a> is an RDF property.</p><p>actualStartDate is  either a property of a WorkItem or a Project.&#13;
-It is the actual start date of the work item or the project.&#13;
-Its value is a date-time.</p><div class="has-domain">
+<a href="#vocab_actualStartDate">oslc_promcode:actualStartDate</a> is an RDF property.</p><p>actualStartDate is  either a property of a WorkItem resource or a Project resource.&#13;
+It is the actual start date of the work described by the WorkItem resource or of the project described by the Project resource.&#13;
+Its value is a dateTtime.</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
@@ -81,8 +81,8 @@ Its value is a date-time.</p><div class="has-domain">
 
 ###Artifact{#vocab_Artifact}
 <p>
-<a href="#vocab_Artifact">oslc_promcode:Artifact</a> is an RDF class.</p><p>An Artifact resource is a work product that is produced in a Project such as design documents, source code, test report, and so on.&#13;
-An artifact may be physical or digital.</p><div class="is-subclass-of">
+<a href="#vocab_Artifact">oslc_promcode:Artifact</a> is an RDF class.</p><p>An Artifact resource is a work product that is produced in a project such as design documents, source code, test report, and so on.&#13;
+</p><div class="is-subclass-of">
 <strong>Is subclass of:</strong>
 <ul>
 <li>
@@ -116,10 +116,9 @@ An artifact may be physical or digital.</p><div class="is-subclass-of">
 
 ###belongsTo{#vocab_belongsTo}
 <p>
-<a href="#vocab_belongsTo">oslc_promcode:belongsTo</a> is an RDF property.</p><p>belongsTo is a relation between ManagedItemCollections and a Project. &#13;
-A project has several snapshots until completion. &#13;
-Sometimes a supplier or an acquirer operates several projects in parallel. &#13;
-The supplier or the acquirer identifies which snapshot should belong to a Project. </p><div class="has-domain">
+<a href="#vocab_belongsTo">oslc_promcode:belongsTo</a> is an RDF property.</p><p>belongsTo is a relation between a ManagedItemCollection resource and a Project resource. &#13;
+An acquirer and a supplier may operate several projects in parallel. &#13;
+This relation is used to identify which collection belongs to which project. </p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
@@ -137,9 +136,9 @@ The supplier or the acquirer identifies which snapshot should belong to a Projec
 
 ###collects{#vocab_collects}
 <p>
-<a href="#vocab_collects">oslc_promcode:collects</a> is an RDF property.</p><p>collects is a relation between a ManagedItemCollection and ManagedItems. &#13;
-Subclass of ManagedItemCollection such as Plan or Report collects any combination of subclass such as ScopeItem, WorkItem or Artifact.&#13;
-On the other hand, IssueCollection collecs only Issues. RiskCollection collects only Risks.</p><div class="has-domain">
+<a href="#vocab_collects">oslc_promcode:collects</a> is an RDF property.</p><p>collects is a relation between a ManagedItemCollection resource and ManagedItem resources. &#13;
+Subclass of ManagedItemCollection such as Plan or Report collects any combination of subclass such as ScopeItem, WorkItem and Artifact.&#13;
+An IssueCollection resource collects only Issue resources and  a RiskCollection collects only Risk resources.</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
@@ -158,8 +157,8 @@ On the other hand, IssueCollection collecs only Issues. RiskCollection collects 
 ###correspondsTo{#vocab_correspondsTo}
 <p>
 <a href="#vocab_correspondsTo">oslc_promcode:correspondsTo</a> is an RDF property.</p><p>correspondsTo is a relation between a Plan and a Report. &#13;
-A Report has at most one correspondsTo relation to the corresponding Plan. &#13;
-If the Plan is changed, a Report is submitted to the new Plan</p><div class="has-domain">
+A Report resource has at most one correspondsTo relation to the corresponding a Plan resource. &#13;
+If the Plan resource is changed, a Report resource is submitted to the new Plan resource.</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
@@ -177,9 +176,9 @@ If the Plan is changed, a Report is submitted to the new Plan</p><div class="has
 
 ###date{#vocab_date}
 <p>
-<a href="#vocab_date">oslc_promcode:date</a> is an RDF property.</p><p>date is either a property of Measurements or ManagementItemCollection.&#13;
-It is the date on which an Artifact is measured in case of Measurements.&#13;
-It is the date on which ManagedItemCollection collects ManagedItems.</p><div class="has-domain">
+<a href="#vocab_date">oslc_promcode:date</a> is an RDF property.</p><p>date is either a property of a Measurement resource or a ManagementItemCollection resource.&#13;
+It is the date on which an Artifact resource is measured in case of a Measurement resource.&#13;
+For MeasurementItemCollection, it is the date on which a ManagedItemCollection resource collects ManagedItem resources.</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
@@ -193,8 +192,8 @@ It is the date on which ManagedItemCollection collects ManagedItems.</p><div cla
 
 ###identifiedBy{#vocab_identifiedBy}
 <p>
-<a href="#vocab_identifiedBy">oslc_promcode:identifiedBy</a> is an RDF property.</p><p>identifiedBy is a relation between a Risk and ManagedItems.&#13;
-A Risk may be identified by one or more ManagedItems.</p><div class="has-domain">
+<a href="#vocab_identifiedBy">oslc_promcode:identifiedBy</a> is an RDF property.</p><p>identifiedBy is a relation between a Risk resource and ManagedItem resources.&#13;
+A Risk resource may be identified by one or more ManagedItem resources.</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
@@ -213,8 +212,8 @@ A Risk may be identified by one or more ManagedItems.</p><div class="has-domain"
 ###identifiedDate{#vocab_identifiedDate}
 <p>
 <a href="#vocab_identifiedDate">oslc_promcode:identifiedDate</a> is an RDF property.</p><p>identifiedDate is an optional property of a Risk.&#13;
-It is the identified date of the Risk.&#13;
-Its value is a date-time.</p><div class="has-domain">
+It is the identified date of the Risk resource.&#13;
+Its value is a dateTime.</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
@@ -225,9 +224,9 @@ Its value is a date-time.</p><div class="has-domain">
 
 ###Issue{#vocab_Issue}
 <p>
-<a href="#vocab_Issue">oslc_promcode:Issue</a> is an RDF class.</p><p>An Issue resource is a situation that must be resolved in order to meet the objectives&#13;
-of a project. Shared issues between an acquirer and a supplier must be managed.&#13;
-Internal issues which can be resolved only by supplier may not be shared.&#13;
+<a href="#vocab_Issue">oslc_promcode:Issue</a> is an RDF class.</p><p>An Issue resource represents a situation that must be resolved in order to meet the objectives&#13;
+of a project. Issue resources shared between an acquirer and a supplier must be managed.&#13;
+Internal issues which must be resolved by a supplier alone may not be shared.&#13;
 Failure to resolve the situation may result in negative&#13;
 consequences for the Project, such as a schedule delay.</p><div class="is-subclass-of">
 <strong>Is subclass of:</strong>
@@ -259,10 +258,9 @@ consequences for the Project, such as a schedule delay.</p><div class="is-subcla
 
 ###IssueCollection{#vocab_IssueCollection}
 <p>
-<a href="#vocab_IssueCollection">oslc_promcode:IssueCollection</a> is an RDF class.</p><p>An IssueCollection resource is a collection of shared issues.&#13;
-Shared issues of resolved status continue to be included in the collection.&#13;
-Only issue resources can be hold in an IssueCollection as a snapshot.&#13;
-It may collects all Issues of the Project on a specific date, however, it also may collect Issues of some category, such as status, priority, related ScopeItem, and so on.</p><div class="is-subclass-of">
+<a href="#vocab_IssueCollection">oslc_promcode:IssueCollection</a> is an RDF class.</p><p>An IssueCollection resource is a collection of Issue resources shared between an acquirer and a supplier.&#13;
+Once an Issue resource is collected, it continues to be included in the collection regardless of its state value.&#13;
+A collection  may collect all Issues resources to be shared in the Project on a specific date, It also may collect certain Issues resources of some category, such as certain status, priority, those related to anScopeItem resource, and so on.</p><div class="is-subclass-of">
 <strong>Is subclass of:</strong>
 <ul>
 <li>
@@ -285,7 +283,7 @@ An IssueCollection resource can be created by sending an HTTP POST request to an
 
 ###issueCollectionContainer{#vocab_issueCollectionContainer}
 <p>
-<a href="#vocab_issueCollectionContainer">oslc_promcode:issueCollectionContainer</a> is an RDF property.</p><p>issueCollectionContainer is a relation between a Project and an IssueCollectionContainer.</p><div class="has-domain">
+<a href="#vocab_issueCollectionContainer">oslc_promcode:issueCollectionContainer</a> is an RDF property.</p><p>issueCollectionContainer is a relation between a Project resource and an IssueCollectionContainer resource.</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
@@ -303,7 +301,7 @@ An IssueCollection resource can be created by sending an HTTP POST request to an
 
 ###ManagedItem{#vocab_ManagedItem}
 <p>
-<a href="#vocab_ManagedItem">oslc_promcode:ManagedItem</a> is an RDF class.</p><p>A ManageItem resource is a super class which abstracts five kinds of managed entities, that is, ScopeItem, WorkItem, Artifact, Issue, and Risk.</p><div class="has-subclass">
+<a href="#vocab_ManagedItem">oslc_promcode:ManagedItem</a> is an RDF class.</p><p> ManageItem is a super class which abstracts its five concrete subclasses, that are, ScopeItem, WorkItem, Artifact, Issue, and Risk.</p><div class="has-subclass">
 <strong>Has subclass:</strong>
 <ul>
 <li>
@@ -339,9 +337,9 @@ An IssueCollection resource can be created by sending an HTTP POST request to an
 
 ###ManagedItemCollection{#vocab_ManagedItemCollection}
 <p>
-<a href="#vocab_ManagedItemCollection">oslc_promcode:ManagedItemCollection</a> is an RDF class.</p><p>A ManagedItemCollection resource is a collection of ManagedItems with a specific concern. &#13;
-Any type of ManagedItems, that is, ScopeItems, WorkItems, Artifacts, Issues, or Risks can be collected in a ManagedItemCollection as a snapshot on a specified date. &#13;
-ManagedItemCollection has four concrete subclasses such as Plan, Report, IssueCollection, and RiskCollection. A ManagedItemCollection must belong to a Project.</p><div class="has-subclass">
+<a href="#vocab_ManagedItemCollection">oslc_promcode:ManagedItemCollection</a> is an RDF class.</p><p>A ManagedItemCollection resource is a collection of ManagedItems of specific interest. &#13;
+A resource in the collection can be of any subclass of ManagedItems, that is, ScopeItem, WorkItem, Artifact, Issue, or Risk.  &#13;
+ManagedItemCollection has four concrete subclasses which are Plan, Report, IssueCollection, and RiskCollection. A ManagedItemCollection resource is linked to a Project resource it belongs to.</p><div class="has-subclass">
 <strong>Has subclass:</strong>
 <ul>
 <li>
@@ -375,7 +373,7 @@ ManagedItemCollection has four concrete subclasses such as Plan, Report, IssueCo
 ###ManagedItemContainer{#vocab_ManagedItemContainer}
 <p>
 <a href="#vocab_ManagedItemContainer">oslc_promcode:ManagedItemContainer</a> is an RDF class.</p><p>A ManagedItemContainer resource is a container for subclass of ManagedItem resources. &#13;
-A subclass of ManagedItem resource, such as ScopeItem, WorkItem, Artifact, Issue or Risk, can be created by sending an HTTP POST request to a ManagedItemContainer resource.</p><div class="is-range-of">
+A resource of a subclass of ManagedItem, such as ScopeItem, WorkItem, Artifact, Issue or Risk, can be created by sending an HTTP POST request to a ManagedItemContainer resource.</p><div class="is-range-of">
 <strong>Is range of:</strong>
 <ul>
 <li>
@@ -386,7 +384,7 @@ A subclass of ManagedItem resource, such as ScopeItem, WorkItem, Artifact, Issue
 
 ###managedItemContainer{#vocab_managedItemContainer}
 <p>
-<a href="#vocab_managedItemContainer">oslc_promcode:managedItemContainer</a> is an RDF property.</p><p>managedItemContainer is a relation between a Project and a ManagedItemContainer.</p><div class="has-domain">
+<a href="#vocab_managedItemContainer">oslc_promcode:managedItemContainer</a> is an RDF property.</p><p>managedItemContainer is a relation between a Project resource and a ManagedItemContainer resource.</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
@@ -404,7 +402,7 @@ A subclass of ManagedItem resource, such as ScopeItem, WorkItem, Artifact, Issue
 
 ###Measure{#vocab_Measure}
 <p>
-<a href="#vocab_Measure">oslc_promcode:Measure</a> is an RDF class.</p><p>A Measure resource is an observation of some measurable aspect of an Artifact. </p><div class="is-domain-of">
+<a href="#vocab_Measure">oslc_promcode:Measure</a> is an RDF class.</p><p>A Measure resource represents an observation of some measurable aspect of an Artifact resource. </p><div class="is-domain-of">
 <strong>Is domain of:</strong>
 <ul>
 <li>
@@ -428,7 +426,7 @@ A subclass of ManagedItem resource, such as ScopeItem, WorkItem, Artifact, Issue
 
 ###Measurement{#vocab_Measurement}
 <p>
-<a href="#vocab_Measurement">oslc_promcode:Measurement</a> is an RDF class.</p><p>A Measurement resource links between an Artifact and actual measures of it. It also represents the date on which the measures are measured.</p><div class="is-domain-of">
+<a href="#vocab_Measurement">oslc_promcode:Measurement</a> is an RDF class.</p><p>A Measurement resource links between an Artifact resource and its actual measures. It also has the date on which the measures are taken.</p><div class="is-domain-of">
 <strong>Is domain of:</strong>
 <ul>
 <li>
@@ -457,7 +455,7 @@ A Measurement resource can be created by sending an HTTP POST request to a Measu
 
 ###measurementContainer{#vocab_measurementContainer}
 <p>
-<a href="#vocab_measurementContainer">oslc_promcode:measurementContainer</a> is an RDF property.</p><p>measurementContainer is a relation between an Artifact and a MeasurementContainer.</p><div class="has-domain">
+<a href="#vocab_measurementContainer">oslc_promcode:measurementContainer</a> is an RDF property.</p><p>measurementContainer is a relation between an Artifact resource and a MeasurementContainer resource.</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
@@ -475,8 +473,8 @@ A Measurement resource can be created by sending an HTTP POST request to a Measu
 
 ###measures{#vocab_measures}
 <p>
-<a href="#vocab_measures">oslc_promcode:measures</a> is an RDF property.</p><p>measures is a relation between a Measurements and an Artifact.&#13;
-A Measurement measures an Artifact.</p><div class="has-domain">
+<a href="#vocab_measures">oslc_promcode:measures</a> is an RDF property.</p><p>measures is a relation between a Measurement resource and an Artifact resource.&#13;
+</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
@@ -494,8 +492,8 @@ A Measurement measures an Artifact.</p><div class="has-domain">
 
 ###metric{#vocab_metric}
 <p>
-<a href="#vocab_metric">oslc_promcode:metric</a> is an RDF property.</p><p>metric is a relation between a Measure and a Metric.&#13;
-It defines type of size of Measure. </p><div class="has-domain">
+<a href="#vocab_metric">oslc_promcode:metric</a> is an RDF property.</p><p>metric is a relation between a Measure resource and a Metric resource.&#13;
+It defines type of size of the measure described by the Measure resource. </p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
@@ -506,8 +504,8 @@ It defines type of size of Measure. </p><div class="has-domain">
 
 ###metricOfScopeItemSize{#vocab_metricOfScopeItemSize}
 <p>
-<a href="#vocab_metricOfScopeItemSize">oslc_promcode:metricOfScopeItemSize</a> is an RDF property.</p><p>metricOfScopeItemSize is a relation between a Project and a Metric.&#13;
-It defines metric of size which all the ScopeItems in the project refer to. </p><div class="has-domain">
+<a href="#vocab_metricOfScopeItemSize">oslc_promcode:metricOfScopeItemSize</a> is an RDF property.</p><p>metricOfScopeItemSize is a relation between a Project resource and a Metric resource.&#13;
+It defines metric of size which all the ScopeItem resources in the project refer to. </p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
@@ -518,8 +516,8 @@ It defines metric of size which all the ScopeItems in the project refer to. </p>
 
 ###observes{#vocab_observes}
 <p>
-<a href="#vocab_observes">oslc_promcode:observes</a> is an RDF property.</p><p>observes is a relation bewteen a Measurement and a Measure.&#13;
-One Measurement observes zero or many Measures.</p><div class="has-domain">
+<a href="#vocab_observes">oslc_promcode:observes</a> is an RDF property.</p><p>observes is a relation between a Measurement resource and a Measure resource.&#13;
+One Measurement resource observes zero or many Measure resources.</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
@@ -537,9 +535,8 @@ One Measurement observes zero or many Measures.</p><div class="has-domain">
 
 ###Plan{#vocab_Plan}
 <p>
-<a href="#vocab_Plan">oslc_promcode:Plan</a> is an RDF class.</p><p>A Plan resource is a collection, or a snapshot, of ManagedItems which is agreed between the acquirer and suppliers at project initiation. &#13;
-A Plan is a ManagedItemCollection which is typically a collection of planned ScopeItems, WorkItems, and Artifacts together with associated Measures. &#13;
-However, a Plan may collect any type of ManagedItems.</p><div class="is-subclass-of">
+<a href="#vocab_Plan">oslc_promcode:Plan</a> is an RDF class.</p><p>A Plan resource is a collection of ScopeItem resources, WorkItem resources and Artifact resources with associated Measure resources that is agreed on between the acquirer and suppliers at project initiation. &#13;
+</p><div class="is-subclass-of">
 <strong>Is subclass of:</strong>
 <ul>
 <li>
@@ -569,7 +566,7 @@ A Plan resource can be created by sending an HTTP POST request to a PlanContaine
 
 ###planContainer{#vocab_planContainer}
 <p>
-<a href="#vocab_planContainer">oslc_promcode:planContainer</a> is an RDF property.</p><p>planContainer is a relation between a Project and a PlanContainer.</p><div class="has-domain">
+<a href="#vocab_planContainer">oslc_promcode:planContainer</a> is an RDF property.</p><p>planContainer is a relation between a Project resource and a PlanContainer resource.</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
@@ -587,8 +584,8 @@ A Plan resource can be created by sending an HTTP POST request to a PlanContaine
 
 ###plannedEndDate{#vocab_plannedEndDate}
 <p>
-<a href="#vocab_plannedEndDate">oslc_promcode:plannedEndDate</a> is an RDF property.</p><p>plannedEndDate is  either a property of a WorkItem or a Project.&#13;
-It is the planned end date of the work item or the project.&#13;
+<a href="#vocab_plannedEndDate">oslc_promcode:plannedEndDate</a> is an RDF property.</p><p>plannedEndDate is  either a property of a WorkItem resource or a Project resource.&#13;
+It is the planned end date of the work described by the WorkItem resource or of the project described by the Project resource.&#13;
 Its value is a date-time.</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
@@ -600,7 +597,7 @@ Its value is a date-time.</p><div class="has-domain">
 
 ###plannedSize{#vocab_plannedSize}
 <p>
-<a href="#vocab_plannedSize">oslc_promcode:plannedSize</a> is an RDF property.</p><p>plannedSize is a property stands for estimated development scale for a ScopItem.</p><div class="has-domain">
+<a href="#vocab_plannedSize">oslc_promcode:plannedSize</a> is an RDF property.</p><p>plannedSize is a property on the estimated development size of the scope described by a ScopeItem resource.</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
@@ -611,8 +608,8 @@ Its value is a date-time.</p><div class="has-domain">
 
 ###plannedStartDate{#vocab_plannedStartDate}
 <p>
-<a href="#vocab_plannedStartDate">oslc_promcode:plannedStartDate</a> is an RDF property.</p><p>plannedStartDate is either a property of WorkItem or Project.&#13;
-It is the planned start date of the work item or the project.&#13;
+<a href="#vocab_plannedStartDate">oslc_promcode:plannedStartDate</a> is an RDF property.</p><p>plannedStartDate is either a property of a WorkItem resource or a Project resource.&#13;
+It is the planned start date of the work defined by the WorkItem resource or of the project defined by the Project resource.&#13;
 Its value is a date-time.</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
@@ -624,8 +621,8 @@ Its value is a date-time.</p><div class="has-domain">
 
 ###producedFor{#vocab_producedFor}
 <p>
-<a href="#vocab_producedFor">oslc_promcode:producedFor</a> is an RDF property.</p><p>producedFor is a relation between an Artifact and a ScopeItem or WorkItems.&#13;
-Artifacts are produced in the course of implementing scope or doing work items. </p><div class="has-domain">
+<a href="#vocab_producedFor">oslc_promcode:producedFor</a> is an RDF property.</p><p>producedFor is a relation between an Artifact resource and a ScopeItem resource or WorkItem resources.&#13;
+Artifact resources are produced as deliverables of the scope defined by a ScopeItem resource or the result of implementing the work described by a WorkItem resource. </p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
@@ -646,8 +643,8 @@ Artifacts are produced in the course of implementing scope or doing work items. 
 
 ###Project{#vocab_Project}
 <p>
-<a href="#vocab_Project">oslc_promcode:Project</a> is an RDF class.</p><p>A Project resource is a container for information of the whole project such as the name of the project, the descriptions of the project, and progress of the whole project. &#13;
-A Project also specifies the metric and the unit type of size of ScopeItems because they should be unique in a project.</p><div class="is-domain-of">
+<a href="#vocab_Project">oslc_promcode:Project</a> is an RDF class.</p><p>A Project resource represents the information of the project including the name of the project, the descriptions of the project, and progress of the project. &#13;
+A Project resource also specifies the metric and the unit type of size of ScopeItems because they should be unique in a project.</p><div class="is-domain-of">
 <strong>Is domain of:</strong>
 <ul>
 <li>
@@ -694,8 +691,8 @@ A Project resource can be created by sending an HTTP POST request to a ProjectCo
 
 ###raisedBy{#vocab_raisedBy}
 <p>
-<a href="#vocab_raisedBy">oslc_promcode:raisedBy</a> is an RDF property.</p><p>raisedBy is a relation between an Issue and ManagedItems.&#13;
-An Issue may be raised by one or more ManagedItems.</p><div class="has-domain">
+<a href="#vocab_raisedBy">oslc_promcode:raisedBy</a> is an RDF property.</p><p>raisedBy is a relation between an Issue resource and ManagedItem resources.&#13;
+An Issue resource may be raised by one or more ManagedItem resources.</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
@@ -713,9 +710,9 @@ An Issue may be raised by one or more ManagedItems.</p><div class="has-domain">
 
 ###raisedDate{#vocab_raisedDate}
 <p>
-<a href="#vocab_raisedDate">oslc_promcode:raisedDate</a> is an RDF property.</p><p>raisedDate is an optional property of an Issue.&#13;
-It is the raised date of the Issue.&#13;
-Its value is a date-time.</p><div class="has-domain">
+<a href="#vocab_raisedDate">oslc_promcode:raisedDate</a> is an RDF property.</p><p>raisedDate is an optional property of an Issue resource.&#13;
+It is the raised date of the Issue resource.&#13;
+Its value is a dateTime.</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
@@ -726,9 +723,9 @@ Its value is a date-time.</p><div class="has-domain">
 
 ###Report{#vocab_Report}
 <p>
-<a href="#vocab_Report">oslc_promcode:Report</a> is an RDF class.</p><p>A Report resource is a collection, or a snapshot, of ManagedItems which is submitted by a supplier for project monitoring. &#13;
-A Report is a ManagedItemCollection which is typically a collection of ScopeItems, WorkItems, and Artifacts together with associated Measurements and Measures. &#13;
-However, a Report may collect any type of ManagedItems. It represents the situation of the Project on a specific date.</p><div class="is-subclass-of">
+<a href="#vocab_Report">oslc_promcode:Report</a> is an RDF class.</p><p>A Report resource is a collection, or a snapshot, of ManagedItems which is submitted by a supplier for project report. &#13;
+A Report resource is a ManagedItemCollection resource which collects ScopeItem resources, WorkItem resources, and Artifact resources together with associated Measurements and Measures. &#13;
+It represents the status of the project on a given date as a collection of the resources selected with the latest content.</p><div class="is-subclass-of">
 <strong>Is subclass of:</strong>
 <ul>
 <li>
@@ -758,7 +755,7 @@ A Report resource can be created by sending an HTTP POST request to a ReportCont
 
 ###reportContainer{#vocab_reportContainer}
 <p>
-<a href="#vocab_reportContainer">oslc_promcode:reportContainer</a> is an RDF property.</p><p>reportContainer is a relation between a Project and a ReportContainer.</p><div class="has-domain">
+<a href="#vocab_reportContainer">oslc_promcode:reportContainer</a> is an RDF property.</p><p>reportContainer is a relation between a Project resource and a ReportContainer resource.</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
@@ -776,10 +773,10 @@ A Report resource can be created by sending an HTTP POST request to a ReportCont
 
 ###representedBy{#vocab_representedBy}
 <p>
-<a href="#vocab_representedBy">oslc_promcode:representedBy</a> is an RDF property.</p><p>representedBy is a relation between a WorkItem and person in charge.&#13;
-A work item may be represented by a person who acts as the contact for the WorkItem.&#13;
-This person is responsible for the progress of the WorkItem.&#13;
-This person may or may not actually do the required work.</p><div class="has-domain">
+<a href="#vocab_representedBy">oslc_promcode:representedBy</a> is an RDF property.</p><p>representedBy is a relation between a WorkItem and a person in charge.&#13;
+A work item may be represented by a person who acts as the contact for the WorkItem resource.&#13;
+The person is responsible for the progress of the WorkItem resource.&#13;
+The person may or may not actually do the required work.</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
@@ -797,9 +794,9 @@ This person may or may not actually do the required work.</p><div class="has-dom
 
 ###requiredBy{#vocab_requiredBy}
 <p>
-<a href="#vocab_requiredBy">oslc_promcode:requiredBy</a> is an RDF property.</p><p>requiredBy is a relation either between a WorkItem and an Artifact, or between a WorkItem and a ScopeItem.&#13;
-A WorkItem, such as reviewing design, is required by producing Artifacts such as reviewing record.&#13;
-The WorkItem is required by implementing Scopes.&#13;
+<a href="#vocab_requiredBy">oslc_promcode:requiredBy</a> is an RDF property.</p><p>requiredBy is a relation either between a WorkItem resource and an Artifact resource, or between a WorkItem resource and a ScopeItem resource.&#13;
+A WorkItem resource, such as reviewing design, is required by producing an Artifact resource such as a review record.&#13;
+A WorkItem resource may also be required to implement the scope described by a ScopeItem resource.&#13;
 </p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
@@ -821,12 +818,12 @@ The WorkItem is required by implementing Scopes.&#13;
 
 ###Risk{#vocab_Risk}
 <p>
-<a href="#vocab_Risk">oslc_promcode:Risk</a> is an RDF class.</p><p>A Risk resource is a potential problem that must be controlled in order to meet the objectives&#13;
-of a Project. &#13;
+<a href="#vocab_Risk">oslc_promcode:Risk</a> is an RDF class.</p><p>A Risk resource represents a potential problem that must be controlled in order to meet the objectives&#13;
+of a project. &#13;
 Shared risks between an acquirer and a supplier must be managed.&#13;
-Internal risks which can be resolved only by supplier may not be shared.&#13;
+Internal risks which must be resolved by a supplier alone may not be shared.&#13;
 Failure to control the situation may result in negative&#13;
-consequences for the Project, such as a schedule delay.</p><div class="is-subclass-of">
+consequences for the project, such as a schedule delay.</p><div class="is-subclass-of">
 <strong>Is subclass of:</strong>
 <ul>
 <li>
@@ -844,10 +841,10 @@ consequences for the Project, such as a schedule delay.</p><div class="is-subcla
 
 ###RiskCollection{#vocab_RiskCollection}
 <p>
-<a href="#vocab_RiskCollection">oslc_promcode:RiskCollection</a> is an RDF class.</p><p>A RiskCollection resource is a collection, or a snapshot of shared risks.&#13;
+<a href="#vocab_RiskCollection">oslc_promcode:RiskCollection</a> is an RDF class.</p><p>A RiskCollection resource is a collection of shared risks.&#13;
 Shared risks of resolved status continue to be included in the collection.&#13;
-Only risk resources can be collected in a RiskCollection.&#13;
-It may collect all Risks of the Project on a specific date, however, it also may collect Risks of some category, such as status, priority, related ScopeItem, and so on.</p><div class="is-subclass-of">
+Only risk resources can be collected in a RiskCollection resource.&#13;
+It may collect all Risks of the Project on a specific date, however, it also may collect Risk resources of some category, such as certain status, certain priority, those related to a specific ScopeItem resource, and so on.</p><div class="is-subclass-of">
 <strong>Is subclass of:</strong>
 <ul>
 <li>
@@ -870,7 +867,7 @@ A RiskCollection resource can be created by sending an HTTP POST request to a Ri
 
 ###riskCollectionContainer{#vocab_riskCollectionContainer}
 <p>
-<a href="#vocab_riskCollectionContainer">oslc_promcode:riskCollectionContainer</a> is an RDF property.</p><p>riskCollectionContainer is a relation between a Project and a RiskCollectionContainer.</p><div class="has-domain">
+<a href="#vocab_riskCollectionContainer">oslc_promcode:riskCollectionContainer</a> is an RDF property.</p><p>riskCollectionContainer is a relation between a Project resource and a RiskCollectionContainer resource.</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
@@ -888,8 +885,8 @@ A RiskCollection resource can be created by sending an HTTP POST request to a Ri
 
 ###ScopeItem{#vocab_ScopeItem}
 <p>
-<a href="#vocab_ScopeItem">oslc_promcode:ScopeItem</a> is an RDF class.</p><p>A ScopeItem resource defines the work to be included in or excluded from a project. &#13;
-It defines the boundaries of the project.</p><div class="is-subclass-of">
+<a href="#vocab_ScopeItem">oslc_promcode:ScopeItem</a> is an RDF class.</p><p>A ScopeItem resource defines the scope of the work to be included in or excluded in a project. &#13;
+It defines the binding between an acquirer and a supplier for the project.</p><div class="is-subclass-of">
 <strong>Is subclass of:</strong>
 <ul>
 <li>
@@ -921,7 +918,7 @@ It defines the boundaries of the project.</p><div class="is-subclass-of">
 ###stateOfIssue{#vocab_stateOfIssue}
 <p>
 <a href="#vocab_stateOfIssue">oslc_promcode:stateOfIssue</a> is an RDF property.</p><p>stateOfIssue is a relation between an Issue and a State.&#13;
-The State resources defines set of values which represent state of the Issue.</p><div class="has-domain">
+A State resource describes a set of values which represent state of the Issue resource.</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
@@ -933,7 +930,7 @@ The State resources defines set of values which represent state of the Issue.</p
 ###stateOfRisk{#vocab_stateOfRisk}
 <p>
 <a href="#vocab_stateOfRisk">oslc_promcode:stateOfRisk</a> is an RDF property.</p><p>stateOfRisk is a relation between a Risk and a State.&#13;
-The State resources defines set of values which represent state of the Risk.</p><div class="has-domain">
+A State resource describes a set of values which represent state of the Risk resource.</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
@@ -944,7 +941,7 @@ The State resources defines set of values which represent state of the Risk.</p>
 
 ###targets{#vocab_targets}
 <p>
-<a href="#vocab_targets">oslc_promcode:targets</a> is an RDF property.</p><p>targets is a relation between an Artifact and a Measure. The Measure is an inline resource of the Artifact.</p><div class="has-domain">
+<a href="#vocab_targets">oslc_promcode:targets</a> is an RDF property.</p><p>targets is a relation between an Artifact resource and a Measure resource. The Measure resource is an inline resource of the Artifact resource.</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
@@ -957,7 +954,7 @@ The State resources defines set of values which represent state of the Risk.</p>
 <p>
 <a href="#vocab_unitOfMeasure">oslc_promcode:unitOfMeasure</a> is an RDF property.</p><p>unitOfMeasure is a relation between a Measure and a UnitOfMeasure. &#13;
 It is unit of volume. &#13;
-If acquirer sums up same type of measures in report, the value should be converted according to the unit.</p><div class="has-domain">
+If an acquirer sums up same type of measures in a report, the value should be converted according to the unit.</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
@@ -968,9 +965,9 @@ If acquirer sums up same type of measures in report, the value should be convert
 
 ###unitOfScopeItemSize{#vocab_unitOfScopeItemSize}
 <p>
-<a href="#vocab_unitOfScopeItemSize">oslc_promcode:unitOfScopeItemSize</a> is an RDF property.</p><p>unitOfScopeItemSize is a relation between a Project and a UnitOfMeasure. &#13;
-It is unit of volume. &#13;
-It defines volume of size which all the ScopeItems in the Project refer to. </p><div class="has-domain">
+<a href="#vocab_unitOfScopeItemSize">oslc_promcode:unitOfScopeItemSize</a> is an RDF property.</p><p>unitOfScopeItemSize is a relation between a Project resource and a UnitOfMeasure resource. &#13;
+It is the unit of volume. &#13;
+It defines volume of size which all the ScopeItem resources in the project refer to. </p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
@@ -981,8 +978,8 @@ It defines volume of size which all the ScopeItems in the Project refer to. </p>
 
 ###value{#vocab_value}
 <p>
-<a href="#vocab_value">oslc_promcode:value</a> is an RDF property.</p><p>value is a property of a Measure.&#13;
-It is either the actual value of a Measurement or criteria value of an Artifact.</p><div class="has-domain">
+<a href="#vocab_value">oslc_promcode:value</a> is an RDF property.</p><p>value is a property of a Measure resource.&#13;
+It is either the actual value of a Measurement resource or criteria value of an Artifact resource.</p><div class="has-domain">
 <strong>Has domain:</strong>
 <ul>
 <li>
@@ -993,10 +990,10 @@ It is either the actual value of a Measurement or criteria value of an Artifact.
 
 ###WorkItem{#vocab_WorkItem}
 <p>
-<a href="#vocab_WorkItem">oslc_promcode:WorkItem</a> is an RDF class.</p><p>A WorkItem resource describes an activity to be performed in a software development contract. &#13;
-It adds detail to the description of work that is described by a ScopeItem.&#13;
+<a href="#vocab_WorkItem">oslc_promcode:WorkItem</a> is an RDF class.</p><p>A WorkItem resource describes the work to be performed in a contract. &#13;
+It adds details to the description of work that is described by a ScopeItem resource.&#13;
 These details typically include cost, schedule, and resource requirements.&#13;
-The set of all WorkItems in a Project form a work breakdown structure.</p><div class="is-subclass-of">
+The set of all WorkItem resources in a project may form a work breakdown structure.</p><div class="is-subclass-of">
 <strong>Is subclass of:</strong>
 <ul>
 <li>

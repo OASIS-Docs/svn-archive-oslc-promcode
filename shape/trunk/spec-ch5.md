@@ -127,7 +127,7 @@ If the flag is set to false, it returns the representation of the property of th
 
 ### Conventions
 
-In this section, Resource Shape is represented in RDF+Turtle format [[!turtle-20140225]].  The common URI prefixes given in [RDF Namespaces](#rdf-namespaces) are used throughout this section. When there is no prefix, it is assumed that there is a prefix <code>oslc-promde:</code>. 
+In this section, Resource Shape is represented in RDF+Turtle format [[!turtle-20140225]].  The common URI prefixes given in [RDF Namespaces](#rdf-namespaces) are used throughout this section. When there is no prefix, it is assumed that there is a prefix <code>oslc-promde:</code>. Declaring prefixes is done as in the following example.
 
 ~~~~~{.example}
     @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -268,6 +268,8 @@ A `Measure` resource describes an observed result of measurable quality of a wor
  data-include-sync='true' 
  data-include-replace='true' 
  data-include-format='html'></div> 
+
+There is work by the OSLC working group on estimation and measurement [[EMS]]. The work, however, has not reached the level of approved standard by OSLC, and is currently inactive. PROMCODE uses its framework and therefore, definitions of `Measure` with its properties are included in the resource definition as well as in the vocabulary of PROMCODE.
 
 ### RiskContainer
 

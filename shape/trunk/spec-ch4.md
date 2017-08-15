@@ -27,7 +27,7 @@ and MAY support static up-front discovery which is compatible with [[!OSLCCore2]
 A PROMCODE server which supports dynamic incremental discovery MUST provide a 
 [ProjectContainer resource](#projectcontainer) as a root resource. The ProjectContainer resource MUST be an [LDP basic container](http://www.w3.org/TR/ldp/#ldpbc) for [Project](#project-1) resources.
 
-A PROMCODE server which supports static up-front discovery MUST provide service provider catalog as a root resource that has its oslc:domain property set as `http://open-services.net/ns/promcode\#`.
+A PROMCODE server which supports static up-front discovery MUST provide service provider catalog as a root resource that has its `oslc:domain` property set as `http://open-services.net/ns/promcode\#`.
 
 The root resource can be retrieved at an implementation dependent URI.
 

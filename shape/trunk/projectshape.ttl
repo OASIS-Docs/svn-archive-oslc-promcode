@@ -84,14 +84,11 @@
     .
 <#metricOfScopeItemSize> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:metricOfScopeItemSize;
-    dcterms:description "<code>metricOfScopeItemSize</code> is a relation between a <code>Project</code> resource and a <code>Metric</code> resource. It defines a metric of size which all the <code>ScopeItem</code> resources refer to in the project." ;
-    oslc:name "metricOfScopeItemSize";
-    oslc:occurs oslc:Zero-or-one;
-    oslc:valueType oslc:Resource
+    dcterms:description "<code>metricOfScopeItemSize</code> is a property that describes a metric of properties of <code>plannedSize.</code> and <code>actualSize</code> of <code>ScopeItem</code>.  The value can be any resource, but it is expected to have information on the desired metric for all the <code>ScopItem</code> resources of the project." ;
     .
 <#unitOfScopeItemSize> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:unitOfScopeItemSize;
-    dcterms:description "<code>unitOfScopeItemSize</code> is a relation between a <code>Project</code> resources and a <code>UnitOfMeasure</code> resource. It specifies whether the metric is a rate, a ratio, a quantity, a time, and so on for all the <code>ScopeItem</code> resources in the project. " ;
+    dcterms:description "<code>unitOfScopeItemSize</code> is a property that describes a unit of size of properties of <code>plannedSize.</code> and <code>actualSize</code> of <code>ScopeItem</code>.  The value can be any resource, but it is expected to have information on the desired unit of size, describing whether the metric is a rate, a ratio, a quantity, a time, and so on for all the <code>ScopeItem</code> resources in the project. " ;
     oslc:name "unitOfScopeItemSize";
     oslc:occurs oslc:Zero-or-one;
     oslc:valueType oslc:Resource
