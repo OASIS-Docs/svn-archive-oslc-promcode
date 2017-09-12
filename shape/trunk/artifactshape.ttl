@@ -31,8 +31,7 @@
     
 <#measurementContainer> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:measurementContainer;
-    dcterms:description "<code>measurementContainer</code> is a relation between an <code>Artifact</code> resource and a <code>MeasurementContainer</code> resource.,
-    code>MeasurementContainer resource.";
+    dcterms:description "<code>measurementContainer</code> is a relation between an <code>Artifact</code> resource and a <code>MeasurementContainer</code> resource.";
     oslc:name "measurementContainer" ;
     oslc:occurs oslc:Zero-or-one ;
     oslc:valueType oslc:Resource ;

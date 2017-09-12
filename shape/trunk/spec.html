@@ -201,13 +201,13 @@ span.note, span.issue { padding: .1em .5em .15em; }
 <body class="h-entry" role="document" id="respecDocument"><div class="head" role="contentinfo" id="respecHeader">
   <p class="logo">
     
-      <a href="http://www.oasis-open.org/"><img src="http://docs.oasis-open.org/templates/OASISLogo.jpg" alt="OASIS" border="0" height="54" width="203"></a>
+      <a href="http://www.oasis-open.org/"><img src="http://docs.oasis-open.org/templates/OASISLogo.jpg" alt="OASIS" width="203" border="0" height="54"></a>
       </p><hr>
     
   <p></p>
   <h1 class="title" id="title" property="dcterms:title">OSLC PROMCODE Interface Specification Version 1.0 –</h1>
   
-  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2017-08-15T23:41:28.000Z" id="x16-august-2017"><time class="dt-published" datetime="2017-08-16">16 August 2017</time></h2>
+  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2017-09-12T11:25:22.000Z" id="x12-september-2017"><time class="dt-published" datetime="2017-09-12">12 September 2017</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -2270,7 +2270,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:WorkItem</code></td>
-  <td><code>isPartOf</code> is a relation between a child <code>WorkItem</code> resource and its parent <code>WorkItem</code> resource. A <code>WorkItem</code> may have multiple child <code>WorkItem</code> resources.</td>
+  <td><code>isPartOf</code> is a relation between a child <code>WorkItem</code> resource and its parent <code>WorkItem</code> resource. A <code>WorkItem</code> resource may have multiple child <code>WorkItem</code> resources.</td>
 </tr>
 
 <tr>
@@ -2290,7 +2290,7 @@ Deletes the resource.
   <td>dateTime</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td><code>plannedStartDate</code> is a property of WorkItem resource. It is the planned start date of the work item. Its value is of type <code>xsd：date-time</code>.</td>
+  <td><code>plannedStartDate</code> is a property of WorkItem resource. It is the planned start date of the work item. Its value is of type <code>xsd：dateTime</code>.</td>
 </tr>
 
 <tr>
@@ -2470,8 +2470,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:MeasurementContainer</code></td>
-  <td><code>measurementContainer</code> is a relation between an <code>Artifact</code> resource and a <code>MeasurementContainer</code> resource.,
-    code&gt;MeasurementContainer resource.</td>
+  <td><code>measurementContainer</code> is a relation between an <code>Artifact</code> resource and a <code>MeasurementContainer</code> resource.</td>
 </tr>
 
 <tr>
@@ -3481,7 +3480,7 @@ Deletes the resource.
 <section id="report-1" class="level3" typeof="bibo:Chapter" resource="#report-1" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_report-1"><span class="secno">6.2.24 </span>Report</h4>
 <p>A <code>Report</code> resource is a collection in a project that collects <code>ScopeItems</code> resources, <code>WorkItems</code> resources, and <code>Artifacts</code> resources. Each <code>Artifacts</code> resource has association with <code>Measurements</code> resources and <code>Measures</code> resources. A <code>Report</code> resource has a link to a <code>Plan</code> resource for correspondence. This means that the resources in the collection of the <code>Report</code> resource must be exactly the same as those in the collection defined by the <code>Plan</code> resource.</p>
-<p>A <code>Report</code> resource is used to represent the situation of the project described by the <code>Project</code> resource on a specific date with progress information in the form of actual values of date properties of <code>WorkItems</code> resources and measurements of <code>Artifacts</code> resources.</p>
+<p>A <code>Report</code> resource is used to represent the situation of the project described by the <code>Project</code> resource on a specific date with progress information in the form of actual values of date properties of <code>WorkItems</code> resources and measurements of <code>Artifact</code> resources.</p>
 
 <ul>
 <li><strong>Name:</strong> <code>promcode#Report</code></li>
@@ -4523,7 +4522,7 @@ The property sequenceNumber is motivated by the need to visually display a list 
 <section id="use-cases-and-scenarios" class="level1 informative" typeof="bibo:Chapter" resource="#use-cases-and-scenarios" rel="bibo:Chapter">
 <!--OddPage--><h2 aria-level="1" role="heading" id="h2_use-cases-and-scenarios"><span class="secno">7. </span>Use Cases and Scenarios</h2><p><em>This section is non-normative.</em></p>
 <p>This chapter describes use cases and use case scenarios, or scenarios for short, for the OSLC PROMCODE Interface Specification Version 1.0. Appendix A gives systems and data flow of scenarios described in this chapter.</p>
-<p>We will use the vocabulary based on commonly used terms in many real project management activities in contracted delivery. It is also consistent with global standards such as PMBOK and ISO 21500:2012.</p>
+<p>We will use the vocabulary based on commonly used terms in many real project management activities in contracted delivery. It is also consistent with global standards such as [<cite><a class="bibref" href="#bib-PMBOK5">PMBOK5</a></cite>] and ISO 21500:2012.</p>
 <p>In this chapter and in Appendix A, we use the term <em>acquirer</em> and <em>supplier</em> to refer to the project manager responsible for each organization to manage the project.</p>
 <section id="scope-of-use-cases" class="level2" typeof="bibo:Chapter" resource="#scope-of-use-cases" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_scope-of-use-cases"><span class="secno">7.1 </span>Scope of Use Cases</h3>
@@ -4757,14 +4756,14 @@ Each tool needs to convert project information to PROMCODE resources and should 
 <h3 aria-level="2" role="heading" id="h3_assumption-precondition"><span class="secno">A.2 </span>Assumption (Precondition)</h3>
 <ul>
 <li>Initial ScopeItem, WorkItem, Artifact were already defined as a result of prior offline meetings among the acquirer and the suppliers.</li>
-<li>Adopt <a href="#bib-ems">EMS</a> metrics and units for the following sizes</li>
+<li>Define own metrics and units for the following sizes</li>
 </ul>
-<div class="example"><div class="example-title"><span>Example 4</span>: ScopeItemSize</div><pre class="example"><code>&lt;ems:metric rdf:resource="http://open-services.net/ns/ems/metric#Effort" /&gt;
-&lt;ems:unitOfMeasure rdf:resource="http://open-services.net/ns/ems/unit#PersonMonth" /&gt;</code></pre></div>
-<div class="example"><div class="example-title"><span>Example 5</span>: Measure for Source Code artifact</div><pre class="example"><code>&lt;ems:metric rdf:resource="http://open-services.net/ns/ems/metric#Sloc" /&gt;
-&lt;ems:unitOfMeasure rdf:resource="http://open-services.net/ns/ems/unit#Loc" /&gt;</code></pre></div>
-<div class="example"><div class="example-title"><span>Example 6</span>: Measure Test Case artifact</div><pre class="example"><code>&lt;ems:metric rdf:resource="http://open-services.net/ns/ems/metric#Defects" /&gt;
-&lt;ems:unitOfMeasure rdf:resource="http://open-services.net/ns/ems/unit#Defect" /&gt;</code></pre></div>
+<div class="example"><div class="example-title"><span>Example 4</span>: ScopeItemSize</div><pre class="example"><code>Metrics: http://example.com/metric#Effort
+Unit: http://example.com/unit#PersonMonth</code></pre></div>
+<div class="example"><div class="example-title"><span>Example 5</span>: Measure for Source Code artifact</div><pre class="example"><code>Metrics: http://example.com/metric#Sloc
+Unit: http://example.com/unit#Loc</code></pre></div>
+<div class="example"><div class="example-title"><span>Example 6</span>: Measure Test Case artifact</div><pre class="example"><code>Metrics: http://example.com/metric#Defects
+Unit: http://example.com/unit#Defect</code></pre></div>
 <ul>
 <li>Define own status values for Issue and Rick resources
 <ul>
@@ -4827,8 +4826,8 @@ Content-Type: text/turtle
   dcterms:title "PJ1" ;
   oslc_promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
   oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
-  oslc_promcode:metrixOfScopeItemSize &lt;http://open-services.net/ns/ems/metric#Effort&gt; ;
-  oslc_promcode:unitOfScopeItemSize &lt;http://open-services.net/ns/ems/unit#PersonMonth&gt; .</code></pre></div>
+  oslc_promcode:metrixOfScopeItemSize &lt;http://example.com/metric#Effort&gt; ;
+  oslc_promcode:unitOfScopeItemSize &lt;http://example.com/unit#PersonMonth&gt; .</code></pre></div>
 <ol start="5" type="1">
 <li>The PROMCODE server creates Project resource PJ1 and returns the URL to the PROMCODE client.</li>
 </ol>
@@ -4859,8 +4858,8 @@ ETag: W/'123456789'
   dcterms:title "PJ1" ;
   oslc_promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
   oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
-  oslc_promcode:metrixOfScopeItemSize &lt;http://open-services.net/ns/ems/metric#Effort&gt; ;
-  oslc_promcode:unitOfScopeItemSize &lt;http://open-services.net/ns/ems/unit#PersonMonth&gt; ;
+  oslc_promcode:metrixOfScopeItemSize &lt;http://example.com/metric#Effort&gt; ;
+  oslc_promcode:unitOfScopeItemSize &lt;http://example.com/unit#PersonMonth&gt; ;
   oslc_promcode:planContainer &lt;http://example.com/pm/projects/100/planContainer&gt; ;
   oslc_promcode:reportContainer &lt;http://example.com/pm/projects/100/reportContainer&gt; ;
   oslc_promcode:scopeItemContainer &lt;http://example.com/pm/projects/100/scopeItemContainer&gt; ;
@@ -4946,8 +4945,8 @@ ETag: W/'123456789'
   dcterms:title "PJ1" ;
   oslc_promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
   oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
-  oslc_promcode:metrixOfScopeItemSize &lt;http://open-services.net/ns/ems/metric#Effort&gt; ;
-  oslc_promcode:unitOfScopeItemSize &lt;http://open-services.net/ns/ems/unit#PersonMonth&gt; ;
+  oslc_promcode:metrixOfScopeItemSize &lt;http://example.com/metric#Effort&gt; ;
+  oslc_promcode:unitOfScopeItemSize &lt;http://example.com/unit#PersonMonth&gt; ;
   oslc_promcode:planContainer &lt;http://example.com/pm/projects/100/planContainer&gt; ;
   oslc_promcode:reportContainer &lt;http://example.com/pm/projects/100/reportContainer&gt; ;
   oslc_promcode:scopeItemContainer &lt;http://example.com/pm/projects/100/scopeItemContainer&gt; ;
@@ -4996,15 +4995,15 @@ Content-Type: text/turtle
   a oslc_promcode:Measure ;
   dcterms:title "Code size (kloc)" ;
   oslc_promcode:value "10" ;
-  oslc_promcode:metricOfMeasure &lt;http://open-services.net/ns/ems/metric#Sloc&gt; ;
-  oslc_promcode:unitOfMeasure &lt;http://open-services.net/ns/ems/unit#Loc&gt; .
+  oslc_promcode:metricOfMeasure &lt;http://example.com/metric#Sloc&gt; ;
+  oslc_promcode:unitOfMeasure &lt;http://example.com/unit#Loc&gt; .
 
 &lt;#measure_2&gt;
   a oslc_promcode:Measure ;
   dcterms:title "Number of defects" ;
   oslc_promcode:value "10" ;
-  oslc_promcode:metricOfMeasure &lt;http://open-services.net/ns/ems/metric#Defects&gt; ;
-  oslc_promcode:unitOfMeasure &lt;http://open-services.net/ns/ems/unit#Defect&gt; .
+  oslc_promcode:metricOfMeasure &lt;http://example.com/metric#Defects&gt; ;
+  oslc_promcode:unitOfMeasure &lt;http://example.com/unit#Defect&gt; .
   </code></pre></div>
 <div class="example"><div class="example-title"><span>Example 22</span>: Response - creating an Artifact resource with Measure resources</div><pre class="example"><code>HTTP/1.1 201 Created
 Location: http://example.com/pm/artifacts/2010
@@ -5094,8 +5093,8 @@ Content-Type: text/turtle
   oslc_promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
   oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
   oslc_promcode:actualStartDate "2017-03-01T00:00:00Z" ;
-  oslc_promcode:metrixOfScopeItemSize &lt;http://open-services.net/ns/ems/metric#Effort&gt; ;
-  oslc_promcode:unitOfScopeItemSize &lt;http://open-services.net/ns/ems/unit#PersonMonth&gt; ;
+  oslc_promcode:metrixOfScopeItemSize &lt;http://example.com/metric#Effort&gt; ;
+  oslc_promcode:unitOfScopeItemSize &lt;http://example.com/unit#PersonMonth&gt; ;
   oslc_promcode:planContainer &lt;http://example.com/pm/projects/100/planContainer&gt; ;
   oslc_promcode:reportContainer &lt;http://example.com/pm/projects/100/reportContainer&gt; ;
   oslc_promcode:scopeItemContainer &lt;http://example.com/pm/projects/100/scopeItemContainer&gt; ;
@@ -5248,15 +5247,15 @@ Content-Length: 0 </code></pre></div>
   a oslc_promcode:Measure ;
   dcterms:title "Code size (kloc)" ;
   oslc_promcode:value "10" ;
-  oslc_promcode:metricOfMeasure &lt;http://open-services.net/ns/ems/metric#Sloc&gt; ;
-  oslc_promcode:unitOfMeasure &lt;http://open-services.net/ns/ems/unit#Loc&gt; .
+  oslc_promcode:metricOfMeasure &lt;http://example.com/metric#Sloc&gt; ;
+  oslc_promcode:unitOfMeasure &lt;http://example.com/unit#Loc&gt; .
 
 &lt;#measure_2&gt;
   a oslc_promcode:Measure ;
   dcterms:title "Number of defects" ;
   oslc_promcode:value "10" ;
-  oslc_promcode:metricOfMeasure &lt;http://open-services.net/ns/ems/metric#Defects&gt; ;
-  oslc_promcode:unitOfMeasure &lt;http://open-services.net/ns/ems/unit#Defect&gt; .
+  oslc_promcode:metricOfMeasure &lt;http://example.com/metric#Defects&gt; ;
+  oslc_promcode:unitOfMeasure &lt;http://example.com/unit#Defect&gt; .
 </code></pre></div>
 <div class="example"><div class="example-title"><span>Example 36</span>: Request - creating a Measurement resource with Measure resources for an Artifact resource</div><pre class="example"><code>POST /pm/artifacts/2010/measurementContainer HTTP/1.1
 Host: example.org
@@ -5276,8 +5275,8 @@ Content-Type: text/turtle
   a oslc_promcode:Measure ;
   dcterms:title "Code size (kloc)" ;
   oslc_promcode:value "15" ;
-  oslc_promcode:metricOfMeasure &lt;http://open-services.net/ns/ems/metric#Sloc&gt; ;
-  oslc_promcode:unitOfMeasure &lt;http://open-services.net/ns/ems/unit#Loc&gt; .
+  oslc_promcode:metricOfMeasure &lt;http://example.com/metric#Sloc&gt; ;
+  oslc_promcode:unitOfMeasure &lt;http://example.com/unit#Loc&gt; .
 </code></pre></div>
 <div class="example"><div class="example-title"><span>Example 37</span>: Response - creating a Measurement resource with Measure resources for an Artifact resource</div><pre class="example"><code>HTTP/1.1 201 Created
 Location: http://example.com/pm/measurements/5010
@@ -5654,14 +5653,14 @@ Content-Type: text/turtle
   a oslc_promcode:Measure ;
   dcterms:title "Code size (kloc)" ;
   oslc_promcode:value "15" ;
-  oslc_promcode:metricOfMeasure &lt;http://open-services.net/ns/ems/metric#Sloc&gt; ;
-  oslc_promcode:unitOfMeasure &lt;http://open-services.net/ns/ems/unit#Loc&gt; .
+  oslc_promcode:metricOfMeasure &lt;http://example.com/metric#Sloc&gt; ;
+  oslc_promcode:unitOfMeasure &lt;http://example.com/unit#Loc&gt; .
 &lt;#measure_2&gt;
   a oslc_promcode:Measure ;
   dcterms:title "Number of defects" ;
   oslc_promcode:value "10" ;
-  oslc_promcode:metricOfMeasure &lt;http://open-services.net/ns/ems/metric#Defects&gt; ;
-  oslc_promcode:unitOfMeasure &lt;http://open-services.net/ns/ems/unit#Defect&gt; .</code></pre></div>
+  oslc_promcode:metricOfMeasure &lt;http://example.com/metric#Defects&gt; ;
+  oslc_promcode:unitOfMeasure &lt;http://example.com/unit#Defect&gt; .</code></pre></div>
 <div class="example"><div class="example-title"><span>Example 56</span>: Response - updating a Measure resource in the Artifact resource</div><pre class="example"><code>HTTP/1.1 204 No Content 
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type" </code></pre></div>
 <ol start="10" type="1">

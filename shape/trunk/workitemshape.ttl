@@ -29,7 +29,7 @@
 
 <#plannedStartDate> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:plannedStartDate;
-    dcterms:description "<code>plannedStartDate</code> is a property of WorkItem resource. It is the planned start date of the work item. Its value is of type <code>xsd：date-time</code>." ;
+    dcterms:description "<code>plannedStartDate</code> is a property of WorkItem resource. It is the planned start date of the work item. Its value is of type <code>xsd：dateTime</code>." ;
     oslc:name "plannedStartDate" ;
     oslc:valueType xsd:dateTime ;
     oslc:occurs oslc:Zero-or-one
@@ -58,7 +58,7 @@
 
 <#isPartOf> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:isPartOf;
-    dcterms:description "<code>isPartOf</code> is a relation between a child <code>WorkItem</code> resource and its parent <code>WorkItem</code> resource. A <code>WorkItem</code> may have multiple child <code>WorkItem</code> resources." ;
+    dcterms:description "<code>isPartOf</code> is a relation between a child <code>WorkItem</code> resource and its parent <code>WorkItem</code> resource. A <code>WorkItem</code> resource may have multiple child <code>WorkItem</code> resources." ;
     oslc:name "isPartOf" ;
     oslc:occurs oslc:Zero-or-one ;
     oslc:valueType oslc:Resource ;

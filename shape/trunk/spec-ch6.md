@@ -3,7 +3,7 @@
 This chapter describes use cases and use case scenarios, or scenarios for short, for the OSLC PROMCODE Interface Specification Version 1.0. Appendix A gives systems and data flow of scenarios described in this chapter.
 
 We will use the vocabulary based on commonly used terms in many real project management activities in contracted delivery. 
-It is also consistent with global standards such as PMBOK and ISO 21500:2012.
+It is also consistent with global standards such as [[PMBOK5]] and ISO 21500:2012.
 
 In this chapter and in Appendix A, we use the term *acquirer* and *supplier* to refer to the project manager responsible for each organization to manage the project.
 
