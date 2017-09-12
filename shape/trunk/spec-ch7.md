@@ -58,21 +58,21 @@ PROMCODE client
 
 -   Initial ScopeItem, WorkItem, Artifact were already defined
     as a result of prior offline meetings among the acquirer and the suppliers.
--   Adopt [EMS](#bib-ems) metrics and units for the following sizes 
+-   Define own metrics and units for the following sizes 
 
 ~~~~~{.example title="ScopeItemSize"}
-<ems:metric rdf:resource="http://open-services.net/ns/ems/metric#Effort" />
-<ems:unitOfMeasure rdf:resource="http://open-services.net/ns/ems/unit#PersonMonth" />
+Metrics: http://example.com/metric#Effort
+Unit: http://example.com/unit#PersonMonth
 ~~~~~
 
 ~~~~~{.example title="Measure for Source Code artifact"}
-<ems:metric rdf:resource="http://open-services.net/ns/ems/metric#Sloc" />
-<ems:unitOfMeasure rdf:resource="http://open-services.net/ns/ems/unit#Loc" />
+Metrics: http://example.com/metric#Sloc
+Unit: http://example.com/unit#Loc
 ~~~~~
 
 ~~~~~{.example title="Measure Test Case artifact"}
-<ems:metric rdf:resource="http://open-services.net/ns/ems/metric#Defects" />
-<ems:unitOfMeasure rdf:resource="http://open-services.net/ns/ems/unit#Defect" />
+Metrics: http://example.com/metric#Defects
+Unit: http://example.com/unit#Defect
 ~~~~~
 
 -   Define own status values for Issue and Rick resources
@@ -149,8 +149,8 @@ Content-Type: text/turtle
   dcterms:title "PJ1" ;
   oslc_promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
   oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
-  oslc_promcode:metrixOfScopeItemSize <http://open-services.net/ns/ems/metric#Effort> ;
-  oslc_promcode:unitOfScopeItemSize <http://open-services.net/ns/ems/unit#PersonMonth> .
+  oslc_promcode:metrixOfScopeItemSize <http://example.com/metric#Effort> ;
+  oslc_promcode:unitOfScopeItemSize <http://example.com/unit#PersonMonth> .
 ~~~~~
 
 5.  The PROMCODE server creates Project resource PJ1 and returns the URL to the PROMCODE client.
@@ -190,8 +190,8 @@ ETag: W/'123456789'
   dcterms:title "PJ1" ;
   oslc_promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
   oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
-  oslc_promcode:metrixOfScopeItemSize <http://open-services.net/ns/ems/metric#Effort> ;
-  oslc_promcode:unitOfScopeItemSize <http://open-services.net/ns/ems/unit#PersonMonth> ;
+  oslc_promcode:metrixOfScopeItemSize <http://example.com/metric#Effort> ;
+  oslc_promcode:unitOfScopeItemSize <http://example.com/unit#PersonMonth> ;
   oslc_promcode:planContainer <http://example.com/pm/projects/100/planContainer> ;
   oslc_promcode:reportContainer <http://example.com/pm/projects/100/reportContainer> ;
   oslc_promcode:scopeItemContainer <http://example.com/pm/projects/100/scopeItemContainer> ;
@@ -295,8 +295,8 @@ ETag: W/'123456789'
   dcterms:title "PJ1" ;
   oslc_promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
   oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
-  oslc_promcode:metrixOfScopeItemSize <http://open-services.net/ns/ems/metric#Effort> ;
-  oslc_promcode:unitOfScopeItemSize <http://open-services.net/ns/ems/unit#PersonMonth> ;
+  oslc_promcode:metrixOfScopeItemSize <http://example.com/metric#Effort> ;
+  oslc_promcode:unitOfScopeItemSize <http://example.com/unit#PersonMonth> ;
   oslc_promcode:planContainer <http://example.com/pm/projects/100/planContainer> ;
   oslc_promcode:reportContainer <http://example.com/pm/projects/100/reportContainer> ;
   oslc_promcode:scopeItemContainer <http://example.com/pm/projects/100/scopeItemContainer> ;
@@ -357,15 +357,15 @@ Content-Type: text/turtle
   a oslc_promcode:Measure ;
   dcterms:title "Code size (kloc)" ;
   oslc_promcode:value "10" ;
-  oslc_promcode:metricOfMeasure <http://open-services.net/ns/ems/metric#Sloc> ;
-  oslc_promcode:unitOfMeasure <http://open-services.net/ns/ems/unit#Loc> .
+  oslc_promcode:metricOfMeasure <http://example.com/metric#Sloc> ;
+  oslc_promcode:unitOfMeasure <http://example.com/unit#Loc> .
 
 <#measure_2>
   a oslc_promcode:Measure ;
   dcterms:title "Number of defects" ;
   oslc_promcode:value "10" ;
-  oslc_promcode:metricOfMeasure <http://open-services.net/ns/ems/metric#Defects> ;
-  oslc_promcode:unitOfMeasure <http://open-services.net/ns/ems/unit#Defect> .
+  oslc_promcode:metricOfMeasure <http://example.com/metric#Defects> ;
+  oslc_promcode:unitOfMeasure <http://example.com/unit#Defect> .
   
 ~~~~~
 
@@ -478,8 +478,8 @@ Content-Type: text/turtle
   oslc_promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
   oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
   oslc_promcode:actualStartDate "2017-03-01T00:00:00Z" ;
-  oslc_promcode:metrixOfScopeItemSize <http://open-services.net/ns/ems/metric#Effort> ;
-  oslc_promcode:unitOfScopeItemSize <http://open-services.net/ns/ems/unit#PersonMonth> ;
+  oslc_promcode:metrixOfScopeItemSize <http://example.com/metric#Effort> ;
+  oslc_promcode:unitOfScopeItemSize <http://example.com/unit#PersonMonth> ;
   oslc_promcode:planContainer <http://example.com/pm/projects/100/planContainer> ;
   oslc_promcode:reportContainer <http://example.com/pm/projects/100/reportContainer> ;
   oslc_promcode:scopeItemContainer <http://example.com/pm/projects/100/scopeItemContainer> ;
@@ -669,15 +669,15 @@ Next, the supplier publishes the updated resources to the PROMCODE server.
   a oslc_promcode:Measure ;
   dcterms:title "Code size (kloc)" ;
   oslc_promcode:value "10" ;
-  oslc_promcode:metricOfMeasure <http://open-services.net/ns/ems/metric#Sloc> ;
-  oslc_promcode:unitOfMeasure <http://open-services.net/ns/ems/unit#Loc> .
+  oslc_promcode:metricOfMeasure <http://example.com/metric#Sloc> ;
+  oslc_promcode:unitOfMeasure <http://example.com/unit#Loc> .
 
 <#measure_2>
   a oslc_promcode:Measure ;
   dcterms:title "Number of defects" ;
   oslc_promcode:value "10" ;
-  oslc_promcode:metricOfMeasure <http://open-services.net/ns/ems/metric#Defects> ;
-  oslc_promcode:unitOfMeasure <http://open-services.net/ns/ems/unit#Defect> .
+  oslc_promcode:metricOfMeasure <http://example.com/metric#Defects> ;
+  oslc_promcode:unitOfMeasure <http://example.com/unit#Defect> .
 
 ~~~~~
 
@@ -700,8 +700,8 @@ Content-Type: text/turtle
   a oslc_promcode:Measure ;
   dcterms:title "Code size (kloc)" ;
   oslc_promcode:value "15" ;
-  oslc_promcode:metricOfMeasure <http://open-services.net/ns/ems/metric#Sloc> ;
-  oslc_promcode:unitOfMeasure <http://open-services.net/ns/ems/unit#Loc> .
+  oslc_promcode:metricOfMeasure <http://example.com/metric#Sloc> ;
+  oslc_promcode:unitOfMeasure <http://example.com/unit#Loc> .
 
 ~~~~~
 
@@ -1165,14 +1165,14 @@ Content-Type: text/turtle
   a oslc_promcode:Measure ;
   dcterms:title "Code size (kloc)" ;
   oslc_promcode:value "15" ;
-  oslc_promcode:metricOfMeasure <http://open-services.net/ns/ems/metric#Sloc> ;
-  oslc_promcode:unitOfMeasure <http://open-services.net/ns/ems/unit#Loc> .
+  oslc_promcode:metricOfMeasure <http://example.com/metric#Sloc> ;
+  oslc_promcode:unitOfMeasure <http://example.com/unit#Loc> .
 <#measure_2>
   a oslc_promcode:Measure ;
   dcterms:title "Number of defects" ;
   oslc_promcode:value "10" ;
-  oslc_promcode:metricOfMeasure <http://open-services.net/ns/ems/metric#Defects> ;
-  oslc_promcode:unitOfMeasure <http://open-services.net/ns/ems/unit#Defect> .
+  oslc_promcode:metricOfMeasure <http://example.com/metric#Defects> ;
+  oslc_promcode:unitOfMeasure <http://example.com/unit#Defect> .
 ~~~~~
 
 ~~~~~{.example title="Response - updating a Measure resource in the Artifact resource"}
