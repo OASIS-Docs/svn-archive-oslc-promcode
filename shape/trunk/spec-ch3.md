@@ -86,13 +86,13 @@ A WorkItem entity can be decomposed into finer grained WorkItem entities to be u
     - isPartOf: WorkItem [0 .. 1]
         - An ancestor of this WorkItem entity.
     - requiredBy: ScopeItem [0 .. 1]
-        - A ScopeItem entity whicht this WorkItem entity is required to implement.
+        - A ScopeItem entity which this WorkItem entity is required to implement.
     - requiredBy: Artifact [*]
         - Artifact entities which this WorkItem entity is required to produce. For example, producing specification documents requires interviewing users, writing the initial version, reviewing, reflecting the review comments, approving, and so on.
 
 ### Artifact
 
-An artifact is a work product that is produced in a project such as design documents, source code, test report, and so on. An artifact may be physical or digital. An artifact is produced for a WorkItem entity or a ScopeItem entity.
+An artifact is a work product that is produced in a project such as design documents, source code, test report, and so on. An artifact may be physical or digital. An artifact is produced for a work item or a scope item.
 
 An Artifact entity can be measured using Measure entities, and their measured values may vary at each point of time on a project. The quality of an Artifact entity is managed by comparing targeted and actual Measure entities.
 
@@ -129,7 +129,7 @@ If a risk actually causes the situation to occur, it typically becomes an issue.
 
 ### Issue
 
-An issue is a situation that must be resolved ito avoid negative impact to the project. Failure to resolve the issue may result in negative consequences for the project, such as a schedule delay and not meeting quality goals.
+An issue is a situation that must be resolved to avoid negative impact to the project. Failure to resolve the issue may result in negative consequences for the project, such as a schedule delay and not meeting quality goals.
 
 - Super Class
     - ManagedItem
@@ -296,7 +296,7 @@ A DateTime entity represents a date and time.
 A Decimal entity represents a decimal number.
 
 
-## Samples of Two Project Models
+## Samples of Two Project Specific Models
 
 ### Applying to Progress Management
 
@@ -318,11 +318,11 @@ Table 1 only shows the essential structure of real management tables.
 </table>
 </center>
 
-<a href='#fig-example-project-model'></a> illustrates the corresponding project model. Function and Sub Function are subclasses of ScopeItem, and the Analysis, Design, and Coding activities are subclasses of WorkItem. A Function is decomposed into a collection of Sub Functions which have three kinds of required WorkItems for implementation. This structure indicates that all project management data in Table 1 can be represented as instances of the PROMCODE Domain Model classes of ScopeItem and WorkItem.
+<a href='#fig-example-project-model'></a> illustrates the corresponding project specific model. Function and Sub Function are subclasses of ScopeItem, and the Analysis, Design, and Coding activities are subclasses of WorkItem. A Function is decomposed into a collection of Sub Functions which have three kinds of required WorkItems for implementation. This structure indicates that all project management data in Table 1 can be represented as instances of the PROMCODE Domain Model classes of ScopeItem and WorkItem.
 
 <figure id="fig-example-project-model">
 <img src="img/example-project-model.png"/>
-<figcaption>Example of Project Model for Progress Management</figcaption>
+<figcaption>Example of Project Specific Model for Progress Management</figcaption>
 </figure>
 
 ### Applying Quality Management
@@ -342,10 +342,10 @@ Table 2 shows a typical quality management table. Main managed items are modules
 </center>
 
 
-<a href="#fig-example-project-model-quality"></a> illustrates the corresponding project model. Requirement is a subclass of ScopeItem and Module is a subclass of Artifact. A Requirement is used to group Modules that implement it.  The structure indicates that all project management data in Table 2 can be represented as instances of PROMCODE Domain Model classes of ScopeItem, Artifact, and Measure.
+<a href="#fig-example-project-model-quality"></a> illustrates the corresponding project specific model. Requirement is a subclass of ScopeItem and Module is a subclass of Artifact. A Requirement is used to group Modules that implement it.  The structure indicates that all project management data in Table 2 can be represented as instances of PROMCODE Domain Model classes of ScopeItem, Artifact, and Measure.
 
 <figure id="fig-example-project-model-quality">
 <img src="img/example-project-model-quality.png"/>
-<figcaption>Example of Project Model for Quality Management</figcaption>
+<figcaption>Example of Project Specific Model for Quality Management</figcaption>
 </figure>
 
