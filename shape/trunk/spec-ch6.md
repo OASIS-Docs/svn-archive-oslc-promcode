@@ -92,7 +92,7 @@ The acquirer and the supplier agree on reporting information and its timing. Eac
 **Scenario**
 
  
-1. The supplier creates a `Report` resource at agreed timing based on the agreed plan. A `Report` resource collects exactly the same set of resources as the `Plan` resource with updated properties of some of the resources in the collection. More specifically, `actualStartDate` and `actuaEndDate` properties of `WorkItem` resources and `latestMeasurement` property of `Artifact` resources are the updated information in each report. The supplier enters the `Report` resource into the PROMCODE server with supplier's project management tool.
+1. The supplier creates a `Report` resource at agreed timing based on the agreed plan. A `Report` resource collects a subset of the resources  collected by the `Plan` resource with updated properties of some resources in the collection. More specifically, `actualStartDate` and `actuaEndDate` properties of `WorkItem` resources and `latestMeasurement` property of `Artifact` resources are the updated information in each report. The supplier enters the `Report` resource into the PROMCODE server with supplier's project management tool.
 
 1. The acquirer's project management tool retrieves the `Report` resource and the resources included in the `Report` resource from the PROMCODE server.
 

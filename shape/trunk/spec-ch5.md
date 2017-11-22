@@ -423,7 +423,7 @@ a `ReportContainer` resource.
 
 ### Report
 
-A `Report` resource is a collection in a project that collects `ScopeItems` resources, `WorkItems` resources, and `Artifacts` resources. Each `Artifacts` resource has association with `Measurements` resources and `Measures` resources. A `Report` resource has a link to a `Plan` resource for correspondence. This means that the resources in the collection of the `Report` resource must be exactly the same as those in the collection defined by the `Plan` resource.
+A `Report` resource is a collection in a project that collects `ScopeItems` resources, `WorkItems` resources, and `Artifacts` resources. Each `Artifact` resource has association with `Measurements` resources and `Measures` resources. A `Report` resource has a link to a `Plan` resource for correspondence. The set of the resources in the collection of the `Report` resource must be a subset of the resources of the collection defined by the `Plan` resource.
 
 A `Report` resource is used to represent the situation of the project described by the `Project` resource on a specific date with progress information in the form of actual values of date properties of `WorkItems` resources and measurements of `Artifact` resources.
 
