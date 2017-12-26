@@ -14,6 +14,7 @@
     oslc:property 
     <#dcterms-identifier> ,
 <#dcterms-title> ,
+<#dcterms-description>,
 <#dcterms-date> ,
 <#belongsTo> ,
 <#collects>,
@@ -43,6 +44,13 @@
     oslc:name "title" ;
     oslc:valueType rdf:XMLLiteral ;
     oslc:occurs oslc:Zero-or-one .
+<#dcterms-description> a oslc:Property ;
+	oslc:propertyDefinition dcterms:description ;
+	dcterms:description "<code>dcterms:description</code> is a property to help human understand the resource.";
+	oslc:name "description" ;
+	oslc:valueType rdf:XMLLiteral ;
+	oslc:occurs oslc:Zero-or-one .
+
 <#dcterms-date> a oslc:Property ;
     oslc:propertyDefinition dcterms:date ;
     dcterms:description "A date on which this <code>RiskCollection</code> resource collects member resources." ;

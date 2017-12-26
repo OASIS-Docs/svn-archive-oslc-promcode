@@ -34,7 +34,7 @@ An acquirer and a supplier also agree on metric and unit size of scope items.
 
 **Scenario**
 
-1. An acquirer creates a `Project` resource and a Plan resource.
+1. An acquirer creates a `Project` resource and a `Plan` resource. It is possible to create more than one `Plan` resource. For example, one may create a scheduling `Plan` and a quality `Plan` and then report the progress for each plan. For the current use case and scenario discussion, however, it is assumed for simplicity that a single plan is used to cover both scheduling and quality aspects. For the same reason, it is also assumed that a single `Report` resource will be created to report the progress at each reporting timing.
 
 1. The acquirer then creates resources that need to be included in the `Plan` resource such as `ScopeItem` resources, `WorkItem` resources, `Artifact` resources with `Measure` resources as their target values using acquirer's project management tool.
 

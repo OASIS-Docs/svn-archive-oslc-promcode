@@ -207,7 +207,7 @@ span.note, span.issue { padding: .1em .5em .15em; }
   <p></p>
   <h1 class="title" id="title" property="dcterms:title">OSLC PROMCODE Interface Specification Version 1.0 –</h1>
   
-  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2017-12-12T23:24:53.000Z" id="x13-december-2017"><time class="dt-published" datetime="2017-12-13">13 December 2017</time></h2>
+  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2017-12-26T02:51:32.000Z" id="x26-december-2017"><time class="dt-published" datetime="2017-12-26">26 December 2017</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -301,6 +301,7 @@ Defines the overall approach to PROMCODE (PROject Management of COntracted DEliv
 
 
 </div>
+﻿
 
 
 <hr>
@@ -398,7 +399,7 @@ for above guidance.</p>
 Collaborative Software Development
 </span></figcaption>
 </figure>
-<p>To meet the goal, the PROMCODE specification defines a solution framework of two layers as illustrated in Fig. 2. The left-hand column represents the project management space and right-hand column does the corresponding OSLC Resource Definition in RDF [<cite><a class="bibref" href="#bib-rdf11-concepts">rdf11-concepts</a></cite>]. The upper layer is the PROMCODE Domain and the lower layer is the Project-Specific Definitions. The PROMCODE Domain Model is an abstract definition of the structure of the project management data to be exchanged. The PROMCODE Domain Model is formulated for contracted delivery derived from the project management knowledge [<cite><a class="bibref" href="#bib-PMBOK5">PMBOK5</a></cite>] and practices of contracted delivery of software [<cite><a class="bibref" href="#bib-PROMCODE13">PROMCODE13</a></cite>],[<cite><a class="bibref" href="#bib-PROMCODE14">PROMCODE14</a></cite>]. The PROMCODE Resource Definition is a representation of the PROMCODE Domain Model in terms of OSLC Resource Definition in RDF. For a specific project, the PROMCODE Domain Model is specialized to the Project-Specific Data Model, which extends the PROMCODE Domain Model.</p>
+<p>To meet the goal, the PROMCODE specification defines a solution of two layers as illustrated in Fig. 2. The left-hand column represents the project management space and right-hand column does the corresponding OSLC Resource Definition in RDF [<cite><a class="bibref" href="#bib-rdf11-concepts">rdf11-concepts</a></cite>]. The upper layer is the PROMCODE Specification and the lower layer is the Project-Specific Definitions. The PROMCODE Domain Model is an abstract definition of the structure of the project management data to be exchanged. The PROMCODE Domain Model is formulated for contracted delivery derived from the project management knowledge [<cite><a class="bibref" href="#bib-PMBOK5">PMBOK5</a></cite>] and practices of contracted delivery of software [<cite><a class="bibref" href="#bib-PROMCODE13">PROMCODE13</a></cite>],[<cite><a class="bibref" href="#bib-PROMCODE14">PROMCODE14</a></cite>]. The PROMCODE Resource Definition is a representation of the PROMCODE Domain Model in terms of OSLC Resource Definition in RDF. For a specific project, the PROMCODE Domain Model is specialized to the Project-Specific Model, which extends the PROMCODE Domain Model.</p>
 <p>Similarly, the PROMCODE Resource Definition is specialized to the Project-Specific Resource Definition for a specific project. By this framework, different data in the different project management tools can be exchanged through the Project-Specific Resource Definition.</p>
 <figure id="fig-solution-framework">
 <img src="img/PROMCODESolutionFramework.png" width="60%">
@@ -409,9 +410,9 @@ PROMCODE Solution
 </section>
 <section id="prmcode-software-architecture" class="level2" typeof="bibo:Chapter" resource="#prmcode-software-architecture" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_prmcode-software-architecture"><span class="secno">1.3 </span>PRMCODE Software Architecture</h3>
-<p>Figure 3 illustrates PROMCODE software architecture, which is a software architecture implementing the PROMCODE specification. The goal of the PROMCODE software architecture is to enable to exchange the project management data through the PROMCODE specification between multiple different data models of project management, which are used in multiple different organizations under different management methods.</p>
-<p>The PROMCODE software architecture assumes OSLC Core 3.0 [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>] as the underlying platform. Therefore, the PROMCODE resource is defined based on the OSLC Core 3.0. In particular, the PROMCODE architecture follows the version compatibility described in the OASIS OSLC Core Version 3.0.</p>
-<p>The PROMCODE client and server coordinate the mapping of the organization-specific data instances from and to the instance of the project-specific PROMCODE Resource Definition. The interaction between the clients and servers is based on the Resource-Oriented manner [<cite><a class="bibref" href="#bib-ROA">ROA</a></cite>], or REST, with HTTP [<cite><a class="bibref" href="#bib-HTTP11">HTTP11</a></cite>]. For example, suppliers <em>B<sub>1</sub></em> and <em>B<sub>2</sub></em> transform their PM data, <em>B<sub>1</sub></em>-specific PM Data and <em>B<sub>2</sub></em>-Specific PM Data, to the project-specific resource instance through their PROMCODE Servers. Then, acquirer <em>A</em> can translate the project-specific resource instance to the <em>A</em>-specific PM data through the PROMCODE Client, and collect the project management data of suppliers <em>B<sub>1</sub></em> and <em>B<sub>2</sub></em> which might be of different data models. Therefore, PROMCODE Specification can avoid the combinatorial complexity of transforming data across the different data models. With PROMCODE specification, acquirer can collect the project status in a timely manner [<cite><a class="bibref" href="#bib-PROMCODE13">PROMCODE13</a></cite>].</p>
+<p>Figure 3 illustrates PROMCODE software architecture that implements the PROMCODE specification. The goal of the PROMCODE software architecture is to enable the exchange of the project management data through the PROMCODE specification between multiple organizations that may use different data models of project management with different tools and methods.</p>
+<p>The PROMCODE software architecture assumes OSLC Core 3.0 [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>] as the underlying platform. Therefore, the PROMCODE resource is defined based on the OSLC Core 3.0. In particular, the PROMCODE software architecture follows the version compatibility described in the OASIS OSLC Core Version 3.0.</p>
+<p>The PROMCODE client and server coordinate the mapping of the organization-specific data instances from and to the instance of the project-specific PROMCODE Resource Definition. The interaction between the clients and servers is based on the Resource-Oriented manner [<cite><a class="bibref" href="#bib-ROA">ROA</a></cite>], or REST, with HTTP [<cite><a class="bibref" href="#bib-HTTP11">HTTP11</a></cite>]. For example, the suppliers <em>B<sub>1</sub></em> and <em>B<sub>2</sub></em> transform their PM data, <em>B<sub>1</sub></em>-specific PM data and <em>B<sub>2</sub></em>-Specific PM data, to the project-specific resources through their PROMCODE servers. Then, the acquirer <em>A</em> can translate the project-specific resource instance to the <em>A</em>-specific PM data through the PROMCODE client, and collect the project management data of the suppliers <em>B<sub>1</sub></em> and <em>B<sub>2</sub></em> which may be defined based on different data models. Therefore, PROMCODE specification can avoid the combinatorial complexity of transforming data across the different data models. With PROMCODE specification, the acquirer can collect the project status in a timely manner [<cite><a class="bibref" href="#bib-PROMCODE13">PROMCODE13</a></cite>].</p>
 <figure id="fig-PROMCODE-architecture">
 <img src="img/PROMCODEArchitecture.png" width="60%">
 <figcaption>Fig. <span class="figno">3</span> <span class="fig-title">
@@ -3009,6 +3010,16 @@ Deletes the resource.
 </tr>
 
 <tr>
+  <td><code>dcterms:description</code></td>
+  <td>Zero-or-one</td>
+  <td>unspecified</td>
+  <td>XMLLiteral</td>
+  <td>N/A</td>
+  <td>Unspecified</td>
+  <td><code>dcterms:description</code> is a property to help human understand the resource.</td>
+</tr>
+
+<tr>
   <td><code>dcterms:identifier</code></td>
   <td>Exactly-one</td>
   <td>unspecified</td>
@@ -3096,6 +3107,16 @@ Deletes the resource.
   <td>N/A</td>
   <td>Unspecified</td>
   <td>A date on which this <code>RiskCollection</code> resource collects member resources.</td>
+</tr>
+
+<tr>
+  <td><code>dcterms:description</code></td>
+  <td>Zero-or-one</td>
+  <td>unspecified</td>
+  <td>XMLLiteral</td>
+  <td>N/A</td>
+  <td>Unspecified</td>
+  <td><code>dcterms:description</code> is a property to help human understand the resource.</td>
 </tr>
 
 <tr>
@@ -3239,6 +3260,16 @@ Deletes the resource.
 </tr>
 
 <tr>
+  <td><code>dcterms:description</code></td>
+  <td>Zero-or-one</td>
+  <td>unspecified</td>
+  <td>XMLLiteral</td>
+  <td>N/A</td>
+  <td>Unspecified</td>
+  <td><code>dcterms:description</code> is a property to help human understand the resource.</td>
+</tr>
+
+<tr>
   <td><code>dcterms:identifier</code></td>
   <td>Exactly-one</td>
   <td>unspecified</td>
@@ -3376,6 +3407,16 @@ Deletes the resource.
   <td>N/A</td>
   <td>Unspecified</td>
   <td>A date on which this <code>Plan</code> resource collects member resources.</td>
+</tr>
+
+<tr>
+  <td><code>dcterms:description</code></td>
+  <td>Zero-or-one</td>
+  <td>unspecified</td>
+  <td>XMLLiteral</td>
+  <td>N/A</td>
+  <td>Unspecified</td>
+  <td><code>dcterms:description</code> is a property to help human understand the resource.</td>
 </tr>
 
 <tr>
@@ -3517,6 +3558,16 @@ Deletes the resource.
   <td>N/A</td>
   <td>Unspecified</td>
   <td>A date on which this <code>Report</code> resource collects member resoruces.</td>
+</tr>
+
+<tr>
+  <td><code>dcterms:description</code></td>
+  <td>Zero-or-one</td>
+  <td>unspecified</td>
+  <td>XMLLiteral</td>
+  <td>N/A</td>
+  <td>Unspecified</td>
+  <td><code>dcterms:description</code> is a property to help human understand the resource.</td>
 </tr>
 
 <tr>
@@ -4546,7 +4597,7 @@ Scope of Use Cases
 <p>Project initiation is already completed. Project plan and target goal are agreed on by all the stakeholders. The plan includes the project definition, scope items that define the work by a supplier, work items to describe the work by the supplier, artifacts to be produced by the supplier and target quality of the artifacts. An acquirer and a supplier also agree on metric and unit size of scope items.</p>
 <p><strong>Scenario</strong></p>
 <ol type="1">
-<li><p>An acquirer creates a <code>Project</code> resource and a Plan resource.</p></li>
+<li><p>An acquirer creates a <code>Project</code> resource and a <code>Plan</code> resource. It is possible to create more than one <code>Plan</code> resource. For example, one may create a scheduling <code>Plan</code> and a quality <code>Plan</code> and then report the progress for each plan. For the current use case and scenario discussion, however, it is assumed for simplicity that a single plan is used to cover both scheduling and quality aspects. For the same reason, it is also assumed that a single <code>Report</code> resource will be created to report the progress at each reporting timing.</p></li>
 <li><p>The acquirer then creates resources that need to be included in the <code>Plan</code> resource such as <code>ScopeItem</code> resources, <code>WorkItem</code> resources, <code>Artifact</code> resources with <code>Measure</code> resources as their target values using acquirer's project management tool.</p></li>
 <li><p>The acquirer publishes these resources to the PROMCODE server using the project management tool it uses.</p></li>
 <li><p>The PROMCODE server accepts PROMCODE resources and generates the URL for each resource.</p></li>

@@ -2,12 +2,12 @@
 
 ## PRMCODE Software Architecture
 
-Figure 3 illustrates  PROMCODE software architecture, which is a software architecture implementing the PROMCODE specification. The goal of the PROMCODE software architecture is to enable to exchange the project management data through the PROMCODE specification between multiple different data models of project management, which are used in multiple different organizations under different management methods.
+Figure 3 illustrates  PROMCODE software architecture that implements the PROMCODE specification. The goal of the PROMCODE software architecture is to enable the exchange of the project management data through the PROMCODE specification between multiple organizations that may use different data models of project management with different tools and methods.
 
-The PROMCODE software architecture assumes OSLC Core 3.0 [[!OSLCCore3]] as the underlying platform. Therefore, the PROMCODE resource is defined based on the OSLC Core 3.0. In particular, the PROMCODE architecture follows the version compatibility described in the OASIS OSLC Core Version 3.0.
+The PROMCODE software architecture assumes OSLC Core 3.0 [[!OSLCCore3]] as the underlying platform. Therefore, the PROMCODE resource is defined based on the OSLC Core 3.0. In particular, the PROMCODE software architecture follows the version compatibility described in the OASIS OSLC Core Version 3.0.
 
 The PROMCODE client and server coordinate the mapping of the organization-specific data instances from and to the instance of the project-specific PROMCODE Resource Definition. The interaction between the clients and servers is based on the Resource-Oriented manner [[ROA]], or REST, with HTTP [[!HTTP11]]. 
-For example, suppliers *B<sub>1</sub>* and *B<sub>2</sub>* transform their PM data, *B<sub>1</sub>*-specific PM Data and *B<sub>2</sub>*-Specific PM Data, to the project-specific resource instance through their PROMCODE Servers. Then, acquirer *A* can translate the project-specific resource instance to the *A*-specific PM data through the PROMCODE Client, and collect the project management data of suppliers *B<sub>1</sub>* and *B<sub>2</sub>* which might be of different data models. Therefore, PROMCODE Specification can avoid the combinatorial complexity of transforming data across the different data models. With PROMCODE specification, acquirer can collect the project status in a timely manner [[PROMCODE13]].
+For example, the suppliers *B<sub>1</sub>* and *B<sub>2</sub>* transform their PM data, *B<sub>1</sub>*-specific PM data and *B<sub>2</sub>*-Specific PM data, to the project-specific resources through their PROMCODE servers. Then, the acquirer *A* can translate the project-specific resource instance to the *A*-specific PM data through the PROMCODE client, and collect the project management data of the suppliers *B<sub>1</sub>* and *B<sub>2</sub>* which may be defined based on different data models. Therefore, PROMCODE specification can avoid the combinatorial complexity of transforming data across the different data models. With PROMCODE specification, the acquirer can collect the project status in a timely manner [[PROMCODE13]].
 
 <figure id="fig-PROMCODE-architecture">
 <img src="img/PROMCODEArchitecture.png" width="60%"/>
@@ -96,4 +96,5 @@ The key words <em title="MUST" class="rfc2119">MUST</em>, <em title="MUST NOT" c
 and <em title="OPTIONAL" class="rfc2119">OPTIONAL</em> in this specification are to be interpreted as described in [<cite><a href="#bib-RFC2119" class="bibref">RFC2119</a></cite>].
 </p>
  
+
 

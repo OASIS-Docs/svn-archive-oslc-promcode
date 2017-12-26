@@ -1,3 +1,5 @@
+
+
 ﻿<section id='abstract'>
 Defines the overall approach to PROMCODE (PROject Management of COntracted DElivery) based on the Open Services for Lifecycle Collaboration (OSLC) Core 3.0 [[!OSLCCore3]] Specification. 
 PROMCODE specification constitutes the approach outlined in this document and interface definitions referenced in other documents.
@@ -32,11 +34,11 @@ The goal of PROMCODE specification is to provide an open standard interface to e
 <figcaption>Collaborative Software Development</figcaption>
 </figure>
 
-To meet the goal, the PROMCODE specification defines a solution framework of two layers as illustrated in Fig. 2. 
-The left-hand column represents the project management space and right-hand column does the corresponding OSLC Resource Definition in RDF [[!rdf11-concepts]]. The upper layer is the PROMCODE Domain and the lower layer is the Project-Specific Definitions.
+To meet the goal, the PROMCODE specification defines a solution of two layers as illustrated in Fig. 2. 
+The left-hand column represents the project management space and right-hand column does the corresponding OSLC Resource Definition in RDF [[!rdf11-concepts]]. The upper layer is the PROMCODE Specification and the lower layer is the Project-Specific Definitions.
 The PROMCODE Domain Model is an abstract definition of the structure of the project management data to be exchanged. The PROMCODE Domain Model is formulated for contracted delivery derived from the project management knowledge [[PMBOK5]] and practices of contracted delivery of software [[PROMCODE13]],[[PROMCODE14]].
 The PROMCODE Resource Definition is a representation of the PROMCODE Domain Model in terms of OSLC Resource Definition in RDF.
-For a specific project, the PROMCODE Domain Model is specialized to the Project-Specific Data Model, which extends the PROMCODE Domain Model. 
+For a specific project, the PROMCODE Domain Model is specialized to the Project-Specific Model, which extends the PROMCODE Domain Model. 
 
 Similarly, the PROMCODE Resource Definition is specialized to the Project-Specific Resource Definition for a specific project.
 By this framework, different data in the different project management tools can be exchanged through the Project-Specific Resource Definition.
@@ -45,4 +47,5 @@ By this framework, different data in the different project management tools can 
 <img src="img/PROMCODESolutionFramework.png" width="60%"/>
 <figcaption>PROMCODE Solution</figcaption>
 </figure>
+
 
