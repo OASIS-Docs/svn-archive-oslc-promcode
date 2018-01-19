@@ -215,6 +215,8 @@ ManagedItemCollection is a super class which abstracts four kinds of collections
         - An identifier of this ManagedItemCollection entity.
     - title: String [0 .. 1]
         - A name of this ManagedItemCollection entity.
+    - description: String [0 ..  1]
+        - A text which describes this ManagedItemCollection entity.
     - date: DateTime [0 ..  1]
         - A date on which this ManagedItemCollection entity collects ManagedItem entities. More specific definition of date is left to a project.
 - Links
@@ -296,7 +298,7 @@ A DateTime entity represents a date and time.
 A Decimal entity represents a decimal number.
 
 
-## Samples of Two Project Specific Models
+## Samples of Two Project-Specific Models
 
 ### Applying to Progress Management
 
@@ -318,11 +320,11 @@ Table 1 only shows the essential structure of real management tables.
 </table>
 </center>
 
-<a href='#fig-example-project-model'></a> illustrates the corresponding project specific model. Function and Sub Function are subclasses of ScopeItem, and the Analysis, Design, and Coding activities are subclasses of WorkItem. A Function is decomposed into a collection of Sub Functions which have three kinds of required WorkItems for implementation. This structure indicates that all project management data in Table 1 can be represented as instances of the PROMCODE Domain Model classes of ScopeItem and WorkItem.
+<a href='#fig-example-project-model'></a> illustrates the corresponding project-specific model. Function and Sub Function are subclasses of ScopeItem, and the Analysis, Design, and Coding activities are subclasses of WorkItem. A Function is decomposed into a collection of Sub Functions which have three kinds of required WorkItems for implementation. This structure indicates that all project management data in Table 1 can be represented as instances of the PROMCODE Domain Model classes of ScopeItem and WorkItem.
 
 <figure id="fig-example-project-model">
 <img src="img/example-project-model.png"/>
-<figcaption>Example of Project Specific Model for Progress Management</figcaption>
+<figcaption>Example of Project-Specific Model for Progress Management</figcaption>
 </figure>
 
 ### Applying Quality Management
@@ -342,10 +344,10 @@ Table 2 shows a typical quality management table. Main managed items are modules
 </center>
 
 
-<a href="#fig-example-project-model-quality"></a> illustrates the corresponding project specific model. Requirement is a subclass of ScopeItem and Module is a subclass of Artifact. A Requirement is used to group Modules that implement it.  The structure indicates that all project management data in Table 2 can be represented as instances of PROMCODE Domain Model classes of ScopeItem, Artifact, and Measure.
+<a href="#fig-example-project-model-quality"></a> illustrates the corresponding project-specific model. Requirement is a subclass of ScopeItem and Module is a subclass of Artifact. A Requirement is used to group Modules that implement it.  The structure indicates that all project management data in Table 2 can be represented as instances of PROMCODE Domain Model classes of ScopeItem, Artifact, and Measure.
 
 <figure id="fig-example-project-model-quality">
 <img src="img/example-project-model-quality.png"/>
-<figcaption>Example of Project Specific Model for Quality Management</figcaption>
+<figcaption>Example of Project-Specific Model for Quality Management</figcaption>
 </figure>
 

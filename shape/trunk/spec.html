@@ -201,13 +201,13 @@ span.note, span.issue { padding: .1em .5em .15em; }
 <body class="h-entry" role="document" id="respecDocument"><div class="head" role="contentinfo" id="respecHeader">
   <p class="logo">
     
-      <a href="https://www.oasis-open.org/"><img src="http://docs.oasis-open.org/templates/OASISLogo.jpg" alt="OASIS" width="203" border="0" height="54"></a>
+      <a href="https://www.oasis-open.org/"><img src="http://docs.oasis-open.org/templates/OASISLogo.jpg" alt="OASIS" border="0" height="54" width="203"></a>
       </p><hr>
     
   <p></p>
   <h1 class="title" id="title" property="dcterms:title">OSLC PROMCODE Interface Specification Version 1.0 –</h1>
   
-  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2017-12-27T02:14:15.000Z" id="x27-december-2017"><time class="dt-published" datetime="2017-12-27">27 December 2017</time></h2>
+  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2018-01-19T00:53:37.000Z" id="x19-january-2018"><time class="dt-published" datetime="2018-01-19">19 January 2018</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -314,7 +314,7 @@ Defines the overall approach to PROMCODE (PROject Management of COntracted DEliv
      </p><p>Copyright ©
         
         OASIS Open
-        2017.
+        2018.
         All Rights Reserved.</p>
 
 <p>All capitalized terms in the following text have the
@@ -383,7 +383,7 @@ for above guidance.</p>
       <p></p>
   
 
-<hr><section id="toc"><h2 class="introductory" aria-level="1" role="heading" id="h2_toc">Table of Contents</h2><ul class="toc" role="directory" id="respecContents"><li class="tocline"><a href="#introduction" class="tocxref"><span class="secno">1. </span>Introduction</a><ul class="toc"><li class="tocline"><a href="#background-and-motivation" class="tocxref"><span class="secno">1.1 </span>Background and Motivation</a></li><li class="tocline"><a href="#goal-and-solution" class="tocxref"><span class="secno">1.2 </span>Goal and Solution</a></li><li class="tocline"><a href="#prmcode-software-architecture" class="tocxref"><span class="secno">1.3 </span>PRMCODE Software Architecture</a></li><li class="tocline"><a href="#rdf-namespaces" class="tocxref"><span class="secno">1.4 </span>RDF Namespaces</a></li><li class="tocline"><a href="#typographical-conventions-and-use-of-rfc-terms" class="tocxref"><span class="secno">1.5 </span>Typographical Conventions and Use of RFC Terms</a></li></ul></li><li class="tocline"><a href="#normative-and-non-normative" class="tocxref"><span class="secno">2. </span>Normative and Non-normative</a></li><li class="tocline"><a href="#terminology" class="tocxref"><span class="secno">3. </span>Terminology</a></li><li class="tocline"><a href="#promcode-domain-model-specification" class="tocxref"><span class="secno">4. </span>PROMCODE Domain Model Specification</a><ul class="toc"><li class="tocline"><a href="#domain-model" class="tocxref"><span class="secno">4.1 </span>Domain Model</a><ul class="toc"></ul></li><li class="tocline"><a href="#samples-of-two-project-specific-models" class="tocxref"><span class="secno">4.2 </span>Samples of Two Project Specific Models</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a href="#promcode-service-specification" class="tocxref"><span class="secno">5. </span>PROMCODE Service Specification</a><ul class="toc"><li class="tocline"><a href="#namespaces" class="tocxref"><span class="secno">5.1 </span>Namespaces</a></li><li class="tocline"><a href="#service-discovery" class="tocxref"><span class="secno">5.2 </span>Service Discovery</a><ul class="toc"></ul></li><li class="tocline"><a href="#resource-operations" class="tocxref"><span class="secno">5.3 </span>Resource Operations</a><ul class="toc"></ul></li><li class="tocline"><a href="#query-capabilities" class="tocxref"><span class="secno">5.4 </span>Query Capabilities</a></li></ul></li><li class="tocline"><a href="#promcode-resource-definitions" class="tocxref"><span class="secno">6. </span>PROMCODE Resource Definitions</a><ul class="toc"><li class="tocline"><a href="#http-requests-on-promcode-resources" class="tocxref"><span class="secno">6.1 </span>HTTP Requests on PROMCODE Resources</a></li><li class="tocline"><a href="#resource-shape" class="tocxref"><span class="secno">6.2 </span>Resource Shape</a><ul class="toc"></ul></li><li class="tocline"><a href="#vocabulary" class="tocxref"><span class="secno">6.3 </span>Vocabulary</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a href="#use-cases-and-scenarios" class="tocxref"><span class="secno">7. </span>Use Cases and Scenarios</a><ul class="toc"><li class="tocline"><a href="#scope-of-use-cases" class="tocxref"><span class="secno">7.1 </span>Scope of Use Cases</a></li><li class="tocline"><a href="#project-planning" class="tocxref"><span class="secno">7.2 </span>Project Planning</a></li><li class="tocline"><a href="#project-execution-and-control" class="tocxref"><span class="secno">7.3 </span>Project Execution and Control</a><ul class="toc"></ul></li><li class="tocline"><a href="#project-closing" class="tocxref"><span class="secno">7.4 </span>Project Closing</a></li></ul></li><li class="tocline"><a href="#oasis_conformance" class="tocxref"><span class="secno">8. </span>Conformance</a><ul class="toc"><li class="tocline"><a href="#conformance-targets" class="tocxref"><span class="secno">8.1 </span>Conformance Targets</a></li><li class="tocline"><a href="#promcode-server" class="tocxref"><span class="secno">8.2 </span>PROMCODE Server</a></li><li class="tocline"><a href="#promcode-client" class="tocxref"><span class="secno">8.3 </span>PROMCODE Client</a></li></ul></li><li class="tocline"><a href="#systems-and-data-flow-for-scenarios" class="tocxref"><span class="secno">Appendix A. </span>Systems and Data Flow for Scenarios</a><ul class="toc"><li class="tocline"><a href="#tools" class="tocxref"><span class="secno">A.1 </span>Tools</a></li><li class="tocline"><a href="#assumption-precondition" class="tocxref"><span class="secno">A.2 </span>Assumption (Precondition)</a></li><li class="tocline"><a href="#scenarios" class="tocxref"><span class="secno">A.3 </span>Scenarios</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a href="#change-history" class="tocxref"><span class="secno">Appendix B. </span>Change History</a></li><li class="tocline"><a href="#acknowledgments" class="tocxref"><span class="secno">Appendix C. </span>Acknowledgments</a></li><li class="tocline"><a href="#references" class="tocxref"><span class="secno">Appendix D. </span>References</a><ul class="toc"><li class="tocline"><a href="#normative-references" class="tocxref"><span class="secno">D.1 </span>Normative references</a></li><li class="tocline"><a href="#informative-references" class="tocxref"><span class="secno">D.2 </span>Informative references</a></li></ul></li></ul></section>
+<hr><section id="toc"><h2 class="introductory" aria-level="1" role="heading" id="h2_toc">Table of Contents</h2><ul class="toc" role="directory" id="respecContents"><li class="tocline"><a href="#introduction" class="tocxref"><span class="secno">1. </span>Introduction</a><ul class="toc"><li class="tocline"><a href="#background-and-motivation" class="tocxref"><span class="secno">1.1 </span>Background and Motivation</a></li><li class="tocline"><a href="#goal-and-solution" class="tocxref"><span class="secno">1.2 </span>Goal and Solution</a></li><li class="tocline"><a href="#prmcode-software-architecture" class="tocxref"><span class="secno">1.3 </span>PRMCODE Software Architecture</a></li><li class="tocline"><a href="#rdf-namespaces" class="tocxref"><span class="secno">1.4 </span>RDF Namespaces</a></li><li class="tocline"><a href="#typographical-conventions-and-use-of-rfc-terms" class="tocxref"><span class="secno">1.5 </span>Typographical Conventions and Use of RFC Terms</a></li></ul></li><li class="tocline"><a href="#normative-and-non-normative" class="tocxref"><span class="secno">2. </span>Normative and Non-normative</a></li><li class="tocline"><a href="#terminology" class="tocxref"><span class="secno">3. </span>Terminology</a></li><li class="tocline"><a href="#promcode-domain-model-specification" class="tocxref"><span class="secno">4. </span>PROMCODE Domain Model Specification</a><ul class="toc"><li class="tocline"><a href="#domain-model" class="tocxref"><span class="secno">4.1 </span>Domain Model</a><ul class="toc"></ul></li><li class="tocline"><a href="#samples-of-two-project-specific-models" class="tocxref"><span class="secno">4.2 </span>Samples of Two Project-Specific Models</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a href="#promcode-service-specification" class="tocxref"><span class="secno">5. </span>PROMCODE Service Specification</a><ul class="toc"><li class="tocline"><a href="#namespaces" class="tocxref"><span class="secno">5.1 </span>Namespaces</a></li><li class="tocline"><a href="#service-discovery" class="tocxref"><span class="secno">5.2 </span>Service Discovery</a><ul class="toc"></ul></li><li class="tocline"><a href="#resource-operations" class="tocxref"><span class="secno">5.3 </span>Resource Operations</a><ul class="toc"></ul></li><li class="tocline"><a href="#query-capabilities" class="tocxref"><span class="secno">5.4 </span>Query Capabilities</a></li></ul></li><li class="tocline"><a href="#promcode-resource-definitions" class="tocxref"><span class="secno">6. </span>PROMCODE Resource Definitions</a><ul class="toc"><li class="tocline"><a href="#http-requests-on-promcode-resources" class="tocxref"><span class="secno">6.1 </span>HTTP Requests on PROMCODE Resources</a></li><li class="tocline"><a href="#resource-shape" class="tocxref"><span class="secno">6.2 </span>Resource Shape</a><ul class="toc"></ul></li><li class="tocline"><a href="#vocabulary" class="tocxref"><span class="secno">6.3 </span>Vocabulary</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a href="#use-cases-and-scenarios" class="tocxref"><span class="secno">7. </span>Use Cases and Scenarios</a><ul class="toc"><li class="tocline"><a href="#scope-of-use-cases" class="tocxref"><span class="secno">7.1 </span>Scope of Use Cases</a></li><li class="tocline"><a href="#project-planning" class="tocxref"><span class="secno">7.2 </span>Project Planning</a></li><li class="tocline"><a href="#project-execution-and-control" class="tocxref"><span class="secno">7.3 </span>Project Execution and Control</a><ul class="toc"></ul></li><li class="tocline"><a href="#project-closing" class="tocxref"><span class="secno">7.4 </span>Project Closing</a></li></ul></li><li class="tocline"><a href="#oasis_conformance" class="tocxref"><span class="secno">8. </span>Conformance</a><ul class="toc"><li class="tocline"><a href="#conformance-targets" class="tocxref"><span class="secno">8.1 </span>Conformance Targets</a></li><li class="tocline"><a href="#promcode-server" class="tocxref"><span class="secno">8.2 </span>PROMCODE Server</a></li><li class="tocline"><a href="#promcode-client" class="tocxref"><span class="secno">8.3 </span>PROMCODE Client</a></li></ul></li><li class="tocline"><a href="#systems-and-data-flow-for-scenarios" class="tocxref"><span class="secno">Appendix A. </span>Systems and Data Flow for Scenarios</a><ul class="toc"><li class="tocline"><a href="#tools" class="tocxref"><span class="secno">A.1 </span>Tools</a></li><li class="tocline"><a href="#assumption-precondition" class="tocxref"><span class="secno">A.2 </span>Assumption (Precondition)</a></li><li class="tocline"><a href="#scenarios" class="tocxref"><span class="secno">A.3 </span>Scenarios</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a href="#change-history" class="tocxref"><span class="secno">Appendix B. </span>Change History</a></li><li class="tocline"><a href="#acknowledgments" class="tocxref"><span class="secno">Appendix C. </span>Acknowledgments</a></li><li class="tocline"><a href="#references" class="tocxref"><span class="secno">Appendix D. </span>References</a><ul class="toc"><li class="tocline"><a href="#normative-references" class="tocxref"><span class="secno">D.1 </span>Normative references</a></li><li class="tocline"><a href="#informative-references" class="tocxref"><span class="secno">D.2 </span>Informative references</a></li></ul></li></ul></section>
 <section id="introduction" class="level1 informative" typeof="bibo:Chapter" resource="#introduction" rel="bibo:Chapter">
 <!--OddPage--><h2 aria-level="1" role="heading" id="h2_introduction"><span class="secno">1. </span>Introduction</h2><p><em>This section is non-normative.</em></p>
 <section id="background-and-motivation" class="level2" typeof="bibo:Chapter" resource="#background-and-motivation" rel="bibo:Chapter">
@@ -865,6 +865,10 @@ PROMCODE Domain Model
 <ul>
 <li>A name of this ManagedItemCollection entity.</li>
 </ul></li>
+<li>description: String [0 .. 1]
+<ul>
+<li>A text which describes this ManagedItemCollection entity.</li>
+</ul></li>
 <li>date: DateTime [0 .. 1]
 <ul>
 <li>A date on which this ManagedItemCollection entity collects ManagedItem entities. More specific definition of date is left to a project.</li>
@@ -1000,7 +1004,7 @@ PROMCODE Domain Model
 </section>
 </section>
 <section id="samples-of-two-project-specific-models" class="level2" typeof="bibo:Chapter" resource="#samples-of-two-project-specific-models" rel="bibo:Chapter">
-<h3 aria-level="2" role="heading" id="h3_samples-of-two-project-specific-models"><span class="secno">4.2 </span>Samples of Two Project Specific Models</h3>
+<h3 aria-level="2" role="heading" id="h3_samples-of-two-project-specific-models"><span class="secno">4.2 </span>Samples of Two Project-Specific Models</h3>
 <section id="applying-to-progress-management" class="level3" typeof="bibo:Chapter" resource="#applying-to-progress-management" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_applying-to-progress-management"><span class="secno">4.2.1 </span>Applying to Progress Management</h4>
 <p>Table 1 shows a typical progress management table. The table describes the status of implementing functions defined in the first column. Each function is divided into a collection of sub-functions. Each sub-function has phases of analysis, design, and coding activities. Note that the real management tables are more complex than shown in in real cases. Functions and sub-functions form a tree structure with several levels. There are more activities required to implement sub-functions.</p>
@@ -1203,12 +1207,12 @@ Actual
 </tbody></table>
 </center>
 <p><a href="#fig-example-project-model" class="fig-ref">Fig. <span class="figno">5</span> <span class="fig-title">
-Example of Project Specific Model for Progress Management
-</span></a> illustrates the corresponding project specific model. Function and Sub Function are subclasses of ScopeItem, and the Analysis, Design, and Coding activities are subclasses of WorkItem. A Function is decomposed into a collection of Sub Functions which have three kinds of required WorkItems for implementation. This structure indicates that all project management data in Table 1 can be represented as instances of the PROMCODE Domain Model classes of ScopeItem and WorkItem.</p>
+Example of Project-Specific Model for Progress Management
+</span></a> illustrates the corresponding project-specific model. Function and Sub Function are subclasses of ScopeItem, and the Analysis, Design, and Coding activities are subclasses of WorkItem. A Function is decomposed into a collection of Sub Functions which have three kinds of required WorkItems for implementation. This structure indicates that all project management data in Table 1 can be represented as instances of the PROMCODE Domain Model classes of ScopeItem and WorkItem.</p>
 <figure id="fig-example-project-model">
 <img src="img/example-project-model.png">
 <figcaption>Fig. <span class="figno">5</span> <span class="fig-title">
-Example of Project Specific Model for Progress Management
+Example of Project-Specific Model for Progress Management
 </span></figcaption>
 </figure>
 </section>
@@ -1358,12 +1362,12 @@ M2-2
 </tbody></table>
 </center>
 <p><a href="#fig-example-project-model-quality" class="fig-ref">Fig. <span class="figno">6</span> <span class="fig-title">
-Example of Project Specific Model for Quality Management
-</span></a> illustrates the corresponding project specific model. Requirement is a subclass of ScopeItem and Module is a subclass of Artifact. A Requirement is used to group Modules that implement it. The structure indicates that all project management data in Table 2 can be represented as instances of PROMCODE Domain Model classes of ScopeItem, Artifact, and Measure.</p>
+Example of Project-Specific Model for Quality Management
+</span></a> illustrates the corresponding project-specific model. Requirement is a subclass of ScopeItem and Module is a subclass of Artifact. A Requirement is used to group Modules that implement it. The structure indicates that all project management data in Table 2 can be represented as instances of PROMCODE Domain Model classes of ScopeItem, Artifact, and Measure.</p>
 <figure id="fig-example-project-model-quality">
 <img src="img/example-project-model-quality.png">
 <figcaption>Fig. <span class="figno">6</span> <span class="fig-title">
-Example of Project Specific Model for Quality Management
+Example of Project-Specific Model for Quality Management
 </span></figcaption>
 </figure>
 </section>
@@ -1633,14 +1637,14 @@ Deletes the resource.
 <p>A <code>ProjectContainer</code> resource is a container for <code>Project</code> resources. A <code>Project</code> resource can be created by sending an <code>HTTP POST</code> request to a <code>ProjectContainer</code> resource.</p>
 
 <ul>
-<li><strong>Name:</strong> <code>promcode#ProjectContainer</code></li>
+<li><strong>Name:</strong> <code>ProjectContainer</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#ProjectContainer</code></li>
 <li><strong>Summary:</strong> Shape resource of a <code>ProjectContainer</code> resource.</li>
 
 </ul>
 
 
-<b>promcode#ProjectContainer Properties</b>
+<b>ProjectContainer Properties</b>
 
 <table class="simple">
 <thead>
@@ -1683,14 +1687,14 @@ Deletes the resource.
 <p>A <code>Project</code> resource represents the information of a project including the project description, a project identifier, its description, planned and actual dates of its duration and other information.</p>
 
 <ul>
-<li><strong>Name:</strong> <code>promcode#Project</code></li>
+<li><strong>Name:</strong> <code>Project</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#Project</code></li>
 <li><strong>Summary:</strong> Shape resource of a <code>Project</code> resource.</li>
 
 </ul>
 
 
-<b>promcode#Project Properties</b>
+<b>Project Properties</b>
 
 <table class="simple">
 <thead>
@@ -1903,14 +1907,14 @@ Deletes the resource.
 <p><code>ManagedItem</code> represents resource shape that describes properties common to five specific kinds of managed entities, i.e., <code>ScopeItem</code>, <code>WorkItem</code>, <code>Artifact</code>, <code>Risk</code>, and <code>Issue</code>.</p>
 
 <ul>
-<li><strong>Name:</strong> <code>promcode#ManagedItem</code></li>
+<li><strong>Name:</strong> <code>ManagedItem</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#ManagedItem</code></li>
 <li><strong>Summary:</strong> Shape resource for <code>ManagedItem</code>.</li>
 
 </ul>
 
 
-<b>promcode#ManagedItem Properties</b>
+<b>ManagedItem Properties</b>
 
 <table class="simple">
 <thead>
@@ -1983,14 +1987,14 @@ Deletes the resource.
 <p>A <code>ScopeItemContainer</code> resource is a container for <code>ScopeItem</code> resources. A <code>ScopeItem</code> resource can be created by sending an <code>HTTP POST</code> request to a <code>ScopeItemContainer</code> resource.</p>
 
 <ul>
-<li><strong>Name:</strong> <code>promcode#ScopeItemContainer</code></li>
+<li><strong>Name:</strong> <code>ScopeItemContainer</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#ScopeItemContainer</code></li>
 <li><strong>Summary:</strong> Shape resource of a <code>ScopeItemContainer</code> resource.</li>
 
 </ul>
 
 
-<b>promcode#ScopeItemContainer Properties</b>
+<b>ScopeItemContainer Properties</b>
 
 <table class="simple">
 <thead>
@@ -2033,14 +2037,14 @@ Deletes the resource.
 <p>A <code>ScopeItem</code> resource defines the scope of the work to be performed by the <code>Project</code>. It defines the boundaries of <code>Project</code>.</p>
 
 <ul>
-<li><strong>Name:</strong> <code>promcode#ScopeItem</code></li>
+<li><strong>Name:</strong> <code>ScopeItem</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#ScopeItem</code></li>
 <li><strong>Summary:</strong> Shape resource of a <code>ScopeItem</code> resource</li>
 
 </ul>
 
 
-<b>promcode#ScopeItem Properties</b>
+<b>ScopeItem Properties</b>
 
 <table class="simple">
 <thead>
@@ -2143,14 +2147,14 @@ Deletes the resource.
 <p>A <code>WorkItemContainer</code> resource is a container for <code>WorkItem</code> resources. A <code>WorkItem</code> resource can be created by sending an <code>HTTP POST</code> request to a <code>WorkItemContainer</code> resource.</p>
 
 <ul>
-<li><strong>Name:</strong> <code>promcode#WorkItemContainer</code></li>
+<li><strong>Name:</strong> <code>WorkItemContainer</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#WorkItemContainer</code></li>
 <li><strong>Summary:</strong> Shape resource of a <code>WorkItemContainer</code> resource.</li>
 
 </ul>
 
 
-<b>promcode#WorkItemContainer Properties</b>
+<b>WorkItemContainer Properties</b>
 
 <table class="simple">
 <thead>
@@ -2194,14 +2198,14 @@ Deletes the resource.
 <p>A <code>WorkItem</code> resource can be decomposed into finer grained <code>WorkItem</code> resources to be used in detailed management. A coarse grained <code>WorkItem</code> resource is used to aggregate the information described by a set of finer grained <code>WorkItem</code> resources.</p>
 
 <ul>
-<li><strong>Name:</strong> <code>promcode#WorkItem</code></li>
+<li><strong>Name:</strong> <code>WorkItem</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#WorkItem</code></li>
 <li><strong>Summary:</strong> Shape resource of a <code>WorkItem</code> resource</li>
 
 </ul>
 
 
-<b>promcode#WorkItem Properties</b>
+<b>WorkItem Properties</b>
 
 <table class="simple">
 <thead>
@@ -2344,14 +2348,14 @@ Deletes the resource.
 <p>An <code>ArtifactContainer</code> resource is a container for <code>Artifact</code> resources. An <code>Artifact</code> resource can be created by sending an <code>HTTP POST</code> request to a <code>ArtifactContainer</code> resource.</p>
 
 <ul>
-<li><strong>Name:</strong> <code>promcode#ArtifactContainer</code></li>
+<li><strong>Name:</strong> <code>ArtifactContainer</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#ArtifactContainer</code></li>
 <li><strong>Summary:</strong> Shape resource of a <code>ArtifactContainer</code> resource.</li>
 
 </ul>
 
 
-<b>promcode#ArtifactContainer Properties</b>
+<b>ArtifactContainer Properties</b>
 
 <table class="simple">
 <thead>
@@ -2394,14 +2398,14 @@ Deletes the resource.
 <p>An <code>Artifact</code> resource describes a work product that is produced in a project such as design documents, source code, test report, and so on. A work product described by an <code>Artifact</code> resource may be physical or digital.</p>
 
 <ul>
-<li><strong>Name:</strong> <code>promcode#Artifact</code></li>
+<li><strong>Name:</strong> <code>Artifact</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#Artifact</code></li>
 <li><strong>Summary:</strong> Shape resource of an <code>Artifact</code> resource.</li>
 
 </ul>
 
 
-<b>promcode#Artifact Properties</b>
+<b>Artifact Properties</b>
 
 <table class="simple">
 <thead>
@@ -2524,14 +2528,14 @@ Deletes the resource.
 <p>A <code>Measure</code> resource describes an observed result of measurable quality of a work product described by an <code>Artifact</code> resource.</p>
 
 <ul>
-<li><strong>Name:</strong> <code>promcode#Measure</code></li>
+<li><strong>Name:</strong> <code>Measure</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#Measure</code></li>
 <li><strong>Summary:</strong> Shape resource of a <code>Measure</code> resource</li>
 
 </ul>
 
 
-<b>promcode#Measure Properties</b>
+<b>Measure Properties</b>
 
 <table class="simple">
 <thead>
@@ -2605,14 +2609,14 @@ Deletes the resource.
 <p>A <code>RiskContainer</code> resource is a container for <code>Risk</code> resources. A <code>Risk</code> resource can be created by sending an <code>HTTP POST</code> request to a <code>RiskContainer</code> resource.</p>
 
 <ul>
-<li><strong>Name:</strong> <code>promcode#RiskContainer</code></li>
+<li><strong>Name:</strong> <code>RiskContainer</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#RiskContainer</code></li>
 <li><strong>Summary:</strong> Shape resource of a <code>RiskContainer</code> resource.</li>
 
 </ul>
 
 
-<b>promcode#RiskContainer Properties</b>
+<b>RiskContainer Properties</b>
 
 <table class="simple">
 <thead>
@@ -2656,14 +2660,14 @@ Deletes the resource.
 <p>If a risk described by a <code>Risk</code> resource causes the situation to occur, it typically becomes an issue causing the creation of an <code>Issue</code> resource.</p>
 
 <ul>
-<li><strong>Name:</strong> <code>promcode#Risk</code></li>
+<li><strong>Name:</strong> <code>Risk</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#Risk</code></li>
 <li><strong>Summary:</strong> Shape resource of a <code>Risk</code> resource.</li>
 
 </ul>
 
 
-<b>promcode#Risk Properties</b>
+<b>Risk Properties</b>
 
 <table class="simple">
 <thead>
@@ -2766,14 +2770,14 @@ Deletes the resource.
 <p>A <code>IssueContainer</code> resource is a container for <code>Issue</code> resources. An <code>Issue</code> resource can be created by sending an <code>HTTP POST</code> request to a <code>IssueContainer</code> resource.</p>
 
 <ul>
-<li><strong>Name:</strong> <code>promcode#IssueContainer</code></li>
+<li><strong>Name:</strong> <code>IssueContainer</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#IssueContainer</code></li>
 <li><strong>Summary:</strong> Shape resource of an <code>IssueContainer</code> resource.</li>
 
 </ul>
 
 
-<b>promcode#IssueContainer Properties</b>
+<b>IssueContainer Properties</b>
 
 <table class="simple">
 <thead>
@@ -2816,14 +2820,14 @@ Deletes the resource.
 <p>An <code>Issue</code> resource represents a situation that must be resolved to avoid negative impact to the project. Failure to resolve an issue may result in negative consequences for the project, such as a schedule delay and not meeting quality goals.</p>
 
 <ul>
-<li><strong>Name:</strong> <code>promcode#Issue</code></li>
+<li><strong>Name:</strong> <code>Issue</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#Issue</code></li>
 <li><strong>Summary:</strong> Shape resource of an <code>Issue</code> resource.</li>
 
 </ul>
 
 
-<b>promcode#Issue Properties</b>
+<b>Issue Properties</b>
 
 <table class="simple">
 <thead>
@@ -2926,14 +2930,14 @@ Deletes the resource.
 <p>A <code>RiskCollectionContainer</code> resource is a container for <code>RiskCollection</code> resources. A <code>RiskCollection</code> resource can be created by sending an <code>HTTP POST</code> request to a <code>RiskCollectionContainer</code> resource.</p>
 
 <ul>
-<li><strong>Name:</strong> <code>promcode#RiskCollectionContainer</code></li>
+<li><strong>Name:</strong> <code>RiskCollectionContainer</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#RiskCollectionContainer</code></li>
 <li><strong>Summary:</strong> Shape resource of a <code>RiskCollectionContainer</code> resource.</li>
 
 </ul>
 
 
-<b>promcode#RiskCollectionContainer Properties</b>
+<b>RiskCollectionContainer Properties</b>
 
 <table class="simple">
 <thead>
@@ -2976,14 +2980,14 @@ Deletes the resource.
 <p><code>ManagedItemCollection</code> represents common properties of four kinds of collections of managed entities, i.e., <code>Plan</code>, <code>Report</code>, <code>RiskCollection</code>, and <code>IssueCollection</code>. A <code>ManagedItemCollection</code> must belong to a <code>Project</code>.</p>
 
 <ul>
-<li><strong>Name:</strong> <code>promcode#ManagedItemCollection</code></li>
+<li><strong>Name:</strong> <code>ManagedItemCollection</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#ManagedItemCollection</code></li>
 <li><strong>Summary:</strong> Shape resource of <code>ManagedItemCollection</code>.</li>
 
 </ul>
 
 
-<b>promcode#ManagedItemCollection Properties</b>
+<b>ManagedItemCollection Properties</b>
 
 <table class="simple">
 <thead>
@@ -3076,14 +3080,14 @@ Deletes the resource.
 <p>A <code>RiskCollection</code> is a collection of <code>Risk</code> resources. Examples of some useful collections are a collection of all <code>Risk</code>s of the <code>Project</code> on a specific date, a collection of <code>Risk</code> resources of some category, such as status, priority, related to specific <code>ScopeItem</code> resource, and so on.</p>
 
 <ul>
-<li><strong>Name:</strong> <code>promcode#RiskCollection</code></li>
+<li><strong>Name:</strong> <code>RiskCollection</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#RiskCollection</code></li>
 <li><strong>Summary:</strong> Shape resource of a <code>RiskCollection</code> resource.</li>
 
 </ul>
 
 
-<b>promcode#RiskCollection Properties</b>
+<b>RiskCollection Properties</b>
 
 <table class="simple">
 <thead>
@@ -3176,14 +3180,14 @@ Deletes the resource.
 <p>An <code>IssueCollectionContainer</code> resource is a container for an <code>IssueCollection</code> resources. An <code>IssueCollection</code> resource can be created by sending an <code>HTTP POST</code> request to an <code>IssueCollectionContainer</code> resource.</p>
 
 <ul>
-<li><strong>Name:</strong> <code>promcode#IssueCollection</code></li>
+<li><strong>Name:</strong> <code>IssueCollection</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#IssueCollection</code></li>
 <li><strong>Summary:</strong> Shape resource of an <code>IssueCollection</code> resource.</li>
 
 </ul>
 
 
-<b>promcode#IssueCollection Properties</b>
+<b>IssueCollection Properties</b>
 
 <table class="simple">
 <thead>
@@ -3226,14 +3230,14 @@ Deletes the resource.
 <p>An <code>IssueCollection</code> resource is a collection of <code>Issue</code> resources. Examples of some useful collections are a collection of all <code>Issue</code> resources of the project described by a <code>Project</code> resource on a specific date, a collection of <code>Issue</code> resources of some category, such as status, priority, related to specific <code>ScopeItem</code> resource, and so on.</p>
 
 <ul>
-<li><strong>Name:</strong> <code>promcode#IssueCollection</code></li>
+<li><strong>Name:</strong> <code>IssueCollection</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#IssueCollection</code></li>
 <li><strong>Summary:</strong> Shape resource of an <code>IssueCollection</code> resource.</li>
 
 </ul>
 
 
-<b>promcode#IssueCollection Properties</b>
+<b>IssueCollection Properties</b>
 
 <table class="simple">
 <thead>
@@ -3326,14 +3330,14 @@ Deletes the resource.
 <p>A <code>PlanContainer</code> resource is a container for <code>Plan</code> resources. A <code>Plan</code> resource can be created by sending an <code>HTTP POST</code> request to a <code>PlanContainer</code> resource.</p>
 
 <ul>
-<li><strong>Name:</strong> <code>promcode#PlanContainer</code></li>
+<li><strong>Name:</strong> <code>PlanContainer</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#PlanContainer</code></li>
 <li><strong>Summary:</strong> Shape resource of a <code>PlanContainer</code> resource.</li>
 
 </ul>
 
 
-<b>promcode#PlanContainer Properties</b>
+<b>PlanContainer Properties</b>
 
 <table class="simple">
 <thead>
@@ -3376,14 +3380,14 @@ Deletes the resource.
 <p>A <code>Plan</code> resource is a collection in a project that collects <code>ScopeItems</code> resources, <code>WorkItems</code> resources, and <code>Artifacts</code> resources. Each <code>Artifacts</code> resource in the collection has association with <code>Measures</code> resources.</p>
 
 <ul>
-<li><strong>Name:</strong> <code>promcode#Plan</code></li>
+<li><strong>Name:</strong> <code>Plan</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#Plan</code></li>
 <li><strong>Summary:</strong> Shape resource of a <code>Plan</code> resource</li>
 
 </ul>
 
 
-<b>promcode#Plan Properties</b>
+<b>Plan Properties</b>
 
 <table class="simple">
 <thead>
@@ -3476,14 +3480,14 @@ Deletes the resource.
 <p>A <code>ReportContainer</code> resource is a container for <code>Report</code> resources. A <code>Report</code> resource can be created by sending an <code>HTTP POST</code> request to a <code>ReportContainer</code> resource.</p>
 
 <ul>
-<li><strong>Name:</strong> <code>promcode#ReportContainer</code></li>
+<li><strong>Name:</strong> <code>ReportContainer</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#ReportContainer</code></li>
 <li><strong>Summary:</strong> Shape resource of a <code>ReportContainer</code> resource.</li>
 
 </ul>
 
 
-<b>promcode#ReportContainer Properties</b>
+<b>ReportContainer Properties</b>
 
 <table class="simple">
 <thead>
@@ -3527,14 +3531,14 @@ Deletes the resource.
 <p>A <code>Report</code> resource is used to represent the situation of the project described by the <code>Project</code> resource on a specific date with progress information in the form of actual values of date properties of <code>WorkItems</code> resources and measurements of <code>Artifact</code> resources.</p>
 
 <ul>
-<li><strong>Name:</strong> <code>promcode#Report</code></li>
+<li><strong>Name:</strong> <code>Report</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#Report</code></li>
 <li><strong>Summary:</strong> Shape resource of a <code>Report</code> resource</li>
 
 </ul>
 
 
-<b>promcode#Report Properties</b>
+<b>Report Properties</b>
 
 <table class="simple">
 <thead>
@@ -3637,14 +3641,14 @@ Deletes the resource.
 <p>A <code>MeasurementContainer</code> resource is a container for <code>Measurement</code> resources. A <code>Measurement</code> resource can be created by sending an <code>HTTP POST</code> request to a <code>MeasurementContainer</code> resource.</p>
 
 <ul>
-<li><strong>Name:</strong> <code>promcode#MeasurementContainer</code></li>
+<li><strong>Name:</strong> <code>MeasurementContainer</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#MeasurementContainer</code></li>
 <li><strong>Summary:</strong> Shape resource of a <code>MeasurementContainer</code> resource.</li>
 
 </ul>
 
 
-<b>promcode#MeasurementContainer Properties</b>
+<b>MeasurementContainer Properties</b>
 
 <table class="simple">
 <thead>
@@ -3687,14 +3691,14 @@ Deletes the resource.
 <p>A <code>Measurement</code> resource links an <code>Artifact</code> resource to <code>Measure</code> resources that represent actual measures. It has the date on which the measures are taken.</p>
 
 <ul>
-<li><strong>Name:</strong> <code>promcode#Measurement</code></li>
+<li><strong>Name:</strong> <code>Measurement</code></li>
 <li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#Measurement</code></li>
 <li><strong>Summary:</strong> Shape resource of a <code>Measurement</code> resource</li>
 
 </ul>
 
 
-<b>promcode#Measurement Properties</b>
+<b>Measurement Properties</b>
 
 <table class="simple">
 <thead>
