@@ -118,10 +118,10 @@ Neither `ManagedItem` nor `ManagedItemCollection` has a container.
 These resources exist when server starts its operations.
 These resources are used to define "subclass resources" by extending their properties in the resource shapes of their subclass resources.
 
-GET operations of `ManagedItemCollection` should support a flag generateDocument to return document representation of the collection. 
+GET operations of `ManagedItemCollection` should support a flag `generateDocument` to return document representation of the collection. 
 This applies to GET operations of `Plan`, `Report`, `RiskCollection` and `IssueCollection`.
-When the flag is set to True, GET returns a document that represents the collection regardless of its representation.
-If the flag is set to false, it returns the representation of the property of the collection defined.
+When the flag is set to `True`, GET returns a document that represents the collection regardless of its representation.
+If the flag is set to `False`, it returns the representation of the property of the collection defined.
 
 ## Resource Shape
 

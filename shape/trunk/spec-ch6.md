@@ -3,7 +3,7 @@
 This chapter describes use cases and use case scenarios, or scenarios for short, for the OSLC PROMCODE Interface Specification Version 1.0. Appendix A gives systems and data flow of scenarios described in this chapter.
 
 We will use the vocabulary based on commonly used terms in many real project management activities in contracted delivery. 
-It is also consistent with global standards such as [[PMBOK5]] and ISO 21500:2012.
+It is also consistent with global standards such as [[PMBOK5]] and [[ISO21500]].
 
 In this chapter and in Appendix A, we use the term *acquirer* and *supplier* to refer to the project manager responsible for each organization to manage the project.
 
@@ -27,16 +27,16 @@ This use case has a single use case scenario.
 
 **Preconditions**
 
-Project initiation is already completed.
-Project plan and target goal are agreed on by all the stakeholders. 
-The plan includes the project definition, scope items that define the work by a supplier, work items to describe the work by the supplier, artifacts to be produced by the supplier and target quality of the artifacts.
+Project definition is already completed. A plan is defined to agree on activities by an acquirer and a supplier and to track the progress by reports by the supplier. In some cases, a single plan may be used for activities from the project initiation to the closure. In other cases, multiple plans may be used for planning some aspects of progress such as scheduling or quality. Also, a project may be decomposed into a sequence of "phases" and a plan may be created for each phase. In all cases, a plan defines resources to be tracked and agreed on between the acquirer and the supplier. 
+
+A plan includes scope items that define the work by the supplier, work items to describe the work by the supplier, artifacts to be produced by the supplier and target measure of the artifacts. A plan does not necessarily have to have all three types of managed items. It must have scope items since they provide binding between the acquirer and the supplier. A plan to track the scheduling may have only scope items and work items, and a plan to track the quality of artifacts may have scope items and artifacts.
 An acquirer and a supplier also agree on metric and unit size of scope items.
 
 **Scenario**
 
-1. An acquirer creates a `Project` resource and a `Plan` resource. It is possible to create more than one `Plan` resource. For example, one may create a scheduling `Plan` and a quality `Plan` and then report the progress for each plan. For the current use case and scenario discussion, however, it is assumed for simplicity that a single plan is used to cover both scheduling and quality aspects. For the same reason, it is also assumed that a single `Report` resource will be created to report the progress at each reporting timing.
+1. An acquirer creates a `Project` resource and a `Plan` resource. As described above, it is possible to create more than one `Plan` resource. For example, one may create a scheduling `Plan` and a quality `Plan` and then report the progress for each plan. For the use case and scenario discussion in this chapter, however, we will only look at a simple case for simplicity where a single plan is used to cover both scheduling and quality aspects of the whole project. In this case, a single `Report` resource will be created to report the progress on scheduling and quality at each reporting timing. 
 
-1. The acquirer then creates resources that need to be included in the `Plan` resource such as `ScopeItem` resources, `WorkItem` resources, `Artifact` resources with `Measure` resources as their target values using acquirer's project management tool.
+1. The acquirer then creates resources that need to be included in the single `Plan` resource such as `ScopeItem` resources, `WorkItem` resources, `Artifact` resources with `Measure` resources as their target values using acquirer's project management tool.
 
 1. The acquirer publishes these resources to the PROMCODE server using the project management tool it uses.
 

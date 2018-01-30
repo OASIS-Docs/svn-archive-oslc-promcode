@@ -12,7 +12,7 @@ PROMCODE specification constitutes the approach outlined in this document and in
 ## Background and Motivation
 
 Global software delivery is commonplace today. 
-With ever increasing competitiveness, such as faster delivery, competitive cost, and better quality, it is becoming common for software delivery to be done by collaboration of multiple organizations. 
+With ever increasing pressure on the delivery of software projects for faster delivery, lower cost, and improved quality, it is becoming common for software delivery to be performed by collaboration of multiple organizations. 
 Effective collaboration between the multiple organizations requires activities to be managed and data to be shared across organizational boundaries. 
 The management of software delivery can be highly challenging due to the diversity of the development processes, methods, tools and platforms used by organizations participating in the project [[SPMC]]. 
 As a result, both the data to be shared and the management practiced are usually unique to each organization. 

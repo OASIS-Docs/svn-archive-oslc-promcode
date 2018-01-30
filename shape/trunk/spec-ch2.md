@@ -34,8 +34,10 @@ In addition, OSLC PROMCODE uses the following prefixes:
 
 ## Typographical Conventions and Use of RFC Terms
 
-As well as sections marked as non-normative, all authoring guidelines, diagrams, examples, and notes in this specification are non-normative. Everything else in this specification is normative.
-The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this specification are to be interpreted as described in IETF RFC 2119 [[!RFC2119]].
+<p>
+The key words <em title="MUST" class="rfc2119">MUST</em>, <em title="MUST NOT" class="rfc2119">MUST NOT</em>, <em title="REQUIRED" class="rfc2119">REQUIRED</em>, <em title="SHOULD" class="rfc2119">SHOULD</em>, <em title="SHOULD NOT" class="rfc2119">SHOULD NOT</em>, <em title="RECOMMENDED" class="rfc2119">RECOMMENDED</em>, <em title="MAY" class="rfc2119">MAY</em>,
+and <em title="OPTIONAL" class="rfc2119">OPTIONAL</em> in this specification are to be interpreted as described in [<cite><a href="#bib-RFC2119" class="bibref">RFC2119</a></cite>].
+</p>
 
 </section>
 </section>
@@ -43,7 +45,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 #Normative and Non-normative
 
 As well as sections marked as non-normative, all authoring guidelines, diagrams, examples, 
-and notes in this specification are non-normative. Everything else in this specification is normative.
+and notes in this specification are non-normative. Everything else in this specification is normative. Specifically the following list indicates normative and non-normative sections in this specification.
 
 
 *  1. Introduction: **non-normative**
@@ -81,7 +83,7 @@ Terminology is based on OSLC Core 3.0 [[!OSLCCore3]], W3C Linked Data Platform [
 <dd>PROMCODE Resource is an OSLC Resource [[!OSLCCore3]] to represent project management data.</dd>
 
 <dt>PROMCODE Service</dt>
-<dd>PROMCODE service is a service to exchange project management data defined by the PROMCODE resource.</dd>
+<dd>PROMCODE service is a service to exchange project management data defined by PROMCODE resources.</dd>
 
 <dt>PROMCODE Server</dt>
 <dd>PROMCODE Server is an OSLC Server [[!OSLCCore3]] that also supports the capabilities defined by the PROMCODE specification. See Server [[!OSLCCore3]].</dd>
@@ -91,10 +93,7 @@ Terminology is based on OSLC Core 3.0 [[!OSLCCore3]], W3C Linked Data Platform [
 
 </dl>
 
-<p>
-The key words <em title="MUST" class="rfc2119">MUST</em>, <em title="MUST NOT" class="rfc2119">MUST NOT</em>, <em title="REQUIRED" class="rfc2119">REQUIRED</em>, <em title="SHOULD" class="rfc2119">SHOULD</em>, <em title="SHOULD NOT" class="rfc2119">SHOULD NOT</em>, <em title="RECOMMENDED" class="rfc2119">RECOMMENDED</em>, <em title="MAY" class="rfc2119">MAY</em>,
-and <em title="OPTIONAL" class="rfc2119">OPTIONAL</em> in this specification are to be interpreted as described in [<cite><a href="#bib-RFC2119" class="bibref">RFC2119</a></cite>].
-</p>
+
  
 
 
