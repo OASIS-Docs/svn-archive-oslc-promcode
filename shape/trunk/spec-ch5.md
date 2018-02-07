@@ -41,7 +41,7 @@ PUT, POST, PATCH and DELETE requests.
  </tr>
  <tr>
   <td rowspan=4>Container</td>
-  <td rowspan=4>`ProjectContainer`, `PlanContainer`, <BR>`ReportContainer`, `RiskCollectionContainer`, <BR>`IssueCollectionContainer`, `MeasurementContainer`,<BR>`ArtifactContainer`,`ScopeItemContainer`,<BR>`WorkItemContainer`,`RiskContainer`,<BR>`IssueConatiner`</td>
+  <td rowspan=4>`ProjectContainer`, `PlanContainer`, <BR>`ReportContainer`, `RiskCollectionContainer`, <BR>`IssueCollectionContainer`, `MeasurementContainer`, <BR>`ArtifactContainer`, `ScopeItemContainer`, <BR>`WorkItemContainer`, `RiskContainer`, <BR>`IssueConatiner`</td>
   <td>GET(MUST)</font></td>
   <td>Returns container resource including its ldp:contains
   contents' URI.</td>
@@ -127,7 +127,7 @@ If the flag is set to `False`, it returns the representation of the property of 
 
 ### Conventions
 
-In this section, Resource Shape is represented in RDF+Turtle format [[!turtle-20140225]].  The common URI prefixes given in [RDF Namespaces](#rdf-namespaces) are used throughout this section. When there is no prefix, it is assumed that there is a prefix <code>oslc-promde:</code>. Declaring prefixes is done as in the following example.
+In this section, Resource Shape is represented in RDF+Turtle format [[!turtle-20140225]].  The common URI prefixes given in [RDF Namespaces](#rdf-namespaces) are used throughout this section. When there is no prefix, it is assumed that there is a prefix <code>oslc_promcode:</code>. Declaring prefixes is done as in the following example.
 
 ~~~~~{.example}
     @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
