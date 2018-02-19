@@ -21,23 +21,18 @@ OSLC PROMCODE defines the namespace URI of `http://open-services.net/ns/promcode
 In addition, OSLC PROMCODE uses the following prefixes:
 
 
- <table > >
-     <tr><th>Prefix</th><th>Namespace</th></tr>
-     <tr><td>`dcterms `</td><td><a href="http://purl.org/dc/terms/" target="_blank">http://purl.org/dc/terms/</a></td></tr>
-     <tr><td>`foaf`</td><td><a href="http://xmlns.com/foaf/0.1/" target="_blank">http://xmlns.com/foaf/0.1/</a></td></tr>
-     <tr><td>`ldp`</td><td><a href="http://www.w3.org/ns/ldp#" target="_blank">http://www.w3.org/ns/ldp#</a></td></tr>
-     <tr><td>`oslc`</td><td><a href=“http://open-services.net/ns/core#” target=_blank>http://http://open-services.net/ns/core#</a></td></tr>
-     <tr><td>`rdf`</td><td><a href="http://www.w3.org/1999/02/22-rdf-syntax-ns#" target="_blank">http://www.w3.org/1999/02/22-rdf-syntax-ns#</a></td></tr>
-     <tr><td>`rdfs`</td><td><a href="http://www.w3.org/2000/01/rdf-schema#" target="_blank">http://www.w3.org/2000/01/rdf-schema#</a></td></tr>
-     <tr><td>`xsd`</td><td><a href="http://www.w3.org/2001/XMLSchema#" target="_blank">http://www.w3.org/2001/XMLSchema#</a></td></tr>
-</table>
 
-## Typographical Conventions and Use of RFC Terms
+|Prefix|Namespace|
+|------|---------|
+| `dcterms` | <a href="http://purl.org/dc/terms/" target="_blank">http://purl.org/dc/terms/</a> |
+|`foaf`|<a href="http://xmlns.com/foaf/0.1/" target="_blank">http://xmlns.com/foaf/0.1/</a>|
+|`ldp`|<a href="http://www.w3.org/ns/ldp#" target="_blank">http://www.w3.org/ns/ldp#</a>|
+|`oslc`|<a href=“http://open-services.net/ns/core#” target=_blank>http://http://open-services.net/ns/core#</a>|
+|`rdf`|<a href="http://www.w3.org/1999/02/22-rdf-syntax-ns#" target="_blank">http://www.w3.org/1999/02/22-rdf-syntax-ns#</a>|
+|`rdfs`|<a href="http://www.w3.org/2000/01/rdf-schema#" target="_blank">http://www.w3.org/2000/01/rdf-schema#</a>|
+|`xsd`|<a href="http://www.w3.org/2001/XMLSchema#" target="_blank">http://www.w3.org/2001/XMLSchema#</a>|
 
-<p>
-The key words <em title="MUST" class="rfc2119">MUST</em>, <em title="MUST NOT" class="rfc2119">MUST NOT</em>, <em title="REQUIRED" class="rfc2119">REQUIRED</em>, <em title="SHOULD" class="rfc2119">SHOULD</em>, <em title="SHOULD NOT" class="rfc2119">SHOULD NOT</em>, <em title="RECOMMENDED" class="rfc2119">RECOMMENDED</em>, <em title="MAY" class="rfc2119">MAY</em>,
-and <em title="OPTIONAL" class="rfc2119">OPTIONAL</em> in this specification are to be interpreted as described in [<cite><a href="#bib-RFC2119" class="bibref">RFC2119</a></cite>].
-</p>
+
 
 </section>
 </section>
