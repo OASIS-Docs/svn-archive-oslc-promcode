@@ -11,7 +11,7 @@ In this chapter and in Appendix A, we use the term *acquirer* and *supplier* to 
 
 There are three use cases as shown in Figure 3: project planning, project execution and control, and project closing. Each use case can contain multiple use case scenarios, each of which represents a single path of sequential activities to achieve its goal. Details of each use case scenario depend on things such as relationships between an acquirer and a supplier, how much information is shared between then, and tools used and project management environment of an acquirer and a supplier. In this chapter, we will describe simple cases we often see. The environment we assume here is that there is a PROMOCODE server available that can be accessed by both an acquirer and a supplier. We call this environment shared server environment. Each of an acquirer and a supplier uses its own tool to manage their work, and information sharing between them is done by using common PROMCODE server.  For simplicity, we assume that the common PROMOCODE server supports all the resources and resource operations described in the PROMCODE specification.  This is called PROMCODE full server, as defined in [Chapter 8](#oasis_conformance). 
 
-Another common case is an environment where there is no common server available between an acquirer and a supplier, and information sharing is done by sending and receiving messages and documents explicitly. We call this environment non-shared environment. A PROMCODE report server as defined in Chapter 8 can be used in such cases. Depending on the information shared between an acquirer and a supplier, other server such as PROMOCE issue server, also defined in Chapter 8, can be used in a similar fashion.
+Another common case is an environment where there is no common server available between an acquirer and a supplier, and information sharing is done by sending and receiving messages and documents explicitly. We call this environment non-shared environment. A PROMCODE report server as defined in Chapter 8 can be used in such cases. Depending on the information shared between an acquirer and a supplier, other server such as PROMCODE issue server, also defined in Chapter 8, can be used in a similar fashion.
 
 We assume shared server environment in our description of the use cases as mentioned above. For non-shared environment, similar sequence can be used to guide activities of an acquirer and a suppler, and differences on activities will be described in relevant portions in the sequence.
 
@@ -56,7 +56,7 @@ In the project execution and control use case, there are seven scenarios, i.e., 
 ### Project Start
 
 Project start scenario is the first step of the project execution and control use case. 
-Systems and data flow of the scenario are described in [Project start](#project-start-1).
+Systems and data flow of the scenario are described in [Appendix A.3.2 Project start](#project-start-1).
 
 **Preconditions**
 
@@ -82,7 +82,7 @@ In non-shared environment, sharing is done by first the acquirer publishing the 
 ### Status Reporting
 
 Status reporting scenario describes reporting activities that take place periodically at pre-agreed timing during the project execution. 
-Systems and data flow of the scenario are described in [Status reporting](#status-reporting-1).
+Systems and data flow of the scenario are described in [Appendix A.3.3 Status reporting](#status-reporting-1).
 
 **Preconditions**
 
@@ -101,7 +101,7 @@ In non-shared environment, this is done by the supplier creating a new `Report` 
 ### Review and Actions for Schedule Problems
 
 Review and actions for schedule problems scenario is concerned with activities during the project execution that review and take actions on potential schedule problems.
-Systems and data flow of the scenario are described in [Review and actions for schedule problems](#review-and-actions-for-schedule-problems-1).
+Systems and data flow of the scenario are described in [Appendix A.3.4 Review and actions for schedule problems](#review-and-actions-for-schedule-problems-1).
 
 **Preconditions**
 
@@ -134,7 +134,7 @@ Status reporting is done from the supplier to the acquirer at pre-agreed timing.
 ### Review and Actions for Quality Problems
 
 This scenario is concerned with activities during the project execution that review and take actions on potential quality problems. 
-Systems and data flow of the scenario are described in [Review and actions for quality problems](#review-and-actions-for-quality-problems-1).
+Systems and data flow of the scenario are described in [Appendix A.3.5 Review and actions for quality problems](#review-and-actions-for-quality-problems-1).
 
 **Preconditions**
 
@@ -168,7 +168,7 @@ Status reporting is done from suppliers to the acquirer at pre-agreed timing.
 ### Plan Change
 
 Plan change scenario occurs when change on some parts of a current plan becomes necessary. Typical cases may be change on scope items, change on work items, change on artifacts, change on the collections of resources to be reported, and so on. Reasons for change could be due to change of requirements, possible schedule delay, possible quality issues, and so on.
-Systems and data flow of the scenario are described in [Plan change](#plan-change-1).
+Systems and data flow of the scenario are described in [Appendix A.3.8 Plan change](#plan-change-1).
 
 **Preconditions**
 
@@ -188,7 +188,7 @@ All stakeholders of the project agree on the change of a current project plan.
 
 ### Risk Management
 
-Risk is an event that may or may not happen in the future with adverse effect to the project. Risk may typically be concerned with project cost, project schedule, project scope, quality, and so forth. Systems and data flow of the scenario are described in [Risk management](#risk-management-1).
+Risk is an event that may or may not happen in the future with adverse effect to the project. Risk may typically be concerned with project cost, project schedule, project scope, quality, and so forth. Systems and data flow of the scenario are described in [Appendix A.3.6 Risk management](#risk-management-1).
 
 **Preconditions**
 
@@ -214,7 +214,7 @@ In non-shared environment, identifying, reporting and managing risks are done by
 ### Issue Management
 
 In contrast to risk, issue is an event that already took place that requires attention and resolution to minimize negative impact to the project. Issue management scenario can take place after status reporting scenario, or it can take place on as needed basis during project execution.
-Systems and data flow of the scenario are described in [Issue management](#issue-management-1).
+Systems and data flow of the scenario are described in [Appendix A.3.7 Issue management](#issue-management-1).
 
 **Preconditions**
 

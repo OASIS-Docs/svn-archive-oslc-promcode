@@ -86,7 +86,7 @@ Unit: http://example.com/unit#Defect
 
 This scenario illustrates how OSLC PROMCODE 1.0 may be used in the
 process of starting a project. 
-The corresponding use case is described in [Project Planning](#project-planning).
+The corresponding use case is described in [7.2 Project Planning](#project-planning).
 
 Project planning is the first phase in the lifecycle of a project.
 
@@ -446,7 +446,7 @@ The following sequence diagram summarizes Project Planning scenario:
 ### Project Start
 
 This scenario illustrates how OSLC PROMCODE 1.0 may be used for starting a project. 
-The corresponding use case is described in [Project Start](#project-start).
+The corresponding use case is described in [7.3.1 Project Start](#project-start).
 
 Project start is the first phase of project execution and control use case.
 
@@ -575,7 +575,7 @@ The following sequence diagram summarizes Project Start scenario:
 
 This scenario illustrates how OSLC PROMCODE 1.0 can be used in the
 process of status reporting.
-The corresponding use case  is described in [Status reporting](#status-reporting).
+The corresponding use case  is described in [7.3 2 Status reporting](#status-reporting).
 
 #### Scenario
 
@@ -768,19 +768,19 @@ The following sequence diagram summarizes Status reporting scenario:
 
 ###  Review and actions for schedule problems
 
-The corresponding use case is described in [Review and actions for schedule problems](#review-and-actions-for-schedule-problems).
+The corresponding use case is described in [7.3.3 Review and actions for schedule problems](#review-and-actions-for-schedule-problems).
 This use case doesn't have any interaction with systems. 
 
 
 ### Review and actions for quality problems
 
-The corresponding use case is described in [Review and actions for quality problems](#review-and-actions-for-quality-problems)
+The corresponding use case is described in [7.3.4 Review and actions for quality problems](#review-and-actions-for-quality-problems)
 This use case doesn't have any interaction with systems. 
 
 ### Risk Management
 
 This scenario illustrates how OSLC PROMCODE 1.0 can be used in the process of risk management.
-The corresponding use case is described in [Risk management](#risk-management)
+The corresponding use case is described in [7.3.6 Risk management](#risk-management)
 
 #### Scenario
 
@@ -948,7 +948,7 @@ The following sequence diagram summarizes Risk Management scenario:
 ### Issue Management
 
 This scenario illustrates how OSLC PROMCODE 1.0 may be used in the process of issue management.
-The corresponding use case is described in [Issue management](#issue-management)
+The corresponding use case is described in [7.3.7 Issue management](#issue-management)
 
 #### Scenario
 
@@ -1106,7 +1106,7 @@ The following sequence diagram summarizes Issue Management scenario:
 ### Plan Change
 
 This scenario illustrates how OSLC PROMCODE 1.0 may be used in the process of plan change.
-The corresponding use case is described in [Plan Change](#plan-change).
+The corresponding use case is described in [7.3.5 Plan Change](#plan-change).
 
 #### Scenario
 
@@ -1245,7 +1245,7 @@ The following sequence diagram summarizes Plan Change scenario:
 ###  Project Closing
 
 This scenario illustrates how OSLC PROMCODE 1.0 may be used in the process of project closing.
-The corresponding use case is described in [Project Closing](#project-closing).
+The corresponding use case is described in [7.4 Project Closing](#project-closing).
 
 #### Scenario
 

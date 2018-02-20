@@ -16,7 +16,7 @@ requests which returns the resource with their contents URI as
 new corresponding resource as their contents.
 
 A `Measure` resource is an inline resource which can exist inside of an
-`Artifact` resource or a `Measurement` resource. Thus it only accepts GET
+`Artifact` resource or a `Measurement` resource. Thus it accepts only a GET
 request which returns the contents.  To provide support of updating
 `Measure` resources, PROMCODE servers MAY support PUT or PATCH (or
 both) on `Artifact` or `Measurement` resources.
@@ -25,7 +25,7 @@ Top-level resources are represented as references for the range of
 properties. PROMCODE servers MAY support POST request on
 corresponding containers to create, PUT/PATCH request on their URL to
 update, DELETE on their URL to remove them. PROMCODE servers MUST
-provide GET request support to provide the contents.
+support GET request to retrieve the contents.
 
 PROMCODE servers support following HTTP requests for PROMCODE
 resources. PROMCODE servers MUST support GET requests and MAY support
@@ -43,13 +43,13 @@ PUT, POST, PATCH and DELETE requests.
   <td rowspan=4>Container</td>
   <td rowspan=4>`ProjectContainer`, `PlanContainer`, <BR>`ReportContainer`, `RiskCollectionContainer`, <BR>`IssueCollectionContainer`, `MeasurementContainer`, <BR>`ArtifactContainer`, `ScopeItemContainer`, <BR>`WorkItemContainer`, `RiskContainer`, <BR>`IssueConatiner`</td>
   <td>GET(MUST)</font></td>
-  <td>Returns container resource including its ldp:contains
+  <td>Returns the container resource including its ldp:contains
   contents' URI.</td>
  </tr>
  <tr>
   <td>POST</td>
-  <td>Generates resources. However, generating container
-  resources are not supported.</td>
+  <td>Generates resources. Generating container
+  resources is not supported.</td>
  </tr>
  <tr>
   <td>PUT/PATCH</td>
@@ -69,7 +69,7 @@ PUT, POST, PATCH and DELETE requests.
   <td rowspan='4'>Inline Resource</td>
   <td rowspan='4'>`Measure`</td>
   <td>GET(MUST)</td>
-  <td>GET request for `Measure` resources returns `Measure` resources as inline resources of an `Artifact` or a `Measurement`.</td>
+  <td>GET request for a `Measure` resource returns the `Measure` resource as an inline resource of an `Artifact` or a `Measurement`.</td>
  </tr>
  <tr>
   <td>POST</td>
@@ -118,16 +118,15 @@ Neither `ManagedItem` nor `ManagedItemCollection` has a container.
 These resources exist when server starts its operations.
 These resources are used to define "subclass resources" by extending their properties in the resource shapes of their subclass resources.
 
-GET operations of `ManagedItemCollection` should support a flag `generateDocument` to return document representation of the collection. 
+GET operations of `ManagedItemCollection` `SHOULD` support a flag `generateDocument` to return document representation of the collection. 
 This applies to GET operations of `Plan`, `Report`, `RiskCollection` and `IssueCollection`.
 When the flag is set to `True`, GET returns a document that represents the collection regardless of its representation.
 If the flag is set to `False`, it returns the representation of the property of the collection defined.
 
 ## Resource Shape
 
-### Conventions
 
-In this section, Resource Shape is represented in RDF+Turtle format [[!turtle-20140225]].  The common URI prefixes given in [RDF Namespaces](#rdf-namespaces) are used throughout this section. When there is no prefix, it is assumed that there is a prefix <code>oslc_promcode:</code>. Declaring prefixes is done as in the following example.
+In this section, a resource shape is represented in RDF+Turtle format [[!turtle-20140225]].  The common URI prefixes given in [RDF Namespaces](#rdf-namespaces) are used throughout this section. When there is no prefix, it is assumed that there is a prefix <code>oslc_promcode:</code>. Declaring prefixes is done as in the following example.
 
 ~~~~~{.example}
     @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -164,7 +163,7 @@ A `Project` resource represents the information of a project including the proje
 
 ### ManagedItem
 
-`ManagedItem` represents resource shape that describes properties common to five specific kinds of managed entities, i.e., `ScopeItem`, `WorkItem`, `Artifact`, `Risk`, and `Issue`.
+`ManagedItem` represents resource shape that describes properties common to five types of resources, i.e., `ScopeItem`, `WorkItem`, `Artifact`, `Risk`, and `Issue`.
 
 <div title='Shape of ManagedItem' 
  data-include='./manageditemshape.ttl' 
@@ -339,7 +338,7 @@ resource.
 
 ### ManagedItemCollection
 
-`ManagedItemCollection` represents common properties of four kinds of collections of managed entities, i.e., `Plan`, `Report`, `RiskCollection`, and `IssueCollection`. A `ManagedItemCollection` must belong to a `Project`.
+`ManagedItemCollection` represents common properties of four types of collections of resources, i.e., `Plan`, `Report`, `RiskCollection`, and `IssueCollection`. A `ManagedItemCollection` must belong to a `Project`.
 
 <div title='Shape of ManagedItemCollection' 
  data-include='./manageditemcollectionshape.ttl' 
