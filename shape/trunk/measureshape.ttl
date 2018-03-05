@@ -24,14 +24,14 @@
 
 <#value> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:value ;
-    dcterms:description "<code>value</code> is a property of a <code>Measure</code> resource. It is either the actual value of a <code>Measurement</code> resourece or the target value of an <code>Artifact</code> resource.";
+    dcterms:description "<code>value</code> is a property of a <code>Measure</code> resource. It is either the actual value of a <code>Measurement</code> resource or the target value of an <code>Artifact</code> resource.";
     oslc:name "value" ;
     oslc:valueType xsd:decimal ;
     oslc:occurs oslc:Exactly-one .
 
 <#unitOfMeasure> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:unitOfMeasure ;
-    dcterms:description "<code>unitOfMeasure</code> is property that defines a unit of measure of this <code>Measure</code> resource. The value is any resource, but is expected to have information on the unit of mesure of this <code>Measure</code> resource, describing whether the metric is a rate, a ratio, a quantity, a time, etc.";
+    dcterms:description "<code>unitOfMeasure</code> is a property that defines a unit of measure of this <code>Measure</code> resource. The value is any resource, but is expected to have information on the unit of measure of this <code>Measure</code> resource, describing whether the metric is a rate, a ratio, a quantity, a time, etc.";
     oslc:name "unitOfMeasure" ;
     oslc:occurs oslc:Zero-or-one ;
     oslc:valueType oslc:Resource

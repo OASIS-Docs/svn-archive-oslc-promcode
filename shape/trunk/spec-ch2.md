@@ -2,7 +2,7 @@
 
 ## PRMCODE Software Architecture
 
-Figure 3 illustrates  PROMCODE software architecture that implements the PROMCODE specification. The goal of the PROMCODE software architecture is to enable the exchange of the project management data through the PROMCODE specification between multiple organizations that may use different data models of project management with different tools and methods.
+Figure 3 illustrates the PROMCODE software architecture that implements the PROMCODE specification. The goal of the PROMCODE software architecture is to enable the exchange of the project management data through the PROMCODE specification between multiple organizations that may use different data models of project management with different tools and methods.
 
 The PROMCODE software architecture assumes OSLC Core 3.0 [[!OSLCCore3]] as the underlying platform. Therefore, the PROMCODE resource is defined based on the OSLC Core 3.0. In particular, the PROMCODE software architecture follows the version compatibility described in the OASIS OSLC Core Version 3.0.
 
@@ -66,10 +66,10 @@ and notes in this specification are non-normative. Everything else in this speci
 *  6. PROMCODE Resource Definitions: **normative**
 *  7. Use Cases and Scenarios: **non-normative**
 *  8. Conformance: **normative** 
-*  A. Systems and Data Flow for Scenarios: **non-normative**
-*  B. Change History: **non-normative**
-*  C. Acknowledgments: **non-normative**
-*  D. References: **normative and non-normative**
+*  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Appendix A. Systems and Data Flow for Scenarios: **non-normative**
+*  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Appendix B. Change History: **non-normative**
+*  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Appendix C. Acknowledgments: **non-normative**
+*  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Appendix D. References: **normative and non-normative**
 
 
 #Terminology

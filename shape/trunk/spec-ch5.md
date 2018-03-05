@@ -3,11 +3,11 @@
 Property value types that are not defined in the following sections,
 are defined in [[!OSLCCore3]].
 Descriptions of resources in this chapter assume the use of LDP containers [[!LDP]]. 
-For implementation based on OSLC 2.0, resources needed are the subset of all the resources except containers.
+For implementation based on OSLC 2.0, the resources needed are the subset of all the resources except containers.
 
 ## HTTP Requests on PROMCODE Resources
 
-Class as defined in [[!rdf-schema]] is used as a grouping of resources in PROMCODE.  Every PROMCODE resource is a member of some class and has a type property whose value is the class it belongs to.  PROMCODE resources are categorized into three kinds: containers when they are used,
+Class as defined in [[!rdf-schema]] is used as a grouping of resources in PROMCODE.  Every PROMCODE resource is a member of any class and has a type property whose value is the class it belongs to.  PROMCODE resources are categorized into three kinds: containers when they are used,
 inline resources, and top-level resources.
 
 Containers are LDP container resources. Containers MUST accept GET
@@ -110,13 +110,12 @@ PUT, POST, PATCH and DELETE requests.
  </tr>
 </table>
 
-In addition to these resources explained, there are two additional resources used in this specification: `ManagedItem` and `ManagedItemCollection`.
+In addition to these resources explained, there are two additional resource types used in this specification: `ManagedItem` and `ManagedItemCollection`.
 These are used as "abstract class" of some top-level resources.
-More specifically, `ManagedItem` is a resource that abstracts common properties of `ScopeItem`, `WorkItem`, `Artifact`, `Issue` and `Risk`. 
+More specifically, `ManagedItem` is a resource type that abstracts common properties of `ScopeItem`, `WorkItem`, `Artifact`, `Issue` and `Risk`. 
 Also, `ManagedItemCollection` abstracts common properties of `Plan`, `Report`, `RiskCollection` and `IssueCollection`.
 Neither `ManagedItem` nor `ManagedItemCollection` has a container.
-These resources exist when server starts its operations.
-These resources are used to define "subclass resources" by extending their properties in the resource shapes of their subclass resources.
+These resource types are used to define "subclass resources" by extending their properties in the resource shapes of their subclass resources.
 
 GET operations of `ManagedItemCollection` `SHOULD` support a flag `generateDocument` to return document representation of the collection. 
 This applies to GET operations of `Plan`, `Report`, `RiskCollection` and `IssueCollection`.
@@ -152,7 +151,7 @@ to a `ProjectContainer` resource.
  data-include-format='html'></div> 
 
 ### Project
-A `Project` resource represents the information of a project including the project description, a project identifier, its description, planned and actual dates of its duration and other information.
+A `Project` resource represents the information on a project, including the project description, a project identifier, its description, planned and actual dates of its duration and other information.
 
 <div title='Shape of Project' 
  data-include='./projectshape.ttl' 
@@ -268,7 +267,7 @@ A `Measure` resource describes an observed result of measurable quality of a wor
  data-include-replace='true' 
  data-include-format='html'></div> 
 
-There is work by the OSLC working group on estimation and measurement [[EMS]]. The work, however, has not reached the level of approved standard by OSLC, and is currently inactive. PROMCODE uses its framework and therefore, definitions of `Measure` with its properties are included in the resource definition as well as in the vocabulary of PROMCODE.
+There is a work by the OSLC working group on estimation and measurement [[EMS]]. The work, however, has not reached the level of approved standard by OSLC, and is currently inactive. PROMCODE uses its framework and therefore, definitions of `Measure` with its properties are included in the resource definition as well as in the vocabulary of PROMCODE.
 
 ### RiskContainer
 
@@ -398,7 +397,7 @@ A `PlanContainer` resource is a container for `Plan` resources. A
 
 ### Plan
 
-A `Plan` resource is a collection in a project that collects `ScopeItems` resources, `WorkItems` resources, and `Artifacts` resources. Each `Artifacts` resource in the collection has association with `Measures` resources.
+A `Plan` resource is a collection in a project that collects `ScopeItem` resources, `WorkItem` resources, and `Artifact` resources. Each `Artifact` resource in the collection has association with `Measure` resources.
 
 <div title='Shape of Plan' 
  data-include='./planshape.ttl' 
@@ -422,9 +421,9 @@ a `ReportContainer` resource.
 
 ### Report
 
-A `Report` resource is a collection in a project that collects `ScopeItems` resources, `WorkItems` resources, and `Artifacts` resources. Each `Artifact` resource has association with `Measurements` resources and `Measures` resources. A `Report` resource has a link to a `Plan` resource for correspondence. The set of the resources in the collection of the `Report` resource must be a subset of the resources of the collection defined by the `Plan` resource.
+A `Report` resource is a collection in a project that collects `ScopeItem` resources, `WorkItem` resources, and `Artifact` resources. Each `Artifact` resource has an association with `Measurement` resources and `Measure` resources. A `Report` resource has a link to a `Plan` resource for correspondence. The set of the resources in the collection of the `Report` resource must be a subset of the resources of the collection defined by the `Plan` resource.
 
-A `Report` resource is used to represent the situation of the project described by the `Project` resource on a specific date with progress information in the form of actual values of date properties of `WorkItems` resources and measurements of `Artifact` resources.
+A `Report` resource is used to represent the situation of the project described by the `Project` resource on a specific date with progress information in the form of actual values of date properties of `WorkItem` resources and measurements of `Artifact` resources.
 
 <div title='Shape of Report' 
  data-include='./reportshape.ttl' 

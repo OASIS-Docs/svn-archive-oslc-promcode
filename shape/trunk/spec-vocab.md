@@ -10,18 +10,11 @@
 </blockquote>
 </p><p>
 <strong>Description:</strong>
-<p>The OSLC PROMCODE vocabulary defines scope items, work items, artifacts, issues &#13;
+<p>The OSLC PROMCODE vocabulary defines plans, reports, scope items, work items, artifacts, issues &#13;
 and other related project management concepts that arise in contracted delivery projects.&#13;
 In contracted delivery, an acquirer specifies work to be performed by a supplier.&#13;
 This is a DRAFT vocabulary. It is under review by the OASIS OSLC PROMCODE Technical Committee.</p>
-</p><div class="seeAlso">
-<strong>See Also:</strong>
-<ul>
-<li>
-<a href="https://www.oasis-open.org/apps/org/workgroup/oslc-promcode/">https://www.oasis-open.org/apps/org/workgroup/oslc-promcode/</a>
-</li>
-</ul>
-</div>
+</p>
 					
 
 

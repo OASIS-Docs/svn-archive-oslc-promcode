@@ -12,7 +12,7 @@ PROMCODE specification constitutes the approach outlined in this document and in
 ## Background and Motivation
 
 Global software delivery is commonplace today. 
-With ever increasing pressure on the delivery of software projects for faster delivery, lower cost, and improved quality, it is becoming common for software delivery to be performed by collaboration of multiple organizations. 
+With ever increasing pressure on the delivery of software projects for faster delivery, lower cost, and improved quality, it is becoming common for software delivery to be performed with collaboration of multiple organizations. 
 Effective collaboration between the multiple organizations requires activities to be managed and data to be shared across organizational boundaries. 
 The management of software delivery can be highly challenging due to the diversity of the development processes, methods, tools and platforms used by organizations participating in the project [[SPMC]]. 
 As a result, both the data to be shared and the management practiced are usually unique to each organization. 
@@ -26,7 +26,7 @@ PROMCODE leverages OSLC Core specification [[OSLCCore3]] and defines a common in
 The PROMCODE specification is intended to provide a common interface to exchange the project management (PM) data across the organizational boundaries. 
 Figure 1 illustrates a generic model of collaborative software development. 
 A set of organizations, including *A, B<sub>1</sub>, …, B<sub>n</sub>, C<sub>1,1</sub>, …, C<sub>1,m</sub>, …,C<sub>n,m</sub>*, are working together to deliver a software system. Each organization employs own management process, tools and data model. Therefore, we assume the schema of management data and its management tool of each organization is different.
-As a generic collaboration model, two roles are assumed between any two organizations working together, that is, acquirer and supplier. 
+As a generic collaboration model, the two roles are assumed between any two organizations working together, that is, acquirer and supplier. 
 The goal of PROMCODE specification is to provide an open standard interface to exchange the management data between an acquirer and a supplier. In many real situations, each organization uses its own management data schema and management tools.
 
 <figure id="fig-collaborative-software-development">
@@ -36,7 +36,7 @@ The goal of PROMCODE specification is to provide an open standard interface to e
 
 To meet the goal, the PROMCODE specification defines a solution of two layers as illustrated in Fig. 2. 
 The left-hand column represents the project management space and right-hand column does the corresponding OSLC Resource Definition in RDF [[!rdf11-concepts]]. The upper layer is the PROMCODE Specification and the lower layer is the Project-Specific Definitions.
-The PROMCODE Domain Model is an abstract definition of the structure of the project management data to be exchanged. The PROMCODE Domain Model is formulated for contracted delivery derived from the project management knowledge [[PMBOK5]] and practices of contracted delivery of software [[PROMCODE13]],[[PROMCODE14]].
+The PROMCODE Domain Model is an abstract definition of the structure of the project management data to be exchanged. The PROMCODE Domain Model is formulated for contracted delivery derived from the project management knowledge [[PMBOK5]] and practices of contracted delivery of software [[PROMCODE13]], [[PROMCODE14]].
 The PROMCODE Resource Definition is a representation of the PROMCODE Domain Model in terms of OSLC Resource Definition in RDF.
 For a specific project, the PROMCODE Domain Model is specialized to the Project-Specific Model, which extends the PROMCODE Domain Model. 
 

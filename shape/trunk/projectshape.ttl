@@ -49,7 +49,7 @@
     .
 <#dcterms-description> a oslc:Property ;
     oslc:propertyDefinition dcterms:description;
-    dcterms:description "<code>dcterms:description</code> is a property of a <code>Project</code> resource to help human understand the project." ;
+    dcterms:description "<code>dcterms:description</code> is a property of a <code>Project</code> resource to help a human understand the project." ;
     oslc:name "description";
     oslc:occurs oslc:Zero-or-one;
     oslc:valueType rdf:XMLLiteral ;

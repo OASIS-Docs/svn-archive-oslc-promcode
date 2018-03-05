@@ -91,14 +91,14 @@
 
 <#dcterms-description> a oslc:Property ;
 	oslc:propertyDefinition dcterms:description ;
-	dcterms:description "<code>dcterms:description</code> is a property to help human understand the resource.";
+	dcterms:description "<code>dcterms:description</code> is a property to help a human understand the resource.";
 	oslc:name "description" ;
 	oslc:valueType rdf:XMLLiteral ;
 	oslc:occurs oslc:Zero-or-one .
 
 <#dcterms-identifier> a oslc:Property ;
     oslc:propertyDefinition dcterms:identifier ;
-    dcterms:description "A unique identifier for the resource.";
+    dcterms:description "A unique identifier for the <code>Artifct</code> resource.";
 	oslc:name "identifier" ;
 	oslc:valueType xsd:string;
 	oslc:occurs oslc:Exactly-one .

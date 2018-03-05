@@ -31,12 +31,12 @@
 :
 	a owl:Ontology ;
 	dcterms:title "OASIS OSLC Lifecycle Integration for Project Management of Contracted Delivery (OSLC PROMCODE) Vocabulary" ;
-	dcterms:description """The OSLC PROMCODE vocabulary defines scope items, work items, artifacts, issues 
+	dcterms:description """The OSLC PROMCODE vocabulary defines plans, reports, scope items, work items, artifacts, issues 
 and other related project management concepts that arise in contracted delivery projects.
 In contracted delivery, an acquirer specifies the work to be performed by a supplier.""" ;
 	rdfs:label "OSLC PROMCODE" ;
-	rdfs:seeAlso <https://www.oasis-open.org/apps/org/workgroup/oslc-promcode/> ;
-	dcterms:source <https://www.oasis-open.org/apps/org/workgroup/oslc-promcode/> ;
+#	rdfs:seeAlso <https://www.oasis-open.org/apps/org/workgroup/oslc-promcode/> ;
+#	dcterms:source <https://www.oasis-open.org/apps/org/workgroup/oslc-promcode/> ;
 	dcterms:license <https://www.oasis-open.org/policies-guidelines/ipr> ;
 	dcterms:dateCopyrighted "2014" .
 	
@@ -66,7 +66,7 @@ consequences for the Project, such as a schedule delay.""" .
 	rdfs:isDefinedBy : ;
 	rdfs:label "IssueCollection" ;
 	rdfs:comment """IssueCollection is a subclass of ManagedItemCollection. An IssueCollection resource is a collection of Issue resources. Once an Issue resource is collected, it continues to be included in the collection regardless of its state value.
-A collection  may collect all Issues resources to be shared in the project on a specific date, It also may collect certain Issues resources of some category, such as certain status, priority, those related to anScopeItem resource, and so on.""" .
+A collection  may also collect all Issues resources to be shared in the project on a specific date, It also may collect certain Issues resources of some categories, such as certain status, priority, those related to a ScopeItem resource, and so on.""" .
 
 :IssueCollectionContainer
 	a rdfs:Class ;
@@ -85,8 +85,8 @@ An IssueCollection resource can be created by sending an HTTP POST request to an
 	a rdfs:Class ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "ManagedItemCollection" ;
-	rdfs:comment """A ManagedItemCollection resource is a collection of ManagedItems of a specific interest. 
-A resource in the collection can be of any subclass of ManagedItems, that is, ScopeItem, WorkItem, Artifact, Issue, or Risk.  
+	rdfs:comment """A ManagedItemCollection resource is a collection of ManagedItem resources of a specific interest. 
+A resource in the collection can be a resource of any subclass of ManagedItems, that is, ScopeItem, WorkItem, Artifact, Issue, or Risk.  
 ManagedItemCollection has four concrete subclasses which are Plan, Report, IssueCollection, and RiskCollection. 
 A ManagedItemCollection resource is linked to a Project resource it belongs to. """ .
 
@@ -156,7 +156,7 @@ A Measurement resource can be created by sending an HTTP POST request to a Measu
 	rdfs:subClassOf :ManagedItemCollection ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "Plan" ;
-	rdfs:comment """A Plan resource is a collection of ScopeItem resources, WorkItem resources and Artifact resources with associated Measure resources that is agreed on between the acquirer and suppliers at project initiation.
+	rdfs:comment """A Plan resource is a collection of ScopeItem resources, WorkItem resources and Artifact resources with associated Measure resources. A Plan resource represents a project plan that is agreed on between the acquirer and suppliers at project initiation.
 	Plan is a subclass of ManagedItemCollection. """.
 :PlanContainer
 	a rdfs:Class ;
@@ -169,7 +169,7 @@ A Plan resource can be created by sending an HTTP POST request to a PlanContaine
 	a rdfs:Class ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "Project" ;
-	rdfs:comment """A Project resource represents the information of the project including the name of the project, the descriptions of the project, and progress of the project.
+	rdfs:comment """A Project resource represents the information on the project including the name of the project, the descriptions of the project, and start and end dates, both planned and actual, of the project.
 A Project resource also specifies the metric and the unit type of size of ScopeItem resources because they should be unique in a project. """ .
 
 :ProjectContainer
@@ -262,7 +262,7 @@ The set of all WorkItem resources in a project may form a work breakdown structu
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "actualStartDate" ;
-	rdfs:comment """actualStartDate is  either a property of a WorkItem resource or a Project resourece.
+	rdfs:comment """actualStartDate is  either a property of a WorkItem resource or a Project resource.
 It is the actual start date of the work described by the WorkItem resource or of the project described by the Project resource.
 Its value is a date-time.""" ;
 	rdfs:domain :Project ;
@@ -284,7 +284,7 @@ This relation is used to identify which collection belongs to which project.""" 
 	rdfs:isDefinedBy : ;
 	rdfs:label "collects" ;
 	rdfs:comment """collects is a relation between a ManagedItemCollection resource and ManagedItem resources. 
-A Plan resource and a Report resource collects any combination of resources of ScopeItem, WorkItem and Artifact.
+A Plan resource and a Report resource collect any combination of resources of ScopeItem, WorkItem and Artifact.
 An IssueCollection resource collects only Issue resources and a RiskCollection collects only Risk resources.""" ;
 	rdfs:domain :ManagedItemCollection ;
 	rdfs:range :ManagedItem .
@@ -410,7 +410,7 @@ Its value is a date-time.""" ;
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "latestMeasurement" ;
-	rdfs:comment """latestMeasurement is a relation between an Artifact resource and a Measurement resource. The Measurement resource represents the lastest measurement.""" ;
+	rdfs:comment """latestMeasurement is a relation between an Artifact resource and a Measurement resource. The Measurement resource represents the latest measurement.""" ;
 	rdfs:domain :Measurement ;
 	rdfs:range :Artifact .
 
@@ -461,7 +461,7 @@ One Measurement observes zero or many Measures.""" ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "plannedEndDate" ;
 	rdfs:comment """plannedEndDate is either a property of a WorkItem resource or a Project resource.
-It is the planned end date of the work described by the WorkItem resource or of the project described by the Projet resource.
+It is the planned end date of the work described by the WorkItem resource or of the project described by the Project resource.
 Its value is a dateTime.""" ;
 	rdfs:domain :WorkItem .
 
@@ -476,8 +476,8 @@ Its value is a dateTime.""" ;
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "plannedStartDate" ;
-	rdfs:comment """plannedStartDate is either a property of a WorkItem resource or a Project resource.
-It is the planned start date of the work described by the WorkItem resource or of the project described by the Projet resource.
+	rdfs:comment """plannedStartDate is either a property of a WorkItem resource or of a Project resource.
+It is the planned start date of the work described by the WorkItem resource or of the project described by the Project resource.
 Its value is a dateTime.""" ;
 	rdfs:domain :WorkItem .
 	
@@ -534,7 +534,7 @@ This person may or may not actually do the required work.""" ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "requiredBy" ;
 	rdfs:comment """requiredBy is a relation either between a WorkItem resource and an Artifact resource, or between a WorkItem resource and a ScopeItem resource.
-A WorkItem resource, such as reviewing design, is required by producing an Artifact resource such as a review record.
+A WorkItem resource, such as reviewing the design, is required by producing an Artifact resource such as a review record.
 A WorkItem resource may also be required to implement the scope described by a ScopeItem resource.""" ;
 	rdfs:domain :WorkItem ;
 	rdfs:range :Artifact ;
@@ -552,7 +552,7 @@ A WorkItem resource may also be required to implement the scope described by a S
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "sequenceNumber" ;
-	rdfs:comment """sequenceNumber is a unique number which represents the postion of the resource in a sequential order of all the resources of each subclass of ManagedItem.""" ;
+	rdfs:comment """sequenceNumber is a unique number which represents the position of the resource in a sequential order of all the resources of each subclass of ManagedItem.""" ;
 	rdfs:domain :ManagedItem .
 
 :stateOfIssue

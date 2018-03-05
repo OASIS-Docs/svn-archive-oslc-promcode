@@ -67,7 +67,7 @@ A WorkItem entity is a managed unit of activity required to implement a ScopeIte
 
 Progress of a WorkItem entity is managed by comparing planned and actual dates on which it is started and ended.
 
-A WorkItem entity can be decomposed into finer grained WorkItem entities to be used in detailed management. A coarse grained WorkItem entity is used to aggregate a set of finer grained WorkItem entities.
+A WorkItem entity can be decomposed into finer grained WorkItem entities to be used in detailed management. A coarse grained WorkItem entity is used to aggregate a set of fine grained WorkItem entities.
 
 - Super Class
     - ManagedItem
@@ -160,7 +160,7 @@ ManagedItem is a super class which abstracts five classes, that is, ScopeItem, W
 
 ### Plan
 
-A plan is a collection, or a snapshot, of managed entities which is agreed on between an acquirer and a supplier at project initiation and at the timing when a plan is changed. 
+A plan is a collection, or a snapshot, of managed entities which is agreed on between an acquirer and a supplier at the project initiation and on the timing when a plan is changed. 
 
 A Plan entity is a ManagedItemCollection entity which is a collection of planned ScopeItem, WorkItem, and Artifact entities together with targeting Measure entities. 
 
@@ -185,9 +185,9 @@ A Report entity is a ManagedItemCollection entity which is a collection of Scope
 A risk collection is a collection, or a snapshot, of risks. 
 
 Only Risk entities can be collected in a RiskCollection entity. It may collect all
-Risk entities of the project on a specific date, all Risk entities of some category
+Risk entities of the project on a specific date, all Risk entities of some categories
 such as those in certain state or those with priority above some value, and all
-Risk entities related to specific ScopeItem entity.
+Risk entities related to the specific ScopeItem entity.
 
 - Super Class
     - ManagedItemCollection
@@ -197,9 +197,9 @@ Risk entities related to specific ScopeItem entity.
 An issue collection is a collection, or a snapshot, of issues. 
 
 Only Issue entities can be collected in an IssueCollection entity. It may collect all
-Issue entities of the project on a specific date, all Issue entities of some category
+Issue entities of the project on a specific date, all Issue entities of some categories
 such as those in certain state or those with priority above some value, and all
-Issue entities related to specific ScopeItem entity.
+Issue entities related to the specific ScopeItem entity.
 
 - Super Class
     - ManagedItemCollection

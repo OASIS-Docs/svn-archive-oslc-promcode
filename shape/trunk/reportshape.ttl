@@ -46,13 +46,13 @@
     oslc:occurs oslc:Zero-or-one .
 <#dcterms-description> a oslc:Property ;
 	oslc:propertyDefinition dcterms:description ;
-	dcterms:description "<code>dcterms:description</code> is a property to help human understand the resource.";
+	dcterms:description "<code>dcterms:description</code> is a property to help a human understand the resource.";
 	oslc:name "description" ;
 	oslc:valueType rdf:XMLLiteral ;
 	oslc:occurs oslc:Zero-or-one .
 <#dcterms-date> a oslc:Property ;
     oslc:propertyDefinition dcterms:date ;
-    dcterms:description "A date on which this <code>Report</code> resource collects member resoruces." ;
+    dcterms:description "A date on which this <code>Report</code> resource collects member resources." ;
     oslc:name "date" ;
     oslc:valueType xsd:dateTime ;
     oslc:occurs oslc:Zero-or-one .

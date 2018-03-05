@@ -44,7 +44,7 @@
     oslc:occurs oslc:Zero-or-one .
  <#dcterms-description> a oslc:Property ;
 	oslc:propertyDefinition dcterms:description ;
-	dcterms:description "<code>dcterms:description</code> is a property to help human understand the resource.";
+	dcterms:description "<code>dcterms:description</code> is a property to help a human understand the resource.";
 	oslc:name "description" ;
 	oslc:valueType rdf:XMLLiteral ;
 	oslc:occurs oslc:Zero-or-one .

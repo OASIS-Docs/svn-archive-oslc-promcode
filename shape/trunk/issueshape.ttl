@@ -39,7 +39,7 @@
 
 <#stateOfIssue> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:stateOfIssue;
-    dcterms:description "<code>stateOfIssue</code> is a property that defines the state of an <code>Issue</code> resource. The value is any resource, but is expected to describe its state such as open, ation taken, monitored and closed, to represent the state of issue." ;
+    dcterms:description "<code>stateOfIssue</code> is a property that defines the state of an <code>Issue</code> resource. The value is any resource, but is expected to describe its state such as open, action taken, monitored and closed, to represent the state of issue." ;
     oslc:name "stateOfIssue";
     oslc:occurs oslc:Zero-or-one;
     oslc:valueType oslc:AnyResource
@@ -61,7 +61,7 @@
 
 <#dcterms-description> a oslc:Property ;
 	oslc:propertyDefinition dcterms:description ;
-	dcterms:description "<code>dcterms:description</code> is a property to help human understand the <code>Issue</code> resource.";
+	dcterms:description "<code>dcterms:description</code> is a property to help a human understand the <code>Issue</code> resource.";
 	oslc:name "description" ;
 	oslc:valueType rdf:XMLLiteral ;
 	oslc:occurs oslc:Zero-or-one .

@@ -8,7 +8,7 @@ PROMCODE servers and clients MUST be compliant with both the
 [[!OSLCCore3]] specification and the PROMCODE specification, 
 and SHOULD follow all the guidelines and recommendations in both of these specifications. 
 
-The following sections describe further restrictions and guidance on requirements of [[!OSLCCore3]]. 
+The following sections describe further restrictions and guidance on the requirements of [[!OSLCCore3]]. 
 
 ## Namespaces
 
@@ -19,8 +19,8 @@ namespace prefix `oslc_promcode`. Also, the common URL prefixes given there are 
 ## Service Discovery
 
 There are two approaches described in the OSLC Core Version 3.0 Discovery specification [[!OSLCCore3-Discovery]]. 
-A PROMCODE server SHOULD support dynamic incremental discovery which utilizes LDP containers [[!LDP]], 
-and MAY support static up-front discovery which is compatible with [[!OSLCCore2]].
+A PROMCODE server SHOULD support the dynamic incremental discovery which utilizes LDP containers [[!LDP]], 
+and MAY support the static up-front discovery which is compatible with [[!OSLCCore2]].
 
 ### Root Resource
 
@@ -62,7 +62,7 @@ For discovery of [MeasurementContainer](#measurementcontainer), an [Artifact] re
 Once the existence of each container is assured, the client can send an HTTP OPTIONS message to the container to get a list of all the services supported for the resource created by the container. 
 In this way, a PROMCODE client communicates with a PROMCODE server to get the information on all the resource types the server supports and all the services supported for each of such resource types.
 
-Discovery for static up-front discovery is done as described in OSLC Core 2.0 [[!OSLCCore2]].
+The static up-front discovery is done as described in OSLC Core 2.0 [[!OSLCCore2]].
 
 ## Resource Operations
 
@@ -73,12 +73,12 @@ This section describes frequently used resource operations.
 A PROMCODE client can create a PROMCODE resource through a corresponding PROMCODE LDP container if the server supports the dynamic incremental discovery or through a corresponding creation factory if the server supports the static up-front discovery.
 For example, a [Plan](#plan-1) resource can be created by sending an HTTP POST request to the [PlanContainer](#plancontainer) resource or to an URL of creation factory for [Plan] resource advertised in Service resource. 
 
-Creation of a [Measure](#measure) resource is done as part of creation of an [Artifact] resource or a [Measurement](#measurement) resource as an inline resource. Therefore there is no need to use a container for [Measure] resources.
+Creation of a [Measure](#measure) resource is done as part of the creation of an [Artifact] resource or a [Measurement](#measurement) resource as an inline resource. Therefore there is no need to use a container for [Measure] resources.
 
-In a PROMCODE server which supports dynamic incremental discovery,
+In a PROMCODE server which supports the dynamic incremental discovery,
 
-* all the container resources for [PlanContainer](#plancontainer), [ReportContainer](#reportcontainer), [ScopeItemContainer](#scopeitemcontainer), [WorkItemContainer](#workitemcontainer), [ArtifactContainer](#artifactcontainer), [RiskContainer](#riskcontainer), [IssueContainer](#issuecontainer), [RiskCollectionContainer](#riskcollectioncontainer), and [IssueCollectionContainer](#issuecollectioncontainer) are created implicitly when a [Project] resource is created, and
-* a [MeasurementContainer](#measurementcontainer) resource is created implicitly when an [Artifact] resource is created.
+* the container resources [PlanContainer](#plancontainer), [ReportContainer](#reportcontainer), [ScopeItemContainer](#scopeitemcontainer), [WorkItemContainer](#workitemcontainer), [ArtifactContainer](#artifactcontainer), [RiskContainer](#riskcontainer), [IssueContainer](#issuecontainer), [RiskCollectionContainer](#riskcollectioncontainer), and [IssueCollectionContainer](#issuecollectioncontainer) are created implicitly when a [Project] resource is created, and
+* the [MeasurementContainer](#measurementcontainer) resource is created implicitly when an [Artifact] resource is created.
 
 ### Update Resources
 
@@ -92,8 +92,8 @@ A PROMCODE server MAY support HTTP DELETE method to delete resources. The detail
 
 Because a [Measure](#measure) resource is an inline resource, deleting an [Artifact] resource or a [Measurement] resource results in deleting the [Measure] resource implicitly. 
 
-Container resources for [PlanContainer], [ReportContainer], [ScopeItemContainer], [WorkItemContainer], [ArtifactContainer], [RiskContainer], [IssueContainer], [RiskCollectionContainer], and [IssueCollectionContainer] are deleted implicitly when the [Project] resource which links to the container resources is deleted.
-A [MeasurementContainer] resource is deleted implicitly when the [Artifact] resource which has the [MeasurementContainer] resource is deleted.
+The Container resources [PlanContainer], [ReportContainer], [ScopeItemContainer], [WorkItemContainer], [ArtifactContainer], [RiskContainer], [IssueContainer], [RiskCollectionContainer], and [IssueCollectionContainer] are deleted implicitly when the [Project] resource which links to the container resources is deleted.
+The [MeasurementContainer] resource is deleted implicitly when the [Artifact] resource which has the [MeasurementContainer] resource is deleted.
 
 ## Query Capabilities
 

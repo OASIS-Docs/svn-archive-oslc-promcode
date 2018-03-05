@@ -20,7 +20,7 @@
 
 <#identifiedBy> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:identifiedBy;
-    dcterms:description "<code>identifiedBy</code> is a relation between a <code>Risk</code> resource and a resource of tyep <code>ScopeItem</code>, <code>WorkItem</code>, <code>Artifact</code>, <code>Risk</code> or <code>Issue</code>. A <code>Risk</code> resource may be identified by one or more resources." ;
+    dcterms:description "<code>identifiedBy</code> is a relation between a <code>Risk</code> resource and a resource of type <code>ScopeItem</code>, <code>WorkItem</code>, <code>Artifact</code>, <code>Risk</code> or <code>Issue</code>. A <code>Risk</code> resource may be identified by one or more resources." ;
     oslc:name "identifiedBy" ;
     oslc:occurs oslc:Zero-or-many ;
     oslc:valueType oslc:Resource ;
@@ -39,7 +39,7 @@
 
 <#stateOfRisk> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:stateOfRisk;
-    dcterms:description "<code>stateOfRisk</code> is a property that defines the state of a <code>Risk</code> resource. The value is any resource, but is expected to describe its state such as open, action taken, monitored and closed, to represent the state of risk." ;
+    dcterms:description "<code>stateOfRisk</code> is a property that defines the state of a <code>Risk</code> resource. The value is any resource, but is expected to describe its state such as open, action taken, monitored and closed, to represent the state of the risk." ;
     oslc:name "stateOfRisk";
     oslc:occurs oslc:exactly-one;
     oslc:valueType oslc:AnyResource
@@ -61,7 +61,7 @@
 
 <#dcterms-description> a oslc:Property ;
 	oslc:propertyDefinition dcterms:description ;
-	dcterms:description "<code>dcterms:description</code> is a property to help human to understand the resource.";
+	dcterms:description "<code>dcterms:description</code> is a property to help a human to understand the resource.";
 	oslc:name "description" ;
 	oslc:valueType rdf:XMLLiteral ;
 	oslc:occurs oslc:Zero-or-one .

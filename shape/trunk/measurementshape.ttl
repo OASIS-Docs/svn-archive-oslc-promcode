@@ -38,7 +38,7 @@
 
 <#observes> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:observes;
-    dcterms:description "<code>observes</code> is a relation bewteen a <code>Measurement</code> resource and a <code>Measure</code> resource. One <code>Measurement</code> resource observes zero or many <code>Measure</code> resources. These <code>Measure</code> resources are inline resources of the <code>Measurement</code> resource." ;
+    dcterms:description "<code>observes</code> is a relation between a <code>Measurement</code> resource and a <code>Measure</code> resource. One <code>Measurement</code> resource observes zero or many <code>Measure</code> resources. These <code>Measure</code> resources are inline resources of the <code>Measurement</code> resource." ;
     oslc:name "observes";
     oslc:occurs oslc:Zero-or-many;
     oslc:valueType oslc:Resource;
