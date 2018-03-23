@@ -351,7 +351,7 @@ Content-Type: text/turtle
 <>
   a oslc_promcode:Artifact ;
   dcterms:title "UI for making a reservation Source Code" ;
-  oslc_promcode:producedFor <http://example.com/pm/scopeitem/1010> .
+  oslc_promcode:producedFor <http://example.com/pm/scopeitem/1010> ;
   oslc_promcode:targets <#measure_1>, <#measure_2> .
   
 <#measure_1>
@@ -663,7 +663,7 @@ Next, the supplier publishes the updated resources to the PROMCODE server.
   a oslc_promcode:Artifact ;
   dcterms:title "UI for making a reservation Source Code" ;
   oslc_promcode:measurementContainer <http://example.com/pm/artifacts/2010/measurementContainer> ;
-  oslc_promcode:producedFor <http://example.com/pm/scopeitem/1010> .
+  oslc_promcode:producedFor <http://example.com/pm/scopeitem/1010> ;
   oslc_promcode:targets <#measure_1>, <#measure_2> .
   
 <#measure_1>
@@ -1159,7 +1159,7 @@ Content-Type: text/turtle
   a oslc_promcode:Artifact ;
   dcterms:identifier "2010" ;
   dcterms:title "UI for making a reservation Source Code" ;
-  oslc_promcode:producedFor <http://example.com/pm/scopeitem/1010> .
+  oslc_promcode:producedFor <http://example.com/pm/scopeitem/1010> ;
   oslc_promcode:targets <#measure_1>, <#measure_2> .
 
 <#measure_1>
