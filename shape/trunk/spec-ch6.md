@@ -9,16 +9,32 @@ In this chapter and in Appendix A, we use the term *acquirer* and *supplier* to 
 
 ## Scope of Use Cases
 
-There are three use cases as shown in Figure 3: project planning, project execution and control, and project closing. Each use case can contain multiple use case scenarios, each of which represents a single path of sequential activities to achieve its goal. Details of each use case scenario depend on things such as relationships between an acquirer and a supplier, how much information is shared between them, and tools used and project management environment of an acquirer and a supplier. In this chapter, we will describe simple cases we often see. The environment we assume here is that there is a PROMOCODE server available that can be accessed by both an acquirer and a supplier. We call this environment shared server environment. Each of an acquirer and a supplier uses its own tool to manage their work, and information sharing between them is done by using the common PROMCODE server.  For simplicity, we assume that the common PROMOCODE server supports all the resources and resource operations described in the PROMCODE specification.  This is called a PROMCODE full server, as defined in [](#oasis_conformance). 
-
-Another common case is an environment where there is no common server available between an acquirer and a supplier, and information sharing is done by sending and receiving messages and documents explicitly. We call this environment non-shared environment. A PROMCODE report server as defined in [](#oasis_conformance) can be used in such cases. Depending on the information shared between an acquirer and a supplier, other server such as a PROMCODE issue server, also defined in [](#oasis_conformance), can be used in a similar fashion.
-
-We assume shared server environment in our description of the use cases as mentioned above. For non-shared environment, similar sequence can be used to guide activities of an acquirer and a suppler, and differences on activities will be described in the relevant portions in the sequence.
+There are three use cases as shown in [](#scope-of-use-cases): project planning, project execution and control, and project closing. Each use case can contain multiple use case scenarios, each of which represents a single path of sequential activities to achieve its goal. Each of these use cases and contained use case scenarios will be described in the subsequent sections. Details of each use case scenario depend on things such as relationships between an acquirer and a supplier, how much information is shared between them, and tools used and project management environment of an acquirer and a supplier. In particular, an environment in which PROMCODE servers and clients are set up and an acquirer and a supplier interact influences actual sequences of activities. 
 
 <figure id="scope-of-use-cases">
 <img src="img/scope-of-use-cases.png" width="50%"/>
 <figcaption>Scope of Use Cases</figcaption>
 </figure>
+
+##Environment for Use Cases
+
+There will be a variety of environments that are used in reality. Among them, two typical environments are common.
+One is an environment that there has a common PROMOCODE server available that can be accessed by both an acquirer and a supplier. We call this environment shared server environment. Each of an acquirer and a supplier uses its own tool to manage their work, and information sharing between them is done by using the common PROMCODE server.  For simplicity, we assume that the common PROMOCODE server supports all the resources and resource operations described in the PROMCODE specification.  This is called a PROMCODE full server, as defined in [](#oasis_conformance). 
+
+Another common case is an environment where there is no common server available between an acquirer and a supplier, and information sharing is done by sending and receiving information explicitly. We call this environment non-shared server environment. A PROMCODE report server as defined in [](#oasis_conformance) may be used in such cases. Depending on the information shared between an acquirer and a supplier, other server such as a PROMCODE issue server, also defined in [](#oasis_conformance), can be used in a similar fashion.
+
+These two environments are shown in [](#environment-of-use-cases).
+
+<figure id="environment-of-use-cases">
+<img src="img/environment-of-use-cases.png" width="50%"/>
+<figcaption>Environment of Use Cases</figcaption>
+</figure>
+
+
+Our main description of the use cases and use case scenarios will assume the shared server environment since it is simpler.  For non-shared server environment, similar sequence can be used to guide activities of an acquirer and a suppler, and differences on activities will be described in the relevant portions in the sequence.
+
+
+
 
 
 ## Project Planning
@@ -34,7 +50,7 @@ An acquirer and a supplier also agree on metric and unit size of scope items.
 
 **Scenario**
 
-1. An acquirer creates a `Project` resource and a `Plan` resource. As described above, it is possible to create more than one `Plan` resource. For example, one may create a scheduling `Plan` and a quality `Plan` and then report the progress for each plan. For the use case and scenario discussion in this chapter, however, we will only look at a simple case for simplicity where a single plan is used to cover both scheduling and quality aspects of the whole project. In this case, a single `Report` resource will be created to report the progress on scheduling and quality at each reporting timing. 
+1. An acquirer creates a `Project` resource and a `Plan` resource. As described above, it is possible to create more than one `Plan` resource. For example, one may create a scheduling `Plan` and a quality `Plan` and then report the progress for each plan. For the use case and scenario discussion in this chapter, however, we will only look at a simple case where a single plan is used to cover both scheduling and quality aspects of the whole project. In this case, a single `Report` resource will be created to report the progress on scheduling and quality at each reporting timing. 
 
 1. The acquirer then creates resources that need to be included in the single `Plan` resource such as `ScopeItem` resources, `WorkItem` resources, `Artifact` resources with `Measure` resources as their target values using acquirer's project management tool.
 
@@ -44,7 +60,7 @@ An acquirer and a supplier also agree on metric and unit size of scope items.
 
 1. The acquirer obtains URLs of these resources and notifies the supplier of the URLs when needed.
 
-In non-shared environment, steps 3-5 will be different. In a typical case, sharing is done using a `Plan` resource and a `Report` resource. Each of an acquirer and a supplier uses its own report server that can be accessed by its partner. Then, the first step is for the acquirer to create a `Project` resource and a `Plan` resources and publish them on its PROMOCODE report server. Then, the suppler reads them from the acquirer’s report server and creates the same resources in its own report server. Creating a `Plan` and a `Report` resources will require creation of other resources such as `ScopeItem` resources, `WorkItem` resources, `Artifact` resources and `Measure` resources that are included in the `Plan` resource. If the supplier's report server does not support explicit handling of these resources, the server ensures that these resources can be included in a `Plan` resource and a `Report` resources by collaborating with the supplier's project management tool.
+In non-shared server environment, steps 3-5 will be different. In a typical case, sharing is done using a `Plan` resource and a `Report` resource. Each of an acquirer and a supplier uses its own PROMCODE report server that can be accessed by its partner. Then, the first step is for the acquirer to create a `Project` resource and a `Plan` resource and publish them on its PROMOCODE report server. Then, the suppler reads them from the acquirer’s report server. A supplier then creates corresponding copies of `Project` resource and `Plan` resource in its own server. A `source` attribute is used to identify the original resource for each copy resource. All other attributes of a copy of `Project` resource should be the same as those of the original. Its properties may vary since containers supported in the supplier's server may be different from those in the acquirer's server. The content of the copy of a `Plan` resource should be the same as those of the original. A `Plan` resource has a collection of `ScopeItem` resources, `WorkItem` resources and `Artifact` resources. When the acquirer's server does not provide access to these resources, the supplier creates copies of these resources in its PROMCODE report server. In that case, `source` attribute can be included in each copy to indicate its original source resource. `Measure` resource linked from an `Artifact` resource can be created without the `source` attribute.  If the supplier's report server does not support explicit creation of these resources, the supplier creates a copy of `Plan` resource into the server that ensures that these resources are included in the supplier's server by collaborating with the supplier's project management tool. The `Plan` resource in the supplier's server can use the `source` attribute to indicate that it is a copy of the original `Plan` in the acquirer's server.
 
 
 ## Project Execution and Control
@@ -60,7 +76,6 @@ Systems and data flow of the scenario are described in [](#project-start-1).
 
 **Preconditions**
 
-An acquirer collects project information from a supplier and summarizes it with the acquirer's project management tool.
 A supplier may use a project management tool different from that of the acquirer.  
 Each tool needs to convert project information to PROMCODE resources and should be able to enter PROMCODE resources to the PROMCODE server and to retrieve them from the server.
 
@@ -77,7 +92,7 @@ Before the project starts, an acquirer and a supplier need to agree on rules and
 
 1. The supplier starts execution and control of the project using its own project management tool that understands the information.
 
-In non-shared environment, sharing is done by first the acquirer publishing the information in its PROMODE report server and the supplier reading the information. Then, the supplier enters the information to its own report server that works with the supplier's project management tool.
+In non-shared environment, sharing is done by first the acquirer publishing the information in its report server and the supplier reading the information. Then, the supplier enters the information to its own report server using the supplier's project management tool.
 
 ### Status Reporting
 
@@ -92,11 +107,11 @@ The acquirer and the supplier agree on reporting information and its timing. Eac
 **Scenario**
 
  
-1. The supplier creates a `Report` resource at agreed timing based on the agreed plan. A `Report` resource collects a subset of the resources  collected by the `Plan` resource with updated properties of some resources in the collection. More specifically, `actualStartDate` and `actuaEndDate` properties of `WorkItem` resources and `latestMeasurement` property of `Artifact` resources are the updated information in each report. The supplier enters the `Report` resource into the PROMCODE server with supplier's project management tool.
+1. The supplier creates a `Report` resource at agreed timing based on the agreed plan. A `Report` resource collects a subset of the resources  collected by the `Plan` resource with updated properties of some resources in the collection. More specifically, `actualStartDate` and `actuaEndDate` properties of `WorkItem` resources and 'Measurement' resources that 'measures' `Artifact` resources. The supplier enters the `Report` resource into the PROMCODE server with supplier's project management tool.
 
 1. The acquirer's project management tool retrieves the `Report` resource and the resources included in the `Report` resource from the PROMCODE server.
 
-In non-shared environment, this is done by the supplier creating a new `Report` resource into its own report server, and the acquirer accessing it and storing it into the acquirer's report server. 
+In non-shared environment, this is done by the supplier creating a new `Report` resource into its own report server, and the acquirer reading it. After the acquirer reads `Report` resource, he/she creates a copy of `Report` resource with `source` attribute, and updates values and properties of resources already in its server by using `source` attribute to map a copy resource to its original resource. It also creates a copy of `Measurement` resource without `source`  attribute in the acquirer's server for each `Measurement` resource in the `Report`.  
 
 ### Review and Actions for Schedule Problems
 
@@ -189,7 +204,7 @@ The acquirer identifies a collection of risks to be managed in the project.
 
 1. The acquirer reviews a risk represented by each `Risk` resource and determines what action is needed. An action can be to monitor it, to take a mitigation action, or to close it for now. `Risk` resources reviewed include all `Risk` resources including non-closed `Risk` resources registered at previous risk review activities.
 
-In non-shared environment, identifying, reporting and managing risks are done by using PROMCODE issue server, a server that supports `Risk` and `Issue` resources. The server may be different from a report server, or the same server may support both plan/report and risk/issue resources. Its use is similar to that of the report server, i.e., either one of an acquirer or a supplier creating Risk and/or Issue resources, and publishing them in its own issue server and the other retrieving them.
+In non-shared environment, identifying, reporting and managing risks may be done by using PROMCODE issue server, a server that supports `Risk` and `Issue` resources. The server may be different from a report server, or the same server may support both plan/report and risk/issue resources. Its use is similar to that of the report server, i.e., either one of an acquirer or a supplier creating Risk and/or Issue resources, and publishing them in its own issue server and the other retrieving them.
 
 ### Issue Management
 

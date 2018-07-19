@@ -155,8 +155,10 @@ ManagedItem is a super class which abstracts five classes, that is, ScopeItem, W
         - A unique number which represents an order of entities in each subclass of this ManagedItem entity.
     - title: String [0 .. 1]
         - A name of this ManagedItem entity.
-    - description: String [0 ..  1]
+    - description: String [1]
         - A text which describes of this ManagedItem entity.
+    - source: String[0 .. 1]
+        - A ManagedItem entity may be created as derived entity of another ManagedItem entity as a source entity. In that case, this property links from the derived entity to the source entity. The value is a string such as URI that uniquely identifies the source entity.
 
 ### Plan
 
@@ -179,6 +181,8 @@ A Report entity is a ManagedItemCollection entity which is a collection of Scope
 - Links
     - correspondsTo: Plan [0 .. 1]
         - A Plan entity of this Report entity. A Report entity is created to the corresponding Plan entity. If the Plan entity is changed, the Report entity is created to link to the new Plan entity.
+	- includes: Measurement [*]
+        - Measurement entities that are included in the Report entity. 
 
 ### RiskCollection
 
@@ -219,6 +223,10 @@ ManagedItemCollection is a super class which abstracts four kinds of collections
         - A text which describes this ManagedItemCollection entity.
     - date: DateTime [0 ..  1]
         - A date on which this ManagedItemCollection entity collects ManagedItem entities. More specific definition of date is left to a project.
+
+    - source: String[0 .. 1]
+        - A ManagedItemCollection entity may be created as derived entity of another ManagedItemCollection entity as a source entity. In that case, this property links from the derived entity to the source entity. The value is a string such as URI that uniquely identifies the source entity.
+
 - Links
     - collects: ManagedItem [*]
         - ManagedItem entities included in this ManagedItemCollection entity. A ManagedItemCollection entity collects any type of ManagedItem entities such as ScopeItem, WorkItem, Artifact, Risk, and Issue entities.
@@ -236,6 +244,8 @@ It also has a unit which defines the unit of the numbered value, for example, "1
 - Attributes
     - title: String [0 .. 1]
         - A name of this Measure entity.
+    - description: String [1}
+	- A description of this Measure entity.
     - value: Decimal [1]
         - A value of this Measure entity.
 - Links
@@ -249,6 +259,10 @@ It also has a unit which defines the unit of the numbered value, for example, "1
 A Measurement entity links between an Artifact entity and its actual Measure entities. It also represents the date on which the Measure entities are taken.
 
 - Attributes
+    - identifier: String [1]
+	- An identifier for this Measure entity/
+    - description: String [1}
+	- A description of this Measure entity.
     - date: DateTime [1]
         - A date on which an Artifact entity is measured.
 - Links
@@ -279,6 +293,9 @@ A Project entity also specifies the Metric entity and the unit of size of ScopeI
         - A planned date to end this Project entity.
     - actualEndDate: DateTime [0 .. 1]
         - An actual date to end this Project entity.
+     - source: String[0 .. 1]
+        - A Project entity may be created as derived entity of another Project entity as a source entity. In that case, this property links from the derived entity to the source entity. The value is a string such as URI that uniquely identifies the source entity.
+
 - Links
     - metricOfScopeItemSize: Metric [0 .. 1]
         - A metric of size of ScopeItem entities in this Project entity.

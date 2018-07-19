@@ -14,10 +14,27 @@
     oslc:describes oslc_promcode:Measurement ;
     oslc:property
         <#dcterms-date> ,
+        <#dcterms-identifier>,
+        <#dcterms-description>,
         <#measures> ,
         <#observes> ,
         <#rdf-type>
     .
+
+<#dcterms-identifier> a oslc:Property ;
+    oslc:propertyDefinition dcterms:identifier ;
+    dcterms:description "A unique identifier for a <code>ManagedItem</code> resource. ";
+	oslc:name "identifier" ;
+	oslc:valueType xsd:string ;
+	oslc:occurs oslc:Exactly-one .
+
+<#dcterms-description> a oslc:Property ;
+	oslc:propertyDefinition dcterms:description ;
+	dcterms:description "<code>dcterms:description</code> is a property to help a human understand the resource.";
+	oslc:name "description" ;
+	oslc:valueType rdf:XMLLiteral ;
+	oslc:occurs oslc:Zero-or-one .
+
 <#dcterms-date> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:date ;
     dcterms:description "<code>date</code> is a property of a <code>Measurement</code> resource. It is the date on which the measurement was made.  " ;

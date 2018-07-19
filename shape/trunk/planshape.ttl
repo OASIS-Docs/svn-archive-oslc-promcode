@@ -16,6 +16,7 @@
 <#dcterms-title> ,
 <#dcterms-description>,
 <#dcterms-date> ,
+<#dcterms-source>,
 <#belongsTo> ,
 <#rdf-type>
     .
@@ -44,6 +45,14 @@
     oslc:name "date" ;
     oslc:valueType xsd:dateTime ;
     oslc:occurs oslc:Zero-or-one .
+
+<#dcterms-source> a oslc:Property ;
+    oslc:propertyDefinition dcterms:source ;
+    dcterms:description "A string that identifies the <code>Plan/code> resource that is an source of this <code>Plan</code> resource.";
+	oslc:name "source" ;
+	oslc:valueType xsd:string;
+	oslc:occurs oslc:Zero-or-one .
+
 <#belongsTo> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:belongsTo ;
     dcterms:description "<code>belongsTo</code> is a relation between a <code>Plan</code> resource and a <code>Project</code> resource. " ;

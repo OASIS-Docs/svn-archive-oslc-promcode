@@ -18,6 +18,7 @@
 <#workItemContainer> ,
 <#riskContainer> ,
 <#issueContainer> ,
+<#measurementContainer>,
 <#riskCollectionContainer> ,
 <#issueCollectionContainer> ,
 <#metricOfScopeItemSize> ,
@@ -29,6 +30,7 @@
 <#dcterms-identifier> ,
 <#dcterms-title> ,
 <#dcterms-description>,
+<#dcterms-source>,
 <#rdf-type>
     .
     
@@ -54,6 +56,14 @@
     oslc:occurs oslc:Zero-or-one;
     oslc:valueType rdf:XMLLiteral ;
     .
+
+<#dcterms-source> a oslc:Property ;
+    oslc:propertyDefinition dcterms:source ;
+    dcterms:description "A string that identifies the <code>Project</code> resource that is an source of this <code>Project/code> resource.";
+	oslc:name "source" ;
+	oslc:valueType xsd:string;
+	oslc:occurs oslc:Zero-or-one .
+
 <#plannedStartDate> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:plannedStartDate;
     dcterms:description "<code>plannedStartDate</code> is a property of a <code>Project</code> resource. It is the planned start date of the project. Its value is of type <code>xsd：dateTime</code>.";
@@ -170,6 +180,18 @@
     oslc:readOnly true ;
     oslc:representation oslc:Reference
     .
+<#measurementContainer> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:measurementContainer;
+    dcterms:description "<code>measurementContainer</code> is a relation between an <code>Project</code> resource and a <code>MeasurementContainer</code> resource.";
+    oslc:name "measurementContainer" ;
+    oslc:occurs oslc:Zero-or-one ;
+    oslc:valueType oslc:Resource ;
+    oslc:range oslc_promcode:MeasurementContainer ;
+    oslc:valueShape shapebase:MeasurementContainer ;
+    oslc:readOnly true ;
+    oslc:representation oslc:Reference
+    .
+
 <#riskCollectionContainer> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:riskCollectionContainer ;
     dcterms:description "<code>riskCollectionContainer</code> is a relation between a <code>Project</code> resource and a <code>RiskCollectionContainer</code> resource." ;

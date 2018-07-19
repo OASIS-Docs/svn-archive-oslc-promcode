@@ -350,6 +350,15 @@ It is the identified date of the Risk resource.
 Its value is a date-time.""" ;
 	rdfs:domain :Issue .
 
+:cincludes
+	a rdf:Property ;
+	rdfs:isDefinedBy : ;
+	rdfs:label "includes" ;
+	rdfs:comment """includes is a relation between a Report resource and Measurement resources. 
+A Report resource includes Measurement resources.""";
+	rdfs:domain :Report ;
+	rdfs:range :Measurement .
+
 :issueCollectionContainer
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;

@@ -34,7 +34,7 @@ The root resource can be retrieved at an implementation dependent URI.
 ### PROMCODE LDP Containers
 
 A PROMCODE server which supports dynamic incremental discovery MUST provide a set of LDP containers.
-The diagram below illustrates the PROMCODE LDP containers and relationships with PROMCODE resources.
+The diagram below illustrates the PROMCODE LDP containers and relationships with other PROMCODE resources.
 
 <figure id="fig-containers">
 <img src="img/containers.png" width="100%"/>
@@ -53,12 +53,11 @@ All PROMCODE LDP containers MUST be an [LDP Basic Container](http://www.w3.org/T
 _This section is non-normative._
 
 Steps with dynamic incremental discovery proceed as follows. 
-A PROMCODE client sends an http request to a PROMCODE server to access the [ProjectContainer], the top-level resource the server manages. 
+A PROMCODE client sends an HTTP request to a PROMCODE server to access the [ProjectContainer], the top-level resource the server manages. 
 After getting a list of [Project] resources from the container, it can select the [Project] resource of interest. 
-Then, the client can determine if there is a link from the [Project] resource to each of container resources as in Figure 6 (explained in Section 5.4). 
+Then, the client can determine if there is a link from the [Project] resource to each of container resources as in <a href="#fig-containers"></a>. 
 If a link to a container exists, resources created by the container are supported by the server. 
 If not, the resources are not supported. 
-For discovery of [MeasurementContainer](#measurementcontainer), an [Artifact] resource needs to exist and then, the container is obtained by following a link from the [Artifact] resource. 
 Once the existence of each container is assured, the client can send an HTTP OPTIONS message to the container to get a list of all the services supported for the resource created by the container. 
 In this way, a PROMCODE client communicates with a PROMCODE server to get the information on all the resource types the server supports and all the services supported for each of such resource types.
 
@@ -77,8 +76,7 @@ Creation of a [Measure](#measure) resource is done as part of the creation of an
 
 In a PROMCODE server which supports the dynamic incremental discovery,
 
-* the container resources [PlanContainer](#plancontainer), [ReportContainer](#reportcontainer), [ScopeItemContainer](#scopeitemcontainer), [WorkItemContainer](#workitemcontainer), [ArtifactContainer](#artifactcontainer), [RiskContainer](#riskcontainer), [IssueContainer](#issuecontainer), [RiskCollectionContainer](#riskcollectioncontainer), and [IssueCollectionContainer](#issuecollectioncontainer) are created implicitly when a [Project] resource is created, and
-* the [MeasurementContainer](#measurementcontainer) resource is created implicitly when an [Artifact] resource is created.
+* the container resources [PlanContainer](#plancontainer), [ReportContainer](#reportcontainer), [ScopeItemContainer](#scopeitemcontainer), [WorkItemContainer](#workitemcontainer), [ArtifactContainer](#artifactcontainer), [MeasurementContainer](#measurementcontainer), [RiskContainer](#riskcontainer), [IssueContainer](#issuecontainer), [RiskCollectionContainer](#riskcollectioncontainer), and [IssueCollectionContainer](#issuecollectioncontainer) are created implicitly when a [Project] resource is created. 
 
 ### Update Resources
 

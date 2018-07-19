@@ -1,4 +1,4 @@
-#Conformance{#oasis_conformance}
+#Conformance{#conformance}
 
 ## Conformance Targets
 The PROMCODE specification defines conformance for PROMCODE server implementations and PROMCOE client Implementations

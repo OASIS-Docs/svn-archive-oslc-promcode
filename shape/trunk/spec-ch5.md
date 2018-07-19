@@ -7,21 +7,20 @@ For implementation based on OSLC 2.0, the resources needed are the subset of all
 
 ## HTTP Requests on PROMCODE Resources
 
-Class as defined in [[!rdf-schema]] is used as a grouping of resources in PROMCODE.  Every PROMCODE resource is a member of any class and has a type property whose value is the class it belongs to.  PROMCODE resources are categorized into three kinds: containers when they are used,
-inline resources, and top-level resources.
+Class as defined in [[!rdf-schema]] is used as a grouping of resources in PROMCODE.  Every PROMCODE resource is a member of any class and has a type property whose value is the class it belongs to.  PROMCODE resources are categorized into two kinds: containers when they are used, and domain resources.
 
 Containers are LDP container resources. Containers MUST accept GET
 requests which returns the resource with their contents URI as
 `ldp:contains` range. Containers MAY accept POST requests to generate
 new corresponding resource as their contents.
 
-A `Measure` resource is an inline resource which can exist inside of an
+Among domain resources, a `Measure` resource is an inline resource in that it exists only inside of other domain resources, specifically, inside of 
 `Artifact` resource or a `Measurement` resource. Thus it accepts only a GET
 request which returns the contents.  To provide support of updating
 `Measure` resources, PROMCODE servers MAY support PUT or PATCH (or
 both) on `Artifact` or `Measurement` resources.
 
-Top-level resources are represented as references for the range of
+All other domain resources are represented as references for the range of
 properties. PROMCODE servers MAY support POST request on
 corresponding containers to create, PUT/PATCH request on their URL to
 update, DELETE on their URL to remove them. PROMCODE servers MUST
@@ -66,8 +65,8 @@ PUT, POST, PATCH and DELETE requests.
   <td></td>
  </tr>
  <tr>
-  <td rowspan='4'>Inline Resource</td>
-  <td rowspan='4'>`Measure`</td>
+  <td rowspan='9'>Domain Resource</td>
+  <td rowspan='4'>`Measure` <br> (inline resource) </td>
   <td>GET(MUST)</td>
   <td>GET request for a `Measure` resource returns the `Measure` resource as an inline resource of an `Artifact` or a `Measurement`.</td>
  </tr>
@@ -91,8 +90,7 @@ PUT, POST, PATCH and DELETE requests.
   <td></td>
  </tr>
  <tr>
-  <td rowspan='4'>Top-level Resource</td>
-  <td rowspan='4'>`Project`, `Artifact`, `ScopeItem`, `WorkItem`, `RiskCollection`, `IssueCollection`, `Risk`, `Issue`, `Measurement`, `Plan`, `Report`</td>
+  <td rowspan='4'>`Project`, `Artifact`, `ScopeItem`, `WorkItem`, `RiskCollection`, `IssueCollection`, `Risk`, `Issue`, `Measurement`, `Plan`, `Report` <br> (all other domain resources) </td>
   <td>GET(MUST)</td>
   <td>Returns the resource.</td>
  </tr>
@@ -111,16 +109,14 @@ PUT, POST, PATCH and DELETE requests.
 </table>
 
 In addition to these resources explained, there are two additional resource types used in this specification: `ManagedItem` and `ManagedItemCollection`.
-These are used as "abstract class" of some top-level resources.
+These are used as "abstract class" of some domain resources.
 More specifically, `ManagedItem` is a resource type that abstracts common properties of `ScopeItem`, `WorkItem`, `Artifact`, `Issue` and `Risk`. 
 Also, `ManagedItemCollection` abstracts common properties of `Plan`, `Report`, `RiskCollection` and `IssueCollection`.
 Neither `ManagedItem` nor `ManagedItemCollection` has a container.
 These resource types are used to define "subclass resources" by extending their properties in the resource shapes of their subclass resources.
 
-GET operations of `ManagedItemCollection` `SHOULD` support a flag `generateDocument` to return document representation of the collection. 
-This applies to GET operations of `Plan`, `Report`, `RiskCollection` and `IssueCollection`.
-When the flag is set to `True`, GET returns a document that represents the collection regardless of its representation.
-If the flag is set to `False`, it returns the representation of the property of the collection defined.
+When there is a link from a resource of type A to a resource of type B, an implementation may have its server supporting HTTP access to a resource of type A, but not to a resource of type B. In that case, if the resource shape of A defines the representation of the link as 'Either', the implementation can implement the link as 'inline'.  A link from a Plan resource to a ManagedItem resource of an *issue and risk server* is such an example. See [](#oasis_conformance). If the implementation decides to implement the link as 'Reference', access to the resource of type B may result in an error. it may be possible to avoid an error by using a query to run at the server.
+
 
 ## Resource Shape
 

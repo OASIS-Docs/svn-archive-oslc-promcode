@@ -15,6 +15,7 @@
     <#oslc_promcode-sequenceNumber> ,
     <#dcterms-title> ,
     <#dcterms-description>,
+    <#dcterms-source>,
     <#rdf-type>
 .
 
@@ -44,6 +45,13 @@
 	dcterms:description "<code>dcterms:description</code> is a property to help a human understand the resource.";
 	oslc:name "description" ;
 	oslc:valueType rdf:XMLLiteral ;
+	oslc:occurs oslc:Zero-or-one .
+
+<#dcterms-source> a oslc:Property ;
+    oslc:propertyDefinition dcterms:source ;
+    dcterms:description "A string that identifies the <code>ManagedItem</code> resource that is an source of this <code>ManagedItem</code> resource.";
+	oslc:name "source" ;
+	oslc:valueType xsd:string;
 	oslc:occurs oslc:Zero-or-one .
 
 <#rdf-type> a oslc:Property ;
