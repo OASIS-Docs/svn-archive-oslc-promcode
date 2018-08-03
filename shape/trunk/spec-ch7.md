@@ -1,4 +1,4 @@
-#Conformance{#conformance}
+# Conformance{#conformance}
 
 ## Conformance Targets
 The PROMCODE specification defines conformance for PROMCODE server implementations and PROMCOE client Implementations
@@ -198,6 +198,7 @@ ETag: W/'123456789'
   oslc_promcode:scopeItemContainer <http://example.com/pm/projects/100/scopeItemContainer> ;
   oslc_promcode:workItemContainer <http://example.com/pm/projects/100/workItemContainer> ;
   oslc_promcode:artifactContainer <http://example.com/pm/projects/100/artifactContainer> ;
+  oslc_promcode:measurementContainer <http://example.com/pm/projects/100/measurementContainer> ;
   oslc_promcode:riskContainer <http://example.com/pm/projects/100/riskContainer> ;
   oslc_promcode:issueContainer <http://example.com/pm/projects/100/issueContainer> ;
   oslc_promcode:riskCollectionContainer <http://example.com/pm/projects/100/riskCollectionContainer> ;
@@ -652,7 +653,7 @@ Next, the supplier publishes the updated resources to the PROMCODE server.
 18. The PROMCODE client creates a content of the new `Measurement` resource in RDF with the update by the supplier.
    The PROMCODE client also creates the contents of `Measure` resources as an inline resource of the `Measurement` resource in RDF.
 
-19. The PROMCODE client extracts the URL of the `MeasurementContainer` resource for each `Artifact` resource, and submits
+19. The PROMCODE client extracts the URL of the `MeasurementContainer` resource from `Project` resource PJ1, and submits
    HTTP POST request to the container with the content created in step 20.
 
 ~~~~~{.example title="Listing of an Artifact resource"}
@@ -662,7 +663,6 @@ Next, the supplier publishes the updated resources to the PROMCODE server.
 <http://example.com/pm/artifacts/2010>
   a oslc_promcode:Artifact ;
   dcterms:title "UI for making a reservation Source Code" ;
-  oslc_promcode:measurementContainer <http://example.com/pm/artifacts/2010/measurementContainer> ;
   oslc_promcode:producedFor <http://example.com/pm/scopeitem/1010> ;
   oslc_promcode:targets <#measure_1>, <#measure_2> .
   
@@ -682,8 +682,8 @@ Next, the supplier publishes the updated resources to the PROMCODE server.
 
 ~~~~~
 
-~~~~~{.example title="Request - creating a Measurement resource with Measure resources for an Artifact resource"}
-POST /pm/artifacts/2010/measurementContainer HTTP/1.1
+~~~~~{.example title="Request - creating a Measurement resource with Measure resources"}
+POST /pm/projects/100/measurementContainer HTTP/1.1
 Host: example.org
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
@@ -706,16 +706,33 @@ Content-Type: text/turtle
 
 ~~~~~
 
-~~~~~{.example title="Response - creating a Measurement resource with Measure resources for an Artifact resource"}
+~~~~~{.example title="Response - creating a Measurement resource with Measure resources"}
 HTTP/1.1 201 Created
 Location: http://example.com/pm/measurements/5010
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Length: 0 
 ~~~~~
 
-20. The PROMCODE client submits an HTTP PUT request to the PROMCODE server to update resources in `Report` resource RP1.
+20. The PROMCODE client submits an HTTP PUT request to the PROMCODE server to update `Report` resource RP1 to include the `Measurement` resource and to update resources in the report. 
 
 Listing of resources
+
+~~~~~{.example title="Report resource"}
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
+
+<http://example.com/pm/reports/300>
+  a oslc_promcode:Report ;
+  dcterms:identifier "300" ;
+  dcterms:title "reportX" ;
+  dcterms:date "2017-03-15T18:00:00Z" ;
+  oslc_promcode:belongsTo <http://example.com/pm/projects/100> ;
+  oslc_promcode:collects <http://example.com/pm/scopeitems/1010>, <http://example.com/pm/scopeitems/1011>,
+  				<http://example.com/pm/artifacts/2010>, <http://example.com/pm/artifacts/2011>,
+  				<http://example.com/pm/workitems/3010>, <http://example.com/pm/scopeitems/3011> ;
+  oslc_promcode:includes <http://example.com/pm/measurements/5010> .
+  
+~~~~~
 
 ~~~~~{.example title="ScopeItem resource"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -743,20 +760,19 @@ Listing of resources
   oslc_promcode:requiredBy <http://example.com/pm/artifacts/2010> .
 ~~~~~
 
-
-21. The supplier notifies the acquirer of the URL of RP1.
+22. The supplier notifies the acquirer of the URL of RP1.
 
 Upon the notification, the acquirer starts reviewing the status of the project.
 
-22. The acquirer gets the URL of RP1, then set it to the PROMCODE client.
+23. The acquirer gets the URL of RP1, then set it to the PROMCODE client.
 
-23. The PROMCODE client submits an HTTP GET request to the PROMCODE server and retrieves RP1.
+24. The PROMCODE client submits an HTTP GET request to the PROMCODE server and retrieves RP1.
 
-24. The PROMCODE client parses RP1 and gets the list of associated resources, such as `ScopeItem` resources, `WorkItem` resources and `Artifact` resources.
+25. The PROMCODE client parses RP1 and gets the list of associated resources, such as `ScopeItem` resources, `WorkItem` resources and `Artifact` resources.
 
-25. The PROMCODE client then submits an HTTP GET request to the PROMCODE server and retrieves the `ScopeItem` resources, `WorkItem` resources, `Artifact` resources, and `Measurement` resources.
+26. The PROMCODE client then submits an HTTP GET request to the PROMCODE server and retrieves the `ScopeItem` resources, `WorkItem` resources, `Artifact` resources, and `Measurement` resources.
 
-26. The acquirer reviews the resources.
+27. The acquirer reviews the resources.
 
 #### Summary Sequence Diagram
 
