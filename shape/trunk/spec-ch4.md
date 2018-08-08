@@ -45,7 +45,7 @@ Black boxes are PROMCODE resources, orange boxes are PROMCODE LDP containers, an
 
 Chapter 6 gives definitions of all these resources using resource shapes. In addition to these resource shapes, there are two additional resource shape definitions: [ManagedItem](#manageditem) and [ManagedItemCollection](#manageditemcollection). These are used only as resource shapes that abstract common properties of other resource shapes.  Therefore, Fig. 7 does not contain these "abstract" resources.
 
-All PROMCODE LDP containers MUST be an [LDP Basic Container](http://www.w3.org/TR/ldp/#ldpbc).
+All PROMCODE LDP containers MUST be [LDP Basic Containers](http://www.w3.org/TR/ldp/#ldpbc).
 
 
 ### Discovery
@@ -95,13 +95,5 @@ The [MeasurementContainer] resource is deleted implicitly when the [Artifact] re
 
 ## Query Capabilities
 
-A PROMCODE LDP container MAY include the target URI in a Link header with "http://open-services.net/ns/core#queryCapability" as rel attribute 
-in an HTTP response for a PROMCODE LDP container resource.
+PROMCODE Servers SHOULD support query capabilities, as defined by [[!OSLCCore3]]. Servers SHOULD also provide oslc:ResourceShape on oslc:QueryCapability resources as defined by [[!OSLC-Shapes]]. 
 
-~~~~~{.example title="OSLC Query"}
-Link: <http://example.com/promcode/query>; rel="http://open-services.net/ns/core#queryCapability"; type="oslcQuery" ,
-~~~~~
-
-~~~~~{.example title="SPARQL Query"}
-Link: <http://example.com/promcode/sparql>; rel="http://open-services.net/ns/core#queryCapability"; type="http://www.w3.org/TR/sparql11-query/" 
-~~~~~
