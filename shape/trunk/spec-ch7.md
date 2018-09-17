@@ -146,7 +146,6 @@ Content-Type: text/turtle
 
 <>
   a oslc_promcode:Project ;
-  dcterms:identifier "100" ;
   dcterms:title "PJ1" ;
   oslc_promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
   oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
@@ -238,7 +237,8 @@ Content-Length: 0
 
 The next step is to create `ScopeItem` resources, `WorkItem` resources, and `Artifact` resources for the `Plan` resource PN1.
 
-10.  The acquirer inputs all `ScopeItem` resources, `WorkItem` resources, and `Artifact` resources for PN1. In many cases, such information is summarized with spreadsheet like the following. The first column of the first row descrbes `ScopeItem` resources, the second column describes `Artifact` resources, and the other columns desribe `WorkItem` resources.  The second row describes properties of resources and the rows from the third and onward describe actual resources and links among them.
+10.  The acquirer inputs all `ScopeItem` resources, `WorkItem` resources, and `Artifact` resources for PN1. In many cases, such information is summarized with spreadsheet like the following. The first and second columns of the first row describe `ScopeItem` resources. "Code" column and "Test" column describes `Artifact` resource. Each artifact has corresponding `Work Item` resource and `Measure` resource. Sub item "Start" and "End" of an artifact is used for `Work Item`. Sub item "Code size" and "Number of defect" is used for `Measure` resource. "Actual" column of "Code size" and "Number of defect" is used by `Measurement` resource at reporting.
+The second row describes properties of resources and the rows from the third and onward describe actual resources and links among them.
 
 <figure id="fig-data-xls">
 <img src="img/data-xls.png" style="width:auto"/>
@@ -304,6 +304,7 @@ ETag: W/'123456789'
   oslc_promcode:scopeItemContainer <http://example.com/pm/projects/100/scopeItemContainer> ;
   oslc_promcode:workItemContainer <http://example.com/pm/projects/100/workItemContainer> ;
   oslc_promcode:artifactContainer <http://example.com/pm/projects/100/artifactContainer> ;
+  oslc_promcode:measurementContainer <http://example.com/pm/projects/100/measurementContainer> ;
   oslc_promcode:riskContainer <http://example.com/pm/projects/100/riskContainer> ;
   oslc_promcode:issueContainer <http://example.com/pm/projects/100/issueContainer> ;
   oslc_promcode:riskCollectionContainer <http://example.com/pm/projects/100/riskCollectionContainer> ;
@@ -351,7 +352,7 @@ Content-Type: text/turtle
 
 <>
   a oslc_promcode:Artifact ;
-  dcterms:title "UI for making a reservation Source Code" ;
+  dcterms:title "Source Code for UI for making a reservation" ;
   oslc_promcode:producedFor <http://example.com/pm/scopeitem/1010> ;
   oslc_promcode:targets <#measure_1>, <#measure_2> .
   
@@ -390,7 +391,6 @@ Content-Type: text/turtle
 
 <>
   a oslc_promcode:WorkItem ;
-  dcterms:identifier "3010" ;
   dcterms:title "Implement UI for making a reservation" ;
   oslc_promcode:plannedStartDate "2017-03-05T09:00:00Z" ;
   oslc_promcode:plannedEndDate "2017-03-31T18:00:00Z" ;
@@ -487,6 +487,7 @@ Content-Type: text/turtle
   oslc_promcode:scopeItemContainer <http://example.com/pm/projects/100/scopeItemContainer> ;
   oslc_promcode:workItemContainer <http://example.com/pm/projects/100/workItemContainer> ;
   oslc_promcode:artifactContainer <http://example.com/pm/projects/100/artifactContainer> ;
+  oslc_promcode:measurementContainer <http://example.com/pm/projects/100/measurementContainer> ;
   oslc_promcode:riskContainer <http://example.com/pm/projects/100/riskContainer> ;
   oslc_promcode:issueContainer <http://example.com/pm/projects/100/issueContainer> ;
   oslc_promcode:riskCollectionContainer <http://example.com/pm/projects/100/riskCollectionContainer> ;
@@ -662,7 +663,7 @@ Next, the supplier publishes the updated resources to the PROMCODE server.
 
 <http://example.com/pm/artifacts/2010>
   a oslc_promcode:Artifact ;
-  dcterms:title "UI for making a reservation Source Code" ;
+  dcterms:title "Source Code for UI for making a reservation" ;
   oslc_promcode:producedFor <http://example.com/pm/scopeitem/1010> ;
   oslc_promcode:targets <#measure_1>, <#measure_2> .
   
@@ -753,7 +754,7 @@ Listing of resources
 <http://example.com/pm/workitems/3010>
   a oslc_promcode:WorkItem ;
   dcterms:identifier "3010" ;
-  dcterms:title "Implement Reservation System" ;
+  dcterms:title "Implement UI for making a reservation"" ;
   oslc_promcode:plannedStartDate "2017-03-05T09:00:00Z" ;
   oslc_promcode:actualStartDate "2017-03-05T09:00:00Z" ;
   oslc_promcode:plannedEndDate "2017-03-31T18:00:00Z" ;
@@ -1174,7 +1175,7 @@ Content-Type: text/turtle
 <http://example.com/pm/artifacts/2010>
   a oslc_promcode:Artifact ;
   dcterms:identifier "2010" ;
-  dcterms:title "UI for making a reservation Source Code" ;
+  dcterms:title "Source Code for UI for making a reservation" ;
   oslc_promcode:producedFor <http://example.com/pm/scopeitem/1010> ;
   oslc_promcode:targets <#measure_1>, <#measure_2> .
 
