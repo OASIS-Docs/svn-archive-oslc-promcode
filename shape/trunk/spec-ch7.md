@@ -237,8 +237,8 @@ Content-Length: 0
 
 The next step is to create `ScopeItem` resources, `WorkItem` resources, and `Artifact` resources for the `Plan` resource PN1.
 
-10.  The acquirer inputs all `ScopeItem` resources, `WorkItem` resources, and `Artifact` resources for PN1. In many cases, such information is summarized with spreadsheet like the following. The first and second columns of the first row describe `ScopeItem` resources. "Code" column and "Test" column describes `Artifact` resource. Each artifact has corresponding `Work Item` resource and `Measure` resource. Sub item "Start" and "End" of an artifact is used for `Work Item`. Sub item "Code size" and "Number of defect" is used for `Measure` resource. "Actual" column of "Code size" and "Number of defect" is used by `Measurement` resource at reporting.
-The second row describes properties of resources and the rows from the third and onward describe actual resources and links among them.
+10.  The acquirer creates all ScopeItem resources, WorkItem resources, and Artifact resources for PN1. In many cases, information on these resources and their relationships is summarized with spreadsheet like the following. <br>
+A color in the heading rows indicates the type of resources described by each column; green for ScopeItem resources, orange for Artifact resources and blue for WorkItem resources. In this sample spreadsheet, we consider a very simple case in which a single Artifact is produced for each ScopeItem, i.e., there is a single Artifact resource that is linked to each ScopeItem resource with producedFor link. Similarly, for each ScopeItem resource and therefore for each Artifact resource,  we assume that there is a single coding WorkItem resource and also a single testing WorkItem resource, respectively. Then, an entire row that has a ScopeItem resource also contains all of the Artifact resource that is linked to the ScopeItem resource, and two WorkItem resources, i.e., the coding WorkItem resource and the testing WorkItem resource related to the Artifact resource.
 
 <figure id="fig-data-xls">
 <img src="img/data-xls.png" style="width:auto"/>
