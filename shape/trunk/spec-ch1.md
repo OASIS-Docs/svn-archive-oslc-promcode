@@ -1,6 +1,6 @@
 
 
-﻿<section id='abstract'>
+<section id='abstract'>
 Defines the overall approach to PROMCODE (PROject Management of COntracted DElivery) based on the Open Services for Lifecycle Collaboration (OSLC) Core 3.0 [[!OSLCCore3]] Specification. 
 PROMCODE specification constitutes the approach outlined in this document and interface definitions referenced in other documents.
 </section>

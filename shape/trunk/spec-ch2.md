@@ -52,7 +52,7 @@ and <em title="OPTIONAL" class="rfc2119">OPTIONAL</em> in this specification are
 </section>
 </section>
 
-#Normative and Non-normative
+# Normative and Non-normative
 
 As well as sections marked as non-normative, all authoring guidelines, diagrams, examples, 
 and notes in this specification are non-normative. Everything else in this specification is normative. Specifically the following list indicates normative and non-normative sections in this specification.
@@ -72,7 +72,7 @@ and notes in this specification are non-normative. Everything else in this speci
 *  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Appendix D. References: **normative and non-normative**
 
 
-#Terminology
+# Terminology
 
 Terminology is based on OSLC Core 3.0 [[!OSLCCore3]], W3C Linked Data Platform [[!LDP]], W3C's Architecture of the World Wide Web [[WEBARCH]] and Hyper-text Transfer Protocol [[!HTTP11]].
 
