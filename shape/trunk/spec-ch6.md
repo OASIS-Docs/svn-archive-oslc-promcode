@@ -16,7 +16,7 @@ There are three use cases as shown in [](#scope-of-use-cases): project planning,
 <figcaption>Scope of Use Cases</figcaption>
 </figure>
 
-##Environment for Use Cases
+## Environment for Use Cases
 
 There will be a variety of environments that are used in reality. Among them, two typical environments are common.
 One is an environment that there has a common PROMOCODE server available that can be accessed by both an acquirer and a supplier. We call this environment shared server environment. Each of an acquirer and a supplier uses its own tool to manage their work, and information sharing between them is done by using the common PROMCODE server.  For simplicity, we assume that the common PROMOCODE server supports all the resources and resource operations described in the PROMCODE specification.  This is called a PROMCODE full server, as defined in [](#oasis_conformance). 
@@ -96,18 +96,18 @@ In non-shared environment, sharing is done by first the acquirer publishing the 
 
 ### Status Reporting
 
-Status reporting scenario describes reporting activities that take place periodically at pre-agreed timing during the project execution. 
-Systems and data flow of the scenario are described in [](#status-reporting-1).
+Status reporting scenario describes reporting activities that take place periodically at pre-agreed timing during the project execution. Reporting is done by using a `Report` resource that describes the project status against the `Plan` resource linked by the `correspondsTo` property. Based on the agreement between the acquirer and the supplier, a `Report` resource may describe the information of all the `ManagedItem` resources collected in the `Plan` resource, or may describe a subset of such `ManagedItem` resources. For the sake of simplicity, we assume that a `Report` resource describes all the `ManagedItem` resources collected in the `Plan` resource in [](#systems-and-data-flow-for-scenarios).
+Details of systems and data flow of the status reporting scenario are described in [](#status-reporting-1).
 
 **Preconditions**
 
-The acquirer and the supplier agree on reporting information and its timing. Each time the supplier reports the information, a new `Report` resource is created in the PROMCODE server. The acquire retrieves it to review the information. As in the previous sections, the acquirer and the supplier may use their own propriety project tools for their own management activities. 
+The acquirer and the supplier agree on reporting information and its timing. Each time the supplier reports the information, a new `Report` resource is created in the PROMCODE server. The acquirer retrieves it to review the information. As in the previous sections, the acquirer and the supplier may use their own propriety project tools for their own management activities. 
 
 
 **Scenario**
 
  
-1. The supplier creates a Report resource at agreed timing based on the agreed plan. A Report resource collects a subset of the resources collected by the Plan resource with updated properties of some of the resources in the subset. Specifically, for WorkItem resources, actual start date and actual end date properties might be updated, and  for Artifact resources, the Report resource may include a set of Measurement resources that measure the Artifact resources.  The supplier enters the Report resource into the PROMCODE server with supplier's project management tool.
+1. The supplier creates a `Report` resource at agreed timing based on the agreed plan. A `Report` resource collects a subset of the resources collected by the `Plan` resource with updated properties of some of the resources in the subset. Specifically, for `WorkItem` resources, `actualStartDate` and `actualEndDate` properties might be updated, and  for `Artifact` resources, the `Report` resource may include a set of `Measurement` resources that measure the `Artifact` resources.  The supplier enters the `Report` resource into the PROMCODE server with supplier's project management tool.
 
 1. The acquirer's project management tool retrieves the `Report` resource and the resources included in the `Report` resource from the PROMCODE server.
 
