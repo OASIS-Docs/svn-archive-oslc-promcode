@@ -237,8 +237,8 @@ Content-Length: 0
 
 The next step is to create `ScopeItem` resources, `WorkItem` resources, and `Artifact` resources for the `Plan` resource PN1.
 
-10.  The acquirer creates all ScopeItem resources, WorkItem resources, and Artifact resources for PN1. In many cases, information on these resources and their relationships is summarized with spreadsheet like the following. <br>
-A color in the heading rows indicates the type of resources described by each column; green for ScopeItem resources, orange for Artifact resources and blue for WorkItem resources. In this sample spreadsheet, we consider a very simple case in which a single Artifact is produced for each ScopeItem, i.e., there is a single Artifact resource that is linked to each ScopeItem resource with producedFor link. Similarly, for each ScopeItem resource and therefore for each Artifact resource,  we assume that there is a single coding WorkItem resource and also a single testing WorkItem resource, respectively. Then, an entire row that has a ScopeItem resource also contains all of the Artifact resource that is linked to the ScopeItem resource, and two WorkItem resources, i.e., the coding WorkItem resource and the testing WorkItem resource related to the Artifact resource.
+10.  The acquirer creates all `ScopeItem` resources, `WorkItem` resources, and `Artifact` resources for PN1. In many cases, information on these resources and their relationships is summarized with spreadsheet like the following. <br>
+A color in the heading rows indicates the type of resources described by each column; green for `ScopeItem` resources, orange for `Artifact` resources and blue for `WorkItem` resources. In this sample spreadsheet, we consider a very simple case in which a single `Artifact` is produced for each `ScopeItem`, i.e., there is a single `Artifact` resource that is linked to each `ScopeItem` resource with `producedFor` link. Similarly, for each `ScopeItem` resource and therefore for each `Artifact` resource,  we assume that there is a single coding `WorkItem` resource and also a single testing `WorkItem` resource, respectively. Then, an entire row that has a `ScopeItem` resource also contains all of the `Artifact` resource that is linked to the `ScopeItem` resource, and two `WorkItem` resources, i.e., the coding `WorkItem` resource and the testing `WorkItem` resource related to the `Artifact` resource.
 
 <figure id="fig-data-xls">
 <img src="img/data-xls.png" style="width:auto"/>
@@ -366,7 +366,7 @@ Content-Type: text/turtle
 <#measure_2>
   a oslc_promcode:Measure ;
   dcterms:title "Number of defects" ;
-  oslc_promcode:value "10" ;
+  oslc_promcode:value "50" ;
   oslc_promcode:metricOfMeasure <http://example.com/metric#Defects> ;
   oslc_promcode:unitOfMeasure <http://example.com/unit#Defect> .
   
@@ -448,7 +448,7 @@ The following sequence diagram summarizes Project Planning scenario:
 ### Project Start
 
 This scenario illustrates how OSLC PROMCODE 1.0 may be used for starting a project. 
-The corresponding use case is described in [](#project-start).
+The corresponding use case scenario is described in [](#project-start).
 
 Project start is the first phase of the project execution and control use case.
 
@@ -578,7 +578,7 @@ The following sequence diagram summarizes Project Start scenario:
 
 This scenario illustrates how OSLC PROMCODE 1.0 can be used in the
 process of status reporting.
-The corresponding use case  is described in [](#status-reporting).
+The corresponding use case scenario is described in [](#status-reporting).
 
 #### Scenario
 
@@ -613,7 +613,7 @@ Content-Type: text/turtle
 
 <>
   a oslc_promcode:Report ;
-  dcterms:title "reportX" ;
+  dcterms:title "RP1" ;
   dcterms:date "2017-03-15T18:00:00Z" ;
   oslc_promcode:belongsTo <http://example.com/pm/projects/100> ;
   oslc_promcode:collects <http://example.com/pm/scopeitems/1010>, <http://example.com/pm/scopeitems/1011>,
@@ -677,7 +677,7 @@ Next, the supplier publishes the updated resources to the PROMCODE server.
 <#measure_2>
   a oslc_promcode:Measure ;
   dcterms:title "Number of defects" ;
-  oslc_promcode:value "10" ;
+  oslc_promcode:value "50" ;
   oslc_promcode:metricOfMeasure <http://example.com/metric#Defects> ;
   oslc_promcode:unitOfMeasure <http://example.com/unit#Defect> .
 
@@ -725,7 +725,7 @@ Listing of resources
 <http://example.com/pm/reports/300>
   a oslc_promcode:Report ;
   dcterms:identifier "300" ;
-  dcterms:title "reportX" ;
+  dcterms:title "RP1" ;
   dcterms:date "2017-03-15T18:00:00Z" ;
   oslc_promcode:belongsTo <http://example.com/pm/projects/100> ;
   oslc_promcode:collects <http://example.com/pm/scopeitems/1010>, <http://example.com/pm/scopeitems/1011>,
@@ -744,7 +744,6 @@ Listing of resources
   dcterms:identifier "1010" ;
   dcterms:title "Reservation System" ;
   oslc_promcode:plannedSize "20" ;
-  oslc_promcode:actualSize "25" .
 ~~~~~
 
 ~~~~~{.example title="WorkItem resource"}
@@ -786,19 +785,19 @@ The following sequence diagram summarizes Status reporting scenario:
 
 ###  Review and actions for schedule problems
 
-The corresponding use case is described in [](#review-and-actions-for-schedule-problems).
-This use case doesn't have any interaction with systems. 
+The corresponding use case scenario is described in [](#review-and-actions-for-schedule-problems).
+This scenario doesn't have any interaction with systems. 
 
 
 ### Review and actions for quality problems
 
-The corresponding use case is described in [](#review-and-actions-for-quality-problems)
-This use case doesn't have any interaction with systems. 
+The corresponding use case scenario is described in [](#review-and-actions-for-quality-problems)
+This scenario doesn't have any interaction with systems. 
 
 ### Risk Management
 
 This scenario illustrates how OSLC PROMCODE 1.0 can be used in the process of risk management.
-The corresponding use case is described in [](#risk-management)
+The corresponding use case scenario is described in [](#risk-management)
 
 #### Scenario
 
@@ -946,7 +945,8 @@ The acquirer then closes `Risk` resource RS1.
 <http://example.com/pm/risks/8000>
   a oslc_promcode:Risk ;
   dcterms:identifier "8000" ;
-  dcterms:title "Work load for Make Reservation may exceed estimation" ;
+  dcterms:title "RS1" ;
+  dcterms:description "Work load for UI for making a reservation may exceed estimation" ;
   oslc_promcode:raisedDate "2017-03-15T20:00:00Z" ;
   oslc_promcode:identifiedFor <http://example.com/pm/scopeitem/1010> ;
   oslc_promcode:stateOfRisk <http://example.com/project/status#closed> .
@@ -966,7 +966,7 @@ The following sequence diagram summarizes Risk Management scenario:
 ### Issue Management
 
 This scenario illustrates how OSLC PROMCODE 1.0 may be used in the process of issue management.
-The corresponding use case is described in [](#issue-management)
+The corresponding use case scenario is described in [](#issue-management)
 
 #### Scenario
 
@@ -1124,7 +1124,7 @@ The following sequence diagram summarizes Issue Management scenario:
 ### Plan Change
 
 This scenario illustrates how OSLC PROMCODE 1.0 may be used in the process of the plan change.
-The corresponding use case is described in [](#plan-change).
+The corresponding use case scenario is described in [](#plan-change).
 
 #### Scenario
 
@@ -1157,7 +1157,6 @@ Next, the acquirer publishes the `Plan` resource to the PROMCODE server.
   dcterms:identifier "1010" ;
   dcterms:title "Reservation System" ;
   oslc_promcode:plannedSize "25" ;
-  oslc_promcode:actualSize "25" .
 ~~~~~
 
 8.  The PROMCODE client creates a content of the new `Measure` resource in RDF as a sub-resource of each `Artifact` resource.
@@ -1188,7 +1187,7 @@ Content-Type: text/turtle
 <#measure_2>
   a oslc_promcode:Measure ;
   dcterms:title "Number of defects" ;
-  oslc_promcode:value "10" ;
+  oslc_promcode:value "50" ;
   oslc_promcode:metricOfMeasure <http://example.com/metric#Defects> ;
   oslc_promcode:unitOfMeasure <http://example.com/unit#Defect> .
 ~~~~~
