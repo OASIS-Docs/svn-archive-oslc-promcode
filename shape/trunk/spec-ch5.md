@@ -417,9 +417,10 @@ a `ReportContainer` resource.
 
 ### Report
 
-A `Report` resource is a collection in a project that collects `ScopeItem` resources, `WorkItem` resources, and `Artifact` resources. Each `Artifact` resource has an association with `Measurement` resources and `Measure` resources. A `Report` resource has a link to a `Plan` resource for correspondence. The set of the resources in the collection of the `Report` resource must be a subset of the resources of the collection defined by the `Plan` resource.
+A `Report` resource represents the information periodically reported by a supplier to an acquirer on the status of a project. The resource has a link `correspondsTo` to a `Plan` resource against which it reports. The `Report` resource collects `ScopeItem` resources, `WorkItem` resources, and `Artifact` resources as resources to report.  The set of these resources in the collection must be a subset of the resources of the collection in the  `Plan` resource linked from the `Report` resource.
 
-A `Report` resource is used to represent the situation of the project described by the `Project` resource on a specific date with progress information in the form of actual values of date properties of `WorkItem` resources and measurements of `Artifact` resources.
+A `ScopeItem` resource in the collection may have its `actualSize` property filled in if a value of the property becomes available when reporting is made, an `Artifact` resource may have an association with `Measurement` resources and `Measure` resources that report the status of the `Artifact` resource, and a `WorkItem` resource may have its properties `actualStartDate` and `actualEndDate` filled in if they are available when reporting is made. Each `Measurement` resource that reports the status of an `Artifact` resource is explicitly linked with `includes` property of the `Report` resource. 
+
 
 <div title='Shape of Report' 
  data-include='./reportshape.ttl' 

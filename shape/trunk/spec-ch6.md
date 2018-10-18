@@ -65,7 +65,7 @@ In non-shared server environment, steps 3-5 will be different. In a typical case
 
 ## Project Execution and Control
 
-In the project execution and control use case, there are seven scenarios, i.e., project start, status reporting, review and actions for schedule problems, review and actions for quality problems, risk management, issue management and plan change. As in the case of Project Planning section of 7.2, scenario descriptions in the subsequent subsections assume the use of common PROMCODE full server shared by the acquirer and the supplier. For non-shared environment, description will be given on the different portions when relevant.
+In the project execution and control use case, there are eight scenarios, i.e., project start, status reporting, review and actions for scope items, review and actions for schedule problems, review and actions for quality problems, risk management, issue management and plan change. As in the case of Project Planning section of 7.2, scenario descriptions in the subsequent subsections assume the use of common PROMCODE full server shared by the acquirer and the supplier. For non-shared environment, description will be given on the different portions when relevant.
 
 
 
@@ -76,8 +76,7 @@ Systems and data flow of the scenario are described in [](#project-start-1).
 
 **Preconditions**
 
-A supplier may use a project management tool different from that of the acquirer.  
-Each tool needs to convert project information to PROMCODE resources and should be able to enter PROMCODE resources to the PROMCODE server and to retrieve them from the server.
+A supplier may use a project management tool different from that of the acquirer.  Each tool needs to convert project information to PROMCODE resources and should be able to enter PROMCODE resources to the PROMCODE server and to retrieve them from the server.
 
 Before the project starts, an acquirer and a supplier need to agree on rules and guidance to run and manage the project. This includes reporting frequency and timing, and criteria used for raising and managing issues and risks.
 
@@ -107,11 +106,34 @@ The acquirer and the supplier agree on reporting information and its timing. Eac
 **Scenario**
 
  
-1. The supplier creates a `Report` resource at agreed timing based on the agreed plan. A `Report` resource collects a subset of the resources collected by the `Plan` resource with updated properties of some of the resources in the subset. Specifically, for `WorkItem` resources, `actualStartDate` and `actualEndDate` properties might be updated, and  for `Artifact` resources, the `Report` resource may include a set of `Measurement` resources that measure the `Artifact` resources.  The supplier enters the `Report` resource into the PROMCODE server with supplier's project management tool.
+1. The supplier creates a `Report` resource at agreed timing based on the agreed plan. A `Report` resource collects a subset of the resources collected by the `Plan` resource with updated properties of some of the resources in the subset. Specifically, for  `ScopeItem` resources, `actualSize` property  might be calculated, for `WorkItem` resources, `actualStartDate` and `actualEndDate` properties might be updated, and  for `Artifact` resources, the `Report` resource may include a set of `Measurement` resources that measure the `Artifact` resources.  The supplier enters the `Report` resource into the PROMCODE server with supplier's project management tool.
 
 1. The acquirer's project management tool retrieves the `Report` resource and the resources included in the `Report` resource from the PROMCODE server.
 
 In non-shared environment, this is done by the supplier creating a new `Report` resource into its own report server, and the acquirer reading it. After the acquirer reads `Report` resource, he/she creates a copy of `Report` resource with `source` attribute, and updates values and properties of resources already in its server by using `source` attribute to map a copy resource to its original resource. It also creates a copy of `Measurement` resource without `source`  attribute in the acquirer's server for each `Measurement` resource in the `Report`.  
+
+
+### Review and Actions for Scope Items
+
+Review and actions for scope items is concerned with activities during the project execution when the value of scope item size becomes calculated. Systems and data flow of the scenario are described in [](#review-and-actions-for-scope-items-1)
+
+**Preconditions**
+
+Status reporting is done from the supplier to the acquirer at pre-agreed timing.
+
+**Scenario**
+
+1. The acquirer reviews the value of `actualSize` of each `ScopeItem` resource that is available from the `Report` resource, and compares it with the value of `plannedSize` of the `ScopeItem` resource.
+
+1. Based on the comparison of all such `ScopeItem' resources, the acquirer takes one of the following actions.
+
+    1. No formal action, and the project to stay with the current plan.
+
+    1. Escalate the situation to stakeholders for possible plan change.
+
+1. If plan change is necessary, it will trigger the scenario of plan change. See details in the [](#plan-change) scenario.
+
+
 
 ### Review and Actions for Schedule Problems
 

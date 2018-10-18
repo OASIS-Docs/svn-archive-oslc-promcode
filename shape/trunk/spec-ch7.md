@@ -783,6 +783,13 @@ The following sequence diagram summarizes Status reporting scenario:
 <figcaption>Status Reporting</figcaption>
 </figure>
 
+
+###  Review and actions for scope items
+
+The corresponding use case scenario is described in [](#review-and-actions-for-scope-items).
+This scenario doesn't have any interaction with systems. 
+
+
 ###  Review and actions for schedule problems
 
 The corresponding use case scenario is described in [](#review-and-actions-for-schedule-problems).
