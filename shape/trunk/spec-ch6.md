@@ -125,7 +125,7 @@ Status reporting is done from the supplier to the acquirer at pre-agreed timing.
 
 1. The acquirer reviews the value of `actualSize` of each `ScopeItem` resource that is available from the `Report` resource, and compares it with the value of `plannedSize` of the `ScopeItem` resource.
 
-1. Based on the comparison of all such `ScopeItem' resources, the acquirer takes one of the following actions.
+1. Based on the comparison of all such `ScopeItem` resources, the acquirer takes one of the following actions.
 
     1. No formal action, and the project to stay with the current plan.
 

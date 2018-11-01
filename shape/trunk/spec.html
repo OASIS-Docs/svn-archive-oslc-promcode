@@ -207,7 +207,7 @@ span.note, span.issue { padding: .1em .5em .15em; }
   <p></p>
   <h1 class="title" id="title" property="dcterms:title">OSLC PROMCODE Interface Specification Version 1.0</h1>
   
-  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2018-10-18T08:27:27.000Z" id="x18-october-2018"><time class="dt-published" datetime="2018-10-18">18 October 2018</time></h2>
+  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2018-11-01T07:55:22.000Z" id="x01-november-2018"><time class="dt-published" datetime="2018-11-01">01 November 2018</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -3678,7 +3678,7 @@ Deletes the resource.
 <section id="report-1" class="level3" typeof="bibo:Chapter" resource="#report-1" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_report-1"><span class="secno">6.2.23 </span>Report</h4>
 <p>A <code>Report</code> resource represents the information periodically reported by a supplier to an acquirer on the status of a project. The resource has a link <code>correspondsTo</code> to a <code>Plan</code> resource against which it reports. The <code>Report</code> resource collects <code>ScopeItem</code> resources, <code>WorkItem</code> resources, and <code>Artifact</code> resources as resources to report. The set of these resources in the collection must be a subset of the resources of the collection in the <code>Plan</code> resource linked from the <code>Report</code> resource.</p>
-<p>A <code>ScopeItem</code> resource in the collection may have its <code>actualSize</code> property filled in if a value of the property becomes available when reporting is made, an <code>Artifact</code> resource may have an association with <code>Measurement</code> resources and <code>Measure</code> resources that report the status of the <code>Artifact</code> resource, and a <code>WorkItem</code> resource may have its properties <code>actualStartDate</code> and <code>actualEndDate</code> filled in if they are available when reporting is made. Each <code>Measurement</code> resource that reports the status of an <code>Artifact</code> resource is explicitly linked with <code>includes</code> property of the <code>Report</code> resource.</p>
+<p>A <code>ScopeItem</code> resource in the collection may have its <code>actualSize</code> property filled in if a value of the property becomes available when reporting is made. An <code>Artifact</code> resource may have an association with a <code>Measurement</code> resource that links by the property <code>observes</code> to a set of <code>Measure</code> resources, each of which represents the status of a quality aspect of the <code>Artifact</code> resource. A <code>WorkItem</code> resource may have its properties <code>actualStartDate</code> and <code>actualEndDate</code> filled in if they are available when reporting is made. Each <code>Measurement</code> resource that reports the status of an <code>Artifact</code> resource is explicitly linked with <code>includes</code> property of the <code>Report</code> resource.</p>
 
 <ul>
 <li><strong>Name:</strong> <code>Report</code></li>
@@ -4863,7 +4863,7 @@ Environment of Use Cases
 <p><strong>Scenario</strong></p>
 <ol type="1">
 <li><p>The acquirer reviews the value of <code>actualSize</code> of each <code>ScopeItem</code> resource that is available from the <code>Report</code> resource, and compares it with the value of <code>plannedSize</code> of the <code>ScopeItem</code> resource.</p></li>
-<li><p>Based on the comparison of all such `ScopeItem' resources, the acquirer takes one of the following actions.</p>
+<li><p>Based on the comparison of all such <code>ScopeItem</code> resources, the acquirer takes one of the following actions.</p>
 <ol type="1">
 <li><p>No formal action, and the project to stay with the current plan.</p></li>
 <li><p>Escalate the situation to stakeholders for possible plan change.</p></li>
