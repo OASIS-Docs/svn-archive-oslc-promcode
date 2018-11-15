@@ -207,7 +207,7 @@ span.note, span.issue { padding: .1em .5em .15em; }
   <p></p>
   <h1 class="title" id="title" property="dcterms:title">OSLC PROMCODE Interface Specification Version 1.0</h1>
   
-  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2018-11-01T07:55:22.000Z" id="x01-november-2018"><time class="dt-published" datetime="2018-11-01">01 November 2018</time></h2>
+  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2018-11-15T06:53:39.000Z" id="x15-november-2018"><time class="dt-published" datetime="2018-11-15">15 November 2018</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -1491,7 +1491,7 @@ Example of Project-Specific Model for Quality Management
 <h4 aria-level="3" role="heading" id="h4_delete-resources"><span class="secno">5.3.3 </span>Delete Resources</h4>
 <p>A PROMCODE server <em class="rfc2119" title="MAY">MAY</em> support HTTP DELETE method to delete resources. The detailed behavior is described in [<cite><a class="bibref" href="#bib-LDP">LDP</a></cite>].</p>
 <p>Because a <a href="#measure">Measure</a> resource is an inline resource, deleting an <a href="#artifact-1">Artifact</a> resource or a <a href="#measurement-1">Measurement</a> resource results in deleting the <a href="#measure-1">Measure</a> resource implicitly.</p>
-<p>The Container resources <a href="#plancontainer">PlanContainer</a>, <a href="#reportcontainer">ReportContainer</a>, <a href="#scopeitemcontainer">ScopeItemContainer</a>, <a href="#workitemcontainer">WorkItemContainer</a>, <a href="#artifactcontainer">ArtifactContainer</a>, <a href="#riskcontainer">RiskContainer</a>, <a href="#issuecontainer">IssueContainer</a>, <a href="#riskcollectioncontainer">RiskCollectionContainer</a>, and <a href="#issuecollectioncontainer">IssueCollectionContainer</a> are deleted implicitly when the <a href="#project-1">Project</a> resource which links to the container resources is deleted. The <a href="#measurementcontainer">MeasurementContainer</a> resource is deleted implicitly when the <a href="#artifact-1">Artifact</a> resource which has the <a href="#measurementcontainer">MeasurementContainer</a> resource is deleted.</p>
+<p>The Container resources <a href="#plancontainer">PlanContainer</a>, <a href="#reportcontainer">ReportContainer</a>, <a href="#measurementcontainer">MeasurementContainer</a>, <a href="#scopeitemcontainer">ScopeItemContainer</a>, <a href="#workitemcontainer">WorkItemContainer</a>, <a href="#artifactcontainer">ArtifactContainer</a>, <a href="#riskcontainer">RiskContainer</a>, <a href="#issuecontainer">IssueContainer</a>, <a href="#riskcollectioncontainer">RiskCollectionContainer</a>, and <a href="#issuecollectioncontainer">IssueCollectionContainer</a> are deleted implicitly when the <a href="#project-1">Project</a> resource which links to the container resources is deleted.</p>
 </section>
 </section>
 <section id="query-capabilities" class="level2" typeof="bibo:Chapter" resource="#query-capabilities" rel="bibo:Chapter">
@@ -5624,7 +5624,7 @@ Content-Length: 0 </code></pre></div>
 <h5 aria-level="4" role="heading" id="h5_summary-sequence-diagram-2"><span class="secno">A.3.3.2 </span>Summary Sequence Diagram</h5>
 <p>The following sequence diagram summarizes Status reporting scenario:</p>
 <figure id="fig-status-reporting">
-<img src="img/status-reporting.png" style="width:auto">
+<img src="img/status-reporting.png" style="width:100%; Height:auto">
 <figcaption>Fig. <span class="figno">13</span> <span class="fig-title">
 Status Reporting
 </span></figcaption>

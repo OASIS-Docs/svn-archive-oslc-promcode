@@ -90,8 +90,7 @@ A PROMCODE server MAY support HTTP DELETE method to delete resources. The detail
 
 Because a [Measure](#measure) resource is an inline resource, deleting an [Artifact] resource or a [Measurement] resource results in deleting the [Measure] resource implicitly. 
 
-The Container resources [PlanContainer], [ReportContainer], [ScopeItemContainer], [WorkItemContainer], [ArtifactContainer], [RiskContainer], [IssueContainer], [RiskCollectionContainer], and [IssueCollectionContainer] are deleted implicitly when the [Project] resource which links to the container resources is deleted.
-The [MeasurementContainer] resource is deleted implicitly when the [Artifact] resource which has the [MeasurementContainer] resource is deleted.
+The Container resources [PlanContainer], [ReportContainer], [MeasurementContainer],   [ScopeItemContainer], [WorkItemContainer], [ArtifactContainer], [RiskContainer], [IssueContainer], [RiskCollectionContainer], and [IssueCollectionContainer] are deleted implicitly when the [Project] resource which links to the container resources is deleted.
 
 ## Query Capabilities
 
