@@ -207,7 +207,7 @@ span.note, span.issue { padding: .1em .5em .15em; }
   <p></p>
   <h1 class="title" id="title" property="dcterms:title">OSLC PROMCODE Interface Specification Version 1.0</h1>
   
-  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2018-11-15T06:53:39.000Z" id="x15-november-2018"><time class="dt-published" datetime="2018-11-15">15 November 2018</time></h2>
+  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2018-11-27T04:49:10.000Z" id="x27-november-2018"><time class="dt-published" datetime="2018-11-27">27 November 2018</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -1452,12 +1452,12 @@ Example of Project-Specific Model for Quality Management
 <h4 aria-level="3" role="heading" id="h4_promcode-ldp-containers"><span class="secno">5.2.2 </span>PROMCODE LDP Containers</h4>
 <p>A PROMCODE server which supports dynamic incremental discovery <em class="rfc2119" title="MUST">MUST</em> provide a set of LDP containers. The diagram below illustrates the PROMCODE LDP containers and relationships with other PROMCODE resources.</p>
 <figure id="fig-containers">
-<img src="img/containers.png" width="100%">
+<img src="img/containers.png" width="90%">
 <figcaption>Fig. <span class="figno">7</span> <span class="fig-title">
 <code>PROMCODE LDP Containers</code>
 </span></figcaption>
 </figure>
-<p>Black boxes are PROMCODE resources, orange boxes are PROMCODE LDP containers, and lightblue box is an inline resource.</p>
+<p>Black boxes are PROMCODE resources, orange boxes are PROMCODE LDP containers, and a light blue box is an inline resource.</p>
 <p>Chapter 6 gives definitions of all these resources using resource shapes. In addition to these resource shapes, there are two additional resource shape definitions: <a href="#manageditem">ManagedItem</a> and <a href="#manageditemcollection">ManagedItemCollection</a>. These are used only as resource shapes that abstract common properties of other resource shapes. Therefore, Fig. 7 does not contain these "abstract" resources.</p>
 <p>All PROMCODE LDP containers <em class="rfc2119" title="MUST">MUST</em> be <a href="http://www.w3.org/TR/ldp/#ldpbc">LDP Basic Containers</a>.</p>
 </section>
@@ -1466,7 +1466,7 @@ Example of Project-Specific Model for Quality Management
 <p><em>This section is non-normative.</em></p>
 <p>Steps with dynamic incremental discovery proceed as follows. A PROMCODE client sends an HTTP request to a PROMCODE server to access the <a href="#projectcontainer">ProjectContainer</a>, the top-level resource the server manages. After getting a list of <a href="#project-1">Project</a> resources from the container, it can select the <a href="#project-1">Project</a> resource of interest. Then, the client can determine if there is a link from the <a href="#project-1">Project</a> resource to each of container resources as in <a href="#fig-containers" class="fig-ref">Fig. <span class="figno">7</span> <span class="fig-title">
 <code>PROMCODE LDP Containers</code>
-</span></a>. If a link to a container exists, resources created by the container are supported by the server. If not, the resources are not supported. Once the existence of each container is assured, the client can send an HTTP OPTIONS message to the container to get a list of all the services supported for the resource created by the container. In this way, a PROMCODE client communicates with a PROMCODE server to get the information on all the resource types the server supports and all the services supported for each of such resource types.</p>
+</span></a>. If a link to a container exists, resources created by the container are supported by the server. If not, the resources are not supported. Once the existence of each container is assured, the client can send an HTTP OPTIONS message to the container to get a list of all the services supported by the container. Similarly, once a domain resource is created, the client can send an HTTP OPTIONS message to the resource to get a list of all the services supported by the resource. In this way, a PROMCODE client communicates with a PROMCODE server to get the information on all the resource types the server supports and all the services supported for each of such resource types.</p>
 <p>The static up-front discovery is done as described in OSLC Core 2.0 [<cite><a class="bibref" href="#bib-OSLCCore2">OSLCCore2</a></cite>].</p>
 </section>
 </section>
@@ -1477,10 +1477,7 @@ Example of Project-Specific Model for Quality Management
 <h4 aria-level="3" role="heading" id="h4_create-resources"><span class="secno">5.3.1 </span>Create Resources</h4>
 <p>A PROMCODE client can create a PROMCODE resource through a corresponding PROMCODE LDP container if the server supports the dynamic incremental discovery or through a corresponding creation factory if the server supports the static up-front discovery. For example, a <a href="#plan-1">Plan</a> resource can be created by sending an HTTP POST request to the <a href="#plancontainer">PlanContainer</a> resource or to an URL of creation factory for <a href="#plan-1">Plan</a> resource advertised in Service resource.</p>
 <p>Creation of a <a href="#measure">Measure</a> resource is done as part of the creation of an <a href="#artifact-1">Artifact</a> resource or a <a href="#measurement">Measurement</a> resource as an inline resource. Therefore there is no need to use a container for <a href="#measure-1">Measure</a> resources.</p>
-<p>In a PROMCODE server which supports the dynamic incremental discovery,</p>
-<ul>
-<li>the container resources <a href="#plancontainer">PlanContainer</a>, <a href="#reportcontainer">ReportContainer</a>, <a href="#scopeitemcontainer">ScopeItemContainer</a>, <a href="#workitemcontainer">WorkItemContainer</a>, <a href="#artifactcontainer">ArtifactContainer</a>, <a href="#measurementcontainer">MeasurementContainer</a>, <a href="#riskcontainer">RiskContainer</a>, <a href="#issuecontainer">IssueContainer</a>, <a href="#riskcollectioncontainer">RiskCollectionContainer</a>, and <a href="#issuecollectioncontainer">IssueCollectionContainer</a> are created implicitly when a <a href="#project-1">Project</a> resource is created.</li>
-</ul>
+<p>In a PROMCODE server which supports the dynamic incremental discovery, the container resources <a href="#plancontainer">PlanContainer</a>, <a href="#reportcontainer">ReportContainer</a>, <a href="#scopeitemcontainer">ScopeItemContainer</a>, <a href="#workitemcontainer">WorkItemContainer</a>, <a href="#artifactcontainer">ArtifactContainer</a>, <a href="#measurementcontainer">MeasurementContainer</a>, <a href="#riskcontainer">RiskContainer</a>, <a href="#issuecontainer">IssueContainer</a>, <a href="#riskcollectioncontainer">RiskCollectionContainer</a>, and <a href="#issuecollectioncontainer">IssueCollectionContainer</a> are created implicitly when a <a href="#project-1">Project</a> resource is created.</p>
 </section>
 <section id="update-resources" class="level3" typeof="bibo:Chapter" resource="#update-resources" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_update-resources"><span class="secno">5.3.2 </span>Update Resources</h4>
@@ -1491,7 +1488,7 @@ Example of Project-Specific Model for Quality Management
 <h4 aria-level="3" role="heading" id="h4_delete-resources"><span class="secno">5.3.3 </span>Delete Resources</h4>
 <p>A PROMCODE server <em class="rfc2119" title="MAY">MAY</em> support HTTP DELETE method to delete resources. The detailed behavior is described in [<cite><a class="bibref" href="#bib-LDP">LDP</a></cite>].</p>
 <p>Because a <a href="#measure">Measure</a> resource is an inline resource, deleting an <a href="#artifact-1">Artifact</a> resource or a <a href="#measurement-1">Measurement</a> resource results in deleting the <a href="#measure-1">Measure</a> resource implicitly.</p>
-<p>The Container resources <a href="#plancontainer">PlanContainer</a>, <a href="#reportcontainer">ReportContainer</a>, <a href="#measurementcontainer">MeasurementContainer</a>, <a href="#scopeitemcontainer">ScopeItemContainer</a>, <a href="#workitemcontainer">WorkItemContainer</a>, <a href="#artifactcontainer">ArtifactContainer</a>, <a href="#riskcontainer">RiskContainer</a>, <a href="#issuecontainer">IssueContainer</a>, <a href="#riskcollectioncontainer">RiskCollectionContainer</a>, and <a href="#issuecollectioncontainer">IssueCollectionContainer</a> are deleted implicitly when the <a href="#project-1">Project</a> resource which links to the container resources is deleted.</p>
+<p>The Container resources <a href="#plancontainer">PlanContainer</a>, <a href="#reportcontainer">ReportContainer</a>, <a href="#measurementcontainer">MeasurementContainer</a>, <a href="#scopeitemcontainer">ScopeItemContainer</a>, <a href="#workitemcontainer">WorkItemContainer</a>, <a href="#artifactcontainer">ArtifactContainer</a>, <a href="#riskcontainer">RiskContainer</a>, <a href="#issuecontainer">IssueContainer</a>, <a href="#riskcollectioncontainer">RiskCollectionContainer</a>, and <a href="#issuecollectioncontainer">IssueCollectionContainer</a> are deleted implicitly when the <a href="#project-1">Project</a> resource is deleted.</p>
 </section>
 </section>
 <section id="query-capabilities" class="level2" typeof="bibo:Chapter" resource="#query-capabilities" rel="bibo:Chapter">
@@ -4930,12 +4927,12 @@ Environment of Use Cases
 <ol type="1">
 <li><p>The acquirer evaluates each risk, such as cost overrun, schedule delay and shortage of skills for the project.</p></li>
 <li><p>The acquirer asks a supplier to create a <code>Risk</code> resource by examining the information contained in the previous and current <code>Report</code> resources in the PROMCODE server.</p></li>
-<li><p>The supplier creates a Risk resource for each identified risk and registers it into the PROMCODE server. The <code>Risk</code> resource has links to other resources that caused the risk to be raised.</p></li>
+<li><p>The supplier creates a <code>Risk</code> resource for each identified risk and registers it into the PROMCODE server. The <code>Risk</code> resource has links to other resources that caused the risk to be raised.</p></li>
 <li><p>The supplier notifies the registration of <code>Risk</code> resources to the acquirer.</p></li>
 <li><p>The acquirer obtains the information on each <code>Risk</code> resource from the PROMCODE server.</p></li>
 <li><p>The acquirer reviews a risk represented by each <code>Risk</code> resource and determines what action is needed. An action can be to monitor it, to take a mitigation action, or to close it for now. <code>Risk</code> resources reviewed include all <code>Risk</code> resources including non-closed <code>Risk</code> resources registered at previous risk review activities.</p></li>
 </ol>
-<p>In non-shared environment, identifying, reporting and managing risks may be done by using PROMCODE issue server, a server that supports <code>Risk</code> and <code>Issue</code> resources. The server may be different from a report server, or the same server may support both plan/report and risk/issue resources. Its use is similar to that of the report server, i.e., either one of an acquirer or a supplier creating Risk and/or Issue resources, and publishing them in its own issue server and the other retrieving them.</p>
+<p>In non-shared environment, identifying, reporting and managing risks may be done by using PROMCODE issue server, a server that supports <code>Risk</code> and <code>Issue</code> resources. The server may be different from a report server, or the same server may support both plan/report and risk/issue resources. Its use is similar to that of the report server, i.e., either one of an acquirer or a supplier creating <code>Risk</code> and/or <code>Issue</code> resources, and publishing them in its own issue server and the other retrieving them.</p>
 </section>
 <section id="issue-management" class="level3" typeof="bibo:Chapter" resource="#issue-management" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_issue-management"><span class="secno">7.4.7 </span>Issue Management</h4>
@@ -4945,11 +4942,11 @@ Environment of Use Cases
 <p><strong>Scenario</strong></p>
 <ol type="1">
 <li><p>The acquirer evaluates each issue and determines the issues to be managed in the project. The acquirer interacts with the supplier for the evaluation if necessary.</p></li>
-<li><p>The acquirer asks a supplier to create an Issue resource for each issue to be managed by examining the information contained in the previous and current <code>Report</code> resources in the PROMCODE server.</p></li>
+<li><p>The acquirer asks a supplier to create an <code>Issue</code> resource for each issue to be managed by examining the information contained in the previous and current <code>Report</code> resources in the PROMCODE server.</p></li>
 <li><p>The supplier creates <code>Issue</code> resources and registers them to the PROMCODE server. Each <code>Issue</code> resource has links to other resources that caused the issue to be raised.</p></li>
 <li><p>The supplier notifies the acquirer of the registration of the <code>Issue</code> resources.</p></li>
 <li><p>The acquirer obtains the information on each registered Issue resource from the PROMCODE server.</p></li>
-<li><p>The acquirer reviews the situation represented by each <code>Issue</code> resource and decides what action is needed for it. An action can be to take an action to resolve the situation, simply to monitor the situation, or to close it. Issue resources to be reviewed include all non-closed Issue resources including <code>Issue</code> resources registered at previous issue review activities.</p></li>
+<li><p>The acquirer reviews the situation represented by each <code>Issue</code> resource and decides what action is needed for it. An action can be to take an action to resolve the situation, simply to monitor the situation, or to close it. <code>Issue</code> resources to be reviewed include all non-closed <code>Issue</code> resources including <code>Issue</code> resources registered at previous issue review activities.</p></li>
 <li><p>An issue is closed if the acquirer decides that neither resolution action nor monitoring is needed for it.</p></li>
 </ol>
 <p>Activities in non-shared environment are similar to those in Risk Management.</p>
@@ -5347,16 +5344,18 @@ Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type" </code></pre></div>
 <h5 aria-level="4" role="heading" id="h5_summary-sequence-diagram"><span class="secno">A.3.1.2 </span>Summary Sequence Diagram</h5>
 <p>The following sequence diagram summarizes Project Planning scenario:</p>
 <figure id="fig-project-planning">
-<img src="img/project-planning.png" style="width:auto">
+<img src="img/project-planning-with-promcode.png" style="width:80%">
 <figcaption>Fig. <span class="figno">11</span> <span class="fig-title">
-Project planning with PROMCODE
+Project Planning
 </span></figcaption>
 </figure>
 </section>
 </section>
 <section id="project-start-1" class="level3" typeof="bibo:Chapter" resource="#project-start-1" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_project-start-1"><span class="secno">A.3.2 </span>Project Start</h4>
-<p>This scenario illustrates how OSLC PROMCODE 1.0 may be used for starting a project. The corresponding use case scenario is described in <a href="#project-start" class="sec-ref"><span class="secno">7.4.1</span> <span class="sec-title">Project Start</span></a>.</p>
+<p>This scenario illustrates how OSLC PROMCODE 1.0 may be used for starting a project. The corresponding use case scenario is described in <a href="#project-start" class="fig-ref">Fig. <span class="figno">12</span> <span class="fig-title">
+Project Start
+</span></a>.</p>
 <p>Project start is the first phase of the project execution and control use case.</p>
 <section id="scenario-1" class="level4" typeof="bibo:Chapter" resource="#scenario-1" rel="bibo:Chapter">
 <h5 aria-level="4" role="heading" id="h5_scenario-1"><span class="secno">A.3.2.1 </span>Scenario</h5>
@@ -5454,10 +5453,10 @@ ETag: W/'123456789'
 <section id="summary-sequence-diagram-1" class="level4" typeof="bibo:Chapter" resource="#summary-sequence-diagram-1" rel="bibo:Chapter">
 <h5 aria-level="4" role="heading" id="h5_summary-sequence-diagram-1"><span class="secno">A.3.2.2 </span>Summary Sequence Diagram</h5>
 <p>The following sequence diagram summarizes Project Start scenario:</p>
-<figure id="project-start-with-promcode">
-<img src="img/project-start-with-promcode.png" style="width:auto">
+<figure id="project-start">
+<img src="img/project-start-with-PROMCODE.png" style="width:80%">
 <figcaption>Fig. <span class="figno">12</span> <span class="fig-title">
-Project start with PROMCODE
+Project Start
 </span></figcaption>
 </figure>
 </section>
@@ -5624,7 +5623,7 @@ Content-Length: 0 </code></pre></div>
 <h5 aria-level="4" role="heading" id="h5_summary-sequence-diagram-2"><span class="secno">A.3.3.2 </span>Summary Sequence Diagram</h5>
 <p>The following sequence diagram summarizes Status reporting scenario:</p>
 <figure id="fig-status-reporting">
-<img src="img/status-reporting.png" style="width:100%; Height:auto">
+<img src="img/revised-status-reporting.png" style="width:80%; Height:auto">
 <figcaption>Fig. <span class="figno">13</span> <span class="fig-title">
 Status Reporting
 </span></figcaption>
@@ -5773,7 +5772,7 @@ Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type" </code></pre></div>
 <h5 aria-level="4" role="heading" id="h5_summary-sequence-diagram-3"><span class="secno">A.3.7.2 </span>Summary Sequence Diagram</h5>
 <p>The following sequence diagram summarizes Risk Management scenario:</p>
 <figure id="fig-risk-management">
-<img src="img/risk-management.png" style="width:auto">
+<img src="img/risk-management.png" style="width:80%">
 <figcaption>Fig. <span class="figno">14</span> <span class="fig-title">
 Risk Management
 </span></figcaption>
@@ -5900,7 +5899,7 @@ Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type" </code></pre></div>
 <h5 aria-level="4" role="heading" id="h5_summary-sequence-diagram-4"><span class="secno">A.3.8.2 </span>Summary Sequence Diagram</h5>
 <p>The following sequence diagram summarizes Issue Management scenario:</p>
 <figure id="fig-issue-management">
-<img src="img/issue-management.png" style="width:auto">
+<img src="img/issue-management.png" style="width:80%">
 <figcaption>Fig. <span class="figno">15</span> <span class="fig-title">
 Issue Management
 </span></figcaption>
@@ -6014,7 +6013,7 @@ Content-Length: 0 </code></pre></div>
 <h5 aria-level="4" role="heading" id="h5_summary-sequence-diagram-5"><span class="secno">A.3.9.2 </span>Summary Sequence Diagram</h5>
 <p>The following sequence diagram summarizes Plan Change scenario:</p>
 <figure id="fig-plan-change">
-<img src="img/plan-change.png" style="width:auto">
+<img src="img/plan-change-with-promcode.png" style="width:80%">
 <figcaption>Fig. <span class="figno">16</span> <span class="fig-title">
 Plan Change
 </span></figcaption>

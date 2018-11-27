@@ -440,8 +440,8 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 The following sequence diagram summarizes Project Planning scenario:
 
 <figure id="fig-project-planning">
-<img src="img/project-planning.png" style="width:auto"/>
-<figcaption>Project planning with PROMCODE</figcaption>
+<img src="img/project-planning-with-promcode.png" style="width:80%"/>
+<figcaption>Project Planning</figcaption>
 </figure>
 
 
@@ -568,9 +568,9 @@ ETag: W/'123456789'
 
 The following sequence diagram summarizes Project Start scenario:
 
-<figure id="project-start-with-promcode">
-<img src="img/project-start-with-promcode.png" style="width:auto"/>
-<figcaption>Project start with PROMCODE</figcaption>
+<figure id="project-start">
+<img src="img/project-start-with-PROMCODE.png" style="width:80%"/>
+<figcaption>Project Start</figcaption>
 </figure>
 
 
@@ -779,7 +779,7 @@ Upon the notification, the acquirer starts reviewing the status of the project.
 The following sequence diagram summarizes Status reporting scenario:
 
 <figure id="fig-status-reporting">
-<img src="img/status-reporting.png" style="width:100%; Height:auto"/>
+<img src="img/revised-status-reporting.png" style="width:80%; Height:auto"/>
 <figcaption>Status Reporting</figcaption>
 </figure>
 
@@ -966,7 +966,7 @@ The acquirer then closes `Risk` resource RS1.
 The following sequence diagram summarizes Risk Management scenario:
 
 <figure id="fig-risk-management">
-<img src="img/risk-management.png" style="width:auto"/>
+<img src="img/risk-management.png" style="width:80%"/>
 <figcaption>Risk Management</figcaption>
 </figure>
 
@@ -1123,7 +1123,7 @@ The acquirer then closes `Issue` resource IS1
 The following sequence diagram summarizes Issue Management scenario:
 
 <figure id="fig-issue-management">
-<img src="img/issue-management.png" style="width:auto"/>
+<img src="img/issue-management.png" style="width:80%"/>
 <figcaption>Issue Management</figcaption>
 </figure>
 
@@ -1262,7 +1262,7 @@ If necessary, the acquirer updates the plan again by going through the scenario 
 The following sequence diagram summarizes Plan Change scenario:
 
 <figure id="fig-plan-change">
-<img src="img/plan-change.png" style="width:auto"/>
+<img src="img/plan-change-with-promcode.png" style="width:80%"/>
 <figcaption>Plan Change</figcaption>
 </figure>
 

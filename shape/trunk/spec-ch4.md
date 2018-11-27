@@ -37,11 +37,11 @@ A PROMCODE server which supports dynamic incremental discovery MUST provide a se
 The diagram below illustrates the PROMCODE LDP containers and relationships with other PROMCODE resources.
 
 <figure id="fig-containers">
-<img src="img/containers.png" width="100%"/>
+<img src="img/containers.png" width="90%"/>
 <figcaption>`PROMCODE LDP Containers`</figcaption>
 </figure>
 
-Black boxes are PROMCODE resources, orange boxes are PROMCODE LDP containers, and lightblue box is an inline resource.
+Black boxes are PROMCODE resources, orange boxes are PROMCODE LDP containers, and a light blue box is an inline resource.
 
 Chapter 6 gives definitions of all these resources using resource shapes. In addition to these resource shapes, there are two additional resource shape definitions: [ManagedItem](#manageditem) and [ManagedItemCollection](#manageditemcollection). These are used only as resource shapes that abstract common properties of other resource shapes.  Therefore, Fig. 7 does not contain these "abstract" resources.
 
@@ -58,8 +58,7 @@ After getting a list of [Project] resources from the container, it can select th
 Then, the client can determine if there is a link from the [Project] resource to each of container resources as in <a href="#fig-containers"></a>. 
 If a link to a container exists, resources created by the container are supported by the server. 
 If not, the resources are not supported. 
-Once the existence of each container is assured, the client can send an HTTP OPTIONS message to the container to get a list of all the services supported for the resource created by the container. 
-In this way, a PROMCODE client communicates with a PROMCODE server to get the information on all the resource types the server supports and all the services supported for each of such resource types.
+Once the existence of each container is assured, the client can send an HTTP OPTIONS message to the container to get a list of all the services supported by the container. Similarly, once a domain resource is created, the client can send an HTTP OPTIONS message to the resource to get a list of all the services supported by the resource. In this way, a PROMCODE client communicates with a PROMCODE server to get the information on all the resource types the server supports and all the services supported for each of such resource types.
 
 The static up-front discovery is done as described in OSLC Core 2.0 [[!OSLCCore2]].
 
@@ -75,8 +74,7 @@ For example, a [Plan](#plan-1) resource can be created by sending an HTTP POST r
 Creation of a [Measure](#measure) resource is done as part of the creation of an [Artifact] resource or a [Measurement](#measurement) resource as an inline resource. Therefore there is no need to use a container for [Measure] resources.
 
 In a PROMCODE server which supports the dynamic incremental discovery,
-
-* the container resources [PlanContainer](#plancontainer), [ReportContainer](#reportcontainer), [ScopeItemContainer](#scopeitemcontainer), [WorkItemContainer](#workitemcontainer), [ArtifactContainer](#artifactcontainer), [MeasurementContainer](#measurementcontainer), [RiskContainer](#riskcontainer), [IssueContainer](#issuecontainer), [RiskCollectionContainer](#riskcollectioncontainer), and [IssueCollectionContainer](#issuecollectioncontainer) are created implicitly when a [Project] resource is created. 
+the container resources [PlanContainer](#plancontainer), [ReportContainer](#reportcontainer), [ScopeItemContainer](#scopeitemcontainer), [WorkItemContainer](#workitemcontainer), [ArtifactContainer](#artifactcontainer), [MeasurementContainer](#measurementcontainer), [RiskContainer](#riskcontainer), [IssueContainer](#issuecontainer), [RiskCollectionContainer](#riskcollectioncontainer), and [IssueCollectionContainer](#issuecollectioncontainer)  are created implicitly when a [Project] resource is created. 
 
 ### Update Resources
 
@@ -90,7 +88,7 @@ A PROMCODE server MAY support HTTP DELETE method to delete resources. The detail
 
 Because a [Measure](#measure) resource is an inline resource, deleting an [Artifact] resource or a [Measurement] resource results in deleting the [Measure] resource implicitly. 
 
-The Container resources [PlanContainer], [ReportContainer], [MeasurementContainer],   [ScopeItemContainer], [WorkItemContainer], [ArtifactContainer], [RiskContainer], [IssueContainer], [RiskCollectionContainer], and [IssueCollectionContainer] are deleted implicitly when the [Project] resource which links to the container resources is deleted.
+The Container resources [PlanContainer], [ReportContainer], [MeasurementContainer],   [ScopeItemContainer], [WorkItemContainer], [ArtifactContainer], [RiskContainer], [IssueContainer], [RiskCollectionContainer], and [IssueCollectionContainer] are deleted implicitly when the [Project] resource is deleted.
 
 ## Query Capabilities
 

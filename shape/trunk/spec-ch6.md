@@ -218,7 +218,7 @@ The acquirer identifies a collection of risks to be managed in the project.
 
 1. The acquirer asks a supplier to create a `Risk` resource by examining the information contained in the previous and current `Report` resources in the PROMCODE server.
 
-1. The supplier creates a Risk resource for each identified risk and registers it into the PROMCODE server. The `Risk` resource has links to other resources that caused the risk to be raised.
+1. The supplier creates a `Risk` resource for each identified risk and registers it into the PROMCODE server. The `Risk` resource has links to other resources that caused the risk to be raised.
 
 1. The supplier notifies the registration of `Risk` resources to the acquirer.
 
@@ -226,7 +226,7 @@ The acquirer identifies a collection of risks to be managed in the project.
 
 1. The acquirer reviews a risk represented by each `Risk` resource and determines what action is needed. An action can be to monitor it, to take a mitigation action, or to close it for now. `Risk` resources reviewed include all `Risk` resources including non-closed `Risk` resources registered at previous risk review activities.
 
-In non-shared environment, identifying, reporting and managing risks may be done by using PROMCODE issue server, a server that supports `Risk` and `Issue` resources. The server may be different from a report server, or the same server may support both plan/report and risk/issue resources. Its use is similar to that of the report server, i.e., either one of an acquirer or a supplier creating Risk and/or Issue resources, and publishing them in its own issue server and the other retrieving them.
+In non-shared environment, identifying, reporting and managing risks may be done by using PROMCODE issue server, a server that supports `Risk` and `Issue` resources. The server may be different from a report server, or the same server may support both plan/report and risk/issue resources. Its use is similar to that of the report server, i.e., either one of an acquirer or a supplier creating `Risk` and/or `Issue` resources, and publishing them in its own issue server and the other retrieving them.
 
 ### Issue Management
 
@@ -242,7 +242,7 @@ The acquirer determines a collection of issues to be managed for the project.
 
 1. The acquirer evaluates each issue and determines the issues to be managed in the project. The acquirer interacts with the supplier for the evaluation if necessary.
 
-1. The acquirer asks a supplier to create an Issue resource for each issue to be managed by examining the information contained in the previous and current `Report` resources in the PROMCODE server.
+1. The acquirer asks a supplier to create an `Issue` resource for each issue to be managed by examining the information contained in the previous and current `Report` resources in the PROMCODE server.
 
 1. The supplier creates `Issue` resources and registers them to the PROMCODE server. Each `Issue` resource has links to other resources that caused the issue to be raised. 
 
@@ -250,7 +250,7 @@ The acquirer determines a collection of issues to be managed for the project.
 
 1. The acquirer obtains the information on each registered Issue resource from the PROMCODE server.
 
-1. The acquirer reviews the situation represented by each `Issue` resource and decides what action is needed for it. An action can be to take an action to resolve the situation, simply to monitor the situation, or to close it. Issue resources to be reviewed include all non-closed Issue resources including `Issue` resources registered at previous issue review activities.
+1. The acquirer reviews the situation represented by each `Issue` resource and decides what action is needed for it. An action can be to take an action to resolve the situation, simply to monitor the situation, or to close it. `Issue` resources to be reviewed include all non-closed `Issue` resources including `Issue` resources registered at previous issue review activities.
 
 1. An issue is closed if the acquirer decides that neither resolution action nor monitoring is needed for it.
 
