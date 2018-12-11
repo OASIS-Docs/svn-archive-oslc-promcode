@@ -129,7 +129,7 @@ Link: <http://www.w3.org/ns/ldp#BasicContainer>; rel="type", <http://www.w3.org/
 Allow: OPTIONS,HEAD,GET,POST,PUT,PATCH
 Accept-Post: text/turtle, application/ld+json
 Content-Length: 250
-ETag: W/'123456789'
+ETag: W/'123456780'
 	
 @prefix dcterms: <http://purl.org/dc/terms/>.
 @prefix ldp: <http://www.w3.org/ns/ldp#>.
@@ -185,7 +185,7 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Allow: OPTIONS,HEAD,GET,PUT,PATCH,DELETE
 Accept-Post: text/turtle, application/ld+json
 Content-Length: 250
-ETag: W/'123456789'
+ETag: W/'123456781'
 
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
@@ -266,7 +266,7 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Allow: OPTIONS,HEAD,GET,PUT,PATCH,DELETE
 Accept-Post: text/turtle, application/ld+json
 Content-Length: 250
-ETag: W/'123456789'
+ETag: W/'123456782'
 
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
@@ -291,7 +291,7 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Allow: OPTIONS,HEAD,GET,PUT,PATCH,DELETE
 Accept-Post: text/turtle, application/ld+json
 Content-Length: 250
-ETag: W/'123456789'
+ETag: W/'123456781'
 
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
@@ -430,12 +430,13 @@ Content-Type: text/turtle
   oslc_promcode:belongsTo <http://example.com/pm/projects/100> ;
   oslc_promcode:collects <http://example.com/pm/scopeitems/1010>, <http://example.com/pm/scopeitems/1011>, 
   				<http://example.com/pm/artifacts/2010>, <http://example.com/pm/artifacts/2011>,
-  				<http://example.com/pm/workitems/3010>, <http://example.com/pm/scopeitems/3011> .
+  				<http://example.com/pm/workitems/3010>, <http://example.com/pm/workitems/3011> .
 ~~~~~
 
 ~~~~~{.example title="Response - updating Plan resource PN1"}
 HTTP/1.1 204 No Content 
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type" 
+ETag: W/'123456783'
 ~~~~~
 
 16. The acquirer notifies the supplier of the URL of PN1 for a review by the supplier.
@@ -502,6 +503,7 @@ Content-Type: text/turtle
 ~~~~~{.example title="Response - updating Project resource PJ1"}
 HTTP/1.1 204 No Content 
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type" 
+ETag: W/'123456784'
 ~~~~~
 
 5.  The acquirer notifies the supplier of the URL of PN1 to review it.
@@ -526,7 +528,7 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Allow: OPTIONS,HEAD,GET,PUT,PATCH,DELETE
 Accept-Post: text/turtle, application/ld+json
 Content-Length: 250
-ETag: W/'123456789'
+ETag: W/'123456783'
 
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
@@ -538,7 +540,7 @@ ETag: W/'123456789'
   oslc_promcode:belongsTo <http://example.com/pm/projects/100> ;
   oslc_promcode:collects <http://example.com/pm/scopeitems/1010>, <http://example.com/pm/scopeitems/1011>,
   				<http://example.com/pm/artifacts/2010>, <http://example.com/pm/artifacts/2011>,
-  				<http://example.com/pm/workitems/3010>, <http://example.com/pm/scopeitems/3011> .
+  				<http://example.com/pm/workitems/3010>, <http://example.com/pm/workitems/3011> .
 ~~~~~
 
 8.  The PROMCODE client submits an HTTP GET request to the PROMCODE server and retrieves `ScopeItem` resources for `Plan` resource PN1.
@@ -556,7 +558,7 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Allow: OPTIONS,HEAD,GET,PUT,PATCH,DELETE
 Accept-Post: text/turtle, application/ld+json
 Content-Length: 250
-ETag: W/'123456789'
+ETag: W/'123456785'
 
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
@@ -623,7 +625,7 @@ Content-Type: text/turtle
   oslc_promcode:belongsTo <http://example.com/pm/projects/100> ;
   oslc_promcode:collects <http://example.com/pm/scopeitems/1010>, <http://example.com/pm/scopeitems/1011>,
   				<http://example.com/pm/artifacts/2010>, <http://example.com/pm/artifacts/2011>,
-  				<http://example.com/pm/workitems/3010>, <http://example.com/pm/scopeitems/3011> .
+  				<http://example.com/pm/workitems/3010>, <http://example.com/pm/workitems/3011> .
   
 ~~~~~
 
@@ -721,7 +723,7 @@ Listing of resources
   oslc_promcode:belongsTo <http://example.com/pm/projects/100> ;
   oslc_promcode:collects <http://example.com/pm/scopeitems/1010>, <http://example.com/pm/scopeitems/1011>,
   				<http://example.com/pm/artifacts/2010>, <http://example.com/pm/artifacts/2011>,
-  				<http://example.com/pm/workitems/3010>, <http://example.com/pm/scopeitems/3011> ;
+  				<http://example.com/pm/workitems/3010>, <http://example.com/pm/workitems/3011> ;
   oslc_promcode:includes <http://example.com/pm/measurements/5010> .
   
 ~~~~~
@@ -908,6 +910,7 @@ Content-Type: text/turtle
 ~~~~~{.example title="Response - updating a RiskCollection resource"}
 HTTP/1.1 204 No Content 
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type" 
+ETag: W/'123456786'
 ~~~~~
 
 17. The supplier notifies the acquirer that RC1 is updated.
@@ -1029,7 +1032,7 @@ Content-Type: text/turtle
   dcterms:title "IS1" ;
   dcterms:description "Estimation for UI for making a reservation needs to be updated" ;
   oslc_promcode:raisedDate "2017-03-16T17:00:00Z" ;
-  oslc_promcode:raisedFor <http://example.com/pm/scopeitem/1010> ;
+  oslc_promcode:raisedBy <http://example.com/pm/scopeitem/1010> ;
   oslc_promcode:stateOfIssue <http://example.com/project/status#open> .
 ~~~~~
 
@@ -1064,6 +1067,7 @@ Content-Type: text/turtle
 ~~~~~{.example title="Response - updating an IssueCollection resource"}
 HTTP/1.1 204 No Content 
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type" 
+ETag: W/'123456787'
 ~~~~~
 
 13.  The supplier notifies the acquirer that IC1 is updated.
@@ -1103,7 +1107,7 @@ The acquirer then closes `Issue` resource IS1
   dcterms:identifier "7010" ;
   dcterms:title "Estimation for UI for making a reservation needs to be updated" ;
   oslc_promcode:raisedDate "2017-03-16T17:00:00Z" ;
-  oslc_promcode:raisedFor <http://example.com/pm/scopeitem/1010> ;
+  oslc_promcode:raisedBy <http://example.com/pm/scopeitem/1010> ;
   oslc_promcode:stateOfIssue <http://example.com/project/status#closed> .
 ~~~~~
 
@@ -1193,6 +1197,7 @@ Content-Type: text/turtle
 ~~~~~{.example title="Response - updating a Measure resource in the Artifact resource"}
 HTTP/1.1 204 No Content 
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type" 
+ETag: W/'123456788'
 ~~~~~
 
 10.  The PROMCODE client creates a content of the new `Plan` resource with title "PN2" in RDF.
@@ -1215,7 +1220,7 @@ Content-Type: text/turtle
   oslc_promcode:belongsTo <http://example.com/pm/projects/100> ;
   oslc_promcode:collects <http://example.com/pm/scopeitems/1010>, <http://example.com/pm/scopeitems/1011>, 
   				<http://example.com/pm/artifacts/2010>, <http://example.com/pm/artifacts/2011>,
-  				<http://example.com/pm/workitems/3010>, <http://example.com/pm/scopeitems/3011> .
+  				<http://example.com/pm/workitems/3010>, <http://example.com/pm/workitems/3011> .
 ~~~~~
 
 
