@@ -26,20 +26,20 @@ It implements all of 'MUST' level client side resource operations as defined in 
 
 # Systems and Data Flow for Scenarios{.informative .appendix}
 
-This chapter describes example systems and data flows among tools and users for each
-use case described in Chapter 7.
+This chapter describes examples of systems and data flows among tools and users for each
+use case scenario described in Chapter 7.
 
 ## Tools
 
 In this chapter, we use the following tools to illustrate the
-system flow sequences.
+systems and data flow sequences.
 
 PROMCODE server
-: A PROMCODE full server which supports OSLC PROMCODE Interface Specification Version 1.0. It provides REST services defined in OSLC PROMCODE Interface Specification Version 1.0. It supports the POST and PUT method to create and update PROMCODE resources. Both acquirer and supplier access a common PROMCODE server. <br> <br>
+: A PROMCODE full server which supports OSLC PROMCODE services defined in OSLC PROMCODE Interface Specification Version 1.0. It supports the POST and PUT method to create and update PROMCODE resources. Both the acquirer and the supplier have an access to the common PROMCODE server. <br> <br>
 
 
 PROMCODE client
-: A PROMCODE client which provides the user with an interface for the following operations. Acquirer and supplier install the PROMCODE client in each environment:
+: A PROMCODE client which provides the user with an interface for the following operations. The acquirer and the supplier must install a PROMCODE client in each environment:
 
 -   Create a project and a plan
 -   Update a project
@@ -57,37 +57,43 @@ PROMCODE client
 
 ## Assumption (Precondition)
 
--   Initial `ScopeItem`, `WorkItem`, `Artifact` have already been defined
-    as a result of prior offline meetings between the acquirer and the supplier.
--   Defined own metrics and units such as in the following examples. 
+-   Initial `ScopeItem`, `WorkItem` and `Artifact` have already been defined
+    as a result of prior agreement between the acquirer and the supplier.
+-   `Metric` and `UnitOfMeasure` for `metricOfScopeItemSize` and `unitOfScopeItemSize`   	of the project have been defined as in the following example.
+-    `Metric` and `UnitOfMeasure` for measure of each `Artifact` have been defined as in the following examples. 
 
 ~~~~~{.example title="ScopeItemSize"}
-Metrics: http://example.com/metric#Effort
+Metric: http://example.com/metric#Effort
 Unit: http://example.com/unit#PersonMonth
 ~~~~~
 
 ~~~~~{.example title="Measure for Source Code artifact"}
-Metrics: http://example.com/metric#Sloc
+Metric: http://example.com/metric#Sloc
 Unit: http://example.com/unit#Loc
 ~~~~~
 
-~~~~~{.example title="Measure Test Case artifact"}
-Metrics: http://example.com/metric#Defects
+~~~~~{.example title="Measure for Test Case artifact"}
+Metric: http://example.com/metric#Defects
 Unit: http://example.com/unit#Defect
 ~~~~~
 
--   Defined own status values for Issue and Risk resources
-    -   http://example.com/project/status#open
-    -   http://example.com/project/status#inprogress
-    -   http://example.com/project/status#closed
+-   Status values for Issue and Risk resources have been defined as in the following example.
+
+~~~~~{.example title="Status for Issue and Risk"}
+Status Value: http://example.com/project/status#open
+Status Value: http://example.com/project/status#inprogress
+Status Value: http://example.com/project/status#closed
+~~~~~
+
+
 
 ## Scenarios
 
 ### Project Planning
 
-This scenario illustrates how OSLC PROMCODE 1.0 may be used in the
-process of starting a project. 
-The corresponding use case is described in [](#project-planning).
+This scenario illustrates how OSLC PROMCODE 1.0 can be used in the
+process of project planning. 
+The corresponding use case scenario is described in [](#project-planning).
 
 Project planning is the first phase in the lifecycle of a project.
 
@@ -106,9 +112,9 @@ The first step of project planning is to create a `Project` resource and a
 
     -   Planned end date: "2017/12/31"
 
-    -   Metric and unit of size of `ScopeItem`: "Function Point" and "1".
+    -   Metric and unitOfMeasure linked from the project : "Function Point" and "1".
 
-2.  The PROMCODE client submits an HTTP GET request to the PROMCODE Sever and retrieves the `ProjectContainer` resource. A `ProjectContainer` resource is already created in the beginning by default.
+2.  The PROMCODE client submits an HTTP GET request to the PROMCODE Sever and retrieves the `ProjectContainer` resource. A `ProjectContainer` resource has already been created in the beginning by default.
 
 ~~~~~{.example title="Request - retrieving a ProjectContainer resource"}
 GET /pm/ HTTP/1.1
@@ -131,7 +137,7 @@ ETag: W/'123456789'
 <http://example.org/pm/> a ldp:Container, ldp:BasicContainer .
 ~~~~~
 
-3.  The PROMCODE client creates a content of the new `Project` resource to be created with title "PJ1" in RDF (e.g. Turtle format) with the information set in step 1.
+3.  The PROMCODE client creates the content of the new `Project` resource to be created with title "PJ1" in RDF (e.g. Turtle format) with the information set in step 1.
 
 4.  The PROMCODE client submits an HTTP POST request with the content created in step 3 to the `ProjectContainer` resource URL. 
 
@@ -205,7 +211,7 @@ ETag: W/'123456789'
 
 ~~~~~
 
-7.  The PROMCODE client creates a content of the new `Plan` resource with title "PN1" in RDF with the information set in step 1.
+7.  The PROMCODE client creates the content of the new `Plan` resource with title "PN1" in RDF with the information set in step 1.
 
 8.  The PROMCODE client submits an HTTP POST request with the content created in step 7 
     to the `PlanContainer` resource URL.
@@ -245,8 +251,7 @@ A color in the heading rows indicates the type of resources described by each co
 <figcaption>Data in the PROMCODE client</figcaption>
 </figure>
 
-11.  The PROMCODE client submits an HTTP GET request to the PROMCODE server, retrieves PN1 and 
-    the associated `Project` resource PJ1. PROMCODE client then extracts URLs to the containers stored in PJ1.
+11.  The PROMCODE client submits an HTTP GET request to the PROMCODE serverto retrieve PN1 and the associated `Project` resource PJ1. PROMCODE client then extracts URLs to the containers stored in PJ1.
 
 ~~~~~{.example title="Request - retrieving Plan resource PN1"}
 GET /pm/plans/200 HTTP/1.1
@@ -313,7 +318,7 @@ ETag: W/'123456789'
 ~~~~~
 
 12.  The PROMCODE client converts the contents to `ScopeItem` resources, `WorkItem` resources, and `Artifact` resources in RDF.
-     The PROMCODE client also creates the contents of `Measure` resources as a sub-resource of each `Artifact` resource in RDF.
+     The PROMCODE client also creates the contents of `Measure` resources as inline resources of each `Artifact` resource in RDF.
 
 13.  The PROMCODE client submits a set of HTTP POST requests to containers to create `ScopeItem` resources, `WorkItem` resources, and `Artifact` resources. 
      The PROMCODE server creates these `ScopeItem` resources, `WorkItem` resources, and `Artifact` resources, and returns the URLs to the PROMCODE client.
@@ -407,7 +412,7 @@ Content-Length: 0
     
 14. The PROMCODE client adds `ScopeItem` resources, `WorkItem` resources, and `Artifact` resources as the values of `collects` property of `Plan` resource PN1 so that the supplier can retrieve the information on these resources from PN1.  
 
-15. The PROMCODE client submits an HTTP PUT request to PN1 to update it.
+15. The PROMCODE client submits an HTTP PUT request to update PN1.
 
 ~~~~~{.example title="Request - updating Plan resource PN1"}
 PUT /pm/plans/200 HTTP/1.1
@@ -433,14 +438,14 @@ HTTP/1.1 204 No Content
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type" 
 ~~~~~
 
-16. The acquirer notifies the supplier of the URL to review PN1.
+16. The acquirer notifies the supplier of the URL of PN1 for a review by the supplier.
 
 #### Summary Sequence Diagram
 
 The following sequence diagram summarizes Project Planning scenario:
 
 <figure id="fig-project-planning">
-<img src="img/project-planning-with-promcode.png" style="width:80%"/>
+<img src="img/project-planning-with-promcode.png" style="width:90%"/>
 <figcaption>Project Planning</figcaption>
 </figure>
 
@@ -504,7 +509,7 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 When the supplier receives the notification from the acquirer, the supplier reviews
 `Plan` resource PN1 using PROMCODE client and starts its execution.
 
-6.  The supplier sets the URL of PN1 to PROMCODE client.
+6.  The supplier sets the URL of PN1 to the PROMCODE client.
 
 7.  The PROMCODE client submits an HTTP GET request to the PROMCODE server and retrieves PN1.
 
@@ -562,14 +567,14 @@ ETag: W/'123456789'
   oslc_promcode:plannedSize "20" .
 ~~~~~
 
-9.  The supplier reviews the project plan and starts its execution.
+9.  The supplier reviews the plan PN1 and starts its execution.
 
 #### Summary Sequence Diagram
 
 The following sequence diagram summarizes Project Start scenario:
 
 <figure id="project-start">
-<img src="img/project-start-with-PROMCODE.png" style="width:80%"/>
+<img src="img/project-start-with-promcode.png" style="width:90%"/>
 <figcaption>Project Start</figcaption>
 </figure>
 
@@ -582,13 +587,13 @@ The corresponding use case scenario is described in [](#status-reporting).
 
 #### Scenario
 
-First, the acquirer gets `Plan` resource PN1 and `ScopeItem` resources, `WorkItem` resources and `Artifact` resources that are associated with PN1.
+First, the acquirer retrieves `Plan` resource PN1 and `ScopeItem` resources, `WorkItem` resources and `Artifact` resources that are associated with PN1.
 
 1. The acquirer inputs the URL of PN1 to the PROMCODE client.
 
 2. The PROMCODE client submits an HTTP GET request to the PROMCODE server and retrieves PN1 and associated `Project` resource PJ1.
 
-3. The PROMCODE client parses PN1 and gets URLs of associated resources, i.e.,  `ScopeItem` resources, `WorkItem` resources and `Artifact` resources.
+3. The PROMCODE client parses PN1 and obtains URLs of associated resources, i.e.,  `ScopeItem` resources, `WorkItem` resources and `Artifact` resources.
 
 4. The PROMCODE client then submits a GET request to the PROMCODE server and retrieves the `ScopeItem` resources, `WorkItem`, resources, `Artifact` resources and `Measurement` resources.
 
@@ -631,7 +636,7 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Length: 0 
 ~~~~~
 
-10. The acquirer gets the URL of RP1.
+10. The acquirer obtains the URL of RP1.
 
 11. The acquirer notifies the supplier of the URL of RP1.
 
@@ -641,15 +646,15 @@ Next, the supplier updates the `ScopeItem` resources, `WorkItem` resources, and 
 
 13. The PROMCODE client submits an HTTP GET request to the PROMCODE server and retrieves RP1 and associated `Project` resource PJ1.
 
-14. The PROMCODE client parses RP1 and gets the list of associated resources, such as `ScopeItem` resources, `WorkItem` resources and `Artifact` resources.
+14. The PROMCODE client parses RP1 and obtains the list of associated `ManagedItem` resources, i.e., `ScopeItem` resources, `WorkItem` resources and `Artifact` resources.
 
 15. The PROMCODE client then submits an HTTP GET request to the PROMCODE server and retrieves the `ScopeItem` resources, `WorkItem` resources, `Artifact` resources, and `Measurement` resources.
 
-16. The supplier updates the resources on the PROMCODE client.
+16. The supplier updates the resources with the PROMCODE client.
 
 Next, the supplier publishes the updated resources to the PROMCODE server.
 
-17. The supplier executes "Publish a report" operation on the PROMCODE client.
+17. The supplier executes "Publish a report" operation with the PROMCODE client.
 
 18. The PROMCODE client creates a content of the new `Measurement` resource in RDF with the update by the supplier.
    The PROMCODE client also creates the contents of `Measure` resources as an inline resource of the `Measurement` resource in RDF.
@@ -714,7 +719,7 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Length: 0 
 ~~~~~
 
-20. The PROMCODE client submits an HTTP PUT request to the PROMCODE server to update `Report` resource RP1 to include the `Measurement` resource and to update resources in the report. 
+20. The PROMCODE client submits an HTTP PUT request to the PROMCODE server to update `Report` resource RP1 to include the `Measurement` resource as well as to update other resources in the report. 
 
 Listing of resources
 
@@ -779,7 +784,7 @@ Upon the notification, the acquirer starts reviewing the status of the project.
 The following sequence diagram summarizes Status reporting scenario:
 
 <figure id="fig-status-reporting">
-<img src="img/revised-status-reporting.png" style="width:80%; Height:auto"/>
+<img src="img/revised-status-reporting.png" style="width:90%; Height:auto"/>
 <figcaption>Status Reporting</figcaption>
 </figure>
 
@@ -966,7 +971,7 @@ The acquirer then closes `Risk` resource RS1.
 The following sequence diagram summarizes Risk Management scenario:
 
 <figure id="fig-risk-management">
-<img src="img/risk-management.png" style="width:80%"/>
+<img src="img/risk-management.png" style="width:90%"/>
 <figcaption>Risk Management</figcaption>
 </figure>
 
@@ -1123,7 +1128,7 @@ The acquirer then closes `Issue` resource IS1
 The following sequence diagram summarizes Issue Management scenario:
 
 <figure id="fig-issue-management">
-<img src="img/issue-management.png" style="width:80%"/>
+<img src="img/issue-management.png" style="width:90%"/>
 <figcaption>Issue Management</figcaption>
 </figure>
 
@@ -1135,7 +1140,7 @@ The corresponding use case scenario is described in [](#plan-change).
 
 #### Scenario
 
-First, the acquirer gets `Plan` resource PN1 and associated `ScopeItem`, `WorkItem` and `Artifact` resources.
+First, the acquirer obtains `Plan` resource PN1 and associated `ScopeItem`, `WorkItem` and `Artifact` resources.
 
 1.  The acquirer inputs the URL of PN1 to PROMCODE client.
 
@@ -1145,7 +1150,7 @@ First, the acquirer gets `Plan` resource PN1 and associated `ScopeItem`, `WorkIt
 
 4.  The PROMCODE client then submits an HTTP GET request to the PROMCODE server and retrieve the `ScopeItem` resources, the `WorkItem` resources, the `Artifact` resources and the `Measurement` resources. 
 
-Next, the acquirer updates the `ScopeItem` resources, `WorkItem` resources, `Artifact` resources and `Measure` resources for the change of plan.
+Next, the acquirer updates the `ScopeItem` resources, `WorkItem` resources, `Artifact` resources and `Measure` resources for the change of plan. In some case, it may need to change some properties of the project PJ1 such as `plannedEndDate`. In the example to follow, we consider a simple case where the change is on `plannedSize` of a `ScopeItem` resource, and on `target` property of an `Artifact` resource.
 
 5.  The acquirer updates the resources on PROMCODE client.
 
@@ -1239,7 +1244,7 @@ Content-Length: 0
 
 13.  The PROMCODE client displays the URL of `Plan` resource PN2 so that the acquirer can get the URL.
 
-Now `Plan` resource PN2 is created and is ready for review by the supplier. The acquirer notifies the supplier of the URL of PN2.
+Now a new `Plan` resource PN2 is created and is ready for review by the supplier. The acquirer notifies the supplier of the URL of PN2.
 
 Upon the notification, the supplier starts reviewing the change of the plan.
 
@@ -1255,14 +1260,14 @@ Upon the notification, the supplier starts reviewing the change of the plan.
 
 20.  The supplier notifies the acquirer of the result of the review.
 
-If necessary, the acquirer updates the plan again by going through the scenario again.
+If necessary, the acquirer further updates the plan by going through the scenario again.
 
 #### Summary Sequence Diagram
 
 The following sequence diagram summarizes Plan Change scenario:
 
 <figure id="fig-plan-change">
-<img src="img/plan-change-with-promcode.png" style="width:80%"/>
+<img src="img/plan-change-with-promcode.png" style="width:90%"/>
 <figcaption>Plan Change</figcaption>
 </figure>
 

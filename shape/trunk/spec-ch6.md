@@ -209,8 +209,8 @@ Risk is an event that may or may not happen in the future with adverse effect to
 
 **Preconditions**
 
-Risks are examined by reviewing the information of `ScopeItem` resources, `WorkItem` resources and `Artifact` resources with their values of properties.
-The acquirer identifies a collection of risks to be managed in the project. 
+Risks are examined by reviewing the information in previous and current `Report` resources including resources linked from the `Report` resources such as `ScopeItem` resources, `WorkItem` resources, `Artifact` resources and `Measurement` resources with their values of properties.
+The acquirer identifies a collection of risks to be managed in the project and maintains the collection with `RiskCollection` resource. 
 
 **Scenario**
 
@@ -218,13 +218,13 @@ The acquirer identifies a collection of risks to be managed in the project.
 
 1. The acquirer asks a supplier to create a `Risk` resource by examining the information contained in the previous and current `Report` resources in the PROMCODE server.
 
-1. The supplier creates a `Risk` resource for each identified risk and registers it into the PROMCODE server. The `Risk` resource has links to other resources that caused the risk to be raised.
+1. The supplier creates a `Risk` resource for each identified risk and registers it in the `RiskCollection` resource in the PROMCODE server. The `Risk` resource has links to other resources that caused the risk to be raised.
 
 1. The supplier notifies the registration of `Risk` resources to the acquirer.
 
-1. The acquirer obtains the information on each `Risk` resource from the PROMCODE server. 
+1. The acquirer obtains the information on each `Risk` resource in the `RiskCollection` resource from the PROMCODE server. 
 
-1. The acquirer reviews a risk represented by each `Risk` resource and determines what action is needed. An action can be to monitor it, to take a mitigation action, or to close it for now. `Risk` resources reviewed include all `Risk` resources including non-closed `Risk` resources registered at previous risk review activities.
+1. The acquirer reviews a risk represented by each `Risk` resource in the `RiskCollection` resource and determines what action is needed. An action can be to monitor it, to take a mitigation action, or to close it for now. `Risk` resources reviewed include all `Risk` resources including non-closed `Risk` resources registered at previous risk review activities.
 
 In non-shared environment, identifying, reporting and managing risks may be done by using PROMCODE issue server, a server that supports `Risk` and `Issue` resources. The server may be different from a report server, or the same server may support both plan/report and risk/issue resources. Its use is similar to that of the report server, i.e., either one of an acquirer or a supplier creating `Risk` and/or `Issue` resources, and publishing them in its own issue server and the other retrieving them.
 
@@ -235,8 +235,8 @@ Systems and data flow of the scenario are described in [](#issue-management-1).
 
 **Preconditions**
 
-Issues are raised by examining the information of `ScopeItem` resources, `WorkItem` resources and `Artifact` resources with their values of properties.
-The acquirer determines a collection of issues to be managed for the project.
+Issues are raised by examining the information in previous and current `Report` resources including resources linked from the `Report` resources such as `ScopeItem` resources, `WorkItem` resources, `Artifact` resources and `Measurement` resources with their values of properties.
+The acquirer determines a collection of issues to be managed for the project and maintains the collection with `IssueCollection` resource.
 
 **Scenario**
 
@@ -244,13 +244,13 @@ The acquirer determines a collection of issues to be managed for the project.
 
 1. The acquirer asks a supplier to create an `Issue` resource for each issue to be managed by examining the information contained in the previous and current `Report` resources in the PROMCODE server.
 
-1. The supplier creates `Issue` resources and registers them to the PROMCODE server. Each `Issue` resource has links to other resources that caused the issue to be raised. 
+1. The supplier creates `Issue` resources and registers them in the `IssueCollection` resource on the PROMCODE server. Each `Issue` resource has links to other resources that caused the issue to be raised. 
 
 1. The supplier notifies the acquirer of the registration of the `Issue` resources.
 
-1. The acquirer obtains the information on each registered Issue resource from the PROMCODE server.
+1. The acquirer obtains the information on each registered `Issue` resource in the `IssueCollection` resource from the PROMCODE server.
 
-1. The acquirer reviews the situation represented by each `Issue` resource and decides what action is needed for it. An action can be to take an action to resolve the situation, simply to monitor the situation, or to close it. `Issue` resources to be reviewed include all non-closed `Issue` resources including `Issue` resources registered at previous issue review activities.
+1. The acquirer reviews the situation represented by each `Issue` resource in the `IssueCollection` resource and decides what action is needed for it. An action can be to take an action to resolve the situation, simply to monitor the situation, or to close it. `Issue` resources to be reviewed include all non-closed `Issue` resources including `Issue` resources registered at previous issue review activities.
 
 1. An issue is closed if the acquirer decides that neither resolution action nor monitoring is needed for it.
 
@@ -258,7 +258,7 @@ Activities in non-shared environment are similar to those in Risk Management.
 
 ### Plan Change
 
-Plan change scenario occurs when change on some parts of a current plan becomes necessary. Typical cases may be a change on scope items, a change on work items, a change on artifacts, a change on the collections of resources to be reported, and so on. Reasons for the change could be due to a change of requirements, possible schedule delay, possible quality issues, and so on.
+Plan change scenario occurs when change on some parts of a current plan becomes necessary. Typical cases may be a change on scope items, a change on work items, a change on artifacts, a change on the collections of resources to be reported, and so on. Reasons for the change could be due to a change of requirements, possible schedule delay, possible quality issues, and so on. Some of these changes might impact the project with the change such as `plannedEndDate` of the `Project` resource.
 Systems and data flow of the scenario are described in [](#plan-change-1).
 
 **Preconditions**
