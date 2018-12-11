@@ -1,7 +1,7 @@
 # Conformance{#conformance}
 
 ## Conformance Targets
-The PROMCODE specification defines conformance for PROMCODE server implementations and PROMCOE client Implementations
+The PROMCODE specification defines conformance for PROMCODE server implementations and PROMCOE client implementations
 
 ## PROMCODE Server
 Chapters 5 and 6 define resources that represent a comprehensive range of activities in project management. In practice, it is common that some subset of resources is used in project management. To address the situation, conformance level is introduced. 
