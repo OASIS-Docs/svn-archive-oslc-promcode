@@ -212,7 +212,7 @@ span.note, span.issue { padding: .1em .5em .15em; }
   <p></p>
   <h1 class="title" id="title" property="dcterms:title">OSLC PROMCODE Interface Specification Version 1.0</h1>
   
-  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2018-12-11T10:38:25.000Z" id="x11-december-2018"><time class="dt-published" datetime="2018-12-11">11 December 2018</time></h2>
+  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2018-12-11T10:49:15.000Z" id="x11-december-2018"><time class="dt-published" datetime="2018-12-11">11 December 2018</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -5326,6 +5326,7 @@ Content-Length: 0 </code></pre></div>
 Host: example.org
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Type: text/turtle
+If-Match: W/'123456782'
 
 @prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
 @prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
@@ -5375,6 +5376,7 @@ Project Start
 Host: example.org
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Type: text/turtle
+If-Match: W/'123456781'
 
 @prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
 @prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
@@ -5717,6 +5719,7 @@ Content-Length: 0 </code></pre></div>
 Host: example.org
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Type: text/turtle
+If-Match: W/'123456786'
 
 @prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
 @prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
@@ -5729,7 +5732,7 @@ Content-Type: text/turtle
   oslc_promcode:collects &lt;http://example.com/pm/risks/8000&gt; .</code></pre></div>
 <div class="example"><div class="example-title"><span>Example 45</span>: Response - updating a RiskCollection resource</div><pre class="example"><code>HTTP/1.1 204 No Content 
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type" 
-ETag: W/'123456786'</code></pre></div>
+ETag: W/'123456787'</code></pre></div>
 <ol start="17" type="1">
 <li>The supplier notifies the acquirer that RC1 is updated.</li>
 </ol>
@@ -5845,6 +5848,7 @@ Content-Length: 0 </code></pre></div>
 Host: example.org
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Type: text/turtle
+If-Match: W/'123456788'
 
 @prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
 @prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
@@ -5857,7 +5861,7 @@ Content-Type: text/turtle
   oslc_promcode:collects &lt;http://example.com/pm/issues/7010&gt; .</code></pre></div>
 <div class="example"><div class="example-title"><span>Example 52</span>: Response - updating an IssueCollection resource</div><pre class="example"><code>HTTP/1.1 204 No Content 
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type" 
-ETag: W/'123456787'</code></pre></div>
+ETag: W/'123456789'</code></pre></div>
 <ol start="13" type="1">
 <li>The supplier notifies the acquirer that IC1 is updated.</li>
 </ol>
@@ -5940,6 +5944,7 @@ Issue Management
 Host: example.org
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Type: text/turtle
+ETag: W/'123456790'
 
 @prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
 @prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
@@ -5965,7 +5970,7 @@ Content-Type: text/turtle
   oslc_promcode:unitOfMeasure &lt;http://example.com/unit#Defect&gt; .</code></pre></div>
 <div class="example"><div class="example-title"><span>Example 56</span>: Response - updating a Measure resource in the Artifact resource</div><pre class="example"><code>HTTP/1.1 204 No Content 
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type" 
-ETag: W/'123456788'</code></pre></div>
+ETag: W/'123456791'</code></pre></div>
 <ol start="10" type="1">
 <li><p>The PROMCODE client creates a content of the new <code>Plan</code> resource with title “PN2” in RDF.</p></li>
 <li><p>The PROMCODE client extracts the <code>PlanContainer</code> resource from <code>Project</code> resource PJ1, and submits an HTTP POST request with the content created in step 11 to the container.</p></li>

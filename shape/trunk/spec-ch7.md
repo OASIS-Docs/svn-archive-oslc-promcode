@@ -419,6 +419,7 @@ PUT /pm/plans/200 HTTP/1.1
 Host: example.org
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
+If-Match: W/'123456782'
 
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
@@ -475,6 +476,7 @@ PUT http://example.com/pm/projects/100 HTTP/1.1
 Host: example.org
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
+If-Match: W/'123456781'
 
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
@@ -895,6 +897,7 @@ PUT http://example.com/pm/riskcollections/800 HTTP/1.1
 Host: example.org
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
+If-Match: W/'123456786'
 
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
@@ -910,7 +913,7 @@ Content-Type: text/turtle
 ~~~~~{.example title="Response - updating a RiskCollection resource"}
 HTTP/1.1 204 No Content 
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type" 
-ETag: W/'123456786'
+ETag: W/'123456787'
 ~~~~~
 
 17. The supplier notifies the acquirer that RC1 is updated.
@@ -1052,6 +1055,7 @@ PUT http://example.com/pm/issuecollections/710 HTTP/1.1
 Host: example.org
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
+If-Match: W/'123456788'
 
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
@@ -1067,7 +1071,7 @@ Content-Type: text/turtle
 ~~~~~{.example title="Response - updating an IssueCollection resource"}
 HTTP/1.1 204 No Content 
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type" 
-ETag: W/'123456787'
+ETag: W/'123456789'
 ~~~~~
 
 13.  The supplier notifies the acquirer that IC1 is updated.
@@ -1169,6 +1173,7 @@ PUT /pm/artifacts/2010 HTTP/1.1
 Host: example.org
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
+ETag: W/'123456790'
 
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
@@ -1197,7 +1202,7 @@ Content-Type: text/turtle
 ~~~~~{.example title="Response - updating a Measure resource in the Artifact resource"}
 HTTP/1.1 204 No Content 
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type" 
-ETag: W/'123456788'
+ETag: W/'123456791'
 ~~~~~
 
 10.  The PROMCODE client creates a content of the new `Plan` resource with title "PN2" in RDF.
