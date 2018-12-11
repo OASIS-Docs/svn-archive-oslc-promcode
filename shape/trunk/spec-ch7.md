@@ -45,7 +45,7 @@ PROMCODE client
 -   Update a project
 -   Update a plan
 -   Create a report
--   Publish a report
+-   Update a report
 -   List projects
 -   List plans of a project
 -   Create a risk collection
@@ -587,9 +587,9 @@ The corresponding use case scenario is described in [](#status-reporting).
 
 #### Scenario
 
-First, the acquirer retrieves `Plan` resource PN1 and `ScopeItem` resources, `WorkItem` resources and `Artifact` resources that are associated with PN1.
+First, the supplier retrieves `Plan` resource PN1 and `ScopeItem` resources, `WorkItem` resources and `Artifact` resources that are associated with PN1.
 
-1. The acquirer inputs the URL of PN1 to the PROMCODE client.
+1. The supplier inputs the URL of PN1 to the PROMCODE client.
 
 2. The PROMCODE client submits an HTTP GET request to the PROMCODE server and retrieves PN1 and associated `Project` resource PJ1.
 
@@ -599,9 +599,9 @@ First, the acquirer retrieves `Plan` resource PN1 and `ScopeItem` resources, `Wo
 
 5. The PROMCODE client parses the resources and displays them.
 
-Next, the acquirer selects resources, and collects them into a `Report` resource.
+Next, the supplier selects resources, and collects them into a `Report` resource.
 
-6. The acquirer selects resources and executes "Create a report" operation on the PROMCODE client.
+6. The supplier selects resources and executes "Create a report" operation on the PROMCODE client.
 
 7. The PROMCODE client creates a content of the new `Report` resource with title "RP1" in RDF.
 
@@ -636,31 +636,17 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Length: 0 
 ~~~~~
 
-10. The acquirer obtains the URL of RP1.
+Next, the supplier updates `Report` resource RP1.
 
-11. The acquirer notifies the supplier of the URL of RP1.
+10. The supplier executes "Update a report" operation with the PROMCODE client.
 
-Next, the supplier updates the `ScopeItem` resources, `WorkItem` resources, and `Artifact` resources, and creates `Measurement` resources and `Measure` resources, based on the current status of the project.
+11. The supplier updates the `ScopeItem` resources, `WorkItem` resources, and `Artifact` resources, and creates `Measurement` resources and `Measure` resources, based on the current status of the project.
 
-12. The acquirer enters the URL of RP1 to PROMCODE client.
-
-13. The PROMCODE client submits an HTTP GET request to the PROMCODE server and retrieves RP1 and associated `Project` resource PJ1.
-
-14. The PROMCODE client parses RP1 and obtains the list of associated `ManagedItem` resources, i.e., `ScopeItem` resources, `WorkItem` resources and `Artifact` resources.
-
-15. The PROMCODE client then submits an HTTP GET request to the PROMCODE server and retrieves the `ScopeItem` resources, `WorkItem` resources, `Artifact` resources, and `Measurement` resources.
-
-16. The supplier updates the resources with the PROMCODE client.
-
-Next, the supplier publishes the updated resources to the PROMCODE server.
-
-17. The supplier executes "Publish a report" operation with the PROMCODE client.
-
-18. The PROMCODE client creates a content of the new `Measurement` resource in RDF with the update by the supplier.
+12. The PROMCODE client creates a content of the new `Measurement` resource in RDF with the update by the supplier.
    The PROMCODE client also creates the contents of `Measure` resources as an inline resource of the `Measurement` resource in RDF.
 
-19. The PROMCODE client extracts the URL of the `MeasurementContainer` resource from `Project` resource PJ1, and submits
-   HTTP POST request to the container with the content created in step 20.
+13. The PROMCODE client extracts the URL of the `MeasurementContainer` resource from `Project` resource PJ1, and submits
+   HTTP POST request to the container with the content created in step 12.
 
 ~~~~~{.example title="Listing of an Artifact resource"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -719,7 +705,7 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Length: 0 
 ~~~~~
 
-20. The PROMCODE client submits an HTTP PUT request to the PROMCODE server to update `Report` resource RP1 to include the `Measurement` resource as well as to update other resources in the report. 
+14. The PROMCODE client submits an HTTP PUT request to the PROMCODE server to update `Report` resource RP1 to include the `Measurement` resource as well as to update other resources in the report. 
 
 Listing of resources
 
@@ -765,19 +751,19 @@ Listing of resources
   oslc_promcode:requiredBy <http://example.com/pm/artifacts/2010> .
 ~~~~~
 
-22. The supplier notifies the acquirer of the URL of RP1.
+15. The supplier notifies the acquirer of the URL of RP1.
 
 Upon the notification, the acquirer starts reviewing the status of the project.
 
-23. The acquirer gets the URL of RP1, then set it to the PROMCODE client.
+16. The acquirer gets the URL of RP1, then set it to the PROMCODE client.
 
-24. The PROMCODE client submits an HTTP GET request to the PROMCODE server and retrieves RP1.
+17. The PROMCODE client submits an HTTP GET request to the PROMCODE server and retrieves RP1.
 
-25. The PROMCODE client parses RP1 and gets the list of associated resources, such as `ScopeItem` resources, `WorkItem` resources and `Artifact` resources.
+18. The PROMCODE client parses RP1 and gets the list of associated resources, such as `ScopeItem` resources, `WorkItem` resources and `Artifact` resources.
 
-26. The PROMCODE client then submits an HTTP GET request to the PROMCODE server and retrieves the `ScopeItem` resources, `WorkItem` resources, `Artifact` resources, and `Measurement` resources.
+19. The PROMCODE client then submits an HTTP GET request to the PROMCODE server and retrieves the `ScopeItem` resources, `WorkItem` resources, `Artifact` resources, and `Measurement` resources.
 
-27. The acquirer reviews the resources.
+20. The acquirer reviews the resources.
 
 #### Summary Sequence Diagram
 
