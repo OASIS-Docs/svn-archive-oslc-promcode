@@ -155,7 +155,7 @@ Content-Type: text/turtle
   dcterms:title "PJ1" ;
   oslc_promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
   oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
-  oslc_promcode:metrixOfScopeItemSize <http://example.com/metric#Effort> ;
+  oslc_promcode:metricOfScopeItemSize <http://example.com/metric#Effort> ;
   oslc_promcode:unitOfScopeItemSize <http://example.com/unit#PersonMonth> .
 ~~~~~
 
@@ -196,7 +196,7 @@ ETag: W/'123456781'
   dcterms:title "PJ1" ;
   oslc_promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
   oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
-  oslc_promcode:metrixOfScopeItemSize <http://example.com/metric#Effort> ;
+  oslc_promcode:metricOfScopeItemSize <http://example.com/metric#Effort> ;
   oslc_promcode:unitOfScopeItemSize <http://example.com/unit#PersonMonth> ;
   oslc_promcode:planContainer <http://example.com/pm/projects/100/planContainer> ;
   oslc_promcode:reportContainer <http://example.com/pm/projects/100/reportContainer> ;
@@ -302,7 +302,7 @@ ETag: W/'123456781'
   dcterms:title "PJ1" ;
   oslc_promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
   oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
-  oslc_promcode:metrixOfScopeItemSize <http://example.com/metric#Effort> ;
+  oslc_promcode:metricOfScopeItemSize <http://example.com/metric#Effort> ;
   oslc_promcode:unitOfScopeItemSize <http://example.com/unit#PersonMonth> ;
   oslc_promcode:planContainer <http://example.com/pm/projects/100/planContainer> ;
   oslc_promcode:reportContainer <http://example.com/pm/projects/100/reportContainer> ;
@@ -488,7 +488,7 @@ If-Match: W/'123456781'
   oslc_promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
   oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
   oslc_promcode:actualStartDate "2017-03-01T00:00:00Z" ;
-  oslc_promcode:metrixOfScopeItemSize <http://example.com/metric#Effort> ;
+  oslc_promcode:metricOfScopeItemSize <http://example.com/metric#Effort> ;
   oslc_promcode:unitOfScopeItemSize <http://example.com/unit#PersonMonth> ;
   oslc_promcode:planContainer <http://example.com/pm/projects/100/planContainer> ;
   oslc_promcode:reportContainer <http://example.com/pm/projects/100/reportContainer> ;
@@ -1173,7 +1173,7 @@ PUT /pm/artifacts/2010 HTTP/1.1
 Host: example.org
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
-ETag: W/'123456790'
+If-Match: W/'123456790'
 
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix oslc_promcode: <http://open-services.net/ns/promcode#> .

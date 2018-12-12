@@ -212,7 +212,7 @@ span.note, span.issue { padding: .1em .5em .15em; }
   <p></p>
   <h1 class="title" id="title" property="dcterms:title">OSLC PROMCODE Interface Specification Version 1.0</h1>
   
-  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2018-12-11T10:49:15.000Z" id="x11-december-2018"><time class="dt-published" datetime="2018-12-11">11 December 2018</time></h2>
+  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2018-12-12T02:26:47.000Z" id="x12-december-2018"><time class="dt-published" datetime="2018-12-12">12 December 2018</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -5115,7 +5115,7 @@ Content-Type: text/turtle
   dcterms:title "PJ1" ;
   oslc_promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
   oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
-  oslc_promcode:metrixOfScopeItemSize &lt;http://example.com/metric#Effort&gt; ;
+  oslc_promcode:metricOfScopeItemSize &lt;http://example.com/metric#Effort&gt; ;
   oslc_promcode:unitOfScopeItemSize &lt;http://example.com/unit#PersonMonth&gt; .</code></pre></div>
 <ol start="5" type="1">
 <li>The PROMCODE server creates <code>Project</code> resource PJ1 and returns the URL to the PROMCODE client.</li>
@@ -5147,7 +5147,7 @@ ETag: W/'123456781'
   dcterms:title "PJ1" ;
   oslc_promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
   oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
-  oslc_promcode:metrixOfScopeItemSize &lt;http://example.com/metric#Effort&gt; ;
+  oslc_promcode:metricOfScopeItemSize &lt;http://example.com/metric#Effort&gt; ;
   oslc_promcode:unitOfScopeItemSize &lt;http://example.com/unit#PersonMonth&gt; ;
   oslc_promcode:planContainer &lt;http://example.com/pm/projects/100/planContainer&gt; ;
   oslc_promcode:reportContainer &lt;http://example.com/pm/projects/100/reportContainer&gt; ;
@@ -5235,7 +5235,7 @@ ETag: W/'123456781'
   dcterms:title "PJ1" ;
   oslc_promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
   oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
-  oslc_promcode:metrixOfScopeItemSize &lt;http://example.com/metric#Effort&gt; ;
+  oslc_promcode:metricOfScopeItemSize &lt;http://example.com/metric#Effort&gt; ;
   oslc_promcode:unitOfScopeItemSize &lt;http://example.com/unit#PersonMonth&gt; ;
   oslc_promcode:planContainer &lt;http://example.com/pm/projects/100/planContainer&gt; ;
   oslc_promcode:reportContainer &lt;http://example.com/pm/projects/100/reportContainer&gt; ;
@@ -5388,7 +5388,7 @@ If-Match: W/'123456781'
   oslc_promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
   oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
   oslc_promcode:actualStartDate "2017-03-01T00:00:00Z" ;
-  oslc_promcode:metrixOfScopeItemSize &lt;http://example.com/metric#Effort&gt; ;
+  oslc_promcode:metricOfScopeItemSize &lt;http://example.com/metric#Effort&gt; ;
   oslc_promcode:unitOfScopeItemSize &lt;http://example.com/unit#PersonMonth&gt; ;
   oslc_promcode:planContainer &lt;http://example.com/pm/projects/100/planContainer&gt; ;
   oslc_promcode:reportContainer &lt;http://example.com/pm/projects/100/reportContainer&gt; ;
@@ -5944,7 +5944,7 @@ Issue Management
 Host: example.org
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Type: text/turtle
-ETag: W/'123456790'
+If-Match: W/'123456790'
 
 @prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
 @prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
