@@ -95,6 +95,9 @@
 <#metricOfScopeItemSize> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:metricOfScopeItemSize;
     dcterms:description "<code>metricOfScopeItemSize</code> is a property that describes a metric of properties of <code>plannedSize.</code> and <code>actualSize</code> of <code>ScopeItem</code>.  The value can be any resource, but it is expected to have information on the desired metric for all the <code>ScopItem</code> resources of the project." ;
+    oslc:name "metricOfScopeItemSize";
+    oslc:occurs oslc:Zero-or-one;
+    oslc:valueType oslc:Resource
     .
 <#unitOfScopeItemSize> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:unitOfScopeItemSize;

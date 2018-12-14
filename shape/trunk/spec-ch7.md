@@ -31,7 +31,7 @@ use case scenario described in Chapter 7.
 
 ## Tools
 
-In this chapter, we use the following tools to illustrate the
+In this chapter, the following tools are used to illustrate the
 systems and data flow sequences.
 
 PROMCODE server
@@ -244,7 +244,7 @@ Content-Length: 0
 The next step is to create `ScopeItem` resources, `WorkItem` resources, and `Artifact` resources for the `Plan` resource PN1.
 
 10.  The acquirer creates all `ScopeItem` resources, `WorkItem` resources, and `Artifact` resources for PN1. In many cases, information on these resources and their relationships is summarized with spreadsheet like the following. <br>
-A color in the heading rows indicates the type of resources described by each column; green for `ScopeItem` resources, orange for `Artifact` resources and blue for `WorkItem` resources. In this sample spreadsheet, we consider a very simple case in which a single `Artifact` is produced for each `ScopeItem`, i.e., there is a single `Artifact` resource that is linked to each `ScopeItem` resource with `producedFor` link. Similarly, for each `ScopeItem` resource and therefore for each `Artifact` resource,  we assume that there is a single coding `WorkItem` resource and also a single testing `WorkItem` resource, respectively. Then, an entire row that has a `ScopeItem` resource also contains all of the `Artifact` resource that is linked to the `ScopeItem` resource, and two `WorkItem` resources, i.e., the coding `WorkItem` resource and the testing `WorkItem` resource related to the `Artifact` resource.
+A color in the heading rows indicates the type of resources described by each column; green for `ScopeItem` resources, orange for `Artifact` resources and blue for `WorkItem` resources. In this sample spreadsheet, a very simple case is considered in which a single `Artifact` is produced for each `ScopeItem`, i.e., there is a single `Artifact` resource that is linked to each `ScopeItem` resource with `producedFor` link. Similarly, for each `ScopeItem` resource and therefore for each `Artifact` resource,  it is assumed that there is a single coding `WorkItem` resource and also a single testing `WorkItem` resource, respectively. Then, an entire row that has a `ScopeItem` resource also contains all of the `Artifact` resource that is linked to the `ScopeItem` resource, and two `WorkItem` resources, i.e., the coding `WorkItem` resource and the testing `WorkItem` resource related to the `Artifact` resource.
 
 <figure id="fig-data-xls">
 <img src="img/data-xls.png" style="width:auto"/>
@@ -779,19 +779,19 @@ The following sequence diagram summarizes Status reporting scenario:
 </figure>
 
 
-###  Review and actions for scope items
+###  Review and Actions for Scope Items
 
 The corresponding use case scenario is described in [](#review-and-actions-for-scope-items).
 This scenario doesn't have any interaction with systems. 
 
 
-###  Review and actions for schedule problems
+###  Review and Actions for Schedule Problems
 
 The corresponding use case scenario is described in [](#review-and-actions-for-schedule-problems).
 This scenario doesn't have any interaction with systems. 
 
 
-### Review and actions for quality problems
+### Review and Actions for Quality Problems
 
 The corresponding use case scenario is described in [](#review-and-actions-for-quality-problems)
 This scenario doesn't have any interaction with systems. 
@@ -807,19 +807,19 @@ First the acquirer evaluates `Report` resource RP1 and finds possible risks.
 
 1. The acquirer sets the URL of RP1 to PROMCODE client
 
-2. The PROMCODE client submits an HTTP GET request to the PROMCODE server to retrieve RP1 and associated `Project` resource PJ1.
+2. The PROMCODE client submits an HTTP GET request to the PROMCODE server to retrieve RP1 and linked resources including `Project` resource PJ1, and `Plan` resource PN1.
 
-3. The PROMCODE client parses RP1 and gets the list of associated resources, such as `ScopeItem` resources, `WorkItem` resources, `Artifact` resources, `Measurement` resources and `Measure` resources.
+3. The PROMCODE client parses RP1 and obtains the list of associated resources, such as `ScopeItem` resources, `WorkItem` resources, `Artifact` resources, `Measurement` resources and `Measure` resources.
 
 4. The acquirer then reviews the resources and identifies risks. 
 
-Next, the acquirer creates and registers a `RiskCollection` resource.
+Next, the acquirer creates and registers a `RiskCollection` resource RC1 if it is not created yet.
 
 5. The acquirer starts "Create a risk collection" operation on the PROMCODE client.
 
 6. The PROMCODE client extracts the `RiskCollectionContainer` resource from PJ1.
 
-7. The PROMCODE client creates a content of the new `RiskCollection` resource with title "RC1" in RDF, and submits an HTTP POST request 
+7. The PROMCODE client creates the content of the new `RiskCollection` resource with title "RC1" in RDF, and submits an HTTP POST request 
    with the content to the container.
 
 ~~~~~{.example title="Request - creating a RiskCollection resource"}
@@ -852,7 +852,7 @@ The acquirer notifies the supplier of the URL of `RiskCollection` resource RC1, 
 
 10. The acquirer notifies the supplier of the URL of RC1.
 
-The supplier identifies risks during project execution, then the supplier registers `Risk` resources for `RiskCollection` resource RC1.
+The supplier obtains the risks and then creates `Risk` resources and registers them into `RiskCollection` resource RC1.
 
 11. The supplier sets the URL of RC1 to the PROMCODE client.
 
@@ -916,7 +916,7 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 ETag: W/'123456787'
 ~~~~~
 
-17. The supplier notifies the acquirer that RC1 is updated.
+17. The supplier repeats the steps from 11 to 15 for each risk identified. When all `Risk` resources are created and registered to RC1, the supplier notifies the acquirer that RC1 is updated.
 
 The acquirer reviews `Risk` resources in the `RiskCollection` resource RC1 and creates a new `Issue` resource if necessary.
 
@@ -932,15 +932,13 @@ The acquirer reviews `Risk` resources in the `RiskCollection` resource RC1 and c
 
 23. The PROMCODE server returns RS1 to the PROMCODE client.
 
-24. The acquire reviews RS1.
+24. The acquire reviews RS1 and creates a risk mitigation plan.
 
-25. Go to Issue Management scenario to create a new `Issue` resource if necessary.
+25. One of the action of the plan can be to raise an issue. In that case, the acquirer can create follow the steps of Issue Management scenario.
 
-The acquirer then closes `Risk` resource RS1.
+26. If the risk is resolved and no longer needed, the acquirer closes `Risk` RS1 by executing "Close a risk" operation on the PROMCODE client.
 
-26. The acquirer executes "Close a risk" operation on the PROMCODE client, if RS1 is no longer needed.
-
-27. The PROMCODE client submits an HTTP PUT request to the PROMCODE server to update the `statusOfRisk` property of RS1.
+27. In that case, the PROMCODE client submits an HTTP PUT request to the PROMCODE server to update the `statusOfRisk` property of RS1.
 
 ~~~~~{.example title="Listing of a Risk resource"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -957,6 +955,8 @@ The acquirer then closes `Risk` resource RS1.
 ~~~~~
 
 28. The PROMCODE server returns the closed RS1 to the PROMCODE client.
+
+29. Repeat steps from 21 to 28 for each `Risk` resource RSi.
 
 #### Summary Sequence Diagram
 
@@ -976,7 +976,7 @@ The corresponding use case scenario is described in [](#issue-management)
 
 First, the acquirer registers an `IssueCollection` resource.
 
-1.  The acquirer executes "Create an issue collection" operation on the PROMCODE client.
+1.  The acquirer executes "Create an issue collection" operation on the PROMCODE client if the `IssueCollection` resource has not been created yet.
 
 2.  The PROMCODE client creates a content of the new `IssueCollection` resource with title "IC1" in RDF.
 
@@ -1015,7 +1015,7 @@ The supplier already identified issues during the project execution, then regist
 
 7.  The supplier sets the URL of IC1 to the PROMCODE client.
 
-8.  The supplier executes "Create an issue" operation on the PROMCODE client.
+8.  The supplier executes "Create an issue" operation for each identified issue on the PROMCODE client.
 
 9.  The PROMCODE client creates a content of the new `Issue` resource with title "IS1" in RDF.
 
@@ -1074,7 +1074,7 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 ETag: W/'123456789'
 ~~~~~
 
-13.  The supplier notifies the acquirer that IC1 is updated.
+13.  The supplier repeats steps from 8 to 12 for each newly identified issue to create `Issue` resource and register it into IC1. When all new issues are handled, the supplier notifies the acquirer that IC1 is updated.
 
 The acquirer reviews `Issue` resources in the `IssueCollection` resource IC1 and change plan if necessary.
 
@@ -1094,13 +1094,11 @@ The acquirer reviews `Issue` resources in the `IssueCollection` resource IC1 and
 
 21.  The acquire reviews IS1.
 
-22.  Go to Plan Change scenario to change the plan if necessary.
+22.  The acquire creates an issue management plan to address IS1. In some cases, it may result in the plan change and triggers execution of the Plan Change scenario. 
 
-The acquirer then closes `Issue` resource IS1
+23.  If IS1 is resolved and is no longer necessary to keep it in the issue management process, the acquirer can execute "Close an issue" operation on the PROMCODE client.
 
-23.  The acquirer executes "Close an issue" operation on the PROMCODE client.
-
-24.  The PROMCODE client changes the `statusOfIssue` property of IS1 to "Closed", and submits an HTTP PUT request to the PROMCODE server.
+24.  In that case, the PROMCODE client changes the `statusOfIssue` property of IS1 to "Closed", and submits an HTTP PUT request to the PROMCODE server.
 
 ~~~~~{.example title="Listing of the Issue resource"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -1116,6 +1114,8 @@ The acquirer then closes `Issue` resource IS1
 ~~~~~
 
 25.	The PROMCODE server returns the closed `Issue` resource IS1 to the PROMCODE client.
+
+26.   The acquirer repeats the steps from 18 to 25 for each `Issue` resource ISi.
 
 #### Summary Sequence Diagram
 
@@ -1144,7 +1144,7 @@ First, the acquirer obtains `Plan` resource PN1 and associated `ScopeItem`, `Wor
 
 4.  The PROMCODE client then submits an HTTP GET request to the PROMCODE server and retrieve the `ScopeItem` resources, the `WorkItem` resources, the `Artifact` resources and the `Measurement` resources. 
 
-Next, the acquirer updates the `ScopeItem` resources, `WorkItem` resources, `Artifact` resources and `Measure` resources for the change of plan. In some case, it may need to change some properties of the project PJ1 such as `plannedEndDate`. In the example to follow, we consider a simple case where the change is on `plannedSize` of a `ScopeItem` resource, and on `target` property of an `Artifact` resource.
+Next, the acquirer updates the `ScopeItem` resources, `WorkItem` resources, `Artifact` resources and `Measure` resources for the change of plan. In some case, it may need to change some properties of the project PJ1 such as `plannedEndDate`. In the example to follow, a simple case is considered where the change is on `plannedSize` of a `ScopeItem` resource, and on `target` property of an `Artifact` resource.
 
 5.  The acquirer updates the resources on PROMCODE client.
 

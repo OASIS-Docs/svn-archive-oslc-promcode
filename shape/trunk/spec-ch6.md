@@ -2,14 +2,14 @@
 
 This chapter describes use cases and use case scenarios, or scenarios for short, for the OSLC PROMCODE Interface Specification Version 1.0. Appendix A gives systems and data flow of scenarios described in this chapter.
 
-We will use the vocabulary based on commonly used terms in many real project management activities in contracted delivery. 
+The vocabulary used in this chapter is based on commonly used terms in many real project management activities in contracted delivery. 
 It is also consistent with global standards such as [[PMBOK5]] and [[ISO21500]].
 
-In this chapter and in Appendix A, we use the term *acquirer* and *supplier* to refer to the project manager responsible for each organization to manage the project.
+In this chapter and in Appendix A, the terms *acquirer* and *supplier* are used to refer to the project manager responsible for each organization to manage the project.
 
 ## Scope of Use Cases
 
-There are three use cases as shown in [](#scope-of-use-cases): project planning, project execution and control, and project closing. Each use case can contain multiple use case scenarios, each of which represents a single path of sequential activities to achieve its goal. Each of these use cases and contained use case scenarios will be described in the subsequent sections. Details of each use case scenario depend on things such as relationships between an acquirer and a supplier, how much information is shared between them, and tools used and project management environment of an acquirer and a supplier. In particular, an environment in which PROMCODE servers and clients are set up and an acquirer and a supplier interact influences actual sequences of activities. 
+There are three use cases as shown in [](#scope-of-use-cases): Project Planning, Project Execution and Control, and Project Closing. Each use case can contain multiple use case scenarios, each of which represents a single path of sequential activities to achieve its goal. Each of these use cases and contained use case scenarios is described in the subsequent sections. Details of each use case scenario depend on various elements such as relationships between an acquirer and a supplier, how much information is shared between them, and tools used and project management environment of an acquirer and a supplier. In particular, an environment in which PROMCODE servers and clients are set up and an acquirer and a supplier interact influences actual sequences of activities. 
 
 <figure id="scope-of-use-cases">
 <img src="img/scope-of-use-cases.png" width="50%"/>
@@ -18,10 +18,10 @@ There are three use cases as shown in [](#scope-of-use-cases): project planning,
 
 ## Environment for Use Cases
 
-There will be a variety of environments that are used in reality. Among them, two typical environments are common.
-One is an environment that there has a common PROMOCODE server available that can be accessed by both an acquirer and a supplier. We call this environment shared server environment. Each of an acquirer and a supplier uses its own tool to manage their work, and information sharing between them is done by using the common PROMCODE server.  For simplicity, we assume that the common PROMOCODE server supports all the resources and resource operations described in the PROMCODE specification.  This is called a PROMCODE full server, as defined in [](#oasis_conformance). 
+There is a variety of environments that influence interaction between an acquirer and a supplier in reality. Among them, the following two environments are common.
+One is an environment that there has a common PROMOCODE server available that can be accessed by both an acquirer and a supplier. This environment is called shared server environment. Each of an acquirer and a supplier uses its own tool to manage their work, and information sharing between them is done by using the common PROMCODE server.  This is the environment assumed in describing all use cases and use case scenarios in this chapter. For simplicity, it is also assumed that the common PROMOCODE server supports all the resources and resource operations described in the PROMCODE specification.  This is called a PROMCODE full server, as defined in [](#oasis_conformance). 
 
-Another common case is an environment where there is no common server available between an acquirer and a supplier, and information sharing is done by sending and receiving information explicitly. We call this environment non-shared server environment. A PROMCODE report server as defined in [](#oasis_conformance) may be used in such cases. Depending on the information shared between an acquirer and a supplier, other server such as a PROMCODE issue server, also defined in [](#oasis_conformance), can be used in a similar fashion.
+Another common case is an environment where there is no common server available between an acquirer and a supplier, and information sharing is done by sending and receiving information explicitly. This environment is called non-shared server environment. A PROMCODE report server as defined in [](#oasis_conformance) can be used in the environment to exchange information between an acquirer and a supplier. Depending on the information shared between an acquirer and a supplier, other server such as a PROMCODE issue server, also defined in [](#oasis_conformance), can be used in a similar fashion.
 
 These two environments are shown in [](#environment-of-use-cases).
 
@@ -31,7 +31,7 @@ These two environments are shown in [](#environment-of-use-cases).
 </figure>
 
 
-Our main description of the use cases and use case scenarios will assume the shared server environment since it is simpler.  For non-shared server environment, similar sequence can be used to guide activities of an acquirer and a suppler, and differences on activities will be described in the relevant portions in the sequence.
+As indicated above, the main description of the use cases and use case scenarios assumes the shared server environment in this chapter, and in Appendix A.  For non-shared server environment, similar sequence can be used to guide activities of an acquirer and a suppler, and differences on the sequence of activities will be described in the relevant portions in the sequence.
 
 
 
@@ -50,7 +50,7 @@ An acquirer and a supplier also agree on metric and unit size of scope items.
 
 **Scenario**
 
-1. An acquirer creates a `Project` resource and a `Plan` resource. As described above, it is possible to create more than one `Plan` resource. For example, one may create a scheduling `Plan` and a quality `Plan` and then report the progress for each plan. For the use case and scenario discussion in this chapter, however, we will only look at a simple case where a single plan is used to cover both scheduling and quality aspects of the whole project. In this case, a single `Report` resource will be created to report the progress on scheduling and quality at each reporting timing. 
+1. An acquirer creates a `Project` resource and a `Plan` resource. As described above, it is possible to create more than one `Plan` resource. For example, one may create a scheduling `Plan` and a quality `Plan` and then report the progress for each plan. For the use case and scenario discussion in this chapter, however, only a simple case where a single plan is used to cover both scheduling and quality aspects of the whole project is explained. In this case, a single `Report` resource is created to report the progress on scheduling and quality at each reporting timing. 
 
 1. The acquirer then creates resources that need to be included in the single `Plan` resource such as `ScopeItem` resources, `WorkItem` resources, `Artifact` resources with `Measure` resources as their target values using acquirer's project management tool.
 
@@ -65,7 +65,7 @@ In non-shared server environment, steps 3-5 will be different. In a typical case
 
 ## Project Execution and Control
 
-In the project execution and control use case, there are eight scenarios, i.e., project start, status reporting, review and actions for scope items, review and actions for schedule problems, review and actions for quality problems, risk management, issue management and plan change. As in the case of Project Planning section of 7.2, scenario descriptions in the subsequent subsections assume the use of common PROMCODE full server shared by the acquirer and the supplier. For non-shared environment, description will be given on the different portions when relevant.
+In the project execution and control use case, there are eight scenarios, i.e., Project Start, Status Reporting, Review and Actions for Scope Items, Review and Actions for Schedule Problems, Review and Actions for Quality Problems, Risk Management, Issue Management and Plan Change. As in the case of Project Planning section of 7.2, scenario descriptions in the subsequent subsections assume the use of common PROMCODE full server shared by the acquirer and the supplier. For non-shared environment, description will be given on the different portions when relevant.
 
 
 
@@ -95,7 +95,7 @@ In non-shared environment, sharing is done by first the acquirer publishing the 
 
 ### Status Reporting
 
-Status reporting scenario describes reporting activities that take place periodically at pre-agreed timing during the project execution. Reporting is done by using a `Report` resource that describes the project status against the `Plan` resource linked by the `correspondsTo` property. Based on the agreement between the acquirer and the supplier, a `Report` resource may describe the information of all the `ManagedItem` resources collected in the `Plan` resource, or may describe a subset of such `ManagedItem` resources. For the sake of simplicity, we assume that a `Report` resource describes all the `ManagedItem` resources collected in the `Plan` resource in [](#systems-and-data-flow-for-scenarios).
+Status reporting scenario describes reporting activities that take place periodically at pre-agreed timing during the project execution. Reporting is done by using a `Report` resource that describes the project status against the `Plan` resource linked by the `correspondsTo` property. Based on the agreement between the acquirer and the supplier, a `Report` resource may describe the information of all the `ManagedItem` resources collected in the `Plan` resource, or may describe a subset of such `ManagedItem` resources. For the sake of simplicity, a `Report` resource that collects all the `ManagedItem` resources collected in the `Plan` resource is described in [](#systems-and-data-flow-for-scenarios).
 Details of systems and data flow of the status reporting scenario are described in [](#status-reporting-1).
 
 **Preconditions**
@@ -110,7 +110,7 @@ The acquirer and the supplier agree on reporting information and its timing. Eac
 
 1. The acquirer's project management tool retrieves the `Report` resource and the resources included in the `Report` resource from the PROMCODE server.
 
-In non-shared environment, this is done by the supplier creating a new `Report` resource into its own report server, and the acquirer reading it. After the acquirer reads `Report` resource, he/she creates a copy of `Report` resource with `source` attribute, and updates values and properties of resources already in its server by using `source` attribute to map a copy resource to its original resource. It also creates a copy of `Measurement` resource without `source`  attribute in the acquirer's server for each `Measurement` resource in the `Report`.  
+In non-shared environment, this is done by the supplier creating a new `Report` resource into its own report server, and the acquirer reading it. After the acquirer reads `Report` resource, a copy of the `Report` resource is created with `source` attribute, and values and properties of resources that are linked from the `Report` resource and are already in the acquirer's server are updated. The `source` attribute of such resources are used to map a copy resource to its original resource. Also, a copy of `Measurement` resource is created without `source`  attribute in the acquirer's server for each `Measurement` resource in the `Report`.  
 
 
 ### Review and Actions for Scope Items
@@ -129,7 +129,7 @@ Status reporting is done from the supplier to the acquirer at pre-agreed timing.
 
     1. No formal action, and the project to stay with the current plan.
 
-    1. Escalate the situation to stakeholders for possible plan change.
+    1. Escalate the situation to stakeholders for possible plan change. A plan change triggered from the change of a `ScopeItem` resource is likely to result in the change of a contract between the acquirer and the supplier with possible major impact on them Therefore, the situation needs to be considered with extreme caution.
 
 1. If plan change is necessary, it will trigger the scenario of plan change. See details in the [](#plan-change) scenario.
 
@@ -181,7 +181,7 @@ Status reporting is done from suppliers to the acquirer at pre-agreed timing.
 
 1. The acquirer compares the previous `Report` resource and current `Report` resource and reviews the difference.
 
-1. The acquirer raises a concern if the progress is not sufficient and there is a risk of not meeting quality goals.
+1. The acquirer raises a concern if current level of quality is not sufficient and there is a risk of not meeting quality goals.
 
 1. The acquirer interacts with the supplier on further update.
 
@@ -224,7 +224,7 @@ The acquirer identifies a collection of risks to be managed in the project and m
 
 1. The acquirer obtains the information on each `Risk` resource in the `RiskCollection` resource from the PROMCODE server. 
 
-1. The acquirer reviews a risk represented by each `Risk` resource in the `RiskCollection` resource and determines what action is needed. An action can be to monitor it, to take a mitigation action, or to close it for now. `Risk` resources reviewed include all `Risk` resources including non-closed `Risk` resources registered at previous risk review activities.
+1. The acquirer reviews a risk represented by each `Risk` resource in the `RiskCollection` resource and creates a risk mitigation plan. A risk mitigation plan can include monitoring the situation, actions to remove or reduce the risk, or closure of the risk for now. `Risk` resources reviewed include all `Risk` resources including non-closed `Risk` resources registered at previous risk review activities.
 
 In non-shared environment, identifying, reporting and managing risks may be done by using PROMCODE issue server, a server that supports `Risk` and `Issue` resources. The server may be different from a report server, or the same server may support both plan/report and risk/issue resources. Its use is similar to that of the report server, i.e., either one of an acquirer or a supplier creating `Risk` and/or `Issue` resources, and publishing them in its own issue server and the other retrieving them.
 
@@ -235,7 +235,6 @@ Systems and data flow of the scenario are described in [](#issue-management-1).
 
 **Preconditions**
 
-Issues are raised by examining the information in previous and current `Report` resources including resources linked from the `Report` resources such as `ScopeItem` resources, `WorkItem` resources, `Artifact` resources and `Measurement` resources with their values of properties.
 The acquirer determines a collection of issues to be managed for the project and maintains the collection with `IssueCollection` resource.
 
 **Scenario**
@@ -250,7 +249,7 @@ The acquirer determines a collection of issues to be managed for the project and
 
 1. The acquirer obtains the information on each registered `Issue` resource in the `IssueCollection` resource from the PROMCODE server.
 
-1. The acquirer reviews the situation represented by each `Issue` resource in the `IssueCollection` resource and decides what action is needed for it. An action can be to take an action to resolve the situation, simply to monitor the situation, or to close it. `Issue` resources to be reviewed include all non-closed `Issue` resources including `Issue` resources registered at previous issue review activities.
+1. The acquirer reviews the situation represented by each `Issue` resource in the `IssueCollection` resource and create an issue management plan to address it. An issue management plan can include mitigation actions, monitoring the situation, and closure. `Issue` resources to be reviewed include all non-closed `Issue` resources including `Issue` resources registered at previous issue review activities.
 
 1. An issue is closed if the acquirer decides that neither resolution action nor monitoring is needed for it.
 
@@ -258,7 +257,7 @@ Activities in non-shared environment are similar to those in Risk Management.
 
 ### Plan Change
 
-Plan change scenario occurs when change on some parts of a current plan becomes necessary. Typical cases may be a change on scope items, a change on work items, a change on artifacts, a change on the collections of resources to be reported, and so on. Reasons for the change could be due to a change of requirements, possible schedule delay, possible quality issues, and so on. Some of these changes might impact the project with the change such as `plannedEndDate` of the `Project` resource.
+Plan change scenario occurs when change on some parts of a current plan becomes necessary. Typical cases may be a change on scope items, a change on work items, a change on artifacts, and a change on the collections of resources to be reported. Reasons for the change could be a change of requirements, possible schedule delay, and possible quality issues. Some of these changes might impact the project with the change such as `plannedEndDate` of the `Project` resource.
 Systems and data flow of the scenario are described in [](#plan-change-1).
 
 **Preconditions**
