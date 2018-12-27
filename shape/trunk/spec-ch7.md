@@ -916,7 +916,7 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 ETag: W/'123456787'
 ~~~~~
 
-17. The supplier repeats the steps from 11 to 15 for each risk identified. When all `Risk` resources are created and registered to RC1, the supplier notifies the acquirer that RC1 is updated.
+17. The supplier repeats the steps from 11 to 16 for each risk identified. When all `Risk` resources are created and registered to RC1, the supplier notifies the acquirer that RC1 is updated.
 
 The acquirer reviews `Risk` resources in the `RiskCollection` resource RC1 and creates a new `Issue` resource if necessary.
 
@@ -1076,7 +1076,7 @@ ETag: W/'123456789'
 
 13.  The supplier repeats steps from 8 to 12 for each newly identified issue to create `Issue` resource and register it into IC1. When all new issues are handled, the supplier notifies the acquirer that IC1 is updated.
 
-The acquirer reviews `Issue` resources in the `IssueCollection` resource IC1 and change plan if necessary.
+The acquirer reviews `Issue` resources in the `IssueCollection` resource IC1. If it determines that a plan change is needed, the plan change scenario is triggered. 
 
 14.  The acquirer sets the URL of IC1 to get the resource to the PROMCODE client.
 

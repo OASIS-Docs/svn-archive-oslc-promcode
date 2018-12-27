@@ -207,7 +207,7 @@ span.note, span.issue { padding: .1em .5em .15em; }
   <p></p>
   <h1 class="title" id="title" property="dcterms:title">OSLC PROMCODE Interface Specification Version 1.0</h1>
   
-  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2018-12-14T02:04:21.000Z" id="x14-december-2018"><time class="dt-published" datetime="2018-12-14">14 December 2018</time></h2>
+  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2018-12-27T00:26:07.000Z" id="x27-december-2018"><time class="dt-published" datetime="2018-12-27">27 December 2018</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -4863,7 +4863,7 @@ Environment of Use Cases
 <li><p>Based on the comparison of all such <code>ScopeItem</code> resources, the acquirer takes one of the following actions.</p>
 <ol type="1">
 <li><p>No formal action, and the project to stay with the current plan.</p></li>
-<li><p>Escalate the situation to stakeholders for possible plan change. A plan change triggered from the change of a <code>ScopeItem</code> resource is likely to result in the change of a contract between the acquirer and the supplier with possible major impact on them Therefore, the situation needs to be considered with extreme caution.</p></li>
+<li><p>Escalate the situation to stakeholders for possible plan change. A plan change triggered from the change of a <code>ScopeItem</code> resource is likely to result in the change of a contract between the acquirer and the supplier with possible major impact on them. Therefore, the situation needs to be considered with extreme caution.</p></li>
 </ol></li>
 <li><p>If plan change is necessary, it will trigger the scenario of plan change. See details in the <a href="#plan-change" class="sec-ref"><span class="secno">7.4.8</span> <span class="sec-title">Plan Change</span></a> scenario.</p></li>
 </ol>
@@ -5729,7 +5729,7 @@ If-Match: W/'123456786'
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type" 
 ETag: W/'123456787'</code></pre></div>
 <ol start="17" type="1">
-<li>The supplier repeats the steps from 11 to 15 for each risk identified. When all <code>Risk</code> resources are created and registered to RC1, the supplier notifies the acquirer that RC1 is updated.</li>
+<li>The supplier repeats the steps from 11 to 16 for each risk identified. When all <code>Risk</code> resources are created and registered to RC1, the supplier notifies the acquirer that RC1 is updated.</li>
 </ol>
 <p>The acquirer reviews <code>Risk</code> resources in the <code>RiskCollection</code> resource RC1 and creates a new <code>Issue</code> resource if necessary.</p>
 <ol start="18" type="1">
@@ -5858,7 +5858,7 @@ ETag: W/'123456789'</code></pre></div>
 <ol start="13" type="1">
 <li>The supplier repeats steps from 8 to 12 for each newly identified issue to create <code>Issue</code> resource and register it into IC1. When all new issues are handled, the supplier notifies the acquirer that IC1 is updated.</li>
 </ol>
-<p>The acquirer reviews <code>Issue</code> resources in the <code>IssueCollection</code> resource IC1 and change plan if necessary.</p>
+<p>The acquirer reviews <code>Issue</code> resources in the <code>IssueCollection</code> resource IC1. If it determines that a plan change is needed, the plan change scenario is triggered.</p>
 <ol start="14" type="1">
 <li><p>The acquirer sets the URL of IC1 to get the resource to the PROMCODE client.</p></li>
 <li><p>The PROMCODE client submits an HTTP GET request to the PROMCODE server, and retrieves IC1.</p></li>

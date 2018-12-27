@@ -129,7 +129,7 @@ Status reporting is done from the supplier to the acquirer at pre-agreed timing.
 
     1. No formal action, and the project to stay with the current plan.
 
-    1. Escalate the situation to stakeholders for possible plan change. A plan change triggered from the change of a `ScopeItem` resource is likely to result in the change of a contract between the acquirer and the supplier with possible major impact on them Therefore, the situation needs to be considered with extreme caution.
+    1. Escalate the situation to stakeholders for possible plan change. A plan change triggered from the change of a `ScopeItem` resource is likely to result in the change of a contract between the acquirer and the supplier with possible major impact on them. Therefore, the situation needs to be considered with extreme caution.
 
 1. If plan change is necessary, it will trigger the scenario of plan change. See details in the [](#plan-change) scenario.
 
