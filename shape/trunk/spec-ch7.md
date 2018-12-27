@@ -660,16 +660,16 @@ Next, the supplier updates `Report` resource RP1.
   a oslc_promcode:Artifact ;
   dcterms:title "Source Code for UI for making a reservation" ;
   oslc_promcode:producedFor <http://example.com/pm/scopeitem/1010> ;
-  oslc_promcode:targets <#measure_1>, <#measure_2> .
+  oslc_promcode:targets <http://example.com/pm/artifacts/2010#measure_1>, <http://example.com/pm/artifacts/2010#measure_2> .
   
-<#measure_1>
+<http://example.com/pm/artifacts/2010#measure_1>
   a oslc_promcode:Measure ;
   dcterms:title "Code size (kloc)" ;
   oslc_promcode:value "10" ;
   oslc_promcode:metricOfMeasure <http://example.com/metric#Sloc> ;
   oslc_promcode:unitOfMeasure <http://example.com/unit#Loc> .
 
-<#measure_2>
+<http://example.com/pm/artifacts/2010#measure_2>
   a oslc_promcode:Measure ;
   dcterms:title "Number of defects" ;
   oslc_promcode:value "50" ;
@@ -1183,15 +1183,15 @@ If-Match: W/'123456790'
   dcterms:identifier "2010" ;
   dcterms:title "Source Code for UI for making a reservation" ;
   oslc_promcode:producedFor <http://example.com/pm/scopeitem/1010> ;
-  oslc_promcode:targets <#measure_1>, <#measure_2> .
+  oslc_promcode:targets <http://example.com/pm/artifacts/2010#measure_1>, <http://example.com/pm/artifacts/2010#measure_2> .
 
-<#measure_1>
+<http://example.com/pm/artifacts/2010#measure_1>
   a oslc_promcode:Measure ;
   dcterms:title "Code size (kloc)" ;
   oslc_promcode:value "15" ;
   oslc_promcode:metricOfMeasure <http://example.com/metric#Sloc> ;
   oslc_promcode:unitOfMeasure <http://example.com/unit#Loc> .
-<#measure_2>
+<http://example.com/pm/artifacts/2010#measure_2>
   a oslc_promcode:Measure ;
   dcterms:title "Number of defects" ;
   oslc_promcode:value "50" ;
