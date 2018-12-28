@@ -20,25 +20,24 @@ described as such in the subsequent part of this section.
 A scope item represents a scope of work from the
 acquirer's view of a software development contract. It represents a
 unit of value to be accomplished by the software supplier in the
-contract will develop. For example, it may represent a function
+contract. For example, it may represent a function
 required, a use case in which the software will be used, a requirement
 which the acquirer expects, or a screen which will provide some
-concrete function to the user of the software.
-A scope item is not an activity and therefore it cannot be started nor
+concrete functions to the user of the software.
+A scope item is not an activity and therefore, cannot be started nor
 ended. 
 
 A ScopeItem entity has the size property that is used to determine the size of a
 contract between an acquirer and a supplier. This property is not
-used to track the progress of work. In this sense, a ScopeItem entity is very
+used to track the progress of work. In this sense, a ScopeItem entity is
 different from an Artifact entity or a WorkItem entity.
 
 An acquirer can use a set of ScopeItem entities as managed units to manage a
 whole scope of development. Both an acquirer and a supplier also use a
-set of ScopeItem entities to estimate the scale of development and so the size
-of each ScopeItem entity should be estimated. There should be agreement
-between an acquirer and a supplier on what kind of ScopeItem  entities should be
-used and on how large each ScopeItem  entity is. Change of some ScopeItem entity or
-its estimated size needs another agreement.  A ScopeItem entity can be
+set of ScopeItem entities to track the size of development. Attributes plannedSize and actualSize of a ScopeItem are used for the purpose.  There should be agreement
+between an acquirer and a supplier on what kind of ScopeItem entities should be
+used and on how large each ScopeItem entity is. Change of a ScopeItem entity or
+its estimated size needs change of agreement.  A ScopeItem entity can be
 decomposed into finer grained ScopeItem entities to be used in detailed
 management. In that case, a coarse grained ScopeItem entity may be used to
 aggregate a set of finer grained ScopeItem entities.
@@ -108,7 +107,7 @@ An Artifact entity can be decomposed into finer grained Artifact entities to be 
     - producedFor: ScopeItem [*]
         - ScopeItem entities which require to produce this Artifact entity.
     - targets: Measure [*]
-        - Measure entities planned for this Artifact entity. Before project execution, the acquirer and the supplier determine what measure should be used. Once determined, the measures are used as targets of the Artifact entity until project completion. An Artifact entity can have zero or more Measure entities as targets.
+        - Measure entities planned for this Artifact entity. Before project execution, the acquirer and the supplier determine which measure should be used. Once determined, the measures are used as targets of the Artifact entity until project completion. An Artifact entity can have zero or more Measure entities as targets.
 
 ### Risk
 
@@ -129,7 +128,7 @@ If a risk actually causes the situation to occur, it typically becomes an issue.
 
 ### Issue
 
-An issue is a situation that must be resolved to avoid negative impact to the project. Failure to resolve the issue may result in negative consequences for the project, such as a schedule delay and not meeting quality goals.
+An issue is a situation that must be resolved to avoid negative impact to the project. Failure to resolve the issue may result in negative consequences to the project, such as a schedule delay and not meeting quality goals.
 
 - Super Class
     - ManagedItem
@@ -231,11 +230,11 @@ ManagedItemCollection is a super class which abstracts four kinds of collections
     - collects: ManagedItem [*]
         - ManagedItem entities included in this ManagedItemCollection entity. A ManagedItemCollection entity collects any type of ManagedItem entities such as ScopeItem, WorkItem, Artifact, Risk, and Issue entities.
     - belongsTo: Project [1]
-        - A Project entity which this ManagedItemCollection entity belongs to. A Project entity has multiple snapshots until completion. Sometimes a supplier or an acquirer may operate several Project entities in parallel. The supplier or the acquirer needs to identify which Project entity each snapshot belongs to.
+        - A Project entity which this ManagedItemCollection entity belongs to. A Project entity has multiple snapshots until completion. Sometimes a supplier or an acquirer may operate multiple Project entities in parallel. The supplier or the acquirer needs to identify which Project entity each snapshot belongs to.
 
 ### Measure
 
-A measure is an observation of measurable quality of an artifact.
+A measure is an observation of measurable attribute of an artifact.
 
 A Measure entity has a metric such as "number of lines of codes (LOC)", "number of found bugs", and so on.
 
@@ -276,7 +275,7 @@ A Measurement entity links between an Artifact entity and its actual Measure ent
 A software development project is a collaborative activity to be executed in a fixed time period to produce software systems and/or products.
 
 A Project entity represents the information of the whole project such as the name of the project, the descriptions of the project, and progress of the whole project. 
-A Project entity also specifies the Metric entity and the unit of size of ScopeItem entities because they should be unique in a project.
+A Project entity also specifies a Metric entity and the unit of size of ScopeItem entities because they should be unique in a project.
 
 - Attributes
     - identifier: String [1]
@@ -319,7 +318,7 @@ A Decimal entity represents a decimal number.
 
 ### Applying to Progress Management
 
-Table 1 shows a typical progress management table. The table describes the status of implementing functions defined in the first column. Each function is divided into a collection of sub-functions.  Each sub-function has phases of analysis, design, and coding activities. Note that the real management tables are more complex than shown in in real cases. Functions and sub-functions form a tree structure with several levels. There are more activities required to implement sub-functions.
+Table 1 shows a typical progress management table. The table describes the status of implementing functions defined in the first column. Each function is divided into a collection of sub-functions.  Each sub-function has phases of analysis, design, and coding activities. Note that the real management tables are more complex than shown in in the case. Functions and sub-functions form a tree structure with several levels. There are more activities required to implement sub-functions.
 
 Table 1 only shows the essential structure of real management tables.
 
@@ -361,7 +360,7 @@ Table 2 shows a typical quality management table. Main managed items are modules
 </center>
 
 
-<a href="#fig-example-project-model-quality"></a> illustrates the corresponding project-specific model. Requirement is a subclass of ScopeItem and Module is a subclass of Artifact. A Requirement is used to group Modules that implement it.  The structure indicates that all project management data in Table 2 can be represented as instances of PROMCODE Domain Model classes of ScopeItem, Artifact, and Measure.
+<a href="#fig-example-project-model-quality"></a> illustrates the corresponding project-specific model. Requirement is a subclass of ScopeItem and Module is a subclass of Artifact. A Requirement entity requires to produce some Modules entities.  The structure indicates that all project management data in Table 2 can be represented as instances of PROMCODE Domain Model classes of ScopeItem, Artifact, and Measure.
 
 <figure id="fig-example-project-model-quality">
 <img src="img/example-project-model-quality.png"/>
