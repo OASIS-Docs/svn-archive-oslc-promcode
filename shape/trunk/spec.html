@@ -5,7 +5,12 @@
   <meta name="generator" content="pandoc">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
   <title>OSLC PROMCODE Interface Specification Version 1.0</title>
-  <style type="text/css">code{white-space: pre;}</style>
+  <style type="text/css">
+      code{white-space: pre-wrap;}
+      span.smallcaps{font-variant: small-caps;}
+      span.underline{text-decoration: underline;}
+      div.column{display: inline-block; vertical-align: top; width: 50%;}
+  </style>
   <!--[if lt IE 9]>
     <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
   <![endif]-->
@@ -207,7 +212,7 @@ span.note, span.issue { padding: .1em .5em .15em; }
   <p></p>
   <h1 class="title" id="title" property="dcterms:title">OSLC PROMCODE Interface Specification Version 1.0</h1>
   
-  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2018-12-28T05:55:13.000Z" id="x28-december-2018"><time class="dt-published" datetime="2018-12-28">28 December 2018</time></h2>
+  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2019-01-22T17:18:58.000Z" id="x23-january-2019"><time class="dt-published" datetime="2019-01-23">23 January 2019</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -312,7 +317,7 @@ Defines the overall approach to PROMCODE (PROject Management of COntracted DEliv
      </p><p>Copyright ©
         
         OASIS Open
-        2018.
+        2019.
         All Rights Reserved.</p>
 
 <p>All capitalized terms in the following text have the
@@ -381,7 +386,7 @@ for above guidance.</p>
       <p></p>
   
 
-<hr><section id="toc"><h2 class="introductory" aria-level="1" role="heading" id="h2_toc">Table of Contents</h2><ul class="toc" role="directory" id="respecContents"><li class="tocline"><a href="#introduction" class="tocxref"><span class="secno">1. </span>Introduction</a><ul class="toc"><li class="tocline"><a href="#background-and-motivation" class="tocxref"><span class="secno">1.1 </span>Background and Motivation</a></li><li class="tocline"><a href="#goal-and-solution" class="tocxref"><span class="secno">1.2 </span>Goal and Solution</a></li><li class="tocline"><a href="#prmcode-software-architecture" class="tocxref"><span class="secno">1.3 </span>PRMCODE Software Architecture</a></li><li class="tocline"><a href="#rdf-namespaces" class="tocxref"><span class="secno">1.4 </span>RDF Namespaces</a></li><li class="tocline"><a href="#typographical-conventions-and-use-of-rfc-terms" class="tocxref"><span class="secno">1.5 </span>Typographical Conventions and Use of RFC Terms</a></li></ul></li><li class="tocline"><a href="#normative-and-non-normative" class="tocxref"><span class="secno">2. </span>Normative and Non-normative</a></li><li class="tocline"><a href="#terminology" class="tocxref"><span class="secno">3. </span>Terminology</a></li><li class="tocline"><a href="#promcode-domain-model-specification" class="tocxref"><span class="secno">4. </span>PROMCODE Domain Model Specification</a><ul class="toc"><li class="tocline"><a href="#domain-model" class="tocxref"><span class="secno">4.1 </span>Domain Model</a><ul class="toc"></ul></li><li class="tocline"><a href="#samples-of-two-project-specific-models" class="tocxref"><span class="secno">4.2 </span>Samples of Two Project-Specific Models</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a href="#promcode-service-specification" class="tocxref"><span class="secno">5. </span>PROMCODE Service Specification</a><ul class="toc"><li class="tocline"><a href="#namespaces" class="tocxref"><span class="secno">5.1 </span>Namespaces</a></li><li class="tocline"><a href="#service-discovery" class="tocxref"><span class="secno">5.2 </span>Service Discovery</a><ul class="toc"></ul></li><li class="tocline"><a href="#resource-operations" class="tocxref"><span class="secno">5.3 </span>Resource Operations</a><ul class="toc"></ul></li><li class="tocline"><a href="#query-capabilities" class="tocxref"><span class="secno">5.4 </span>Query Capabilities</a></li></ul></li><li class="tocline"><a href="#promcode-resource-definitions" class="tocxref"><span class="secno">6. </span>PROMCODE Resource Definitions</a><ul class="toc"><li class="tocline"><a href="#http-requests-on-promcode-resources" class="tocxref"><span class="secno">6.1 </span>HTTP Requests on PROMCODE Resources</a></li><li class="tocline"><a href="#resource-shape" class="tocxref"><span class="secno">6.2 </span>Resource Shape</a><ul class="toc"></ul></li><li class="tocline"><a href="#vocabulary" class="tocxref"><span class="secno">6.3 </span>Vocabulary</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a href="#use-cases-and-scenarios" class="tocxref"><span class="secno">7. </span>Use Cases and Scenarios</a><ul class="toc"><li class="tocline"><a href="#scope-of-use-cases" class="tocxref"><span class="secno">7.1 </span>Scope of Use Cases</a></li><li class="tocline"><a href="#environment-for-use-cases" class="tocxref"><span class="secno">7.2 </span>Environment for Use Cases</a></li><li class="tocline"><a href="#project-planning" class="tocxref"><span class="secno">7.3 </span>Project Planning</a></li><li class="tocline"><a href="#project-execution-and-control" class="tocxref"><span class="secno">7.4 </span>Project Execution and Control</a><ul class="toc"></ul></li><li class="tocline"><a href="#project-closing" class="tocxref"><span class="secno">7.5 </span>Project Closing</a></li></ul></li><li class="tocline"><a href="#conformance" class="tocxref"><span class="secno">8. </span>Conformance</a><ul class="toc"><li class="tocline"><a href="#conformance-targets" class="tocxref"><span class="secno">8.1 </span>Conformance Targets</a></li><li class="tocline"><a href="#promcode-server" class="tocxref"><span class="secno">8.2 </span>PROMCODE Server</a></li><li class="tocline"><a href="#promcode-client" class="tocxref"><span class="secno">8.3 </span>PROMCODE Client</a></li></ul></li><li class="tocline"><a href="#systems-and-data-flow-for-scenarios" class="tocxref"><span class="secno">Appendix A. </span>Systems and Data Flow for Scenarios</a><ul class="toc"><li class="tocline"><a href="#tools" class="tocxref"><span class="secno">A.1 </span>Tools</a></li><li class="tocline"><a href="#assumption-precondition" class="tocxref"><span class="secno">A.2 </span>Assumption (Precondition)</a></li><li class="tocline"><a href="#scenarios" class="tocxref"><span class="secno">A.3 </span>Scenarios</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a href="#change-history" class="tocxref"><span class="secno">Appendix B. </span>Change History</a></li><li class="tocline"><a href="#acknowledgments" class="tocxref"><span class="secno">Appendix C. </span>Acknowledgments</a></li><li class="tocline"><a href="#references" class="tocxref"><span class="secno">Appendix D. </span>References</a><ul class="toc"><li class="tocline"><a href="#normative-references" class="tocxref"><span class="secno">D.1 </span>Normative references</a></li><li class="tocline"><a href="#informative-references" class="tocxref"><span class="secno">D.2 </span>Informative references</a></li></ul></li></ul></section>
+<hr><section id="toc"><h2 class="introductory" aria-level="1" role="heading" id="h2_toc">Table of Contents</h2><ul class="toc" role="directory" id="respecContents"><li class="tocline"><a href="#introduction" class="tocxref"><span class="secno">1. </span>Introduction</a><ul class="toc"><li class="tocline"><a href="#background-and-motivation" class="tocxref"><span class="secno">1.1 </span>Background and Motivation</a></li><li class="tocline"><a href="#goal-and-solution" class="tocxref"><span class="secno">1.2 </span>Goal and Solution</a></li><li class="tocline"><a href="#prmcode-software-architecture" class="tocxref"><span class="secno">1.3 </span>PRMCODE Software Architecture</a></li><li class="tocline"><a href="#rdf-namespaces" class="tocxref"><span class="secno">1.4 </span>RDF Namespaces</a></li><li class="tocline"><a href="#typographical-conventions-and-use-of-rfc-terms" class="tocxref"><span class="secno">1.5 </span>Typographical Conventions and Use of RFC Terms</a></li></ul></li><li class="tocline"><a href="#normative-and-non-normative" class="tocxref"><span class="secno">2. </span>Normative and Non-normative</a></li><li class="tocline"><a href="#terminology" class="tocxref"><span class="secno">3. </span>Terminology</a></li><li class="tocline"><a href="#promcode-domain-model-specification" class="tocxref"><span class="secno">4. </span>PROMCODE Domain Model Specification</a><ul class="toc"><li class="tocline"><a href="#domain-model" class="tocxref"><span class="secno">4.1 </span>Domain Model</a><ul class="toc"></ul></li><li class="tocline"><a href="#samples-of-two-project-specific-models" class="tocxref"><span class="secno">4.2 </span>Samples of Two Project-Specific Models</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a href="#promcode-service-specification" class="tocxref"><span class="secno">5. </span>PROMCODE Service Specification</a><ul class="toc"><li class="tocline"><a href="#namespaces" class="tocxref"><span class="secno">5.1 </span>Namespaces</a></li><li class="tocline"><a href="#service-discovery" class="tocxref"><span class="secno">5.2 </span>Service Discovery</a><ul class="toc"></ul></li><li class="tocline"><a href="#resource-operations" class="tocxref"><span class="secno">5.3 </span>Resource Operations</a><ul class="toc"></ul></li><li class="tocline"><a href="#query-capabilities" class="tocxref"><span class="secno">5.4 </span>Query Capabilities</a></li></ul></li><li class="tocline"><a href="#promcode-resource-definitions" class="tocxref"><span class="secno">6. </span>PROMCODE Resource Definitions</a><ul class="toc"><li class="tocline"><a href="#http-requests-on-promcode-resources" class="tocxref"><span class="secno">6.1 </span>HTTP Requests on PROMCODE Resources</a></li><li class="tocline"><a href="#resource-shape" class="tocxref"><span class="secno">6.2 </span>Resource Shape</a><ul class="toc"></ul></li><li class="tocline"><a href="#vocabulary" class="tocxref"><span class="secno">6.3 </span>Vocabulary</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a href="#use-cases-and-scenarios" class="tocxref"><span class="secno">7. </span>Use Cases and Scenarios</a><ul class="toc"><li class="tocline"><a href="#scope-of-use-cases" class="tocxref"><span class="secno">7.1 </span>Scope of Use Cases</a></li><li class="tocline"><a href="#environment-for-use-cases" class="tocxref"><span class="secno">7.2 </span>Environment for Use Cases</a></li><li class="tocline"><a href="#project-planning" class="tocxref"><span class="secno">7.3 </span>Project Planning</a></li><li class="tocline"><a href="#project-execution-and-control" class="tocxref"><span class="secno">7.4 </span>Project Execution and Control</a><ul class="toc"></ul></li><li class="tocline"><a href="#project-closing" class="tocxref"><span class="secno">7.5 </span>Project Closing</a></li></ul></li><li class="tocline"><a href="#conformance" class="tocxref"><span class="secno">8. </span>Conformance</a><ul class="toc"><li class="tocline"><a href="#conformance-targets" class="tocxref"><span class="secno">8.1 </span>Conformance Targets</a></li><li class="tocline"><a href="#promcode-server" class="tocxref"><span class="secno">8.2 </span>PROMCODE Server</a></li><li class="tocline"><a href="#promcode-client" class="tocxref"><span class="secno">8.3 </span>PROMCODE Client</a></li></ul></li><li class="tocline"><a href="#systems-and-data-flow-for-scenarios" class="tocxref"><span class="secno">Appendix A. </span>Systems and Data Flow for Scenarios</a><ul class="toc"><li class="tocline"><a href="#tools" class="tocxref"><span class="secno">A.1 </span>Tools</a></li><li class="tocline"><a href="#assumption-precondition" class="tocxref"><span class="secno">A.2 </span>Assumption (Precondition)</a></li><li class="tocline"><a href="#scenarios" class="tocxref"><span class="secno">A.3 </span>Scenarios</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a href="#references" class="tocxref"><span class="secno">Appendix B. </span>References</a><ul class="toc"><li class="tocline"><a href="#normative-references" class="tocxref"><span class="secno">B.1 </span>Normative references</a></li><li class="tocline"><a href="#informative-references" class="tocxref"><span class="secno">B.2 </span>Informative references</a></li></ul></li></ul></section>
 <section id="introduction" class="level1 informative" typeof="bibo:Chapter" resource="#introduction" rel="bibo:Chapter">
 <!--OddPage--><h2 aria-level="1" role="heading" id="h2_introduction"><span class="secno">1. </span>Introduction</h2><p><em>This section is non-normative.</em></p>
 <section id="background-and-motivation" class="level2" typeof="bibo:Chapter" resource="#background-and-motivation" rel="bibo:Chapter">
@@ -574,7 +579,7 @@ The key words <em title="MUST" class="rfc2119"><em class="rfc2119" title="MUST">
 </section>
 <section id="terminology" class="level1" typeof="bibo:Chapter" resource="#terminology" rel="bibo:Chapter">
 <!--OddPage--><h2 aria-level="1" role="heading" id="h2_terminology"><span class="secno">3. </span>Terminology</h2>
-<p>Terminology is based on OSLC Core 3.0 [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>], W3C Linked Data Platform [<cite><a class="bibref" href="#bib-LDP">LDP</a></cite>], W3C's Architecture of the World Wide Web [<cite><a class="bibref" href="#bib-WEBARCH">WEBARCH</a></cite>] and Hyper-text Transfer Protocol [<cite><a class="bibref" href="#bib-HTTP11">HTTP11</a></cite>].</p>
+<p>Terminology is based on OSLC Core 3.0 [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>], W3C Linked Data Platform [<cite><a class="bibref" href="#bib-LDP">LDP</a></cite>], W3C’s Architecture of the World Wide Web [<cite><a class="bibref" href="#bib-WEBARCH">WEBARCH</a></cite>] and Hyper-text Transfer Protocol [<cite><a class="bibref" href="#bib-HTTP11">HTTP11</a></cite>].</p>
 <dl class="glossary">
 <dt>
 Acquirer
@@ -642,7 +647,7 @@ PROMCODE Domain Model
 <p>In this figure, if no multiplicity is shown on an association end, it implies a multiplicity of zero to unlimited (0 .. *). The multiplicity of an attribute is also omitted for simplification. While its default is a multiplicity of zero to one (0 .. 1), there are exceptional cases where the multiplicity is exactly 1 in which it will be explicitly described as such in the subsequent part of this section.</p>
 <section id="scopeitem" class="level3" typeof="bibo:Chapter" resource="#scopeitem" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_scopeitem"><span class="secno">4.1.1 </span>ScopeItem</h4>
-<p>A scope item represents a scope of work from the acquirer's view of a software development contract. It represents a unit of value to be accomplished by the software supplier in the contract. For example, it may represent a function required, a use case in which the software will be used, a requirement which the acquirer expects, or a screen which will provide some concrete functions to the user of the software. A scope item is not an activity and therefore, cannot be started nor ended.</p>
+<p>A scope item represents a scope of work from the acquirer’s view of a software development contract. It represents a unit of value to be accomplished by the software supplier in the contract. For example, it may represent a function required, a use case in which the software will be used, a requirement which the acquirer expects, or a screen which will provide some concrete functions to the user of the software. A scope item is not an activity and therefore, cannot be started nor ended.</p>
 <p>A ScopeItem entity has the size property that is used to determine the size of a contract between an acquirer and a supplier. This property is not used to track the progress of work. In this sense, a ScopeItem entity is different from an Artifact entity or a WorkItem entity.</p>
 <p>An acquirer can use a set of ScopeItem entities as managed units to manage a whole scope of development. Both an acquirer and a supplier also use a set of ScopeItem entities to track the size of development. Attributes plannedSize and actualSize of a ScopeItem are used for the purpose. There should be agreement between an acquirer and a supplier on what kind of ScopeItem entities should be used and on how large each ScopeItem entity is. Change of a ScopeItem entity or its estimated size needs change of agreement. A ScopeItem entity can be decomposed into finer grained ScopeItem entities to be used in detailed management. In that case, a coarse grained ScopeItem entity may be used to aggregate a set of finer grained ScopeItem entities.</p>
 <ul>
@@ -673,7 +678,7 @@ PROMCODE Domain Model
 <section id="workitem" class="level3" typeof="bibo:Chapter" resource="#workitem" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_workitem"><span class="secno">4.1.2 </span>WorkItem</h4>
 <p>A work item describes an activity to be performed in a software development contract. It adds details to the description of the work that is described by a scope item. These details typically include cost, schedule, and resource requirements. The set of all work items in a project forms a work breakdown structure.</p>
-<p>A WorkItem entity represents the supplier's internal activity. For example, it may represent a development phase such as analysis, design, implementation, or test. It may also represent a finer grained activity such as document writing, reviewing, or coding. A WorkItem entity is a managed unit of activity required to implement a ScopeItem entity or to produce an Artifact entity.</p>
+<p>A WorkItem entity represents the supplier’s internal activity. For example, it may represent a development phase such as analysis, design, implementation, or test. It may also represent a finer grained activity such as document writing, reviewing, or coding. A WorkItem entity is a managed unit of activity required to implement a ScopeItem entity or to produce an Artifact entity.</p>
 <p>Progress of a WorkItem entity is managed by comparing planned and actual dates on which it is started and ended.</p>
 <p>A WorkItem entity can be decomposed into finer grained WorkItem entities to be used in detailed management. A coarse grained WorkItem entity is used to aggregate a set of fine grained WorkItem entities.</p>
 <ul>
@@ -937,8 +942,8 @@ PROMCODE Domain Model
 <section id="measure" class="level3" typeof="bibo:Chapter" resource="#measure" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_measure"><span class="secno">4.1.12 </span>Measure</h4>
 <p>A measure is an observation of measurable attribute of an artifact.</p>
-<p>A Measure entity has a metric such as "number of lines of codes (LOC)", "number of found bugs", and so on.</p>
-<p>It also has a unit which defines the unit of the numbered value, for example, "1" means one line or one kilo lines. A Measure entity must be either targeted by one Artifact entity or observed by one Measurement entity.</p>
+<p>A Measure entity has a metric such as “number of lines of codes (LOC)”, “number of found bugs”, and so on.</p>
+<p>It also has a unit which defines the unit of the numbered value, for example, “1” means one line or one kilo lines. A Measure entity must be either targeted by one Artifact entity or observed by one Measurement entity.</p>
 <ul>
 <li>Attributes
 <ul>
@@ -1458,7 +1463,7 @@ Example of Project-Specific Model for Quality Management
 </span></figcaption>
 </figure>
 <p>Black boxes are PROMCODE resources, orange boxes are PROMCODE LDP containers, and a light blue box is an inline resource.</p>
-<p>Chapter 6 gives definitions of all these resources using resource shapes. In addition to these resource shapes, there are two additional resource shape definitions: <a href="#manageditem">ManagedItem</a> and <a href="#manageditemcollection">ManagedItemCollection</a>. These are used only as resource shapes that abstract common properties of other resource shapes. Therefore, Fig. 7 does not contain these "abstract" resources.</p>
+<p>Chapter 6 gives definitions of all these resources using resource shapes. In addition to these resource shapes, there are two additional resource shape definitions: <a href="#manageditem">ManagedItem</a> and <a href="#manageditemcollection">ManagedItemCollection</a>. These are used only as resource shapes that abstract common properties of other resource shapes. Therefore, Fig. 7 does not contain these “abstract” resources.</p>
 <p>All PROMCODE LDP containers <em class="rfc2119" title="MUST">MUST</em> be <a href="http://www.w3.org/TR/ldp/#ldpbc">LDP Basic Containers</a>.</p>
 </section>
 <section id="discovery" class="level3" typeof="bibo:Chapter" resource="#discovery" rel="bibo:Chapter">
@@ -1535,7 +1540,7 @@ Container
 GET(<em class="rfc2119" title="MUST">MUST</em>)
 </td>
 <td>
-Returns the container resource including its ldp:contains contents' URI.
+Returns the container resource including its ldp:contains contents’ URI.
 </td>
 </tr>
 <tr>
@@ -1656,8 +1661,8 @@ Deletes the resource.
 </td>
 </tr>
 </tbody></table>
-<p>In addition to these resources explained, there are two additional resource types used in this specification: <code>ManagedItem</code> and <code>ManagedItemCollection</code>. These are used as "abstract class" of some domain resources. More specifically, <code>ManagedItem</code> is a resource type that abstracts common properties of <code>ScopeItem</code>, <code>WorkItem</code>, <code>Artifact</code>, <code>Issue</code> and <code>Risk</code>. Also, <code>ManagedItemCollection</code> abstracts common properties of <code>Plan</code>, <code>Report</code>, <code>RiskCollection</code> and <code>IssueCollection</code>. Neither <code>ManagedItem</code> nor <code>ManagedItemCollection</code> has a container. These resource types are used to define "subclass resources" by extending their properties in the resource shapes of their subclass resources.</p>
-<p>When there is a link from a resource of type A to a resource of type B, an implementation may have its server supporting HTTP access to a resource of type A, but not to a resource of type B. In that case, if the resource shape of A defines the representation of the link as 'Either', the implementation can implement the link as 'inline'. A link from a Plan resource to a ManagedItem resource of an <em>issue and risk server</em> is such an example. See <a href="#oasis_conformance"></a>. If the implementation decides to implement the link as 'Reference', access to the resource of type B may result in an error. it may be possible to avoid an error by using a query to run at the server.</p>
+<p>In addition to these resources explained, there are two additional resource types used in this specification: <code>ManagedItem</code> and <code>ManagedItemCollection</code>. These are used as “abstract class” of some domain resources. More specifically, <code>ManagedItem</code> is a resource type that abstracts common properties of <code>ScopeItem</code>, <code>WorkItem</code>, <code>Artifact</code>, <code>Issue</code> and <code>Risk</code>. Also, <code>ManagedItemCollection</code> abstracts common properties of <code>Plan</code>, <code>Report</code>, <code>RiskCollection</code> and <code>IssueCollection</code>. Neither <code>ManagedItem</code> nor <code>ManagedItemCollection</code> has a container. These resource types are used to define “subclass resources” by extending their properties in the resource shapes of their subclass resources.</p>
+<p>When there is a link from a resource of type A to a resource of type B, an implementation may have its server supporting HTTP access to a resource of type A, but not to a resource of type B. In that case, if the resource shape of A defines the representation of the link as ‘Either’, the implementation can implement the link as ‘inline’. A link from a Plan resource to a ManagedItem resource of an <em>issue and risk server</em> is such an example. See <a href="#oasis_conformance"></a>. If the implementation decides to implement the link as ‘Reference’, access to the resource of type B may result in an error. it may be possible to avoid an error by using a query to run at the server.</p>
 </section>
 <section id="resource-shape" class="level2" typeof="bibo:Chapter" resource="#resource-shape" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_resource-shape"><span class="secno">6.2 </span>Resource Shape</h3>
@@ -4810,17 +4815,17 @@ Environment of Use Cases
 <h3 aria-level="2" role="heading" id="h3_project-planning"><span class="secno">7.3 </span>Project Planning</h3>
 <p>This use case has a single use case scenario. Systems and data flow of this use case is described in <a href="#project-planning-1" class="sec-ref"><span class="secno">A.3.1</span> <span class="sec-title">Project Planning</span></a>.</p>
 <p><strong>Preconditions</strong></p>
-<p>Project definition is already completed. A plan is defined to agree on activities by an acquirer and a supplier and to track the progress with the reports by the supplier. In some cases, a single plan may be used for activities from the project initiation to the closure. In other cases, multiple plans may be used for planning some aspects of progress such as scheduling or quality. Also, a project may be decomposed into a sequence of "phases" and a plan may be created for each phase. In all cases, a plan defines resources to be tracked and agreed on between the acquirer and the supplier.</p>
+<p>Project definition is already completed. A plan is defined to agree on activities by an acquirer and a supplier and to track the progress with the reports by the supplier. In some cases, a single plan may be used for activities from the project initiation to the closure. In other cases, multiple plans may be used for planning some aspects of progress such as scheduling or quality. Also, a project may be decomposed into a sequence of “phases” and a plan may be created for each phase. In all cases, a plan defines resources to be tracked and agreed on between the acquirer and the supplier.</p>
 <p>A plan includes scope items that define the work by the supplier, work items to describe the work by the supplier, artifacts to be produced by the supplier and target measure of the artifacts. A plan does not necessarily have to have all three types of managed items. It must have scope items since they provide binding between the acquirer and the supplier. A plan to track the scheduling may have only scope items and work items, and a plan to track the quality of artifacts may have scope items and artifacts. An acquirer and a supplier also agree on metric and unit size of scope items.</p>
 <p><strong>Scenario</strong></p>
 <ol type="1">
 <li><p>An acquirer creates a <code>Project</code> resource and a <code>Plan</code> resource. As described above, it is possible to create more than one <code>Plan</code> resource. For example, one may create a scheduling <code>Plan</code> and a quality <code>Plan</code> and then report the progress for each plan. For the use case and scenario discussion in this chapter, however, only a simple case where a single plan is used to cover both scheduling and quality aspects of the whole project is explained. In this case, a single <code>Report</code> resource is created to report the progress on scheduling and quality at each reporting timing.</p></li>
-<li><p>The acquirer then creates resources that need to be included in the single <code>Plan</code> resource such as <code>ScopeItem</code> resources, <code>WorkItem</code> resources, <code>Artifact</code> resources with <code>Measure</code> resources as their target values using acquirer's project management tool.</p></li>
+<li><p>The acquirer then creates resources that need to be included in the single <code>Plan</code> resource such as <code>ScopeItem</code> resources, <code>WorkItem</code> resources, <code>Artifact</code> resources with <code>Measure</code> resources as their target values using acquirer’s project management tool.</p></li>
 <li><p>The acquirer publishes these resources to the PROMCODE server using the project management tool it uses.</p></li>
 <li><p>The PROMCODE server accepts PROMCODE resources and generates the URL for each resource.</p></li>
 <li><p>The acquirer obtains URLs of these resources and notifies the supplier of the URLs when needed.</p></li>
 </ol>
-<p>In non-shared server environment, steps 3-5 will be different. In a typical case, sharing is done using a <code>Plan</code> resource and a <code>Report</code> resource. Each of an acquirer and a supplier uses its own PROMCODE report server that can be accessed by its partner. Then, the first step is for the acquirer to create a <code>Project</code> resource and a <code>Plan</code> resource and publish them on its PROMOCODE report server. Then, the suppler reads them from the acquirer’s report server. A supplier then creates corresponding copies of <code>Project</code> resource and <code>Plan</code> resource in its own server. A <code>source</code> attribute is used to identify the original resource for each copy resource. All other attributes of a copy of <code>Project</code> resource should be the same as those of the original. Its properties may vary since containers supported in the supplier's server may be different from those in the acquirer's server. The content of the copy of a <code>Plan</code> resource should be the same as those of the original. A <code>Plan</code> resource has a collection of <code>ScopeItem</code> resources, <code>WorkItem</code> resources and <code>Artifact</code> resources. When the acquirer's server does not provide access to these resources, the supplier creates copies of these resources in its PROMCODE report server. In that case, <code>source</code> attribute can be included in each copy to indicate its original source resource. <code>Measure</code> resource linked from an <code>Artifact</code> resource can be created without the <code>source</code> attribute. If the supplier's report server does not support explicit creation of these resources, the supplier creates a copy of <code>Plan</code> resource into the server that ensures that these resources are included in the supplier's server by collaborating with the supplier's project management tool. The <code>Plan</code> resource in the supplier's server can use the <code>source</code> attribute to indicate that it is a copy of the original <code>Plan</code> in the acquirer's server.</p>
+<p>In non-shared server environment, steps 3-5 will be different. In a typical case, sharing is done using a <code>Plan</code> resource and a <code>Report</code> resource. Each of an acquirer and a supplier uses its own PROMCODE report server that can be accessed by its partner. Then, the first step is for the acquirer to create a <code>Project</code> resource and a <code>Plan</code> resource and publish them on its PROMOCODE report server. Then, the suppler reads them from the acquirer’s report server. A supplier then creates corresponding copies of <code>Project</code> resource and <code>Plan</code> resource in its own server. A <code>source</code> attribute is used to identify the original resource for each copy resource. All other attributes of a copy of <code>Project</code> resource should be the same as those of the original. Its properties may vary since containers supported in the supplier’s server may be different from those in the acquirer’s server. The content of the copy of a <code>Plan</code> resource should be the same as those of the original. A <code>Plan</code> resource has a collection of <code>ScopeItem</code> resources, <code>WorkItem</code> resources and <code>Artifact</code> resources. When the acquirer’s server does not provide access to these resources, the supplier creates copies of these resources in its PROMCODE report server. In that case, <code>source</code> attribute can be included in each copy to indicate its original source resource. <code>Measure</code> resource linked from an <code>Artifact</code> resource can be created without the <code>source</code> attribute. If the supplier’s report server does not support explicit creation of these resources, the supplier creates a copy of <code>Plan</code> resource into the server that ensures that these resources are included in the supplier’s server by collaborating with the supplier’s project management tool. The <code>Plan</code> resource in the supplier’s server can use the <code>source</code> attribute to indicate that it is a copy of the original <code>Plan</code> in the acquirer’s server.</p>
 </section>
 <section id="project-execution-and-control" class="level2" typeof="bibo:Chapter" resource="#project-execution-and-control" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_project-execution-and-control"><span class="secno">7.4 </span>Project Execution and Control</h3>
@@ -4833,12 +4838,12 @@ Environment of Use Cases
 <p>Before the project starts, an acquirer and a supplier need to agree on rules and guidance to run and manage the project. This includes reporting frequency and timing, and criteria used for raising and managing issues and risks.</p>
 <p><strong>Scenario</strong></p>
 <ol type="1">
-<li><p>An acquirer fills in <code>actualStartDate</code> of the <code>Project</code> resource with the acquirer's project management tool and submits it to the PROMCODE server.</p></li>
+<li><p>An acquirer fills in <code>actualStartDate</code> of the <code>Project</code> resource with the acquirer’s project management tool and submits it to the PROMCODE server.</p></li>
 <li><p>The PROMCODE server updates the PROMCODE resource.</p></li>
-<li><p>A supplier retrieves the resource and imports the information to supplier's project management tool.</p></li>
+<li><p>A supplier retrieves the resource and imports the information to supplier’s project management tool.</p></li>
 <li><p>The supplier starts execution and control of the project using its own project management tool that understands the information.</p></li>
 </ol>
-<p>In non-shared environment, sharing is done by first the acquirer publishing the information in its report server and the supplier reading the information. Then, the supplier enters the information to its own report server using the supplier's project management tool.</p>
+<p>In non-shared environment, sharing is done by first the acquirer publishing the information in its report server and the supplier reading the information. Then, the supplier enters the information to its own report server using the supplier’s project management tool.</p>
 </section>
 <section id="status-reporting" class="level3" typeof="bibo:Chapter" resource="#status-reporting" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_status-reporting"><span class="secno">7.4.2 </span>Status Reporting</h4>
@@ -4847,10 +4852,10 @@ Environment of Use Cases
 <p>The acquirer and the supplier agree on reporting information and its timing. Each time the supplier reports the information, a new <code>Report</code> resource is created in the PROMCODE server. The acquirer retrieves it to review the information. As in the previous sections, the acquirer and the supplier may use their own propriety project tools for their own management activities.</p>
 <p><strong>Scenario</strong></p>
 <ol type="1">
-<li><p>The supplier creates a <code>Report</code> resource at agreed timing based on the agreed plan. A <code>Report</code> resource collects a subset of the resources collected by the <code>Plan</code> resource with updated properties of some of the resources in the subset. Specifically, for <code>ScopeItem</code> resources, <code>actualSize</code> property might be calculated, for <code>WorkItem</code> resources, <code>actualStartDate</code> and <code>actualEndDate</code> properties might be updated, and for <code>Artifact</code> resources, the <code>Report</code> resource may include a set of <code>Measurement</code> resources that measure the <code>Artifact</code> resources. The supplier enters the <code>Report</code> resource into the PROMCODE server with supplier's project management tool.</p></li>
-<li><p>The acquirer's project management tool retrieves the <code>Report</code> resource and the resources included in the <code>Report</code> resource from the PROMCODE server.</p></li>
+<li><p>The supplier creates a <code>Report</code> resource at agreed timing based on the agreed plan. A <code>Report</code> resource collects a subset of the resources collected by the <code>Plan</code> resource with updated properties of some of the resources in the subset. Specifically, for <code>ScopeItem</code> resources, <code>actualSize</code> property might be calculated, for <code>WorkItem</code> resources, <code>actualStartDate</code> and <code>actualEndDate</code> properties might be updated, and for <code>Artifact</code> resources, the <code>Report</code> resource may include a set of <code>Measurement</code> resources that measure the <code>Artifact</code> resources. The supplier enters the <code>Report</code> resource into the PROMCODE server with supplier’s project management tool.</p></li>
+<li><p>The acquirer’s project management tool retrieves the <code>Report</code> resource and the resources included in the <code>Report</code> resource from the PROMCODE server.</p></li>
 </ol>
-<p>In non-shared environment, this is done by the supplier creating a new <code>Report</code> resource into its own report server, and the acquirer reading it. After the acquirer reads <code>Report</code> resource, a copy of the <code>Report</code> resource is created with <code>source</code> attribute, and values and properties of resources that are linked from the <code>Report</code> resource and are already in the acquirer's server are updated. The <code>source</code> attribute of such resources are used to map a copy resource to its original resource. Also, a copy of <code>Measurement</code> resource is created without <code>source</code> attribute in the acquirer's server for each <code>Measurement</code> resource in the <code>Report</code>.</p>
+<p>In non-shared environment, this is done by the supplier creating a new <code>Report</code> resource into its own report server, and the acquirer reading it. After the acquirer reads <code>Report</code> resource, a copy of the <code>Report</code> resource is created with <code>source</code> attribute, and values and properties of resources that are linked from the <code>Report</code> resource and are already in the acquirer’s server are updated. The <code>source</code> attribute of such resources are used to map a copy resource to its original resource. Also, a copy of <code>Measurement</code> resource is created without <code>source</code> attribute in the acquirer’s server for each <code>Measurement</code> resource in the <code>Report</code>.</p>
 </section>
 <section id="review-and-actions-for-scope-items" class="level3" typeof="bibo:Chapter" resource="#review-and-actions-for-scope-items" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_review-and-actions-for-scope-items"><span class="secno">7.4.3 </span>Review and Actions for Scope Items</h4>
@@ -5005,7 +5010,7 @@ Environment of Use Cases
 <ul>
 <li>It conforms to OSLC Client. [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>]</li>
 </ul>
-<p>It implements all of '<em class="rfc2119" title="MUST">MUST</em>' level client side resource operations as defined in Chapter 6 for the resources used by the client. These operations are used for obtaining resources from a PROMCODE server.</p>
+<p>It implements all of ‘<em class="rfc2119" title="MUST">MUST</em>’ level client side resource operations as defined in Chapter 6 for the resources used by the client. These operations are used for obtaining resources from a PROMCODE server.</p>
 </section>
 </section>
 <section id="systems-and-data-flow-for-scenarios" class="level1 informative appendix" typeof="bibo:Chapter" resource="#systems-and-data-flow-for-scenarios" rel="bibo:Chapter">
@@ -5068,13 +5073,13 @@ Status Value: http://example.com/project/status#closed</code></pre></div>
 <h5 aria-level="4" role="heading" id="h5_scenario"><span class="secno">A.3.1.1 </span>Scenario</h5>
 <p>The first step of project planning is to create a <code>Project</code> resource and a <code>Plan</code> resource on the PROMCODE server through the PROMCODE client.</p>
 <ol type="1">
-<li><p>The acquirer executes "Create a project and a plan" operation and enters the following information into the PROMCDE client.</p>
+<li><p>The acquirer executes “Create a project and a plan” operation and enters the following information into the PROMCDE client.</p>
 <ul>
-<li><p>Project name : "PJ1"</p></li>
-<li><p>Plan name : "PN1"</p></li>
-<li><p>Planned start date : "2017/3/1"</p></li>
-<li><p>Planned end date: "2017/12/31"</p></li>
-<li><p>Metric and unitOfMeasure linked from the project : "Function Point" and "1".</p></li>
+<li><p>Project name : “PJ1”</p></li>
+<li><p>Plan name : “PN1”</p></li>
+<li><p>Planned start date : “2017/3/1”</p></li>
+<li><p>Planned end date: “2017/12/31”</p></li>
+<li><p>Metric and unitOfMeasure linked from the project : “Function Point” and “1”.</p></li>
 </ul></li>
 <li><p>The PROMCODE client submits an HTTP GET request to the PROMCODE Sever and retrieves the <code>ProjectContainer</code> resource. A <code>ProjectContainer</code> resource has already been created in the beginning by default.</p></li>
 </ol>
@@ -5094,7 +5099,7 @@ ETag: W/'123456780'
     
 &lt;http://example.org/pm/&gt; a ldp:Container, ldp:BasicContainer .</code></pre></div>
 <ol start="3" type="1">
-<li><p>The PROMCODE client creates the content of the new <code>Project</code> resource to be created with title "PJ1" in RDF (e.g. Turtle format) with the information set in step 1.</p></li>
+<li><p>The PROMCODE client creates the content of the new <code>Project</code> resource to be created with title “PJ1” in RDF (e.g.&nbsp;Turtle format) with the information set in step 1.</p></li>
 <li><p>The PROMCODE client submits an HTTP POST request with the content created in step 3 to the <code>ProjectContainer</code> resource URL.</p></li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 8</span>: Request - creating a Project resource</div><pre class="example"><code>POST /pm/ HTTP/1.1
@@ -5156,7 +5161,7 @@ ETag: W/'123456781'
   oslc_promcode:issueCollectionContainer &lt;http://example.com/pm/projects/100/issueCollectionContainer&gt; .
 </code></pre></div>
 <ol start="7" type="1">
-<li><p>The PROMCODE client creates the content of the new <code>Plan</code> resource with title "PN1" in RDF with the information set in step 1.</p></li>
+<li><p>The PROMCODE client creates the content of the new <code>Plan</code> resource with title “PN1” in RDF with the information set in step 1.</p></li>
 <li><p>The PROMCODE client submits an HTTP POST request with the content created in step 7 to the <code>PlanContainer</code> resource URL.</p></li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 12</span>: Request - creating a Plan resource</div><pre class="example"><code>POST /pm/projects/100/planContainer HTTP/1.1
@@ -5257,7 +5262,8 @@ Content-Type: text/turtle
 
 &lt;&gt;
   a oslc_promcode:ScopeItem ;
-  dcterms:title "UI for making a reservation" ;
+  dcterms:title "SI1" ;
+  dcterms:description "UI for making a reservation" ;
   oslc_promcode:plannedSize "20" .</code></pre></div>
 <div class="example"><div class="example-title"><span>Example 19</span>: Response - creating a ScopeItem resource</div><pre class="example"><code>HTTP/1.1 201 Created
 Location: http://example.com/pm/scopeitems/1010
@@ -5273,20 +5279,23 @@ Content-Type: text/turtle
 
 &lt;&gt;
   a oslc_promcode:Artifact ;
-  dcterms:title "Source Code for UI for making a reservation" ;
+  dcterms:title "AR1" ;
+  dcterms:description "Source Code for UI for making a reservation" ;
   oslc_promcode:producedFor &lt;http://example.com/pm/scopeitem/1010&gt; ;
   oslc_promcode:targets &lt;#measure_1&gt;, &lt;#measure_2&gt; .
   
 &lt;#measure_1&gt;
   a oslc_promcode:Measure ;
-  dcterms:title "Code size (kloc)" ;
+  dcterms:title "ME1" ;
+  dcterms:description "Code size (kloc)" ;
   oslc_promcode:value "10" ;
   oslc_promcode:metricOfMeasure &lt;http://example.com/metric#Sloc&gt; ;
   oslc_promcode:unitOfMeasure &lt;http://example.com/unit#Loc&gt; .
 
 &lt;#measure_2&gt;
   a oslc_promcode:Measure ;
-  dcterms:title "Number of defects" ;
+  dcterms:title "ME2" ;
+  dcterms:description "Number of defects" ;
   oslc_promcode:value "50" ;
   oslc_promcode:metricOfMeasure &lt;http://example.com/metric#Defects&gt; ;
   oslc_promcode:unitOfMeasure &lt;http://example.com/unit#Defect&gt; .
@@ -5305,7 +5314,8 @@ Content-Type: text/turtle
 
 &lt;&gt;
   a oslc_promcode:WorkItem ;
-  dcterms:title "Implement UI for making a reservation" ;
+  dcterms:title "WI1" ;
+  dcterms:description "Implement UI for making a reservation" ;
   oslc_promcode:plannedStartDate "2017-03-05T09:00:00Z" ;
   oslc_promcode:plannedEndDate "2017-03-31T18:00:00Z" ;
   oslc_promcode:requiredBy &lt;http://example.com/pm/artifacts/2010&gt; .</code></pre></div>
@@ -5364,7 +5374,7 @@ Project Start
 <ol type="1">
 <li><p>The acquirer sets the URL of PJ1 to the PROMCODE client.</p></li>
 <li><p>The PROMCODE client submits an HTTP GET request to the PROMCODE server and retrieves PJ1.</p></li>
-<li><p>The acquirer executes "Update a project" operation and sets the actual start date with the PROMCODE client.</p></li>
+<li><p>The acquirer executes “Update a project” operation and sets the actual start date with the PROMCODE client.</p></li>
 <li><p>The PROMCODE client submits an HTTP PUT request to the PROMCODE server.</p></li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 26</span>: Request - updating Project resource PJ1</div><pre class="example"><code>PUT http://example.com/pm/projects/100 HTTP/1.1
@@ -5447,7 +5457,8 @@ ETag: W/'123456785'
 
 &lt;http://example.com/pm/scopeitems/1010&gt;
   a oslc_promcode:ScopeItem ;
-  dcterms:title "UI for making a reservation" ;
+  dcterms:title "SI1" ;
+  dcterms:description "UI for making a reservation" ;
   oslc_promcode:plannedSize "20" .</code></pre></div>
 <ol start="9" type="1">
 <li>The supplier reviews the plan PN1 and starts its execution.</li>
@@ -5479,8 +5490,8 @@ Project Start
 </ol>
 <p>Next, the supplier selects resources, and collects them into a <code>Report</code> resource.</p>
 <ol start="6" type="1">
-<li><p>The supplier selects resources and executes "Create a report" operation on the PROMCODE client.</p></li>
-<li><p>The PROMCODE client creates a content of the new <code>Report</code> resource with title "RP1" in RDF.</p></li>
+<li><p>The supplier selects resources and executes “Create a report” operation on the PROMCODE client.</p></li>
+<li><p>The PROMCODE client creates a content of the new <code>Report</code> resource with title “RP1” in RDF.</p></li>
 <li><p>The PROMCODE client extracts the URL of <code>ReportContainer</code> resource from PJ1, and submits an HTTP POST request to the container with the content created in step 7.</p></li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 32</span>: Request - creating a Report resource</div><pre class="example"><code>POST /pm/projects/100/reportContainer HTTP/1.1
@@ -5509,30 +5520,34 @@ Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Length: 0 </code></pre></div>
 <p>Next, the supplier updates <code>Report</code> resource RP1.</p>
 <ol start="10" type="1">
-<li><p>The supplier executes "Update a report" operation with the PROMCODE client.</p></li>
+<li><p>The supplier executes “Update a report” operation with the PROMCODE client.</p></li>
 <li><p>The supplier updates the <code>ScopeItem</code> resources, <code>WorkItem</code> resources, and <code>Artifact</code> resources, and creates <code>Measurement</code> resources and <code>Measure</code> resources, based on the current status of the project.</p></li>
 <li><p>The PROMCODE client creates a content of the new <code>Measurement</code> resource in RDF with the update by the supplier. The PROMCODE client also creates the contents of <code>Measure</code> resources as an inline resource of the <code>Measurement</code> resource in RDF.</p></li>
 <li><p>The PROMCODE client extracts the URL of the <code>MeasurementContainer</code> resource from <code>Project</code> resource PJ1, and submits HTTP POST request to the container with the content created in step 12.</p></li>
 </ol>
-<div class="example"><div class="example-title"><span>Example 34</span>: Listing of an Artifact resource</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+<div class="example"><div class="example-title"><span>Example 34</span>: The content of the Artifact resource</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
 @prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;http://example.com/pm/artifacts/2010&gt;
   a oslc_promcode:Artifact ;
-  dcterms:title "Source Code for UI for making a reservation" ;
+  dcterms:identifier "2010" ;
+  dcterms:title "AR1" ;
+  dcterms:description "Source Code for UI for making a reservation" ;
   oslc_promcode:producedFor &lt;http://example.com/pm/scopeitem/1010&gt; ;
   oslc_promcode:targets &lt;http://example.com/pm/artifacts/2010#measure_1&gt;, &lt;http://example.com/pm/artifacts/2010#measure_2&gt; .
   
 &lt;http://example.com/pm/artifacts/2010#measure_1&gt;
   a oslc_promcode:Measure ;
-  dcterms:title "Code size (kloc)" ;
+  dcterms:title "ME1" ;
+  dcterms:description "Code size (kloc)" ;
   oslc_promcode:value "10" ;
   oslc_promcode:metricOfMeasure &lt;http://example.com/metric#Sloc&gt; ;
   oslc_promcode:unitOfMeasure &lt;http://example.com/unit#Loc&gt; .
 
 &lt;http://example.com/pm/artifacts/2010#measure_2&gt;
   a oslc_promcode:Measure ;
-  dcterms:title "Number of defects" ;
+  dcterms:title "ME2" ;
+  dcterms:description "Number of defects" ;
   oslc_promcode:value "50" ;
   oslc_promcode:metricOfMeasure &lt;http://example.com/metric#Defects&gt; ;
   oslc_promcode:unitOfMeasure &lt;http://example.com/unit#Defect&gt; .
@@ -5553,7 +5568,8 @@ Content-Type: text/turtle
   
 &lt;#measure_1&gt;
   a oslc_promcode:Measure ;
-  dcterms:title "Code size (kloc)" ;
+  dcterms:title "ME1" ;
+  dcterms:description "Code size (kloc)" ;
   oslc_promcode:value "15" ;
   oslc_promcode:metricOfMeasure &lt;http://example.com/metric#Sloc&gt; ;
   oslc_promcode:unitOfMeasure &lt;http://example.com/unit#Loc&gt; .
@@ -5565,7 +5581,7 @@ Content-Length: 0 </code></pre></div>
 <ol start="14" type="1">
 <li>The PROMCODE client submits an HTTP PUT request to the PROMCODE server to update <code>Report</code> resource RP1 to include the <code>Measurement</code> resource as well as to update other resources in the report.</li>
 </ol>
-<p>Listing of resources</p>
+<p>The content of resources</p>
 <div class="example"><div class="example-title"><span>Example 37</span>: Report resource</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
 @prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
@@ -5586,15 +5602,17 @@ Content-Length: 0 </code></pre></div>
 &lt;http://example.com/pm/scopeitems/1010&gt;
   a oslc_promcode:ScopeItem ;
   dcterms:identifier "1010" ;
-  dcterms:title "Reservation System" ;
-  oslc_promcode:plannedSize "20" ;</code></pre></div>
+  dcterms:title "SI1" ;
+  dcterms:description "UI for making a reservation" ;
+  oslc_promcode:plannedSize "20" .</code></pre></div>
 <div class="example"><div class="example-title"><span>Example 39</span>: WorkItem resource</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
 @prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;http://example.com/pm/workitems/3010&gt;
   a oslc_promcode:WorkItem ;
   dcterms:identifier "3010" ;
-  dcterms:title "Implement UI for making a reservation"" ;
+  dcterms:title "WI1" ;
+  dcterms:description "Implement UI for making a reservation" ;
   oslc_promcode:plannedStartDate "2017-03-05T09:00:00Z" ;
   oslc_promcode:actualStartDate "2017-03-05T09:00:00Z" ;
   oslc_promcode:plannedEndDate "2017-03-31T18:00:00Z" ;
@@ -5624,15 +5642,15 @@ Status Reporting
 </section>
 <section id="review-and-actions-for-scope-items-1" class="level3" typeof="bibo:Chapter" resource="#review-and-actions-for-scope-items-1" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_review-and-actions-for-scope-items-1"><span class="secno">A.3.4 </span>Review and Actions for Scope Items</h4>
-<p>The corresponding use case scenario is described in <a href="#review-and-actions-for-scope-items" class="sec-ref"><span class="secno">7.4.3</span> <span class="sec-title">Review and Actions for Scope Items</span></a>. This scenario doesn't have any interaction with systems.</p>
+<p>The corresponding use case scenario is described in <a href="#review-and-actions-for-scope-items" class="sec-ref"><span class="secno">7.4.3</span> <span class="sec-title">Review and Actions for Scope Items</span></a>. This scenario doesn’t have any interaction with systems.</p>
 </section>
 <section id="review-and-actions-for-schedule-problems-1" class="level3" typeof="bibo:Chapter" resource="#review-and-actions-for-schedule-problems-1" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_review-and-actions-for-schedule-problems-1"><span class="secno">A.3.5 </span>Review and Actions for Schedule Problems</h4>
-<p>The corresponding use case scenario is described in <a href="#review-and-actions-for-schedule-problems" class="sec-ref"><span class="secno">7.4.4</span> <span class="sec-title">Review and Actions for Schedule Problems</span></a>. This scenario doesn't have any interaction with systems.</p>
+<p>The corresponding use case scenario is described in <a href="#review-and-actions-for-schedule-problems" class="sec-ref"><span class="secno">7.4.4</span> <span class="sec-title">Review and Actions for Schedule Problems</span></a>. This scenario doesn’t have any interaction with systems.</p>
 </section>
 <section id="review-and-actions-for-quality-problems-1" class="level3" typeof="bibo:Chapter" resource="#review-and-actions-for-quality-problems-1" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_review-and-actions-for-quality-problems-1"><span class="secno">A.3.6 </span>Review and Actions for Quality Problems</h4>
-<p>The corresponding use case scenario is described in <a href="#review-and-actions-for-quality-problems" class="sec-ref"><span class="secno">7.4.5</span> <span class="sec-title">Review and Actions for Quality Problems</span></a> This scenario doesn't have any interaction with systems.</p>
+<p>The corresponding use case scenario is described in <a href="#review-and-actions-for-quality-problems" class="sec-ref"><span class="secno">7.4.5</span> <span class="sec-title">Review and Actions for Quality Problems</span></a> This scenario doesn’t have any interaction with systems.</p>
 </section>
 <section id="risk-management-1" class="level3" typeof="bibo:Chapter" resource="#risk-management-1" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_risk-management-1"><span class="secno">A.3.7 </span>Risk Management</h4>
@@ -5648,9 +5666,9 @@ Status Reporting
 </ol>
 <p>Next, the acquirer creates and registers a <code>RiskCollection</code> resource RC1 if it is not created yet.</p>
 <ol start="5" type="1">
-<li><p>The acquirer starts "Create a risk collection" operation on the PROMCODE client.</p></li>
+<li><p>The acquirer starts “Create a risk collection” operation on the PROMCODE client.</p></li>
 <li><p>The PROMCODE client extracts the <code>RiskCollectionContainer</code> resource from PJ1.</p></li>
-<li><p>The PROMCODE client creates the content of the new <code>RiskCollection</code> resource with title "RC1" in RDF, and submits an HTTP POST request with the content to the container.</p></li>
+<li><p>The PROMCODE client creates the content of the new <code>RiskCollection</code> resource with title “RC1” in RDF, and submits an HTTP POST request with the content to the container.</p></li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 40</span>: Request - creating a RiskCollection resource</div><pre class="example"><code>POST /pm/projects/100/riskCollectionContainer HTTP/1.1
 Host: example.org
@@ -5681,8 +5699,8 @@ Content-Length: 0 </code></pre></div>
 <p>The supplier obtains the risks and then creates <code>Risk</code> resources and registers them into <code>RiskCollection</code> resource RC1.</p>
 <ol start="11" type="1">
 <li><p>The supplier sets the URL of RC1 to the PROMCODE client.</p></li>
-<li><p>The supplier executes "Create a risk" operation on the PROMCODE client.</p></li>
-<li><p>The PROMCODE client creates a content of the new <code>Risk</code> resource with title "RS1" in RDF.</p></li>
+<li><p>The supplier executes “Create a risk” operation on the PROMCODE client.</p></li>
+<li><p>The PROMCODE client creates a content of the new <code>Risk</code> resource with title “RS1” in RDF.</p></li>
 <li><p>The PROMCODE client extracts a <code>RiskContainer</code> resource from <code>Project</code> resource PJ1, and submits an HTTP POST request with RS1 to the container.</p></li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 42</span>: Request - creating a Risk resource</div><pre class="example"><code>POST /pm/projects/100/riskContainer HTTP/1.1
@@ -5741,10 +5759,10 @@ ETag: W/'123456787'</code></pre></div>
 <li><p>The PROMCODE server returns RS1 to the PROMCODE client.</p></li>
 <li><p>The acquire reviews RS1 and creates a risk mitigation plan.</p></li>
 <li><p>One of the action of the plan can be to raise an issue. In that case, the acquirer can create follow the steps of Issue Management scenario.</p></li>
-<li><p>If the risk is resolved and no longer needed, the acquirer closes <code>Risk</code> RS1 by executing "Close a risk" operation on the PROMCODE client.</p></li>
+<li><p>If the risk is resolved and no longer needed, the acquirer closes <code>Risk</code> RS1 by executing “Close a risk” operation on the PROMCODE client.</p></li>
 <li><p>In that case, the PROMCODE client submits an HTTP PUT request to the PROMCODE server to update the <code>statusOfRisk</code> property of RS1.</p></li>
 </ol>
-<div class="example"><div class="example-title"><span>Example 46</span>: Listing of a Risk resource</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+<div class="example"><div class="example-title"><span>Example 46</span>: The content of Risk resource RS1</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
 @prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;http://example.com/pm/risks/8000&gt;
@@ -5778,8 +5796,8 @@ Risk Management
 <h5 aria-level="4" role="heading" id="h5_scenario-4"><span class="secno">A.3.8.1 </span>Scenario</h5>
 <p>First, the acquirer registers an <code>IssueCollection</code> resource.</p>
 <ol type="1">
-<li><p>The acquirer executes "Create an issue collection" operation on the PROMCODE client if the <code>IssueCollection</code> resource has not been created yet.</p></li>
-<li><p>The PROMCODE client creates a content of the new <code>IssueCollection</code> resource with title "IC1" in RDF.</p></li>
+<li><p>The acquirer executes “Create an issue collection” operation on the PROMCODE client if the <code>IssueCollection</code> resource has not been created yet.</p></li>
+<li><p>The PROMCODE client creates a content of the new <code>IssueCollection</code> resource with title “IC1” in RDF.</p></li>
 <li><p>The PROMCODE client extracts the <code>IssueCollectionContainer</code> resource from <code>Project</code> resource PJ1, and submits an HTTP POST request with the content created in step 2 to the container.</p></li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 47</span>: Request - creating an IssueCollection resource</div><pre class="example"><code>POST /pm/projects/100/issueCollectionContainer HTTP/1.1
@@ -5808,8 +5826,8 @@ Content-Length: 0 </code></pre></div>
 <p>The supplier already identified issues during the project execution, then registers <code>Issue</code> resources in <code>IssueCollection</code> resource IC1.</p>
 <ol start="7" type="1">
 <li><p>The supplier sets the URL of IC1 to the PROMCODE client.</p></li>
-<li><p>The supplier executes "Create an issue" operation for each identified issue on the PROMCODE client.</p></li>
-<li><p>The PROMCODE client creates a content of the new <code>Issue</code> resource with title "IS1" in RDF.</p></li>
+<li><p>The supplier executes “Create an issue” operation for each identified issue on the PROMCODE client.</p></li>
+<li><p>The PROMCODE client creates a content of the new <code>Issue</code> resource with title “IS1” in RDF.</p></li>
 <li><p>The PROMCODE client extracts an <code>IssueContainer</code> resource from <code>Project</code> resource PJ1, and submits an HTTP POST request to the container with the content created in step 9.</p></li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 49</span>: Request - creating an Issue resource</div><pre class="example"><code>POST /pm/projects/100/issueContainer HTTP/1.1
@@ -5869,16 +5887,17 @@ ETag: W/'123456789'</code></pre></div>
 <li><p>The PROMCODE server returns IS1 to the PROMCODE client.</p></li>
 <li><p>The acquire reviews IS1.</p></li>
 <li><p>The acquire creates an issue management plan to address IS1. In some cases, it may result in the plan change and triggers execution of the Plan Change scenario.</p></li>
-<li><p>If IS1 is resolved and is no longer necessary to keep it in the issue management process, the acquirer can execute "Close an issue" operation on the PROMCODE client.</p></li>
-<li><p>In that case, the PROMCODE client changes the <code>statusOfIssue</code> property of IS1 to "Closed", and submits an HTTP PUT request to the PROMCODE server.</p></li>
+<li><p>If IS1 is resolved and is no longer necessary to keep it in the issue management process, the acquirer can execute “Close an issue” operation on the PROMCODE client.</p></li>
+<li><p>In that case, the PROMCODE client changes the <code>statusOfIssue</code> property of IS1 to “Closed”, and submits an HTTP PUT request to the PROMCODE server.</p></li>
 </ol>
-<div class="example"><div class="example-title"><span>Example 53</span>: Listing of the Issue resource</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+<div class="example"><div class="example-title"><span>Example 53</span>: The content of Issue resource IS1</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
 @prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;http://example.com/pm/issues/7010&gt;
   a oslc_promcode:Issue ;
   dcterms:identifier "7010" ;
-  dcterms:title "Estimation for UI for making a reservation needs to be updated" ;
+  dcterms:title "IS1" ;
+  dcterms:description "Estimation for UI for making a reservation needs to be updated" ;
   oslc_promcode:raisedDate "2017-03-16T17:00:00Z" ;
   oslc_promcode:raisedBy &lt;http://example.com/pm/scopeitem/1010&gt; ;
   oslc_promcode:stateOfIssue &lt;http://example.com/project/status#closed&gt; .</code></pre></div>
@@ -5916,17 +5935,18 @@ Issue Management
 </ol>
 <p>Next, the acquirer publishes the <code>Plan</code> resource to the PROMCODE server.</p>
 <ol start="6" type="1">
-<li><p>The acquirer executes "Update a plan" operation on the PROMCODE client.</p></li>
+<li><p>The acquirer executes “Update a plan” operation on the PROMCODE client.</p></li>
 <li><p>The PROMCODE client submits an HTTP PUT request to the PROMCODE server and updates <code>ScopeItem</code> resources in <code>Plan</code> resource PN1.</p></li>
 </ol>
-<div class="example"><div class="example-title"><span>Example 54</span>: Listing of ScopeItem resource</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+<div class="example"><div class="example-title"><span>Example 54</span>: The content of the ScopeItem resource</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
 @prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
 &lt;http://example.com/pm/scopeitems/1010&gt;
   a oslc_promcode:ScopeItem ;
   dcterms:identifier "1010" ;
-  dcterms:title "Reservation System" ;
-  oslc_promcode:plannedSize "25" ;</code></pre></div>
+  dcterms:title "SI1" ;
+  dcterms:description "UI for making a reservation. plannedSize revised on 2019/01/11" ;
+  oslc_promcode:plannedSize "25" .</code></pre></div>
 <ol start="8" type="1">
 <li>The PROMCODE client creates a content of the new <code>Measure</code> resource in RDF as a sub-resource of each <code>Artifact</code> resource.</li>
 <li>The PROMCODE client submits HTTP PUT request to the PROMCODE server to update the <code>Artifact</code> resource with new target value of code size.</li>
@@ -5943,27 +5963,32 @@ If-Match: W/'123456790'
 &lt;http://example.com/pm/artifacts/2010&gt;
   a oslc_promcode:Artifact ;
   dcterms:identifier "2010" ;
-  dcterms:title "Source Code for UI for making a reservation" ;
+  dcterms:title "AR1" ;
+  dcterms:description "Source Code for UI for making a reservation" ;
   oslc_promcode:producedFor &lt;http://example.com/pm/scopeitem/1010&gt; ;
   oslc_promcode:targets &lt;http://example.com/pm/artifacts/2010#measure_1&gt;, &lt;http://example.com/pm/artifacts/2010#measure_2&gt; .
 
 &lt;http://example.com/pm/artifacts/2010#measure_1&gt;
   a oslc_promcode:Measure ;
-  dcterms:title "Code size (kloc)" ;
+  dcterms:title "ME1" ;
+  dcterms:description "Code size (kloc)" ;
   oslc_promcode:value "15" ;
   oslc_promcode:metricOfMeasure &lt;http://example.com/metric#Sloc&gt; ;
   oslc_promcode:unitOfMeasure &lt;http://example.com/unit#Loc&gt; .
+
 &lt;http://example.com/pm/artifacts/2010#measure_2&gt;
   a oslc_promcode:Measure ;
-  dcterms:title "Number of defects" ;
+  dcterms:title "ME2" ;
+  dcterms:description "Number of defects" ;
   oslc_promcode:value "50" ;
   oslc_promcode:metricOfMeasure &lt;http://example.com/metric#Defects&gt; ;
-  oslc_promcode:unitOfMeasure &lt;http://example.com/unit#Defect&gt; .</code></pre></div>
+  oslc_promcode:unitOfMeasure &lt;http://example.com/unit#Defect&gt; .
+</code></pre></div>
 <div class="example"><div class="example-title"><span>Example 56</span>: Response - updating a Measure resource in the Artifact resource</div><pre class="example"><code>HTTP/1.1 204 No Content 
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type" 
 ETag: W/'123456791'</code></pre></div>
 <ol start="10" type="1">
-<li><p>The PROMCODE client creates a content of the new <code>Plan</code> resource with title "PN2" in RDF.</p></li>
+<li><p>The PROMCODE client creates a content of the new <code>Plan</code> resource with title “PN2” in RDF.</p></li>
 <li><p>The PROMCODE client extracts the <code>PlanContainer</code> resource from <code>Project</code> resource PJ1, and submits an HTTP POST request with the content created in step 11 to the container.</p></li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 57</span>: Request - creating an updated Plan resource</div><pre class="example"><code>POST /pm/projects/100/planContainer HTTP/1.1
@@ -5977,6 +6002,7 @@ Content-Type: text/turtle
 &lt;&gt;
   a oslc_promcode:Plan ;
   dcterms:title "PN2" ;
+  dcterms:description "Plan PN2 revised with change on plannedSize of ScopeItem SI1 and change of targets of Artifact AR1 for Measure ME1" ;
   oslc_promcode:belongsTo &lt;http://example.com/pm/projects/100&gt; ;
   oslc_promcode:collects &lt;http://example.com/pm/scopeitems/1010&gt;, &lt;http://example.com/pm/scopeitems/1011&gt;, 
                 &lt;http://example.com/pm/artifacts/2010&gt;, &lt;http://example.com/pm/artifacts/2011&gt;,
@@ -6022,31 +6048,27 @@ Plan Change
 <ol type="1">
 <li><p>The supplier sets URL of <code>Project</code> resource PJ1 to the PROMCODE client.</p></li>
 <li><p>The PROMCODE client submits an HTTP GET request to the PROMCODE server and retrieves PJ1.</p></li>
-<li><p>The supplier executes "Update a project" operation and sets the actual end date and the actual size of the project with the PROMCODE client.</p></li>
+<li><p>The supplier executes “Update a project” operation and sets the actual end date and the actual size of the project with the PROMCODE client.</p></li>
 <li><p>The PROMCODE client submits an HTTP PUT request to the PROMCODE server.</p></li>
 <li><p>The supplier notifies the acquirer of the URL of PJ1.</p></li>
 <li><p>The acquirer sets the URL of PJ1 to PROMCODE client.</p></li>
 <li><p>The PROMCODE client submits an HTTP GET request to the PROMCODE server and retrieves PJ1.</p></li>
 <li><p>The acquirer confirms the actual end date and the actual size.</p></li>
 </ol>
-</section>
-</section>
-</section>
-</section>
-<section id="change-history" class="level1 informative appendix" typeof="bibo:Chapter" resource="#change-history" rel="bibo:Chapter">
-<!--OddPage--><h2 aria-level="1" role="heading" id="h2_change-history"><span class="secno">Appendix B. </span>Change History</h2><p><em>This section is non-normative.</em></p>
+<p>#Change History{.informative .appendix}</p>
 <p>Below is a summary of some of the changes in this draft.</p>
 <ul>
 <li>2017-12-08 Working Draft is newly created</li>
 </ul>
-</section>
-<section id="acknowledgments" class="level1 informative appendix" typeof="bibo:Chapter" resource="#acknowledgments" rel="bibo:Chapter">
-<!--OddPage--><h2 aria-level="1" role="heading" id="h2_acknowledgments"><span class="secno">Appendix C. </span>Acknowledgments</h2><p><em>This section is non-normative.</em></p>
+<p>#Acknowledgments{.informative .appendix}</p>
 <p>The PROMCODE TC would like to thank the members of the PROMCODE Consortium for their constructive discussions during the development of the specification.</p>
 </section>
+</section>
+</section>
+</section>
 
 
-<section id="references" class="appendix" typeof="bibo:Chapter" resource="#references" rel="bibo:Chapter"><!--OddPage--><h2 aria-level="1" role="heading" id="h2_references"><span class="secno">Appendix D. </span>References</h2><section id="normative-references" typeof="bibo:Chapter" resource="#normative-references" rel="bibo:Chapter"><h3 aria-level="2" role="heading" id="h3_normative-references"><span class="secno">D.1 </span>Normative references</h3><dl class="bibliography" about=""><dt id="bib-HTTP11">[HTTP11]</dt><dd rel="dcterms:requires">R. Fielding, Ed.; J. Reschke, Ed.. <a href="https://tools.ietf.org/html/rfc7230"><cite>Hypertext Transfer Protocol (HTTP/1.1): Message Syntax and Routing</cite></a>. June 2014. Proposed Standard. URL: <a href="https://tools.ietf.org/html/rfc7230">https://tools.ietf.org/html/rfc7230</a>
+<section id="references" class="appendix" typeof="bibo:Chapter" resource="#references" rel="bibo:Chapter"><!--OddPage--><h2 aria-level="1" role="heading" id="h2_references"><span class="secno">Appendix B. </span>References</h2><section id="normative-references" typeof="bibo:Chapter" resource="#normative-references" rel="bibo:Chapter"><h3 aria-level="2" role="heading" id="h3_normative-references"><span class="secno">B.1 </span>Normative references</h3><dl class="bibliography" about=""><dt id="bib-HTTP11">[HTTP11]</dt><dd rel="dcterms:requires">R. Fielding, Ed.; J. Reschke, Ed.. <a href="https://tools.ietf.org/html/rfc7230"><cite>Hypertext Transfer Protocol (HTTP/1.1): Message Syntax and Routing</cite></a>. June 2014. Proposed Standard. URL: <a href="https://tools.ietf.org/html/rfc7230">https://tools.ietf.org/html/rfc7230</a>
 </dd><dt id="bib-LDP">[LDP]</dt><dd rel="dcterms:requires">Steve Speicher; John Arwe; Ashok Malhotra. <a href="https://www.w3.org/TR/ldp/"><cite>Linked Data Platform 1.0</cite></a>. 26 February 2015. W3C Recommendation. URL: <a href="https://www.w3.org/TR/ldp/">https://www.w3.org/TR/ldp/</a>
 </dd><dt id="bib-OSLC-Shapes">[OSLC-Shapes]</dt><dd rel="dcterms:requires">Arthur Ryman; Jim Amsden. <a href="http://docs.oasis-open.org/oslc-core/oslc-core/v3.0/oslc-core-v3.0-part6-resource-shape.html"><cite>OSLC Core Version 3.0. Part6: Resource Shapes</cite></a>. URL: <a href="http://docs.oasis-open.org/oslc-core/oslc-core/v3.0/oslc-core-v3.0-part6-resource-shape.html">http://docs.oasis-open.org/oslc-core/oslc-core/v3.0/oslc-core-v3.0-part6-resource-shape.html</a>
 </dd><dt id="bib-OSLCCore2">[OSLCCore2]</dt><dd rel="dcterms:requires">Dave Johnson; Steve Speicher. <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification"><cite>Open Services for Lifecycle Collaboration Core Specification Version 2.0</cite></a>. URL: <a href="http://open-services.net/bin/view/Main/OslcCoreSpecification">http://open-services.net/bin/view/Main/OslcCoreSpecification</a>
@@ -6055,7 +6077,7 @@ Plan Change
 </dd><dt id="bib-rdf-schema">[rdf-schema]</dt><dd rel="dcterms:requires">Dan Brickley; Ramanathan Guha. <a href="https://www.w3.org/TR/rdf-schema/"><cite>RDF Schema 1.1</cite></a>. 25 February 2014. W3C Recommendation. URL: <a href="https://www.w3.org/TR/rdf-schema/">https://www.w3.org/TR/rdf-schema/</a>
 </dd><dt id="bib-rdf11-concepts">[rdf11-concepts]</dt><dd rel="dcterms:requires">Richard Cyganiak; David Wood; Markus Lanthaler. <a href="http://www.w3.org/TR/rdf11-concepts/"><cite>RDF 1.1 Concepts and Abstract Syntax</cite></a>. URL: <a href="http://www.w3.org/TR/rdf11-concepts/">http://www.w3.org/TR/rdf11-concepts/</a>
 </dd><dt id="bib-turtle-20140225">[turtle-20140225]</dt><dd rel="dcterms:requires">Eric Prud'hommeaux; Gavin Carothers. <a href="https://www.w3.org/TR/2014/REC-turtle-20140225/"><cite>RDF 1.1 Turtle</cite></a>. 25 February 2014. W3C Recommendation. URL: <a href="https://www.w3.org/TR/2014/REC-turtle-20140225/">https://www.w3.org/TR/2014/REC-turtle-20140225/</a>
-</dd></dl></section><section id="informative-references" typeof="bibo:Chapter" resource="#informative-references" rel="bibo:Chapter"><h3 aria-level="2" role="heading" id="h3_informative-references"><span class="secno">D.2 </span>Informative references</h3><dl class="bibliography" about=""><dt id="bib-EMS">[EMS]</dt><dd rel="dcterms:references">Arthur Ryman. <a href="http://open-services.net/wiki/estimation-and-measurement/Estimation-and-Measurement-Service-Version-1.0:-REST-API/"><cite>Estimationa and Measurement Services Version 1.0</cite></a>. September 2012. URL: <a href="http://open-services.net/wiki/estimation-and-measurement/Estimation-and-Measurement-Service-Version-1.0:-REST-API/">http://open-services.net/wiki/estimation-and-measurement/Estimation-and-Measurement-Service-Version-1.0:-REST-API/</a>
+</dd></dl></section><section id="informative-references" typeof="bibo:Chapter" resource="#informative-references" rel="bibo:Chapter"><h3 aria-level="2" role="heading" id="h3_informative-references"><span class="secno">B.2 </span>Informative references</h3><dl class="bibliography" about=""><dt id="bib-EMS">[EMS]</dt><dd rel="dcterms:references">Arthur Ryman. <a href="http://open-services.net/wiki/estimation-and-measurement/Estimation-and-Measurement-Service-Version-1.0:-REST-API/"><cite>Estimationa and Measurement Services Version 1.0</cite></a>. September 2012. URL: <a href="http://open-services.net/wiki/estimation-and-measurement/Estimation-and-Measurement-Service-Version-1.0:-REST-API/">http://open-services.net/wiki/estimation-and-measurement/Estimation-and-Measurement-Service-Version-1.0:-REST-API/</a>
 </dd><dt id="bib-ISO21500">[ISO21500]</dt><dd rel="dcterms:references"><a href="https://www.iso.org/standard/50003.html"><cite>ISO 21500:2012, Guidance on Project Management</cite></a>. URL: <a href="https://www.iso.org/standard/50003.html">https://www.iso.org/standard/50003.html</a>
 </dd><dt id="bib-PMBOK5">[PMBOK5]</dt><dd rel="dcterms:references"><a href="http://www.pmi.org/"><cite>A Guide to Project Management Body of Knowledge, 5th ed.</cite></a>. URL: <a href="http://www.pmi.org/">http://www.pmi.org/</a>
 </dd><dt id="bib-PROMCODE13">[PROMCODE13]</dt><dd rel="dcterms:references"><a href="http://www.promcode.org/"><cite>PROMCODE (PROject Management of COntracted Delivery), Interface Specification, Version 1</cite></a>. URL: <a href="http://www.promcode.org/">http://www.promcode.org/</a>

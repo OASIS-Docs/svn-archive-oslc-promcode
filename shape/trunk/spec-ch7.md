@@ -335,7 +335,8 @@ Content-Type: text/turtle
 
 <>
   a oslc_promcode:ScopeItem ;
-  dcterms:title "UI for making a reservation" ;
+  dcterms:title "SI1" ;
+  dcterms:description "UI for making a reservation" ;
   oslc_promcode:plannedSize "20" .
 ~~~~~
 
@@ -357,20 +358,23 @@ Content-Type: text/turtle
 
 <>
   a oslc_promcode:Artifact ;
-  dcterms:title "Source Code for UI for making a reservation" ;
+  dcterms:title "AR1" ;
+  dcterms:description "Source Code for UI for making a reservation" ;
   oslc_promcode:producedFor <http://example.com/pm/scopeitem/1010> ;
   oslc_promcode:targets <#measure_1>, <#measure_2> .
   
 <#measure_1>
   a oslc_promcode:Measure ;
-  dcterms:title "Code size (kloc)" ;
+  dcterms:title "ME1" ;
+  dcterms:description "Code size (kloc)" ;
   oslc_promcode:value "10" ;
   oslc_promcode:metricOfMeasure <http://example.com/metric#Sloc> ;
   oslc_promcode:unitOfMeasure <http://example.com/unit#Loc> .
 
 <#measure_2>
   a oslc_promcode:Measure ;
-  dcterms:title "Number of defects" ;
+  dcterms:title "ME2" ;
+  dcterms:description "Number of defects" ;
   oslc_promcode:value "50" ;
   oslc_promcode:metricOfMeasure <http://example.com/metric#Defects> ;
   oslc_promcode:unitOfMeasure <http://example.com/unit#Defect> .
@@ -396,7 +400,8 @@ Content-Type: text/turtle
 
 <>
   a oslc_promcode:WorkItem ;
-  dcterms:title "Implement UI for making a reservation" ;
+  dcterms:title "WI1" ;
+  dcterms:description "Implement UI for making a reservation" ;
   oslc_promcode:plannedStartDate "2017-03-05T09:00:00Z" ;
   oslc_promcode:plannedEndDate "2017-03-31T18:00:00Z" ;
   oslc_promcode:requiredBy <http://example.com/pm/artifacts/2010> .
@@ -567,7 +572,8 @@ ETag: W/'123456785'
 
 <http://example.com/pm/scopeitems/1010>
   a oslc_promcode:ScopeItem ;
-  dcterms:title "UI for making a reservation" ;
+  dcterms:title "SI1" ;
+  dcterms:description "UI for making a reservation" ;
   oslc_promcode:plannedSize "20" .
 ~~~~~
 
@@ -652,26 +658,30 @@ Next, the supplier updates `Report` resource RP1.
 13. The PROMCODE client extracts the URL of the `MeasurementContainer` resource from `Project` resource PJ1, and submits
    HTTP POST request to the container with the content created in step 12.
 
-~~~~~{.example title="Listing of an Artifact resource"}
+~~~~~{.example title="The content of the Artifact resource"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 
 <http://example.com/pm/artifacts/2010>
   a oslc_promcode:Artifact ;
-  dcterms:title "Source Code for UI for making a reservation" ;
+  dcterms:identifier "2010" ;
+  dcterms:title "AR1" ;
+  dcterms:description "Source Code for UI for making a reservation" ;
   oslc_promcode:producedFor <http://example.com/pm/scopeitem/1010> ;
   oslc_promcode:targets <http://example.com/pm/artifacts/2010#measure_1>, <http://example.com/pm/artifacts/2010#measure_2> .
   
 <http://example.com/pm/artifacts/2010#measure_1>
   a oslc_promcode:Measure ;
-  dcterms:title "Code size (kloc)" ;
+  dcterms:title "ME1" ;
+  dcterms:description "Code size (kloc)" ;
   oslc_promcode:value "10" ;
   oslc_promcode:metricOfMeasure <http://example.com/metric#Sloc> ;
   oslc_promcode:unitOfMeasure <http://example.com/unit#Loc> .
 
 <http://example.com/pm/artifacts/2010#measure_2>
   a oslc_promcode:Measure ;
-  dcterms:title "Number of defects" ;
+  dcterms:title "ME2" ;
+  dcterms:description "Number of defects" ;
   oslc_promcode:value "50" ;
   oslc_promcode:metricOfMeasure <http://example.com/metric#Defects> ;
   oslc_promcode:unitOfMeasure <http://example.com/unit#Defect> .
@@ -695,7 +705,8 @@ Content-Type: text/turtle
   
 <#measure_1>
   a oslc_promcode:Measure ;
-  dcterms:title "Code size (kloc)" ;
+  dcterms:title "ME1" ;
+  dcterms:description "Code size (kloc)" ;
   oslc_promcode:value "15" ;
   oslc_promcode:metricOfMeasure <http://example.com/metric#Sloc> ;
   oslc_promcode:unitOfMeasure <http://example.com/unit#Loc> .
@@ -711,7 +722,7 @@ Content-Length: 0
 
 14. The PROMCODE client submits an HTTP PUT request to the PROMCODE server to update `Report` resource RP1 to include the `Measurement` resource as well as to update other resources in the report. 
 
-Listing of resources
+The content of resources
 
 ~~~~~{.example title="Report resource"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -737,8 +748,9 @@ Listing of resources
 <http://example.com/pm/scopeitems/1010>
   a oslc_promcode:ScopeItem ;
   dcterms:identifier "1010" ;
-  dcterms:title "Reservation System" ;
-  oslc_promcode:plannedSize "20" ;
+  dcterms:title "SI1" ;
+  dcterms:description "UI for making a reservation" ;
+  oslc_promcode:plannedSize "20" .
 ~~~~~
 
 ~~~~~{.example title="WorkItem resource"}
@@ -748,7 +760,8 @@ Listing of resources
 <http://example.com/pm/workitems/3010>
   a oslc_promcode:WorkItem ;
   dcterms:identifier "3010" ;
-  dcterms:title "Implement UI for making a reservation"" ;
+  dcterms:title "WI1" ;
+  dcterms:description "Implement UI for making a reservation" ;
   oslc_promcode:plannedStartDate "2017-03-05T09:00:00Z" ;
   oslc_promcode:actualStartDate "2017-03-05T09:00:00Z" ;
   oslc_promcode:plannedEndDate "2017-03-31T18:00:00Z" ;
@@ -940,7 +953,7 @@ The acquirer reviews `Risk` resources in the `RiskCollection` resource RC1 and c
 
 27. In that case, the PROMCODE client submits an HTTP PUT request to the PROMCODE server to update the `statusOfRisk` property of RS1.
 
-~~~~~{.example title="Listing of a Risk resource"}
+~~~~~{.example title="The content of Risk resource RS1"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 
@@ -1100,14 +1113,15 @@ The acquirer reviews `Issue` resources in the `IssueCollection` resource IC1. If
 
 24.  In that case, the PROMCODE client changes the `statusOfIssue` property of IS1 to "Closed", and submits an HTTP PUT request to the PROMCODE server.
 
-~~~~~{.example title="Listing of the Issue resource"}
+~~~~~{.example title="The content of Issue resource IS1"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 
 <http://example.com/pm/issues/7010>
   a oslc_promcode:Issue ;
   dcterms:identifier "7010" ;
-  dcterms:title "Estimation for UI for making a reservation needs to be updated" ;
+  dcterms:title "IS1" ;
+  dcterms:description "Estimation for UI for making a reservation needs to be updated" ;
   oslc_promcode:raisedDate "2017-03-16T17:00:00Z" ;
   oslc_promcode:raisedBy <http://example.com/pm/scopeitem/1010> ;
   oslc_promcode:stateOfIssue <http://example.com/project/status#closed> .
@@ -1154,15 +1168,16 @@ Next, the acquirer publishes the `Plan` resource to the PROMCODE server.
 
 7.  The PROMCODE client submits an HTTP PUT request to the PROMCODE server and updates `ScopeItem` resources in `Plan` resource PN1.
 
-~~~~~{.example title="Listing of ScopeItem resource"}
+~~~~~{.example title="The content of the ScopeItem resource"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 
 <http://example.com/pm/scopeitems/1010>
   a oslc_promcode:ScopeItem ;
   dcterms:identifier "1010" ;
-  dcterms:title "Reservation System" ;
-  oslc_promcode:plannedSize "25" ;
+  dcterms:title "SI1" ;
+  dcterms:description "UI for making a reservation. plannedSize revised on 2019/01/11" ;
+  oslc_promcode:plannedSize "25" .
 ~~~~~
 
 8.  The PROMCODE client creates a content of the new `Measure` resource in RDF as a sub-resource of each `Artifact` resource.
@@ -1181,22 +1196,27 @@ If-Match: W/'123456790'
 <http://example.com/pm/artifacts/2010>
   a oslc_promcode:Artifact ;
   dcterms:identifier "2010" ;
-  dcterms:title "Source Code for UI for making a reservation" ;
+  dcterms:title "AR1" ;
+  dcterms:description "Source Code for UI for making a reservation" ;
   oslc_promcode:producedFor <http://example.com/pm/scopeitem/1010> ;
   oslc_promcode:targets <http://example.com/pm/artifacts/2010#measure_1>, <http://example.com/pm/artifacts/2010#measure_2> .
 
 <http://example.com/pm/artifacts/2010#measure_1>
   a oslc_promcode:Measure ;
-  dcterms:title "Code size (kloc)" ;
+  dcterms:title "ME1" ;
+  dcterms:description "Code size (kloc)" ;
   oslc_promcode:value "15" ;
   oslc_promcode:metricOfMeasure <http://example.com/metric#Sloc> ;
   oslc_promcode:unitOfMeasure <http://example.com/unit#Loc> .
+
 <http://example.com/pm/artifacts/2010#measure_2>
   a oslc_promcode:Measure ;
-  dcterms:title "Number of defects" ;
+  dcterms:title "ME2" ;
+  dcterms:description "Number of defects" ;
   oslc_promcode:value "50" ;
   oslc_promcode:metricOfMeasure <http://example.com/metric#Defects> ;
   oslc_promcode:unitOfMeasure <http://example.com/unit#Defect> .
+
 ~~~~~
 
 ~~~~~{.example title="Response - updating a Measure resource in the Artifact resource"}
@@ -1222,6 +1242,7 @@ Content-Type: text/turtle
 <>
   a oslc_promcode:Plan ;
   dcterms:title "PN2" ;
+  dcterms:description "Plan PN2 revised with change on plannedSize of ScopeItem SI1 and change of targets of Artifact AR1 for Measure ME1" ;
   oslc_promcode:belongsTo <http://example.com/pm/projects/100> ;
   oslc_promcode:collects <http://example.com/pm/scopeitems/1010>, <http://example.com/pm/scopeitems/1011>, 
   				<http://example.com/pm/artifacts/2010>, <http://example.com/pm/artifacts/2011>,
