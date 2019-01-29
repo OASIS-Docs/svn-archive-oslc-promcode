@@ -318,7 +318,7 @@ ETag: W/'123456781'
 ~~~~~
 
 12.  The PROMCODE client converts the contents to `ScopeItem` resources, `WorkItem` resources, and `Artifact` resources in RDF.
-     The PROMCODE client also creates the contents of `Measure` resources as inline resources of each `Artifact` resource in RDF.
+     The PROMCODE client also creates the contents of `Measure` resources in RDF that will be linked from each `Artifact` resource by its `targets` property with inline representation.
 
 13.  The PROMCODE client submits a set of HTTP POST requests to containers to create `ScopeItem` resources, `WorkItem` resources, and `Artifact` resources. 
      The PROMCODE server creates these `ScopeItem` resources, `WorkItem` resources, and `Artifact` resources, and returns the URLs to the PROMCODE client.
@@ -653,7 +653,7 @@ Next, the supplier updates `Report` resource RP1.
 11. The supplier updates the `ScopeItem` resources, `WorkItem` resources, and `Artifact` resources, and creates `Measurement` resources and `Measure` resources, based on the current status of the project.
 
 12. The PROMCODE client creates a content of the new `Measurement` resource in RDF with the update by the supplier.
-   The PROMCODE client also creates the contents of `Measure` resources as an inline resource of the `Measurement` resource in RDF.
+   The PROMCODE client also creates the contents of `Measure` resources in RDF that will be linked from each `Measurement` resource by its `observes` property with inline representation.
 
 13. The PROMCODE client extracts the URL of the `MeasurementContainer` resource from `Project` resource PJ1, and submits
    HTTP POST request to the container with the content created in step 12.

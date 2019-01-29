@@ -151,6 +151,13 @@ A Measurement resource can be created by sending an HTTP POST request to a Measu
 	rdfs:label "Measure" ;
 	rdfs:comment """A Measure resource represents an observation of some measurable aspect of an Artifact. """ .
 
+:MeasureContainer
+	a rdfs:Class ;
+	rdfs:isDefinedBy : ;
+	rdfs:label "MeasureContainer" ;
+	rdfs:comment """A MeasureContainer resource is a container for Measure resources. 
+A Measurement resource can be created by sending an HTTP POST request to a MeasureContainer resource.""" .
+
 :Plan
 	a rdfs:Class ;
 	rdfs:subClassOf :ManagedItemCollection ;
@@ -584,7 +591,7 @@ The State resource defines a set of values which represent the state of a Risk r
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "targets" ;
-	rdfs:comment """targets is a relation between an Artifact resource and a Measure resource. The Measure is an inline resource of the Artifact resource.""" ;
+	rdfs:comment """targets is a relation between an Artifact resource and a Measure resource.""" ;
 	rdfs:domain :Artifact .
 
 :unitOfMeasure

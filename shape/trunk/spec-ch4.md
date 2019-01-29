@@ -41,7 +41,7 @@ The diagram below illustrates the PROMCODE LDP containers and relationships with
 <figcaption>`PROMCODE LDP Containers`</figcaption>
 </figure>
 
-Black boxes are PROMCODE resources, orange boxes are PROMCODE LDP containers, and a light blue box is an inline resource.
+Black boxes are domain resources and orange boxes are LDP container resources.
 
 Chapter 6 gives definitions of all these resources using resource shapes. In addition to these resource shapes, there are two additional resource shape definitions: [ManagedItem](#manageditem) and [ManagedItemCollection](#manageditemcollection). These are used only as resource shapes that abstract common properties of other resource shapes.  Therefore, Fig. 7 does not contain these "abstract" resources.
 
@@ -71,24 +71,21 @@ This section describes frequently used resource operations.
 A PROMCODE client can create a PROMCODE resource through a corresponding PROMCODE LDP container if the server supports the dynamic incremental discovery or through a corresponding creation factory if the server supports the static up-front discovery.
 For example, a [Plan](#plan-1) resource can be created by sending an HTTP POST request to the [PlanContainer](#plancontainer) resource or to an URL of creation factory for [Plan] resource advertised in Service resource. 
 
-Creation of a [Measure](#measure) resource is done as part of the creation of an [Artifact] resource or a [Measurement](#measurement) resource as an inline resource. Therefore there is no need to use a container for [Measure] resources.
 
 In a PROMCODE server which supports the dynamic incremental discovery,
-the container resources [PlanContainer](#plancontainer), [ReportContainer](#reportcontainer), [ScopeItemContainer](#scopeitemcontainer), [WorkItemContainer](#workitemcontainer), [ArtifactContainer](#artifactcontainer), [MeasurementContainer](#measurementcontainer), [RiskContainer](#riskcontainer), [IssueContainer](#issuecontainer), [RiskCollectionContainer](#riskcollectioncontainer), and [IssueCollectionContainer](#issuecollectioncontainer)  are created implicitly when a [Project] resource is created. 
+the container resources [PlanContainer](#plancontainer), [ReportContainer](#reportcontainer), [ScopeItemContainer](#scopeitemcontainer), [WorkItemContainer](#workitemcontainer), [ArtifactContainer](#artifactcontainer), [MeasureContainer](#measurecontainer), [MeasurementContainer](#measurementcontainer), [RiskContainer](#riskcontainer), [IssueContainer](#issuecontainer), [RiskCollectionContainer](#riskcollectioncontainer), and [IssueCollectionContainer](#issuecollectioncontainer)  are created implicitly when a [Project] resource is created. 
 
 ### Update Resources
 
 A PROMCODE server MAY support HTTP PUT or HTTP PATCH method to update resources. The detailed behavior is described in [[!LDP]].
 
-Because a [Measure](#measure) resource is an inline resource, updating the resource in an [Artifact] resource is done by using HTTP PUT or PATCH method of the [Artifact] resource. Updating a [Measure] resource in a [Measurement] resource is done by using HTTP PUT or PATCH method of the [Measurement] resource. 
 
 ### Delete Resources
 
 A PROMCODE server MAY support HTTP DELETE method to delete resources. The detailed behavior is described in [[!LDP]].
 
-Because a [Measure](#measure) resource is an inline resource, deleting an [Artifact] resource or a [Measurement] resource results in deleting the [Measure] resource implicitly. 
 
-The Container resources [PlanContainer], [ReportContainer], [MeasurementContainer],   [ScopeItemContainer], [WorkItemContainer], [ArtifactContainer], [RiskContainer], [IssueContainer], [RiskCollectionContainer], and [IssueCollectionContainer] are deleted implicitly when the [Project] resource is deleted.
+The Container resources [PlanContainer], [ReportContainer], [MeaasureContainer], [MeasurementContainer],   [ScopeItemContainer], [WorkItemContainer], [ArtifactContainer], [RiskContainer], [IssueContainer], [RiskCollectionContainer], and [IssueCollectionContainer] are deleted implicitly when the [Project] resource is deleted.
 
 ## Query Capabilities
 
