@@ -318,7 +318,8 @@ ETag: W/'123456781'
 ~~~~~
 
 12.  The PROMCODE client converts the contents to `ScopeItem` resources, `WorkItem` resources, and `Artifact` resources in RDF.
-     The PROMCODE client also creates the contents of `Measure` resources in RDF that will be linked from each `Artifact` resource by its `targets` property with inline representation.
+     The PROMCODE client also creates the contents of `Measure` resources in RDF that will be linked from each `Artifact` resource by its `targets` property with inline representation. 
+     It is assumed that the PROMCODE server creates `Measure` resources defined in a single POST request for creating an `Artifact` resource.
 
 13.  The PROMCODE client submits a set of HTTP POST requests to containers to create `ScopeItem` resources, `WorkItem` resources, and `Artifact` resources. 
      The PROMCODE server creates these `ScopeItem` resources, `WorkItem` resources, and `Artifact` resources, and returns the URLs to the PROMCODE client.
@@ -1181,7 +1182,8 @@ Next, the acquirer publishes the `Plan` resource to the PROMCODE server.
 ~~~~~
 
 8.  The PROMCODE client creates a content of the new `Measure` resource in RDF as a sub-resource of each `Artifact` resource.
-9.  The PROMCODE client submits HTTP PUT request to the PROMCODE server to update the `Artifact` resource with new target value of code size.
+9.  The PROMCODE client submits HTTP PUT request to the PROMCODE server to update the `Artifact` resource with new target value of code size. It is assumed that the PROMCODE server updates `Measure` resources defined in a single PUT request for updating an `Artifact` resource.
+
 
 ~~~~~{.example title="Request - updating a Measure resource in the Artifact resource"}
 PUT /pm/artifacts/2010 HTTP/1.1
