@@ -1,13 +1,13 @@
 
 
-## PRMCODE Software Architecture
+## PROMCODE Software Architecture
 
-Figure 3 illustrates the PROMCODE software architecture that implements the PROMCODE specification. The goal of the PROMCODE software architecture is to enable the exchange of the project management data through the PROMCODE specification between multiple organizations that may use different data models of project management with different tools and methods.
+The PROMCODE software architecture is a typical software architecture that implements the specification.  Since the PROMCODE specification is based on the OSLC Core 3.0, the architecture assumes an implementation of OSLC Core 3.0 [[!OSLCCore3]] as an underlying platform. 
+The goal of the PROMCODE software architecture is to enable exchanging  project management data through the PROMCODE specification between multiple organizations that may use different data models of project management with different tools and methods.
 
-The PROMCODE software architecture assumes OSLC Core 3.0 [[!OSLCCore3]] as the underlying platform. Therefore, the PROMCODE resource is defined based on the OSLC Core 3.0. In particular, the PROMCODE software architecture follows the version compatibility described in the OASIS OSLC Core Version 3.0.
 
-The PROMCODE client and server coordinate the mapping of the organization-specific data instances from and to the instance of the project-specific PROMCODE Resource Definition. The interaction between the clients and servers is based on the Resource-Oriented manner [[ROA]], or REST, with HTTP [[!HTTP11]]. 
-For example, the suppliers *B<sub>1</sub>* and *B<sub>2</sub>* transform their PM data, *B<sub>1</sub>*-specific PM data and *B<sub>2</sub>*-Specific PM data, to the project-specific resources through their PROMCODE servers. Then, the acquirer *A* can translate the project-specific resource instance to the *A*-specific PM data through the PROMCODE client, and collect the project management data of the suppliers *B<sub>1</sub>* and *B<sub>2</sub>* which may be defined based on different data models. Therefore, PROMCODE specification can avoid the combinatorial complexity of transforming data across the different data models. With PROMCODE specification, the acquirer can collect the project status in a timely manner [[PROMCODE13]].
+The architecture is illustrated in Figure 3. As the figure shows, the PROMCODE clients and servers coordinate mapping of the organization-specific data instances from and to the instance of the project-specific PROMCODE Resource Definition. The interaction between the clients and servers is based on the Resource-Oriented manner [[ROA]] with HTTP [[!HTTP11]]. 
+For example, supplier *B<sub>1</sub>* and supplier *B<sub>2</sub>* transform their respective *B<sub>1</sub>*-specific PM data and *B<sub>2</sub>*-Specific PM data, to the project-specific resources through their PROMCODE servers. Then, acquirer *A* can translate project-specific resource instances to *A*-specific PM data through its PROMCODE client, and collect the project management data of suppliers *B<sub>1</sub>* and *B<sub>2</sub>* which may be defined based with different data models. Therefore, the PROMCODE specification can avoid the combinatorial complexity of transforming data across different data models. With PROMCODE specification, the acquirer can collect project status in a timely manner [[PROMCODE13]].
 
 <figure id="fig-PROMCODE-architecture">
 <img src="img/PROMCODEArchitecture.png" width="60%"/>
@@ -16,26 +16,18 @@ For example, the suppliers *B<sub>1</sub>* and *B<sub>2</sub>* transform their P
 
 ## RDF Namespaces
 
-OSLC PROMCODE defines the namespace URI of `http://open-services.net/ns/promcode#` with a namespace prefix of `oslc_promcode`.
+PROMCODE defines the namespace URI of `http://open-services.net/ns/promcode#` with a namespace prefix of `oslc_promcode`.
 
-In addition, OSLC PROMCODE uses the following prefixes:
+In addition, PROMCODE uses the following prefixes:
 
-|Prefix|Namespace|
-|------|---------|
-| `dcterms` | <a href="http://purl.org/dc/terms/" target="_blank">http://purl.org/dc/terms/</a> |
-|`foaf`|<a href="http://xmlns.com/foaf/0.1/" target="_blank">http://xmlns.com/foaf/0.1/</a>|
-|`ldp`|<a href="http://www.w3.org/ns/ldp#" target="_blank">http://www.w3.org/ns/ldp#</a>|
-|`oslc`|<a href=“http://open-services.net/ns/core#” target=_blank>http://http://open-services.net/ns/core#</a>|
-|`rdf`|<a href="http://www.w3.org/1999/02/22-rdf-syntax-ns#" target="_blank">http://www.w3.org/1999/02/22-rdf-syntax-ns#</a>|
-|`rdfs`|<a href="http://www.w3.org/2000/01/rdf-schema#" target="_blank">http://www.w3.org/2000/01/rdf-schema#</a>|
-|`xsd`|<a href="http://www.w3.org/2001/XMLSchema#" target="_blank">http://www.w3.org/2001/XMLSchema#</a>|
+
 
  <table > >
      <tr><th>Prefix</th><th>Namespace</th></tr>
      <tr><td>`dcterms `</td><td><a href="http://purl.org/dc/terms/" target="_blank">http://purl.org/dc/terms/</a></td></tr>
      <tr><td>`foaf`</td><td><a href="http://xmlns.com/foaf/0.1/" target="_blank">http://xmlns.com/foaf/0.1/</a></td></tr>
      <tr><td>`ldp`</td><td><a href="http://www.w3.org/ns/ldp#" target="_blank">http://www.w3.org/ns/ldp#</a></td></tr>
-     <tr><td>`oslc`</td><td><a href=“http://open-services.net/ns/core#” target=_blank>http://http://open-services.net/ns/core#</a></td></tr>
+     <tr><td>`oslc`</td><td><a href=“http://open-services.net/ns/core#” target=_blank>http://open-services.net/ns/core#</a></td></tr>
      <tr><td>`rdf`</td><td><a href="http://www.w3.org/1999/02/22-rdf-syntax-ns#" target="_blank">http://www.w3.org/1999/02/22-rdf-syntax-ns#</a></td></tr>
      <tr><td>`rdfs`</td><td><a href="http://www.w3.org/2000/01/rdf-schema#" target="_blank">http://www.w3.org/2000/01/rdf-schema#</a></td></tr>
      <tr><td>`xsd`</td><td><a href="http://www.w3.org/2001/XMLSchema#" target="_blank">http://www.w3.org/2001/XMLSchema#</a></td></tr>
@@ -87,7 +79,7 @@ Terminology is based on OSLC Core 3.0 [[!OSLCCore3]], W3C Linked Data Platform [
 <dd>Project is a temporary endeavor undertaken to create unique software [[PMBOK5]].</dd>
 
 <dt>Project Management</dt>
-<dd>Project Management is the application of knowledge, skills, tools, techniques, to project activities to meet project requirements [[PMBOK5]].</dd>
+<dd>Project Management is an application of knowledge, skills, tools, techniques, to project activities to meet project requirements [[PMBOK5]].</dd>
 
 <dt>PROMCODE Resource</dt>
 <dd>PROMCODE Resource is an OSLC Resource [[!OSLCCore3]] to represent project management data.</dd>

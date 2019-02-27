@@ -397,7 +397,7 @@ Back to [](#domain-resources)
 
 ### Measure
 
-A `Measure` resource describes an observed result of measurable quality of a work product described by an `Artifact` resource.
+A `Measure` resource describes an observable value used in two places, one for a property `targets` of an `Artifact` resource and another for a property `observes` of a `Measurement` resource. The first one serves as a quality target of the `Artifact` resource, and the second one serves as an actual value of quality when a measurement is made on the `Artifact` resource. 
 
 <div title='Shape of Measure' 
  data-include='./measureshape.ttl' 

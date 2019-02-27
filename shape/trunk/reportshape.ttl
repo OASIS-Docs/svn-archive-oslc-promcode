@@ -78,7 +78,7 @@
 
 <#includes> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:includes ;
-    dcterms:description "<code>includes</code> is a relation between this <code>Report</code> resource and <code>Measurement</code> resources.   A <code>Measurement</code> resource linked by <code>includes</code> from this resource must <code>measure</code> an <code>Artifact</code> resource that is linked by <code>collects</code> property of this <code>Report</code> resource." ;
+    dcterms:description "<code>includes</code> is a relation between this <code>Report</code> resource and <code>Measurement</code> resources.   A <code>Measurement</code> resource linked by <code>includes</code> from this resource must measure an <code>Artifact</code> resource that is linked by <code>collects</code> property of this <code>Report</code> resource." ;
     oslc:name "includes" ;
     oslc:valueType oslc:Resource ;
     oslc:range oslc_promcode:Measurement ;

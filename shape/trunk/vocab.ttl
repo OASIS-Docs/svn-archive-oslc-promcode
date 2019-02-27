@@ -156,7 +156,7 @@ A Measurement resource can be created by sending an HTTP POST request to a Measu
 	rdfs:isDefinedBy : ;
 	rdfs:label "MeasureContainer" ;
 	rdfs:comment """A MeasureContainer resource is a container for Measure resources. 
-A Measurement resource can be created by sending an HTTP POST request to a MeasureContainer resource.""" .
+A Measure resource can be created by sending an HTTP POST request to a MeasureContainer resource.""" .
 
 :Plan
 	a rdfs:Class ;
