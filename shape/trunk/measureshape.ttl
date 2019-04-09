@@ -41,14 +41,14 @@
     dcterms:description "<code>unitOfMeasure</code> is a property that defines a unit of measure of this <code>Measure</code> resource. The value is any resource, but is expected to have information on the unit of measure of this <code>Measure</code> resource, describing whether the metric is a rate, a ratio, a quantity, a time, etc.";
     oslc:name "unitOfMeasure" ;
     oslc:occurs oslc:Zero-or-one ;
-    oslc:valueType oslc:Resource
+    oslc:valueType oslc:AnyResource
     .
 <#metric> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:metric ;
     dcterms:description "<code>metric</code> is a property that defines a unit of measure of this resource. The value is any resource, but is expected to have information on the metric of this <code>Measure</code> resource." ;
     oslc:name "metric" ;
     oslc:occurs oslc:Zero-or-one ;
-    oslc:valueType oslc:Resource
+    oslc:valueType oslc:AnyResource
     .
 <#rdf-type> a oslc:Property ;
     oslc:name "type" ;

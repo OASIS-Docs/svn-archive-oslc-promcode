@@ -97,14 +97,14 @@
     dcterms:description "<code>metricOfScopeItemSize</code> is a property that describes a metric of properties of <code>plannedSize.</code> and <code>actualSize</code> of <code>ScopeItem</code>.  The value can be any resource, but it is expected to have information on the desired metric for all the <code>ScopItem</code> resources of the project." ;
     oslc:name "metricOfScopeItemSize";
     oslc:occurs oslc:Zero-or-one;
-    oslc:valueType oslc:Resource
+    oslc:valueType oslc:AnyResource
     .
 <#unitOfScopeItemSize> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:unitOfScopeItemSize;
     dcterms:description "<code>unitOfScopeItemSize</code> is a property that describes a unit of size of properties of <code>plannedSize.</code> and <code>actualSize</code> of <code>ScopeItem</code>.  The value can be any resource, but it is expected to have information on the desired unit of size, describing whether the metric is a rate, a ratio, a quantity, a time, and so on for all the <code>ScopeItem</code> resources in the project. " ;
     oslc:name "unitOfScopeItemSize";
     oslc:occurs oslc:Zero-or-one;
-    oslc:valueType oslc:Resource
+    oslc:valueType oslc:AnyResource
     .
 <#planContainer> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:planContainer ;
