@@ -1321,5 +1321,5 @@ Below is a summary of some of the changes in this draft.
 
 #Acknowledgments{.informative .appendix}
 
-The PROMCODE TC would like to thank the members of the PROMCODE Consortium for their constructive discussions during the development of the specification.
+The PROMCODE TC would like to thank the members of the PROMCODE Consortium for their constructive discussions during the development of the specification. Thanks also go to Arthur Ryman and Kazuhiko Funakoshi who helped in creating technical content at early stage of the project. 
 
