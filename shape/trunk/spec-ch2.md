@@ -11,7 +11,7 @@ For example, supplier *B<sub>1</sub>* and supplier *B<sub>2</sub>* transform the
 
 <figure id="fig-PROMCODE-architecture">
 <img src="img/PROMCODEArchitecture.png" width="60%"/>
-<figcaption>PROMCODE Software Architecture</figcaption>
+<figcaption>PROMCODE Software Architecture for Project Management</figcaption>
 </figure>
 
 ## RDF Namespaces
