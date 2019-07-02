@@ -38,7 +38,7 @@ The diagram below illustrates the PROMCODE LDP containers and relationships with
 
 <figure id="fig-containers">
 <img src="img/containers.png" width="90%"/>
-<figcaption>`PROMCODE LDP Containers`</figcaption>
+<figcaption>PROMCODE LDP Containers</figcaption>
 </figure>
 
 Black boxes are domain resources and orange boxes are LDP container resources.

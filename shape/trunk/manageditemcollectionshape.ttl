@@ -52,7 +52,7 @@
 
 <#dcterms-source> a oslc:Property ;
     oslc:propertyDefinition dcterms:source ;
-    dcterms:description "A string that identifies the <code>ManagedItemCollection</code> resource that is an source of this <code>ManagedItemCollection</code> resource.";
+    dcterms:description "A string that identifies the <code>ManagedItemCollection</code> resource that is a source of this <code>ManagedItemCollection</code> resource.";
 	oslc:name "source" ;
 	oslc:valueType xsd:string;
 	oslc:occurs oslc:Zero-or-one .

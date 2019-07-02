@@ -23,7 +23,7 @@ properties.
 The following table shows the summary.
 
 <table class='simple' width='70%'>
- <caption>Table 4: HTTP requests for PROMCODE resources</caption>
+ <caption>Table 3: HTTP requests for PROMCODE resources</caption>
  <tr>
   <th>Category</th>
   <th>Resource type of Http request URI</th>
@@ -32,7 +32,7 @@ The following table shows the summary.
  </tr>
  <tr>
   <td rowspan=4>Container</td>
-  <td rowspan=4>`ProjectContainer`, `PlanContainer`, <BR>`ReportContainer`, `RiskCollectionContainer`, <BR>`IssueCollectionContainer`, `MeasurementContainer`, <BR>`ArtifactContainer`, `ScopeItemContainer`, <BR>`WorkItemContainer`, `RiskContainer`, <BR>`IssueConatiner`</td>
+  <td rowspan=4>`ProjectContainer`, `PlanContainer`, <BR>`ReportContainer`, `RiskCollectionContainer`, <BR>`IssueCollectionContainer`, `MeasureContainer`, `MeasurementContainer`, <BR>`ArtifactContainer`, `ScopeItemContainer`, <BR>`WorkItemContainer`, `RiskContainer`, <BR>`IssueConatiner`</td>
   <td>GET(MUST)</font></td>
   <td>Returns the container resource including its ldp:contains
   contents' URI.</td>
@@ -226,9 +226,9 @@ Back to [](#container-resources)
 
 ### IssueContainer
 
-A `IssueContainer` resource is a container for 
+An `IssueContainer` resource is a container for 
 `Issue` resources. An `Issue` resource can be created
-by sending an `HTTP POST` request to a `IssueContainer`
+by sending an `HTTP POST` request to an `IssueContainer`
 resource.
 
 <div title='Shape of IssueContainer' 
@@ -320,7 +320,7 @@ There are fourteen resource shapes for domain resources in PROMCODE. They are li
 
 
 ### Project
-A `Project` resource represents the information on a project, including the project description, a project identifier, its description, planned and actual dates of its duration and other information.
+A `Project` resource represents the information on a project, including the project description, a project identifier, planned and actual dates of its duration and other information.
 
 <div title='Shape of Project' 
  data-include='./projectshape.ttl' 
@@ -406,7 +406,7 @@ A `Measure` resource describes an observable value used in two places, one for a
  data-include-replace='true' 
  data-include-format='html'></div> 
 
-There is a work by the OSLC working group on estimation and measurement [[EMS]]. The work, however, has not reached the level of approved standard by OSLC, and is currently inactive. PROMCODE uses its framework and therefore, definitions of `Measure` with its properties are included in the resource definition as well as in the vocabulary of PROMCODE.
+There is a work by the OSLC working group on estimation and measurement [[EMS]]. The work, however, has not reached the level of approved standard by OSLC, and is currently inactive. PROMCODE uses its work and therefore, the definitions of `Measure` with its properties are included in the PROMCODE resource definition as well as in the vocabulary of PROMCODE.
 
 Back to [](#domain-resources)
 
@@ -470,7 +470,7 @@ Back to [](#domain-resources)
 
 ### RiskCollection
 A `RiskCollection` is a collection of `Risk` resources.
-Examples of some useful collections are a collection of all `Risk`s of the `Project` on a specific date, a collection of `Risk` resources of some category, such as status, priority, related to specific `ScopeItem` resource, and so on.
+Examples of some useful collections are a collection of all `Risk` resources of the `Project` on a specific date, a collection of `Risk` resources of some category, such as status, priority, related to specific `ScopeItem` resource, and so on.
 
 <div title='Shape of RiskCollection' 
  data-include='./riskcollectionshape.ttl' 

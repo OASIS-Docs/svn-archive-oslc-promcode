@@ -1,6 +1,6 @@
 # Use Cases and Scenarios{.informative}
 
-This chapter describes use cases and use case scenarios, or scenarios for short, for the OSLC PROMCODE Interface Specification Version 1.0. Appendix A gives systems and data flow of scenarios described in this chapter.
+This chapter describes use cases and use case scenarios, or scenarios for short, for the PROMCODE Specification. Appendix A gives systems and data flow of scenarios described in this chapter.
 
 The vocabulary used in this chapter is based on commonly used terms in many real project management activities in contracted delivery. 
 It is also consistent with global standards such as [[PMBOK5]] and [[ISO21500]].
@@ -19,9 +19,9 @@ There are three use cases as shown in [](#scope-of-use-cases): Project Planning,
 ## Environment for Use Cases
 
 There is a variety of environments that influence interaction between an acquirer and a supplier in reality. Among them, the following two environments are common.
-One is an environment that there has a common PROMOCODE server available that can be accessed by both an acquirer and a supplier. This environment is called shared server environment. Each of an acquirer and a supplier uses its own tool to manage their work, and information sharing between them is done by using the common PROMCODE server.  This is the environment assumed in describing all use cases and use case scenarios in this chapter. For simplicity, it is also assumed that the common PROMOCODE server supports all the resources and resource operations described in the PROMCODE specification.  This is called a PROMCODE full server, as defined in [](#oasis_conformance). 
+One is an environment that there has a common PROMOCODE server available that can be accessed by both an acquirer and a supplier. This environment is called shared server environment. Each of an acquirer and a supplier uses its own tool to manage their work, and information sharing between them is done by using the common PROMCODE server.  This is the environment assumed in describing all use cases and use case scenarios in this chapter. For simplicity, it is also assumed that the common PROMOCODE server supports all the resources and resource operations described in the PROMCODE specification.  This is called a PROMCODE full server, as defined in [](#conformance). 
 
-Another common case is an environment where there is no common server available between an acquirer and a supplier, and information sharing is done by sending and receiving information explicitly. This environment is called non-shared server environment. A PROMCODE report server as defined in [](#oasis_conformance) can be used in the environment to exchange information between an acquirer and a supplier. Depending on the information shared between an acquirer and a supplier, other server such as a PROMCODE issue server, also defined in [](#oasis_conformance), can be used in a similar fashion.
+Another common case is an environment where there is no common server available between an acquirer and a supplier, and information sharing is done by sending and receiving information explicitly. This environment is called non-shared server environment. A PROMCODE report server as defined in [](#conformance) can be used in the environment to exchange information between an acquirer and a supplier. Depending on the information shared between an acquirer and a supplier, other server such as a PROMCODE issue server, also defined in [](#conformance), can be used in a similar fashion.
 
 These two environments are shown in [](#environment-of-use-cases).
 
@@ -127,7 +127,7 @@ Status reporting is done from the supplier to the acquirer at pre-agreed timing.
 
 1. Based on the comparison of all such `ScopeItem` resources, the acquirer takes one of the following actions.
 
-    1. No formal action, and the project to stay with the current plan.
+    1. No formal action, and the project stays with the current plan.
 
     1. Escalate the situation to stakeholders for possible plan change. A plan change triggered from the change of a `ScopeItem` resource is likely to result in the change of a contract between the acquirer and the supplier with possible major impact on them. Therefore, the situation needs to be considered with extreme caution.
 
@@ -137,7 +137,7 @@ Status reporting is done from the supplier to the acquirer at pre-agreed timing.
 
 ### Review and Actions for Schedule Problems
 
-Review and actions for schedule problems scenario is concerned with activities during the project execution that review and take actions on potential schedule problems.
+Review and actions for schedule problem scenario is concerned with activities during the project execution that review and take actions on potential schedule problems.
 Systems and data flow of the scenario are described in [](#review-and-actions-for-schedule-problems-1).
 
 **Preconditions**
@@ -251,7 +251,7 @@ The acquirer determines a collection of issues to be managed for the project and
 
 1. The acquirer reviews the situation represented by each `Issue` resource in the `IssueCollection` resource and create an issue management plan to address it. An issue management plan can include mitigation actions, monitoring the situation, and closure. `Issue` resources to be reviewed include all non-closed `Issue` resources including `Issue` resources registered at previous issue review activities.
 
-1. An issue is closed if the acquirer decides that neither resolution action nor monitoring is needed for it.
+1. An `Issue` resource is closed if the acquirer decides that neither resolution action nor monitoring is needed for it.
 
 Activities in non-shared environment are similar to those in Risk Management.
 

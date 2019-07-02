@@ -3,7 +3,7 @@
 An appendix of the OASIS OSLC Lifecycle Integration for Project Management of Contracted Delivery (OSLC PROMCODE)
 
 <section id='abstract'>
-This defines the definitions of the OSLC PROMCODE defined utilizing the OSLC Core Shape Resource definition. Implementations may use these shapes to as a basis for their work, providing their own property additions and additional constraints on OSLC defined properties.
+This document describes the definitions of the OSLC PROMCODE Shape Resources utilizing the OSLC Core Shape Resources. Implementations may use these shapes resources as a basis for their work, providing their own property additions and additional constraints on OSLC defined properties.
 </section>
 
 <section id='sotd'></section>
@@ -19,8 +19,9 @@ This defines the definitions of the OSLC PROMCODE defined utilizing the OSLC Cor
 * [Plan](./shape.html#plan)
 * [Project](./shape.html#project)
 * [Report](./shape.html#report)
+* [RiskCollection](./shape.html#riskcollection)
+* [Risk](./shape.html#risk)
 * [ScopeItem](./shape.html#scopeitem)
-* [Target](./shape.html#target)
 * [WorkItem](./shape.html#workitem)
 
 ## Conventions
@@ -166,16 +167,7 @@ A ScopeItem defines the work to be included in or excluded from a project. It de
  data-include-replace='true' 
  data-include-format='html'></div> 
 
-## Target
 
-A target is value which an artifact should be achieved by a supplier until the project completes.
-
-<div title='Shape of Target' 
- data-include='./targetshape.ttl' 
- data-oninclude='shapeToSpec' 
- data-include-sync='true' 
- data-include-replace='true' 
- data-include-format='html'></div> 
 
 ## WorkItem
 A work item describes work to be performed in a project delivery contract. It adds detail to the description of work that is described by a scope item. These details typically include cost, schedule, and resource requirements. The set of all work items in a project form a work breakdown structure.

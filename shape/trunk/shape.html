@@ -1,19 +1,11 @@
-<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-  <meta charset="utf-8" />
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
   <meta name="generator" content="pandoc" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>OSLC PROMCODE Specification Appendix A – PROMCODE Resource Shape</title>
-  <style type="text/css">
-      code{white-space: pre-wrap;}
-      span.smallcaps{font-variant: small-caps;}
-      span.underline{text-decoration: underline;}
-      div.column{display: inline-block; vertical-align: top; width: 50%;}
-  </style>
-  <!--[if lt IE 9]>
-    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
-  <![endif]-->
+  <style type="text/css">code{white-space: pre;}</style>
   <script src='https://sspeiche.github.io/respec/builds/oasis/respec-oasis-common.js' async class='remove'></script>
   <script src="https://sspeiche.github.io/respec/js/n3-browser.min.js" class="remove" type="text/javascript"></script>
   <script class='remove'>
@@ -52,37 +44,39 @@
   
         // editors, add as many as you like
         // only "name" is required
+  
         editors:  [
             {
                 name:       "Mikio Aoyama"
             ,   company:    "Nanzan University"
             ,   companyURL: "http://www.nanzan-u.ac.jp"
-            },
-            {
-                name:       "Kazuhiro Funakoshi"
-            ,   company:    "NEC Corporation"
-            ,   companyURL: "http://www.nec.com/"
+            ,   mailto:     "amikio@nanzan.jp"
             },
             {
                 name:       "Yoshio Horiuchi"
             ,   company:    "IBM"
             ,   companyURL: "http://ibm.com/"
+            ,   mailto:     "hoy@jp.ibm.com"
             },
             {
-                name:       "Tsutomu Kamimura"
-            ,   company:    "IBM"
-            ,   companyURL: "http://ibm.com/"
+                name:       "Tom Kamimura"
+            ,   company:    "Nanzan University"
+            ,   companyURL: "http://www.nanzan-u.ac.jp"
+            ,   mailto:     "tomk@nanzan.jp"
+            },
+            {
+                name:       "Shinji Matsuoka"
+            ,   company:    "Fujitsu Limited"
+            ,   companyURL: "https://www.fujitsu.com/"
+            ,   mailto:     "matuoka.sinji@jp.fujitsu.com"
             },
             {
                 name:       "Shigeaki Matsumoto"
             ,   company:    "NEC Corporation"
             ,   companyURL: "http://www.nec.com/"
+            ,   mailto:     "s-matsumoto@cw.jp.nec.com"
             },
-            {
-                name:       "Arthur Ryman"
-            ,   company:    "IBM"
-            ,   companyURL: "http://ibm.com/"
-            },
+            
             {
                 name:       "Masaki Wakao"
             ,   company:    "IBM"
@@ -91,16 +85,19 @@
             },
             {
                 name:       "Kazuo Yabuta"
-            ,   company:    "Fujitsu Limited"
-            ,   companyURL: "http://www.fujitsu.com/global/"
+            ,   company:    "Nanzan University"
+            ,   companyURL: "http://www.nanzan-u.ac.jp"
+            ,   mailto:     "yabuta@nanzan.jp"
             },
             {
                 name:       "Hiroyuki Yoshida"
-            ,   company:    "Fujitsu Limited"
-            ,   companyURL: "http://www.fujitsu.com/global/"
+            ,   company:    "Nanzan University"
+            ,   companyURL: "http://www.nanzan-u.ac.jp"
+            ,   mailto:     "yhryuki@nanzan-u.ac.jp"
             }
   
         ],
+        
   
         maxTocLevel: 2,
   
@@ -109,6 +106,7 @@
   
         // name of the WG
         wg:           "OASIS OSLC PROMCODE TC",
+        wgShortName : "oslc-promcode",
   
         // URI of the public WG page
         wgURI:        "https://www.oasis-open.org/apps/org/workgroup/oslc-promcode/",
@@ -135,12 +133,12 @@
   </script>
 </head>
 <body>
-<header>
+<div id="header">
 <h1 class="title">PROMCODE Resource Shape</h1>
-</header>
+</div>
 <p>An appendix of the OASIS OSLC Lifecycle Integration for Project Management of Contracted Delivery (OSLC PROMCODE)</p>
 <section id="abstract">
-This defines the definitions of the OSLC PROMCODE defined utilizing the OSLC Core Shape Resource definition. Implementations may use these shapes to as a basis for their work, providing their own property additions and additional constraints on OSLC defined properties.
+This document describes the definitions of the OSLC PROMCODE Shape Resources utilizing the OSLC Core Shape Resources. Implementations may use these shapes resources as a basis for their work, providing their own property additions and additional constraints on OSLC defined properties.
 </section>
 <section id="sotd">
 </section>
@@ -157,8 +155,9 @@ This defines the definitions of the OSLC PROMCODE defined utilizing the OSLC Cor
 <li><a href="./shape.html#plan">Plan</a></li>
 <li><a href="./shape.html#project">Project</a></li>
 <li><a href="./shape.html#report">Report</a></li>
+<li><a href="./shape.html#riskcollection">RiskCollection</a></li>
+<li><a href="./shape.html#risk">Risk</a></li>
 <li><a href="./shape.html#scopeitem">ScopeItem</a></li>
-<li><a href="./shape.html#target">Target</a></li>
 <li><a href="./shape.html#workitem">WorkItem</a></li>
 </ul>
 <h2 id="conventions">Conventions</h2>
@@ -233,11 +232,6 @@ This defines the definitions of the OSLC PROMCODE defined utilizing the OSLC Cor
 <h2 id="scopeitem">ScopeItem</h2>
 <p>A ScopeItem defines the work to be included in or excluded from a project. It defines the boundaries of the project.</p>
 <div title="Shape of ScopeItem" data-include="./scopeitemshape.ttl" data-oninclude="shapeToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
-
-</div>
-<h2 id="target">Target</h2>
-<p>A target is value which an artifact should be achieved by a supplier until the project completes.</p>
-<div title="Shape of Target" data-include="./targetshape.ttl" data-oninclude="shapeToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
 
 </div>
 <h2 id="workitem">WorkItem</h2>

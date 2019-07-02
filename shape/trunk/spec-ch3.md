@@ -209,7 +209,7 @@ Issue entities related to the specific ScopeItem entity.
 
 ### ManagedItemCollection
 
-A managed item collection is a collection of managed items. Four kinds of such a collection are used: a plan, a report, a rist collection, and an issue collection.
+A managed item collection is a collection of managed items. Four kinds of such a collection are used: a plan, a report, a risk collection, and an issue collection.
 
 ManagedItemCollection is a super class which abstracts four kinds of collections of managed items, that is, Plan, Report, RiskCollection, and IssueCollection. A ManagedItemCollection entity must collect managed items belonging to only one project. 
 
@@ -323,8 +323,7 @@ Table 1 shows a typical progress management table. The table describes the statu
 Table 1 only shows the essential structure of real management tables.
 
 <center>
-<table border="1" style="text-align:center">
-<caption>Table 1 Example of Progress Management Table</caption>
+<table id="table-example-of-progress-management" border="1" style="text-align:center">
 <tr><th rowspan="2">Function</th><th rowspan="2" colspan="2">Sub Function</th><th colspan="2">Analysis</th><th colspan="2">Design</th><th colspan="2">Coding</th></tr>
 <tr><th>Start</th><th>End</th><th>Start</th><th>End</th><th>Start</th><th>End</th></tr>
 <tr><td rowspan="4">A</td><td rowspan="2">A1</td><td>Planned</td><td>6/4</td><td>6/11</td><td>6/12</td><td>6/19</td><td>6/20</td><td>6/27</td></tr>
@@ -333,10 +332,11 @@ Table 1 only shows the essential structure of real management tables.
 <tr><td>Actual</td><td>6/4</td><td>6/12</td><td>6/13</td><td>6/20</td><td>6/21</td><td>6/26</td></tr>
 <tr><td rowspan="2">B</td><td rowspan="2">B1</td><td>Planned</td><td>6/4</td><td>6/11</td><td>6/12</td><td>6/19</td><td>6/20</td><td>6/27</td></tr>
 <tr><td>Actual</td><td>6/4</td><td>6/12</td><td>6/13</td><td>6/20</td><td>6/21</td><td>6/28</td></tr>
+<caption>Table 1 Example of Progress Management Table</caption>
 </table>
 </center>
 
-<a href='#fig-example-project-model'></a> illustrates the corresponding project-specific model. Function and Sub Function are subclasses of ScopeItem, and the Analysis, Design, and Coding activities are subclasses of WorkItem. A Function is decomposed into a collection of Sub Functions which have three kinds of required WorkItems for implementation. This structure indicates that all project management data in Table 1 can be represented as instances of the PROMCODE Domain Model classes of ScopeItem and WorkItem.
+<a href="#fig-example-project-model"></a> illustrates the corresponding project-specific model. Function and Sub Function are subclasses of ScopeItem, and the Analysis, Design, and Coding activities are subclasses of WorkItem. A Function is decomposed into a collection of Sub Functions which have three kinds of required WorkItems for implementation. This structure indicates that all project management data in Table 1 can be represented as instances of the PROMCODE Domain Model classes of ScopeItem and WorkItem.
 
 <figure id="fig-example-project-model">
 <img src="img/example-project-model.png"/>

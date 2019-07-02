@@ -58,7 +58,7 @@ In contracted delivery, an acquirer specifies the work to be performed by a supp
 of a project. Issue resources shared between an acquirer and a supplier must be managed.
 Internal issues which must be resolved by supplier alone may not be shared.
 Failure to resolve the situation may result in negative
-consequences for the Project, such as a schedule delay.""" .
+consequences for the project, such as a schedule delay.""" .
 
 :IssueCollection
 	a rdfs:Class ;
@@ -207,8 +207,7 @@ A Report resource can be created by sending an HTTP POST request to a ReportCont
 	rdfs:subClassOf :ManagedItem ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "Risk" ;
-	rdfs:comment """Risk is a subclass of ManagedItem. A Risk resource represents a potential problem that must be controlled in order to meet the objectives&#13;
-of a project. Shared risks between an acquirer and a supplier must be managed.
+	rdfs:comment """Risk is a subclass of ManagedItem. A Risk resource represents a potential problem that must be controlled in order to meet the objectives of a project. Shared risks between an acquirer and a supplier must be managed.
 Internal risks which must be resolved by a supplier alone may not be shared.
 Failure to control the situation may result in negative 
 consequences for the project, such as a schedule delay.""" .
@@ -271,7 +270,7 @@ The set of all WorkItem resources in a project may form a work breakdown structu
 	rdfs:label "actualStartDate" ;
 	rdfs:comment """actualStartDate is  either a property of a WorkItem resource or a Project resource.
 It is the actual start date of the work described by the WorkItem resource or of the project described by the Project resource.
-Its value is a date-time.""" ;
+Its value is a dateTime.""" ;
 	rdfs:domain :Project ;
 	rdfs:domain :WorkItem .
 
@@ -311,7 +310,7 @@ If the Plan resource is changed, a Report resource is submitted to the new Plan 
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "date" ;
-	rdfs:comment """date is either a property of a Measurement resource or a ManagementItemCollection resource.
+	rdfs:comment """date is a property of a Measurement resource as weel as that of a ManagementItemCollection resource.
 It is the date on which an Artifact resource is measured in case of a Measurement resource.
 For ManagementItemCollection, it is the date on which ManagedItemCollection collects ManagedItems.""" ;
 	rdfs:domain :Measurement ;	
@@ -354,10 +353,10 @@ A Risk may be identified by one or more ManagedItem resources.""" ;
 	rdfs:label "identifiedDate" ;
 	rdfs:comment """identifiedDate is an optional property of a Risk resources.
 It is the identified date of the Risk resource.
-Its value is a date-time.""" ;
+Its value is a dateTime.""" ;
 	rdfs:domain :Issue .
 
-:cincludes
+:includes
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "includes" ;
