@@ -15,9 +15,8 @@ Containers are LDP container resources. Containers MUST accept GET
 requests which returns the resource with their contents URI as
 `ldp:contains` range. 
 
-Among domain resources, a `Measure` resource is linked from the `targets` property of an `Artifact` resource and from the `observes` property of a `Measurement` resource. These properties have their representations as inline in their shape definitions. All other domain resources are represented as references when they are linked from properties of other resources. 
 
-The following table shows the summary.
+The following table shows the summary of HTTP requests to PROMCODE resources.
 
 <table class='simple' width='70%'>
  <caption>Table 3: HTTP requests for PROMCODE resources</caption>
@@ -74,14 +73,20 @@ The following table shows the summary.
  </tr>
 </table>
 
-In addition to these resources explained, there are two additional resource types used in this specification: `ManagedItem` and `ManagedItemCollection`.
+In addition to these resources, there are two additional domain resource types used in the specification: `ManagedItem` and `ManagedItemCollection`.
 These are used as "abstract class" of some domain resources.
 More specifically, `ManagedItem` is a resource type that abstracts common properties of `ScopeItem`, `WorkItem`, `Artifact`, `Issue` and `Risk`. 
 Also, `ManagedItemCollection` abstracts common properties of `Plan`, `Report`, `RiskCollection` and `IssueCollection`.
 Neither `ManagedItem` nor `ManagedItemCollection` has a container.
 These resource types are used to define "subclass resources" by extending their properties in the resource shapes of their subclass resources.
 
-When there is a link from a resource of type A to a resource of type B, an implementation may have its server supporting HTTP access to a resource of type A, but not to a resource of type B. In that case, if the resource shape of A defines the representation of the link as 'Either', the implementation can implement the link as 'inline'.  A link from a Plan resource to a ManagedItem resource of an *issue and risk server* is such an example. See [](#oasis_conformance). If the implementation decides to implement the link as 'Reference', access to the resource of type B may result in an error. it may be possible to avoid an error by using a query to run at the server.
+When a resource is linked to another resource by a property of the first resource, the representation of the property has influence on the result of an HTTP request to the first resource.
+
+If the representation is inline, a GET request to the first resource needs to return the representation of the resource that embeds the representation of the second resource. A link from an `Artifact` resource or from the `observes` property of a `Measurement` resource to a `Measure` resource is an example. 
+
+Most of other domain resources are represented as references when they are linked from properties of other resources. In that case, a GET request to the first resource returns its representation that contains URI of the second resource.
+
+When there is a link from a resource of type *A* to a resource of type *B*, an implementation may have its server supporting HTTP access to a resource of type *A*, but not to a resource of type *B*. In that case, if the resource shape of *A* defines the representation of the link as 'Either', the implementation can support the link as 'inline'.  A link from a `Plan` resource to a `ManagedItem` resource of an *issue and risk server* is such an example. See [](#conformance). If the implementation decides to implement the link as 'Reference', access to the resource of type *B* may result in an error. If the implementation supports query, it can avoid an error by running a query at the server to determine the resource types and HTTP requests supported before a HTTP request is made.  
 
 
 ## Resource Shape
