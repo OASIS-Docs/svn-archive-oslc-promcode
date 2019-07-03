@@ -118,12 +118,12 @@ A WorkItem resource can be created by sending an HTTP POST request to a WorkItem
 	rdfs:comment """A RiskContainer resource is a container for Risk resources. 
 A Risk resource can be created by sending an HTTP POST request to a RiskContainer resource.""" .
 
-:IssueConatiner
+:IssueContainer
 	a rdfs:Class ;
 	rdfs:isDefinedBy : ;
-	rdfs:label "IssueConatiner" ;
-	rdfs:comment """An IssueConatiner resource is a container for Issue resources. 
-An Issue resource can be created by sending an HTTP POST request to an IssueConatiner resource.""" .
+	rdfs:label "IssueContainer" ;
+	rdfs:comment """An IssueContainer resource is a container for Issue resources. 
+An Issue resource can be created by sending an HTTP POST request to an IssueContainer resource.""" .
 
 :Measurement
 	a rdfs:Class ;

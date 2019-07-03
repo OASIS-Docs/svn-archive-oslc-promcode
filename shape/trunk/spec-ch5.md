@@ -15,10 +15,7 @@ Containers are LDP container resources. Containers MUST accept GET
 requests which returns the resource with their contents URI as
 `ldp:contains` range. 
 
-Among domain resources, a `Measure` resource exists only inside of other domain resources, specifically, inside of 
-`Artifact` resource or a `Measurement` resource. 
-All other domain resources are represented as references for the range of
-properties. 
+Among domain resources, a `Measure` resource is linked from the `targets` property of an `Artifact` resource and from the `observes` property of a `Measurement` resource. These properties have their representations as inline in their shape definitions. All other domain resources are represented as references when they are linked from properties of other resources. 
 
 The following table shows the summary.
 
@@ -32,7 +29,7 @@ The following table shows the summary.
  </tr>
  <tr>
   <td rowspan=4>Container</td>
-  <td rowspan=4>`ProjectContainer`, `PlanContainer`, <BR>`ReportContainer`, `RiskCollectionContainer`, <BR>`IssueCollectionContainer`, `MeasureContainer`, `MeasurementContainer`, <BR>`ArtifactContainer`, `ScopeItemContainer`, <BR>`WorkItemContainer`, `RiskContainer`, <BR>`IssueConatiner`</td>
+  <td rowspan=4>`ProjectContainer`, `PlanContainer`, <BR>`ReportContainer`, `RiskCollectionContainer`, <BR>`IssueCollectionContainer`, `MeasureContainer`, `MeasurementContainer`, <BR>`ArtifactContainer`, `ScopeItemContainer`, <BR>`WorkItemContainer`, `RiskContainer`, <BR>`IssueContainer`</td>
   <td>GET(MUST)</font></td>
   <td>Returns the container resource including its ldp:contains
   contents' URI.</td>
@@ -406,7 +403,9 @@ A `Measure` resource describes an observable value used in two places, one for a
  data-include-replace='true' 
  data-include-format='html'></div> 
 
-There is a work by the OSLC working group on estimation and measurement [[EMS]]. The work, however, has not reached the level of approved standard by OSLC, and is currently inactive. PROMCODE uses its work and therefore, the definitions of `Measure` with its properties are included in the PROMCODE resource definition as well as in the vocabulary of PROMCODE.
+Note: There is a work by the OSLC working group on estimation and measurement [[EMS]]. PROMCODE uses the work in essence. However, due to the challenge of synchronizing two evolving efforts, PROMCODE decided to include necessary resources in its vocabulary of the PROMCODE namespace. 
+
+<!--The work, however, has not reached the level of approved standard by OSLC, and is currently inactive. PROMCODE uses its work and therefore, the definitions of `Measure` with its properties are included in the PROMCODE resource definition as well as in the vocabulary of PROMCODE. -->
 
 Back to [](#domain-resources)
 

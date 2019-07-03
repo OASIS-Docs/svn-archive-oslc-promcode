@@ -207,7 +207,7 @@ span.note, span.issue { padding: .1em .5em .15em; }
   <p></p>
   <h1 class="title" id="title" property="dcterms:title">OSLC PROMCODE Specification Version 1.0</h1>
   
-  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2019-07-02T07:57:57.000Z" id="x02-july-2019"><time class="dt-published" datetime="2019-07-02">02 July 2019</time></h2>
+  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2019-07-03T06:53:32.000Z" id="x03-july-2019"><time class="dt-published" datetime="2019-07-03">03 July 2019</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -1461,7 +1461,7 @@ PROMCODE LDP Containers
 <h3 aria-level="2" role="heading" id="h3_http-requests-on-promcode-resources"><span class="secno">6.1 </span>HTTP Requests on PROMCODE Resources</h3>
 <p>Class as defined in [<cite><a class="bibref" href="#bib-rdf-schema">rdf-schema</a></cite>] is used as a grouping of resources in PROMCODE. Every PROMCODE resource is a member of any class and has a type property whose value is the class it belongs to. PROMCODE resources are categorized into two kinds: containers when they are used, and domain resources. A PROMCODE server <em class="rfc2119" title="MUST">MUST</em> support GET requests to retrieve the content of PROMOCDE resources. A PROMCODE servers <em class="rfc2119" title="MAY">MAY</em> support POST request to a container resource to create a domain resource managed by the container resource. A PROMCODE server May support PUT/PATCH request to a domain resource with its URL to update the resource, and <em class="rfc2119" title="MAY">MAY</em> support DELETE request to delete the resource.</p>
 <p>Containers are LDP container resources. Containers <em class="rfc2119" title="MUST">MUST</em> accept GET requests which returns the resource with their contents URI as <code>ldp:contains</code> range.</p>
-<p>Among domain resources, a <code>Measure</code> resource exists only inside of other domain resources, specifically, inside of <code>Artifact</code> resource or a <code>Measurement</code> resource. All other domain resources are represented as references for the range of properties.</p>
+<p>Among domain resources, a <code>Measure</code> resource is linked from the <code>targets</code> property of an <code>Artifact</code> resource and from the <code>observes</code> property of a <code>Measurement</code> resource. These properties have their representations as inline in their shape definitions. All other domain resources are represented as references when they are linked from properties of other resources.</p>
 <p>The following table shows the summary.</p>
 <table class="simple" width="70%">
 <caption>
@@ -1486,7 +1486,7 @@ Operation
 Container
 </td>
 <td rowspan="4">
-<code>ProjectContainer</code>, <code>PlanContainer</code>, <br><code>ReportContainer</code>, <code>RiskCollectionContainer</code>, <br><code>IssueCollectionContainer</code>, <code>MeasureContainer</code>, <code>MeasurementContainer</code>, <br><code>ArtifactContainer</code>, <code>ScopeItemContainer</code>, <br><code>WorkItemContainer</code>, <code>RiskContainer</code>, <br><code>IssueConatiner</code>
+<code>ProjectContainer</code>, <code>PlanContainer</code>, <br><code>ReportContainer</code>, <code>RiskCollectionContainer</code>, <br><code>IssueCollectionContainer</code>, <code>MeasureContainer</code>, <code>MeasurementContainer</code>, <br><code>ArtifactContainer</code>, <code>ScopeItemContainer</code>, <br><code>WorkItemContainer</code>, <code>RiskContainer</code>, <br><code>IssueContainer</code>
 </td>
 <td>
 GET(<em class="rfc2119" title="MUST">MUST</em>)
@@ -3029,7 +3029,8 @@ Deletes the resource.
 </tr>
 
 </tbody></table>
-<p>There is a work by the OSLC working group on estimation and measurement [<cite><a class="bibref" href="#bib-EMS">EMS</a></cite>]. The work, however, has not reached the level of approved standard by OSLC, and is currently inactive. PROMCODE uses its work and therefore, the definitions of <code>Measure</code> with its properties are included in the PROMCODE resource definition as well as in the vocabulary of PROMCODE.</p>
+<p>Note: There is a work by the OSLC working group on estimation and measurement [<cite><a class="bibref" href="#bib-EMS">EMS</a></cite>]. PROMCODE uses the work in essence. However, due to the challenge of synchronizing two evolving efforts, PROMCODE decided to include necessary resources in its vocabulary of the PROMCODE namespace.</p>
+<!--The work, however, has not reached the level of approved standard by OSLC, and is currently inactive. PROMCODE uses its work and therefore, the definitions of `Measure` with its properties are included in the PROMCODE resource definition as well as in the vocabulary of PROMCODE. -->
 <p>Back to <a href="#domain-resources" class="sec-ref"><span class="secno">6.4</span> <span class="sec-title">Domain Resources</span></a></p>
 </section>
 <section id="measurement-1" class="level3" typeof="bibo:Chapter" resource="#measurement-1" rel="bibo:Chapter">
@@ -3958,7 +3959,7 @@ In contracted delivery, an acquirer specifies the work to be performed by a supp
 
 
 <section id="rdfs-classes-in-this-namespace"><h5 aria-level="4" role="heading" id="h5_rdfs-classes-in-this-namespace"><span class="secno">6.5.1.1 </span>RDFS Classes in this namespace</h5>
-<p><a href="#Artifact">Artifact</a>, <a href="#ArtifactContainer">ArtifactContainer</a>, <a href="#Issue">Issue</a>, <a href="#IssueCollection">IssueCollection</a>, <a href="#IssueCollectionContainer">IssueCollectionContainer</a>, <a href="#IssueConatiner">IssueConatiner</a>, <a href="#ManagedItem">ManagedItem</a>, <a href="#ManagedItemCollection">ManagedItemCollection</a>, <a href="#Measure">Measure</a>, <a href="#MeasureContainer">MeasureContainer</a>, <a href="#Measurement">Measurement</a>, <a href="#MeasurementContainer">MeasurementContainer</a>, <a href="#Plan">Plan</a>, <a href="#PlanContainer">PlanContainer</a>, <a href="#Project">Project</a>, <a href="#ProjectContainer">ProjectContainer</a>, <a href="#Report">Report</a>, <a href="#ReportContainer">ReportContainer</a>, <a href="#Risk">Risk</a>, <a href="#RiskCollection">RiskCollection</a>, <a href="#RiskCollectionContainer">RiskCollectionContainer</a>, <a href="#RiskContainer">RiskContainer</a>, <a href="#ScopeItem">ScopeItem</a>, <a href="#ScopeItemContainer">ScopeItemContainer</a>, <a href="#WorkItem">WorkItem</a>, <a href="#WorkItemContainer">WorkItemContainer</a></p>
+<p><a href="#Artifact">Artifact</a>, <a href="#ArtifactContainer">ArtifactContainer</a>, <a href="#Issue">Issue</a>, <a href="#IssueCollection">IssueCollection</a>, <a href="#IssueCollectionContainer">IssueCollectionContainer</a>, <a href="#IssueContainer">IssueContainer</a>, <a href="#ManagedItem">ManagedItem</a>, <a href="#ManagedItemCollection">ManagedItemCollection</a>, <a href="#Measure">Measure</a>, <a href="#MeasureContainer">MeasureContainer</a>, <a href="#Measurement">Measurement</a>, <a href="#MeasurementContainer">MeasurementContainer</a>, <a href="#Plan">Plan</a>, <a href="#PlanContainer">PlanContainer</a>, <a href="#Project">Project</a>, <a href="#ProjectContainer">ProjectContainer</a>, <a href="#Report">Report</a>, <a href="#ReportContainer">ReportContainer</a>, <a href="#Risk">Risk</a>, <a href="#RiskCollection">RiskCollection</a>, <a href="#RiskCollectionContainer">RiskCollectionContainer</a>, <a href="#RiskContainer">RiskContainer</a>, <a href="#ScopeItem">ScopeItem</a>, <a href="#ScopeItemContainer">ScopeItemContainer</a>, <a href="#WorkItem">WorkItem</a>, <a href="#WorkItemContainer">WorkItemContainer</a></p>
 </section>
 
 
@@ -4034,14 +4035,14 @@ An IssueCollection resource can be created by sending an HTTP POST request to an
 
 </section>
 
-<section typeof="bibo:Chapter" resource="#IssueConatiner" rel="bibo:Chapter" id="issueconatiner">
+<section typeof="bibo:Chapter" resource="#IssueContainer" rel="bibo:Chapter" id="issuecontainer-1">
 
-<h5 class="TML" id="IssueConatiner" aria-level="4" role="heading"><span class="secno">6.5.1.8 </span>IssueConatiner</h5>
+<h5 class="TML" id="IssueContainer" aria-level="4" role="heading"><span class="secno">6.5.1.8 </span>IssueContainer</h5>
 
-<p><verbatim>http://open-services.net/ns/promcode#IssueConatiner</verbatim></p>
-<p><em>IssueConatiner</em> is an RDFS class.</p>
-<p>An IssueConatiner resource is a container for Issue resources. 
-An Issue resource can be created by sending an HTTP POST request to an IssueConatiner resource.</p>
+<p><verbatim>http://open-services.net/ns/promcode#IssueContainer</verbatim></p>
+<p><em>IssueContainer</em> is an RDFS class.</p>
+<p>An IssueContainer resource is a container for Issue resources. 
+An Issue resource can be created by sending an HTTP POST request to an IssueContainer resource.</p>
 
 
 </section>
@@ -4441,7 +4442,7 @@ A Report resource includes Measurement resources.</p>
 
 </section>
 
-<section typeof="bibo:Chapter" resource="#issueContainer" rel="bibo:Chapter" id="issuecontainer-1">
+<section typeof="bibo:Chapter" resource="#issueContainer" rel="bibo:Chapter" id="issuecontainer-2">
 
 <h5 class="TML" id="issueContainer" aria-level="4" role="heading"><span class="secno">6.5.1.41 </span>issueContainer</h5>
 
