@@ -365,6 +365,15 @@ A Report resource includes Measurement resources.""";
 	rdfs:domain :Report ;
 	rdfs:range :Measurement .
 
+:isPartOf
+	a rdf:Property ;
+	rdfs:isDefinedBy : ;
+	rdfs:label "isPartOf" ;
+	rdfs:comment """isPartOf is a relation between a resource of type Artifact, ScopeItem or WorkItem and other resources of the same type. 
+It represents parent and child relationship of ManagedItem resources of the same type.""";
+	rdfs:domain :ManagedItem;
+	rdfs:range :ManagedItem .
+
 :issueCollectionContainer
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
@@ -413,6 +422,14 @@ A Report resource includes Measurement resources.""";
 	rdfs:domain :Project ;
 	rdfs:range :IssueContainer .
 
+:measureContainer
+	a rdf:Property ;
+	rdfs:isDefinedBy : ;
+	rdfs:label "measureContainer" ;
+	rdfs:comment """measureContainer is a relation between an Project resource and a MeasureContainer resource.""" ;
+	rdfs:domain :Artifact ;
+	rdfs:range :MeasureContainer .
+
 :measurementContainer
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
@@ -421,13 +438,13 @@ A Report resource includes Measurement resources.""";
 	rdfs:domain :Artifact ;
 	rdfs:range :MeasurementContainer .
 	
-:latestMeasurement
-	a rdf:Property ;
-	rdfs:isDefinedBy : ;
-	rdfs:label "latestMeasurement" ;
-	rdfs:comment """latestMeasurement is a relation between an Artifact resource and a Measurement resource. The Measurement resource represents the latest measurement.""" ;
-	rdfs:domain :Measurement ;
-	rdfs:range :Artifact .
+# :latestMeasurement
+#	a rdf:Property ;
+#	rdfs:isDefinedBy : ;
+#	rdfs:label "latestMeasurement" ;
+#	rdfs:comment """latestMeasurement is a relation between an Artifact resource and a Measurement resource. The Measurement resource represents the latest measurement.""" ;
+#	rdfs:domain :Measurement ;
+#	rdfs:range :Artifact .
 
 :measures 
 	a rdf:Property ;

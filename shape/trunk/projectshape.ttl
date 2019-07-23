@@ -18,6 +18,7 @@
 <#workItemContainer> ,
 <#riskContainer> ,
 <#issueContainer> ,
+<#measureContainer>,
 <#measurementContainer>,
 <#riskCollectionContainer> ,
 <#issueCollectionContainer> ,
@@ -87,7 +88,7 @@
     .
 <#actualEndDate> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:actualEndDate;
-    dcterms:description "<code>actualEndDate</code> is a property of <code>Project</code> resource that describes actual end date of the project. Its value is of type <code>xsd：dateTime</code>." ;
+    dcterms:description "<code>actualEndDate</code> is a property of a <code>Project</code> resource that describes actual end date of the project. Its value is of type <code>xsd：dateTime</code>." ;
     oslc:name "actualEndDate";
     oslc:occurs oslc:Zero-or-one;
     oslc:valueType xsd:dateTime
@@ -183,9 +184,22 @@
     oslc:readOnly true ;
     oslc:representation oslc:Reference
     .
+
+<#measureContainer> a oslc:Property ;
+    oslc:propertyDefinition oslc_promcode:measureContainer;
+    dcterms:description "<code>measurementContainer</code> is a relation between a <code>Project</code> resource and a <code>MeasureContainer</code> resource.";
+    oslc:name "measureContainer" ;
+    oslc:occurs oslc:Zero-or-one ;
+    oslc:valueType oslc:Resource ;
+    oslc:range oslc_promcode:MeasureContainer ;
+    oslc:valueShape shapebase:MeasureContainer ;
+    oslc:readOnly true ;
+    oslc:representation oslc:Reference
+    .
+
 <#measurementContainer> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:measurementContainer;
-    dcterms:description "<code>measurementContainer</code> is a relation between an <code>Project</code> resource and a <code>MeasurementContainer</code> resource.";
+    dcterms:description "<code>measurementContainer</code> is a relation between a <code>Project</code> resource and a <code>MeasurementContainer</code> resource.";
     oslc:name "measurementContainer" ;
     oslc:occurs oslc:Zero-or-one ;
     oslc:valueType oslc:Resource ;

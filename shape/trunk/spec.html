@@ -207,7 +207,7 @@ span.note, span.issue { padding: .1em .5em .15em; }
   <p></p>
   <h1 class="title" id="title" property="dcterms:title">OSLC PROMCODE Specification Version 1.0</h1>
   
-  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2019-07-03T09:19:02.000Z" id="x03-july-2019"><time class="dt-published" datetime="2019-07-03">03 July 2019</time></h2>
+  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2019-07-23T05:55:36.000Z" id="x23-july-2019"><time class="dt-published" datetime="2019-07-23">23 July 2019</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -398,7 +398,7 @@ for above guidance.</p>
 Collaborative Software Development
 </span></figcaption>
 </figure>
-<p>To meet the goal, the PROMCODE specification defines a solution of two layers as illustrated in Fig. 2. The left-hand column represents the project management space and right-hand column does the corresponding OSLC Resource Definition in RDF [<cite><a class="bibref" href="#bib-rdf11-concepts">rdf11-concepts</a></cite>]. The upper layer is the PROMCODE Specification and the lower layer is the Project-Specific Definitions. The PROMCODE Domain Model is an abstract definition of the structure of the project management data to be exchanged. The PROMCODE Domain Model is formulated for contracted delivery, derived from the project management knowledge [<cite><a class="bibref" href="#bib-PMBOK5">PMBOK5</a></cite>] and practices of contracted delivery of software [<cite><a class="bibref" href="#bib-PROMCODE13">PROMCODE13</a></cite>], [<cite><a class="bibref" href="#bib-PROMCODE14">PROMCODE14</a></cite>]. The PROMCODE Resource Definition is a representation of the PROMCODE Domain Model in terms of OSLC Resource Definition in RDF. For a specific project, the PROMCODE Domain Model is specialized to the Project-Specific Model, which extends the PROMCODE Domain Model. Similarly, the PROMCODE Resource Definition is specialized to the Project-Specific Resource Definition for a specific project. By this framework, different data in the different project management tools can be exchanged through the Project-Specific Resource Definition.</p>
+<p>To meet the goal, the PROMCODE specification defines a solution of two layers as illustrated in Fig. 2. The left-hand column represents the project management space and right-hand column does the corresponding OSLC Resource Definition in RDF [<cite><a class="bibref" href="#bib-rdf11-concepts">rdf11-concepts</a></cite>]. The upper layer is the PROMCODE specification and the lower layer is the Project-Specific Definitions. The PROMCODE Domain Model is an abstract definition of the structure of the project management data to be exchanged. The PROMCODE Domain Model is formulated for contracted delivery, derived from the project management knowledge [<cite><a class="bibref" href="#bib-PMBOK5">PMBOK5</a></cite>] and practices of contracted delivery of software [<cite><a class="bibref" href="#bib-PROMCODE13">PROMCODE13</a></cite>], [<cite><a class="bibref" href="#bib-PROMCODE14">PROMCODE14</a></cite>]. The PROMCODE Resource Definition is a representation of the PROMCODE Domain Model in terms of OSLC Resource Definition in RDF. For a specific project, the PROMCODE Domain Model is specialized to the Project-Specific Model, which extends the PROMCODE Domain Model. Similarly, the PROMCODE Resource Definition is specialized to the Project-Specific Resource Definition for a specific project. By this framework, different data in the different project management tools can be exchanged through the Project-Specific Resource Definition.</p>
 <figure id="fig-solution-framework">
 <img src="img/PROMCODESolutionFramework.png" width="60%">
 <figcaption>Fig. <span class="figno">2</span> <span class="fig-title">
@@ -1394,7 +1394,7 @@ Example of Project-Specific Model for Quality Management
 <section id="promcode-service-specification" class="level1" typeof="bibo:Chapter" resource="#promcode-service-specification" rel="bibo:Chapter">
 <!--OddPage--><h2 aria-level="1" role="heading" id="h2_promcode-service-specification"><span class="secno">5. </span>PROMCODE Service Specification</h2>
 <p>PROMCODE services are the services that can be used to exchange project management data defined by the PROMCODE resource definitions to be given in Chapter 6.</p>
-<p>PROMCODE specification is based on OSLC Core 3.0 [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>]. PROMCODE servers and clients <em class="rfc2119" title="MUST">MUST</em> be compliant with both the [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>] specification and the PROMCODE specification, and <em class="rfc2119" title="SHOULD">SHOULD</em> follow all the guidelines and recommendations in both of these specifications.</p>
+<p>The PROMCODE specification is based on OSLC Core 3.0 [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>]. PROMCODE servers and clients <em class="rfc2119" title="MUST">MUST</em> be compliant with both the [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>] specification and the PROMCODE specification, and <em class="rfc2119" title="SHOULD">SHOULD</em> follow all the guidelines and recommendations in both of these specifications.</p>
 <p>The following sections describe further restrictions and guidance on the requirements of [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>].</p>
 <section id="namespaces" class="level2" typeof="bibo:Chapter" resource="#namespaces" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_namespaces"><span class="secno">5.1 </span>Namespaces</h3>
@@ -2279,7 +2279,7 @@ Deletes the resource.
   <td>dateTime</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td><code>actualEndDate</code> is a property of <code>Project</code> resource that describes actual end date of the project. Its value is of type <code>xsd：dateTime</code>.</td>
+  <td><code>actualEndDate</code> is a property of a <code>Project</code> resource that describes actual end date of the project. Its value is of type <code>xsd：dateTime</code>.</td>
 </tr>
 
 <tr>
@@ -2323,13 +2323,23 @@ Deletes the resource.
 </tr>
 
 <tr>
+  <td><code>oslc_promcode:measureContainer</code></td>
+  <td>Zero-or-one</td>
+  <td>true</td>
+  <td>Resource</td>
+  <td>Reference</td>
+  <td><code>oslc_promcode:MeasureContainer</code></td>
+  <td><code>measurementContainer</code> is a relation between a <code>Project</code> resource and a <code>MeasureContainer</code> resource.</td>
+</tr>
+
+<tr>
   <td><code>oslc_promcode:measurementContainer</code></td>
   <td>Zero-or-one</td>
   <td>true</td>
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:MeasurementContainer</code></td>
-  <td><code>measurementContainer</code> is a relation between an <code>Project</code> resource and a <code>MeasurementContainer</code> resource.</td>
+  <td><code>measurementContainer</code> is a relation between a <code>Project</code> resource and a <code>MeasurementContainer</code> resource.</td>
 </tr>
 
 <tr>
@@ -3965,7 +3975,7 @@ In contracted delivery, an acquirer specifies the work to be performed by a supp
 
 
 <section id="rdf-properties-in-this-namespace"><h5 aria-level="4" role="heading" id="h5_rdf-properties-in-this-namespace"><span class="secno">6.5.1.2 </span>RDF Properties in this namespace</h5>
-<p><a href="#actualEndDate">actualEndDate</a>, <a href="#actualSize">actualSize</a>, <a href="#actualStartDate">actualStartDate</a>, <a href="#artifactContainer">artifactContainer</a>, <a href="#belongsTo">belongsTo</a>, <a href="#collects">collects</a>, <a href="#correspondsTo">correspondsTo</a>, <a href="#date">date</a>, <a href="#identifiedBy">identifiedBy</a>, <a href="#identifiedDate">identifiedDate</a>, <a href="#includes">includes</a>, <a href="#issueCollectionContainer">issueCollectionContainer</a>, <a href="#issueContainer">issueContainer</a>, <a href="#latestMeasurement">latestMeasurement</a>, <a href="#measurementContainer">measurementContainer</a>, <a href="#measures">measures</a>, <a href="#metric">metric</a>, <a href="#metricOfScopeItemSize">metricOfScopeItemSize</a>, <a href="#observes">observes</a>, <a href="#planContainer">planContainer</a>, <a href="#plannedEndDate">plannedEndDate</a>, <a href="#plannedSize">plannedSize</a>, <a href="#plannedStartDate">plannedStartDate</a>, <a href="#producedFor">producedFor</a>, <a href="#raisedBy">raisedBy</a>, <a href="#raisedDate">raisedDate</a>, <a href="#reportContainer">reportContainer</a>, <a href="#representedBy">representedBy</a>, <a href="#requiredBy">requiredBy</a>, <a href="#riskCollectionContainer">riskCollectionContainer</a>, <a href="#riskContainer">riskContainer</a>, <a href="#scopeItemContainer">scopeItemContainer</a>, <a href="#sequenceNumber">sequenceNumber</a>, <a href="#stateOfIssue">stateOfIssue</a>, <a href="#stateOfRisk">stateOfRisk</a>, <a href="#targets">targets</a>, <a href="#unitOfMeasure">unitOfMeasure</a>, <a href="#unitOfScopeItemSize">unitOfScopeItemSize</a>, <a href="#value">value</a>, <a href="#workItemContainer">workItemContainer</a></p>
+<p><a href="#actualEndDate">actualEndDate</a>, <a href="#actualSize">actualSize</a>, <a href="#actualStartDate">actualStartDate</a>, <a href="#artifactContainer">artifactContainer</a>, <a href="#belongsTo">belongsTo</a>, <a href="#collects">collects</a>, <a href="#correspondsTo">correspondsTo</a>, <a href="#date">date</a>, <a href="#identifiedBy">identifiedBy</a>, <a href="#identifiedDate">identifiedDate</a>, <a href="#includes">includes</a>, <a href="#isPartOf">isPartOf</a>, <a href="#issueCollectionContainer">issueCollectionContainer</a>, <a href="#issueContainer">issueContainer</a>, <a href="#measureContainer">measureContainer</a>, <a href="#measurementContainer">measurementContainer</a>, <a href="#measures">measures</a>, <a href="#metric">metric</a>, <a href="#metricOfScopeItemSize">metricOfScopeItemSize</a>, <a href="#observes">observes</a>, <a href="#planContainer">planContainer</a>, <a href="#plannedEndDate">plannedEndDate</a>, <a href="#plannedSize">plannedSize</a>, <a href="#plannedStartDate">plannedStartDate</a>, <a href="#producedFor">producedFor</a>, <a href="#raisedBy">raisedBy</a>, <a href="#raisedDate">raisedDate</a>, <a href="#reportContainer">reportContainer</a>, <a href="#representedBy">representedBy</a>, <a href="#requiredBy">requiredBy</a>, <a href="#riskCollectionContainer">riskCollectionContainer</a>, <a href="#riskContainer">riskContainer</a>, <a href="#scopeItemContainer">scopeItemContainer</a>, <a href="#sequenceNumber">sequenceNumber</a>, <a href="#stateOfIssue">stateOfIssue</a>, <a href="#stateOfRisk">stateOfRisk</a>, <a href="#targets">targets</a>, <a href="#unitOfMeasure">unitOfMeasure</a>, <a href="#unitOfScopeItemSize">unitOfScopeItemSize</a>, <a href="#value">value</a>, <a href="#workItemContainer">workItemContainer</a></p>
 </section>
 
 
@@ -4431,9 +4441,21 @@ A Report resource includes Measurement resources.</p>
 
 </section>
 
+<section typeof="bibo:Chapter" resource="#isPartOf" rel="bibo:Chapter" id="ispartof">
+
+<h5 class="TML" id="isPartOf" aria-level="4" role="heading"><span class="secno">6.5.1.40 </span>isPartOf</h5>
+
+<p><verbatim>http://open-services.net/ns/promcode#isPartOf</verbatim></p>
+<p><em>isPartOf</em> is an RDF property.</p>
+<p>isPartOf is a relation between a resource of type Artifact, ScopeItem or WorkItem and other resources of the same type. 
+It represents parent and child relationship of resources of the same type.</p>
+
+
+</section>
+
 <section typeof="bibo:Chapter" resource="#issueCollectionContainer" rel="bibo:Chapter" id="issuecollectioncontainer-2">
 
-<h5 class="TML" id="issueCollectionContainer" aria-level="4" role="heading"><span class="secno">6.5.1.40 </span>issueCollectionContainer</h5>
+<h5 class="TML" id="issueCollectionContainer" aria-level="4" role="heading"><span class="secno">6.5.1.41 </span>issueCollectionContainer</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#issueCollectionContainer</verbatim></p>
 <p><em>issueCollectionContainer</em> is an RDF property.</p>
@@ -4444,7 +4466,7 @@ A Report resource includes Measurement resources.</p>
 
 <section typeof="bibo:Chapter" resource="#issueContainer" rel="bibo:Chapter" id="issuecontainer-2">
 
-<h5 class="TML" id="issueContainer" aria-level="4" role="heading"><span class="secno">6.5.1.41 </span>issueContainer</h5>
+<h5 class="TML" id="issueContainer" aria-level="4" role="heading"><span class="secno">6.5.1.42 </span>issueContainer</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#issueContainer</verbatim></p>
 <p><em>issueContainer</em> is an RDF property.</p>
@@ -4453,20 +4475,20 @@ A Report resource includes Measurement resources.</p>
 
 </section>
 
-<section typeof="bibo:Chapter" resource="#latestMeasurement" rel="bibo:Chapter" id="latestmeasurement">
+<section typeof="bibo:Chapter" resource="#measureContainer" rel="bibo:Chapter" id="measurecontainer-2">
 
-<h5 class="TML" id="latestMeasurement" aria-level="4" role="heading"><span class="secno">6.5.1.42 </span>latestMeasurement</h5>
+<h5 class="TML" id="measureContainer" aria-level="4" role="heading"><span class="secno">6.5.1.43 </span>measureContainer</h5>
 
-<p><verbatim>http://open-services.net/ns/promcode#latestMeasurement</verbatim></p>
-<p><em>latestMeasurement</em> is an RDF property.</p>
-<p>latestMeasurement is a relation between an Artifact resource and a Measurement resource. The Measurement resource represents the latest measurement.</p>
+<p><verbatim>http://open-services.net/ns/promcode#measureContainer</verbatim></p>
+<p><em>measureContainer</em> is an RDF property.</p>
+<p>measureContainer is a relation between an Project resource and a MeasureContainer resource.</p>
 
 
 </section>
 
 <section typeof="bibo:Chapter" resource="#measurementContainer" rel="bibo:Chapter" id="measurementcontainer-2">
 
-<h5 class="TML" id="measurementContainer" aria-level="4" role="heading"><span class="secno">6.5.1.43 </span>measurementContainer</h5>
+<h5 class="TML" id="measurementContainer" aria-level="4" role="heading"><span class="secno">6.5.1.44 </span>measurementContainer</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#measurementContainer</verbatim></p>
 <p><em>measurementContainer</em> is an RDF property.</p>
@@ -4477,7 +4499,7 @@ A Report resource includes Measurement resources.</p>
 
 <section typeof="bibo:Chapter" resource="#measures" rel="bibo:Chapter" id="measures-1">
 
-<h5 class="TML" id="measures" aria-level="4" role="heading"><span class="secno">6.5.1.44 </span>measures</h5>
+<h5 class="TML" id="measures" aria-level="4" role="heading"><span class="secno">6.5.1.45 </span>measures</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#measures</verbatim></p>
 <p><em>measures</em> is an RDF property.</p>
@@ -4489,7 +4511,7 @@ A Measurement measures an Artifact.</p>
 
 <section typeof="bibo:Chapter" resource="#metric" rel="bibo:Chapter" id="metric-1">
 
-<h5 class="TML" id="metric" aria-level="4" role="heading"><span class="secno">6.5.1.45 </span>metric</h5>
+<h5 class="TML" id="metric" aria-level="4" role="heading"><span class="secno">6.5.1.46 </span>metric</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#metric</verbatim></p>
 <p><em>metric</em> is an RDF property.</p>
@@ -4501,7 +4523,7 @@ It defines the type of size of Measure. </p>
 
 <section typeof="bibo:Chapter" resource="#metricOfScopeItemSize" rel="bibo:Chapter" id="metricofscopeitemsize">
 
-<h5 class="TML" id="metricOfScopeItemSize" aria-level="4" role="heading"><span class="secno">6.5.1.46 </span>metricOfScopeItemSize</h5>
+<h5 class="TML" id="metricOfScopeItemSize" aria-level="4" role="heading"><span class="secno">6.5.1.47 </span>metricOfScopeItemSize</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#metricOfScopeItemSize</verbatim></p>
 <p><em>metricOfScopeItemSize</em> is an RDF property.</p>
@@ -4513,7 +4535,7 @@ It defines a metric of a size which all the ScopeItem resources in the project r
 
 <section typeof="bibo:Chapter" resource="#observes" rel="bibo:Chapter" id="observes-1">
 
-<h5 class="TML" id="observes" aria-level="4" role="heading"><span class="secno">6.5.1.47 </span>observes</h5>
+<h5 class="TML" id="observes" aria-level="4" role="heading"><span class="secno">6.5.1.48 </span>observes</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#observes</verbatim></p>
 <p><em>observes</em> is an RDF property.</p>
@@ -4525,7 +4547,7 @@ One Measurement observes zero or many Measures.</p>
 
 <section typeof="bibo:Chapter" resource="#planContainer" rel="bibo:Chapter" id="plancontainer-2">
 
-<h5 class="TML" id="planContainer" aria-level="4" role="heading"><span class="secno">6.5.1.48 </span>planContainer</h5>
+<h5 class="TML" id="planContainer" aria-level="4" role="heading"><span class="secno">6.5.1.49 </span>planContainer</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#planContainer</verbatim></p>
 <p><em>planContainer</em> is an RDF property.</p>
@@ -4536,7 +4558,7 @@ One Measurement observes zero or many Measures.</p>
 
 <section typeof="bibo:Chapter" resource="#plannedEndDate" rel="bibo:Chapter" id="plannedenddate">
 
-<h5 class="TML" id="plannedEndDate" aria-level="4" role="heading"><span class="secno">6.5.1.49 </span>plannedEndDate</h5>
+<h5 class="TML" id="plannedEndDate" aria-level="4" role="heading"><span class="secno">6.5.1.50 </span>plannedEndDate</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#plannedEndDate</verbatim></p>
 <p><em>plannedEndDate</em> is an RDF property.</p>
@@ -4549,7 +4571,7 @@ Its value is a dateTime.</p>
 
 <section typeof="bibo:Chapter" resource="#plannedSize" rel="bibo:Chapter" id="plannedsize">
 
-<h5 class="TML" id="plannedSize" aria-level="4" role="heading"><span class="secno">6.5.1.50 </span>plannedSize</h5>
+<h5 class="TML" id="plannedSize" aria-level="4" role="heading"><span class="secno">6.5.1.51 </span>plannedSize</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#plannedSize</verbatim></p>
 <p><em>plannedSize</em> is an RDF property.</p>
@@ -4560,7 +4582,7 @@ Its value is a dateTime.</p>
 
 <section typeof="bibo:Chapter" resource="#plannedStartDate" rel="bibo:Chapter" id="plannedstartdate">
 
-<h5 class="TML" id="plannedStartDate" aria-level="4" role="heading"><span class="secno">6.5.1.51 </span>plannedStartDate</h5>
+<h5 class="TML" id="plannedStartDate" aria-level="4" role="heading"><span class="secno">6.5.1.52 </span>plannedStartDate</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#plannedStartDate</verbatim></p>
 <p><em>plannedStartDate</em> is an RDF property.</p>
@@ -4573,7 +4595,7 @@ Its value is a dateTime.</p>
 
 <section typeof="bibo:Chapter" resource="#producedFor" rel="bibo:Chapter" id="producedfor">
 
-<h5 class="TML" id="producedFor" aria-level="4" role="heading"><span class="secno">6.5.1.52 </span>producedFor</h5>
+<h5 class="TML" id="producedFor" aria-level="4" role="heading"><span class="secno">6.5.1.53 </span>producedFor</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#producedFor</verbatim></p>
 <p><em>producedFor</em> is an RDF property.</p>
@@ -4585,7 +4607,7 @@ Artifact resources are produced as deliverables of the scope defined by a ScopeI
 
 <section typeof="bibo:Chapter" resource="#raisedBy" rel="bibo:Chapter" id="raisedby">
 
-<h5 class="TML" id="raisedBy" aria-level="4" role="heading"><span class="secno">6.5.1.53 </span>raisedBy</h5>
+<h5 class="TML" id="raisedBy" aria-level="4" role="heading"><span class="secno">6.5.1.54 </span>raisedBy</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#raisedBy</verbatim></p>
 <p><em>raisedBy</em> is an RDF property.</p>
@@ -4597,7 +4619,7 @@ An Issue may be raised by one or more ManagedItem resources.</p>
 
 <section typeof="bibo:Chapter" resource="#raisedDate" rel="bibo:Chapter" id="raiseddate">
 
-<h5 class="TML" id="raisedDate" aria-level="4" role="heading"><span class="secno">6.5.1.54 </span>raisedDate</h5>
+<h5 class="TML" id="raisedDate" aria-level="4" role="heading"><span class="secno">6.5.1.55 </span>raisedDate</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#raisedDate</verbatim></p>
 <p><em>raisedDate</em> is an RDF property.</p>
@@ -4610,7 +4632,7 @@ Its value is a dateTime.</p>
 
 <section typeof="bibo:Chapter" resource="#reportContainer" rel="bibo:Chapter" id="reportcontainer-2">
 
-<h5 class="TML" id="reportContainer" aria-level="4" role="heading"><span class="secno">6.5.1.55 </span>reportContainer</h5>
+<h5 class="TML" id="reportContainer" aria-level="4" role="heading"><span class="secno">6.5.1.56 </span>reportContainer</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#reportContainer</verbatim></p>
 <p><em>reportContainer</em> is an RDF property.</p>
@@ -4621,7 +4643,7 @@ Its value is a dateTime.</p>
 
 <section typeof="bibo:Chapter" resource="#representedBy" rel="bibo:Chapter" id="representedby">
 
-<h5 class="TML" id="representedBy" aria-level="4" role="heading"><span class="secno">6.5.1.56 </span>representedBy</h5>
+<h5 class="TML" id="representedBy" aria-level="4" role="heading"><span class="secno">6.5.1.57 </span>representedBy</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#representedBy</verbatim></p>
 <p><em>representedBy</em> is an RDF property.</p>
@@ -4635,7 +4657,7 @@ This person may or may not actually do the required work.</p>
 
 <section typeof="bibo:Chapter" resource="#requiredBy" rel="bibo:Chapter" id="requiredby">
 
-<h5 class="TML" id="requiredBy" aria-level="4" role="heading"><span class="secno">6.5.1.57 </span>requiredBy</h5>
+<h5 class="TML" id="requiredBy" aria-level="4" role="heading"><span class="secno">6.5.1.58 </span>requiredBy</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#requiredBy</verbatim></p>
 <p><em>requiredBy</em> is an RDF property.</p>
@@ -4648,7 +4670,7 @@ A WorkItem resource may also be required to implement the scope described by a S
 
 <section typeof="bibo:Chapter" resource="#riskCollectionContainer" rel="bibo:Chapter" id="riskcollectioncontainer-2">
 
-<h5 class="TML" id="riskCollectionContainer" aria-level="4" role="heading"><span class="secno">6.5.1.58 </span>riskCollectionContainer</h5>
+<h5 class="TML" id="riskCollectionContainer" aria-level="4" role="heading"><span class="secno">6.5.1.59 </span>riskCollectionContainer</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#riskCollectionContainer</verbatim></p>
 <p><em>riskCollectionContainer</em> is an RDF property.</p>
@@ -4659,7 +4681,7 @@ A WorkItem resource may also be required to implement the scope described by a S
 
 <section typeof="bibo:Chapter" resource="#riskContainer" rel="bibo:Chapter" id="riskcontainer-2">
 
-<h5 class="TML" id="riskContainer" aria-level="4" role="heading"><span class="secno">6.5.1.59 </span>riskContainer</h5>
+<h5 class="TML" id="riskContainer" aria-level="4" role="heading"><span class="secno">6.5.1.60 </span>riskContainer</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#riskContainer</verbatim></p>
 <p><em>riskContainer</em> is an RDF property.</p>
@@ -4670,7 +4692,7 @@ A WorkItem resource may also be required to implement the scope described by a S
 
 <section typeof="bibo:Chapter" resource="#scopeItemContainer" rel="bibo:Chapter" id="scopeitemcontainer-2">
 
-<h5 class="TML" id="scopeItemContainer" aria-level="4" role="heading"><span class="secno">6.5.1.60 </span>scopeItemContainer</h5>
+<h5 class="TML" id="scopeItemContainer" aria-level="4" role="heading"><span class="secno">6.5.1.61 </span>scopeItemContainer</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#scopeItemContainer</verbatim></p>
 <p><em>scopeItemContainer</em> is an RDF property.</p>
@@ -4681,7 +4703,7 @@ A WorkItem resource may also be required to implement the scope described by a S
 
 <section typeof="bibo:Chapter" resource="#sequenceNumber" rel="bibo:Chapter" id="sequencenumber">
 
-<h5 class="TML" id="sequenceNumber" aria-level="4" role="heading"><span class="secno">6.5.1.61 </span>sequenceNumber</h5>
+<h5 class="TML" id="sequenceNumber" aria-level="4" role="heading"><span class="secno">6.5.1.62 </span>sequenceNumber</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#sequenceNumber</verbatim></p>
 <p><em>sequenceNumber</em> is an RDF property.</p>
@@ -4692,7 +4714,7 @@ A WorkItem resource may also be required to implement the scope described by a S
 
 <section typeof="bibo:Chapter" resource="#stateOfIssue" rel="bibo:Chapter" id="stateofissue">
 
-<h5 class="TML" id="stateOfIssue" aria-level="4" role="heading"><span class="secno">6.5.1.62 </span>stateOfIssue</h5>
+<h5 class="TML" id="stateOfIssue" aria-level="4" role="heading"><span class="secno">6.5.1.63 </span>stateOfIssue</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#stateOfIssue</verbatim></p>
 <p><em>stateOfIssue</em> is an RDF property.</p>
@@ -4704,7 +4726,7 @@ The State resource defines a set of values which represent the state of an issue
 
 <section typeof="bibo:Chapter" resource="#stateOfRisk" rel="bibo:Chapter" id="stateofrisk">
 
-<h5 class="TML" id="stateOfRisk" aria-level="4" role="heading"><span class="secno">6.5.1.63 </span>stateOfRisk</h5>
+<h5 class="TML" id="stateOfRisk" aria-level="4" role="heading"><span class="secno">6.5.1.64 </span>stateOfRisk</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#stateOfRisk</verbatim></p>
 <p><em>stateOfRisk</em> is an RDF property.</p>
@@ -4716,7 +4738,7 @@ The State resource defines a set of values which represent the state of a Risk r
 
 <section typeof="bibo:Chapter" resource="#targets" rel="bibo:Chapter" id="targets-1">
 
-<h5 class="TML" id="targets" aria-level="4" role="heading"><span class="secno">6.5.1.64 </span>targets</h5>
+<h5 class="TML" id="targets" aria-level="4" role="heading"><span class="secno">6.5.1.65 </span>targets</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#targets</verbatim></p>
 <p><em>targets</em> is an RDF property.</p>
@@ -4727,7 +4749,7 @@ The State resource defines a set of values which represent the state of a Risk r
 
 <section typeof="bibo:Chapter" resource="#unitOfMeasure" rel="bibo:Chapter" id="unitofmeasure">
 
-<h5 class="TML" id="unitOfMeasure" aria-level="4" role="heading"><span class="secno">6.5.1.65 </span>unitOfMeasure</h5>
+<h5 class="TML" id="unitOfMeasure" aria-level="4" role="heading"><span class="secno">6.5.1.66 </span>unitOfMeasure</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#unitOfMeasure</verbatim></p>
 <p><em>unitOfMeasure</em> is an RDF property.</p>
@@ -4740,7 +4762,7 @@ If an acquirer sums up the same type of measures in a report, the value should b
 
 <section typeof="bibo:Chapter" resource="#unitOfScopeItemSize" rel="bibo:Chapter" id="unitofscopeitemsize">
 
-<h5 class="TML" id="unitOfScopeItemSize" aria-level="4" role="heading"><span class="secno">6.5.1.66 </span>unitOfScopeItemSize</h5>
+<h5 class="TML" id="unitOfScopeItemSize" aria-level="4" role="heading"><span class="secno">6.5.1.67 </span>unitOfScopeItemSize</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#unitOfScopeItemSize</verbatim></p>
 <p><em>unitOfScopeItemSize</em> is an RDF property.</p>
@@ -4753,7 +4775,7 @@ It defines a volume of size which all the ScopeItem resources in the project ref
 
 <section typeof="bibo:Chapter" resource="#value" rel="bibo:Chapter" id="value-1">
 
-<h5 class="TML" id="value" aria-level="4" role="heading"><span class="secno">6.5.1.67 </span>value</h5>
+<h5 class="TML" id="value" aria-level="4" role="heading"><span class="secno">6.5.1.68 </span>value</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#value</verbatim></p>
 <p><em>value</em> is an RDF property.</p>
@@ -4765,7 +4787,7 @@ It is either the actual value of a Measurement resource or a target value of an 
 
 <section typeof="bibo:Chapter" resource="#workItemContainer" rel="bibo:Chapter" id="workitemcontainer-2">
 
-<h5 class="TML" id="workItemContainer" aria-level="4" role="heading"><span class="secno">6.5.1.68 </span>workItemContainer</h5>
+<h5 class="TML" id="workItemContainer" aria-level="4" role="heading"><span class="secno">6.5.1.69 </span>workItemContainer</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#workItemContainer</verbatim></p>
 <p><em>workItemContainer</em> is an RDF property.</p>
@@ -5027,10 +5049,10 @@ Environment of Use Cases
 <p>In this chapter, the following tools are used to illustrate the systems and data flow sequences.</p>
 <dl>
 <dt>PROMCODE server</dt>
-<dd>A PROMCODE full server which supports OSLC PROMCODE services defined in OSLC PROMCODE Interface Specification Version 1.0. It supports the POST and PUT method to create and update PROMCODE resources. Both the acquirer and the supplier have an access to the common PROMCODE server. <br> <br>
+<dd>A PROMCODE full server that supports OSLC PROMCODE services defined in the PROMCODE Specification. It supports the POST and PUT methods to create and update PROMCODE resources. Both the acquirer and the supplier have an access to the common PROMCODE server. <br> <br>
 </dd>
 <dt>PROMCODE client</dt>
-<dd>A PROMCODE client which provides the user with an interface for the following operations. The acquirer and the supplier must install a PROMCODE client in each environment:
+<dd>A PROMCODE client that provides the user with the capability of invoking the following operations. The acquirer and the supplier must install a PROMCODE client in each environment:
 </dd>
 </dl>
 <ul>
@@ -5073,7 +5095,7 @@ Status Value: http://example.com/project/status#closed</code></pre></div>
 <h3 aria-level="2" role="heading" id="h3_scenarios"><span class="secno">A.3 </span>Scenarios</h3>
 <section id="project-planning-1" class="level3" typeof="bibo:Chapter" resource="#project-planning-1" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_project-planning-1"><span class="secno">A.3.1 </span>Project Planning</h4>
-<p>This scenario illustrates how OSLC PROMCODE 1.0 can be used in the process of project planning. The corresponding use case scenario is described in <a href="#project-planning" class="sec-ref"><span class="secno">7.3</span> <span class="sec-title">Project Planning</span></a>.</p>
+<p>This scenario illustrates how the PROMCODE services can be used in the process of project planning. The corresponding use case scenario is described in <a href="#project-planning" class="sec-ref"><span class="secno">7.3</span> <span class="sec-title">Project Planning</span></a>.</p>
 <p>Project planning is the first phase in the lifecycle of a project.</p>
 <section id="scenario" class="level4" typeof="bibo:Chapter" resource="#scenario" rel="bibo:Chapter">
 <h5 aria-level="4" role="heading" id="h5_scenario"><span class="secno">A.3.1.1 </span>Scenario</h5>
@@ -5191,10 +5213,10 @@ Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Length: 0 </code></pre></div>
 <p>The next step is to create <code>ScopeItem</code> resources, <code>WorkItem</code> resources, and <code>Artifact</code> resources for the <code>Plan</code> resource PN1.</p>
 <ol start="10" type="1">
-<li>The acquirer creates all <code>ScopeItem</code> resources, <code>WorkItem</code> resources, and <code>Artifact</code> resources for PN1. In many cases, information on these resources and their relationships is summarized with spreadsheet like the following. <br> A color in the heading rows indicates the type of resources described by each column; green for <code>ScopeItem</code> resources, orange for <code>Artifact</code> resources and blue for <code>WorkItem</code> resources. In this sample spreadsheet, a very simple case is considered in which a single <code>Artifact</code> is produced for each <code>ScopeItem</code>, i.e., there is a single <code>Artifact</code> resource that is linked to each <code>ScopeItem</code> resource with <code>producedFor</code> link. Similarly, for each <code>ScopeItem</code> resource and therefore for each <code>Artifact</code> resource, it is assumed that there is a single coding <code>WorkItem</code> resource and also a single testing <code>WorkItem</code> resource, respectively. Then, an entire row that has a <code>ScopeItem</code> resource also contains all of the <code>Artifact</code> resource that is linked to the <code>ScopeItem</code> resource, and two <code>WorkItem</code> resources, i.e., the coding <code>WorkItem</code> resource and the testing <code>WorkItem</code> resource related to the <code>Artifact</code> resource.</li>
+<li>The acquirer creates all <code>ScopeItem</code> resources, <code>WorkItem</code> resources, and <code>Artifact</code> resources for PN1. In many cases, information on these resources and their relationships is summarized with spreadsheet like the following. <br> A color in the heading rows indicates the type of resources described by each column; green for <code>ScopeItem</code> resources, orange for <code>Artifact</code> resources and blue for <code>WorkItem</code> resources. In this sample spreadsheet, a very simple case is considered in which a single <code>Artifact</code> is produced for each <code>ScopeItem</code>, i.e., there is a single <code>Artifact</code> resource that is linked to each <code>ScopeItem</code> resource with <code>producedFor</code> link. Similarly, for each <code>ScopeItem</code> resource and therefore for each <code>Artifact</code> resource, it is assumed that there is a single coding <code>WorkItem</code> resource and also a single testing <code>WorkItem</code> resource, respectively. Then, an entire row that has a <code>ScopeItem</code> resource also contains the <code>Artifact</code> resource that are linked to the <code>ScopeItem</code> resource, and two <code>WorkItem</code> resources that are linked to the <code>Artifact</code> resource, i.e., the <code>WorkItem</code> resource for testing and the <code>WorkItem</code> resource for unit test.</li>
 </ol>
 <figure id="fig-data-xls">
-<img src="img/data-xls.png" style="width:auto">
+<img src="img/data-xls.png" style="width:100%">
 <figcaption>Fig. <span class="figno">10</span> <span class="fig-title">
 Data in the PROMCODE client
 </span></figcaption>
@@ -5370,9 +5392,7 @@ Project Planning
 </section>
 <section id="project-start-1" class="level3" typeof="bibo:Chapter" resource="#project-start-1" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_project-start-1"><span class="secno">A.3.2 </span>Project Start</h4>
-<p>This scenario illustrates how OSLC PROMCODE 1.0 may be used for starting a project. The corresponding use case scenario is described in <a href="#project-start" class="fig-ref">Fig. <span class="figno">12</span> <span class="fig-title">
-Project Start
-</span></a>.</p>
+<p>This scenario illustrates how OSLC PROMCODE 1.0 may be used for starting a project. The corresponding use case scenario is described in <a href="#project-start" class="sec-ref"><span class="secno">7.4.1</span> <span class="sec-title">Project Start</span></a>.</p>
 <p>Project start is the first phase of the project execution and control use case.</p>
 <section id="scenario-1" class="level4" typeof="bibo:Chapter" resource="#scenario-1" rel="bibo:Chapter">
 <h5 aria-level="4" role="heading" id="h5_scenario-1"><span class="secno">A.3.2.1 </span>Scenario</h5>
@@ -5473,7 +5493,7 @@ ETag: W/'123456785'
 <section id="summary-sequence-diagram-1" class="level4" typeof="bibo:Chapter" resource="#summary-sequence-diagram-1" rel="bibo:Chapter">
 <h5 aria-level="4" role="heading" id="h5_summary-sequence-diagram-1"><span class="secno">A.3.2.2 </span>Summary Sequence Diagram</h5>
 <p>The following sequence diagram summarizes Project Start scenario:</p>
-<figure id="project-start">
+<figure id="fig-project-start">
 <img src="img/project-start-with-promcode.png" style="width:90%">
 <figcaption>Fig. <span class="figno">12</span> <span class="fig-title">
 Project Start
@@ -5483,7 +5503,7 @@ Project Start
 </section>
 <section id="status-reporting-1" class="level3" typeof="bibo:Chapter" resource="#status-reporting-1" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_status-reporting-1"><span class="secno">A.3.3 </span>Status Reporting</h4>
-<p>This scenario illustrates how OSLC PROMCODE 1.0 can be used in the process of status reporting. The corresponding use case scenario is described in <a href="#status-reporting" class="sec-ref"><span class="secno">7.4.2</span> <span class="sec-title">Status Reporting</span></a>.</p>
+<p>This scenario illustrates how the PROMCODE services can be used in the process of status reporting. The corresponding use case scenario is described in <a href="#status-reporting" class="sec-ref"><span class="secno">7.4.2</span> <span class="sec-title">Status Reporting</span></a>.</p>
 <section id="scenario-2" class="level4" typeof="bibo:Chapter" resource="#scenario-2" rel="bibo:Chapter">
 <h5 aria-level="4" role="heading" id="h5_scenario-2"><span class="secno">A.3.3.1 </span>Scenario</h5>
 <p>First, the supplier retrieves <code>Plan</code> resource PN1 and <code>ScopeItem</code> resources, <code>WorkItem</code> resources and <code>Artifact</code> resources that are associated with PN1.</p>
@@ -5587,7 +5607,6 @@ Content-Length: 0 </code></pre></div>
 <ol start="14" type="1">
 <li>The PROMCODE client submits an HTTP PUT request to the PROMCODE server to update <code>Report</code> resource RP1 to include the <code>Measurement</code> resource as well as to update other resources in the report.</li>
 </ol>
-<p>The content of resources</p>
 <div class="example"><div class="example-title"><span>Example 37</span>: Report resource</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
 @prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
@@ -5637,7 +5656,7 @@ Content-Length: 0 </code></pre></div>
 </section>
 <section id="summary-sequence-diagram-2" class="level4" typeof="bibo:Chapter" resource="#summary-sequence-diagram-2" rel="bibo:Chapter">
 <h5 aria-level="4" role="heading" id="h5_summary-sequence-diagram-2"><span class="secno">A.3.3.2 </span>Summary Sequence Diagram</h5>
-<p>The following sequence diagram summarizes Status reporting scenario:</p>
+<p>The following sequence diagram summarizes Status Reporting scenario:</p>
 <figure id="fig-status-reporting">
 <img src="img/revised-status-reporting.png" style="width:90%; Height:auto">
 <figcaption>Fig. <span class="figno">13</span> <span class="fig-title">
@@ -5698,7 +5717,7 @@ Content-Length: 0 </code></pre></div>
 <ol start="9" type="1">
 <li>The PROMCODE client displays the URL of <code>RiskCollection</code> RC1.</li>
 </ol>
-<p>The acquirer notifies the supplier of the URL of <code>RiskCollection</code> resource RC1, and asks the supplier to register risks.</p>
+<p>The acquirer notifies the supplier of the URL of <code>RiskCollection</code> resource RC1, and asks the supplier to register the risks.</p>
 <ol start="10" type="1">
 <li>The acquirer notifies the supplier of the URL of RC1.</li>
 </ol>
@@ -5764,9 +5783,9 @@ ETag: W/'123456787'</code></pre></div>
 <li><p>The PROMCODE client submits an HTTP GET request to the PROMCODE server, and retrieves RS1.</p></li>
 <li><p>The PROMCODE server returns RS1 to the PROMCODE client.</p></li>
 <li><p>The acquire reviews RS1 and creates a risk mitigation plan.</p></li>
-<li><p>One of the action of the plan can be to raise an issue. In that case, the acquirer can create follow the steps of Issue Management scenario.</p></li>
+<li><p>One of the action of the plan can be to raise an issue. In that case, the acquirer can create a new <code>Issue</code> resource by following the steps of Issue Management scenario.</p></li>
 <li><p>If the risk is resolved and no longer needed, the acquirer closes <code>Risk</code> RS1 by executing "Close a risk" operation on the PROMCODE client.</p></li>
-<li><p>In that case, the PROMCODE client submits an HTTP PUT request to the PROMCODE server to update the <code>statusOfRisk</code> property of RS1.</p></li>
+<li><p>In that case, the PROMCODE client submits an HTTP PUT request to the PROMCODE server to update the <code>stateOfRisk</code> property of RS1.</p></li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 46</span>: The content of Risk resource RS1</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
 @prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
@@ -5797,7 +5816,7 @@ Risk Management
 </section>
 <section id="issue-management-1" class="level3" typeof="bibo:Chapter" resource="#issue-management-1" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_issue-management-1"><span class="secno">A.3.8 </span>Issue Management</h4>
-<p>This scenario illustrates how OSLC PROMCODE 1.0 may be used in the process of issue management. The corresponding use case scenario is described in <a href="#issue-management" class="sec-ref"><span class="secno">7.4.7</span> <span class="sec-title">Issue Management</span></a></p>
+<p>This scenario illustrates how the PROMCODE services can be used in the process of issue management. The corresponding use case scenario is described in <a href="#issue-management" class="sec-ref"><span class="secno">7.4.7</span> <span class="sec-title">Issue Management</span></a></p>
 <section id="scenario-4" class="level4" typeof="bibo:Chapter" resource="#scenario-4" rel="bibo:Chapter">
 <h5 aria-level="4" role="heading" id="h5_scenario-4"><span class="secno">A.3.8.1 </span>Scenario</h5>
 <p>First, the acquirer registers an <code>IssueCollection</code> resource.</p>
@@ -5829,7 +5848,7 @@ Content-Length: 0 </code></pre></div>
 <li><p>The PROMCODE client displays the URL of IC1.</p></li>
 <li><p>The acquirer notifies the supplier of the URL of IC1.</p></li>
 </ol>
-<p>The supplier already identified issues during the project execution, then registers <code>Issue</code> resources in <code>IssueCollection</code> resource IC1.</p>
+<p>If the supplier already identified issues during the project execution, then registers <code>Issue</code> resources in <code>IssueCollection</code> resource IC1.</p>
 <ol start="7" type="1">
 <li><p>The supplier sets the URL of IC1 to the PROMCODE client.</p></li>
 <li><p>The supplier executes "Create an issue" operation for each identified issue on the PROMCODE client.</p></li>
@@ -5894,7 +5913,7 @@ ETag: W/'123456789'</code></pre></div>
 <li><p>The acquire reviews IS1.</p></li>
 <li><p>The acquire creates an issue management plan to address IS1. In some cases, it may result in the plan change and triggers execution of the Plan Change scenario.</p></li>
 <li><p>If IS1 is resolved and is no longer necessary to keep it in the issue management process, the acquirer can execute "Close an issue" operation on the PROMCODE client.</p></li>
-<li><p>In that case, the PROMCODE client changes the <code>statusOfIssue</code> property of IS1 to "Closed", and submits an HTTP PUT request to the PROMCODE server.</p></li>
+<li><p>In that case, the PROMCODE client changes the <code>stateOfIssue</code> property of IS1 to "Closed", and submits an HTTP PUT request to the PROMCODE server.</p></li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 53</span>: The content of Issue resource IS1</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
 @prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
@@ -5925,7 +5944,7 @@ Issue Management
 </section>
 <section id="plan-change-1" class="level3" typeof="bibo:Chapter" resource="#plan-change-1" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_plan-change-1"><span class="secno">A.3.9 </span>Plan Change</h4>
-<p>This scenario illustrates how OSLC PROMCODE 1.0 may be used in the process of the plan change. The corresponding use case scenario is described in <a href="#plan-change" class="sec-ref"><span class="secno">7.4.8</span> <span class="sec-title">Plan Change</span></a>.</p>
+<p>This scenario illustrates how the PROMCODE services can be used in the process of the plan change. The corresponding use case scenario is described in <a href="#plan-change" class="sec-ref"><span class="secno">7.4.8</span> <span class="sec-title">Plan Change</span></a>.</p>
 <section id="scenario-5" class="level4" typeof="bibo:Chapter" resource="#scenario-5" rel="bibo:Chapter">
 <h5 aria-level="4" role="heading" id="h5_scenario-5"><span class="secno">A.3.9.1 </span>Scenario</h5>
 <p>First, the acquirer obtains <code>Plan</code> resource PN1 and associated <code>ScopeItem</code>, <code>WorkItem</code> and <code>Artifact</code> resources.</p>
@@ -5935,7 +5954,7 @@ Issue Management
 <li><p>The PROMCODE client parses PN1 and gets the list of associated resources, such as <code>ScopeItem</code> resources, <code>WorkItem</code> resources and <code>Artifact</code> resources.</p></li>
 <li><p>The PROMCODE client then submits an HTTP GET request to the PROMCODE server and retrieve the <code>ScopeItem</code> resources, the <code>WorkItem</code> resources, the <code>Artifact</code> resources and the <code>Measurement</code> resources.</p></li>
 </ol>
-<p>Next, the acquirer updates the <code>ScopeItem</code> resources, <code>WorkItem</code> resources, <code>Artifact</code> resources and <code>Measure</code> resources for the change of plan. In some case, it may need to change some properties of the project PJ1 such as <code>plannedEndDate</code>. In the example to follow, a simple case is considered where the change is on <code>plannedSize</code> of a <code>ScopeItem</code> resource, and on <code>target</code> property of an <code>Artifact</code> resource.</p>
+<p>Next, the acquirer updates the <code>ScopeItem</code> resources, <code>WorkItem</code> resources, <code>Artifact</code> resources and <code>Measure</code> resources for the change of plan. In some cases, it may need to change some properties of the project PJ1 such as <code>plannedEndDate</code>. In the example to follow, a simple case is considered where the change is on <code>plannedSize</code> of a <code>ScopeItem</code> resource, and on <code>target</code> property of an <code>Artifact</code> resource.</p>
 <ol start="5" type="1">
 <li>The acquirer updates the resources on PROMCODE client.</li>
 </ol>
@@ -5955,7 +5974,7 @@ Issue Management
   oslc_promcode:plannedSize "25" .</code></pre></div>
 <ol start="8" type="1">
 <li>The PROMCODE client creates a content of the new <code>Measure</code> resource in RDF as a sub-resource of each <code>Artifact</code> resource.</li>
-<li>The PROMCODE client submits HTTP PUT request to the PROMCODE server to update the <code>Artifact</code> resource with new target value of code size. It is assumed that the PROMCODE server updates <code>Measure</code> resources defined in a single PUT request for updating an <code>Artifact</code> resource.</li>
+<li>The PROMCODE client submits an HTTP PUT request to the PROMCODE server to update the <code>Artifact</code> resource with new target value of code size. It is assumed that the PROMCODE server updates <code>Measure</code> resources defined in a single PUT request for updating an <code>Artifact</code> resource.</li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 55</span>: Request - updating a Measure resource in the Artifact resource</div><pre class="example"><code>PUT /pm/artifacts/2010 HTTP/1.1
 Host: example.org
@@ -5995,7 +6014,7 @@ Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 ETag: W/'123456791'</code></pre></div>
 <ol start="10" type="1">
 <li><p>The PROMCODE client creates a content of the new <code>Plan</code> resource with title "PN2" in RDF.</p></li>
-<li><p>The PROMCODE client extracts the <code>PlanContainer</code> resource from <code>Project</code> resource PJ1, and submits an HTTP POST request with the content created in step 11 to the container.</p></li>
+<li><p>The PROMCODE client extracts the <code>PlanContainer</code> resource from <code>Project</code> resource PJ1, and submits an HTTP POST request with the content created in step 10 to the container.</p></li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 57</span>: Request - creating an updated Plan resource</div><pre class="example"><code>POST /pm/projects/100/planContainer HTTP/1.1
 Host: example.org
@@ -6021,9 +6040,9 @@ Location: http://example.com/pm/plans/201
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Length: 0 </code></pre></div>
 <ol start="13" type="1">
-<li>The PROMCODE client displays the URL of <code>Plan</code> resource PN2 so that the acquirer can get the URL.</li>
+<li><p>The PROMCODE client displays the URL of <code>Plan</code> resource PN2 so that the acquirer can get the URL.</p></li>
+<li><p>Now a new <code>Plan</code> resource PN2 is created and is ready for review by the supplier. The acquirer notifies the supplier of the URL of PN2.</p></li>
 </ol>
-<p>Now a new <code>Plan</code> resource PN2 is created and is ready for review by the supplier. The acquirer notifies the supplier of the URL of PN2.</p>
 <p>Upon the notification, the supplier starts reviewing the change of the plan.</p>
 <ol start="15" type="1">
 <li><p>The supplier sets the URL of PN2 to the PROMCODE client.</p></li>

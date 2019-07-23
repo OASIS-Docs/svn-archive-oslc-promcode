@@ -35,11 +35,11 @@ In this chapter, the following tools are used to illustrate the
 systems and data flow sequences.
 
 PROMCODE server
-: A PROMCODE full server which supports OSLC PROMCODE services defined in OSLC PROMCODE Interface Specification Version 1.0. It supports the POST and PUT method to create and update PROMCODE resources. Both the acquirer and the supplier have an access to the common PROMCODE server. <br> <br>
+: A PROMCODE full server that supports OSLC PROMCODE services defined in the PROMCODE Specification. It supports the POST and PUT methods to create and update PROMCODE resources. Both the acquirer and the supplier have an access to the common PROMCODE server. <br> <br>
 
 
 PROMCODE client
-: A PROMCODE client which provides the user with an interface for the following operations. The acquirer and the supplier must install a PROMCODE client in each environment:
+: A PROMCODE client that provides the user with the capability of invoking the following operations. The acquirer and the supplier must install a PROMCODE client in each environment:
 
 -   Create a project and a plan
 -   Update a project
@@ -91,7 +91,7 @@ Status Value: http://example.com/project/status#closed
 
 ### Project Planning
 
-This scenario illustrates how OSLC PROMCODE 1.0 can be used in the
+This scenario illustrates how the PROMCODE services can be used in the
 process of project planning. 
 The corresponding use case scenario is described in [](#project-planning).
 
@@ -244,10 +244,10 @@ Content-Length: 0
 The next step is to create `ScopeItem` resources, `WorkItem` resources, and `Artifact` resources for the `Plan` resource PN1.
 
 10.  The acquirer creates all `ScopeItem` resources, `WorkItem` resources, and `Artifact` resources for PN1. In many cases, information on these resources and their relationships is summarized with spreadsheet like the following. <br>
-A color in the heading rows indicates the type of resources described by each column; green for `ScopeItem` resources, orange for `Artifact` resources and blue for `WorkItem` resources. In this sample spreadsheet, a very simple case is considered in which a single `Artifact` is produced for each `ScopeItem`, i.e., there is a single `Artifact` resource that is linked to each `ScopeItem` resource with `producedFor` link. Similarly, for each `ScopeItem` resource and therefore for each `Artifact` resource,  it is assumed that there is a single coding `WorkItem` resource and also a single testing `WorkItem` resource, respectively. Then, an entire row that has a `ScopeItem` resource also contains all of the `Artifact` resource that is linked to the `ScopeItem` resource, and two `WorkItem` resources, i.e., the coding `WorkItem` resource and the testing `WorkItem` resource related to the `Artifact` resource.
+A color in the heading rows indicates the type of resources described by each column; green for `ScopeItem` resources, orange for `Artifact` resources and blue for `WorkItem` resources. In this sample spreadsheet, a very simple case is considered in which a single `Artifact` is produced for each `ScopeItem`, i.e., there is a single `Artifact` resource that is linked to each `ScopeItem` resource with `producedFor` link. Similarly, for each `ScopeItem` resource and therefore for each `Artifact` resource,  it is assumed that there is a single coding `WorkItem` resource and also a single testing `WorkItem` resource, respectively. Then, an entire row that has a `ScopeItem` resource also contains the `Artifact` resource that are linked to the `ScopeItem` resource, and two `WorkItem` resources that are linked to the `Artifact` resource, i.e., the `WorkItem` resource for testing and the `WorkItem` resource for unit test.
 
 <figure id="fig-data-xls">
-<img src="img/data-xls.png" style="width:auto"/>
+<img src="img/data-xls.png" style="width:100%"/>
 <figcaption>Data in the PROMCODE client</figcaption>
 </figure>
 
@@ -584,7 +584,7 @@ ETag: W/'123456785'
 
 The following sequence diagram summarizes Project Start scenario:
 
-<figure id="project-start">
+<figure id="fig-project-start">
 <img src="img/project-start-with-promcode.png" style="width:90%"/>
 <figcaption>Project Start</figcaption>
 </figure>
@@ -592,7 +592,7 @@ The following sequence diagram summarizes Project Start scenario:
 
 ### Status Reporting
 
-This scenario illustrates how OSLC PROMCODE 1.0 can be used in the
+This scenario illustrates how the PROMCODE services can be used in the
 process of status reporting.
 The corresponding use case scenario is described in [](#status-reporting).
 
@@ -723,7 +723,6 @@ Content-Length: 0
 
 14. The PROMCODE client submits an HTTP PUT request to the PROMCODE server to update `Report` resource RP1 to include the `Measurement` resource as well as to update other resources in the report. 
 
-The content of resources
 
 ~~~~~{.example title="Report resource"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -785,7 +784,7 @@ Upon the notification, the acquirer starts reviewing the status of the project.
 
 #### Summary Sequence Diagram
 
-The following sequence diagram summarizes Status reporting scenario:
+The following sequence diagram summarizes Status Reporting scenario:
 
 <figure id="fig-status-reporting">
 <img src="img/revised-status-reporting.png" style="width:90%; Height:auto"/>
@@ -862,7 +861,7 @@ Content-Length: 0
 
 9. The PROMCODE client displays the URL of `RiskCollection` RC1.
 
-The acquirer notifies the supplier of the URL of `RiskCollection` resource RC1, and asks the supplier to register risks.
+The acquirer notifies the supplier of the URL of `RiskCollection` resource RC1, and asks the supplier to register the risks.
 
 10. The acquirer notifies the supplier of the URL of RC1.
 
@@ -948,11 +947,11 @@ The acquirer reviews `Risk` resources in the `RiskCollection` resource RC1 and c
 
 24. The acquire reviews RS1 and creates a risk mitigation plan.
 
-25. One of the action of the plan can be to raise an issue. In that case, the acquirer can create follow the steps of Issue Management scenario.
+25. One of the action of the plan can be to raise an issue. In that case, the acquirer can create a new `Issue` resource by following the steps of Issue Management scenario.
 
 26. If the risk is resolved and no longer needed, the acquirer closes `Risk` RS1 by executing "Close a risk" operation on the PROMCODE client.
 
-27. In that case, the PROMCODE client submits an HTTP PUT request to the PROMCODE server to update the `statusOfRisk` property of RS1.
+27. In that case, the PROMCODE client submits an HTTP PUT request to the PROMCODE server to update the `stateOfRisk` property of RS1.
 
 ~~~~~{.example title="The content of Risk resource RS1"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -983,7 +982,7 @@ The following sequence diagram summarizes Risk Management scenario:
 
 ### Issue Management
 
-This scenario illustrates how OSLC PROMCODE 1.0 may be used in the process of issue management.
+This scenario illustrates how the PROMCODE services can be used in the process of issue management.
 The corresponding use case scenario is described in [](#issue-management)
 
 #### Scenario
@@ -1025,7 +1024,7 @@ Content-Length: 0
 
 6.  The acquirer notifies the supplier of the URL of IC1.
 
-The supplier already identified issues during the project execution, then registers `Issue` resources in `IssueCollection` resource IC1.
+If the supplier already identified issues during the project execution, then registers `Issue` resources in `IssueCollection` resource IC1.
 
 7.  The supplier sets the URL of IC1 to the PROMCODE client.
 
@@ -1112,7 +1111,7 @@ The acquirer reviews `Issue` resources in the `IssueCollection` resource IC1. If
 
 23.  If IS1 is resolved and is no longer necessary to keep it in the issue management process, the acquirer can execute "Close an issue" operation on the PROMCODE client.
 
-24.  In that case, the PROMCODE client changes the `statusOfIssue` property of IS1 to "Closed", and submits an HTTP PUT request to the PROMCODE server.
+24.  In that case, the PROMCODE client changes the `stateOfIssue` property of IS1 to "Closed", and submits an HTTP PUT request to the PROMCODE server.
 
 ~~~~~{.example title="The content of Issue resource IS1"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -1144,7 +1143,7 @@ The following sequence diagram summarizes Issue Management scenario:
 
 ### Plan Change
 
-This scenario illustrates how OSLC PROMCODE 1.0 may be used in the process of the plan change.
+This scenario illustrates how the PROMCODE services can be used in the process of the plan change.
 The corresponding use case scenario is described in [](#plan-change).
 
 #### Scenario
@@ -1159,7 +1158,7 @@ First, the acquirer obtains `Plan` resource PN1 and associated `ScopeItem`, `Wor
 
 4.  The PROMCODE client then submits an HTTP GET request to the PROMCODE server and retrieve the `ScopeItem` resources, the `WorkItem` resources, the `Artifact` resources and the `Measurement` resources. 
 
-Next, the acquirer updates the `ScopeItem` resources, `WorkItem` resources, `Artifact` resources and `Measure` resources for the change of plan. In some case, it may need to change some properties of the project PJ1 such as `plannedEndDate`. In the example to follow, a simple case is considered where the change is on `plannedSize` of a `ScopeItem` resource, and on `target` property of an `Artifact` resource.
+Next, the acquirer updates the `ScopeItem` resources, `WorkItem` resources, `Artifact` resources and `Measure` resources for the change of plan. In some cases, it may need to change some properties of the project PJ1 such as `plannedEndDate`. In the example to follow, a simple case is considered where the change is on `plannedSize` of a `ScopeItem` resource, and on `target` property of an `Artifact` resource.
 
 5.  The acquirer updates the resources on PROMCODE client.
 
@@ -1182,7 +1181,7 @@ Next, the acquirer publishes the `Plan` resource to the PROMCODE server.
 ~~~~~
 
 8.  The PROMCODE client creates a content of the new `Measure` resource in RDF as a sub-resource of each `Artifact` resource.
-9.  The PROMCODE client submits HTTP PUT request to the PROMCODE server to update the `Artifact` resource with new target value of code size. It is assumed that the PROMCODE server updates `Measure` resources defined in a single PUT request for updating an `Artifact` resource.
+9.  The PROMCODE client submits an HTTP PUT request to the PROMCODE server to update the `Artifact` resource with new target value of code size. It is assumed that the PROMCODE server updates `Measure` resources defined in a single PUT request for updating an `Artifact` resource.
 
 
 ~~~~~{.example title="Request - updating a Measure resource in the Artifact resource"}
@@ -1230,7 +1229,7 @@ ETag: W/'123456791'
 10.  The PROMCODE client creates a content of the new `Plan` resource with title "PN2" in RDF.
 
 11.  The PROMCODE client extracts the `PlanContainer` resource from `Project` resource PJ1, and submits an HTTP POST request with the content
-     created in step 11 to the container.
+     created in step 10 to the container.
 
 ~~~~~{.example title="Request - creating an updated Plan resource"}
 POST /pm/projects/100/planContainer HTTP/1.1
@@ -1263,7 +1262,7 @@ Content-Length: 0
 
 13.  The PROMCODE client displays the URL of `Plan` resource PN2 so that the acquirer can get the URL.
 
-Now a new `Plan` resource PN2 is created and is ready for review by the supplier. The acquirer notifies the supplier of the URL of PN2.
+14.  Now a new `Plan` resource PN2 is created and is ready for review by the supplier. The acquirer notifies the supplier of the URL of PN2.
 
 Upon the notification, the supplier starts reviewing the change of the plan.
 

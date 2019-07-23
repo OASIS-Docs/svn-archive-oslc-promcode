@@ -37,7 +37,7 @@ The goal of the PROMCODE specification is to provide an open standard interface 
 </figure>
 
 To meet the goal, the PROMCODE specification defines a solution of two layers as illustrated in Fig. 2. 
-The left-hand column represents the project management space and right-hand column does the corresponding OSLC Resource Definition in RDF [[!rdf11-concepts]]. The upper layer is the PROMCODE Specification and the lower layer is the Project-Specific Definitions.
+The left-hand column represents the project management space and right-hand column does the corresponding OSLC Resource Definition in RDF [[!rdf11-concepts]]. The upper layer is the PROMCODE specification and the lower layer is the Project-Specific Definitions.
 The PROMCODE Domain Model is an abstract definition of the structure of the project management data to be exchanged. The PROMCODE Domain Model is formulated for contracted delivery, derived from the project management knowledge [[PMBOK5]] and practices of contracted delivery of software [[PROMCODE13]], [[PROMCODE14]].
 The PROMCODE Resource Definition is a representation of the PROMCODE Domain Model in terms of OSLC Resource Definition in RDF.
 For a specific project, the PROMCODE Domain Model is specialized to the Project-Specific Model, which extends the PROMCODE Domain Model. 
