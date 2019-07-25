@@ -38,7 +38,7 @@
 
 <#dcterms-title> a oslc:Property ;
     oslc:propertyDefinition dcterms:title ;
-    dcterms:description "A name of this <code>ManagedItemCollection</code> resource." ;
+    dcterms:description "A title string of this <code>ManagedItemCollection</code> resource." ;
     oslc:name "title" ;
     oslc:valueType rdf:XMLLiteral ;
     oslc:occurs oslc:Zero-or-one .

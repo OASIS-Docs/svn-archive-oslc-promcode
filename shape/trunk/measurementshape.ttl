@@ -36,7 +36,7 @@
 	oslc:occurs oslc:Zero-or-one .
 
 <#dcterms-date> a oslc:Property ;
-    oslc:propertyDefinition oslc_promcode:date ;
+    oslc:propertyDefinition dcterms:date ;
     dcterms:description "<code>date</code> is a property of a <code>Measurement</code> resource. It is the date on which the measurement was made.  " ;
     oslc:name "date" ;
     oslc:occurs oslc:Exactly-one ;

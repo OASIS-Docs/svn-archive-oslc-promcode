@@ -306,15 +306,15 @@ If the Plan resource is changed, a Report resource is submitted to the new Plan 
 	rdfs:domain :Report ;
 	rdfs:range :Plan .
 
-:date 
-	a rdf:Property ;
-	rdfs:isDefinedBy : ;
-	rdfs:label "date" ;
-	rdfs:comment """date is a property of a Measurement resource as weel as that of a ManagementItemCollection resource.
-It is the date on which an Artifact resource is measured in case of a Measurement resource.
-For ManagementItemCollection, it is the date on which ManagedItemCollection collects ManagedItems.""" ;
-	rdfs:domain :Measurement ;	
-	rdfs:domain :ManagedItemCollection .	
+#:date 
+#	a rdf:Property ;
+#	rdfs:isDefinedBy : ;
+#	rdfs:label "date" ;
+#	rdfs:comment """date is a property of a Measurement resource as weel as that of a ManagedItemCollection resource.
+#It is the date on which an Artifact resource is measured in case of a Measurement resource.
+#For ManagedItemCollection, it is the date on which ManagedItemCollection collects ManagedItems.""" ;
+#	rdfs:domain :Measurement ;	
+#	rdfs:domain :ManagedItemCollection .	
 
 #:definedFor
 #	a rdf:Property ;
@@ -628,12 +628,12 @@ It is a unit of volume.
 It defines a volume of size which all the ScopeItem resources in the project refer to. """ ;
 	rdfs:domain :Project .
 
-:value 
+:valueOfMeasure 
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
-	rdfs:label "value" ;
-	rdfs:comment """value is a property of a Measure resource.
-It is either the actual value of a Measurement resource or a target value of an Artifact resource.""" ;
+	rdfs:label "valueOfMeasure" ;
+	rdfs:comment """valueOfMeasure is a property of a Measure resource.""";
+#It is either the actual value of a Measurement resource or a target value of an Artifact resource.""" ;
 	rdfs:domain :Measure .
 
 	

@@ -207,7 +207,7 @@ span.note, span.issue { padding: .1em .5em .15em; }
   <p></p>
   <h1 class="title" id="title" property="dcterms:title">OSLC PROMCODE Specification Version 1.0</h1>
   
-  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2019-07-23T05:55:36.000Z" id="x23-july-2019"><time class="dt-published" datetime="2019-07-23">23 July 2019</time></h2>
+  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2019-07-25T02:01:27.000Z" id="x25-july-2019"><time class="dt-published" datetime="2019-07-25">25 July 2019</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -2995,7 +2995,7 @@ Deletes the resource.
   <td>XMLLiteral</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A name of this <code>Measure</code> resource.</td>
+  <td>A title string of this <code>Measure</code> resource.</td>
 </tr>
 
 <tr>
@@ -3019,13 +3019,13 @@ Deletes the resource.
 </tr>
 
 <tr>
-  <td><code>oslc_promcode:value</code></td>
+  <td><code>oslc_promcode:valueOfMeasure</code></td>
   <td>Exactly-one</td>
   <td>unspecified</td>
   <td>decimal</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td><code>value</code> is a property of a <code>Measure</code> resource. It is either the actual value of a <code>Measurement</code> resource or the target value of an <code>Artifact</code> resource.</td>
+  <td><code>valueOfMeasure</code> is a property that represents a value for the <code>Measure</code> resource.</td>
 </tr>
 
 <tr>
@@ -3072,6 +3072,16 @@ Deletes the resource.
 <tbody>
 
 <tr>
+  <td><code>dcterms:date</code></td>
+  <td>Exactly-one</td>
+  <td>unspecified</td>
+  <td>dateTime</td>
+  <td>N/A</td>
+  <td>Unspecified</td>
+  <td><code>date</code> is a property of a <code>Measurement</code> resource. It is the date on which the measurement was made.  </td>
+</tr>
+
+<tr>
   <td><code>dcterms:description</code></td>
   <td>Zero-or-one</td>
   <td>unspecified</td>
@@ -3089,16 +3099,6 @@ Deletes the resource.
   <td>N/A</td>
   <td>Unspecified</td>
   <td>A unique identifier for a <code>ManagedItem</code> resource. </td>
-</tr>
-
-<tr>
-  <td><code>oslc_promcode:date</code></td>
-  <td>Exactly-one</td>
-  <td>unspecified</td>
-  <td>dateTime</td>
-  <td>N/A</td>
-  <td>Unspecified</td>
-  <td><code>date</code> is a property of a <code>Measurement</code> resource. It is the date on which the measurement was made.  </td>
 </tr>
 
 <tr>
@@ -3452,7 +3452,7 @@ Deletes the resource.
   <td>XMLLiteral</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A name of this <code>ManagedItemCollection</code> resource.</td>
+  <td>A title string of this <code>ManagedItemCollection</code> resource.</td>
 </tr>
 
 <tr>
@@ -3563,7 +3563,7 @@ Deletes the resource.
   <td>XMLLiteral</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A name of this <code>RiskCollection</code> resource.</td>
+  <td>A title string of this <code>RiskCollection</code> resource.</td>
 </tr>
 
 <tr>
@@ -3674,7 +3674,7 @@ Deletes the resource.
   <td>XMLLiteral</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A name of this <code>IssueCollection</code> resource.</td>
+  <td>A title string of this <code>IssueCollection</code> resource.</td>
 </tr>
 
 <tr>
@@ -3785,7 +3785,7 @@ Deletes the resource.
   <td>XMLLiteral</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A name of this <code>Plan</code> resource.</td>
+  <td>A title string of this <code>Plan</code> resource.</td>
 </tr>
 
 <tr>
@@ -3897,7 +3897,7 @@ Deletes the resource.
   <td>XMLLiteral</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A name of this <code>Report</code> resource.</td>
+  <td>A title string of this <code>Report</code> resource.</td>
 </tr>
 
 <tr>
@@ -3975,7 +3975,7 @@ In contracted delivery, an acquirer specifies the work to be performed by a supp
 
 
 <section id="rdf-properties-in-this-namespace"><h5 aria-level="4" role="heading" id="h5_rdf-properties-in-this-namespace"><span class="secno">6.5.1.2 </span>RDF Properties in this namespace</h5>
-<p><a href="#actualEndDate">actualEndDate</a>, <a href="#actualSize">actualSize</a>, <a href="#actualStartDate">actualStartDate</a>, <a href="#artifactContainer">artifactContainer</a>, <a href="#belongsTo">belongsTo</a>, <a href="#collects">collects</a>, <a href="#correspondsTo">correspondsTo</a>, <a href="#date">date</a>, <a href="#identifiedBy">identifiedBy</a>, <a href="#identifiedDate">identifiedDate</a>, <a href="#includes">includes</a>, <a href="#isPartOf">isPartOf</a>, <a href="#issueCollectionContainer">issueCollectionContainer</a>, <a href="#issueContainer">issueContainer</a>, <a href="#measureContainer">measureContainer</a>, <a href="#measurementContainer">measurementContainer</a>, <a href="#measures">measures</a>, <a href="#metric">metric</a>, <a href="#metricOfScopeItemSize">metricOfScopeItemSize</a>, <a href="#observes">observes</a>, <a href="#planContainer">planContainer</a>, <a href="#plannedEndDate">plannedEndDate</a>, <a href="#plannedSize">plannedSize</a>, <a href="#plannedStartDate">plannedStartDate</a>, <a href="#producedFor">producedFor</a>, <a href="#raisedBy">raisedBy</a>, <a href="#raisedDate">raisedDate</a>, <a href="#reportContainer">reportContainer</a>, <a href="#representedBy">representedBy</a>, <a href="#requiredBy">requiredBy</a>, <a href="#riskCollectionContainer">riskCollectionContainer</a>, <a href="#riskContainer">riskContainer</a>, <a href="#scopeItemContainer">scopeItemContainer</a>, <a href="#sequenceNumber">sequenceNumber</a>, <a href="#stateOfIssue">stateOfIssue</a>, <a href="#stateOfRisk">stateOfRisk</a>, <a href="#targets">targets</a>, <a href="#unitOfMeasure">unitOfMeasure</a>, <a href="#unitOfScopeItemSize">unitOfScopeItemSize</a>, <a href="#value">value</a>, <a href="#workItemContainer">workItemContainer</a></p>
+<p><a href="#actualEndDate">actualEndDate</a>, <a href="#actualSize">actualSize</a>, <a href="#actualStartDate">actualStartDate</a>, <a href="#artifactContainer">artifactContainer</a>, <a href="#belongsTo">belongsTo</a>, <a href="#collects">collects</a>, <a href="#correspondsTo">correspondsTo</a>, <a href="#identifiedBy">identifiedBy</a>, <a href="#identifiedDate">identifiedDate</a>, <a href="#includes">includes</a>, <a href="#isPartOf">isPartOf</a>, <a href="#issueCollectionContainer">issueCollectionContainer</a>, <a href="#issueContainer">issueContainer</a>, <a href="#measureContainer">measureContainer</a>, <a href="#measurementContainer">measurementContainer</a>, <a href="#measures">measures</a>, <a href="#metric">metric</a>, <a href="#metricOfScopeItemSize">metricOfScopeItemSize</a>, <a href="#observes">observes</a>, <a href="#planContainer">planContainer</a>, <a href="#plannedEndDate">plannedEndDate</a>, <a href="#plannedSize">plannedSize</a>, <a href="#plannedStartDate">plannedStartDate</a>, <a href="#producedFor">producedFor</a>, <a href="#raisedBy">raisedBy</a>, <a href="#raisedDate">raisedDate</a>, <a href="#reportContainer">reportContainer</a>, <a href="#representedBy">representedBy</a>, <a href="#requiredBy">requiredBy</a>, <a href="#riskCollectionContainer">riskCollectionContainer</a>, <a href="#riskContainer">riskContainer</a>, <a href="#scopeItemContainer">scopeItemContainer</a>, <a href="#sequenceNumber">sequenceNumber</a>, <a href="#stateOfIssue">stateOfIssue</a>, <a href="#stateOfRisk">stateOfRisk</a>, <a href="#targets">targets</a>, <a href="#unitOfMeasure">unitOfMeasure</a>, <a href="#unitOfScopeItemSize">unitOfScopeItemSize</a>, <a href="#valueOfMeasure">valueOfMeasure</a>, <a href="#workItemContainer">workItemContainer</a></p>
 </section>
 
 
@@ -4391,22 +4391,9 @@ If the Plan resource is changed, a Report resource is submitted to the new Plan 
 
 </section>
 
-<section typeof="bibo:Chapter" resource="#date" rel="bibo:Chapter" id="date-1">
-
-<h5 class="TML" id="date" aria-level="4" role="heading"><span class="secno">6.5.1.36 </span>date</h5>
-
-<p><verbatim>http://open-services.net/ns/promcode#date</verbatim></p>
-<p><em>date</em> is an RDF property.</p>
-<p>date is a property of a Measurement resource as weel as that of a ManagementItemCollection resource.
-It is the date on which an Artifact resource is measured in case of a Measurement resource.
-For ManagementItemCollection, it is the date on which ManagedItemCollection collects ManagedItems.</p>
-
-
-</section>
-
 <section typeof="bibo:Chapter" resource="#identifiedBy" rel="bibo:Chapter" id="identifiedby">
 
-<h5 class="TML" id="identifiedBy" aria-level="4" role="heading"><span class="secno">6.5.1.37 </span>identifiedBy</h5>
+<h5 class="TML" id="identifiedBy" aria-level="4" role="heading"><span class="secno">6.5.1.36 </span>identifiedBy</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#identifiedBy</verbatim></p>
 <p><em>identifiedBy</em> is an RDF property.</p>
@@ -4418,7 +4405,7 @@ A Risk may be identified by one or more ManagedItem resources.</p>
 
 <section typeof="bibo:Chapter" resource="#identifiedDate" rel="bibo:Chapter" id="identifieddate">
 
-<h5 class="TML" id="identifiedDate" aria-level="4" role="heading"><span class="secno">6.5.1.38 </span>identifiedDate</h5>
+<h5 class="TML" id="identifiedDate" aria-level="4" role="heading"><span class="secno">6.5.1.37 </span>identifiedDate</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#identifiedDate</verbatim></p>
 <p><em>identifiedDate</em> is an RDF property.</p>
@@ -4431,7 +4418,7 @@ Its value is a dateTime.</p>
 
 <section typeof="bibo:Chapter" resource="#includes" rel="bibo:Chapter" id="includes-1">
 
-<h5 class="TML" id="includes" aria-level="4" role="heading"><span class="secno">6.5.1.39 </span>includes</h5>
+<h5 class="TML" id="includes" aria-level="4" role="heading"><span class="secno">6.5.1.38 </span>includes</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#includes</verbatim></p>
 <p><em>includes</em> is an RDF property.</p>
@@ -4443,19 +4430,19 @@ A Report resource includes Measurement resources.</p>
 
 <section typeof="bibo:Chapter" resource="#isPartOf" rel="bibo:Chapter" id="ispartof">
 
-<h5 class="TML" id="isPartOf" aria-level="4" role="heading"><span class="secno">6.5.1.40 </span>isPartOf</h5>
+<h5 class="TML" id="isPartOf" aria-level="4" role="heading"><span class="secno">6.5.1.39 </span>isPartOf</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#isPartOf</verbatim></p>
 <p><em>isPartOf</em> is an RDF property.</p>
 <p>isPartOf is a relation between a resource of type Artifact, ScopeItem or WorkItem and other resources of the same type. 
-It represents parent and child relationship of resources of the same type.</p>
+It represents parent and child relationship of ManagedItem resources of the same type.</p>
 
 
 </section>
 
 <section typeof="bibo:Chapter" resource="#issueCollectionContainer" rel="bibo:Chapter" id="issuecollectioncontainer-2">
 
-<h5 class="TML" id="issueCollectionContainer" aria-level="4" role="heading"><span class="secno">6.5.1.41 </span>issueCollectionContainer</h5>
+<h5 class="TML" id="issueCollectionContainer" aria-level="4" role="heading"><span class="secno">6.5.1.40 </span>issueCollectionContainer</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#issueCollectionContainer</verbatim></p>
 <p><em>issueCollectionContainer</em> is an RDF property.</p>
@@ -4466,7 +4453,7 @@ It represents parent and child relationship of resources of the same type.</p>
 
 <section typeof="bibo:Chapter" resource="#issueContainer" rel="bibo:Chapter" id="issuecontainer-2">
 
-<h5 class="TML" id="issueContainer" aria-level="4" role="heading"><span class="secno">6.5.1.42 </span>issueContainer</h5>
+<h5 class="TML" id="issueContainer" aria-level="4" role="heading"><span class="secno">6.5.1.41 </span>issueContainer</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#issueContainer</verbatim></p>
 <p><em>issueContainer</em> is an RDF property.</p>
@@ -4477,7 +4464,7 @@ It represents parent and child relationship of resources of the same type.</p>
 
 <section typeof="bibo:Chapter" resource="#measureContainer" rel="bibo:Chapter" id="measurecontainer-2">
 
-<h5 class="TML" id="measureContainer" aria-level="4" role="heading"><span class="secno">6.5.1.43 </span>measureContainer</h5>
+<h5 class="TML" id="measureContainer" aria-level="4" role="heading"><span class="secno">6.5.1.42 </span>measureContainer</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#measureContainer</verbatim></p>
 <p><em>measureContainer</em> is an RDF property.</p>
@@ -4488,7 +4475,7 @@ It represents parent and child relationship of resources of the same type.</p>
 
 <section typeof="bibo:Chapter" resource="#measurementContainer" rel="bibo:Chapter" id="measurementcontainer-2">
 
-<h5 class="TML" id="measurementContainer" aria-level="4" role="heading"><span class="secno">6.5.1.44 </span>measurementContainer</h5>
+<h5 class="TML" id="measurementContainer" aria-level="4" role="heading"><span class="secno">6.5.1.43 </span>measurementContainer</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#measurementContainer</verbatim></p>
 <p><em>measurementContainer</em> is an RDF property.</p>
@@ -4499,7 +4486,7 @@ It represents parent and child relationship of resources of the same type.</p>
 
 <section typeof="bibo:Chapter" resource="#measures" rel="bibo:Chapter" id="measures-1">
 
-<h5 class="TML" id="measures" aria-level="4" role="heading"><span class="secno">6.5.1.45 </span>measures</h5>
+<h5 class="TML" id="measures" aria-level="4" role="heading"><span class="secno">6.5.1.44 </span>measures</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#measures</verbatim></p>
 <p><em>measures</em> is an RDF property.</p>
@@ -4511,7 +4498,7 @@ A Measurement measures an Artifact.</p>
 
 <section typeof="bibo:Chapter" resource="#metric" rel="bibo:Chapter" id="metric-1">
 
-<h5 class="TML" id="metric" aria-level="4" role="heading"><span class="secno">6.5.1.46 </span>metric</h5>
+<h5 class="TML" id="metric" aria-level="4" role="heading"><span class="secno">6.5.1.45 </span>metric</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#metric</verbatim></p>
 <p><em>metric</em> is an RDF property.</p>
@@ -4523,7 +4510,7 @@ It defines the type of size of Measure. </p>
 
 <section typeof="bibo:Chapter" resource="#metricOfScopeItemSize" rel="bibo:Chapter" id="metricofscopeitemsize">
 
-<h5 class="TML" id="metricOfScopeItemSize" aria-level="4" role="heading"><span class="secno">6.5.1.47 </span>metricOfScopeItemSize</h5>
+<h5 class="TML" id="metricOfScopeItemSize" aria-level="4" role="heading"><span class="secno">6.5.1.46 </span>metricOfScopeItemSize</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#metricOfScopeItemSize</verbatim></p>
 <p><em>metricOfScopeItemSize</em> is an RDF property.</p>
@@ -4535,7 +4522,7 @@ It defines a metric of a size which all the ScopeItem resources in the project r
 
 <section typeof="bibo:Chapter" resource="#observes" rel="bibo:Chapter" id="observes-1">
 
-<h5 class="TML" id="observes" aria-level="4" role="heading"><span class="secno">6.5.1.48 </span>observes</h5>
+<h5 class="TML" id="observes" aria-level="4" role="heading"><span class="secno">6.5.1.47 </span>observes</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#observes</verbatim></p>
 <p><em>observes</em> is an RDF property.</p>
@@ -4547,7 +4534,7 @@ One Measurement observes zero or many Measures.</p>
 
 <section typeof="bibo:Chapter" resource="#planContainer" rel="bibo:Chapter" id="plancontainer-2">
 
-<h5 class="TML" id="planContainer" aria-level="4" role="heading"><span class="secno">6.5.1.49 </span>planContainer</h5>
+<h5 class="TML" id="planContainer" aria-level="4" role="heading"><span class="secno">6.5.1.48 </span>planContainer</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#planContainer</verbatim></p>
 <p><em>planContainer</em> is an RDF property.</p>
@@ -4558,7 +4545,7 @@ One Measurement observes zero or many Measures.</p>
 
 <section typeof="bibo:Chapter" resource="#plannedEndDate" rel="bibo:Chapter" id="plannedenddate">
 
-<h5 class="TML" id="plannedEndDate" aria-level="4" role="heading"><span class="secno">6.5.1.50 </span>plannedEndDate</h5>
+<h5 class="TML" id="plannedEndDate" aria-level="4" role="heading"><span class="secno">6.5.1.49 </span>plannedEndDate</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#plannedEndDate</verbatim></p>
 <p><em>plannedEndDate</em> is an RDF property.</p>
@@ -4571,7 +4558,7 @@ Its value is a dateTime.</p>
 
 <section typeof="bibo:Chapter" resource="#plannedSize" rel="bibo:Chapter" id="plannedsize">
 
-<h5 class="TML" id="plannedSize" aria-level="4" role="heading"><span class="secno">6.5.1.51 </span>plannedSize</h5>
+<h5 class="TML" id="plannedSize" aria-level="4" role="heading"><span class="secno">6.5.1.50 </span>plannedSize</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#plannedSize</verbatim></p>
 <p><em>plannedSize</em> is an RDF property.</p>
@@ -4582,7 +4569,7 @@ Its value is a dateTime.</p>
 
 <section typeof="bibo:Chapter" resource="#plannedStartDate" rel="bibo:Chapter" id="plannedstartdate">
 
-<h5 class="TML" id="plannedStartDate" aria-level="4" role="heading"><span class="secno">6.5.1.52 </span>plannedStartDate</h5>
+<h5 class="TML" id="plannedStartDate" aria-level="4" role="heading"><span class="secno">6.5.1.51 </span>plannedStartDate</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#plannedStartDate</verbatim></p>
 <p><em>plannedStartDate</em> is an RDF property.</p>
@@ -4595,7 +4582,7 @@ Its value is a dateTime.</p>
 
 <section typeof="bibo:Chapter" resource="#producedFor" rel="bibo:Chapter" id="producedfor">
 
-<h5 class="TML" id="producedFor" aria-level="4" role="heading"><span class="secno">6.5.1.53 </span>producedFor</h5>
+<h5 class="TML" id="producedFor" aria-level="4" role="heading"><span class="secno">6.5.1.52 </span>producedFor</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#producedFor</verbatim></p>
 <p><em>producedFor</em> is an RDF property.</p>
@@ -4607,7 +4594,7 @@ Artifact resources are produced as deliverables of the scope defined by a ScopeI
 
 <section typeof="bibo:Chapter" resource="#raisedBy" rel="bibo:Chapter" id="raisedby">
 
-<h5 class="TML" id="raisedBy" aria-level="4" role="heading"><span class="secno">6.5.1.54 </span>raisedBy</h5>
+<h5 class="TML" id="raisedBy" aria-level="4" role="heading"><span class="secno">6.5.1.53 </span>raisedBy</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#raisedBy</verbatim></p>
 <p><em>raisedBy</em> is an RDF property.</p>
@@ -4619,7 +4606,7 @@ An Issue may be raised by one or more ManagedItem resources.</p>
 
 <section typeof="bibo:Chapter" resource="#raisedDate" rel="bibo:Chapter" id="raiseddate">
 
-<h5 class="TML" id="raisedDate" aria-level="4" role="heading"><span class="secno">6.5.1.55 </span>raisedDate</h5>
+<h5 class="TML" id="raisedDate" aria-level="4" role="heading"><span class="secno">6.5.1.54 </span>raisedDate</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#raisedDate</verbatim></p>
 <p><em>raisedDate</em> is an RDF property.</p>
@@ -4632,7 +4619,7 @@ Its value is a dateTime.</p>
 
 <section typeof="bibo:Chapter" resource="#reportContainer" rel="bibo:Chapter" id="reportcontainer-2">
 
-<h5 class="TML" id="reportContainer" aria-level="4" role="heading"><span class="secno">6.5.1.56 </span>reportContainer</h5>
+<h5 class="TML" id="reportContainer" aria-level="4" role="heading"><span class="secno">6.5.1.55 </span>reportContainer</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#reportContainer</verbatim></p>
 <p><em>reportContainer</em> is an RDF property.</p>
@@ -4643,7 +4630,7 @@ Its value is a dateTime.</p>
 
 <section typeof="bibo:Chapter" resource="#representedBy" rel="bibo:Chapter" id="representedby">
 
-<h5 class="TML" id="representedBy" aria-level="4" role="heading"><span class="secno">6.5.1.57 </span>representedBy</h5>
+<h5 class="TML" id="representedBy" aria-level="4" role="heading"><span class="secno">6.5.1.56 </span>representedBy</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#representedBy</verbatim></p>
 <p><em>representedBy</em> is an RDF property.</p>
@@ -4657,7 +4644,7 @@ This person may or may not actually do the required work.</p>
 
 <section typeof="bibo:Chapter" resource="#requiredBy" rel="bibo:Chapter" id="requiredby">
 
-<h5 class="TML" id="requiredBy" aria-level="4" role="heading"><span class="secno">6.5.1.58 </span>requiredBy</h5>
+<h5 class="TML" id="requiredBy" aria-level="4" role="heading"><span class="secno">6.5.1.57 </span>requiredBy</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#requiredBy</verbatim></p>
 <p><em>requiredBy</em> is an RDF property.</p>
@@ -4670,7 +4657,7 @@ A WorkItem resource may also be required to implement the scope described by a S
 
 <section typeof="bibo:Chapter" resource="#riskCollectionContainer" rel="bibo:Chapter" id="riskcollectioncontainer-2">
 
-<h5 class="TML" id="riskCollectionContainer" aria-level="4" role="heading"><span class="secno">6.5.1.59 </span>riskCollectionContainer</h5>
+<h5 class="TML" id="riskCollectionContainer" aria-level="4" role="heading"><span class="secno">6.5.1.58 </span>riskCollectionContainer</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#riskCollectionContainer</verbatim></p>
 <p><em>riskCollectionContainer</em> is an RDF property.</p>
@@ -4681,7 +4668,7 @@ A WorkItem resource may also be required to implement the scope described by a S
 
 <section typeof="bibo:Chapter" resource="#riskContainer" rel="bibo:Chapter" id="riskcontainer-2">
 
-<h5 class="TML" id="riskContainer" aria-level="4" role="heading"><span class="secno">6.5.1.60 </span>riskContainer</h5>
+<h5 class="TML" id="riskContainer" aria-level="4" role="heading"><span class="secno">6.5.1.59 </span>riskContainer</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#riskContainer</verbatim></p>
 <p><em>riskContainer</em> is an RDF property.</p>
@@ -4692,7 +4679,7 @@ A WorkItem resource may also be required to implement the scope described by a S
 
 <section typeof="bibo:Chapter" resource="#scopeItemContainer" rel="bibo:Chapter" id="scopeitemcontainer-2">
 
-<h5 class="TML" id="scopeItemContainer" aria-level="4" role="heading"><span class="secno">6.5.1.61 </span>scopeItemContainer</h5>
+<h5 class="TML" id="scopeItemContainer" aria-level="4" role="heading"><span class="secno">6.5.1.60 </span>scopeItemContainer</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#scopeItemContainer</verbatim></p>
 <p><em>scopeItemContainer</em> is an RDF property.</p>
@@ -4703,7 +4690,7 @@ A WorkItem resource may also be required to implement the scope described by a S
 
 <section typeof="bibo:Chapter" resource="#sequenceNumber" rel="bibo:Chapter" id="sequencenumber">
 
-<h5 class="TML" id="sequenceNumber" aria-level="4" role="heading"><span class="secno">6.5.1.62 </span>sequenceNumber</h5>
+<h5 class="TML" id="sequenceNumber" aria-level="4" role="heading"><span class="secno">6.5.1.61 </span>sequenceNumber</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#sequenceNumber</verbatim></p>
 <p><em>sequenceNumber</em> is an RDF property.</p>
@@ -4714,7 +4701,7 @@ A WorkItem resource may also be required to implement the scope described by a S
 
 <section typeof="bibo:Chapter" resource="#stateOfIssue" rel="bibo:Chapter" id="stateofissue">
 
-<h5 class="TML" id="stateOfIssue" aria-level="4" role="heading"><span class="secno">6.5.1.63 </span>stateOfIssue</h5>
+<h5 class="TML" id="stateOfIssue" aria-level="4" role="heading"><span class="secno">6.5.1.62 </span>stateOfIssue</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#stateOfIssue</verbatim></p>
 <p><em>stateOfIssue</em> is an RDF property.</p>
@@ -4726,7 +4713,7 @@ The State resource defines a set of values which represent the state of an issue
 
 <section typeof="bibo:Chapter" resource="#stateOfRisk" rel="bibo:Chapter" id="stateofrisk">
 
-<h5 class="TML" id="stateOfRisk" aria-level="4" role="heading"><span class="secno">6.5.1.64 </span>stateOfRisk</h5>
+<h5 class="TML" id="stateOfRisk" aria-level="4" role="heading"><span class="secno">6.5.1.63 </span>stateOfRisk</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#stateOfRisk</verbatim></p>
 <p><em>stateOfRisk</em> is an RDF property.</p>
@@ -4738,7 +4725,7 @@ The State resource defines a set of values which represent the state of a Risk r
 
 <section typeof="bibo:Chapter" resource="#targets" rel="bibo:Chapter" id="targets-1">
 
-<h5 class="TML" id="targets" aria-level="4" role="heading"><span class="secno">6.5.1.65 </span>targets</h5>
+<h5 class="TML" id="targets" aria-level="4" role="heading"><span class="secno">6.5.1.64 </span>targets</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#targets</verbatim></p>
 <p><em>targets</em> is an RDF property.</p>
@@ -4749,7 +4736,7 @@ The State resource defines a set of values which represent the state of a Risk r
 
 <section typeof="bibo:Chapter" resource="#unitOfMeasure" rel="bibo:Chapter" id="unitofmeasure">
 
-<h5 class="TML" id="unitOfMeasure" aria-level="4" role="heading"><span class="secno">6.5.1.66 </span>unitOfMeasure</h5>
+<h5 class="TML" id="unitOfMeasure" aria-level="4" role="heading"><span class="secno">6.5.1.65 </span>unitOfMeasure</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#unitOfMeasure</verbatim></p>
 <p><em>unitOfMeasure</em> is an RDF property.</p>
@@ -4762,7 +4749,7 @@ If an acquirer sums up the same type of measures in a report, the value should b
 
 <section typeof="bibo:Chapter" resource="#unitOfScopeItemSize" rel="bibo:Chapter" id="unitofscopeitemsize">
 
-<h5 class="TML" id="unitOfScopeItemSize" aria-level="4" role="heading"><span class="secno">6.5.1.67 </span>unitOfScopeItemSize</h5>
+<h5 class="TML" id="unitOfScopeItemSize" aria-level="4" role="heading"><span class="secno">6.5.1.66 </span>unitOfScopeItemSize</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#unitOfScopeItemSize</verbatim></p>
 <p><em>unitOfScopeItemSize</em> is an RDF property.</p>
@@ -4773,21 +4760,20 @@ It defines a volume of size which all the ScopeItem resources in the project ref
 
 </section>
 
-<section typeof="bibo:Chapter" resource="#value" rel="bibo:Chapter" id="value-1">
+<section typeof="bibo:Chapter" resource="#valueOfMeasure" rel="bibo:Chapter" id="valueofmeasure">
 
-<h5 class="TML" id="value" aria-level="4" role="heading"><span class="secno">6.5.1.68 </span>value</h5>
+<h5 class="TML" id="valueOfMeasure" aria-level="4" role="heading"><span class="secno">6.5.1.67 </span>valueOfMeasure</h5>
 
-<p><verbatim>http://open-services.net/ns/promcode#value</verbatim></p>
-<p><em>value</em> is an RDF property.</p>
-<p>value is a property of a Measure resource.
-It is either the actual value of a Measurement resource or a target value of an Artifact resource.</p>
+<p><verbatim>http://open-services.net/ns/promcode#valueOfMeasure</verbatim></p>
+<p><em>valueOfMeasure</em> is an RDF property.</p>
+<p>valueOfMeasure is a property of a Measure resource.</p>
 
 
 </section>
 
 <section typeof="bibo:Chapter" resource="#workItemContainer" rel="bibo:Chapter" id="workitemcontainer-2">
 
-<h5 class="TML" id="workItemContainer" aria-level="4" role="heading"><span class="secno">6.5.1.69 </span>workItemContainer</h5>
+<h5 class="TML" id="workItemContainer" aria-level="4" role="heading"><span class="secno">6.5.1.68 </span>workItemContainer</h5>
 
 <p><verbatim>http://open-services.net/ns/promcode#workItemContainer</verbatim></p>
 <p><em>workItemContainer</em> is an RDF property.</p>
