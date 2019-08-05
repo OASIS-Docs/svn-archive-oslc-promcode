@@ -204,6 +204,7 @@ ETag: W/'123456781'
   oslc_promcode:workItemContainer <http://example.com/pm/projects/100/workItemContainer> ;
   oslc_promcode:artifactContainer <http://example.com/pm/projects/100/artifactContainer> ;
   oslc_promcode:measurementContainer <http://example.com/pm/projects/100/measurementContainer> ;
+  oslc_promcode:measureContainer <http://example.com/pm/projects/100/measureContainer> ;
   oslc_promcode:riskContainer <http://example.com/pm/projects/100/riskContainer> ;
   oslc_promcode:issueContainer <http://example.com/pm/projects/100/issueContainer> ;
   oslc_promcode:riskCollectionContainer <http://example.com/pm/projects/100/riskCollectionContainer> ;
@@ -310,6 +311,7 @@ ETag: W/'123456781'
   oslc_promcode:workItemContainer <http://example.com/pm/projects/100/workItemContainer> ;
   oslc_promcode:artifactContainer <http://example.com/pm/projects/100/artifactContainer> ;
   oslc_promcode:measurementContainer <http://example.com/pm/projects/100/measurementContainer> ;
+  oslc_promcode:measureContainer <http://example.com/pm/projects/100/measureContainer> ;
   oslc_promcode:riskContainer <http://example.com/pm/projects/100/riskContainer> ;
   oslc_promcode:issueContainer <http://example.com/pm/projects/100/issueContainer> ;
   oslc_promcode:riskCollectionContainer <http://example.com/pm/projects/100/riskCollectionContainer> ;
@@ -319,7 +321,6 @@ ETag: W/'123456781'
 
 12.  The PROMCODE client converts the contents to `ScopeItem` resources, `WorkItem` resources, and `Artifact` resources in RDF.
      The PROMCODE client also creates the contents of `Measure` resources in RDF that will be linked from each `Artifact` resource by its `targets` property with inline representation. 
-     It is assumed that the PROMCODE server creates `Measure` resources defined in a single POST request for creating an `Artifact` resource.
 
 13.  The PROMCODE client submits a set of HTTP POST requests to containers to create `ScopeItem` resources, `WorkItem` resources, and `Artifact` resources. 
      The PROMCODE server creates these `ScopeItem` resources, `WorkItem` resources, and `Artifact` resources, and returns the URLs to the PROMCODE client.
@@ -348,7 +349,33 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Length: 0 
 ~~~~~
 
-~~~~~{.example title="Request - creating an Artifact resource with Measure resources"}
+~~~~~{.example title="Request - creating a Measure resource"}
+POST /pm/projects/100/measureContainer HTTP/1.1
+Host: example.org
+Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
+Content-Type: text/turtle
+
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
+
+<>
+  a oslc_promcode:Measure ;
+  dcterms:title "ME1" ;
+  dcterms:description "Code size (kloc)" ;
+  oslc_promcode:value "10" ;
+  oslc_promcode:metricOfMeasure <http://example.com/metric#Sloc> ;
+  oslc_promcode:unitOfMeasure <http://example.com/unit#Loc> .
+~~~~~
+
+~~~~~{.example title="Response - creating a Measure resource"}
+HTTP/1.1 201 Created
+Location: http://example.com/pm/measures/6010
+Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
+Content-Length: 0 
+~~~~~
+
+
+~~~~~{.example title="Request - creating an Artifact resource"}
 POST /pm/projects/100/artifactContainer HTTP/1.1
 Host: example.org
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
@@ -362,27 +389,10 @@ Content-Type: text/turtle
   dcterms:title "AR1" ;
   dcterms:description "Source Code for UI for making a reservation" ;
   oslc_promcode:producedFor <http://example.com/pm/scopeitem/1010> ;
-  oslc_promcode:targets <#measure_1>, <#measure_2> .
-  
-<#measure_1>
-  a oslc_promcode:Measure ;
-  dcterms:title "ME1" ;
-  dcterms:description "Code size (kloc)" ;
-  oslc_promcode:value "10" ;
-  oslc_promcode:metricOfMeasure <http://example.com/metric#Sloc> ;
-  oslc_promcode:unitOfMeasure <http://example.com/unit#Loc> .
-
-<#measure_2>
-  a oslc_promcode:Measure ;
-  dcterms:title "ME2" ;
-  dcterms:description "Number of defects" ;
-  oslc_promcode:value "50" ;
-  oslc_promcode:metricOfMeasure <http://example.com/metric#Defects> ;
-  oslc_promcode:unitOfMeasure <http://example.com/unit#Defect> .
-  
+  oslc_promcode:targets <http://example.com/pm/measures/6010>, <http://example.com/pm/measures/6011> .
 ~~~~~
 
-~~~~~{.example title="Response - creating an Artifact resource with Measure resources"}
+~~~~~{.example title="Response - creating an Artifact resource"}
 HTTP/1.1 201 Created
 Location: http://example.com/pm/artifacts/2010
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
@@ -437,7 +447,8 @@ If-Match: W/'123456782'
   oslc_promcode:belongsTo <http://example.com/pm/projects/100> ;
   oslc_promcode:collects <http://example.com/pm/scopeitems/1010>, <http://example.com/pm/scopeitems/1011>, 
   				<http://example.com/pm/artifacts/2010>, <http://example.com/pm/artifacts/2011>,
-  				<http://example.com/pm/workitems/3010>, <http://example.com/pm/workitems/3011> .
+  				<http://example.com/pm/workitems/3010>, <http://example.com/pm/workitems/3011>,
+  				<http://example.com/pm/workitems/3012>, <http://example.com/pm/workitems/3013> .
 ~~~~~
 
 ~~~~~{.example title="Response - updating Plan resource PN1"}
@@ -502,6 +513,7 @@ If-Match: W/'123456781'
   oslc_promcode:workItemContainer <http://example.com/pm/projects/100/workItemContainer> ;
   oslc_promcode:artifactContainer <http://example.com/pm/projects/100/artifactContainer> ;
   oslc_promcode:measurementContainer <http://example.com/pm/projects/100/measurementContainer> ;
+  oslc_promcode:measureContainer <http://example.com/pm/projects/100/measureContainer> ;
   oslc_promcode:riskContainer <http://example.com/pm/projects/100/riskContainer> ;
   oslc_promcode:issueContainer <http://example.com/pm/projects/100/issueContainer> ;
   oslc_promcode:riskCollectionContainer <http://example.com/pm/projects/100/riskCollectionContainer> ;
@@ -548,7 +560,8 @@ ETag: W/'123456783'
   oslc_promcode:belongsTo <http://example.com/pm/projects/100> ;
   oslc_promcode:collects <http://example.com/pm/scopeitems/1010>, <http://example.com/pm/scopeitems/1011>,
   				<http://example.com/pm/artifacts/2010>, <http://example.com/pm/artifacts/2011>,
-  				<http://example.com/pm/workitems/3010>, <http://example.com/pm/workitems/3011> .
+  				<http://example.com/pm/workitems/3010>, <http://example.com/pm/workitems/3011>,
+  				<http://example.com/pm/workitems/3012>, <http://example.com/pm/workitems/3013> .
 ~~~~~
 
 8.  The PROMCODE client submits an HTTP GET request to the PROMCODE server and retrieves `ScopeItem` resources for `Plan` resource PN1.
@@ -634,8 +647,8 @@ Content-Type: text/turtle
   oslc_promcode:belongsTo <http://example.com/pm/projects/100> ;
   oslc_promcode:collects <http://example.com/pm/scopeitems/1010>, <http://example.com/pm/scopeitems/1011>,
   				<http://example.com/pm/artifacts/2010>, <http://example.com/pm/artifacts/2011>,
-  				<http://example.com/pm/workitems/3010>, <http://example.com/pm/workitems/3011> .
-  
+  				<http://example.com/pm/workitems/3010>, <http://example.com/pm/workitems/3011>,
+  				<http://example.com/pm/workitems/3012>, <http://example.com/pm/workitems/3013> .  
 ~~~~~
 
 9. The PROMCODE server returns the URL of `Report` resource RP1.
@@ -653,43 +666,43 @@ Next, the supplier updates `Report` resource RP1.
 
 11. The supplier updates the `ScopeItem` resources, `WorkItem` resources, and `Artifact` resources, and creates `Measurement` resources and `Measure` resources, based on the current status of the project.
 
-12. The PROMCODE client creates a content of the new `Measurement` resource in RDF with the update by the supplier.
-   The PROMCODE client also creates the contents of `Measure` resources in RDF that will be linked from each `Measurement` resource by its `observes` property with inline representation.
+12. The PROMCODE client creates a content of the new `Measure` resource in RDF with the update by the supplier.
 
-13. The PROMCODE client extracts the URL of the `MeasurementContainer` resource from `Project` resource PJ1, and submits
+13. The PROMCODE client extracts the URL of the `MeasureContainer` resource from `Project` resource PJ1, and submits
    HTTP POST request to the container with the content created in step 12.
 
-~~~~~{.example title="The content of the Artifact resource"}
+~~~~~{.example title="Request - creating a Measure resource"}
+POST /pm/projects/100/measureContainer HTTP/1.1
+Host: example.org
+Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
+Content-Type: text/turtle
+
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 
-<http://example.com/pm/artifacts/2010>
-  a oslc_promcode:Artifact ;
-  dcterms:identifier "2010" ;
-  dcterms:title "AR1" ;
-  dcterms:description "Source Code for UI for making a reservation" ;
-  oslc_promcode:producedFor <http://example.com/pm/scopeitem/1010> ;
-  oslc_promcode:targets <http://example.com/pm/artifacts/2010#measure_1>, <http://example.com/pm/artifacts/2010#measure_2> .
-  
-<http://example.com/pm/artifacts/2010#measure_1>
+<>
   a oslc_promcode:Measure ;
   dcterms:title "ME1" ;
   dcterms:description "Code size (kloc)" ;
-  oslc_promcode:value "10" ;
+  oslc_promcode:value "15" ;
   oslc_promcode:metricOfMeasure <http://example.com/metric#Sloc> ;
   oslc_promcode:unitOfMeasure <http://example.com/unit#Loc> .
-
-<http://example.com/pm/artifacts/2010#measure_2>
-  a oslc_promcode:Measure ;
-  dcterms:title "ME2" ;
-  dcterms:description "Number of defects" ;
-  oslc_promcode:value "50" ;
-  oslc_promcode:metricOfMeasure <http://example.com/metric#Defects> ;
-  oslc_promcode:unitOfMeasure <http://example.com/unit#Defect> .
-
 ~~~~~
 
-~~~~~{.example title="Request - creating a Measurement resource with Measure resources"}
+~~~~~{.example title="Response - creating a Measure resource"}
+HTTP/1.1 201 Created
+Location: http://example.com/pm/measures/6012
+Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
+Content-Length: 0 
+~~~~~
+
+14. The PROMCODE client creates a content of the new `Measurement` resource in RDF.
+
+15. The PROMCODE client extracts the URL of the `MeasurementContainer` resource from `Project` resource PJ1, and submits
+   HTTP POST request to the container with the content created in step 12.
+
+
+~~~~~{.example title="Request - creating a Measurement resource"}
 POST /pm/projects/100/measurementContainer HTTP/1.1
 Host: example.org
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
@@ -702,16 +715,7 @@ Content-Type: text/turtle
   a oslc_promcode:Measurement ;
   dcterms:date "2017-03-15T18:00:00Z" ;
   oslc_promcode:measures <http://example.com/pm/artifacts/2010> ;
-  oslc_promcode:observes <#measure_1> .
-  
-<#measure_1>
-  a oslc_promcode:Measure ;
-  dcterms:title "ME1" ;
-  dcterms:description "Code size (kloc)" ;
-  oslc_promcode:value "15" ;
-  oslc_promcode:metricOfMeasure <http://example.com/metric#Sloc> ;
-  oslc_promcode:unitOfMeasure <http://example.com/unit#Loc> .
-
+  oslc_promcode:observes <http://example.com/pm/measures/6012> .
 ~~~~~
 
 ~~~~~{.example title="Response - creating a Measurement resource with Measure resources"}
@@ -721,7 +725,7 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Length: 0 
 ~~~~~
 
-14. The PROMCODE client submits an HTTP PUT request to the PROMCODE server to update `Report` resource RP1 to include the `Measurement` resource as well as to update other resources in the report. 
+16. The PROMCODE client submits an HTTP PUT request to the PROMCODE server to update `Report` resource RP1 to include the `Measurement` resource as well as to update other resources in the report. 
 
 
 ~~~~~{.example title="Report resource"}
@@ -736,7 +740,8 @@ Content-Length: 0
   oslc_promcode:belongsTo <http://example.com/pm/projects/100> ;
   oslc_promcode:collects <http://example.com/pm/scopeitems/1010>, <http://example.com/pm/scopeitems/1011>,
   				<http://example.com/pm/artifacts/2010>, <http://example.com/pm/artifacts/2011>,
-  				<http://example.com/pm/workitems/3010>, <http://example.com/pm/workitems/3011> ;
+  				<http://example.com/pm/workitems/3010>, <http://example.com/pm/workitems/3011>,
+  				<http://example.com/pm/workitems/3012>, <http://example.com/pm/workitems/3013> ;
   oslc_promcode:includes <http://example.com/pm/measurements/5010> .
   
 ~~~~~
@@ -768,19 +773,19 @@ Content-Length: 0
   oslc_promcode:requiredBy <http://example.com/pm/artifacts/2010> .
 ~~~~~
 
-15. The supplier notifies the acquirer of the URL of RP1.
+17. The supplier notifies the acquirer of the URL of RP1.
 
 Upon the notification, the acquirer starts reviewing the status of the project.
 
-16. The acquirer gets the URL of RP1, then set it to the PROMCODE client.
+18. The acquirer gets the URL of RP1, then set it to the PROMCODE client.
 
-17. The PROMCODE client submits an HTTP GET request to the PROMCODE server and retrieves RP1.
+19. The PROMCODE client submits an HTTP GET request to the PROMCODE server and retrieves RP1.
 
-18. The PROMCODE client parses RP1 and gets the list of associated resources, such as `ScopeItem` resources, `WorkItem` resources and `Artifact` resources.
+20. The PROMCODE client parses RP1 and gets the list of associated resources, such as `ScopeItem` resources, `WorkItem` resources and `Artifact` resources.
 
-19. The PROMCODE client then submits an HTTP GET request to the PROMCODE server and retrieves the `ScopeItem` resources, `WorkItem` resources, `Artifact` resources, and `Measurement` resources.
+21. The PROMCODE client then submits an HTTP GET request to the PROMCODE server and retrieves the `ScopeItem` resources, `WorkItem` resources, `Artifact` resources, and `Measurement` resources.
 
-20. The acquirer reviews the resources.
+22. The acquirer reviews the resources.
 
 #### Summary Sequence Diagram
 
@@ -1180,55 +1185,30 @@ Next, the acquirer publishes the `Plan` resource to the PROMCODE server.
   oslc_promcode:plannedSize "25" .
 ~~~~~
 
-8.  The PROMCODE client creates a content of the new `Measure` resource in RDF as a sub-resource of each `Artifact` resource.
-9.  The PROMCODE client submits an HTTP PUT request to the PROMCODE server to update the `Artifact` resource with new target value of code size. It is assumed that the PROMCODE server updates `Measure` resources defined in a single PUT request for updating an `Artifact` resource.
+8.  The PROMCODE client submits an HTTP PUT request to the PROMCODE server to update the `Measure` resource with new target value of code size. 
 
-
-~~~~~{.example title="Request - updating a Measure resource in the Artifact resource"}
-PUT /pm/artifacts/2010 HTTP/1.1
-Host: example.org
-Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
-Content-Type: text/turtle
-If-Match: W/'123456790'
-
+~~~~~{.example title="The content of the Measure resource ME1"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 
-<http://example.com/pm/artifacts/2010>
-  a oslc_promcode:Artifact ;
-  dcterms:identifier "2010" ;
-  dcterms:title "AR1" ;
-  dcterms:description "Source Code for UI for making a reservation" ;
-  oslc_promcode:producedFor <http://example.com/pm/scopeitem/1010> ;
-  oslc_promcode:targets <http://example.com/pm/artifacts/2010#measure_1>, <http://example.com/pm/artifacts/2010#measure_2> .
-
-<http://example.com/pm/artifacts/2010#measure_1>
+<http://example.com/pm/measures/6010>
   a oslc_promcode:Measure ;
   dcterms:title "ME1" ;
   dcterms:description "Code size (kloc)" ;
   oslc_promcode:value "15" ;
   oslc_promcode:metricOfMeasure <http://example.com/metric#Sloc> ;
   oslc_promcode:unitOfMeasure <http://example.com/unit#Loc> .
-
-<http://example.com/pm/artifacts/2010#measure_2>
-  a oslc_promcode:Measure ;
-  dcterms:title "ME2" ;
-  dcterms:description "Number of defects" ;
-  oslc_promcode:value "50" ;
-  oslc_promcode:metricOfMeasure <http://example.com/metric#Defects> ;
-  oslc_promcode:unitOfMeasure <http://example.com/unit#Defect> .
-
 ~~~~~
 
-~~~~~{.example title="Response - updating a Measure resource in the Artifact resource"}
+~~~~~{.example title="Response - updating a Measure resource in the Measure resource"}
 HTTP/1.1 204 No Content 
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type" 
 ETag: W/'123456791'
 ~~~~~
 
-10.  The PROMCODE client creates a content of the new `Plan` resource with title "PN2" in RDF.
+9.  The PROMCODE client creates a content of the new `Plan` resource with title "PN2" in RDF.
 
-11.  The PROMCODE client extracts the `PlanContainer` resource from `Project` resource PJ1, and submits an HTTP POST request with the content
+10.  The PROMCODE client extracts the `PlanContainer` resource from `Project` resource PJ1, and submits an HTTP POST request with the content
      created in step 10 to the container.
 
 ~~~~~{.example title="Request - creating an updated Plan resource"}
@@ -1247,11 +1227,12 @@ Content-Type: text/turtle
   oslc_promcode:belongsTo <http://example.com/pm/projects/100> ;
   oslc_promcode:collects <http://example.com/pm/scopeitems/1010>, <http://example.com/pm/scopeitems/1011>, 
   				<http://example.com/pm/artifacts/2010>, <http://example.com/pm/artifacts/2011>,
-  				<http://example.com/pm/workitems/3010>, <http://example.com/pm/workitems/3011> .
+  				<http://example.com/pm/workitems/3010>, <http://example.com/pm/workitems/3011>,
+  				<http://example.com/pm/workitems/3012>, <http://example.com/pm/workitems/3013> .
 ~~~~~
 
 
-12.  The PROMCODE server returns the URL of `Plan` resource PN2.
+11.  The PROMCODE server returns the URL of `Plan` resource PN2.
 
 ~~~~~{.example title="Response - creating an updated Plan resource"}
 HTTP/1.1 201 Created
@@ -1260,23 +1241,23 @@ Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Length: 0 
 ~~~~~
 
-13.  The PROMCODE client displays the URL of `Plan` resource PN2 so that the acquirer can get the URL.
+12.  The PROMCODE client displays the URL of `Plan` resource PN2 so that the acquirer can get the URL.
 
-14.  Now a new `Plan` resource PN2 is created and is ready for review by the supplier. The acquirer notifies the supplier of the URL of PN2.
+13.  Now a new `Plan` resource PN2 is created and is ready for review by the supplier. The acquirer notifies the supplier of the URL of PN2.
 
 Upon the notification, the supplier starts reviewing the change of the plan.
 
-15.  The supplier sets the URL of PN2 to the PROMCODE client.
+14.  The supplier sets the URL of PN2 to the PROMCODE client.
 
-16.  The PROMCODE client submits an HTTP GET request to the PROMCODE server and retrieves PN2. 
+15.  The PROMCODE client submits an HTTP GET request to the PROMCODE server and retrieves PN2. 
 
-17.  The PROMCODE client parses PN2 and gets the list of associated resources, such as `ScopeItem` resources, `WorkItem` resources and `Artifact` resources.
+16.  The PROMCODE client parses PN2 and gets the list of associated resources, such as `ScopeItem` resources, `WorkItem` resources and `Artifact` resources.
 
-18.  The PROMCODE client then submits an HTTP GET request to the PROMCODE server and retrieves the `ScopeItem` resources, the `WorkItem` resources and the `Artifact` resources. 
+17.  The PROMCODE client then submits an HTTP GET request to the PROMCODE server and retrieves the `ScopeItem` resources, the `WorkItem` resources and the `Artifact` resources. 
 
-19.  The supplier reviews the resources.
+18.  The supplier reviews the resources.
 
-20.  The supplier notifies the acquirer of the result of the review.
+19.  The supplier notifies the acquirer of the result of the review.
 
 If necessary, the acquirer further updates the plan by going through the scenario again.
 
