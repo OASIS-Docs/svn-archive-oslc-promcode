@@ -8,11 +8,11 @@ For implementation based on OSLC 2.0, the resources needed are the subset of all
 ## HTTP Requests on PROMCODE Resources
 
 Class as defined in [[!rdf-schema]] is used as a grouping of resources in PROMCODE.  Every PROMCODE resource is a member of any class and has a type property whose value is the class it belongs to.  PROMCODE resources are categorized into two kinds: containers when they are used, and domain resources. A PROMCODE server MUST support GET requests to retrieve the content of PROMOCDE resources. A PROMCODE servers MAY support POST request to
-a container resource to create a domain resource managed by the container resource. A PROMCODE server May support PUT/PATCH request to a domain resource with its URL to
+a container resource to create a domain resource managed by the container resource. A PROMCODE server MAY support PUT/PATCH request to a domain resource with its URL to
 update the resource, and MAY support DELETE request to delete the resource. 
 
 Containers are LDP container resources. Containers MUST accept GET
-requests which returns the resource with their contents URI as
+requests which return the resource with their contents URI as
 `ldp:contains` range. 
 
 
@@ -95,7 +95,6 @@ In this section, a resource shape is represented in RDF+Turtle format [[!turtle-
     @prefix dcterms: <http://purl.org/dc/terms/> .
     @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
     @prefix oslc: <http://open-services.net/ns/core#> .
-    @prefix ems: <http://open-services.net/ns/ems#> .
 	@prefix ldp: <http://www.w3.org/ns/ldp#> .
 	@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 ~~~~~
@@ -537,5 +536,5 @@ Back to [](#domain-resources)
  data-include-format='html'></div>
  
 <p class="note" title="Non-normative note on sequenceNumber">
-The property sequenceNumber is motivated by the need to visually display a list of some ManagedItem resources (such as a list of ScopeItem resources, a list of some WorkItem resources,  a list of Issue resources, and so forth) by a management tool such as spreadsheet during the course of project management. When such a list is displayed, it is natural to require that a list follows some order for consistency and for a better user experience. The property is introduced for that. It is required that sequenceNumber is unique in all the resources of the same resource type of ManagedItem, i.e., ScopItem, WorkItem, Artifact, Issues and Risk. Actual values and how they are assigned are not specified by the standard.
+The property sequenceNumber is motivated by the need to visually display a list of some ManagedItem resources (such as a list of ScopeItem resources, a list of some WorkItem resources,  a list of Issue resources, and so forth) by a management tool such as spreadsheet during the course of project management. When such a list is displayed, it is natural to require that a list follows some order for consistency and for a better user experience. The property is introduced for that. It is required that sequenceNumber is unique in all the resources of the same resource type of ManagedItem, i.e., ScopItem, WorkItem, Artifact, Issues and Risk. Actual values and how they are assigned are not specified by the PROMCODE specification.
 </p>

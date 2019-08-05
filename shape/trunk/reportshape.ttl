@@ -25,7 +25,7 @@
     
 <#correspondsTo> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:correspondsTo ;
-    dcterms:description "<code>correspondsTo</code> is a relation between a <code>Report</code> resource and a <code>Plan</code> resource. A <code>Report</code> resource has at most one <code>correspondsTo</code> relation to the corresponding a <code>Plan</code> resource. If the plan is changed, a report needs to be linked to the a new plan." ;
+    dcterms:description "<code>correspondsTo</code> is a relation between a <code>Report</code> resource and a <code>Plan</code> resource. A <code>Report</code> resource has at most one <code>correspondsTo</code> relation to the corresponding a <code>Plan</code> resource. If the plan is changed and a new <code>Plan</code> resource is created, the <code>Report</code> may need to be linked to the new <code>Plan</code> resource." ;
     oslc:name "correspondsTo" ;
     oslc:occurs oslc:Zero-or-one;
     oslc:valueType oslc:Resource ;
@@ -88,7 +88,7 @@
 
 <#collects> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:collects;
-    dcterms:description "<code>collects</code> is a relation between the <code>Report</code> resource and other resources of type <code>Scopeitem</code>, <code>Workitem</code> and <code>Artifact</code>. The <code>Report</code> resource collects a subset of resources collected by the <code>Plan</code> resource that is linked by <code>correspondsTo</code> property." ;
+    dcterms:description "<code>collects</code> is a relation between the <code>Report</code> resource and resources of type <code>Scopeitem</code>, <code>Workitem</code> and <code>Artifact</code>. The <code>Report</code> resource collects a subset of resources collected by the <code>Plan</code> resource that is linked by <code>correspondsTo</code> property." ;
     oslc:name "collects" ;
     oslc:valueType oslc:Resource ;
     oslc:occurs oslc:Zero-or-many ;

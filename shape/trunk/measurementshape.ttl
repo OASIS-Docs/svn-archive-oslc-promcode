@@ -23,7 +23,7 @@
 
 <#dcterms-identifier> a oslc:Property ;
     oslc:propertyDefinition dcterms:identifier ;
-    dcterms:description "A unique identifier for a <code>ManagedItem</code> resource. ";
+    dcterms:description "A unique identifier for the <code>Measurement</code> resource. ";
 	oslc:name "identifier" ;
 	oslc:valueType xsd:string ;
 	oslc:occurs oslc:Exactly-one .

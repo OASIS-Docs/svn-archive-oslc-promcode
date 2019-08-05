@@ -56,7 +56,7 @@ In contracted delivery, an acquirer specifies the work to be performed by a supp
 	rdfs:label "Issue" ;
 	rdfs:comment """Issue is a subclass of ManagedItem. An Issue resource represents a situation that must be resolved in order to meet the objectives
 of a project. Issue resources shared between an acquirer and a supplier must be managed.
-Internal issues which must be resolved by supplier alone may not be shared.
+Internal issues which must be resolved by a supplier alone may not be shared.
 Failure to resolve the situation may result in negative
 consequences for the project, such as a schedule delay.""" .
 
@@ -66,7 +66,7 @@ consequences for the project, such as a schedule delay.""" .
 	rdfs:isDefinedBy : ;
 	rdfs:label "IssueCollection" ;
 	rdfs:comment """IssueCollection is a subclass of ManagedItemCollection. An IssueCollection resource is a collection of Issue resources. Once an Issue resource is collected, it continues to be included in the collection regardless of its state value.
-A collection  may also collect all Issues resources to be shared in the project on a specific date, It also may collect certain Issues resources of some categories, such as certain status, priority, those related to a ScopeItem resource, and so on.""" .
+A collection  may also collect all Issues resources to be shared in the project on a specific date. It also may collect certain Issues resources of some categories, such as certain status, priority, those related to a ScopeItem resource, and so on.""" .
 
 :IssueCollectionContainer
 	a rdfs:Class ;
@@ -209,7 +209,7 @@ A Report resource can be created by sending an HTTP POST request to a ReportCont
 	rdfs:label "Risk" ;
 	rdfs:comment """Risk is a subclass of ManagedItem. A Risk resource represents a potential problem that must be controlled in order to meet the objectives of a project. Shared risks between an acquirer and a supplier must be managed.
 Internal risks which must be resolved by a supplier alone may not be shared.
-Failure to control the situation may result in negative 
+Failure to control the potential problem may result in negative 
 consequences for the project, such as a schedule delay.""" .
 
 :RiskCollection
@@ -301,8 +301,8 @@ An IssueCollection resource collects only Issue resources and a RiskCollection c
 	rdfs:isDefinedBy : ;
 	rdfs:label "correspondsTo" ;
 	rdfs:comment """correspondsTo is a relation between a Plan resource and a Report resource. 
-	A Report resource has at most one correspondsTo relation to the corresponding a Plan resource.
-If the Plan resource is changed, a Report resource is submitted to the new Plan resource.""" ;
+	A Report resource has at most one correspondsTo relation to a Plan resource.
+If a new Plan resource is created, a Report resource may need to be related to the new Plan resource.""" ;
 	rdfs:domain :Report ;
 	rdfs:range :Plan .
 
@@ -351,7 +351,7 @@ A Risk may be identified by one or more ManagedItem resources.""" ;
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "identifiedDate" ;
-	rdfs:comment """identifiedDate is an optional property of a Risk resources.
+	rdfs:comment """identifiedDate is an optional property of a Risk resource.
 It is the identified date of the Risk resource.
 Its value is a dateTime.""" ;
 	rdfs:domain :Issue .
@@ -460,7 +460,7 @@ A Measurement measures an Artifact.""" ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "metric" ;
 	rdfs:comment """metric is a relation between a Measure resource and a Metric resource.
-It defines the type of size of Measure. """ ;
+It defines a metric of Measure. """ ;
 	rdfs:domain :Measure .
 	
 :metricOfScopeItemSize
@@ -468,7 +468,7 @@ It defines the type of size of Measure. """ ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "metricOfScopeItemSize" ;
 	rdfs:comment """metricOfScopeItemSize is a relation between a Project resource and a Metric resource.
-It defines a metric of a size which all the ScopeItem resources in the project refer to. """ ;
+It defines a metric of the size which all the ScopeItem resources in the project refer to. """ ;
 	rdfs:domain :Project .
 
 :observes 
@@ -624,15 +624,14 @@ If an acquirer sums up the same type of measures in a report, the value should b
 	rdfs:isDefinedBy : ;
 	rdfs:label "unitOfScopeItemSize" ;
 	rdfs:comment """unitOfScopeItemSize is a relation between a Project resource and a UnitOfMeasure resource. 
-It is a unit of volume. 
-It defines a volume of size which all the ScopeItem resources in the project refer to. """ ;
+It defines a unit of size which all the ScopeItem resources refer to in the project. """ ;
 	rdfs:domain :Project .
 
 :valueOfMeasure 
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "valueOfMeasure" ;
-	rdfs:comment """valueOfMeasure is a property of a Measure resource.""";
+	rdfs:comment """valueOfMeasure is a property that represents a value for a Measure resource.""";
 #It is either the actual value of a Measurement resource or a target value of an Artifact resource.""" ;
 	rdfs:domain :Measure .
 

@@ -51,7 +51,7 @@
     .
 <#actualEndDate> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:actualEndDate;
-    dcterms:description "<code>actualStartDate</code> is a property of a <code>WorkItem</code> resource. It is the actual end date of the work item. Its value is of type <code>xsd：dateTime</code>." ;
+    dcterms:description "<code>actualEndDate</code> is a property of a <code>WorkItem</code> resource. It is the actual end date of the work item. Its value is of type <code>xsd：dateTime</code>." ;
     oslc:name "actualEndDate" ;
     oslc:valueType xsd:dateTime ;
     oslc:occurs oslc:Zero-or-one

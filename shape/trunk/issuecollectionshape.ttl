@@ -66,7 +66,7 @@
 
 <#belongsTo> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:belongsTo ;
-    dcterms:description "<code>belongsTo</code> is a relation between the <code>IssueCollection</code> resource and a <code>Project</code> resource. An acquirer and/a supplier may have multiple projects in operation. The Project resource linked is used to identify the project this <code>IssuCollection</code> resource belongs to. " ;
+    dcterms:description "<code>belongsTo</code> is a relation between the <code>IssueCollection</code> resource and a <code>Project</code> resource. An acquirer and a supplier may have multiple projects in operation. The Project resource linked is used to identify the project this <code>IssuCollection</code> resource belongs to. " ;
     oslc:name "belongsTo" ;
     oslc:valueType oslc:Resource ;
     oslc:range oslc_promcode:Project ;
