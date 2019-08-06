@@ -1,0 +1,36 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix oslc: <http://open-services.net/ns/core#> .
+@prefix ldp: <http://www.w3.org/ns/ldp#> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
+@prefix shapebase: <http://open-services.net/ns/promcode/shapes/1.0/> .
+
+@base <http://open-services.net/ns/promcode/shapes/1.0/MeasurementContainer>.
+
+<> a oslc:ResourceShape ;
+    dcterms:title "Shape resource of a <code>MeasureContainer</code> resource."^^rdf:XMLLiteral ;
+    oslc:describes oslc_promcode:MeasureContainer ;
+    oslc:property <#contains>,
+        <#rdf-type>
+    .
+<#contains> a oslc:Property ;
+    oslc:propertyDefinition ldp:contains ;
+    dcterms:description "<code>ldp:contains</code> is a relation between a <code>MeasureContainer</code> resource and a <code>Measure</code> resource.";
+    oslc:name "contains" ;
+    oslc:occurs oslc:Zero-or-many ;
+    oslc:valueType oslc:Resource ;
+    oslc:range oslc_promcode:Measure;
+    oslc:valueShape shapebase:Measure ;
+    oslc:representation oslc:Reference
+    .
+<#rdf-type> a oslc:Property ;
+    oslc:name "type" ;
+    oslc:range rdfs:Class ;
+    oslc:propertyDefinition rdf:type  ;
+    oslc:occurs oslc:One-or-many;
+    dcterms:description "The resource type URIs."^^rdf:XMLLiteral ;
+    oslc:valueType oslc:Resource ;
+    oslc:representation oslc:Reference .
