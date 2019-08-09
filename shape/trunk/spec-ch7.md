@@ -118,7 +118,7 @@ The first step of project planning is to create a `Project` resource and a
 
 ~~~~~{.example title="Request - retrieving a ProjectContainer resource"}
 GET /pm/ HTTP/1.1
-Host: example.org
+Host: example.com
 Accept: text/turtle
 ~~~~~
 
@@ -134,7 +134,7 @@ ETag: W/'123456780'
 @prefix dcterms: <http://purl.org/dc/terms/>.
 @prefix ldp: <http://www.w3.org/ns/ldp#>.
 	
-<http://example.org/pm/> a ldp:Container, ldp:BasicContainer .
+<http://example.com/pm/> a ldp:Container, ldp:BasicContainer .
 ~~~~~
 
 3.  The PROMCODE client creates the content of the new `Project` resource to be created with title "PJ1" in RDF (e.g. Turtle format) with the information set in step 1.
@@ -143,7 +143,7 @@ ETag: W/'123456780'
 
 ~~~~~{.example title="Request - creating a Project resource"}
 POST /pm/ HTTP/1.1
-Host: example.org
+Host: example.com
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
 
@@ -174,7 +174,7 @@ Content-Length: 0
     
 ~~~~~{.example title="Request - container retrieval after resource created"}
 GET /pm/projects/100 HTTP/1.1
-Host: example.org
+Host: example.com
 Accept: text/turtle
 ~~~~~
 
@@ -219,7 +219,7 @@ ETag: W/'123456781'
 
 ~~~~~{.example title="Request - creating a Plan resource"}
 POST /pm/projects/100/planContainer HTTP/1.1
-Host: example.org
+Host: example.com
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
 
@@ -256,7 +256,7 @@ A color in the heading rows indicates the type of resources described by each co
 
 ~~~~~{.example title="Request - retrieving Plan resource PN1"}
 GET /pm/plans/200 HTTP/1.1
-Host: example.org
+Host: example.com
 Accept: text/turtle
 ~~~~~
 
@@ -281,7 +281,7 @@ ETag: W/'123456782'
 
 ~~~~~{.example title="Request - retrieving project PJ1"}
 GET /pm/projects/100 HTTP/1.1
-Host: example.org
+Host: example.com
 Accept: text/turtle
 ~~~~~
 
@@ -330,7 +330,7 @@ The following code shows an example for each resource type.
 
 ~~~~~{.example title="Request - creating a ScopeItem resource"}
 POST /pm/projects/100/scopeItemContainer HTTP/1.1
-Host: example.org
+Host: example.com
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
 
@@ -353,7 +353,7 @@ Content-Length: 0
 
 ~~~~~{.example title="Request - creating a Measure resource"}
 POST /pm/projects/100/measureContainer HTTP/1.1
-Host: example.org
+Host: example.com
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
 
@@ -379,7 +379,7 @@ Content-Length: 0
 
 ~~~~~{.example title="Request - creating an Artifact resource"}
 POST /pm/projects/100/artifactContainer HTTP/1.1
-Host: example.org
+Host: example.com
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
 
@@ -404,7 +404,7 @@ Content-Length: 0
     
 ~~~~~{.example title="Request - creating a WorkItem resource"}
 POST /pm/projects/100/workItemContainer HTTP/1.1
-Host: example.org
+Host: example.com
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
 
@@ -434,7 +434,7 @@ Content-Length: 0
 
 ~~~~~{.example title="Request - updating Plan resource PN1"}
 PUT /pm/plans/200 HTTP/1.1
-Host: example.org
+Host: example.com
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
 If-Match: W/'123456782'
@@ -492,7 +492,7 @@ The first step of project start is to set the actual start date of `Project` res
 
 ~~~~~{.example title="Request - updating Project resource PJ1"}
 PUT http://example.com/pm/projects/100 HTTP/1.1
-Host: example.org
+Host: example.com
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
 If-Match: W/'123456781'
@@ -539,7 +539,7 @@ When the supplier receives the notification from the acquirer, the supplier revi
 
 ~~~~~{.example title="Request - retrieving Plan resource PN1"}
 GET /pm/plans/200 HTTP/1.1
-Host: example.org
+Host: example.com
 Accept: text/turtle
 ~~~~~
 
@@ -570,7 +570,7 @@ ETag: W/'123456783'
 
 ~~~~~{.example title="Request - retrieving a ScopeItem resource"}
 GET /pm/scopeitems/1010 HTTP/1.1
-Host: example.org
+Host: example.com
 Accept: text/turtle
 ~~~~~
 
@@ -635,7 +635,7 @@ Next, the supplier selects resources, and collects them into a `Report` resource
 
 ~~~~~{.example title="Request - creating a Report resource"}
 POST /pm/projects/100/reportContainer HTTP/1.1
-Host: example.org
+Host: example.com
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
 
@@ -675,7 +675,7 @@ Next, the supplier updates `Report` resource RP1.
 
 ~~~~~{.example title="Request - creating a Measure resource"}
 POST /pm/projects/100/measureContainer HTTP/1.1
-Host: example.org
+Host: example.com
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
 
@@ -706,7 +706,7 @@ Content-Length: 0
 
 ~~~~~{.example title="Request - creating a Measurement resource"}
 POST /pm/projects/100/measurementContainer HTTP/1.1
-Host: example.org
+Host: example.com
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
 
@@ -844,7 +844,7 @@ Next, the acquirer creates and registers a `RiskCollection` resource RC1 if it i
 
 ~~~~~{.example title="Request - creating a RiskCollection resource"}
 POST /pm/projects/100/riskCollectionContainer HTTP/1.1
-Host: example.org
+Host: example.com
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
 
@@ -885,7 +885,7 @@ The supplier obtains the risks and then creates `Risk` resources and registers t
 
 ~~~~~{.example title="Request - creating a Risk resource"}
 POST /pm/projects/100/riskContainer HTTP/1.1
-Host: example.org
+Host: example.com
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
 
@@ -914,7 +914,7 @@ Content-Length: 0
 
 ~~~~~{.example title="Request - updating a RiskCollection resource"}
 PUT http://example.com/pm/riskcollections/800 HTTP/1.1
-Host: example.org
+Host: example.com
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
 If-Match: W/'123456786'
@@ -1005,7 +1005,7 @@ First, the acquirer registers an `IssueCollection` resource.
 
 ~~~~~{.example title="Request - creating an IssueCollection resource"}
 POST /pm/projects/100/issueCollectionContainer HTTP/1.1
-Host: example.org
+Host: example.com
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
 
@@ -1043,7 +1043,7 @@ If the supplier already identified issues during the project execution, then reg
 
 ~~~~~{.example title="Request - creating an Issue resource"}
 POST /pm/projects/100/issueContainer HTTP/1.1
-Host: example.org
+Host: example.com
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
 
@@ -1072,7 +1072,7 @@ Content-Length: 0
 
 ~~~~~{.example title="Request - updating an IssueCollection resource"}
 PUT http://example.com/pm/issuecollections/710 HTTP/1.1
-Host: example.org
+Host: example.com
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
 If-Match: W/'123456788'
@@ -1173,27 +1173,13 @@ Next, the acquirer publishes the `Plan` resource to the PROMCODE server.
 
 6.  The acquirer executes "Update a plan" operation on the PROMCODE client.
 
-7.  The PROMCODE client submits an HTTP PUT request to the PROMCODE server and updates `ScopeItem` resources in `Plan` resource PN1.
-
-~~~~~{.example title="The content of the ScopeItem resource"}
-@prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
-
-<http://example.com/pm/scopeitems/1010>
-  a oslc_promcode:ScopeItem ;
-  dcterms:identifier "1010" ;
-  dcterms:title "SI1" ;
-  dcterms:description "UI for making a reservation. plannedSize revised on 2019/01/11" ;
-  oslc_promcode:plannedSize "25" .
-~~~~~
-
-8.  The PROMCODE client submits an HTTP PUT request to the PROMCODE server to update the `Measure` resource with new target value of code size. 
+7.  The PROMCODE client submits an HTTP POST request to the PROMCODE server to create a `Measure` resource with new target value of code size. 
 
 ~~~~~{.example title="The content of the Measure resource"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 
-<http://example.com/pm/measures/6010>
+<>
   a oslc_promcode:Measure ;
   dcterms:title "ME1" ;
   dcterms:description "Code size (kloc)" ;
@@ -1202,7 +1188,28 @@ Next, the acquirer publishes the `Plan` resource to the PROMCODE server.
   oslc_promcode:unitOfMeasure <http://example.com/unit#Loc> .
 ~~~~~
 
-~~~~~{.example title="Response - updating a Measure resource"}
+~~~~~{.example title="Response - creating a Measure resource"}
+HTTP/1.1 201 Created 
+Location: http://example.com/pm/measures/6013
+Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
+Content-Length: 0 
+~~~~~
+
+8.  The PROMCODE client submits an HTTP PUT request to the PROMCODE server to update an `Artifact` resource with new target value of code size. 
+
+~~~~~{.example title="The content of the Artifact resource"}
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
+
+<http://example.com/pm/artifacts/2010>
+  a oslc_promcode:Artifact ;
+  dcterms:title "AR1" ;
+  dcterms:description "Source Code for UI for making a reservation. Updated value of target ME1 on XX/XX/XX" ;
+  oslc_promcode:producedFor <http://example.com/pm/scopeitem/1010> ;
+  oslc_promcode:targets <http://example.com/pm/measures/6013>, <http://example.com/pm/measures/6011> .
+~~~~~
+
+~~~~~{.example title="Response - updating an Artifact resource"}
 HTTP/1.1 204 No Content 
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type" 
 ETag: W/'123456791'
@@ -1215,7 +1222,7 @@ ETag: W/'123456791'
 
 ~~~~~{.example title="Request - creating an updated Plan resource"}
 POST /pm/projects/100/planContainer HTTP/1.1
-Host: example.org
+Host: example.com
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type"
 Content-Type: text/turtle
 
@@ -1225,7 +1232,7 @@ Content-Type: text/turtle
 <>
   a oslc_promcode:Plan ;
   dcterms:title "PN2" ;
-  dcterms:description "Plan PN2 revised with change on plannedSize of ScopeItem SI1 and change of targets of Artifact AR1 for Measure ME1" ;
+  dcterms:description "Plan PN2 revised with change of targets of Artifact AR1 for Measure ME1 on XX/XX/XX" ;
   oslc_promcode:belongsTo <http://example.com/pm/projects/100> ;
   oslc_promcode:collects <http://example.com/pm/scopeitems/1010>, <http://example.com/pm/scopeitems/1011>, 
   				<http://example.com/pm/artifacts/2010>, <http://example.com/pm/artifacts/2011>,

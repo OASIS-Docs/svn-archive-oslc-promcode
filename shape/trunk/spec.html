@@ -212,7 +212,7 @@ span.note, span.issue { padding: .1em .5em .15em; }
   <p></p>
   <h1 class="title" id="title" property="dcterms:title">OSLC PROMCODE Specification Version 1.0</h1>
   
-  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2019-08-09T16:21:24.000Z" id="x10-august-2019"><time class="dt-published" datetime="2019-08-10">10 August 2019</time></h2>
+  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2019-08-09T17:02:54.000Z" id="x10-august-2019"><time class="dt-published" datetime="2019-08-10">10 August 2019</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -5099,7 +5099,7 @@ Status Value: http://example.com/project/status#closed</code></pre></div>
 <li><p>The PROMCODE client submits an HTTP GET request to the PROMCODE Sever and retrieves the <code>ProjectContainer</code> resource. A <code>ProjectContainer</code> resource has already been created in the beginning by default.</p></li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 6</span>: Request - retrieving a ProjectContainer resource</div><pre class="example"><code>GET /pm/ HTTP/1.1
-Host: example.org
+Host: example.com
 Accept: text/turtle</code></pre></div>
 <div class="example"><div class="example-title"><span>Example 7</span>: Response - retrieving a ProjectContainer resource</div><pre class="example"><code>HTTP/1.1 200 OK 
 Content-Type: text/turtle; charset=UTF-8
@@ -5112,13 +5112,13 @@ ETag: W/'123456780'
 @prefix dcterms: &lt;http://purl.org/dc/terms/&gt;.
 @prefix ldp: &lt;http://www.w3.org/ns/ldp#&gt;.
     
-&lt;http://example.org/pm/&gt; a ldp:Container, ldp:BasicContainer .</code></pre></div>
+&lt;http://example.com/pm/&gt; a ldp:Container, ldp:BasicContainer .</code></pre></div>
 <ol type="1" start="3">
 <li><p>The PROMCODE client creates the content of the new <code>Project</code> resource to be created with title “PJ1” in RDF (e.g.&nbsp;Turtle format) with the information set in step 1.</p></li>
 <li><p>The PROMCODE client submits an HTTP POST request with the content created in step 3 to the <code>ProjectContainer</code> resource URL.</p></li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 8</span>: Request - creating a Project resource</div><pre class="example"><code>POST /pm/ HTTP/1.1
-Host: example.org
+Host: example.com
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Type: text/turtle
 
@@ -5143,7 +5143,7 @@ Content-Length: 0 </code></pre></div>
 <li>The PROMCODE client submits an HTTP GET request to the PROMCODE server, retrieves PJ1, and extracts containers.</li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 10</span>: Request - container retrieval after resource created</div><pre class="example"><code>GET /pm/projects/100 HTTP/1.1
-Host: example.org
+Host: example.com
 Accept: text/turtle</code></pre></div>
 <div class="example"><div class="example-title"><span>Example 11</span>: Response - container retrieval after resource created</div><pre class="example"><code>HTTP/1.1 200 OK 
 Content-Type: text/turtle; charset=UTF-8
@@ -5181,7 +5181,7 @@ ETag: W/'123456781'
 <li><p>The PROMCODE client submits an HTTP POST request with the content created in step 7 to the <code>PlanContainer</code> resource URL.</p></li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 12</span>: Request - creating a Plan resource</div><pre class="example"><code>POST /pm/projects/100/planContainer HTTP/1.1
-Host: example.org
+Host: example.com
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Type: text/turtle
 
@@ -5213,7 +5213,7 @@ Data in the PROMCODE client
 <li>The PROMCODE client submits an HTTP GET request to the PROMCODE server to retrieve PN1 and the associated <code>Project</code> resource PJ1. PROMCODE client then extracts URLs to the containers stored in PJ1.</li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 14</span>: Request - retrieving Plan resource PN1</div><pre class="example"><code>GET /pm/plans/200 HTTP/1.1
-Host: example.org
+Host: example.com
 Accept: text/turtle</code></pre></div>
 <div class="example"><div class="example-title"><span>Example 15</span>: Response - retrieving Plan resource PN1</div><pre class="example"><code>HTTP/1.1 200 OK 
 Content-Type: text/turtle; charset=UTF-8
@@ -5232,7 +5232,7 @@ ETag: W/'123456782'
   dcterms:title "PN1" ;
   oslc_promcode:belongsTo &lt;http://example.com/pm/projects/100&gt; .</code></pre></div>
 <div class="example"><div class="example-title"><span>Example 16</span>: Request - retrieving project PJ1</div><pre class="example"><code>GET /pm/projects/100 HTTP/1.1
-Host: example.org
+Host: example.com
 Accept: text/turtle</code></pre></div>
 <div class="example"><div class="example-title"><span>Example 17</span>: Response - retrieving project PJ1</div><pre class="example"><code>HTTP/1.1 200 OK 
 Content-Type: text/turtle; charset=UTF-8
@@ -5271,7 +5271,7 @@ ETag: W/'123456781'
 </ol>
 <p>The following code shows an example for each resource type.</p>
 <div class="example"><div class="example-title"><span>Example 18</span>: Request - creating a ScopeItem resource</div><pre class="example"><code>POST /pm/projects/100/scopeItemContainer HTTP/1.1
-Host: example.org
+Host: example.com
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Type: text/turtle
 
@@ -5288,7 +5288,7 @@ Location: http://example.com/pm/scopeitems/1010
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Length: 0 </code></pre></div>
 <div class="example"><div class="example-title"><span>Example 20</span>: Request - creating a Measure resource</div><pre class="example"><code>POST /pm/projects/100/measureContainer HTTP/1.1
-Host: example.org
+Host: example.com
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Type: text/turtle
 
@@ -5307,7 +5307,7 @@ Location: http://example.com/pm/measures/6010
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Length: 0 </code></pre></div>
 <div class="example"><div class="example-title"><span>Example 22</span>: Request - creating an Artifact resource</div><pre class="example"><code>POST /pm/projects/100/artifactContainer HTTP/1.1
-Host: example.org
+Host: example.com
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Type: text/turtle
 
@@ -5325,7 +5325,7 @@ Location: http://example.com/pm/artifacts/2010
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Length: 0 </code></pre></div>
 <div class="example"><div class="example-title"><span>Example 24</span>: Request - creating a WorkItem resource</div><pre class="example"><code>POST /pm/projects/100/workItemContainer HTTP/1.1
-Host: example.org
+Host: example.com
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Type: text/turtle
 
@@ -5348,7 +5348,7 @@ Content-Length: 0 </code></pre></div>
 <li><p>The PROMCODE client submits an HTTP PUT request to update PN1.</p></li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 26</span>: Request - updating Plan resource PN1</div><pre class="example"><code>PUT /pm/plans/200 HTTP/1.1
-Host: example.org
+Host: example.com
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Type: text/turtle
 If-Match: W/'123456782'
@@ -5397,7 +5397,7 @@ Project Planning
 <li><p>The PROMCODE client submits an HTTP PUT request to the PROMCODE server.</p></li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 28</span>: Request - updating Project resource PJ1</div><pre class="example"><code>PUT http://example.com/pm/projects/100 HTTP/1.1
-Host: example.org
+Host: example.com
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Type: text/turtle
 If-Match: W/'123456781'
@@ -5437,7 +5437,7 @@ ETag: W/'123456784'</code></pre></div>
 <li><p>The PROMCODE client submits an HTTP GET request to the PROMCODE server and retrieves PN1.</p></li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 30</span>: Request - retrieving Plan resource PN1</div><pre class="example"><code>GET /pm/plans/200 HTTP/1.1
-Host: example.org
+Host: example.com
 Accept: text/turtle</code></pre></div>
 <div class="example"><div class="example-title"><span>Example 31</span>: Response - retrieving Plan resource PN1</div><pre class="example"><code>HTTP/1.1 200 OK 
 Content-Type: text/turtle; charset=UTF-8
@@ -5463,7 +5463,7 @@ ETag: W/'123456783'
 <li>The PROMCODE client submits an HTTP GET request to the PROMCODE server and retrieves <code>ScopeItem</code> resources for <code>Plan</code> resource PN1.</li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 32</span>: Request - retrieving a ScopeItem resource</div><pre class="example"><code>GET /pm/scopeitems/1010 HTTP/1.1
-Host: example.org
+Host: example.com
 Accept: text/turtle</code></pre></div>
 <div class="example"><div class="example-title"><span>Example 33</span>: Response - retrieving a ScopeItem resource</div><pre class="example"><code>HTTP/1.1 200 OK 
 Content-Type: text/turtle; charset=UTF-8
@@ -5516,7 +5516,7 @@ Project Start
 <li><p>The PROMCODE client extracts the URL of <code>ReportContainer</code> resource from PJ1, and submits an HTTP POST request to the container with the content created in step 7.</p></li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 34</span>: Request - creating a Report resource</div><pre class="example"><code>POST /pm/projects/100/reportContainer HTTP/1.1
-Host: example.org
+Host: example.com
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Type: text/turtle
 
@@ -5547,7 +5547,7 @@ Content-Length: 0 </code></pre></div>
 <li><p>The PROMCODE client extracts the URL of the <code>MeasureContainer</code> resource from <code>Project</code> resource PJ1, and submits HTTP POST request to the container with the content created in step 12.</p></li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 36</span>: Request - creating a Measure resource</div><pre class="example"><code>POST /pm/projects/100/measureContainer HTTP/1.1
-Host: example.org
+Host: example.com
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Type: text/turtle
 
@@ -5570,7 +5570,7 @@ Content-Length: 0 </code></pre></div>
 <li><p>The PROMCODE client extracts the URL of the <code>MeasurementContainer</code> resource from <code>Project</code> resource PJ1, and submits HTTP POST request to the container with the content created in step 12.</p></li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 38</span>: Request - creating a Measurement resource</div><pre class="example"><code>POST /pm/projects/100/measurementContainer HTTP/1.1
-Host: example.org
+Host: example.com
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Type: text/turtle
 
@@ -5679,7 +5679,7 @@ Status Reporting
 <li><p>The PROMCODE client creates the content of the new <code>RiskCollection</code> resource with title “RC1” in RDF, and submits an HTTP POST request with the content to the container.</p></li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 43</span>: Request - creating a RiskCollection resource</div><pre class="example"><code>POST /pm/projects/100/riskCollectionContainer HTTP/1.1
-Host: example.org
+Host: example.com
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Type: text/turtle
 
@@ -5712,7 +5712,7 @@ Content-Length: 0 </code></pre></div>
 <li><p>The PROMCODE client extracts a <code>RiskContainer</code> resource from <code>Project</code> resource PJ1, and submits an HTTP POST request with RS1 to the container.</p></li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 45</span>: Request - creating a Risk resource</div><pre class="example"><code>POST /pm/projects/100/riskContainer HTTP/1.1
-Host: example.org
+Host: example.com
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Type: text/turtle
 
@@ -5737,7 +5737,7 @@ Content-Length: 0 </code></pre></div>
 <li>The PROMCODE client submits an HTTP PUT request to the PROMCODE server to update <code>RiskCollection</code> resource RC1 to include <code>Risk</code> resource RS1.</li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 47</span>: Request - updating a RiskCollection resource</div><pre class="example"><code>PUT http://example.com/pm/riskcollections/800 HTTP/1.1
-Host: example.org
+Host: example.com
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Type: text/turtle
 If-Match: W/'123456786'
@@ -5809,7 +5809,7 @@ Risk Management
 <li><p>The PROMCODE client extracts the <code>IssueCollectionContainer</code> resource from <code>Project</code> resource PJ1, and submits an HTTP POST request with the content created in step 2 to the container.</p></li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 50</span>: Request - creating an IssueCollection resource</div><pre class="example"><code>POST /pm/projects/100/issueCollectionContainer HTTP/1.1
-Host: example.org
+Host: example.com
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Type: text/turtle
 
@@ -5839,7 +5839,7 @@ Content-Length: 0 </code></pre></div>
 <li><p>The PROMCODE client extracts an <code>IssueContainer</code> resource from <code>Project</code> resource PJ1, and submits an HTTP POST request to the container with the content created in step 9.</p></li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 52</span>: Request - creating an Issue resource</div><pre class="example"><code>POST /pm/projects/100/issueContainer HTTP/1.1
-Host: example.org
+Host: example.com
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Type: text/turtle
 
@@ -5864,7 +5864,7 @@ Content-Length: 0 </code></pre></div>
 <li>The PROMCODE client submits an HTTP PUT request to the PROMCODE server to update <code>IssueCollection</code> resource IC1 to include the <code>Issue</code> resource IS1.</li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 54</span>: Request - updating an IssueCollection resource</div><pre class="example"><code>PUT http://example.com/pm/issuecollections/710 HTTP/1.1
-Host: example.org
+Host: example.com
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Type: text/turtle
 If-Match: W/'123456788'
@@ -5944,39 +5944,43 @@ Issue Management
 <p>Next, the acquirer publishes the <code>Plan</code> resource to the PROMCODE server.</p>
 <ol type="1" start="6">
 <li><p>The acquirer executes “Update a plan” operation on the PROMCODE client.</p></li>
-<li><p>The PROMCODE client submits an HTTP PUT request to the PROMCODE server and updates <code>ScopeItem</code> resources in <code>Plan</code> resource PN1.</p></li>
+<li><p>The PROMCODE client submits an HTTP POST request to the PROMCODE server to create a <code>Measure</code> resource with new target value of code size.</p></li>
 </ol>
-<div class="example"><div class="example-title"><span>Example 57</span>: The content of the ScopeItem resource</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+<div class="example"><div class="example-title"><span>Example 57</span>: The content of the Measure resource</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
 @prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
-&lt;http://example.com/pm/scopeitems/1010&gt;
-  a oslc_promcode:ScopeItem ;
-  dcterms:identifier "1010" ;
-  dcterms:title "SI1" ;
-  dcterms:description "UI for making a reservation. plannedSize revised on 2019/01/11" ;
-  oslc_promcode:plannedSize "25" .</code></pre></div>
-<ol type="1" start="8">
-<li>The PROMCODE client submits an HTTP PUT request to the PROMCODE server to update the <code>Measure</code> resource with new target value of code size.</li>
-</ol>
-<div class="example"><div class="example-title"><span>Example 58</span>: The content of the Measure resource</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
-@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
-
-&lt;http://example.com/pm/measures/6010&gt;
+&lt;&gt;
   a oslc_promcode:Measure ;
   dcterms:title "ME1" ;
   dcterms:description "Code size (kloc)" ;
   oslc_promcode:value "15" ;
   oslc_promcode:metricOfMeasure &lt;http://example.com/metric#Sloc&gt; ;
   oslc_promcode:unitOfMeasure &lt;http://example.com/unit#Loc&gt; .</code></pre></div>
-<div class="example"><div class="example-title"><span>Example 59</span>: Response - updating a Measure resource</div><pre class="example"><code>HTTP/1.1 204 No Content 
+<div class="example"><div class="example-title"><span>Example 58</span>: Response - creating a Measure resource</div><pre class="example"><code>HTTP/1.1 201 Created 
+Location: http://example.com/pm/measures/6013
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
+Content-Length: 0 </code></pre></div>
+<ol type="1" start="8">
+<li>The PROMCODE client submits an HTTP PUT request to the PROMCODE server to update an <code>Artifact</code> resource with new target value of code size.</li>
+</ol>
+<div class="example"><div class="example-title"><span>Example 59</span>: The content of the Artifact resource</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+
+&lt;http://example.com/pm/artifacts/2010&gt;
+  a oslc_promcode:Artifact ;
+  dcterms:title "AR1" ;
+  dcterms:description "Source Code for UI for making a reservation. Updated value of target ME1 on XX/XX/XX" ;
+  oslc_promcode:producedFor &lt;http://example.com/pm/scopeitem/1010&gt; ;
+  oslc_promcode:targets &lt;http://example.com/pm/measures/6013&gt;, &lt;http://example.com/pm/measures/6011&gt; .</code></pre></div>
+<div class="example"><div class="example-title"><span>Example 60</span>: Response - updating an Artifact resource</div><pre class="example"><code>HTTP/1.1 204 No Content 
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type" 
 ETag: W/'123456791'</code></pre></div>
 <ol type="1" start="9">
 <li><p>The PROMCODE client creates a content of the new <code>Plan</code> resource with title “PN2” in RDF.</p></li>
 <li><p>The PROMCODE client extracts the <code>PlanContainer</code> resource from <code>Project</code> resource PJ1, and submits an HTTP POST request with the content created in step 9 to the container.</p></li>
 </ol>
-<div class="example"><div class="example-title"><span>Example 60</span>: Request - creating an updated Plan resource</div><pre class="example"><code>POST /pm/projects/100/planContainer HTTP/1.1
-Host: example.org
+<div class="example"><div class="example-title"><span>Example 61</span>: Request - creating an updated Plan resource</div><pre class="example"><code>POST /pm/projects/100/planContainer HTTP/1.1
+Host: example.com
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Type: text/turtle
 
@@ -5986,7 +5990,7 @@ Content-Type: text/turtle
 &lt;&gt;
   a oslc_promcode:Plan ;
   dcterms:title "PN2" ;
-  dcterms:description "Plan PN2 revised with change on plannedSize of ScopeItem SI1 and change of targets of Artifact AR1 for Measure ME1" ;
+  dcterms:description "Plan PN2 revised with change of targets of Artifact AR1 for Measure ME1 on XX/XX/XX" ;
   oslc_promcode:belongsTo &lt;http://example.com/pm/projects/100&gt; ;
   oslc_promcode:collects &lt;http://example.com/pm/scopeitems/1010&gt;, &lt;http://example.com/pm/scopeitems/1011&gt;, 
                 &lt;http://example.com/pm/artifacts/2010&gt;, &lt;http://example.com/pm/artifacts/2011&gt;,
@@ -5995,7 +5999,7 @@ Content-Type: text/turtle
 <ol type="1" start="11">
 <li>The PROMCODE server returns the URL of <code>Plan</code> resource PN2.</li>
 </ol>
-<div class="example"><div class="example-title"><span>Example 61</span>: Response - creating an updated Plan resource</div><pre class="example"><code>HTTP/1.1 201 Created
+<div class="example"><div class="example-title"><span>Example 62</span>: Response - creating an updated Plan resource</div><pre class="example"><code>HTTP/1.1 201 Created
 Location: http://example.com/pm/plans/201
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Length: 0 </code></pre></div>
