@@ -326,6 +326,8 @@ ETag: W/'123456781'
      The PROMCODE server creates these `ScopeItem` resources, `WorkItem` resources, and `Artifact` resources, and returns the URLs to the PROMCODE client.
     
 
+The following code shows an example for each resource type. 
+
 ~~~~~{.example title="Request - creating a ScopeItem resource"}
 POST /pm/projects/100/scopeItemContainer HTTP/1.1
 Host: example.org
@@ -682,7 +684,7 @@ Content-Type: text/turtle
 
 <>
   a oslc_promcode:Measure ;
-  dcterms:title "ME1" ;
+  dcterms:title "ME3" ;
   dcterms:description "Code size (kloc)" ;
   oslc_promcode:value "15" ;
   oslc_promcode:metricOfMeasure <http://example.com/metric#Sloc> ;
@@ -1187,7 +1189,7 @@ Next, the acquirer publishes the `Plan` resource to the PROMCODE server.
 
 8.  The PROMCODE client submits an HTTP PUT request to the PROMCODE server to update the `Measure` resource with new target value of code size. 
 
-~~~~~{.example title="The content of the Measure resource ME1"}
+~~~~~{.example title="The content of the Measure resource"}
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 
@@ -1200,7 +1202,7 @@ Next, the acquirer publishes the `Plan` resource to the PROMCODE server.
   oslc_promcode:unitOfMeasure <http://example.com/unit#Loc> .
 ~~~~~
 
-~~~~~{.example title="Response - updating a Measure resource in the Measure resource"}
+~~~~~{.example title="Response - updating a Measure resource"}
 HTTP/1.1 204 No Content 
 Link: <http://www.w3.org/ns/ldp#Resource>; rel="type" 
 ETag: W/'123456791'
@@ -1209,7 +1211,7 @@ ETag: W/'123456791'
 9.  The PROMCODE client creates a content of the new `Plan` resource with title "PN2" in RDF.
 
 10.  The PROMCODE client extracts the `PlanContainer` resource from `Project` resource PJ1, and submits an HTTP POST request with the content
-     created in step 10 to the container.
+     created in step 9 to the container.
 
 ~~~~~{.example title="Request - creating an updated Plan resource"}
 POST /pm/projects/100/planContainer HTTP/1.1
