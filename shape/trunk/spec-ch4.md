@@ -85,7 +85,7 @@ A PROMCODE server MAY support HTTP PUT or HTTP PATCH method to update resources.
 A PROMCODE server MAY support HTTP DELETE method to delete resources. The detailed behavior is described in [[!LDP]].
 
 
-The Container resources [PlanContainer], [ReportContainer], [MeaasureContainer], [MeasurementContainer],   [ScopeItemContainer], [WorkItemContainer], [ArtifactContainer], [RiskContainer], [IssueContainer], [RiskCollectionContainer], and [IssueCollectionContainer] are deleted implicitly when the [Project] resource is deleted.
+The Container resources [PlanContainer], [ReportContainer], [MeasureContainer], [MeasurementContainer],   [ScopeItemContainer], [WorkItemContainer], [ArtifactContainer], [RiskContainer], [IssueContainer], [RiskCollectionContainer], and [IssueCollectionContainer] are deleted implicitly when the [Project] resource is deleted.
 
 ## Query Capabilities
 

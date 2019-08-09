@@ -248,9 +248,9 @@ It also has a unit which defines the unit of the numbered value, for example, "1
     - value: Decimal [1]
         - A value of this Measure entity.
 - Links
-    - metric: Metric [0 .. 1]
+    - metricOfMeasure: Metric [0 .. 1]
         - A metric of this Measure entity.
-    - unitOfMeasure: UnitOfMeasure [0 .. 1]
+    - unitOfMeasure: Unit [0 .. 1]
         - A unit of this Measure entity.
 
 ### Measurement
@@ -298,7 +298,7 @@ A Project entity also specifies a Metric entity and the unit of size of ScopeIte
 - Links
     - metricOfScopeItemSize: Metric [0 .. 1]
         - A metric of size of ScopeItem entities in this Project entity.
-    - unitOfScopeItemSize: UnitOfMeasure [0 .. 1]
+    - unitOfScopeItemSize: Unit[0 .. 1]
         - A unit of size of ScopeItem entities in this Project entity.
 
 ### String

@@ -64,7 +64,7 @@
     oslc:representation oslc:Reference .
 <#collects> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:collects;
-    dcterms:description "<code>collects</code> is a relation between a <code>Plan</code> resource and resources of type <code>Scopeitem</code>, <code>Workitem</code> and <code>Artifact</code>." ;
+    dcterms:description "<code>collects</code> is a relation between a <code>Plan</code> resource and resources, where each linked resource from the <code>Plan</code> resource is a <code>Scopeitem</code> resource, a <code>Workitem</code>resource or an <code>Artifact</code> resource." ;
     oslc:name "collects" ;
     oslc:valueType oslc:Resource ;
     oslc:occurs oslc:Zero-or-many ;

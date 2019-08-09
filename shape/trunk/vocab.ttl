@@ -455,11 +455,11 @@ A Measurement measures an Artifact.""" ;
 	rdfs:domain :Measurement ;
 	rdfs:range :Artifact .	
 
-:metric
+:metricOfMeasure
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
-	rdfs:label "metric" ;
-	rdfs:comment """metric is a relation between a Measure resource and a Metric resource.
+	rdfs:label "metricOfMeasure" ;
+	rdfs:comment """metricOfMeasure is a relation between a Measure resource and a Metric resource.
 It defines a metric of Measure. """ ;
 	rdfs:domain :Measure .
 	
@@ -614,7 +614,7 @@ The State resource defines a set of values which represent the state of a Risk r
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "unitOfMeasure" ;
-	rdfs:comment """unitOfMeasure is a relation between a Measure resource and a UnitOfMeasure resource. 
+	rdfs:comment """unitOfMeasure is a relation between a Measure resource and a Unit resource. 
 It is a unit of volume. 
 If an acquirer sums up the same type of measures in a report, the value should be converted according to the unit.""" ;
 	rdfs:domain :Measure .
@@ -623,7 +623,7 @@ If an acquirer sums up the same type of measures in a report, the value should b
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "unitOfScopeItemSize" ;
-	rdfs:comment """unitOfScopeItemSize is a relation between a Project resource and a UnitOfMeasure resource. 
+	rdfs:comment """unitOfScopeItemSize is a relation between a Project resource and a Unit resource. 
 It defines a unit of size which all the ScopeItem resources refer to in the project. """ ;
 	rdfs:domain :Project .
 

@@ -44,9 +44,9 @@
     oslc:valueType oslc:AnyResource
     .
 <#metric> a oslc:Property ;
-    oslc:propertyDefinition oslc_promcode:metric ;
-    dcterms:description "<code>metric</code> is a property that defines a unit of measure of this resource. The value is any resource, but is expected to have information on the metric of this <code>Measure</code> resource." ;
-    oslc:name "metric" ;
+    oslc:propertyDefinition oslc_promcode:metricOfMeasure ;
+    dcterms:description "<code>metricOfMeasure</code> is a property that defines a metric of measure of this resource. The value is any resource, but is expected to have information on the metric of this <code>Measure</code> resource." ;
+    oslc:name "metricOfMeasure" ;
     oslc:occurs oslc:Zero-or-one ;
     oslc:valueType oslc:AnyResource
     .

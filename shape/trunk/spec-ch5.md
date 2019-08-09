@@ -426,7 +426,7 @@ Back to [](#domain-resources)
 
 ### Risk
 A `Risk` resource represents a potential problem that must be controlled before it occurs in order to meet the objectives of the project described by a `Project` resource.
-Failure to control the risk may result in a situation that can negatively impact the project such as a schedule delay and quality problems.
+Failure to control the problem may result in a situation that can negatively impact the project such as a schedule delay and quality problems.
 
 If a risk described by a `Risk` resource causes the situation to occur, it typically becomes an issue causing the creation of an  `Issue` resource.
 
@@ -442,7 +442,7 @@ Back to [](#domain-resources)
 
 ### Issue
 
-An `Issue` resource represents a situation that must be resolved to avoid negative impact to the project.  Failure to resolve an issue may result in negative consequences for the project, such as a schedule delay and not meeting quality goals.
+An `Issue` resource represents a situation that must be resolved to avoid negative impact to the project.  Failure to resolve the situation may result in negative consequences for the project, such as a schedule delay and not meeting quality goals.
 
 <div title='Shape of Issue' 
  data-include='./issueshape.ttl' 

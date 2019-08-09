@@ -187,7 +187,7 @@
 
 <#measureContainer> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:measureContainer;
-    dcterms:description "<code>measurementContainer</code> is a relation between a <code>Project</code> resource and a <code>MeasureContainer</code> resource.";
+    dcterms:description "<code>measureContainer</code> is a relation between a <code>Project</code> resource and a <code>MeasureContainer</code> resource.";
     oslc:name "measureContainer" ;
     oslc:occurs oslc:Zero-or-one ;
     oslc:valueType oslc:Resource ;
