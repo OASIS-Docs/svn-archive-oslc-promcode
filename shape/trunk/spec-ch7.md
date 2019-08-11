@@ -1165,7 +1165,7 @@ First, the acquirer obtains `Plan` resource PN1 and collected resources, i.e.,  
 
 4.  The PROMCODE client then submits an HTTP GET request to the PROMCODE server and retrieve the `ScopeItem` resources, the `WorkItem` resources, and the `Artifact` resources.  
 
-Next, the acquirer updates the `ScopeItem` resources, `WorkItem` resources, `Artifact` resources and `Measure` resources for the change of plan. In some cases, it may need to change some properties of the project PJ1 such as `plannedEndDate`. In the example to follow, a simple case is considered where the change is on `plannedSize` of a `ScopeItem` resource, and on `target` property of an `Artifact` resource.
+Next, the acquirer updates the `ScopeItem` resources, `WorkItem` resources, `Artifact` resources and `Measure` resources for the change of plan. In some cases, it may need to change some properties of the project PJ1 such as `plannedEndDate`. In the example to follow, a simple case is considered where the change is only on `target` property of an `Artifact` resource.
 
 5.  The acquirer updates the resources on PROMCODE client.
 
