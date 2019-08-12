@@ -245,7 +245,7 @@ It also has a unit which defines the unit of the numbered value, for example, "1
         - A name of this Measure entity.
     - description: String [1}
 	- A description of this Measure entity.
-    - value: Decimal [1]
+    - valueOfMeasure: Decimal [1]
         - A value of this Measure entity.
 - Links
     - metricOfMeasure: Metric [0 .. 1]

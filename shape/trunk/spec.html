@@ -212,7 +212,7 @@ span.note, span.issue { padding: .1em .5em .15em; }
   <p></p>
   <h1 class="title" id="title" property="dcterms:title">OSLC PROMCODE Specification Version 1.0</h1>
   
-  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2019-08-11T01:18:15.000Z" id="x11-august-2019"><time class="dt-published" datetime="2019-08-11">11 August 2019</time></h2>
+  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2019-08-12T00:52:59.000Z" id="x12-august-2019"><time class="dt-published" datetime="2019-08-12">12 August 2019</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -914,7 +914,7 @@ PROMCODE Domain Model
 </ul></li>
 <li>description: String [1}</li>
 <li>A description of this Measure entity.</li>
-<li>value: Decimal [1]
+<li>valueOfMeasure: Decimal [1]
 <ul>
 <li>A value of this Measure entity.</li>
 </ul></li>
@@ -5299,7 +5299,7 @@ Content-Type: text/turtle
   a oslc_promcode:Measure ;
   dcterms:title "ME1" ;
   dcterms:description "Code size (kloc)" ;
-  oslc_promcode:value "10" ;
+  oslc_promcode:valueOfMeasure "10" ;
   oslc_promcode:metricOfMeasure &lt;http://example.com/metric#Sloc&gt; ;
   oslc_promcode:unitOfMeasure &lt;http://example.com/unit#Loc&gt; .</code></pre></div>
 <div class="example"><div class="example-title"><span>Example 21</span>: Response - creating a Measure resource</div><pre class="example"><code>HTTP/1.1 201 Created
@@ -5558,7 +5558,7 @@ Content-Type: text/turtle
   a oslc_promcode:Measure ;
   dcterms:title "ME3" ;
   dcterms:description "Code size (kloc)" ;
-  oslc_promcode:value "15" ;
+  oslc_promcode:valueOfMeasure "15" ;
   oslc_promcode:metricOfMeasure &lt;http://example.com/metric#Sloc&gt; ;
   oslc_promcode:unitOfMeasure &lt;http://example.com/unit#Loc&gt; .</code></pre></div>
 <div class="example"><div class="example-title"><span>Example 37</span>: Response - creating a Measure resource</div><pre class="example"><code>HTTP/1.1 201 Created
@@ -5951,9 +5951,9 @@ Issue Management
 
 &lt;&gt;
   a oslc_promcode:Measure ;
-  dcterms:title "ME1" ;
+  dcterms:title "ME1.0" ;
   dcterms:description "Code size (kloc)" ;
-  oslc_promcode:value "15" ;
+  oslc_promcode:valueOfMeasure "15" ;
   oslc_promcode:metricOfMeasure &lt;http://example.com/metric#Sloc&gt; ;
   oslc_promcode:unitOfMeasure &lt;http://example.com/unit#Loc&gt; .</code></pre></div>
 <div class="example"><div class="example-title"><span>Example 58</span>: Response - creating a Measure resource</div><pre class="example"><code>HTTP/1.1 201 Created 
@@ -5969,7 +5969,7 @@ Content-Length: 0 </code></pre></div>
 &lt;http://example.com/pm/artifacts/2010&gt;
   a oslc_promcode:Artifact ;
   dcterms:title "AR1" ;
-  dcterms:description "Source Code for UI for making a reservation. Updated value of target ME1 on XX/XX/XX" ;
+  dcterms:description "Source Code for UI for making a reservation. Updated one of targets from http://example.com/pm/measures/6010 to http://example.com/pm/measures/6013 on XX/XX/XX" ;
   oslc_promcode:producedFor &lt;http://example.com/pm/scopeitem/1010&gt; ;
   oslc_promcode:targets &lt;http://example.com/pm/measures/6013&gt;, &lt;http://example.com/pm/measures/6011&gt; .</code></pre></div>
 <div class="example"><div class="example-title"><span>Example 60</span>: Response - updating an Artifact resource</div><pre class="example"><code>HTTP/1.1 204 No Content 
@@ -5990,7 +5990,7 @@ Content-Type: text/turtle
 &lt;&gt;
   a oslc_promcode:Plan ;
   dcterms:title "PN2" ;
-  dcterms:description "Plan PN2 revised with change of targets of Artifact AR1 for Measure ME1 on XX/XX/XX" ;
+  dcterms:description "Plan PN2 revised with change of one of targets of Artifact http://example.com/pm/artifacts/2010 from http://example.com/pm/measures/6010 to http://example.com/pm/measures/6013 on XX/XX/XX" ;
   oslc_promcode:belongsTo &lt;http://example.com/pm/projects/100&gt; ;
   oslc_promcode:collects &lt;http://example.com/pm/scopeitems/1010&gt;, &lt;http://example.com/pm/scopeitems/1011&gt;, 
                 &lt;http://example.com/pm/artifacts/2010&gt;, &lt;http://example.com/pm/artifacts/2011&gt;,

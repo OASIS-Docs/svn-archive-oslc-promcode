@@ -364,7 +364,7 @@ Content-Type: text/turtle
   a oslc_promcode:Measure ;
   dcterms:title "ME1" ;
   dcterms:description "Code size (kloc)" ;
-  oslc_promcode:value "10" ;
+  oslc_promcode:valueOfMeasure "10" ;
   oslc_promcode:metricOfMeasure <http://example.com/metric#Sloc> ;
   oslc_promcode:unitOfMeasure <http://example.com/unit#Loc> .
 ~~~~~
@@ -686,7 +686,7 @@ Content-Type: text/turtle
   a oslc_promcode:Measure ;
   dcterms:title "ME3" ;
   dcterms:description "Code size (kloc)" ;
-  oslc_promcode:value "15" ;
+  oslc_promcode:valueOfMeasure "15" ;
   oslc_promcode:metricOfMeasure <http://example.com/metric#Sloc> ;
   oslc_promcode:unitOfMeasure <http://example.com/unit#Loc> .
 ~~~~~
@@ -1181,9 +1181,9 @@ Next, the acquirer publishes the `Plan` resource to the PROMCODE server.
 
 <>
   a oslc_promcode:Measure ;
-  dcterms:title "ME1" ;
+  dcterms:title "ME1.0" ;
   dcterms:description "Code size (kloc)" ;
-  oslc_promcode:value "15" ;
+  oslc_promcode:valueOfMeasure "15" ;
   oslc_promcode:metricOfMeasure <http://example.com/metric#Sloc> ;
   oslc_promcode:unitOfMeasure <http://example.com/unit#Loc> .
 ~~~~~
@@ -1204,7 +1204,7 @@ Content-Length: 0
 <http://example.com/pm/artifacts/2010>
   a oslc_promcode:Artifact ;
   dcterms:title "AR1" ;
-  dcterms:description "Source Code for UI for making a reservation. Updated value of target ME1 on XX/XX/XX" ;
+  dcterms:description "Source Code for UI for making a reservation. Updated one of targets from http://example.com/pm/measures/6010 to http://example.com/pm/measures/6013 on XX/XX/XX" ;
   oslc_promcode:producedFor <http://example.com/pm/scopeitem/1010> ;
   oslc_promcode:targets <http://example.com/pm/measures/6013>, <http://example.com/pm/measures/6011> .
 ~~~~~
@@ -1232,7 +1232,7 @@ Content-Type: text/turtle
 <>
   a oslc_promcode:Plan ;
   dcterms:title "PN2" ;
-  dcterms:description "Plan PN2 revised with change of targets of Artifact AR1 for Measure ME1 on XX/XX/XX" ;
+  dcterms:description "Plan PN2 revised with change of one of targets of Artifact http://example.com/pm/artifacts/2010 from http://example.com/pm/measures/6010 to http://example.com/pm/measures/6013 on XX/XX/XX" ;
   oslc_promcode:belongsTo <http://example.com/pm/projects/100> ;
   oslc_promcode:collects <http://example.com/pm/scopeitems/1010>, <http://example.com/pm/scopeitems/1011>, 
   				<http://example.com/pm/artifacts/2010>, <http://example.com/pm/artifacts/2011>,
