@@ -1153,6 +1153,15 @@ The following sequence diagram summarizes Issue Management scenario:
 This scenario illustrates how the PROMCODE services can be used in the process of the plan change.
 The corresponding use case scenario is described in [](#plan-change).
 
+The PROMCODE specification does not specify how changes on resources are implemented. However, implementation on how changes on resources are made is needed to understand the details of the sequence of steps. Therefore, the following rules are used in the appendix. 
+
+1.  When there is a change on the content of a resource for any resource except a `Plan` resource and a `Measure` resource, the content of the original resource is replaced with a new content. When this is done, the description property of the resource is updated to include the information on the change such as what property is changed, the old value and the new value with the change, and the date and time of the change.
+
+2. The content of a `Plan` resource and a `Measure` resource are never modified.  When there is a need for a new `Plan` resource and a new `Measure` resource, a new resource is created with its necessary content.  Therefore, when there is a need to do pan change, a new `Plan` resource is created with its description property containing the information on the details of the plan change from a current `Plan` resource to the new `Plan` resource. A change of a plan may involve a change on the content of resources that are linked from the current `Plan` resource. In that case, a new `Plan` resource should include the information on the change in its description property.  The reason for treating `Plan` resources uniquely is because it is easier to keep all the plans managed this way with capability of recovering the content of an old plan. For `Measure` resources, it seems natural to treat them as immutable resources similarly to Decimal resources.
+
+Alternatively, changes of resources can be modeled more systematically using [[OSLC-ConfigM]]. In the Appendix, however, a simple and tactical implementation is used as described above to avoid added complexity of systematic framework.
+
+
 #### Scenario
 
 First, the acquirer obtains `Plan` resource PN1 and collected resources, i.e.,  `ScopeItem`, `WorkItem` and `Artifact` resources.
@@ -1181,7 +1190,7 @@ Next, the acquirer publishes the `Plan` resource to the PROMCODE server.
 
 <>
   a oslc_promcode:Measure ;
-  dcterms:title "ME1.0" ;
+  dcterms:title "ME10" ;
   dcterms:description "Code size (kloc)" ;
   oslc_promcode:valueOfMeasure "15" ;
   oslc_promcode:metricOfMeasure <http://example.com/metric#Sloc> ;
@@ -1204,7 +1213,8 @@ Content-Length: 0
 <http://example.com/pm/artifacts/2010>
   a oslc_promcode:Artifact ;
   dcterms:title "AR1" ;
-  dcterms:description "Source Code for UI for making a reservation. Updated one of targets from http://example.com/pm/measures/6010 to http://example.com/pm/measures/6013 on XX/XX/XX" ;
+  dcterms:description "Source Code for UI for making a reservation. Updated one of targets from http://example.com/pm/measures/6010 
+to http://example.com/pm/measures/6013 on XX/XX/XX" ;
   oslc_promcode:producedFor <http://example.com/pm/scopeitem/1010> ;
   oslc_promcode:targets <http://example.com/pm/measures/6013>, <http://example.com/pm/measures/6011> .
 ~~~~~
@@ -1232,7 +1242,8 @@ Content-Type: text/turtle
 <>
   a oslc_promcode:Plan ;
   dcterms:title "PN2" ;
-  dcterms:description "Plan PN2 revised with change of one of targets of Artifact http://example.com/pm/artifacts/2010 from http://example.com/pm/measures/6010 to http://example.com/pm/measures/6013 on XX/XX/XX" ;
+  dcterms:description "Plan PN2 is a revised plan of http://example/pm/plans/200 with the change of one of targets of Artifact http://example.com/pm/artifacts/2010
+ from http://example.com/pm/measures/6010 to http://example.com/pm/measures/6013 on XX/XX/XX" ;
   oslc_promcode:belongsTo <http://example.com/pm/projects/100> ;
   oslc_promcode:collects <http://example.com/pm/scopeitems/1010>, <http://example.com/pm/scopeitems/1011>, 
   				<http://example.com/pm/artifacts/2010>, <http://example.com/pm/artifacts/2011>,
