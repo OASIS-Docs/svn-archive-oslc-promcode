@@ -1,4 +1,4 @@
-% PROMCODE Resource Shape
+% Resource Shape
 
 An appendix of the OASIS OSLC Lifecycle Integration for Project Management of Contracted Delivery (OSLC PROMCODE)
 

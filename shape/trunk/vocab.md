@@ -1,4 +1,4 @@
-% PROMCODE Vocabulary
+% Vocabulary
 
 An appendix of the OASIS OSLC Lifecycle Integration for Project Management of Contracted Delivery (OSLC PROMCODE)
 
