@@ -70,7 +70,7 @@
 
 <#requiredBy> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:requiredBy;
-    dcterms:description "<code>requiredBy</code> is a relation between this <code>WorkItem</code> resoruce and a <code>ScopeItem</code> resource or an <code>Artifact</code> resource." ;
+    dcterms:description "<code>requiredBy</code> is a relation between this <code>WorkItem</code> resource and a <code>ScopeItem</code> resource or an <code>Artifact</code> resource." ;
     oslc:name "requiredBy" ;
     oslc:occurs oslc:Zero-or-many ;
     oslc:valueType oslc:Resource ;
@@ -83,7 +83,7 @@
 
 <#representedBy> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:representedBy;
-    dcterms:description "<code>representedBy</code> is a relation between the <code>WorkItem</code> resource and a resource that represents a person responsible for the progress of the work descried by this resource. The value is any resource, but is expected to descrive a person such as a <code>foaf:Person</code> resource. " ;
+    dcterms:description "<code>representedBy</code> is a relation between the <code>WorkItem</code> resource and a resource that represents a person responsible for the progress of the work described by this resource. The value is any resource, but is expected to describe a person such as a <code>foaf:Person</code> resource. " ;
     oslc:name "representedBy" ;
     oslc:occurs oslc:Zero-or-one;
     oslc:valueType oslc:AnyResource

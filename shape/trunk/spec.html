@@ -207,7 +207,7 @@ span.note, span.issue { padding: .1em .5em .15em; }
   <p></p>
   <h1 class="title" id="title" property="dcterms:title">OSLC PROMCODE Specification Version 1.0</h1>
   
-  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2020-01-17T02:24:09.000Z" id="x17-january-2020"><time class="dt-published" datetime="2020-01-17">17 January 2020</time></h2>
+  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2020-01-27T06:19:41.000Z" id="x27-january-2020"><time class="dt-published" datetime="2020-01-27">27 January 2020</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -1439,13 +1439,17 @@ PROMCODE LDP Containers
 <p>A PROMCODE client can create a PROMCODE resource through a corresponding PROMCODE LDP container if the server supports the dynamic incremental discovery or through a corresponding creation factory if the server supports the static up-front discovery. For example, a <a href="#plan-1">Plan</a> resource can be created by sending an HTTP POST request to the <a href="#plancontainer">PlanContainer</a> resource or to an URL of creation factory for <a href="#plan-1">Plan</a> resource advertised in Service resource.</p>
 <p>In a PROMCODE server which supports the dynamic incremental discovery, the container resources <a href="#plancontainer">PlanContainer</a>, <a href="#reportcontainer">ReportContainer</a>, <a href="#scopeitemcontainer">ScopeItemContainer</a>, <a href="#workitemcontainer">WorkItemContainer</a>, <a href="#artifactcontainer">ArtifactContainer</a>, <a href="#measurecontainer">MeasureContainer</a>, <a href="#measurementcontainer">MeasurementContainer</a>, <a href="#riskcontainer">RiskContainer</a>, <a href="#issuecontainer">IssueContainer</a>, <a href="#riskcollectioncontainer">RiskCollectionContainer</a>, and <a href="#issuecollectioncontainer">IssueCollectionContainer</a> are created implicitly when a <a href="#project-1">Project</a> resource is created.</p>
 </section>
+<section id="get-resources" class="level3" typeof="bibo:Chapter" resource="#get-resources" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_get-resources"><span class="secno">5.3.2 </span>Get Resources</h4>
+<p>A PROMCODE server <em class="rfc2119" title="MUST">MUST</em> support HTTP GET method to obtain the representation of a resource it supports. The detailed behavior of GET method is described in [<cite><a class="bibref" href="#bib-LDP">LDP</a></cite>].</p>
+</section>
 <section id="update-resources" class="level3" typeof="bibo:Chapter" resource="#update-resources" rel="bibo:Chapter">
-<h4 aria-level="3" role="heading" id="h4_update-resources"><span class="secno">5.3.2 </span>Update Resources</h4>
-<p>A PROMCODE server <em class="rfc2119" title="MAY">MAY</em> support HTTP PUT or HTTP PATCH method to update resources. The detailed behavior is described in [<cite><a class="bibref" href="#bib-LDP">LDP</a></cite>].</p>
+<h4 aria-level="3" role="heading" id="h4_update-resources"><span class="secno">5.3.3 </span>Update Resources</h4>
+<p>A PROMCODE server <em class="rfc2119" title="MAY">MAY</em> support HTTP PUT or HTTP PATCH method to update resources. The detailed behavior of PUT and PATCH methods is described in [<cite><a class="bibref" href="#bib-LDP">LDP</a></cite>].</p>
 </section>
 <section id="delete-resources" class="level3" typeof="bibo:Chapter" resource="#delete-resources" rel="bibo:Chapter">
-<h4 aria-level="3" role="heading" id="h4_delete-resources"><span class="secno">5.3.3 </span>Delete Resources</h4>
-<p>A PROMCODE server <em class="rfc2119" title="MAY">MAY</em> support HTTP DELETE method to delete resources. The detailed behavior is described in [<cite><a class="bibref" href="#bib-LDP">LDP</a></cite>].</p>
+<h4 aria-level="3" role="heading" id="h4_delete-resources"><span class="secno">5.3.4 </span>Delete Resources</h4>
+<p>A PROMCODE server <em class="rfc2119" title="MAY">MAY</em> support HTTP DELETE method to delete resources. The detailed behavior of DELETE method is described in [<cite><a class="bibref" href="#bib-LDP">LDP</a></cite>].</p>
 <p>The Container resources <a href="#plancontainer">PlanContainer</a>, <a href="#reportcontainer">ReportContainer</a>, <a href="#measurecontainer">MeasureContainer</a>, <a href="#measurementcontainer">MeasurementContainer</a>, <a href="#scopeitemcontainer">ScopeItemContainer</a>, <a href="#workitemcontainer">WorkItemContainer</a>, <a href="#artifactcontainer">ArtifactContainer</a>, <a href="#riskcontainer">RiskContainer</a>, <a href="#issuecontainer">IssueContainer</a>, <a href="#riskcollectioncontainer">RiskCollectionContainer</a>, and <a href="#issuecollectioncontainer">IssueCollectionContainer</a> are deleted implicitly when the <a href="#project-1">Project</a> resource is deleted.</p>
 </section>
 </section>
@@ -1460,7 +1464,7 @@ PROMCODE LDP Containers
 <section id="http-requests-on-promcode-resources" class="level2" typeof="bibo:Chapter" resource="#http-requests-on-promcode-resources" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_http-requests-on-promcode-resources"><span class="secno">6.1 </span>HTTP Requests on PROMCODE Resources</h3>
 <p>Class as defined in [<cite><a class="bibref" href="#bib-rdf-schema">rdf-schema</a></cite>] is used as a grouping of resources in PROMCODE. Every PROMCODE resource is a member of any class and has a type property whose value is the class it belongs to. PROMCODE resources are categorized into two kinds: containers when they are used, and domain resources. A PROMCODE server <em class="rfc2119" title="MUST">MUST</em> support GET requests to retrieve the content of PROMOCDE resources. A PROMCODE servers <em class="rfc2119" title="MAY">MAY</em> support POST request to a container resource to create a domain resource managed by the container resource. A PROMCODE server <em class="rfc2119" title="MAY">MAY</em> support PUT/PATCH request to a domain resource with its URL to update the resource, and <em class="rfc2119" title="MAY">MAY</em> support DELETE request to delete the resource.</p>
-<p>Containers are LDP container resources. Containers <em class="rfc2119" title="MUST">MUST</em> accept GET requests which return the resource with their contents URI as <code>ldp:contains</code> range.</p>
+<p>Containers are LDP container resources. Each container resource <em class="rfc2119" title="MUST">MUST</em> accept a GET request to return the representation of the resource. The representation contains all URLs of domain resources it manages and links with <code>ldp:contains</code> property.</p>
 <p>The following table shows the summary of HTTP requests to PROMCODE resources.</p>
 <table class="simple" width="70%">
 <caption>
@@ -1584,7 +1588,7 @@ Deletes the resource.
 </section>
 <section id="container-resources" class="level2" typeof="bibo:Chapter" resource="#container-resources" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_container-resources"><span class="secno">6.3 </span>Container Resources</h3>
-<p>There are twelve resource shapes for container resources in PROMCODE. They are listed here and presented in the subsequent subsections.</p>
+<p>There are twelve resource shapes for container resources in PROMCODE. They are listed here and are described in the subsequent subsections.</p>
 <p><a href="#projectcontainer">ProjectContainer</a>, <a href="#scopeitemcontainer">ScopeItemContainer</a>, <a href="#workitemcontainer">WorkItemContainer</a>, <a href="#artifactcontainer">ArtifactContainer</a>, <a href="#measurecontainer">MeasureContainer</a>, <a href="#measurementcontainer">MeasurementContainer</a>, <a href="#riskcontainer">RiskContainer</a>, <a href="#issuecontainer">IssueContainer</a>, <a href="#riskcollectioncontainer">RiskCollectionContainer</a>, <a href="#issuecollectioncontainer">IssueCollectionContainer</a>, <a href="#plancontainer">PlanContainer</a>, and <a href="#reportcontainer">ReportContainer</a>.</p>
 <section id="projectcontainer" class="level3" typeof="bibo:Chapter" resource="#projectcontainer" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_projectcontainer"><span class="secno">6.3.1 </span>ProjectContainer</h4>
@@ -2792,7 +2796,7 @@ Deletes the resource.
   <td>AnyResource</td>
   <td>Either</td>
   <td>Unspecified</td>
-  <td><code>representedBy</code> is a relation between the <code>WorkItem</code> resource and a resource that represents a person responsible for the progress of the work descried by this resource. The value is any resource, but is expected to descrive a person such as a <code>foaf:Person</code> resource. </td>
+  <td><code>representedBy</code> is a relation between the <code>WorkItem</code> resource and a resource that represents a person responsible for the progress of the work described by this resource. The value is any resource, but is expected to describe a person such as a <code>foaf:Person</code> resource. </td>
 </tr>
 
 <tr>
@@ -2802,7 +2806,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:Artifact</code>, <code>oslc_promcode:ScopeItem</code></td>
-  <td><code>requiredBy</code> is a relation between this <code>WorkItem</code> resoruce and a <code>ScopeItem</code> resource or an <code>Artifact</code> resource.</td>
+  <td><code>requiredBy</code> is a relation between this <code>WorkItem</code> resource and a <code>ScopeItem</code> resource or an <code>Artifact</code> resource.</td>
 </tr>
 
 <tr>
@@ -3107,7 +3111,7 @@ Deletes the resource.
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:Artifact</code></td>
-  <td><code>measures</code> is a relation between a <code>Measurement</code> resource and an <code>Artifact</code> resource. The measurement represented by the resource is on the artifact represented by the Artifact resource.</td>
+  <td><code>measures</code> is a relation between a <code>Measurement</code> resource and an <code>Artifact</code> resource. The measurement represented by the resource is on the artifact represented by the <code>Artifact</code> resource.</td>
 </tr>
 
 <tr>

@@ -75,14 +75,18 @@ For example, a [Plan](#plan-1) resource can be created by sending an HTTP POST r
 In a PROMCODE server which supports the dynamic incremental discovery,
 the container resources [PlanContainer](#plancontainer), [ReportContainer](#reportcontainer), [ScopeItemContainer](#scopeitemcontainer), [WorkItemContainer](#workitemcontainer), [ArtifactContainer](#artifactcontainer), [MeasureContainer](#measurecontainer), [MeasurementContainer](#measurementcontainer), [RiskContainer](#riskcontainer), [IssueContainer](#issuecontainer), [RiskCollectionContainer](#riskcollectioncontainer), and [IssueCollectionContainer](#issuecollectioncontainer)  are created implicitly when a [Project] resource is created. 
 
+### Get Resources
+
+A PROMCODE server MUST support HTTP GET method to obtain the representation of a resource it supports. The detailed behavior of GET method is described in [[!LDP]].
+
 ### Update Resources
 
-A PROMCODE server MAY support HTTP PUT or HTTP PATCH method to update resources. The detailed behavior is described in [[!LDP]].
+A PROMCODE server MAY support HTTP PUT or HTTP PATCH method to update resources. The detailed behavior of PUT and PATCH methods is described in [[!LDP]].
 
 
 ### Delete Resources
 
-A PROMCODE server MAY support HTTP DELETE method to delete resources. The detailed behavior is described in [[!LDP]].
+A PROMCODE server MAY support HTTP DELETE method to delete resources. The detailed behavior of DELETE method is described in [[!LDP]].
 
 
 The Container resources [PlanContainer], [ReportContainer], [MeasureContainer], [MeasurementContainer],   [ScopeItemContainer], [WorkItemContainer], [ArtifactContainer], [RiskContainer], [IssueContainer], [RiskCollectionContainer], and [IssueCollectionContainer] are deleted implicitly when the [Project] resource is deleted.

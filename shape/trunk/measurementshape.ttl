@@ -44,7 +44,7 @@
     .
 <#measures> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:measures;
-    dcterms:description "<code>measures</code> is a relation between a <code>Measurement</code> resource and an <code>Artifact</code> resource. The measurement represented by the resource is on the artifact represented by the Artifact resource." ;
+    dcterms:description "<code>measures</code> is a relation between a <code>Measurement</code> resource and an <code>Artifact</code> resource. The measurement represented by the resource is on the artifact represented by the <code>Artifact</code> resource." ;
     oslc:name "measures";
     oslc:occurs oslc:Exactly-one;
     oslc:valueType oslc:Resource;

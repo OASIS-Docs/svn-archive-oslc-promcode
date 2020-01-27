@@ -11,10 +11,8 @@ Class as defined in [[!rdf-schema]] is used as a grouping of resources in PROMCO
 a container resource to create a domain resource managed by the container resource. A PROMCODE server MAY support PUT/PATCH request to a domain resource with its URL to
 update the resource, and MAY support DELETE request to delete the resource. 
 
-Containers are LDP container resources. Containers MUST accept GET
-requests which return the resource with their contents URI as
-`ldp:contains` range. 
-
+Containers are LDP container resources. Each container resource MUST accept a GET
+request to return the representation of the resource. The representation contains all URLs of domain resources it manages and links with `ldp:contains` property. 
 
 The following table shows the summary of HTTP requests to PROMCODE resources.
 
@@ -101,7 +99,7 @@ In this section, a resource shape is represented in RDF+Turtle format [[!turtle-
 
 ## Container Resources
 
-There are twelve resource shapes for container resources in PROMCODE. They are listed here and presented in the subsequent subsections.
+There are twelve resource shapes for container resources in PROMCODE. They are listed here and are described in the subsequent subsections.
 
 [ProjectContainer],  [ScopeItemContainer],  [WorkItemContainer], [ArtifactContainer],  [MeasureContainer],  [MeasurementContainer], 
 [RiskContainer], [IssueContainer], [RiskCollectionContainer],   [IssueCollectionContainer], [PlanContainer], and  [ReportContainer]. 
