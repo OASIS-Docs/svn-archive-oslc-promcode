@@ -207,7 +207,7 @@ span.note, span.issue { padding: .1em .5em .15em; }
   <p></p>
   <h1 class="title" id="title" property="dcterms:title">OSLC PROMCODE Specification Version 1.0</h1>
   
-  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2020-01-27T06:19:41.000Z" id="x27-january-2020"><time class="dt-published" datetime="2020-01-27">27 January 2020</time></h2>
+  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2020-01-31T01:56:05.000Z" id="x31-january-2020"><time class="dt-published" datetime="2020-01-31">31 January 2020</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -3344,7 +3344,7 @@ Deletes the resource.
   <td>dateTime</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td><code>raisedDate</code> is an optional property of an <code>Issue</code> resource. It is the raised date of the <code>xsd:Issue</code> resource. Its value is a <code>dateTime</code>.</td>
+  <td><code>raisedDate</code> is an optional property of an <code>Issue</code> resource. It is the raised date of the <code>Issue</code> resource. Its value is a <code>dateTime</code>.</td>
 </tr>
 
 <tr>
@@ -5013,6 +5013,7 @@ Environment of Use Cases
 <p>Chapters 5 and 6 define resources that represent a comprehensive range of activities in project management. In practice, it is common that some subset of resources is used in project management. To address the situation, conformance level is introduced.</p>
 <p>A PROMCODE server is a <em>basic server</em> if it satisfies the following.</p>
 <ul>
+<li>It conforms to OSLC Server as defined in [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>].</li>
 <li>If the server supports LDP containers, it further requires that it implements ProjectContainer and its '<em class="rfc2119" title="MUST">MUST</em>'-level resource operations as described in Chapters 5 and 6.</li>
 <li>If the server does not support LDP containers, conformance to OSLC Core is the only requirement since such a server has sufficient capabilities needed including resource and service discovery.</li>
 </ul>
@@ -5024,9 +5025,9 @@ Environment of Use Cases
 <h3 aria-level="2" role="heading" id="h3_promcode-client"><span class="secno">8.3 </span>PROMCODE Client</h3>
 <p>A PROMCODE client conforms this specification if it satisfies the following.</p>
 <ul>
-<li>It conforms to OSLC Client. [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>]</li>
+<li>It conforms to OSLC Client as defined in [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>].</li>
+<li>It implements all of '<em class="rfc2119" title="MUST">MUST</em>'-level client side resource operations as defined in Chapter 6 for the resources used by the client. These operations are used for using resource operations of resources supported by a PROMCODE server.</li>
 </ul>
-<p>It implements all of '<em class="rfc2119" title="MUST">MUST</em>'-level client side resource operations as defined in Chapter 6 for the resources used by the client. These operations are used for obtaining resources from a PROMCODE server.</p>
 </section>
 </section>
 <section id="systems-and-data-flow-for-scenarios" class="level1 informative appendix" typeof="bibo:Chapter" resource="#systems-and-data-flow-for-scenarios" rel="bibo:Chapter">

@@ -8,6 +8,7 @@ Chapters 5 and 6 define resources that represent a comprehensive range of activi
 
 A PROMCODE server is a *basic server* if it satisfies the following.
 
+*   It conforms to OSLC Server as defined in [[OSLCCore3]].
 *   If the server supports LDP containers, it further requires that it implements ProjectContainer and its 'MUST'-level resource operations as described in Chapters 5 and 6. 
 *   If the server does not support LDP containers, conformance to OSLC Core is the only requirement since such a server has sufficient capabilities needed including resource and service discovery.
 
@@ -20,9 +21,8 @@ A PROMOCODE server is a *standard resource server*, or *standard server* for sho
 ## PROMCODE Client
 A PROMCODE client conforms this specification if it satisfies the following.
 
-*   It conforms to OSLC Client. [[OSLCCore3]]
-
-It implements all of 'MUST'-level client side resource operations as defined in Chapter 6 for the resources used by the client. These operations are used for obtaining resources from a PROMCODE server.
+*   It conforms to OSLC Client as defined in [[OSLCCore3]].
+*   It implements all of 'MUST'-level client side resource operations as defined in Chapter 6 for the resources used by the client. These operations are used for using resource operations of resources supported by a PROMCODE server.
 
 # Systems and Data Flow for Scenarios{.informative .appendix}
 

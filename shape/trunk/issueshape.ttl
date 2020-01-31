@@ -32,7 +32,7 @@
 
 <#raisedDate> a oslc:Property ;
     oslc:propertyDefinition oslc_promcode:raisedDate;
-    dcterms:description "<code>raisedDate</code> is an optional property of an <code>Issue</code> resource. It is the raised date of the <code>xsd:Issue</code> resource. Its value is a <code>dateTime</code>." ;
+    dcterms:description "<code>raisedDate</code> is an optional property of an <code>Issue</code> resource. It is the raised date of the <code>Issue</code> resource. Its value is a <code>dateTime</code>." ;
     oslc:name "raisedDate";
     oslc:occurs oslc:Zero-or-one;
     oslc:valueType xsd:dateTime
