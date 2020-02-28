@@ -4,7 +4,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix oslc: <http://open-services.net/ns/core#> .
 @prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
-@prefix shapebase: <http://open-services.net/ns/promcode/shapes/1.0/shape/> .
+@prefix shapebase: <http://open-services.net/ns/promcode/shapes/1.0/> .
 
 @base <http://open-services.net/ns/promcode/shapes/1.0/Report>.
 
