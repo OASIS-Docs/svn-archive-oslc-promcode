@@ -37,7 +37,7 @@ In this chapter, the following tools are used to illustrate the
 systems and data flow sequences.
 
 PROMCODE server
-: A PROMCODE full server that supports OSLC PROMCODE services defined in the PROMCODE Specification. It supports the POST and PUT methods to create and update PROMCODE resources. Both the acquirer and the supplier have an access to the common PROMCODE server. <br> <br>
+: A PROMCODE full server that supports OSLC PROMCODE services defined in the PROMCODE Specification. In addition to being a full server, the server also supports the POST and PUT methods to create and update PROMCODE resources as explained in [](#environment-for-use-cases). Both the acquirer and the supplier have an access to the common PROMCODE server. <br> <br>
 
 
 PROMCODE client

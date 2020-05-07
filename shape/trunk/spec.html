@@ -207,7 +207,7 @@ span.note, span.issue { padding: .1em .5em .15em; }
   <p></p>
   <h1 class="title" id="title" property="dcterms:title">OSLC PROMCODE Specification Version 1.0</h1>
   
-  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2020-02-27T05:45:54.000Z" id="x27-february-2020"><time class="dt-published" datetime="2020-02-27">27 February 2020</time></h2>
+  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2020-05-07T08:53:06.000Z" id="x07-may-2020"><time class="dt-published" datetime="2020-05-07">07 May 2020</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -4814,8 +4814,10 @@ Scope of Use Cases
 </section>
 <section id="environment-for-use-cases" class="level2" typeof="bibo:Chapter" resource="#environment-for-use-cases" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_environment-for-use-cases"><span class="secno">7.2 </span>Environment for Use Cases</h3>
-<p>There is a variety of environments that influence interaction between an acquirer and a supplier in reality. Among them, the following two environments are common. One is an environment that there has a common PROMOCODE server available that can be accessed by both an acquirer and a supplier. This environment is called shared server environment. Each of an acquirer and a supplier uses its own tool to manage their work, and information sharing between them is done by using the common PROMCODE server. This is the environment assumed in describing all use cases and use case scenarios in this chapter. For simplicity, it is also assumed that the common PROMOCODE server supports all the resources and resource operations described in the PROMCODE specification. This is called a PROMCODE full server, as defined in <a href="#conformance" class="sec-ref"><span class="secno">8.</span> <span class="sec-title">Conformance</span></a>.</p>
-<p>Another common case is an environment where there is no common server available between an acquirer and a supplier, and information sharing is done by sending and receiving information explicitly. This environment is called non-shared server environment. These two environments are shown in <a href="#environment-of-use-cases" class="fig-ref">Fig. <span class="figno">9</span> <span class="fig-title">
+<p>There is a variety of environments that influence interaction between an acquirer and a supplier in reality. Among them, the following two environments seem common. One is an environment that has a common PROMOCODE server available that can be accessed by both an acquirer and a supplier. This environment is called shared server environment. Each of an acquirer and a supplier uses its own tool to manage their work, and information sharing between them is done by using the common PROMCODE server. This is the environment assumed in describing all use cases and use case scenarios in this chapter. For simplicity, it is also assumed that the common PROMOCODE server supports all the resources and resource operations described in the PROMCODE specification. This is called a PROMCODE full server, as defined in <a href="#conformance" class="sec-ref"><span class="secno">8.</span> <span class="sec-title">Conformance</span></a>.</p>
+<p>In addition to being a full server, it is also assumed that the common PROMCODE server used in this chapter supports POST operations of the container resources and PUT operations of the domain resources. Under this assumption, all actions in use cases and use case scenarios can be described using HTTP operations of the resources supported. In reality, however, data used for project management may be created, modified and stored into a server using proprietary tools, and the data is accessed as PROMCODE resources by GET operations. This is particularly common in the non-shared server environment that is described next.</p>
+<p>Non-shared server environment is an environment where there is no common server available between an acquirer and a supplier, and information sharing is done by sending and receiving information explicitly. Definitions in <a href="#conformance" class="sec-ref"><span class="secno">8.</span> <span class="sec-title">Conformance</span></a> are given with no dependency on server environment, and therefore, full server does not require the support of operations besides GET operations.</p>
+<p>The two common server environments explained are shown in <a href="#environment-of-use-cases" class="fig-ref">Fig. <span class="figno">9</span> <span class="fig-title">
 Environment of Use Cases
 </span></a>.</p>
 <figure id="environment-of-use-cases">
@@ -5037,7 +5039,7 @@ Environment of Use Cases
 <p>In this chapter, the following tools are used to illustrate the systems and data flow sequences.</p>
 <dl>
 <dt>PROMCODE server</dt>
-<dd>A PROMCODE full server that supports OSLC PROMCODE services defined in the PROMCODE Specification. It supports the POST and PUT methods to create and update PROMCODE resources. Both the acquirer and the supplier have an access to the common PROMCODE server. <br> <br>
+<dd>A PROMCODE full server that supports OSLC PROMCODE services defined in the PROMCODE Specification. In addition to being a full server, the server also supports the POST and PUT methods to create and update PROMCODE resources as explained in <a href="#environment-for-use-cases" class="sec-ref"><span class="secno">7.2</span> <span class="sec-title">Environment for Use Cases</span></a>. Both the acquirer and the supplier have an access to the common PROMCODE server. <br> <br>
 </dd>
 <dt>PROMCODE client</dt>
 <dd>A PROMCODE client that provides the user with the capability of invoking the following operations. The acquirer and the supplier must install a PROMCODE client in each environment:

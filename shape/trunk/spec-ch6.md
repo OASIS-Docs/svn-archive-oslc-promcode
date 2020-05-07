@@ -18,11 +18,14 @@ There are three use cases as shown in [](#scope-of-use-cases): Project Planning,
 
 ## Environment for Use Cases
 
-There is a variety of environments that influence interaction between an acquirer and a supplier in reality. Among them, the following two environments are common.
-One is an environment that there has a common PROMOCODE server available that can be accessed by both an acquirer and a supplier. This environment is called shared server environment. Each of an acquirer and a supplier uses its own tool to manage their work, and information sharing between them is done by using the common PROMCODE server.  This is the environment assumed in describing all use cases and use case scenarios in this chapter. For simplicity, it is also assumed that the common PROMOCODE server supports all the resources and resource operations described in the PROMCODE specification.  This is called a PROMCODE full server, as defined in [](#conformance). 
+There is a variety of environments that influence interaction between an acquirer and a supplier in reality. Among them, the following two environments seem common.
+One is an environment that has a common PROMOCODE server available that can be accessed by both an acquirer and a supplier. This environment is called shared server environment. Each of an acquirer and a supplier uses its own tool to manage their work, and information sharing between them is done by using the common PROMCODE server.  This is the environment assumed in describing all use cases and use case scenarios in this chapter. For simplicity, it is also assumed that the common PROMOCODE server supports all the resources and resource operations described in the PROMCODE specification.  This is called a PROMCODE full server, as defined in [](#conformance). 
 
-Another common case is an environment where there is no common server available between an acquirer and a supplier, and information sharing is done by sending and receiving information explicitly. This environment is called non-shared server environment. 
-These two environments are shown in [](#environment-of-use-cases).
+In addition to being a full server, it is also assumed that the common PROMCODE server used in this chapter supports POST operations of the container resources and PUT operations of the domain resources. Under this assumption, all actions in use cases and use case scenarios can be described using HTTP operations of the resources supported. In reality, however, data used for project management may be created, modified and stored into a server using proprietary tools, and the data is accessed as PROMCODE resources by GET operations. This is particularly common in the non-shared server environment that is described next.
+
+Non-shared server environment is an environment where there is no common server available between an acquirer and a supplier, and information sharing is done by sending and receiving information explicitly. Definitions in [](#conformance) are given with no dependency on server environment, and therefore, full server does not require the support of operations besides GET operations.
+
+The two common server environments explained are shown in [](#environment-of-use-cases).
 
 <figure id="environment-of-use-cases">
 <img src="img/environment-of-use-cases.png" width="50%"/>
