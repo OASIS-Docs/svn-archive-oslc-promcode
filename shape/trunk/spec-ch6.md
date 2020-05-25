@@ -23,7 +23,7 @@ One is an environment that has a common PROMOCODE server available that can be a
 
 In addition to being a full server, it is also assumed that the common PROMCODE server used in this chapter supports POST operations of the container resources and PUT operations of the domain resources. Under this assumption, all actions in use cases and use case scenarios can be described using HTTP operations of the resources supported. In reality, however, data used for project management may be created, modified and stored into a server using proprietary tools, and the data is accessed as PROMCODE resources by GET operations. This is particularly common in the non-shared server environment that is described next.
 
-Non-shared server environment is an environment where there is no common server available between an acquirer and a supplier, and information sharing is done by sending and receiving information explicitly. Definitions in [](#conformance) are given with no dependency on server environment, and therefore, full server does not require the support of operations besides GET operations.
+Non-shared server environment is an environment where there is no common server available between an acquirer and a supplier, and information sharing is done by sending and receiving information explicitly. Definitions in [](#conformance) are given with no dependency on server environment, and therefore, the requirement of the full server has only the GET operations as 'MUST'-level operations.
 
 The two common server environments explained are shown in [](#environment-of-use-cases).
 
