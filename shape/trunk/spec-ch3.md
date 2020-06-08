@@ -37,7 +37,7 @@ whole scope of development. Both an acquirer and a supplier also use a
 set of ScopeItem entities to track the size of development. Attributes plannedSize and actualSize of a ScopeItem are used for the purpose.  There should be agreement
 between an acquirer and a supplier on what kind of ScopeItem entities should be
 used and on how large each ScopeItem entity is. Change of a ScopeItem entity or
-its estimated size needs change of agreement.  A ScopeItem entity can be
+its estimated size needs a change of the agreement.  A ScopeItem entity can be
 decomposed into finer grained ScopeItem entities to be used in detailed
 management. In that case, a coarse grained ScopeItem entity may be used to
 aggregate a set of finer grained ScopeItem entities.
@@ -157,7 +157,7 @@ ManagedItem is a super class which abstracts five classes, that is, ScopeItem, W
     - description: String [1]
         - A text which describes of this ManagedItem entity.
     - source: String[0 .. 1]
-        - A ManagedItem entity may be created as derived entity of another ManagedItem entity as a source entity. In that case, this property links from the derived entity to the source entity. The value is a string such as URI that uniquely identifies the source entity.
+        - A ManagedItem entity may be created as derived entity of another ManagedItem entity as a source entity. In that case, this property links from the derived entity to the source entity. The value is a string such as a URI that uniquely identifies the source entity.
 
 ### Plan
 
@@ -224,7 +224,7 @@ ManagedItemCollection is a super class which abstracts four kinds of collections
         - A date on which this ManagedItemCollection entity collects ManagedItem entities. More specific definition of date is left to a project.
 
     - source: String[0 .. 1]
-        - A ManagedItemCollection entity may be created as derived entity of another ManagedItemCollection entity as a source entity. In that case, this property links from the derived entity to the source entity. The value is a string such as URI that uniquely identifies the source entity.
+        - A ManagedItemCollection entity may be created as derived entity of another ManagedItemCollection entity as a source entity. In that case, this property links from the derived entity to the source entity. The value is a string such as a URI that uniquely identifies the source entity.
 
 - Links
     - collects: ManagedItem [*]
@@ -293,7 +293,7 @@ A Project entity also specifies a Metric entity and the unit of size of ScopeIte
     - actualEndDate: DateTime [0 .. 1]
         - An actual date to end this Project entity.
      - source: String[0 .. 1]
-        - A Project entity may be created as derived entity of another Project entity as a source entity. In that case, this property links from the derived entity to the source entity. The value is a string such as URI that uniquely identifies the source entity.
+        - A Project entity may be created as derived entity of another Project entity as a source entity. In that case, this property links from the derived entity to the source entity. The value is a string such as a URI that uniquely identifies the source entity.
 
 - Links
     - metricOfScopeItemSize: Metric [0 .. 1]
@@ -318,7 +318,7 @@ A Decimal entity represents a decimal number.
 
 ### Applying to Progress Management
 
-Table 1 shows a typical progress management table. The table describes the status of implementing functions defined in the first column. Each function is divided into a collection of sub-functions.  Each sub-function has phases of analysis, design, and coding activities. Note that the real management tables are more complex than shown in in the case. Functions and sub-functions form a tree structure with several levels. There are more activities required to implement sub-functions.
+Table 1 shows a typical progress management table. The table describes the status of implementing functions defined in the first column. Each function is divided into a collection of sub-functions.  Each sub-function has phases of analysis, design, and coding activities. Note that the real management tables are more complex than shown in the case. Functions and sub-functions form a tree structure with several levels. There are more activities required to implement sub-functions.
 
 Table 1 only shows the essential structure of real management tables.
 

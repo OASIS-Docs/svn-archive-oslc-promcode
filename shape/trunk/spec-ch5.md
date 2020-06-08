@@ -76,11 +76,11 @@ These are used as "abstract class" of some domain resources.
 More specifically, `ManagedItem` is a resource type that abstracts common properties of `ScopeItem`, `WorkItem`, `Artifact`, `Issue` and `Risk`. 
 Also, `ManagedItemCollection` abstracts common properties of `Plan`, `Report`, `RiskCollection` and `IssueCollection`.
 Neither `ManagedItem` nor `ManagedItemCollection` has a container.
-These resource types are used to define "subclass resources" by extending their properties in the resource shapes of their subclass resources.
+The properties defined in the shape of "abstract class" resource types are included in all of the resource shapes of the "subclass" resources.
 
 Representation of a property of a resource has influence on the result of a GET request. When a first resource is linked to a second resource by a property of the first resource and the representation of the property is 'inline', a GET request to the first resource returns the representation of the first resource that contains the representation of the second resource. A link, either from the property `targets` of an `Artifact` resource or from the `observes` property of a `Measurement` resource, to a `Measure` resource is an example. If the representation is 'reference', a GET request to the first resource returns its representation that contains URI of the second resource.
 
-When there is a link from a resource of type *A* to a resource of type *B*, an implementation may have its server supporting HTTP access to a resource of type *A*, but not to a resource of type *B*. In that case, if the resource shape of *A* defines the representation of the link as 'Either', the implementation can support the link as 'inline'.  A link from a `Plan` resource to a `ManagedItem` resource of an *issue and risk server* is such an example. See [](#conformance). If the implementation decides to implement the link as 'reference', access to the resource of type *B* may result in an error. If the implementation supports query capability, it can avoid an error by running a query at the server to determine the resource types and HTTP requests supported before such a request is made.  
+When there is a link from a resource of type *A* to a resource of type *B*, an implementation may have its server supporting HTTP access to a resource of type *A*, but not to a resource of type *B*. In that case, if the resource shape of *A* defines the representation of the link as 'Either', the implementation can support the link as 'inline'.  A link from a `Plan` resource to a `ManagedItem` resource of an *issue and risk server* is such an example. See [](#conformance). If the implementation decides to implement the link as 'reference', access to the resource of type *B* may result in an error. If the implementation supports query capability, it can avoid an error by running a query on the server to determine the resource types and HTTP requests supported before such a request is made.  
 
 
 ## Resource Shape
@@ -255,7 +255,7 @@ Back to [](#container-resources)
 
 ### IssueCollectionContainer
 
-An `IssueCollectionContainer` resource is a container for an
+An `IssueCollectionContainer` resource is a container for 
 `IssueCollection` resources. An `IssueCollection` resource can be
 created by sending an `HTTP POST` request to an
 `IssueCollectionContainer` resource.
@@ -341,8 +341,8 @@ Back to [](#domain-resources)
 
 ### ScopeItem
 
-A `ScopeItem` resource defines the scope of the work to be performed by the `Project`.
-It defines the boundaries of `Project`.
+A `ScopeItem` resource defines the scope of the work to be performed for the `Project`.
+A set of all the `ScopeItem` resources for the `Project` represents the content to be agreed between an acquirer and a supplier on the software delivery represented by the `Project`, and therefore becomes a basis of a contract between them.
 
 <div title='Shape of ScopeItem' 
  data-include='./scopeitemshape.ttl' 
@@ -511,7 +511,7 @@ Back to [](#domain-resources)
 
 A `Report` resource represents the information periodically reported by a supplier to an acquirer on the status of a project. The resource has a link `correspondsTo` to a `Plan` resource against which it reports. The `Report` resource collects `ScopeItem` resources, `WorkItem` resources, and `Artifact` resources as resources to report.  The set of these resources in the collection must be a subset of the resources of the collection in the  `Plan` resource linked from the `Report` resource.
 
-A `ScopeItem` resource in the collection may have its `actualSize` property filled in if a value of the property becomes available when reporting is made.  An `Artifact` resource may have an association with a `Measurement` resource that links by the property `observes` to a set of  `Measure` resources, each of which represents the status of a quality aspect of the `Artifact` resource.  A `WorkItem` resource may have its properties `actualStartDate` and `actualEndDate` filled in if they are available when reporting is made. Each `Measurement` resource that reports the status of an `Artifact` resource is explicitly linked with `includes` property of the `Report` resource. 
+A `ScopeItem` resource in the collection may have its `actualSize` property filled in if a value of the property becomes available when reporting is made.  An `Artifact` resource in the collection may have an association with a `Measurement` resource that links its property `observes` to a set of  `Measure` resources. In that case, each `Measure` resource represents the actual quality data of the `Artifact` resource when reporting is made.  A `WorkItem` resource may have its properties `actualStartDate` and `actualEndDate` filled in if they are available when reporting is made. Each `Measurement` resource that reports the status of an `Artifact` resource is explicitly linked with `includes` property of the `Report` resource. 
 
 
 <div title='Shape of Report' 

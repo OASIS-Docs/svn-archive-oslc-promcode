@@ -207,7 +207,7 @@ span.note, span.issue { padding: .1em .5em .15em; }
   <p></p>
   <h1 class="title" id="title" property="dcterms:title">OSLC PROMCODE Specification Version 1.0</h1>
   
-  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2020-05-25T05:47:31.000Z" id="x25-may-2020"><time class="dt-published" datetime="2020-05-25">25 May 2020</time></h2>
+  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2020-06-08T05:27:54.000Z" id="x08-june-2020"><time class="dt-published" datetime="2020-06-08">08 June 2020</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -387,7 +387,7 @@ for above guidance.</p>
 <section id="background-and-motivation" class="level2" typeof="bibo:Chapter" resource="#background-and-motivation" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_background-and-motivation"><span class="secno">1.1 </span>Background and Motivation</h3>
 <p>Global software delivery is commonplace today. With ever increasing pressure on the delivery of software projects for faster delivery, lower cost, and improved quality, it is becoming common for software delivery to be performed with collaboration of multiple organizations. Effective collaboration between multiple organizations requires activities to be managed and data to be shared across organizational boundaries. The management of software delivery can be highly challenging due to the diversity of the development processes, methods, tools and platforms used by organizations participating in a project [<cite><a class="bibref" href="#bib-SPMC">SPMC</a></cite>]. Management data and management practice are usually unique to each organization. Typically, manual operations are performed in exchanging proprietary management data and in coordinating activities, resulting in inefficient, error-prone and inflexible operations. As the number of organizations involved increases in a software delivery, the need for more systematic and standards-based data sharing and coordination becomes critical.</p>
-<p>To address the need of systematic sharing of project management information, the PROMCODE consortium was created in Japan with seven member organizations consisting of Nanzan University and six IT service companies which are IBM, Hitachi, Fujitsu, NEC, NRI, and NTT Data. The consortium worked on defining standard information for management of contracted software delivery and published a specification document in 2013 [<cite><a class="bibref" href="#bib-PROMCODE13">PROMCODE13</a></cite>][<cite><a class="bibref" href="#bib-PROMCODE14">PROMCODE14</a></cite>]. The work was built on the OSLC framework and the technical content was based on the OSLC Core specification at that time. As a center of OSLC activities moved to OASIS, some of the core members of the consortium decided to bring its content to OASIS for global standard creation, and created the OASIS PROMCODE project. The main difference of the OASIS project from the work done by the consortium is an extended scope in OASIS and synchronization with the evolution of the OSLC Core specification [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>]. The consortium work focused on minimal set of resources considered at that time. When each company implemented the specification, it was recognized that more resources were needed to reflect the general practice used in the industry. In particular, when two collaborating organizations do not shared the management environment, one organization sends to another organization a status of all relevant project information as a report. This is a common practice and the consortium specification did not address that. The OASIS project decided to address that with addition of further resources needed.</p>
+<p>To address the need of systematic sharing of project management information, the PROMCODE consortium was created in Japan with seven member organizations consisting of Nanzan University and six IT service companies which are IBM, Hitachi, Fujitsu, NEC, NRI, and NTT Data. The consortium worked on defining standard information for management of contracted software delivery and published a specification document in 2013 [<cite><a class="bibref" href="#bib-PROMCODE13">PROMCODE13</a></cite>][<cite><a class="bibref" href="#bib-PROMCODE14">PROMCODE14</a></cite>]. The work was built on the OSLC framework and the technical content was based on the OSLC Core specification at that time. As a center of OSLC activities moved to OASIS, some of the core members of the consortium decided to bring its content to OASIS for global standard creation, and created the OASIS PROMCODE project. The main difference of the OASIS project from the work done by the consortium is an extended scope in OASIS and synchronization with the evolution of the OSLC Core specification [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>]. The consortium work focused on minimal set of resources considered at that time. When each company implemented the specification, it was recognized that more resources were needed to reflect the general practice used in the industry. In particular, when two collaborating organizations do not share the management environment, one organization sends to another organization a status of all relevant project information as a report. This is a common practice and the consortium specification did not address that. The OASIS project decided to address that with addition of further resources needed.</p>
 </section>
 <section id="goal-and-solution" class="level2" typeof="bibo:Chapter" resource="#goal-and-solution" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_goal-and-solution"><span class="secno">1.2 </span>Goal and Solution</h3>
@@ -605,7 +605,7 @@ PROMCODE Domain Model
 <h4 aria-level="3" role="heading" id="h4_scopeitem"><span class="secno">4.1.1 </span>ScopeItem</h4>
 <p>A scope item represents a scope of work from the acquirer's view of a software development contract. It represents a unit of value to be accomplished by the software supplier in the contract. For example, it may represent a function required, a use case in which the software will be used, a requirement which the acquirer expects, or a screen which will provide some concrete functions to the user of the software. A scope item is not an activity and therefore, cannot be started nor ended.</p>
 <p>A ScopeItem entity has the size property that is used to determine the size of a contract between an acquirer and a supplier. This property is not used to track the progress of work. In this sense, a ScopeItem entity is different from an Artifact entity or a WorkItem entity.</p>
-<p>An acquirer can use a set of ScopeItem entities as managed units to manage a whole scope of development. Both an acquirer and a supplier also use a set of ScopeItem entities to track the size of development. Attributes plannedSize and actualSize of a ScopeItem are used for the purpose. There should be agreement between an acquirer and a supplier on what kind of ScopeItem entities should be used and on how large each ScopeItem entity is. Change of a ScopeItem entity or its estimated size needs change of agreement. A ScopeItem entity can be decomposed into finer grained ScopeItem entities to be used in detailed management. In that case, a coarse grained ScopeItem entity may be used to aggregate a set of finer grained ScopeItem entities.</p>
+<p>An acquirer can use a set of ScopeItem entities as managed units to manage a whole scope of development. Both an acquirer and a supplier also use a set of ScopeItem entities to track the size of development. Attributes plannedSize and actualSize of a ScopeItem are used for the purpose. There should be agreement between an acquirer and a supplier on what kind of ScopeItem entities should be used and on how large each ScopeItem entity is. Change of a ScopeItem entity or its estimated size needs a change of the agreement. A ScopeItem entity can be decomposed into finer grained ScopeItem entities to be used in detailed management. In that case, a coarse grained ScopeItem entity may be used to aggregate a set of finer grained ScopeItem entities.</p>
 <ul>
 <li>Super Class
 <ul>
@@ -794,7 +794,7 @@ PROMCODE Domain Model
 </ul></li>
 <li>source: String[0 .. 1]
 <ul>
-<li>A ManagedItem entity may be created as derived entity of another ManagedItem entity as a source entity. In that case, this property links from the derived entity to the source entity. The value is a string such as URI that uniquely identifies the source entity.</li>
+<li>A ManagedItem entity may be created as derived entity of another ManagedItem entity as a source entity. In that case, this property links from the derived entity to the source entity. The value is a string such as a URI that uniquely identifies the source entity.</li>
 </ul></li>
 </ul></li>
 </ul>
@@ -879,7 +879,7 @@ PROMCODE Domain Model
 </ul></li>
 <li>source: String[0 .. 1]
 <ul>
-<li>A ManagedItemCollection entity may be created as derived entity of another ManagedItemCollection entity as a source entity. In that case, this property links from the derived entity to the source entity. The value is a string such as URI that uniquely identifies the source entity.</li>
+<li>A ManagedItemCollection entity may be created as derived entity of another ManagedItemCollection entity as a source entity. In that case, this property links from the derived entity to the source entity. The value is a string such as a URI that uniquely identifies the source entity.</li>
 </ul></li>
 </ul></li>
 <li>Links
@@ -992,7 +992,7 @@ PROMCODE Domain Model
 </ul></li>
 <li>source: String[0 .. 1]
 <ul>
-<li>A Project entity may be created as derived entity of another Project entity as a source entity. In that case, this property links from the derived entity to the source entity. The value is a string such as URI that uniquely identifies the source entity.</li>
+<li>A Project entity may be created as derived entity of another Project entity as a source entity. In that case, this property links from the derived entity to the source entity. The value is a string such as a URI that uniquely identifies the source entity.</li>
 </ul></li>
 </ul></li>
 <li>Links
@@ -1025,7 +1025,7 @@ PROMCODE Domain Model
 <h3 aria-level="2" role="heading" id="h3_samples-of-two-project-specific-models"><span class="secno">4.2 </span>Samples of Two Project-Specific Models</h3>
 <section id="applying-to-progress-management" class="level3" typeof="bibo:Chapter" resource="#applying-to-progress-management" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_applying-to-progress-management"><span class="secno">4.2.1 </span>Applying to Progress Management</h4>
-<p>Table 1 shows a typical progress management table. The table describes the status of implementing functions defined in the first column. Each function is divided into a collection of sub-functions. Each sub-function has phases of analysis, design, and coding activities. Note that the real management tables are more complex than shown in in the case. Functions and sub-functions form a tree structure with several levels. There are more activities required to implement sub-functions.</p>
+<p>Table 1 shows a typical progress management table. The table describes the status of implementing functions defined in the first column. Each function is divided into a collection of sub-functions. Each sub-function has phases of analysis, design, and coding activities. Note that the real management tables are more complex than shown in the case. Functions and sub-functions form a tree structure with several levels. There are more activities required to implement sub-functions.</p>
 <p>Table 1 only shows the essential structure of real management tables.</p>
 <center>
 <table id="table-example-of-progress-management" style="text-align:center" border="1">
@@ -1441,15 +1441,15 @@ PROMCODE LDP Containers
 </section>
 <section id="get-resources" class="level3" typeof="bibo:Chapter" resource="#get-resources" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_get-resources"><span class="secno">5.3.2 </span>Get Resources</h4>
-<p>A PROMCODE server <em class="rfc2119" title="MUST">MUST</em> support HTTP GET method to obtain the representation of a resource it supports. The detailed behavior of GET method is described in [<cite><a class="bibref" href="#bib-LDP">LDP</a></cite>].</p>
+<p>A PROMCODE server <em class="rfc2119" title="MUST">MUST</em> support the HTTP GET method to obtain the representation of a resource it supports. The detailed behavior of the GET method is described in [<cite><a class="bibref" href="#bib-LDP">LDP</a></cite>].</p>
 </section>
 <section id="update-resources" class="level3" typeof="bibo:Chapter" resource="#update-resources" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_update-resources"><span class="secno">5.3.3 </span>Update Resources</h4>
-<p>A PROMCODE server <em class="rfc2119" title="MAY">MAY</em> support HTTP PUT or HTTP PATCH method to update resources. The detailed behavior of PUT and PATCH methods is described in [<cite><a class="bibref" href="#bib-LDP">LDP</a></cite>].</p>
+<p>A PROMCODE server <em class="rfc2119" title="MAY">MAY</em> support the HTTP PUT method or the HTTP PATCH method to update resources. The detailed behavior of the PUT and PATCH methods is described in [<cite><a class="bibref" href="#bib-LDP">LDP</a></cite>].</p>
 </section>
 <section id="delete-resources" class="level3" typeof="bibo:Chapter" resource="#delete-resources" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_delete-resources"><span class="secno">5.3.4 </span>Delete Resources</h4>
-<p>A PROMCODE server <em class="rfc2119" title="MAY">MAY</em> support HTTP DELETE method to delete resources. The detailed behavior of DELETE method is described in [<cite><a class="bibref" href="#bib-LDP">LDP</a></cite>].</p>
+<p>A PROMCODE server <em class="rfc2119" title="MAY">MAY</em> support the HTTP DELETE method to delete resources. The detailed behavior of the DELETE method is described in [<cite><a class="bibref" href="#bib-LDP">LDP</a></cite>].</p>
 <p>The Container resources <a href="#plancontainer">PlanContainer</a>, <a href="#reportcontainer">ReportContainer</a>, <a href="#measurecontainer">MeasureContainer</a>, <a href="#measurementcontainer">MeasurementContainer</a>, <a href="#scopeitemcontainer">ScopeItemContainer</a>, <a href="#workitemcontainer">WorkItemContainer</a>, <a href="#artifactcontainer">ArtifactContainer</a>, <a href="#riskcontainer">RiskContainer</a>, <a href="#issuecontainer">IssueContainer</a>, <a href="#riskcollectioncontainer">RiskCollectionContainer</a>, and <a href="#issuecollectioncontainer">IssueCollectionContainer</a> are deleted implicitly when the <a href="#project-1">Project</a> resource is deleted.</p>
 </section>
 </section>
@@ -1572,9 +1572,9 @@ Deletes the resource.
 </td>
 </tr>
 </tbody></table>
-<p>In addition to these resources, there are two additional domain resource types used in the specification: <code>ManagedItem</code> and <code>ManagedItemCollection</code>. These are used as "abstract class" of some domain resources. More specifically, <code>ManagedItem</code> is a resource type that abstracts common properties of <code>ScopeItem</code>, <code>WorkItem</code>, <code>Artifact</code>, <code>Issue</code> and <code>Risk</code>. Also, <code>ManagedItemCollection</code> abstracts common properties of <code>Plan</code>, <code>Report</code>, <code>RiskCollection</code> and <code>IssueCollection</code>. Neither <code>ManagedItem</code> nor <code>ManagedItemCollection</code> has a container. These resource types are used to define "subclass resources" by extending their properties in the resource shapes of their subclass resources.</p>
+<p>In addition to these resources, there are two additional domain resource types used in the specification: <code>ManagedItem</code> and <code>ManagedItemCollection</code>. These are used as "abstract class" of some domain resources. More specifically, <code>ManagedItem</code> is a resource type that abstracts common properties of <code>ScopeItem</code>, <code>WorkItem</code>, <code>Artifact</code>, <code>Issue</code> and <code>Risk</code>. Also, <code>ManagedItemCollection</code> abstracts common properties of <code>Plan</code>, <code>Report</code>, <code>RiskCollection</code> and <code>IssueCollection</code>. Neither <code>ManagedItem</code> nor <code>ManagedItemCollection</code> has a container. The properties defined in the shape of "abstract class" resource types are included in all of the resource shapes of the "subclass" resources.</p>
 <p>Representation of a property of a resource has influence on the result of a GET request. When a first resource is linked to a second resource by a property of the first resource and the representation of the property is 'inline', a GET request to the first resource returns the representation of the first resource that contains the representation of the second resource. A link, either from the property <code>targets</code> of an <code>Artifact</code> resource or from the <code>observes</code> property of a <code>Measurement</code> resource, to a <code>Measure</code> resource is an example. If the representation is 'reference', a GET request to the first resource returns its representation that contains URI of the second resource.</p>
-<p>When there is a link from a resource of type <em>A</em> to a resource of type <em>B</em>, an implementation may have its server supporting HTTP access to a resource of type <em>A</em>, but not to a resource of type <em>B</em>. In that case, if the resource shape of <em>A</em> defines the representation of the link as 'Either', the implementation can support the link as 'inline'. A link from a <code>Plan</code> resource to a <code>ManagedItem</code> resource of an <em>issue and risk server</em> is such an example. See <a href="#conformance" class="sec-ref"><span class="secno">8.</span> <span class="sec-title">Conformance</span></a>. If the implementation decides to implement the link as 'reference', access to the resource of type <em>B</em> may result in an error. If the implementation supports query capability, it can avoid an error by running a query at the server to determine the resource types and HTTP requests supported before such a request is made.</p>
+<p>When there is a link from a resource of type <em>A</em> to a resource of type <em>B</em>, an implementation may have its server supporting HTTP access to a resource of type <em>A</em>, but not to a resource of type <em>B</em>. In that case, if the resource shape of <em>A</em> defines the representation of the link as 'Either', the implementation can support the link as 'inline'. A link from a <code>Plan</code> resource to a <code>ManagedItem</code> resource of an <em>issue and risk server</em> is such an example. See <a href="#conformance" class="sec-ref"><span class="secno">8.</span> <span class="sec-title">Conformance</span></a>. If the implementation decides to implement the link as 'reference', access to the resource of type <em>B</em> may result in an error. If the implementation supports query capability, it can avoid an error by running a query on the server to determine the resource types and HTTP requests supported before such a request is made.</p>
 </section>
 <section id="resource-shape" class="level2" typeof="bibo:Chapter" resource="#resource-shape" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_resource-shape"><span class="secno">6.2 </span>Resource Shape</h3>
@@ -2051,7 +2051,7 @@ Deletes the resource.
 </section>
 <section id="issuecollectioncontainer" class="level3" typeof="bibo:Chapter" resource="#issuecollectioncontainer" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_issuecollectioncontainer"><span class="secno">6.3.10 </span>IssueCollectionContainer</h4>
-<p>An <code>IssueCollectionContainer</code> resource is a container for an <code>IssueCollection</code> resources. An <code>IssueCollection</code> resource can be created by sending an <code>HTTP POST</code> request to an <code>IssueCollectionContainer</code> resource.</p>
+<p>An <code>IssueCollectionContainer</code> resource is a container for <code>IssueCollection</code> resources. An <code>IssueCollection</code> resource can be created by sending an <code>HTTP POST</code> request to an <code>IssueCollectionContainer</code> resource.</p>
 
 <ul>
 <li><strong>Name:</strong> <code>IssueCollection</code></li>
@@ -2551,7 +2551,7 @@ Deletes the resource.
 </section>
 <section id="scopeitem-1" class="level3" typeof="bibo:Chapter" resource="#scopeitem-1" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_scopeitem-1"><span class="secno">6.4.3 </span>ScopeItem</h4>
-<p>A <code>ScopeItem</code> resource defines the scope of the work to be performed by the <code>Project</code>. It defines the boundaries of <code>Project</code>.</p>
+<p>A <code>ScopeItem</code> resource defines the scope of the work to be performed for the <code>Project</code>. A set of all the <code>ScopeItem</code> resources for the <code>Project</code> represents the content to be agreed between an acquirer and a supplier on the software delivery represented by the <code>Project</code>, and therefore becomes a basis of a contract between them.</p>
 
 <ul>
 <li><strong>Name:</strong> <code>ScopeItem</code></li>
@@ -3827,7 +3827,7 @@ Deletes the resource.
 <section id="report-1" class="level3" typeof="bibo:Chapter" resource="#report-1" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_report-1"><span class="secno">6.4.14 </span>Report</h4>
 <p>A <code>Report</code> resource represents the information periodically reported by a supplier to an acquirer on the status of a project. The resource has a link <code>correspondsTo</code> to a <code>Plan</code> resource against which it reports. The <code>Report</code> resource collects <code>ScopeItem</code> resources, <code>WorkItem</code> resources, and <code>Artifact</code> resources as resources to report. The set of these resources in the collection must be a subset of the resources of the collection in the <code>Plan</code> resource linked from the <code>Report</code> resource.</p>
-<p>A <code>ScopeItem</code> resource in the collection may have its <code>actualSize</code> property filled in if a value of the property becomes available when reporting is made. An <code>Artifact</code> resource may have an association with a <code>Measurement</code> resource that links by the property <code>observes</code> to a set of <code>Measure</code> resources, each of which represents the status of a quality aspect of the <code>Artifact</code> resource. A <code>WorkItem</code> resource may have its properties <code>actualStartDate</code> and <code>actualEndDate</code> filled in if they are available when reporting is made. Each <code>Measurement</code> resource that reports the status of an <code>Artifact</code> resource is explicitly linked with <code>includes</code> property of the <code>Report</code> resource.</p>
+<p>A <code>ScopeItem</code> resource in the collection may have its <code>actualSize</code> property filled in if a value of the property becomes available when reporting is made. An <code>Artifact</code> resource in the collection may have an association with a <code>Measurement</code> resource that links its property <code>observes</code> to a set of <code>Measure</code> resources. In that case, each <code>Measure</code> resource represents the actual quality data of the <code>Artifact</code> resource when reporting is made. A <code>WorkItem</code> resource may have its properties <code>actualStartDate</code> and <code>actualEndDate</code> filled in if they are available when reporting is made. Each <code>Measurement</code> resource that reports the status of an <code>Artifact</code> resource is explicitly linked with <code>includes</code> property of the <code>Report</code> resource.</p>
 
 <ul>
 <li><strong>Name:</strong> <code>Report</code></li>
@@ -4185,9 +4185,9 @@ A Project resource can be created by sending an HTTP POST request to a ProjectCo
 
 <p><verbatim>http://open-services.net/ns/promcode#Report</verbatim></p>
 <p><em>Report</em> is an RDFS class.</p>
-<p>A Report resource is a collection, or a snapshot, of ManagedItems which is submitted by a supplier for project report. 
-A Report resource is a ManagedItemCollection resource which collects ScopeItem resources, WorkItem resources, and Artifact resources together with associated Measurements and Measures.
-It represents the status of the project on a given date as a collection of the resources selected with the latest content. </p>
+<p>A Report resource represents a project status information reported by a supplier to an acquirer at agreed timing as the project report. 
+It is a ManagedItemCollection resource collecting ScopeItem resources, WorkItem resources, and Artifact resources that are the subjects in the report.
+It is also linked to Measurement resources that represent the quality data of the Artifact resources collected in the ManagedItemCollection resource. </p>
 
 
 </section>
@@ -4287,7 +4287,7 @@ A ScopeItem resource can be created by sending an HTTP POST request to a ScopeIt
 <p><verbatim>http://open-services.net/ns/promcode#WorkItem</verbatim></p>
 <p><em>WorkItem</em> is an RDFS class.</p>
 <p>WorkItem is a subclass of ManagedItem. A WorkItem resource describes the work to be performed in a contract. 
-It adds details to the description of work that is described by a ScopeItem resource.
+It adds details to the description of the work that is described by a ScopeItem resource.
 These details typically include cost, schedule, and resource requirements.
 The set of all WorkItem resources in a project may form a work breakdown structure.</p>
 
@@ -4438,7 +4438,7 @@ A Report resource includes Measurement resources.</p>
 <p><verbatim>http://open-services.net/ns/promcode#isPartOf</verbatim></p>
 <p><em>isPartOf</em> is an RDF property.</p>
 <p>isPartOf is a relation between a resource of type Artifact, ScopeItem or WorkItem and other resources of the same type. 
-It represents parent and child relationship of ManagedItem resources of the same type.</p>
+It represents the parent and child relationship of ManagedItem resources of the same type.</p>
 
 
 </section>
@@ -4797,14 +4797,14 @@ The property sequenceNumber is motivated by the need to visually display a list 
 </section>
 <section id="use-cases-and-scenarios" class="level1 informative" typeof="bibo:Chapter" resource="#use-cases-and-scenarios" rel="bibo:Chapter">
 <!--OddPage--><h2 aria-level="1" role="heading" id="h2_use-cases-and-scenarios"><span class="secno">7. </span>Use Cases and Scenarios</h2><p><em>This section is non-normative.</em></p>
-<p>This chapter describes use cases and use case scenarios, or scenarios for short, for the PROMCODE Specification. Appendix A gives systems and data flow of scenarios described in this chapter.</p>
+<p>This chapter describes use cases and use case scenarios, or scenarios for short, for the PROMCODE Specification. Appendix A gives systems and data flow of the scenarios described in this chapter.</p>
 <p>The vocabulary used in this chapter is based on commonly used terms in many real project management activities in contracted delivery. It is also consistent with global standards such as [<cite><a class="bibref" href="#bib-PMBOK5">PMBOK5</a></cite>] and [<cite><a class="bibref" href="#bib-ISO21500">ISO21500</a></cite>].</p>
 <p>In this chapter and in Appendix A, the terms <em>acquirer</em> and <em>supplier</em> are used to refer to the project manager responsible for each organization to manage the project.</p>
 <section id="scope-of-use-cases" class="level2" typeof="bibo:Chapter" resource="#scope-of-use-cases" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_scope-of-use-cases"><span class="secno">7.1 </span>Scope of Use Cases</h3>
 <p>There are three use cases as shown in <a href="#scope-of-use-cases" class="fig-ref">Fig. <span class="figno">8</span> <span class="fig-title">
 Scope of Use Cases
-</span></a>: Project Planning, Project Execution and Control, and Project Closing. Each use case can contain multiple use case scenarios, each of which represents a single path of sequential activities to achieve its goal. Each of these use cases and contained use case scenarios is described in the subsequent sections. Details of each use case scenario depend on various elements such as relationships between an acquirer and a supplier, how much information is shared between them, and tools used and project management environment of an acquirer and a supplier. In particular, an environment in which PROMCODE servers and clients are set up and an acquirer and a supplier interact influences actual sequences of activities.</p>
+</span></a>: Project Planning, Project Execution and Control, and Project Closing. Each use case can contain multiple use case scenarios, each of which represents a single path of sequential activities to achieve its goal. Each of these use cases and use case scenarios is described in the subsequent sections. Details of each use case scenario depend on various elements such as relationships between an acquirer and a supplier, how much information is shared between them, and tools used and project management environment of an acquirer and a supplier. In particular, an environment in which PROMCODE servers and clients are configured has a major influence on the detailed sequence of activities of interaction between an acquirer and a supplier.</p>
 <figure id="scope-of-use-cases">
 <img src="img/scope-of-use-cases.png" width="50%">
 <figcaption>Fig. <span class="figno">8</span> <span class="fig-title">
@@ -4814,10 +4814,7 @@ Scope of Use Cases
 </section>
 <section id="environment-for-use-cases" class="level2" typeof="bibo:Chapter" resource="#environment-for-use-cases" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_environment-for-use-cases"><span class="secno">7.2 </span>Environment for Use Cases</h3>
-<p>There is a variety of environments that influence interaction between an acquirer and a supplier in reality. Among them, the following two environments seem common. One is an environment that has a common PROMOCODE server available that can be accessed by both an acquirer and a supplier. This environment is called shared server environment. Each of an acquirer and a supplier uses its own tool to manage their work, and information sharing between them is done by using the common PROMCODE server. This is the environment assumed in describing all use cases and use case scenarios in this chapter. For simplicity, it is also assumed that the common PROMOCODE server supports all the resources and resource operations described in the PROMCODE specification. This is called a PROMCODE full server, as defined in <a href="#conformance" class="sec-ref"><span class="secno">8.</span> <span class="sec-title">Conformance</span></a>.</p>
-<p>In addition to being a full server, it is also assumed that the common PROMCODE server used in this chapter supports POST operations of the container resources and PUT operations of the domain resources. Under this assumption, all actions in use cases and use case scenarios can be described using HTTP operations of the resources supported. In reality, however, data used for project management may be created, modified and stored into a server using proprietary tools, and the data is accessed as PROMCODE resources by GET operations. This is particularly common in the non-shared server environment that is described next.</p>
-<p>Non-shared server environment is an environment where there is no common server available between an acquirer and a supplier, and information sharing is done by sending and receiving information explicitly. Definitions in <a href="#conformance" class="sec-ref"><span class="secno">8.</span> <span class="sec-title">Conformance</span></a> are given with no dependency on server environment, and therefore, the requirement of the full server has only the GET operations as '<em class="rfc2119" title="MUST">MUST</em>'-level operations.</p>
-<p>The two common server environments explained are shown in <a href="#environment-of-use-cases" class="fig-ref">Fig. <span class="figno">9</span> <span class="fig-title">
+<p>There is a variety of environments that influence interaction between an acquirer and a supplier in reality. Among them, the following two environments seem typical. One is an environment that has a common PROMOCODE server available that can be accessed by both an acquirer and a supplier. This environment is called shared server environment. Each of an acquirer and a supplier uses its own tool to manage their work, and information sharing between them is done by using the common PROMCODE server. The second typical environment is non-shared environment. Non-shared server environment is an environment where there is no common server available between an acquirer and a supplier, and information sharing is done by sending and receiving information explicitly. The two common server environments explained are shown in <a href="#environment-of-use-cases" class="fig-ref">Fig. <span class="figno">9</span> <span class="fig-title">
 Environment of Use Cases
 </span></a>.</p>
 <figure id="environment-of-use-cases">
@@ -4826,7 +4823,9 @@ Environment of Use Cases
 Environment of Use Cases
 </span></figcaption>
 </figure>
-<p>As indicated above, the main description of the use cases and use case scenarios assumes the shared server environment in this chapter, and in Appendix A. For non-shared server environment, similar sequence can be used to guide activities of an acquirer and a suppler, and differences on the sequence of activities will be described in the relevant portions in the sequence.</p>
+<p>In this chapter as well as in Appendix A, we primarily use the shared server environment since sequences of activities are simpler than those in non-shared environment. For non-shared server environment, similar sequences can be used to guide activities of an acquirer and a suppler. When helpful, differences on the sequences of activities in non-shared server environment will be described in the relevant portions in the sequences.</p>
+<p>In the shared server environment, there is a common PROMOCODE server that can be accessed by both an acquirer and a supplier. In this chapter and in Appendix A, we also assume that the common server supports all the resources and resource operations described in the PROMCODE specification. This is called a PROMCODE full server, as defined in <a href="#conformance" class="sec-ref"><span class="secno">8.</span> <span class="sec-title">Conformance</span></a>.</p>
+<p>In addition to being a full server, it is also assumed that the common PROMCODE server used supports POST operations of the container resources and PUT operations of the domain resources. Under this assumption, all actions in use cases and use case scenarios can be described using HTTP operations of the resources. In reality, however, the data used for project management may be created, modified and stored into a server using proprietary tools that do not support some HTTP operations and then, the data is accessed as PROMCODE resources by GET operations. This is particularly common in the non-shared server environment. Please note that definitions in <a href="#conformance" class="sec-ref"><span class="secno">8.</span> <span class="sec-title">Conformance</span></a> are given with no dependency on the server environment, and therefore, the requirement of the full server is defined to have only the GET operations as '<em class="rfc2119" title="MUST">MUST</em>'-level operations.</p>
 </section>
 <section id="project-planning" class="level2" typeof="bibo:Chapter" resource="#project-planning" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_project-planning"><span class="secno">7.3 </span>Project Planning</h3>
@@ -4869,7 +4868,7 @@ Environment of Use Cases
 <p>The acquirer and the supplier agree on reporting information and its timing. Each time the supplier reports the information, a new <code>Report</code> resource is created in the PROMCODE server. The acquirer retrieves it to review the information. As in the previous sections, the acquirer and the supplier may use their own propriety project tools for their own management activities.</p>
 <p><strong>Scenario</strong></p>
 <ol type="1">
-<li><p>The supplier creates a <code>Report</code> resource at agreed timing based on the agreed plan. A <code>Report</code> resource collects a subset of the resources collected by the <code>Plan</code> resource with updated properties of some of the resources in the subset. Specifically, for <code>ScopeItem</code> resources, <code>actualSize</code> property might be calculated, for <code>WorkItem</code> resources, <code>actualStartDate</code> and <code>actualEndDate</code> properties might be updated, and for <code>Artifact</code> resources, the <code>Report</code> resource may include a set of <code>Measurement</code> resources that measure the <code>Artifact</code> resources. The supplier enters the <code>Report</code> resource into the PROMCODE server with supplier's project management tool.</p></li>
+<li><p>The supplier creates a <code>Report</code> resource at agreed timing based on the agreed plan. A <code>Report</code> resource collects a subset of the resources collected by the <code>Plan</code> resource with updated properties of some of the resources in the subset. Specifically, for <code>ScopeItem</code> resources, <code>actualSize</code> property might be calculated, for <code>WorkItem</code> resources, <code>actualStartDate</code> and <code>actualEndDate</code> properties might be updated, and for <code>Artifact</code> resources, the <code>Report</code> resource may include a set of <code>Measurement</code> resources that measure the <code>Artifact</code> resources. The supplier enters the <code>Report</code> resource into the PROMCODE server.</p></li>
 <li><p>The acquirer's project management tool retrieves the <code>Report</code> resource and the resources included in the <code>Report</code> resource from the PROMCODE server.</p></li>
 </ol>
 <p>In non-shared environment, this is done by the supplier creating a new <code>Report</code> resource into its own server, and the acquirer reading it. After the acquirer reads <code>Report</code> resource, a copy of the <code>Report</code> resource is created with <code>source</code> attribute, and values and properties of resources that are linked from the <code>Report</code> resource and are already in the acquirer's server are updated. The <code>source</code> attribute of such resources are used to map a copy resource to its original resource. Also, a copy of <code>Measurement</code> resource is created without <code>source</code> attribute in the acquirer's server for each <code>Measurement</code> resource in the <code>Report</code>.</p>
@@ -4887,7 +4886,7 @@ Environment of Use Cases
 <li><p>No formal action, and the project stays with the current plan.</p></li>
 <li><p>Escalate the situation to stakeholders for possible plan change. A plan change triggered from the change of a <code>ScopeItem</code> resource is likely to result in the change of a contract between the acquirer and the supplier with possible major impact on them. Therefore, the situation needs to be considered with extreme caution.</p></li>
 </ol></li>
-<li><p>If plan change is necessary, it will trigger the scenario of plan change. See details in the <a href="#plan-change" class="sec-ref"><span class="secno">7.4.8</span> <span class="sec-title">Plan Change</span></a> scenario.</p></li>
+<li><p>If a plan change is necessary, it will trigger the scenario of the plan change. See details in the <a href="#plan-change" class="sec-ref"><span class="secno">7.4.8</span> <span class="sec-title">Plan Change</span></a> scenario.</p></li>
 </ol>
 </section>
 <section id="review-and-actions-for-schedule-problems" class="level3" typeof="bibo:Chapter" resource="#review-and-actions-for-schedule-problems" rel="bibo:Chapter">
@@ -4913,7 +4912,7 @@ Environment of Use Cases
 <li><p>Take an action to mitigate the problem raised by the supplier without plan change. This may include new risk to be identified that results in creation of a <code>Risk</code> resource.</p></li>
 <li><p>Escalate the situation to stakeholders for possible plan change.</p></li>
 </ol></li>
-<li><p>If plan change is necessary, it will trigger the scenario of plan change. See details in the <a href="#plan-change" class="sec-ref"><span class="secno">7.4.8</span> <span class="sec-title">Plan Change</span></a> scenario.</p></li>
+<li><p>If a plan change is necessary, it will trigger the scenario of the plan change. See details in the <a href="#plan-change" class="sec-ref"><span class="secno">7.4.8</span> <span class="sec-title">Plan Change</span></a> scenario.</p></li>
 </ol>
 </section>
 <section id="review-and-actions-for-quality-problems" class="level3" typeof="bibo:Chapter" resource="#review-and-actions-for-quality-problems" rel="bibo:Chapter">
@@ -4924,7 +4923,7 @@ Environment of Use Cases
 <p><strong>Scenario</strong></p>
 <ol type="1">
 <li><p>The acquirer compares the previous <code>Report</code> resource and current <code>Report</code> resource and reviews the difference.</p></li>
-<li><p>The acquirer raises a concern if current level of quality is not sufficient and there is a risk of not meeting quality goals.</p></li>
+<li><p>The acquirer raises a concern if the current level of quality is not sufficient and there is a risk of not meeting quality goals.</p></li>
 <li><p>The acquirer interacts with the supplier on further update.</p>
 <ol type="1">
 <li><p>Reasons of the current problem</p></li>

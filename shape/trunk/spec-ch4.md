@@ -77,16 +77,16 @@ the container resources [PlanContainer](#plancontainer), [ReportContainer](#repo
 
 ### Get Resources
 
-A PROMCODE server MUST support HTTP GET method to obtain the representation of a resource it supports. The detailed behavior of GET method is described in [[!LDP]].
+A PROMCODE server MUST support the HTTP GET method to obtain the representation of a resource it supports. The detailed behavior of the GET method is described in [[!LDP]].
 
 ### Update Resources
 
-A PROMCODE server MAY support HTTP PUT or HTTP PATCH method to update resources. The detailed behavior of PUT and PATCH methods is described in [[!LDP]].
+A PROMCODE server MAY support the HTTP PUT method or the HTTP PATCH method to update resources. The detailed behavior of the PUT and PATCH methods is described in [[!LDP]].
 
 
 ### Delete Resources
 
-A PROMCODE server MAY support HTTP DELETE method to delete resources. The detailed behavior of DELETE method is described in [[!LDP]].
+A PROMCODE server MAY support the HTTP DELETE method to delete resources. The detailed behavior of the DELETE method is described in [[!LDP]].
 
 
 The Container resources [PlanContainer], [ReportContainer], [MeasureContainer], [MeasurementContainer],   [ScopeItemContainer], [WorkItemContainer], [ArtifactContainer], [RiskContainer], [IssueContainer], [RiskCollectionContainer], and [IssueCollectionContainer] are deleted implicitly when the [Project] resource is deleted.

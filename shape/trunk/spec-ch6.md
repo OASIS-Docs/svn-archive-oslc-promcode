@@ -1,6 +1,6 @@
 # Use Cases and Scenarios{.informative}
 
-This chapter describes use cases and use case scenarios, or scenarios for short, for the PROMCODE Specification. Appendix A gives systems and data flow of scenarios described in this chapter.
+This chapter describes use cases and use case scenarios, or scenarios for short, for the PROMCODE Specification. Appendix A gives systems and data flow of the scenarios described in this chapter.
 
 The vocabulary used in this chapter is based on commonly used terms in many real project management activities in contracted delivery. 
 It is also consistent with global standards such as [[PMBOK5]] and [[ISO21500]].
@@ -9,7 +9,7 @@ In this chapter and in Appendix A, the terms *acquirer* and *supplier* are used 
 
 ## Scope of Use Cases
 
-There are three use cases as shown in [](#scope-of-use-cases): Project Planning, Project Execution and Control, and Project Closing. Each use case can contain multiple use case scenarios, each of which represents a single path of sequential activities to achieve its goal. Each of these use cases and contained use case scenarios is described in the subsequent sections. Details of each use case scenario depend on various elements such as relationships between an acquirer and a supplier, how much information is shared between them, and tools used and project management environment of an acquirer and a supplier. In particular, an environment in which PROMCODE servers and clients are set up and an acquirer and a supplier interact influences actual sequences of activities. 
+There are three use cases as shown in [](#scope-of-use-cases): Project Planning, Project Execution and Control, and Project Closing. Each use case can contain multiple use case scenarios, each of which represents a single path of sequential activities to achieve its goal. Each of these use cases and use case scenarios is described in the subsequent sections. Details of each use case scenario depend on various elements such as relationships between an acquirer and a supplier, how much information is shared between them, and tools used and project management environment of an acquirer and a supplier. In particular, an environment in which PROMCODE servers and clients are configured has a major influence on the detailed sequence of activities of interaction between an acquirer and a supplier.  
 
 <figure id="scope-of-use-cases">
 <img src="img/scope-of-use-cases.png" width="50%"/>
@@ -18,13 +18,8 @@ There are three use cases as shown in [](#scope-of-use-cases): Project Planning,
 
 ## Environment for Use Cases
 
-There is a variety of environments that influence interaction between an acquirer and a supplier in reality. Among them, the following two environments seem common.
-One is an environment that has a common PROMOCODE server available that can be accessed by both an acquirer and a supplier. This environment is called shared server environment. Each of an acquirer and a supplier uses its own tool to manage their work, and information sharing between them is done by using the common PROMCODE server.  This is the environment assumed in describing all use cases and use case scenarios in this chapter. For simplicity, it is also assumed that the common PROMOCODE server supports all the resources and resource operations described in the PROMCODE specification.  This is called a PROMCODE full server, as defined in [](#conformance). 
-
-In addition to being a full server, it is also assumed that the common PROMCODE server used in this chapter supports POST operations of the container resources and PUT operations of the domain resources. Under this assumption, all actions in use cases and use case scenarios can be described using HTTP operations of the resources supported. In reality, however, data used for project management may be created, modified and stored into a server using proprietary tools, and the data is accessed as PROMCODE resources by GET operations. This is particularly common in the non-shared server environment that is described next.
-
-Non-shared server environment is an environment where there is no common server available between an acquirer and a supplier, and information sharing is done by sending and receiving information explicitly. Definitions in [](#conformance) are given with no dependency on server environment, and therefore, the requirement of the full server has only the GET operations as 'MUST'-level operations.
-
+There is a variety of environments that influence interaction between an acquirer and a supplier in reality. Among them, the following two environments seem typical.
+One is an environment that has a common PROMOCODE server available that can be accessed by both an acquirer and a supplier. This environment is called shared server environment. Each of an acquirer and a supplier uses its own tool to manage their work, and information sharing between them is done by using the common PROMCODE server.  The second typical environment is non-shared environment. Non-shared server environment is an environment where there is no common server available between an acquirer and a supplier, and information sharing is done by sending and receiving information explicitly. 
 The two common server environments explained are shown in [](#environment-of-use-cases).
 
 <figure id="environment-of-use-cases">
@@ -33,7 +28,12 @@ The two common server environments explained are shown in [](#environment-of-use
 </figure>
 
 
-As indicated above, the main description of the use cases and use case scenarios assumes the shared server environment in this chapter, and in Appendix A.  For non-shared server environment, similar sequence can be used to guide activities of an acquirer and a suppler, and differences on the sequence of activities will be described in the relevant portions in the sequence.
+In this chapter as well as in Appendix A, we primarily use the shared server environment since   sequences of activities are simpler than those in non-shared environment. For non-shared server environment, similar sequences can be used to guide activities of an acquirer and a suppler. When helpful, differences on the sequences of activities in non-shared server environment will be described in the relevant portions in the sequences.
+
+In the shared server environment, there is a common PROMOCODE server that can be accessed by both an acquirer and a supplier. In this chapter and in Appendix A, we also assume that the common server supports all the resources and resource operations described in the PROMCODE specification.  This is called a PROMCODE full server, as defined in [](#conformance). 
+
+In addition to being a full server, it is also assumed that the common PROMCODE server used supports POST operations of the container resources and PUT operations of the domain resources. Under this assumption, all actions in use cases and use case scenarios can be described using HTTP operations of the resources. In reality, however, the data used for project management may be created, modified and stored into a server using proprietary tools that do not support some HTTP operations and then, the data is accessed as PROMCODE resources by GET operations. This is particularly common in the non-shared server environment. Please note that definitions in [](#conformance) are given with no dependency on the server environment, and therefore, the requirement of the full server is defined to have only the GET operations as 'MUST'-level operations.  
+
 
 
 
@@ -108,7 +108,7 @@ The acquirer and the supplier agree on reporting information and its timing. Eac
 **Scenario**
 
  
-1. The supplier creates a `Report` resource at agreed timing based on the agreed plan. A `Report` resource collects a subset of the resources collected by the `Plan` resource with updated properties of some of the resources in the subset. Specifically, for  `ScopeItem` resources, `actualSize` property  might be calculated, for `WorkItem` resources, `actualStartDate` and `actualEndDate` properties might be updated, and  for `Artifact` resources, the `Report` resource may include a set of `Measurement` resources that measure the `Artifact` resources.  The supplier enters the `Report` resource into the PROMCODE server with supplier's project management tool.
+1. The supplier creates a `Report` resource at agreed timing based on the agreed plan. A `Report` resource collects a subset of the resources collected by the `Plan` resource with updated properties of some of the resources in the subset. Specifically, for  `ScopeItem` resources, `actualSize` property  might be calculated, for `WorkItem` resources, `actualStartDate` and `actualEndDate` properties might be updated, and  for `Artifact` resources, the `Report` resource may include a set of `Measurement` resources that measure the `Artifact` resources.  The supplier enters the `Report` resource into the PROMCODE server.
 
 1. The acquirer's project management tool retrieves the `Report` resource and the resources included in the `Report` resource from the PROMCODE server.
 
@@ -133,7 +133,7 @@ Status reporting is done from the supplier to the acquirer at pre-agreed timing.
 
     1. Escalate the situation to stakeholders for possible plan change. A plan change triggered from the change of a `ScopeItem` resource is likely to result in the change of a contract between the acquirer and the supplier with possible major impact on them. Therefore, the situation needs to be considered with extreme caution.
 
-1. If plan change is necessary, it will trigger the scenario of plan change. See details in the [](#plan-change) scenario.
+1. If a plan change is necessary, it will trigger the scenario of the plan change. See details in the [](#plan-change) scenario.
 
 
 
@@ -168,7 +168,7 @@ Status reporting is done from the supplier to the acquirer at pre-agreed timing.
 
     1. Escalate the situation to stakeholders for possible plan change.
 
-1. If plan change is necessary, it will trigger the scenario of plan change. See details in the [](#plan-change) scenario.
+1. If a plan change is necessary, it will trigger the scenario of the plan change. See details in the [](#plan-change) scenario.
 
 ### Review and Actions for Quality Problems
 
@@ -183,7 +183,7 @@ Status reporting is done from suppliers to the acquirer at pre-agreed timing.
 
 1. The acquirer compares the previous `Report` resource and current `Report` resource and reviews the difference.
 
-1. The acquirer raises a concern if current level of quality is not sufficient and there is a risk of not meeting quality goals.
+1. The acquirer raises a concern if the current level of quality is not sufficient and there is a risk of not meeting quality goals.
 
 1. The acquirer interacts with the supplier on further update.
 

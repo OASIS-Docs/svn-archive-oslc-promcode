@@ -191,9 +191,9 @@ A Project resource can be created by sending an HTTP POST request to a ProjectCo
 	rdfs:subClassOf :ManagedItemCollection ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "Report" ;
-	rdfs:comment """A Report resource is a collection, or a snapshot, of ManagedItems which is submitted by a supplier for project report. 
-A Report resource is a ManagedItemCollection resource which collects ScopeItem resources, WorkItem resources, and Artifact resources together with associated Measurements and Measures.
-It represents the status of the project on a given date as a collection of the resources selected with the latest content. """ .
+	rdfs:comment """A Report resource represents a project status information reported by a supplier to an acquirer at agreed timing as the project report. 
+It is a ManagedItemCollection resource collecting ScopeItem resources, WorkItem resources, and Artifact resources that are the subjects in the report.
+It is also linked to Measurement resources that represent the quality data of the Artifact resources collected in the ManagedItemCollection resource. """ .
 
 :ReportContainer
 	a rdfs:Class ;
@@ -243,7 +243,7 @@ It defines the binding between an acquirer and a supplier for the project.""" .
 	rdfs:isDefinedBy : ;
 	rdfs:label "WorkItem" ;
 	rdfs:comment """WorkItem is a subclass of ManagedItem. A WorkItem resource describes the work to be performed in a contract. 
-It adds details to the description of work that is described by a ScopeItem resource.
+It adds details to the description of the work that is described by a ScopeItem resource.
 These details typically include cost, schedule, and resource requirements.
 The set of all WorkItem resources in a project may form a work breakdown structure.""" .
 
@@ -370,7 +370,7 @@ A Report resource includes Measurement resources.""";
 	rdfs:isDefinedBy : ;
 	rdfs:label "isPartOf" ;
 	rdfs:comment """isPartOf is a relation between a resource of type Artifact, ScopeItem or WorkItem and other resources of the same type. 
-It represents parent and child relationship of ManagedItem resources of the same type.""";
+It represents the parent and child relationship of ManagedItem resources of the same type.""";
 	rdfs:domain :ManagedItem;
 	rdfs:range :ManagedItem .
 
