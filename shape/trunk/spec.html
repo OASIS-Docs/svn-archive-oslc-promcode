@@ -207,7 +207,7 @@ span.note, span.issue { padding: .1em .5em .15em; }
   <p></p>
   <h1 class="title" id="title" property="dcterms:title">OSLC PROMCODE Specification Version 1.0</h1>
   
-  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2020-06-08T05:27:54.000Z" id="x08-june-2020"><time class="dt-published" datetime="2020-06-08">08 June 2020</time></h2>
+  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2020-06-22T07:33:28.000Z" id="x22-june-2020"><time class="dt-published" datetime="2020-06-22">22 June 2020</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -240,7 +240,7 @@ span.note, span.issue { padding: .1em .5em .15em; }
 </dd>
 <dd class="p-author h-card vcard" rel="bibo:editor" inlist=""><span typeof="foaf:Person"><span property="foaf:name" class="p-name fn">Shinji Matsuoka</span> (<span class="ed_mailto"><a class="u-email email" rel="foaf:mbox" href="mailto:matuoka.sinji@jp.fujitsu.com">matuoka.sinji@jp.fujitsu.com</a></span>), <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="https://www.fujitsu.com/">Fujitsu Limited</a></span>
 </dd>
-<dd class="p-author h-card vcard" rel="bibo:editor" inlist=""><span typeof="foaf:Person"><span property="foaf:name" class="p-name fn">Shigeaki Matsumoto</span> (<span class="ed_mailto"><a class="u-email email" rel="foaf:mbox" href="mailto:s-matsumoto@cw.jp.nec.com">s-matsumoto@cw.jp.nec.com</a></span>), <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="http://www.nec.com/">NEC Corporation</a></span>
+<dd class="p-author h-card vcard" rel="bibo:editor" inlist=""><span typeof="foaf:Person"><span property="foaf:name" class="p-name fn">Shigeaki Matsumoto</span> (<span class="ed_mailto"><a class="u-email email" rel="foaf:mbox" href="mailto:shigeaki.m@nec.com">shigeaki.m@nec.com</a></span>), <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="http://www.nec.com/">NEC Corporation</a></span>
 </dd>
 <dd class="p-author h-card vcard" rel="bibo:editor" inlist=""><span typeof="foaf:Person"><span property="foaf:name" class="p-name fn">Masaki Wakao</span> (<span class="ed_mailto"><a class="u-email email" rel="foaf:mbox" href="mailto:wakao@jp.ibm.com">wakao@jp.ibm.com</a></span>), <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="http://ibm.com/">IBM</a></span>
 </dd>
@@ -4031,7 +4031,7 @@ consequences for the project, such as a schedule delay.</p>
 <p><verbatim>http://open-services.net/ns/promcode#IssueCollection</verbatim></p>
 <p><em>IssueCollection</em> is an RDFS class.</p>
 <p>IssueCollection is a subclass of ManagedItemCollection. An IssueCollection resource is a collection of Issue resources. Once an Issue resource is collected, it continues to be included in the collection regardless of its state value.
-A collection  may also collect all Issues resources to be shared in the project on a specific date. It also may collect certain Issues resources of some categories, such as certain status, priority, those related to a ScopeItem resource, and so on.</p>
+Depending on the situation, a collection may collect all Issues resources to be shared in the project on a specific date, or it may collect only certain Issues resources of some categories, such as certain status, priority, those related to a ScopeItem resource, and so on.</p>
 
 
 </section>
@@ -4114,7 +4114,7 @@ A Measure resource can be created by sending an HTTP POST request to a MeasureCo
 
 <p><verbatim>http://open-services.net/ns/promcode#Measurement</verbatim></p>
 <p><em>Measurement</em> is an RDFS class.</p>
-<p>A Measurement resource links between an Artifact resource and its actual measures. It also has the date on which the measures are taken.</p>
+<p>A Measurement resource has a link to an Artifact resource and a link to measure resources that represent actual measures of the Artifact. It also has the date on which the measures are taken.</p>
 
 
 </section>
@@ -4137,7 +4137,7 @@ A Measurement resource can be created by sending an HTTP POST request to a Measu
 
 <p><verbatim>http://open-services.net/ns/promcode#Plan</verbatim></p>
 <p><em>Plan</em> is an RDFS class.</p>
-<p>A Plan resource is a collection of ScopeItem resources, WorkItem resources and Artifact resources with associated Measure resources. A Plan resource represents a project plan that is agreed on between the acquirer and suppliers at project initiation.
+<p>A Plan resource is a collection of ScopeItem resources, WorkItem resources and Artifact resources with associated Measure resources. A Plan resource represents a project plan that is agreed on between an acquirer and a supplier at project initiation.
 	Plan is a subclass of ManagedItemCollection. </p>
 
 
@@ -4185,8 +4185,8 @@ A Project resource can be created by sending an HTTP POST request to a ProjectCo
 
 <p><verbatim>http://open-services.net/ns/promcode#Report</verbatim></p>
 <p><em>Report</em> is an RDFS class.</p>
-<p>A Report resource represents a project status information reported by a supplier to an acquirer at agreed timing as the project report. 
-It is a ManagedItemCollection resource collecting ScopeItem resources, WorkItem resources, and Artifact resources that are the subjects in the report.
+<p>A Report resource represents a project status information reported by a supplier to an acquirer at agreed timing as a project report. 
+It is a ManagedItemCollection resource that collects ScopeItem resources, WorkItem resources, and Artifact resources whose properties are reported in the report.
 It is also linked to Measurement resources that represent the quality data of the Artifact resources collected in the ManagedItemCollection resource. </p>
 
 
@@ -4262,7 +4262,7 @@ A Risk resource can be created by sending an HTTP POST request to a RiskContaine
 
 <p><verbatim>http://open-services.net/ns/promcode#ScopeItem</verbatim></p>
 <p><em>ScopeItem</em> is an RDFS class.</p>
-<p>ScopeItem is a subclass of ManagedItem. A ScopeItem resource defines the scope of the work to be included in or excluded in a project. 
+<p>ScopeItem is a subclass of ManagedItem. A ScopeItem resource defines the scope of the work to be included in a project. 
 It defines the binding between an acquirer and a supplier for the project.</p>
 
 
@@ -4361,8 +4361,7 @@ Its value is a dateTime.</p>
 <p><verbatim>http://open-services.net/ns/promcode#belongsTo</verbatim></p>
 <p><em>belongsTo</em> is an RDF property.</p>
 <p>belongsTo is a relation between ManagedItemCollections and a Project resource. 
-A project has several snapshots until completion. 
-An acquirer and a supplier may operate several projects in parallel. 
+An acquirer and a supplier may operate multiple projects in parallel. 
 This relation is used to identify which collection belongs to which project.</p>
 
 
@@ -4425,8 +4424,7 @@ Its value is a dateTime.</p>
 
 <p><verbatim>http://open-services.net/ns/promcode#includes</verbatim></p>
 <p><em>includes</em> is an RDF property.</p>
-<p>includes is a relation between a Report resource and Measurement resources. 
-A Report resource includes Measurement resources.</p>
+<p>includes is a relation between a Report resource and Measurement resources. A Measurement resource linked from the Report resource measures a quality value of the Artifact resource in the collection of the ManagedItem resources of the Report resource.</p>
 
 
 </section>
@@ -4732,7 +4730,7 @@ The State resource defines a set of values which represent the state of a Risk r
 
 <p><verbatim>http://open-services.net/ns/promcode#targets</verbatim></p>
 <p><em>targets</em> is an RDF property.</p>
-<p>targets is a relation between an Artifact resource and a Measure resource.</p>
+<p>targets is a relation between an Artifact resource and a Measure resource. The Measure resource represents a target goal of quality measure of the Artificat resource.</p>
 
 
 </section>
@@ -5768,7 +5766,7 @@ ETag: W/'123456787'</code></pre></div>
 <li><p>The PROMCODE client submits an HTTP GET request to the PROMCODE server, and retrieves RS1.</p></li>
 <li><p>The PROMCODE server returns RS1 to the PROMCODE client.</p></li>
 <li><p>The acquire reviews RS1 and creates a risk mitigation plan.</p></li>
-<li><p>One of the action of the plan can be to raise an issue. In that case, the acquirer can create a new <code>Issue</code> resource by following the steps of Issue Management scenario.</p></li>
+<li><p>One of the actions of the plan can be to raise an issue. In that case, the acquirer can create a new <code>Issue</code> resource by following the steps of Issue Management scenario.</p></li>
 <li><p>If the risk is resolved and no longer needed, the acquirer closes <code>Risk</code> RS1 by executing "Close a risk" operation on the PROMCODE client.</p></li>
 <li><p>In that case, the PROMCODE client submits an HTTP PUT request to the PROMCODE server to update the <code>stateOfRisk</code> property of RS1.</p></li>
 </ol>
@@ -5896,7 +5894,7 @@ ETag: W/'123456789'</code></pre></div>
 <li><p>The PROMCODE client submits an HTTP GET request to the PROMCODE server, and retrieves IS1.</p></li>
 <li><p>The PROMCODE server returns IS1 to the PROMCODE client.</p></li>
 <li><p>The acquire reviews IS1.</p></li>
-<li><p>The acquire creates an issue management plan to address IS1. In some cases, it may result in the plan change and triggers execution of the Plan Change scenario.</p></li>
+<li><p>The acquire creates an issue management plan to address IS1. In some cases, it may result in the plan change, triggering the execution of the Plan Change scenario.</p></li>
 <li><p>If IS1 is resolved and is no longer necessary to keep it in the issue management process, the acquirer can execute "Close an issue" operation on the PROMCODE client.</p></li>
 <li><p>In that case, the PROMCODE client changes the <code>stateOfIssue</code> property of IS1 to "Closed", and submits an HTTP PUT request to the PROMCODE server.</p></li>
 </ol>
@@ -5935,7 +5933,7 @@ Issue Management
 <li><p>When there is a change on the content of a resource for any resource except a <code>Plan</code> resource and a <code>Measure</code> resource, the content of the original resource is replaced with a new content. When this is done, the description property of the resource is updated to include the information on the change such as what property is changed, the old value and the new value with the change, and the date and time of the change.</p></li>
 <li><p>When there is a need to do plan change, a new Plan resource is created with its description property containing the information on the details of the plan change from a current Plan resource to the new Plan resource. Therefore, the content of a current Plan resource is never modified. A change of a plan may involve a change on the content of resources that are linked from the current <code>Plan</code> resource. In that case, a new <code>Plan</code> resource should include the information on the change in its description property. The reason for treating <code>Plan</code> resources uniquely is because it is easier to keep all the plans managed this way with capability of recovering the content of an old plan. For <code>Measure</code> resources, the Appendix decided to treat them similarly to Decimal resources.</p></li>
 </ol>
-<p>Alternatively, changes of resources can be modeled more systematically using [<cite><a class="bibref" href="#bib-OSLC-ConfigM">OSLC-ConfigM</a></cite>]. In the Appendix, however, a simple and tactical implementation is used as described above to avoid added complexity of systematic framework.</p>
+<p>Alternatively, changes of resources can be modeled more systematically using [<cite><a class="bibref" href="#bib-OSLC-ConfigM">OSLC-ConfigM</a></cite>]. In the Appendix, however, a simple and tactical implementation is used as described above to avoid adding complexity of the systematic framework to the description of the scenario .</p>
 <section id="scenario-5" class="level4" typeof="bibo:Chapter" resource="#scenario-5" rel="bibo:Chapter">
 <h5 aria-level="4" role="heading" id="h5_scenario-5"><span class="secno">A.3.9.1 </span>Scenario</h5>
 <p>First, the acquirer obtains <code>Plan</code> resource PN1 and collected resources, i.e., <code>ScopeItem</code>, <code>WorkItem</code> and <code>Artifact</code> resources.</p>
@@ -6067,7 +6065,7 @@ Plan Change
 </section>
 <section id="acknowledgments" class="level1 informative appendix" typeof="bibo:Chapter" resource="#acknowledgments" rel="bibo:Chapter">
 <!--OddPage--><h2 aria-level="1" role="heading" id="h2_acknowledgments"><span class="secno">Appendix C. </span>Acknowledgments</h2><p><em>This section is non-normative.</em></p>
-<p>The PROMCODE TC would like to thank the members of the PROMCODE Consortium for their constructive discussions during the development of the specification. Thanks also go to Arthur Ryman and Kazuhiko Funakoshi who helped in creating technical content at early stage of the project.</p>
+<p>The PROMCODE TC would like to thank the members of the PROMCODE Consortium for their constructive discussions during the development of the specification. Thanks also go to Arthur Ryman and Kazuhiko Funakoshi who helped in creating technical content at an early stage of the project.</p>
 </section>
 
 

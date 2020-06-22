@@ -956,7 +956,7 @@ The acquirer reviews `Risk` resources in the `RiskCollection` resource RC1 and c
 
 24. The acquire reviews RS1 and creates a risk mitigation plan.
 
-25. One of the action of the plan can be to raise an issue. In that case, the acquirer can create a new `Issue` resource by following the steps of Issue Management scenario.
+25. One of the actions of the plan can be to raise an issue. In that case, the acquirer can create a new `Issue` resource by following the steps of Issue Management scenario.
 
 26. If the risk is resolved and no longer needed, the acquirer closes `Risk` RS1 by executing "Close a risk" operation on the PROMCODE client.
 
@@ -1116,7 +1116,7 @@ The acquirer reviews `Issue` resources in the `IssueCollection` resource IC1. If
 
 21.  The acquire reviews IS1.
 
-22.  The acquire creates an issue management plan to address IS1. In some cases, it may result in the plan change and triggers execution of the Plan Change scenario. 
+22.  The acquire creates an issue management plan to address IS1. In some cases, it may result in the plan change, triggering the execution of the Plan Change scenario. 
 
 23.  If IS1 is resolved and is no longer necessary to keep it in the issue management process, the acquirer can execute "Close an issue" operation on the PROMCODE client.
 
@@ -1164,7 +1164,7 @@ Therefore, the content of a current Plan resource is never modified.
 A change of a plan may involve a change on the content of resources that are linked from the current `Plan` resource. In that case, a new `Plan` resource should include the information on the change in its description property.  The reason for treating `Plan` resources uniquely is because it is easier to keep all the plans managed this way with capability of recovering the content of an old plan. For `Measure` resources, the Appendix decided to treat them similarly to Decimal resources.
 
 
-Alternatively, changes of resources can be modeled more systematically using [[OSLC-ConfigM]]. In the Appendix, however, a simple and tactical implementation is used as described above to avoid added complexity of systematic framework.
+Alternatively, changes of resources can be modeled more systematically using [[OSLC-ConfigM]]. In the Appendix, however, a simple and tactical implementation is used as described above to avoid adding complexity of the systematic framework to the description of the scenario .
 
 
 #### Scenario
@@ -1326,5 +1326,5 @@ Below is a summary of some of the changes in this draft.
 
 #Acknowledgments{.informative .appendix}
 
-The PROMCODE TC would like to thank the members of the PROMCODE Consortium for their constructive discussions during the development of the specification. Thanks also go to Arthur Ryman and Kazuhiko Funakoshi who helped in creating technical content at early stage of the project. 
+The PROMCODE TC would like to thank the members of the PROMCODE Consortium for their constructive discussions during the development of the specification. Thanks also go to Arthur Ryman and Kazuhiko Funakoshi who helped in creating technical content at an early stage of the project. 
 

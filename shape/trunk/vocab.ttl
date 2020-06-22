@@ -66,7 +66,7 @@ consequences for the project, such as a schedule delay.""" .
 	rdfs:isDefinedBy : ;
 	rdfs:label "IssueCollection" ;
 	rdfs:comment """IssueCollection is a subclass of ManagedItemCollection. An IssueCollection resource is a collection of Issue resources. Once an Issue resource is collected, it continues to be included in the collection regardless of its state value.
-A collection  may also collect all Issues resources to be shared in the project on a specific date. It also may collect certain Issues resources of some categories, such as certain status, priority, those related to a ScopeItem resource, and so on.""" .
+Depending on the situation, a collection may collect all Issues resources to be shared in the project on a specific date, or it may collect only certain Issues resources of some categories, such as certain status, priority, those related to a ScopeItem resource, and so on.""" .
 
 :IssueCollectionContainer
 	a rdfs:Class ;
@@ -129,7 +129,7 @@ An Issue resource can be created by sending an HTTP POST request to an IssueCont
 	a rdfs:Class ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "Measurement" ;
-	rdfs:comment """A Measurement resource links between an Artifact resource and its actual measures. It also has the date on which the measures are taken.""" .
+	rdfs:comment """A Measurement resource has a link to an Artifact resource and a link to measure resources that represent actual measures of the Artifact. It also has the date on which the measures are taken.""" .
 
 :MeasurementContainer
 	a rdfs:Class ;
@@ -163,7 +163,7 @@ A Measure resource can be created by sending an HTTP POST request to a MeasureCo
 	rdfs:subClassOf :ManagedItemCollection ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "Plan" ;
-	rdfs:comment """A Plan resource is a collection of ScopeItem resources, WorkItem resources and Artifact resources with associated Measure resources. A Plan resource represents a project plan that is agreed on between the acquirer and suppliers at project initiation.
+	rdfs:comment """A Plan resource is a collection of ScopeItem resources, WorkItem resources and Artifact resources with associated Measure resources. A Plan resource represents a project plan that is agreed on between an acquirer and a supplier at project initiation.
 	Plan is a subclass of ManagedItemCollection. """.
 :PlanContainer
 	a rdfs:Class ;
@@ -191,8 +191,8 @@ A Project resource can be created by sending an HTTP POST request to a ProjectCo
 	rdfs:subClassOf :ManagedItemCollection ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "Report" ;
-	rdfs:comment """A Report resource represents a project status information reported by a supplier to an acquirer at agreed timing as the project report. 
-It is a ManagedItemCollection resource collecting ScopeItem resources, WorkItem resources, and Artifact resources that are the subjects in the report.
+	rdfs:comment """A Report resource represents a project status information reported by a supplier to an acquirer at agreed timing as a project report. 
+It is a ManagedItemCollection resource that collects ScopeItem resources, WorkItem resources, and Artifact resources whose properties are reported in the report.
 It is also linked to Measurement resources that represent the quality data of the Artifact resources collected in the ManagedItemCollection resource. """ .
 
 :ReportContainer
@@ -234,7 +234,7 @@ A RiskCollection resource can be created by sending an HTTP POST request to a Ri
 	rdfs:subClassOf :ManagedItem ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "ScopeItem" ;
-	rdfs:comment """ScopeItem is a subclass of ManagedItem. A ScopeItem resource defines the scope of the work to be included in or excluded in a project. 
+	rdfs:comment """ScopeItem is a subclass of ManagedItem. A ScopeItem resource defines the scope of the work to be included in a project. 
 It defines the binding between an acquirer and a supplier for the project.""" .
 
 :WorkItem
@@ -279,8 +279,7 @@ Its value is a dateTime.""" ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "belongsTo" ;
 	rdfs:comment """belongsTo is a relation between ManagedItemCollections and a Project resource. 
-A project has several snapshots until completion. 
-An acquirer and a supplier may operate several projects in parallel. 
+An acquirer and a supplier may operate multiple projects in parallel. 
 This relation is used to identify which collection belongs to which project.""" ;
 	rdfs:domain :ManagedItemCollection ;
 	rdfs:range :Project .
@@ -360,8 +359,7 @@ Its value is a dateTime.""" ;
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "includes" ;
-	rdfs:comment """includes is a relation between a Report resource and Measurement resources. 
-A Report resource includes Measurement resources.""";
+	rdfs:comment """includes is a relation between a Report resource and Measurement resources. A Measurement resource linked from the Report resource measures a quality value of the Artifact resource in the collection of the ManagedItem resources of the Report resource.""";
 	rdfs:domain :Report ;
 	rdfs:range :Measurement .
 
@@ -607,7 +605,7 @@ The State resource defines a set of values which represent the state of a Risk r
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "targets" ;
-	rdfs:comment """targets is a relation between an Artifact resource and a Measure resource.""" ;
+	rdfs:comment """targets is a relation between an Artifact resource and a Measure resource. The Measure resource represents a target goal of quality measure of the Artificat resource.""" ;
 	rdfs:domain :Artifact .
 
 :unitOfMeasure
