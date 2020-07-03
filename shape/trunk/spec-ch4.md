@@ -37,7 +37,7 @@ A PROMCODE server which supports dynamic incremental discovery MUST provide a se
 The diagram below illustrates the PROMCODE LDP containers and relationships with other PROMCODE resources.
 
 <figure id="fig-containers">
-<img src="img/containers.png" width="90%"/>
+<img src="img/containers.png" width="100%"/>
 <figcaption>PROMCODE LDP Containers</figcaption>
 </figure>
 

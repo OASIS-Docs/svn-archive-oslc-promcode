@@ -6,11 +6,11 @@ The PROMCODE software architecture is a typical software architecture that imple
 The goal of the PROMCODE software architecture is to enable exchanging  project management data through the PROMCODE specification between multiple organizations that may use different data models of project management with different tools and methods.
 
 
-The architecture is illustrated in Figure 3. As the figure shows, the PROMCODE clients and servers coordinate mapping of the organization-specific data instances from and to the instance of the project-specific PROMCODE Resource Definition. The interaction between the clients and servers is based on the Resource-Oriented manner [[ROA]] with HTTP [[!HTTP11]]. 
-For example, supplier *B<sub>1</sub>* and supplier *B<sub>2</sub>* transform their respective *B<sub>1</sub>*-specific PM data and *B<sub>2</sub>*-Specific PM data, to the project-specific resources through their PROMCODE servers. Then, acquirer *A* can translate project-specific resource instances to *A*-specific PM data through its PROMCODE client, and collect the project management data of suppliers *B<sub>1</sub>* and *B<sub>2</sub>* which may be defined based with different data models. Therefore, the PROMCODE specification can avoid the combinatorial complexity of transforming data across different data models. With PROMCODE specification, the acquirer can collect project status in a timely manner [[PROMCODE13]].
+The architecture is illustrated in Figure 3. As the figure shows, the PROMCODE clients and servers coordinate mapping of the organization-specific data instances from and to the instance of the project-specific PROMCODE Resource Definition. The interaction between the clients and servers takes place in the Resource-Oriented manner [[ROA]] with HTTP operations[[!HTTP11]]. 
+For example, supplier *B<sub>1</sub>* and supplier *B<sub>2</sub>* transform their respective *B<sub>1</sub>*-specific PM (Project Management) data and *B<sub>2</sub>*-Specific PM data, to the project-specific PROMCODE resources through their PROMCODE servers. Then, acquirer *A* can translate project-specific PROMCODE resources to *A*-specific PM data through either its PROMCODE client or its PROMCODE server. Note that the project management data of suppliers *B<sub>1</sub>* and *B<sub>2</sub>* may be defined as data of two separate data models, but it is possible to transform them to the data of a single model used by *A*.  In this way, the PROMCODE specification can avoid the combinatorial explosion of transforming data across different data models. 
 
 <figure id="fig-PROMCODE-architecture">
-<img src="img/PROMCODEArchitecture.png" width="60%"/>
+<img src="img/PROMCODEArchitecture.png" width="80%"/>
 <figcaption>PROMCODE Software Architecture for Project Management</figcaption>
 </figure>
 

@@ -250,7 +250,7 @@ The next step is to create `ScopeItem` resources, `WorkItem` resources, and `Art
 A color in the heading rows indicates the type of resources described by each column; green for `ScopeItem` resources, orange for `Artifact` resources and blue for `WorkItem` resources. In this sample spreadsheet, a very simple case is considered in which a single `Artifact` is produced for each `ScopeItem`, i.e., there is a single `Artifact` resource that is linked to each `ScopeItem` resource with `producedFor` link. Similarly, for each `ScopeItem` resource and therefore for each `Artifact` resource,  it is assumed that there is a single coding `WorkItem` resource and also a single testing `WorkItem` resource, respectively. Then, an entire row that has a `ScopeItem` resource also contains the `Artifact` resource that are linked to the `ScopeItem` resource, and two `WorkItem` resources that are linked to the `Artifact` resource, i.e., the `WorkItem` resource for testing and the `WorkItem` resource for unit test.
 
 <figure id="fig-data-xls">
-<img src="img/data-xls.png" style="width:100%"/>
+<img src="img/data-xls.png" style="width:105%"/>
 <figcaption>Data in the PROMCODE client</figcaption>
 </figure>
 
