@@ -11,9 +11,16 @@
 <> a oslc:ResourceShape ;
     dcterms:title "Shape resource of a <code>Measure</code> resource"^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:Measure ;
-    oslc:property <#dcterms-title>, <#dcterms-description>, <#value>,<#unitOfMeasure>, <#metric>,
+    oslc:property <#dcterms-title>, <#dcterms-identifier>, <#dcterms-description>, <#value>,<#unitOfMeasure>, <#metric>,
         <#rdf-type>
     .
+
+<#dcterms-identifier> a oslc:Property ;
+    oslc:propertyDefinition dcterms:identifier ;
+    dcterms:description "A unique identifier for the <code>Measure</code> resource. ";
+	oslc:name "identifier" ;
+	oslc:valueType xsd:string ;
+	oslc:occurs oslc:Exactly-one .
 
 <#dcterms-title> a oslc:Property ;
     oslc:propertyDefinition dcterms:title ;

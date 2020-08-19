@@ -207,7 +207,7 @@ span.note, span.issue { padding: .1em .5em .15em; }
   <p></p>
   <h1 class="title" id="title" property="dcterms:title">OSLC PROMCODE Specification Version 1.0</h1>
   
-  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2020-07-16T05:02:30.000Z" id="x16-july-2020"><time class="dt-published" datetime="2020-07-16">16 July 2020</time></h2>
+  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2020-08-19T07:25:52.000Z" id="x19-august-2020"><time class="dt-published" datetime="2020-08-19">19 August 2020</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -903,12 +903,18 @@ PROMCODE Domain Model
 <ul>
 <li>Attributes
 <ul>
+<li>identifier: String [1]
+<ul>
+<li>An identifier of this Measure entity.</li>
+</ul></li>
 <li>title: String [0 .. 1]
 <ul>
 <li>A name of this Measure entity.</li>
 </ul></li>
-<li>description: String [1}</li>
-<li>A description of this Measure entity.</li>
+<li>description: String [0 .. 1]
+<ul>
+<li>A text which describes this Measure entity.</li>
+</ul></li>
 <li>valueOfMeasure: Decimal [1]
 <ul>
 <li>A value of this Measure entity.</li>
@@ -933,10 +939,18 @@ PROMCODE Domain Model
 <ul>
 <li>Attributes
 <ul>
-<li>identifier: String [1]</li>
-<li>An identifier for this Measure entity/</li>
-<li>description: String [1}</li>
-<li>A description of this Measure entity.</li>
+<li>identifier: String [1]
+<ul>
+<li>An identifier of this Measurement entity.</li>
+</ul></li>
+<li>title: String [0 .. 1]
+<ul>
+<li>A name of this Measurement entity.</li>
+</ul></li>
+<li>description: String [0 .. 1]
+<ul>
+<li>A text which describes this Measurement entity.</li>
+</ul></li>
 <li>date: DateTime [1]
 <ul>
 <li>A date on which an Artifact entity is measured.</li>
@@ -2989,6 +3003,16 @@ Deletes the resource.
   <td>N/A</td>
   <td>Unspecified</td>
   <td><code>dcterms:description</code> is a property to help a human understand the resource.</td>
+</tr>
+
+<tr>
+  <td><code>dcterms:identifier</code></td>
+  <td>Exactly-one</td>
+  <td>unspecified</td>
+  <td>string</td>
+  <td>N/A</td>
+  <td>Unspecified</td>
+  <td>A unique identifier for the <code>Measure</code> resource. </td>
 </tr>
 
 <tr>

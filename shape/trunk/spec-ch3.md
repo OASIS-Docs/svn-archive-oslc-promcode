@@ -241,10 +241,12 @@ A Measure entity has a metric such as "number of lines of codes (LOC)", "number 
 It also has a unit which defines the unit of the numbered value, for example, "1" means one line or one kilo lines. A Measure entity must be either targeted by one Artifact entity or observed by one Measurement entity.
 
 - Attributes
+    - identifier: String [1]
+        - An identifier of this Measure entity.
     - title: String [0 .. 1]
         - A name of this Measure entity.
-    - description: String [1}
-	- A description of this Measure entity.
+    - description: String [0 ..  1]
+        - A text which describes this Measure entity.
     - valueOfMeasure: Decimal [1]
         - A value of this Measure entity.
 - Links
@@ -259,9 +261,11 @@ A Measurement entity links between an Artifact entity and its actual Measure ent
 
 - Attributes
     - identifier: String [1]
-	- An identifier for this Measure entity/
-    - description: String [1}
-	- A description of this Measure entity.
+        - An identifier of this Measurement entity.
+    - title: String [0 .. 1]
+        - A name of this Measurement entity.
+    - description: String [0 ..  1]
+        - A text which describes this Measurement entity.
     - date: DateTime [1]
         - A date on which an Artifact entity is measured.
 - Links
