@@ -62,16 +62,16 @@
           target: rdf                      
          - - - - - - - - - - - - - - - - - -->
 	<target name="rdf" description="Turtle to non-abbreviated RDF/XML.">
-		<copy file="aaa.ttl" todir="."/>
-		<ttl2rdf model="aaa" />
+		<copy file="..\vocab.ttl" todir="."/>
+		<ttl2rdf model="vocab" />
 	</target>
 
 	<!-- - - - - - - - - - - - - - - - - - 
           target: md                      
          - - - - - - - - - - - - - - - - - -->
 	<target name="md" depends="rdf" description="Convert non-abbreviated RDF/XML to Markdown.">
-		<xslt style="promcode-vocabulary-oasis.xsl" in="aaa.rdf" out="spec-aaa.md" force="yes" />
-		<move file="spec-aaa.md" todir="../"/>
+		<xslt style="promcode-vocabulary-oasis.xsl" in="vocab.rdf" out="spec-vocab.md" force="yes" />
+		<move file="spec-vocab.md" todir="../"/>
 	</target>
 
 	<!-- - - - - - - - - - - - - - - - - - 
