@@ -114,7 +114,7 @@ The first step of project planning is to create a `Project` resource and a
 
     -   Planned end date: "2017/12/31"
 
-    -   Metric and Unit linked from the project : "Function Point" and "1".
+    -   Metric and Unit linked from the project : "Effort" and "Person Month".
 
 2.  The PROMCODE client submits an HTTP GET request to the PROMCODE Sever and retrieves the `ProjectContainer` resource. A `ProjectContainer` resource has already been created in the beginning by default.
 
@@ -132,11 +132,13 @@ Allow: OPTIONS,HEAD,GET,POST,PUT,PATCH
 Accept-Post: text/turtle, application/ld+json
 Content-Length: 250
 ETag: W/'123456780'
-	
+
 @prefix dcterms: <http://purl.org/dc/terms/>.
 @prefix ldp: <http://www.w3.org/ns/ldp#>.
+@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
+
 	
-<http://example.com/pm/> a ldp:Container, ldp:BasicContainer .
+<http://example.com/pm/> a ldp:Container, ldp:BasicContainer, ocls_promcode:ProjectContainer .
 ~~~~~
 
 3.  The PROMCODE client creates the content of the new `Project` resource to be created with title "PJ1" in RDF (e.g. Turtle format) with the information set in step 1.
