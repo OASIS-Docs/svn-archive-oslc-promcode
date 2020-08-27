@@ -65,8 +65,8 @@ PROMCODE client
 -    `Metric` and `Unit` for `Measure` of each `Artifact` have been defined as in the following examples. 
 
 ~~~~~{.example title="ScopeItemSize"}
-Metric: http://example.com/metric#Effort
-Unit: http://example.com/unit#PersonMonth
+Metric: http://example.com/metric#FunctionSize
+Unit: http://example.com/unit#FunctionPoint
 ~~~~~
 
 ~~~~~{.example title="Measure for Source Code artifact"}
@@ -114,7 +114,7 @@ The first step of project planning is to create a `Project` resource and a
 
     -   Planned end date: "2017/12/31"
 
-    -   Metric and Unit linked from the project : "Effort" and "Person Month".
+    -   Metric and Unit linked from the project : "Function Size" and "1 Function Point".
 
 2.  The PROMCODE client submits an HTTP GET request to the PROMCODE Sever and retrieves the `ProjectContainer` resource. A `ProjectContainer` resource has already been created in the beginning by default.
 
@@ -159,8 +159,8 @@ Content-Type: text/turtle
   dcterms:title "PJ1" ;
   oslc_promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
   oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
-  oslc_promcode:metricOfScopeItemSize <http://example.com/metric#Effort> ;
-  oslc_promcode:unitOfScopeItemSize <http://example.com/unit#PersonMonth> .
+  oslc_promcode:metricOfScopeItemSize <http://example.com/metric#FunctionSize> ;
+  oslc_promcode:unitOfScopeItemSize <http://example.com/unit#FunctionPoint> .
 ~~~~~
 
 5.  The PROMCODE server creates `Project` resource PJ1 and returns the URL to the PROMCODE client.
@@ -200,8 +200,8 @@ ETag: W/'123456781'
   dcterms:title "PJ1" ;
   oslc_promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
   oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
-  oslc_promcode:metricOfScopeItemSize <http://example.com/metric#Effort> ;
-  oslc_promcode:unitOfScopeItemSize <http://example.com/unit#PersonMonth> ;
+  oslc_promcode:metricOfScopeItemSize <http://example.com/metric#FunctionSize> ;
+  oslc_promcode:unitOfScopeItemSize <http://example.com/unit#FunctionPoint> ;
   oslc_promcode:planContainer <http://example.com/pm/projects/100/planContainer> ;
   oslc_promcode:reportContainer <http://example.com/pm/projects/100/reportContainer> ;
   oslc_promcode:scopeItemContainer <http://example.com/pm/projects/100/scopeItemContainer> ;
@@ -307,8 +307,8 @@ ETag: W/'123456781'
   dcterms:title "PJ1" ;
   oslc_promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
   oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
-  oslc_promcode:metricOfScopeItemSize <http://example.com/metric#Effort> ;
-  oslc_promcode:unitOfScopeItemSize <http://example.com/unit#PersonMonth> ;
+  oslc_promcode:metricOfScopeItemSize <http://example.com/metric#FunctionSize> ;
+  oslc_promcode:unitOfScopeItemSize <http://example.com/unit#FunctionPoint> ;
   oslc_promcode:planContainer <http://example.com/pm/projects/100/planContainer> ;
   oslc_promcode:reportContainer <http://example.com/pm/projects/100/reportContainer> ;
   oslc_promcode:scopeItemContainer <http://example.com/pm/projects/100/scopeItemContainer> ;
@@ -511,8 +511,8 @@ If-Match: W/'123456781'
   oslc_promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
   oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
   oslc_promcode:actualStartDate "2017-03-01T00:00:00Z" ;
-  oslc_promcode:metricOfScopeItemSize <http://example.com/metric#Effort> ;
-  oslc_promcode:unitOfScopeItemSize <http://example.com/unit#PersonMonth> ;
+  oslc_promcode:metricOfScopeItemSize <http://example.com/metric#FunctionSize> ;
+  oslc_promcode:unitOfScopeItemSize <http://example.com/unit#FunctionPoint> ;
   oslc_promcode:planContainer <http://example.com/pm/projects/100/planContainer> ;
   oslc_promcode:reportContainer <http://example.com/pm/projects/100/reportContainer> ;
   oslc_promcode:scopeItemContainer <http://example.com/pm/projects/100/scopeItemContainer> ;
