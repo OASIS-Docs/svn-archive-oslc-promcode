@@ -207,7 +207,7 @@ span.note, span.issue { padding: .1em .5em .15em; }
   <p></p>
   <h1 class="title" id="title" property="dcterms:title">OSLC PROMCODE Specification Version 1.0</h1>
   
-  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2020-08-19T07:25:52.000Z" id="x19-august-2020"><time class="dt-published" datetime="2020-08-19">19 August 2020</time></h2>
+  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2020-08-27T00:35:02.000Z" id="x27-august-2020"><time class="dt-published" datetime="2020-08-27">27 August 2020</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -5118,7 +5118,7 @@ Status Value: http://example.com/project/status#closed</code></pre></div>
 <li><p>Plan name : "PN1"</p></li>
 <li><p>Planned start date : "2017/3/1"</p></li>
 <li><p>Planned end date: "2017/12/31"</p></li>
-<li><p>Metric and Unit linked from the project : "Function Point" and "1".</p></li>
+<li><p>Metric and Unit linked from the project : "Effort" and "Person Month".</p></li>
 </ul></li>
 <li><p>The PROMCODE client submits an HTTP GET request to the PROMCODE Sever and retrieves the <code>ProjectContainer</code> resource. A <code>ProjectContainer</code> resource has already been created in the beginning by default.</p></li>
 </ol>
@@ -5132,11 +5132,13 @@ Allow: OPTIONS,HEAD,GET,POST,PUT,PATCH
 Accept-Post: text/turtle, application/ld+json
 Content-Length: 250
 ETag: W/'123456780'
-    
+
 @prefix dcterms: &lt;http://purl.org/dc/terms/&gt;.
 @prefix ldp: &lt;http://www.w3.org/ns/ldp#&gt;.
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+
     
-&lt;http://example.com/pm/&gt; a ldp:Container, ldp:BasicContainer .</code></pre></div>
+&lt;http://example.com/pm/&gt; a ldp:Container, ldp:BasicContainer, ocls_promcode:ProjectContainer .</code></pre></div>
 <ol type="1" start="3">
 <li><p>The PROMCODE client creates the content of the new <code>Project</code> resource to be created with title "PJ1" in RDF (e.g. Turtle format) with the information set in step 1.</p></li>
 <li><p>The PROMCODE client submits an HTTP POST request with the content created in step 3 to the <code>ProjectContainer</code> resource URL.</p></li>

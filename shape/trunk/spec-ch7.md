@@ -138,7 +138,7 @@ ETag: W/'123456780'
 @prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 
 	
-<http://example.com/pm/> a ldp:Container, ldp:BasicContainer, ocls_promcode:ProjectContainer .
+<http://example.com/pm/> a ldp:Container, ldp:BasicContainer, oslc_promcode:ProjectContainer .
 ~~~~~
 
 3.  The PROMCODE client creates the content of the new `Project` resource to be created with title "PJ1" in RDF (e.g. Turtle format) with the information set in step 1.
