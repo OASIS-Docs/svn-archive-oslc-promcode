@@ -149,7 +149,7 @@ ManagedItem is a super class which abstracts five classes, that is, ScopeItem, W
 
 - Attributes
     - identifier: String [1]
-        - An identifier of this ManagedItem entity.
+        - A unique identifier of this ManagedItem entity.
     - sequenceNumber: Decimal [0 .. 1]
         - A unique number which represents an order of entities in each subclass of this ManagedItem entity.
     - title: String [0 .. 1]
@@ -215,7 +215,7 @@ ManagedItemCollection is a super class which abstracts four kinds of collections
 
 - Attributes
     - identifier: String [1]
-        - An identifier of this ManagedItemCollection entity.
+        - A unique identifier of this ManagedItemCollection entity.
     - title: String [0 .. 1]
         - A name of this ManagedItemCollection entity.
     - description: String [0 ..  1]
@@ -242,7 +242,7 @@ It also has a unit which defines the unit of the numbered value, for example, "1
 
 - Attributes
     - identifier: String [1]
-        - An identifier of this Measure entity.
+        - A unique identifier of this Measure entity.
     - title: String [0 .. 1]
         - A name of this Measure entity.
     - description: String [0 ..  1]
@@ -261,7 +261,7 @@ A Measurement entity links between an Artifact entity and its actual Measure ent
 
 - Attributes
     - identifier: String [1]
-        - An identifier of this Measurement entity.
+        - A unique identifier of this Measurement entity.
     - title: String [0 .. 1]
         - A name of this Measurement entity.
     - description: String [0 ..  1]
@@ -283,7 +283,7 @@ A Project entity also specifies a Metric entity and the unit of size of ScopeIte
 
 - Attributes
     - identifier: String [1]
-        - An identifier of this Project entity.
+        - A unique identifier of this Project entity.
     - title: String [0 .. 1]
         - A name of this Project entity.
     - description: String [0 .. 1]

@@ -207,7 +207,7 @@ span.note, span.issue { padding: .1em .5em .15em; }
   <p></p>
   <h1 class="title" id="title" property="dcterms:title">OSLC PROMCODE Specification Version 1.0</h1>
   
-  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2020-08-27T00:35:02.000Z" id="x27-august-2020"><time class="dt-published" datetime="2020-08-27">27 August 2020</time></h2>
+  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2020-08-28T01:40:02.000Z" id="x28-august-2020"><time class="dt-published" datetime="2020-08-28">28 August 2020</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -778,7 +778,7 @@ PROMCODE Domain Model
 <ul>
 <li>identifier: String [1]
 <ul>
-<li>An identifier of this ManagedItem entity.</li>
+<li>A unique identifier of this ManagedItem entity.</li>
 </ul></li>
 <li>sequenceNumber: Decimal [0 .. 1]
 <ul>
@@ -863,7 +863,7 @@ PROMCODE Domain Model
 <ul>
 <li>identifier: String [1]
 <ul>
-<li>An identifier of this ManagedItemCollection entity.</li>
+<li>A unique identifier of this ManagedItemCollection entity.</li>
 </ul></li>
 <li>title: String [0 .. 1]
 <ul>
@@ -905,7 +905,7 @@ PROMCODE Domain Model
 <ul>
 <li>identifier: String [1]
 <ul>
-<li>An identifier of this Measure entity.</li>
+<li>A unique identifier of this Measure entity.</li>
 </ul></li>
 <li>title: String [0 .. 1]
 <ul>
@@ -941,7 +941,7 @@ PROMCODE Domain Model
 <ul>
 <li>identifier: String [1]
 <ul>
-<li>An identifier of this Measurement entity.</li>
+<li>A unique identifier of this Measurement entity.</li>
 </ul></li>
 <li>title: String [0 .. 1]
 <ul>
@@ -978,7 +978,7 @@ PROMCODE Domain Model
 <ul>
 <li>identifier: String [1]
 <ul>
-<li>An identifier of this Project entity.</li>
+<li>A unique identifier of this Project entity.</li>
 </ul></li>
 <li>title: String [0 .. 1]
 <ul>
@@ -3459,7 +3459,7 @@ Deletes the resource.
   <td>string</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>An identifier for a <code>ManagedItemCollection</code> resource.</td>
+  <td>A unique identifier for a <code>ManagedItemCollection</code> resource.</td>
 </tr>
 
 <tr>
@@ -3570,7 +3570,7 @@ Deletes the resource.
   <td>string</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>An identifier for a <code>RiskCollection</code> resource.</td>
+  <td>A unique identifier for a <code>RiskCollection</code> resource.</td>
 </tr>
 
 <tr>
@@ -3681,7 +3681,7 @@ Deletes the resource.
   <td>string</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>An identifier of the resource.</td>
+  <td>A unique identifier of the resource.</td>
 </tr>
 
 <tr>
@@ -3792,7 +3792,7 @@ Deletes the resource.
   <td>string</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>An identifier for a <code>Plan</code> resource.</td>
+  <td>A unique identifier for a <code>Plan</code> resource.</td>
 </tr>
 
 <tr>
@@ -3904,7 +3904,7 @@ Deletes the resource.
   <td>string</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>An identifier for a <code>Report</code> resource.</td>
+  <td>A unique identifier for a <code>Report</code> resource.</td>
 </tr>
 
 <tr>
@@ -5089,8 +5089,8 @@ Environment of Use Cases
 <li><code>Metric</code> and <code>Unit</code> for <code>metricOfScopeItemSize</code> and <code>unitOfScopeItemSize</code> of the project have been defined as in the following example.</li>
 <li><code>Metric</code> and <code>Unit</code> for <code>Measure</code> of each <code>Artifact</code> have been defined as in the following examples.</li>
 </ul>
-<div class="example"><div class="example-title"><span>Example 2</span>: ScopeItemSize</div><pre class="example"><code>Metric: http://example.com/metric#Effort
-Unit: http://example.com/unit#PersonMonth</code></pre></div>
+<div class="example"><div class="example-title"><span>Example 2</span>: ScopeItemSize</div><pre class="example"><code>Metric: http://example.com/metric#FunctionSize
+Unit: http://example.com/unit#FunctionPoint</code></pre></div>
 <div class="example"><div class="example-title"><span>Example 3</span>: Measure for Source Code artifact</div><pre class="example"><code>Metric: http://example.com/metric#Sloc
 Unit: http://example.com/unit#Loc</code></pre></div>
 <div class="example"><div class="example-title"><span>Example 4</span>: Measure for Test Case artifact</div><pre class="example"><code>Metric: http://example.com/metric#Defects
@@ -5118,7 +5118,7 @@ Status Value: http://example.com/project/status#closed</code></pre></div>
 <li><p>Plan name : "PN1"</p></li>
 <li><p>Planned start date : "2017/3/1"</p></li>
 <li><p>Planned end date: "2017/12/31"</p></li>
-<li><p>Metric and Unit linked from the project : "Effort" and "Person Month".</p></li>
+<li><p>Metric and Unit linked from the project : "Function Size" and "1 Function Point".</p></li>
 </ul></li>
 <li><p>The PROMCODE client submits an HTTP GET request to the PROMCODE Sever and retrieves the <code>ProjectContainer</code> resource. A <code>ProjectContainer</code> resource has already been created in the beginning by default.</p></li>
 </ol>
@@ -5138,7 +5138,7 @@ ETag: W/'123456780'
 @prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
     
-&lt;http://example.com/pm/&gt; a ldp:Container, ldp:BasicContainer, ocls_promcode:ProjectContainer .</code></pre></div>
+&lt;http://example.com/pm/&gt; a ldp:Container, ldp:BasicContainer, oslc_promcode:ProjectContainer .</code></pre></div>
 <ol type="1" start="3">
 <li><p>The PROMCODE client creates the content of the new <code>Project</code> resource to be created with title "PJ1" in RDF (e.g. Turtle format) with the information set in step 1.</p></li>
 <li><p>The PROMCODE client submits an HTTP POST request with the content created in step 3 to the <code>ProjectContainer</code> resource URL.</p></li>
@@ -5156,8 +5156,8 @@ Content-Type: text/turtle
   dcterms:title "PJ1" ;
   oslc_promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
   oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
-  oslc_promcode:metricOfScopeItemSize &lt;http://example.com/metric#Effort&gt; ;
-  oslc_promcode:unitOfScopeItemSize &lt;http://example.com/unit#PersonMonth&gt; .</code></pre></div>
+  oslc_promcode:metricOfScopeItemSize &lt;http://example.com/metric#FunctionSize&gt; ;
+  oslc_promcode:unitOfScopeItemSize &lt;http://example.com/unit#FunctionPoint&gt; .</code></pre></div>
 <ol type="1" start="5">
 <li>The PROMCODE server creates <code>Project</code> resource PJ1 and returns the URL to the PROMCODE client.</li>
 </ol>
@@ -5188,8 +5188,8 @@ ETag: W/'123456781'
   dcterms:title "PJ1" ;
   oslc_promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
   oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
-  oslc_promcode:metricOfScopeItemSize &lt;http://example.com/metric#Effort&gt; ;
-  oslc_promcode:unitOfScopeItemSize &lt;http://example.com/unit#PersonMonth&gt; ;
+  oslc_promcode:metricOfScopeItemSize &lt;http://example.com/metric#FunctionSize&gt; ;
+  oslc_promcode:unitOfScopeItemSize &lt;http://example.com/unit#FunctionPoint&gt; ;
   oslc_promcode:planContainer &lt;http://example.com/pm/projects/100/planContainer&gt; ;
   oslc_promcode:reportContainer &lt;http://example.com/pm/projects/100/reportContainer&gt; ;
   oslc_promcode:scopeItemContainer &lt;http://example.com/pm/projects/100/scopeItemContainer&gt; ;
@@ -5230,7 +5230,7 @@ Content-Length: 0 </code></pre></div>
 <li>The acquirer creates all <code>ScopeItem</code> resources, <code>WorkItem</code> resources, and <code>Artifact</code> resources for PN1. In many cases, information on these resources and their relationships is summarized with spreadsheet like the following. <br> A color in the heading rows indicates the type of resources described by each column; green for <code>ScopeItem</code> resources, orange for <code>Artifact</code> resources and blue for <code>WorkItem</code> resources. In this sample spreadsheet, a very simple case is considered in which a single <code>Artifact</code> is produced for each <code>ScopeItem</code>, i.e., there is a single <code>Artifact</code> resource that is linked to each <code>ScopeItem</code> resource with <code>producedFor</code> link. Similarly, for each <code>ScopeItem</code> resource and therefore for each <code>Artifact</code> resource, it is assumed that there is a single coding <code>WorkItem</code> resource and also a single testing <code>WorkItem</code> resource, respectively. Then, an entire row that has a <code>ScopeItem</code> resource also contains the <code>Artifact</code> resource that are linked to the <code>ScopeItem</code> resource, and two <code>WorkItem</code> resources that are linked to the <code>Artifact</code> resource, i.e., the <code>WorkItem</code> resource for testing and the <code>WorkItem</code> resource for unit test.</li>
 </ol>
 <figure id="fig-data-xls">
-<img src="img/data-xls.png" style="width:105%">
+<img src="img/data-xls.png" style="width:100%">
 <figcaption>Fig. <span class="figno">10</span> <span class="fig-title">
 Data in the PROMCODE client
 </span></figcaption>
@@ -5277,8 +5277,8 @@ ETag: W/'123456781'
   dcterms:title "PJ1" ;
   oslc_promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
   oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
-  oslc_promcode:metricOfScopeItemSize &lt;http://example.com/metric#Effort&gt; ;
-  oslc_promcode:unitOfScopeItemSize &lt;http://example.com/unit#PersonMonth&gt; ;
+  oslc_promcode:metricOfScopeItemSize &lt;http://example.com/metric#FunctionSize&gt; ;
+  oslc_promcode:unitOfScopeItemSize &lt;http://example.com/unit#FunctionPoint&gt; ;
   oslc_promcode:planContainer &lt;http://example.com/pm/projects/100/planContainer&gt; ;
   oslc_promcode:reportContainer &lt;http://example.com/pm/projects/100/reportContainer&gt; ;
   oslc_promcode:scopeItemContainer &lt;http://example.com/pm/projects/100/scopeItemContainer&gt; ;
@@ -5438,8 +5438,8 @@ If-Match: W/'123456781'
   oslc_promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
   oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
   oslc_promcode:actualStartDate "2017-03-01T00:00:00Z" ;
-  oslc_promcode:metricOfScopeItemSize &lt;http://example.com/metric#Effort&gt; ;
-  oslc_promcode:unitOfScopeItemSize &lt;http://example.com/unit#PersonMonth&gt; ;
+  oslc_promcode:metricOfScopeItemSize &lt;http://example.com/metric#FunctionSize&gt; ;
+  oslc_promcode:unitOfScopeItemSize &lt;http://example.com/unit#FunctionPoint&gt; ;
   oslc_promcode:planContainer &lt;http://example.com/pm/projects/100/planContainer&gt; ;
   oslc_promcode:reportContainer &lt;http://example.com/pm/projects/100/reportContainer&gt; ;
   oslc_promcode:scopeItemContainer &lt;http://example.com/pm/projects/100/scopeItemContainer&gt; ;

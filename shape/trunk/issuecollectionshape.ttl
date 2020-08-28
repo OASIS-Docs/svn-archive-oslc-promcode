@@ -33,7 +33,7 @@
 
 <#dcterms-identifier> a oslc:Property ;
     oslc:propertyDefinition dcterms:identifier ;
-    dcterms:description "An identifier of the resource." ;
+    dcterms:description "A unique identifier of the resource." ;
     oslc:name "identifier" ;
     oslc:valueType xsd:string ;
     oslc:occurs oslc:Exactly-one .
