@@ -197,6 +197,51 @@ span.note, span.issue { padding: .1em .5em .15em; }
 }
 
 
+</style><style>.conformance {
+    background-color: #FFFFA0;
+ }
+
+.conformance-label {
+    text-transform:     lowercase;
+    font-variant:       small-caps;
+    font-style:         normal;
+    color:              #00B900;
+ }
+
+ table.conformance-table {
+	border: 1px solid gray;
+	border-collapse: collapse;
+	border-spacing: 0px;
+	padding-left: 0.5em;
+	padding-right: 1em;
+	padding-top: 3px;
+	padding-bottom: 0px;
+	vertical-align: top;
+}
+
+table.conformance-table td {
+	border: 1px solid gray;
+	border-collapse: collapse;
+	border-spacing: 0px;
+	padding-left: 0.5em;
+	padding-right: 2em;
+	padding-top: 3px;
+	padding-bottom: 0px;
+	vertical-align: top;
+}
+
+table.conformance-table th {
+	border: 1px solid gray;
+	border-collapse: collapse;
+	border-spacing: 0px;
+	padding-left: 0.5em;
+	padding-right: 2em;
+	padding-top: 4px;
+	padding-bottom: 2px;
+	vertical-align: middle;
+	text-align: left;
+	font-weight: bold;
+}
 </style><link rel="stylesheet" href="https://www.oasis-open.org/spectools/css/spec.css"><link rel="stylesheet" href="https://ndjc.github.io/respec/js/oasis/css/default.css"><!--[if lt IE 9]><script src='https://www.w3.org/2008/site/js/html5shiv.js'></script><![endif]--></head>
 <body class="h-entry" role="document" id="respecDocument"><div class="head" role="contentinfo" id="respecHeader">
   <p class="logo">
@@ -207,7 +252,7 @@ span.note, span.issue { padding: .1em .5em .15em; }
   <p></p>
   <h1 class="title" id="title" property="dcterms:title">OSLC PROMCODE Specification Version 1.0</h1>
   
-  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2020-08-28T01:40:02.000Z" id="x28-august-2020"><time class="dt-published" datetime="2020-08-28">28 August 2020</time></h2>
+  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2020-10-07T07:01:22.000Z" id="x07-october-2020"><time class="dt-published" datetime="2020-10-07">07 October 2020</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -381,7 +426,7 @@ for above guidance.</p>
       <p></p>
   
 
-<hr><section id="toc"><h2 class="introductory" aria-level="1" role="heading" id="h2_toc">Table of Contents</h2><ul class="toc" role="directory" id="respecContents"><li class="tocline"><a href="#introduction" class="tocxref"><span class="secno">1. </span>Introduction</a><ul class="toc"><li class="tocline"><a href="#background-and-motivation" class="tocxref"><span class="secno">1.1 </span>Background and Motivation</a></li><li class="tocline"><a href="#goal-and-solution" class="tocxref"><span class="secno">1.2 </span>Goal and Solution</a></li><li class="tocline"><a href="#promcode-software-architecture" class="tocxref"><span class="secno">1.3 </span>PROMCODE Software Architecture</a></li><li class="tocline"><a href="#rdf-namespaces" class="tocxref"><span class="secno">1.4 </span>RDF Namespaces</a></li><li class="tocline"><a href="#typographical-conventions-and-use-of-rfc-terms" class="tocxref"><span class="secno">1.5 </span>Typographical Conventions and Use of RFC Terms</a></li></ul></li><li class="tocline"><a href="#normative-and-non-normative" class="tocxref"><span class="secno">2. </span>Normative and Non-normative</a></li><li class="tocline"><a href="#terminology" class="tocxref"><span class="secno">3. </span>Terminology</a></li><li class="tocline"><a href="#promcode-domain-model-specification" class="tocxref"><span class="secno">4. </span>PROMCODE Domain Model Specification</a><ul class="toc"><li class="tocline"><a href="#domain-model" class="tocxref"><span class="secno">4.1 </span>Domain Model</a><ul class="toc"></ul></li><li class="tocline"><a href="#samples-of-two-project-specific-models" class="tocxref"><span class="secno">4.2 </span>Samples of Two Project-Specific Models</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a href="#promcode-service-specification" class="tocxref"><span class="secno">5. </span>PROMCODE Service Specification</a><ul class="toc"><li class="tocline"><a href="#namespaces" class="tocxref"><span class="secno">5.1 </span>Namespaces</a></li><li class="tocline"><a href="#service-discovery" class="tocxref"><span class="secno">5.2 </span>Service Discovery</a><ul class="toc"></ul></li><li class="tocline"><a href="#resource-operations" class="tocxref"><span class="secno">5.3 </span>Resource Operations</a><ul class="toc"></ul></li><li class="tocline"><a href="#query-capabilities" class="tocxref"><span class="secno">5.4 </span>Query Capabilities</a></li></ul></li><li class="tocline"><a href="#promcode-resource-definitions" class="tocxref"><span class="secno">6. </span>PROMCODE Resource Definitions</a><ul class="toc"><li class="tocline"><a href="#http-requests-on-promcode-resources" class="tocxref"><span class="secno">6.1 </span>HTTP Requests on PROMCODE Resources</a></li><li class="tocline"><a href="#resource-shape" class="tocxref"><span class="secno">6.2 </span>Resource Shape</a></li><li class="tocline"><a href="#container-resources" class="tocxref"><span class="secno">6.3 </span>Container Resources</a><ul class="toc"></ul></li><li class="tocline"><a href="#domain-resources" class="tocxref"><span class="secno">6.4 </span>Domain Resources</a><ul class="toc"></ul></li><li class="tocline"><a href="#vocabulary" class="tocxref"><span class="secno">6.5 </span>Vocabulary</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a href="#use-cases-and-scenarios" class="tocxref"><span class="secno">7. </span>Use Cases and Scenarios</a><ul class="toc"><li class="tocline"><a href="#scope-of-use-cases" class="tocxref"><span class="secno">7.1 </span>Scope of Use Cases</a></li><li class="tocline"><a href="#environment-for-use-cases" class="tocxref"><span class="secno">7.2 </span>Environment for Use Cases</a></li><li class="tocline"><a href="#project-planning" class="tocxref"><span class="secno">7.3 </span>Project Planning</a></li><li class="tocline"><a href="#project-execution-and-control" class="tocxref"><span class="secno">7.4 </span>Project Execution and Control</a><ul class="toc"></ul></li><li class="tocline"><a href="#project-closing" class="tocxref"><span class="secno">7.5 </span>Project Closing</a></li></ul></li><li class="tocline"><a href="#conformance" class="tocxref"><span class="secno">8. </span>Conformance</a><ul class="toc"><li class="tocline"><a href="#conformance-targets" class="tocxref"><span class="secno">8.1 </span>Conformance Targets</a></li><li class="tocline"><a href="#promcode-server" class="tocxref"><span class="secno">8.2 </span>PROMCODE Server</a></li><li class="tocline"><a href="#promcode-client" class="tocxref"><span class="secno">8.3 </span>PROMCODE Client</a></li></ul></li><li class="tocline"><a href="#systems-and-data-flow-for-scenarios" class="tocxref"><span class="secno">Appendix A. </span>Systems and Data Flow for Scenarios</a><ul class="toc"><li class="tocline"><a href="#tools" class="tocxref"><span class="secno">A.1 </span>Tools</a></li><li class="tocline"><a href="#assumption-precondition" class="tocxref"><span class="secno">A.2 </span>Assumption (Precondition)</a></li><li class="tocline"><a href="#scenarios" class="tocxref"><span class="secno">A.3 </span>Scenarios</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a href="#change-history" class="tocxref"><span class="secno">Appendix B. </span>Change History</a></li><li class="tocline"><a href="#acknowledgments" class="tocxref"><span class="secno">Appendix C. </span>Acknowledgments</a></li><li class="tocline"><a href="#references" class="tocxref"><span class="secno">Appendix D. </span>References</a><ul class="toc"><li class="tocline"><a href="#normative-references" class="tocxref"><span class="secno">D.1 </span>Normative references</a></li><li class="tocline"><a href="#informative-references" class="tocxref"><span class="secno">D.2 </span>Informative references</a></li></ul></li></ul></section>
+<hr><section id="toc"><h2 class="introductory" aria-level="1" role="heading" id="h2_toc">Table of Contents</h2><ul class="toc" role="directory" id="respecContents"><li class="tocline"><a href="#introduction" class="tocxref"><span class="secno">1. </span>Introduction</a><ul class="toc"><li class="tocline"><a href="#background-and-motivation" class="tocxref"><span class="secno">1.1 </span>Background and Motivation</a></li><li class="tocline"><a href="#goal-and-solution" class="tocxref"><span class="secno">1.2 </span>Goal and Solution</a></li><li class="tocline"><a href="#promcode-software-architecture" class="tocxref"><span class="secno">1.3 </span>PROMCODE Software Architecture</a></li><li class="tocline"><a href="#rdf-namespaces" class="tocxref"><span class="secno">1.4 </span>RDF Namespaces</a></li><li class="tocline"><a href="#typographical-conventions-and-use-of-rfc-terms" class="tocxref"><span class="secno">1.5 </span>Typographical Conventions and Use of RFC Terms</a></li></ul></li><li class="tocline"><a href="#normative-and-non-normative" class="tocxref"><span class="secno">2. </span>Normative and Non-normative</a></li><li class="tocline"><a href="#terminology" class="tocxref"><span class="secno">3. </span>Terminology</a></li><li class="tocline"><a href="#promcode-domain-model-specification" class="tocxref"><span class="secno">4. </span>PROMCODE Domain Model Specification</a><ul class="toc"><li class="tocline"><a href="#domain-model" class="tocxref"><span class="secno">4.1 </span>Domain Model</a><ul class="toc"></ul></li><li class="tocline"><a href="#samples-of-two-project-specific-models" class="tocxref"><span class="secno">4.2 </span>Samples of Two Project-Specific Models</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a href="#promcode-service-specification" class="tocxref"><span class="secno">5. </span>PROMCODE Service Specification</a><ul class="toc"><li class="tocline"><a href="#namespaces" class="tocxref"><span class="secno">5.1 </span>Namespaces</a></li><li class="tocline"><a href="#service-discovery" class="tocxref"><span class="secno">5.2 </span>Service Discovery</a><ul class="toc"></ul></li><li class="tocline"><a href="#resource-operations" class="tocxref"><span class="secno">5.3 </span>Resource Operations</a><ul class="toc"></ul></li><li class="tocline"><a href="#query-capabilities" class="tocxref"><span class="secno">5.4 </span>Query Capabilities</a></li></ul></li><li class="tocline"><a href="#promcode-resource-definitions" class="tocxref"><span class="secno">6. </span>PROMCODE Resource Definitions</a><ul class="toc"><li class="tocline"><a href="#http-requests-on-promcode-resources" class="tocxref"><span class="secno">6.1 </span>HTTP Requests on PROMCODE Resources</a></li><li class="tocline"><a href="#resource-shape" class="tocxref"><span class="secno">6.2 </span>Resource Shape</a></li><li class="tocline"><a href="#container-resources" class="tocxref"><span class="secno">6.3 </span>Container Resources</a><ul class="toc"></ul></li><li class="tocline"><a href="#domain-resources" class="tocxref"><span class="secno">6.4 </span>Domain Resources</a><ul class="toc"></ul></li><li class="tocline"><a href="#vocabulary" class="tocxref"><span class="secno">6.5 </span>Vocabulary</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a href="#use-cases-and-scenarios" class="tocxref"><span class="secno">7. </span>Use Cases and Scenarios</a><ul class="toc"><li class="tocline"><a href="#scope-of-use-cases" class="tocxref"><span class="secno">7.1 </span>Scope of Use Cases</a></li><li class="tocline"><a href="#environment-for-use-cases" class="tocxref"><span class="secno">7.2 </span>Environment for Use Cases</a></li><li class="tocline"><a href="#project-planning" class="tocxref"><span class="secno">7.3 </span>Project Planning</a></li><li class="tocline"><a href="#project-execution-and-control" class="tocxref"><span class="secno">7.4 </span>Project Execution and Control</a><ul class="toc"></ul></li><li class="tocline"><a href="#project-closing" class="tocxref"><span class="secno">7.5 </span>Project Closing</a></li></ul></li><li class="tocline"><a href="#conformance" class="tocxref"><span class="secno">8. </span>Conformance</a><ul class="toc"><li class="tocline"><a href="#conformance-targets" class="tocxref"><span class="secno">8.1 </span>Conformance Targets</a></li><li class="tocline"><a href="#promcode-server" class="tocxref"><span class="secno">8.2 </span>PROMCODE Server</a></li><li class="tocline"><a href="#promcode-client" class="tocxref"><span class="secno">8.3 </span>PROMCODE Client</a></li><li class="tocline"><a href="#conformance-clauses" class="tocxref"><span class="secno">8.4 </span>Conformance Clauses</a></li></ul></li><li class="tocline"><a href="#systems-and-data-flow-for-scenarios" class="tocxref"><span class="secno">Appendix A. </span>Systems and Data Flow for Scenarios</a><ul class="toc"><li class="tocline"><a href="#tools" class="tocxref"><span class="secno">A.1 </span>Tools</a></li><li class="tocline"><a href="#assumption-precondition" class="tocxref"><span class="secno">A.2 </span>Assumption (Precondition)</a></li><li class="tocline"><a href="#scenarios" class="tocxref"><span class="secno">A.3 </span>Scenarios</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a href="#change-history" class="tocxref"><span class="secno">Appendix B. </span>Change History</a></li><li class="tocline"><a href="#acknowledgments" class="tocxref"><span class="secno">Appendix C. </span>Acknowledgments</a></li><li class="tocline"><a href="#references" class="tocxref"><span class="secno">Appendix D. </span>References</a><ul class="toc"><li class="tocline"><a href="#normative-references" class="tocxref"><span class="secno">D.1 </span>Normative references</a></li><li class="tocline"><a href="#informative-references" class="tocxref"><span class="secno">D.2 </span>Informative references</a></li></ul></li></ul></section>
 <section id="introduction" class="level1 informative" typeof="bibo:Chapter" resource="#introduction" rel="bibo:Chapter">
 <!--OddPage--><h2 aria-level="1" role="heading" id="h2_introduction"><span class="secno">1. </span>Introduction</h2><p><em>This section is non-normative.</em></p>
 <section id="background-and-motivation" class="level2" typeof="bibo:Chapter" resource="#background-and-motivation" rel="bibo:Chapter">
@@ -1408,7 +1453,9 @@ Example of Project-Specific Model for Quality Management
 <section id="promcode-service-specification" class="level1" typeof="bibo:Chapter" resource="#promcode-service-specification" rel="bibo:Chapter">
 <!--OddPage--><h2 aria-level="1" role="heading" id="h2_promcode-service-specification"><span class="secno">5. </span>PROMCODE Service Specification</h2>
 <p>PROMCODE services are the services that can be used to exchange project management data defined by the PROMCODE resource definitions to be given in Chapter 6.</p>
-<p>The PROMCODE specification is based on OSLC Core 3.0 [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>]. PROMCODE servers and clients <em class="rfc2119" title="MUST">MUST</em> be compliant with both the [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>] specification and the PROMCODE specification, and <em class="rfc2119" title="SHOULD">SHOULD</em> follow all the guidelines and recommendations in both of these specifications.</p>
+<p class="conformance" strength="MUST, SHOULD" id="cc-the-promcode-specification-is-based-on-oslc-core-3.0-oslccore3-.-promcode-servers-and-clients-must-be-compliant-with-both-the-oslccore3-specification-and-the-promcode-specification-and-should-follow-all-the-guidelines-and-recommendations-in-both-of-these-specifications.x"><a id="#cc-the-promcode-specification-is-based-on-oslc-core-3.0-oslccore3-.-promcode-servers-and-clients-must-be-compliant-with-both-the-oslccore3-specification-and-the-promcode-specification-and-should-follow-all-the-guidelines-and-recommendations-in-both-of-these-specifications.x"></a>
+The PROMCODE specification is based on OSLC Core 3.0 [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>]. PROMCODE servers and clients <em class="rfc2119" title="MUST">MUST</em> be compliant with both the [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>] specification and the PROMCODE specification, and <em class="rfc2119" title="SHOULD">SHOULD</em> follow all the guidelines and recommendations in both of these specifications.
+ <span class="conformance-label">[CC-1]</span></p>
 <p>The following sections describe further restrictions and guidance on the requirements of [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>].</p>
 <section id="namespaces" class="level2" typeof="bibo:Chapter" resource="#namespaces" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_namespaces"><span class="secno">5.1 </span>Namespaces</h3>
@@ -1416,16 +1463,25 @@ Example of Project-Specific Model for Quality Management
 </section>
 <section id="service-discovery" class="level2" typeof="bibo:Chapter" resource="#service-discovery" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_service-discovery"><span class="secno">5.2 </span>Service Discovery</h3>
-<p>There are two approaches described in the OSLC Core Version 3.0 Discovery specification [<cite><a class="bibref" href="#bib-OSLCCore3-Discovery">OSLCCore3-Discovery</a></cite>]. A PROMCODE server <em class="rfc2119" title="SHOULD">SHOULD</em> support the dynamic incremental discovery which utilizes LDP containers [<cite><a class="bibref" href="#bib-LDP">LDP</a></cite>], and <em class="rfc2119" title="MAY">MAY</em> support the static up-front discovery which is compatible with [<cite><a class="bibref" href="#bib-OSLCCore2">OSLCCore2</a></cite>].</p>
+<p>There are two approaches described in the OSLC Core Version 3.0 Discovery specification [<cite><a class="bibref" href="#bib-OSLCCore3-Discovery">OSLCCore3-Discovery</a></cite>].</p>
+<p class="conformance" strength="MUST" id="cc-an-implementation-of-the-promcode-server-must-support-one-of-two-approaches-for-resource-and-service-discovery-as-described-in-oslc-core-3.0-oslccore3-namely-the-dynamic-incremental-discovery-which-utilizes-ldp-containers-ldp-and-the-static-up-front-discovery-which-is-compatible-with-oslccore2-.x"><a id="#cc-an-implementation-of-the-promcode-server-must-support-one-of-two-approaches-for-resource-and-service-discovery-as-described-in-oslc-core-3.0-oslccore3-namely-the-dynamic-incremental-discovery-which-utilizes-ldp-containers-ldp-and-the-static-up-front-discovery-which-is-compatible-with-oslccore2-.x"></a>
+An implementation of the PROMCODE server <em class="rfc2119" title="MUST">MUST</em> support one of two approaches for resource and service discovery as described in OSLC Core 3.0 [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>], namely the dynamic incremental discovery which utilizes LDP containers [<cite><a class="bibref" href="#bib-LDP">LDP</a></cite>], and the static up-front discovery which is compatible with [<cite><a class="bibref" href="#bib-OSLCCore2">OSLCCore2</a></cite>].
+ <span class="conformance-label">[CC-2]</span></p>
 <section id="root-resource" class="level3" typeof="bibo:Chapter" resource="#root-resource" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_root-resource"><span class="secno">5.2.1 </span>Root Resource</h4>
-<p>A PROMCODE server which supports dynamic incremental discovery <em class="rfc2119" title="MUST">MUST</em> provide a <a href="#projectcontainer">ProjectContainer</a> resource as a root resource. The <a href="#projectcontainer">ProjectContainer</a> resource <em class="rfc2119" title="MUST">MUST</em> be an <a href="http://www.w3.org/TR/ldp/#ldpbc">LDP basic container</a> for <a href="#project-1">Project</a> resources.</p>
-<p>A PROMCODE server which supports static up-front discovery <em class="rfc2119" title="MUST">MUST</em> provide service provider catalog as a root resource that has its <code>oslc:domain</code> property set as <code>http://open-services.net/ns/promcode#</code>.</p>
-<p>The root resource can be retrieved at an implementation dependent URI.</p>
+<p class="conformance" strength="MUST" id="cc-if-the-implementation-uses-the-dynamic-incremental-discovery-it-must-provide-a-projectcontainer-resource-as-a-root-resource.-the-projectcontainer-resource-must-be-an-ldp-container-for-project-resources.x"><a id="#cc-if-the-implementation-uses-the-dynamic-incremental-discovery-it-must-provide-a-projectcontainer-resource-as-a-root-resource.-the-projectcontainer-resource-must-be-an-ldp-container-for-project-resources.x"></a>
+If the implementation uses the dynamic incremental discovery, it <em class="rfc2119" title="MUST">MUST</em> provide a <a href="#projectcontainer">ProjectContainer</a> resource as a root resource. The <a href="#projectcontainer">ProjectContainer</a> resource <em class="rfc2119" title="MUST">MUST</em> be an <a href="http://www.w3.org/TR/ldp/#ldpc">LDP Container</a> for <a href="#project-1">Project</a> resources.
+ <span class="conformance-label">[CC-3]</span></p>
+<p class="conformance" strength="MUST, SHOULD" id="cc-if-the-implementation-uses-the-static-up-front-discovery-it-must-provide-service-provider-catalog-as-a-root-resource-that-has-its-oslc-domain-property-set-as-http-open-services.net-ns-promcode-.-the-root-resource-in-this-case-should-be-accessible-at-an-implementation-dependent-uri.x"><a id="#cc-if-the-implementation-uses-the-static-up-front-discovery-it-must-provide-service-provider-catalog-as-a-root-resource-that-has-its-oslc-domain-property-set-as-http-open-services.net-ns-promcode-.-the-root-resource-in-this-case-should-be-accessible-at-an-implementation-dependent-uri.x"></a>
+If the implementation uses the static up-front discovery, it <em class="rfc2119" title="MUST">MUST</em> provide service provider catalog as a root resource that has its <code>oslc:domain</code> property set as <code>http://open-services.net/ns/promcode#</code>. The root resource, in this case, <em class="rfc2119" title="SHOULD">SHOULD</em> be accessible at an implementation dependent URI.
+ <span class="conformance-label">[CC-4]</span></p>
 </section>
 <section id="promcode-ldp-containers" class="level3" typeof="bibo:Chapter" resource="#promcode-ldp-containers" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_promcode-ldp-containers"><span class="secno">5.2.2 </span>PROMCODE LDP Containers</h4>
-<p>A PROMCODE server which supports dynamic incremental discovery <em class="rfc2119" title="MUST">MUST</em> provide a set of LDP containers. The diagram below illustrates the PROMCODE LDP containers and relationships with other PROMCODE resources.</p>
+<p class="conformance" strength="MUST" id="cc-when-the-implementation-uses-the-dynamic-incremental-discovery-it-must-provide-a-ldp-container-for-each-domain-resource-it-supports.x"><a id="#cc-when-the-implementation-uses-the-dynamic-incremental-discovery-it-must-provide-a-ldp-container-for-each-domain-resource-it-supports.x"></a>
+When the implementation uses the dynamic incremental discovery, it <em class="rfc2119" title="MUST">MUST</em> provide a LDP container for each domain resource it supports.
+ <span class="conformance-label">[CC-5]</span></p>
+<p>The diagram below illustrates the PROMCODE LDP containers and relationships with other PROMCODE resources.</p>
 <figure id="fig-containers">
 <img src="img/containers.png" width="100%">
 <figcaption>Fig. <span class="figno">7</span> <span class="fig-title">
@@ -1450,26 +1506,41 @@ PROMCODE LDP Containers
 <p>This section describes frequently used resource operations.</p>
 <section id="create-resources" class="level3" typeof="bibo:Chapter" resource="#create-resources" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_create-resources"><span class="secno">5.3.1 </span>Create Resources</h4>
-<p>A PROMCODE client can create a PROMCODE resource through a corresponding PROMCODE LDP container if the server supports the dynamic incremental discovery or through a corresponding creation factory if the server supports the static up-front discovery. For example, a <a href="#plan-1">Plan</a> resource can be created by sending an HTTP POST request to the <a href="#plancontainer">PlanContainer</a> resource or to an URL of creation factory for <a href="#plan-1">Plan</a> resource advertised in Service resource.</p>
-<p>In a PROMCODE server which supports the dynamic incremental discovery, the container resources <a href="#plancontainer">PlanContainer</a>, <a href="#reportcontainer">ReportContainer</a>, <a href="#scopeitemcontainer">ScopeItemContainer</a>, <a href="#workitemcontainer">WorkItemContainer</a>, <a href="#artifactcontainer">ArtifactContainer</a>, <a href="#measurecontainer">MeasureContainer</a>, <a href="#measurementcontainer">MeasurementContainer</a>, <a href="#riskcontainer">RiskContainer</a>, <a href="#issuecontainer">IssueContainer</a>, <a href="#riskcollectioncontainer">RiskCollectionContainer</a>, and <a href="#issuecollectioncontainer">IssueCollectionContainer</a> are created implicitly when a <a href="#project-1">Project</a> resource is created.</p>
+<p class="conformance" strength="MAY" id="cc-a-promcode-client-may-create-a-promcode-domain-resource-by-requesting-a-post-operation-to-a-promcode-ldp-container-if-the-implementation-uses-the-dynamic-incremental-discovery-or-by-using-a-creation-factory-if-it-uses-the-static-up-front-discovery.x"><a id="#cc-a-promcode-client-may-create-a-promcode-domain-resource-by-requesting-a-post-operation-to-a-promcode-ldp-container-if-the-implementation-uses-the-dynamic-incremental-discovery-or-by-using-a-creation-factory-if-it-uses-the-static-up-front-discovery.x"></a>
+A PROMCODE client <em class="rfc2119" title="MAY">MAY</em> create a PROMCODE domain resource by requesting a POST operation to a PROMCODE LDP container if the implementation uses the dynamic incremental discovery or by using a creation factory if it uses the static up-front discovery.
+ <span class="conformance-label">[CC-6]</span></p>
+<p>For example, a <a href="#plan-1">Plan</a> resource may be created by sending an HTTP POST request to the <a href="#plancontainer">PlanContainer</a> resource or to an URL of creation factory for <a href="#plan-1">Plan</a> resource advertised in Service resource.</p>
+<p class="conformance" strength="MAY" id="cc-alternatively-creation-of-a-domain-resource-may-be-done-outside-of-the-promcode-framework-i.e.-by-using-existing-project-management-tool-that-creates-a-new-resource-and-makes-it-visible-to-the-promcode-framework.x"><a id="#cc-alternatively-creation-of-a-domain-resource-may-be-done-outside-of-the-promcode-framework-i.e.-by-using-existing-project-management-tool-that-creates-a-new-resource-and-makes-it-visible-to-the-promcode-framework.x"></a>
+Alternatively, creation of a domain resource <em class="rfc2119" title="MAY">MAY</em> be done outside of the PROMCODE framework, i.e., by using existing project management tool that creates a new resource and makes it visible to the PROMCODE framework.
+ <span class="conformance-label">[CC-7]</span></p>
+<p>For example, a project manager may create a new project management data such as a project plan using existing tool and the data created is stored into a server which acts as a PROMCODE server, supporting the data to be accessible as a PROMCODE <a href="#plan-1">Plan</a> resource.</p>
+<p>In a PROMCODE server which supports the dynamic incremental discovery, the container resources for domain resources the server supports, i.e., a subset of <a href="#plancontainer">PlanContainer</a>, <a href="#reportcontainer">ReportContainer</a>, <a href="#scopeitemcontainer">ScopeItemContainer</a>, <a href="#workitemcontainer">WorkItemContainer</a>, <a href="#artifactcontainer">ArtifactContainer</a>, <a href="#measurecontainer">MeasureContainer</a>, <a href="#measurementcontainer">MeasurementContainer</a>, <a href="#riskcontainer">RiskContainer</a>, <a href="#issuecontainer">IssueContainer</a>, <a href="#riskcollectioncontainer">RiskCollectionContainer</a>, and <a href="#issuecollectioncontainer">IssueCollectionContainer</a> are created implicitly at the start up stage of the server.</p>
 </section>
 <section id="get-resources" class="level3" typeof="bibo:Chapter" resource="#get-resources" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_get-resources"><span class="secno">5.3.2 </span>Get Resources</h4>
-<p>A PROMCODE server <em class="rfc2119" title="MUST">MUST</em> support the HTTP GET method to obtain the representation of a resource it supports. The detailed behavior of the GET method is described in [<cite><a class="bibref" href="#bib-LDP">LDP</a></cite>].</p>
+<p class="conformance" strength="MUST" id="cc-a-promcode-server-must-support-the-http-get-method-to-obtain-the-representation-of-a-resource-it-supports.-the-detailed-behavior-of-the-get-method-is-described-in-ldp-.x"><a id="#cc-a-promcode-server-must-support-the-http-get-method-to-obtain-the-representation-of-a-resource-it-supports.-the-detailed-behavior-of-the-get-method-is-described-in-ldp-.x"></a>
+A PROMCODE server <em class="rfc2119" title="MUST">MUST</em> support the HTTP GET method to obtain the representation of a resource it supports. The detailed behavior of the GET method is described in [<cite><a class="bibref" href="#bib-LDP">LDP</a></cite>].
+ <span class="conformance-label">[CC-8]</span></p>
 </section>
 <section id="update-resources" class="level3" typeof="bibo:Chapter" resource="#update-resources" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_update-resources"><span class="secno">5.3.3 </span>Update Resources</h4>
-<p>A PROMCODE server <em class="rfc2119" title="MAY">MAY</em> support the HTTP PUT method or the HTTP PATCH method to update resources. The detailed behavior of the PUT and PATCH methods is described in [<cite><a class="bibref" href="#bib-LDP">LDP</a></cite>].</p>
+<p class="conformance" strength="MAY" id="cc-a-promcode-server-may-support-the-http-put-method-or-the-http-patch-method-to-update-resources.-the-detailed-behavior-of-the-put-and-patch-methods-is-described-in-ldp-.x"><a id="#cc-a-promcode-server-may-support-the-http-put-method-or-the-http-patch-method-to-update-resources.-the-detailed-behavior-of-the-put-and-patch-methods-is-described-in-ldp-.x"></a>
+A PROMCODE server <em class="rfc2119" title="MAY">MAY</em> support the HTTP PUT method or the HTTP PATCH method to update resources. The detailed behavior of the PUT and PATCH methods is described in [<cite><a class="bibref" href="#bib-LDP">LDP</a></cite>].
+ <span class="conformance-label">[CC-9]</span></p>
 </section>
 <section id="delete-resources" class="level3" typeof="bibo:Chapter" resource="#delete-resources" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_delete-resources"><span class="secno">5.3.4 </span>Delete Resources</h4>
-<p>A PROMCODE server <em class="rfc2119" title="MAY">MAY</em> support the HTTP DELETE method to delete resources. The detailed behavior of the DELETE method is described in [<cite><a class="bibref" href="#bib-LDP">LDP</a></cite>].</p>
+<p class="conformance" strength="MAY" id="cc-a-promcode-server-may-support-the-http-delete-method-to-delete-resources.-the-detailed-behavior-of-the-delete-method-is-described-in-ldp-.x"><a id="#cc-a-promcode-server-may-support-the-http-delete-method-to-delete-resources.-the-detailed-behavior-of-the-delete-method-is-described-in-ldp-.x"></a>
+A PROMCODE server <em class="rfc2119" title="MAY">MAY</em> support the HTTP DELETE method to delete resources. The detailed behavior of the DELETE method is described in [<cite><a class="bibref" href="#bib-LDP">LDP</a></cite>].
+ <span class="conformance-label">[CC-10]</span></p>
 <p>The Container resources <a href="#plancontainer">PlanContainer</a>, <a href="#reportcontainer">ReportContainer</a>, <a href="#measurecontainer">MeasureContainer</a>, <a href="#measurementcontainer">MeasurementContainer</a>, <a href="#scopeitemcontainer">ScopeItemContainer</a>, <a href="#workitemcontainer">WorkItemContainer</a>, <a href="#artifactcontainer">ArtifactContainer</a>, <a href="#riskcontainer">RiskContainer</a>, <a href="#issuecontainer">IssueContainer</a>, <a href="#riskcollectioncontainer">RiskCollectionContainer</a>, and <a href="#issuecollectioncontainer">IssueCollectionContainer</a> are deleted implicitly when the <a href="#project-1">Project</a> resource is deleted.</p>
 </section>
 </section>
 <section id="query-capabilities" class="level2" typeof="bibo:Chapter" resource="#query-capabilities" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_query-capabilities"><span class="secno">5.4 </span>Query Capabilities</h3>
-<p>PROMCODE Servers <em class="rfc2119" title="SHOULD">SHOULD</em> support query capabilities, as defined by [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>]. Servers <em class="rfc2119" title="SHOULD">SHOULD</em> also provide oslc:ResourceShape on oslc:QueryCapability resources as defined by [<cite><a class="bibref" href="#bib-OSLC-Shapes">OSLC-Shapes</a></cite>].</p>
+<p class="conformance" strength="SHOULD" id="cc-promcode-servers-should-support-query-capabilities-as-defined-by-oslccore3-.-servers-should-also-provide-oslc-resourceshape-on-oslc-querycapability-resources-as-defined-by-oslc-shapes-.x"><a id="#cc-promcode-servers-should-support-query-capabilities-as-defined-by-oslccore3-.-servers-should-also-provide-oslc-resourceshape-on-oslc-querycapability-resources-as-defined-by-oslc-shapes-.x"></a>
+PROMCODE Servers <em class="rfc2119" title="SHOULD">SHOULD</em> support query capabilities, as defined by [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>]. Servers <em class="rfc2119" title="SHOULD">SHOULD</em> also provide oslc:ResourceShape on oslc:QueryCapability resources as defined by [<cite><a class="bibref" href="#bib-OSLC-Shapes">OSLC-Shapes</a></cite>].
+ <span class="conformance-label">[CC-11]</span></p>
 </section>
 </section>
 <section id="promcode-resource-definitions" class="level1" typeof="bibo:Chapter" resource="#promcode-resource-definitions" rel="bibo:Chapter">
@@ -5028,7 +5099,7 @@ Environment of Use Cases
 <!--OddPage--><h2 aria-level="1" role="heading" id="h2_conformance"><span class="secno">8. </span>Conformance</h2>
 <section id="conformance-targets" class="level2" typeof="bibo:Chapter" resource="#conformance-targets" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_conformance-targets"><span class="secno">8.1 </span>Conformance Targets</h3>
-<p>The PROMCODE specification defines conformance for PROMCODE server implementations and PROMCOE client implementations</p>
+<p>The PROMCODE specification is based on [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>], and therefore both PROMCODE servers and clients <em class="rfc2119" title="MUST">MUST</em> conform to OSLC servers and clients defined in [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>].</p>
 </section>
 <section id="promcode-server" class="level2" typeof="bibo:Chapter" resource="#promcode-server" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_promcode-server"><span class="secno">8.2 </span>PROMCODE Server</h3>
@@ -5051,6 +5122,85 @@ Environment of Use Cases
 <li>It implements all of '<em class="rfc2119" title="MUST">MUST</em>'-level client side resource operations as defined in Chapter 6 for the resources used by the client. These operations are used for using resource operations of resources supported by a PROMCODE server.</li>
 </ul>
 </section>
+<section id="conformance-clauses" class="level2" typeof="bibo:Chapter" resource="#conformance-clauses" rel="bibo:Chapter">
+<h3 aria-level="2" role="heading" id="h3_conformance-clauses"><span class="secno">8.4 </span>Conformance Clauses</h3>
+<p>The following table summarizes the conformance clauses.</p>
+</section>
+
+<table id="conformance-table" class="conformance-table">
+  <thead>
+    <tr><th>Clause Number</th>
+    
+    <th>Requirement</th></tr>
+  </thead>
+  
+    <tbody><tr><td class="conformance-label"><a href="#cc-the-promcode-specification-is-based-on-oslc-core-3.0-oslccore3-.-promcode-servers-and-clients-must-be-compliant-with-both-the-oslccore3-specification-and-the-promcode-specification-and-should-follow-all-the-guidelines-and-recommendations-in-both-of-these-specifications.x">CC-1</a></td>
+    
+    <td>
+The PROMCODE specification is based on OSLC Core 3.0 [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>]. PROMCODE servers and clients <em class="rfc2119" title="MUST">MUST</em> be compliant with both the [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>] specification and the PROMCODE specification, and <em class="rfc2119" title="SHOULD">SHOULD</em> follow all the guidelines and recommendations in both of these specifications.
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-an-implementation-of-the-promcode-server-must-support-one-of-two-approaches-for-resource-and-service-discovery-as-described-in-oslc-core-3.0-oslccore3-namely-the-dynamic-incremental-discovery-which-utilizes-ldp-containers-ldp-and-the-static-up-front-discovery-which-is-compatible-with-oslccore2-.x">CC-2</a></td>
+    
+    <td>
+An implementation of the PROMCODE server <em class="rfc2119" title="MUST">MUST</em> support one of two approaches for resource and service discovery as described in OSLC Core 3.0 [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>], namely the dynamic incremental discovery which utilizes LDP containers [<cite><a class="bibref" href="#bib-LDP">LDP</a></cite>], and the static up-front discovery which is compatible with [<cite><a class="bibref" href="#bib-OSLCCore2">OSLCCore2</a></cite>].
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-if-the-implementation-uses-the-dynamic-incremental-discovery-it-must-provide-a-projectcontainer-resource-as-a-root-resource.-the-projectcontainer-resource-must-be-an-ldp-container-for-project-resources.x">CC-3</a></td>
+    
+    <td>
+If the implementation uses the dynamic incremental discovery, it <em class="rfc2119" title="MUST">MUST</em> provide a <a href="#projectcontainer">ProjectContainer</a> resource as a root resource. The <a href="#projectcontainer">ProjectContainer</a> resource <em class="rfc2119" title="MUST">MUST</em> be an <a href="http://www.w3.org/TR/ldp/#ldpc">LDP Container</a> for <a href="#project-1">Project</a> resources.
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-if-the-implementation-uses-the-static-up-front-discovery-it-must-provide-service-provider-catalog-as-a-root-resource-that-has-its-oslc-domain-property-set-as-http-open-services.net-ns-promcode-.-the-root-resource-in-this-case-should-be-accessible-at-an-implementation-dependent-uri.x">CC-4</a></td>
+    
+    <td>
+If the implementation uses the static up-front discovery, it <em class="rfc2119" title="MUST">MUST</em> provide service provider catalog as a root resource that has its <code>oslc:domain</code> property set as <code>http://open-services.net/ns/promcode#</code>. The root resource, in this case, <em class="rfc2119" title="SHOULD">SHOULD</em> be accessible at an implementation dependent URI.
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-when-the-implementation-uses-the-dynamic-incremental-discovery-it-must-provide-a-ldp-container-for-each-domain-resource-it-supports.x">CC-5</a></td>
+    
+    <td>
+When the implementation uses the dynamic incremental discovery, it <em class="rfc2119" title="MUST">MUST</em> provide a LDP container for each domain resource it supports.
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-a-promcode-client-may-create-a-promcode-domain-resource-by-requesting-a-post-operation-to-a-promcode-ldp-container-if-the-implementation-uses-the-dynamic-incremental-discovery-or-by-using-a-creation-factory-if-it-uses-the-static-up-front-discovery.x">CC-6</a></td>
+    
+    <td>
+A PROMCODE client <em class="rfc2119" title="MAY">MAY</em> create a PROMCODE domain resource by requesting a POST operation to a PROMCODE LDP container if the implementation uses the dynamic incremental discovery or by using a creation factory if it uses the static up-front discovery.
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-alternatively-creation-of-a-domain-resource-may-be-done-outside-of-the-promcode-framework-i.e.-by-using-existing-project-management-tool-that-creates-a-new-resource-and-makes-it-visible-to-the-promcode-framework.x">CC-7</a></td>
+    
+    <td>
+Alternatively, creation of a domain resource <em class="rfc2119" title="MAY">MAY</em> be done outside of the PROMCODE framework, i.e., by using existing project management tool that creates a new resource and makes it visible to the PROMCODE framework.
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-a-promcode-server-must-support-the-http-get-method-to-obtain-the-representation-of-a-resource-it-supports.-the-detailed-behavior-of-the-get-method-is-described-in-ldp-.x">CC-8</a></td>
+    
+    <td>
+A PROMCODE server <em class="rfc2119" title="MUST">MUST</em> support the HTTP GET method to obtain the representation of a resource it supports. The detailed behavior of the GET method is described in [<cite><a class="bibref" href="#bib-LDP">LDP</a></cite>].
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-a-promcode-server-may-support-the-http-put-method-or-the-http-patch-method-to-update-resources.-the-detailed-behavior-of-the-put-and-patch-methods-is-described-in-ldp-.x">CC-9</a></td>
+    
+    <td>
+A PROMCODE server <em class="rfc2119" title="MAY">MAY</em> support the HTTP PUT method or the HTTP PATCH method to update resources. The detailed behavior of the PUT and PATCH methods is described in [<cite><a class="bibref" href="#bib-LDP">LDP</a></cite>].
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-a-promcode-server-may-support-the-http-delete-method-to-delete-resources.-the-detailed-behavior-of-the-delete-method-is-described-in-ldp-.x">CC-10</a></td>
+    
+    <td>
+A PROMCODE server <em class="rfc2119" title="MAY">MAY</em> support the HTTP DELETE method to delete resources. The detailed behavior of the DELETE method is described in [<cite><a class="bibref" href="#bib-LDP">LDP</a></cite>].
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-promcode-servers-should-support-query-capabilities-as-defined-by-oslccore3-.-servers-should-also-provide-oslc-resourceshape-on-oslc-querycapability-resources-as-defined-by-oslc-shapes-.x">CC-11</a></td>
+    
+    <td>
+PROMCODE Servers <em class="rfc2119" title="SHOULD">SHOULD</em> support query capabilities, as defined by [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>]. Servers <em class="rfc2119" title="SHOULD">SHOULD</em> also provide oslc:ResourceShape on oslc:QueryCapability resources as defined by [<cite><a class="bibref" href="#bib-OSLC-Shapes">OSLC-Shapes</a></cite>].
+</td></tr>
+  
+</tbody></table>
 </section>
 <section id="systems-and-data-flow-for-scenarios" class="level1 informative appendix" typeof="bibo:Chapter" resource="#systems-and-data-flow-for-scenarios" rel="bibo:Chapter">
 <!--OddPage--><h2 aria-level="1" role="heading" id="h2_systems-and-data-flow-for-scenarios"><span class="secno">Appendix A. </span>Systems and Data Flow for Scenarios</h2><p><em>This section is non-normative.</em></p>
@@ -6086,7 +6236,7 @@ Plan Change
 <!--OddPage--><h2 aria-level="1" role="heading" id="h2_change-history"><span class="secno">Appendix B. </span>Change History</h2><p><em>This section is non-normative.</em></p>
 <p>Below is a summary of some of the changes in this draft.</p>
 <ul>
-<li>2017-12-08 Working Draft is newly created</li>
+<li>2017-12-08 Working Draft was newly created</li>
 </ul>
 </section>
 <section id="acknowledgments" class="level1 informative appendix" typeof="bibo:Chapter" resource="#acknowledgments" rel="bibo:Chapter">

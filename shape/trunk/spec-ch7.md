@@ -1,10 +1,11 @@
 # Conformance{#conformance}
 
 ## Conformance Targets
-The PROMCODE specification defines conformance for PROMCODE server implementations and PROMCOE client implementations
+The PROMCODE specification is based on [[!OSLCCore3]], and therefore both PROMCODE servers and clients MUST conform to OSLC servers and clients defined in [[!OSLCCore3]].
 
 ## PROMCODE Server
 Chapters 5 and 6 define resources that represent a comprehensive range of activities in project management. In practice, it is common that some subset of resources is used in project management. To address the situation, conformance level is introduced. 
+
 
 A PROMCODE server is a *basic server* if it satisfies the following.
 
@@ -13,11 +14,11 @@ A PROMCODE server is a *basic server* if it satisfies the following.
 *   If the server supports LDP containers, it implements ProjectContainer. 
 *   It supports 'MUST'-level resource operations of all the resources implemented as described in Chapters 5 and 6. 
 
+
 A PROMOCODE server is a *standard resource server*, or *standard server* for short, if it is a *basic server* that implements at least ScopeItem, WorkItem, Artifact, Plan, Report, Measure and Measurement resources. 
 
+
 A PROMOCODE server is a *full server* if it is a *basic server* and implements all the domain resources and their 'MUST'-level operations defined in Chapters 5 and 6.  If the server supports LDP containers, it must also implement all the container resources and their operations in Chapters 5 and 6.
-
-
 
 
 ## PROMCODE Client
@@ -25,6 +26,11 @@ A PROMCODE client conforms this specification if it satisfies the following.
 
 *   It conforms to OSLC Client as defined in [[OSLCCore3]].
 *   It implements all of 'MUST'-level client side resource operations as defined in Chapter 6 for the resources used by the client. These operations are used for using resource operations of resources supported by a PROMCODE server.
+
+## Conformance Clauses
+
+The following table summarizes the conformance clauses.
+
 
 # Systems and Data Flow for Scenarios{.informative .appendix}
 
@@ -1324,7 +1330,7 @@ The corresponding use case is described in [](#project-closing).
 
 Below is a summary of some of the changes in this draft.
 
- - 2017-12-08 Working Draft is newly created
+ - 2017-12-08 Working Draft was newly created
 
 #Acknowledgments{.informative .appendix}
 

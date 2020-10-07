@@ -3,10 +3,13 @@
 PROMCODE services are the services that can be used to exchange project management data
 defined by the PROMCODE resource definitions to be given in Chapter 6.
 
+ <p class="conformance" strength="MUST, SHOULD"> 
 The PROMCODE specification is based on OSLC Core 3.0 [[!OSLCCore3]].
 PROMCODE servers and clients MUST be compliant with both the
 [[!OSLCCore3]] specification and the PROMCODE specification, 
-and SHOULD follow all the guidelines and recommendations in both of these specifications. 
+and SHOULD follow all the guidelines and recommendations in both of these specifications.
+</p>
+
 
 The following sections describe further restrictions and guidance on the requirements of [[!OSLCCore3]]. 
 
@@ -19,21 +22,30 @@ namespace prefix `oslc_promcode`. Also, the common URL prefixes given there are 
 ## Service Discovery
 
 There are two approaches described in the OSLC Core Version 3.0 Discovery specification [[!OSLCCore3-Discovery]]. 
-A PROMCODE server SHOULD support the dynamic incremental discovery which utilizes LDP containers [[!LDP]], 
-and MAY support the static up-front discovery which is compatible with [[!OSLCCore2]].
+
+ <p class="conformance" strength="MUST"> 
+An implementation of the PROMCODE server MUST support one of two approaches for resource and service discovery as described in OSLC Core 3.0 [[!OSLCCore3]], namely the dynamic incremental discovery which utilizes LDP containers [[!LDP]], 
+and the static up-front discovery which is compatible with [[!OSLCCore2]].
+</p>
 
 ### Root Resource
 
-A PROMCODE server which supports dynamic incremental discovery MUST provide a 
-[ProjectContainer](#projectcontainer) resource as a root resource. The [ProjectContainer] resource MUST be an [LDP basic container](http://www.w3.org/TR/ldp/#ldpbc) for [Project](#project-1) resources.
+ <p class="conformance" strength="MUST"> 
+If the implementation uses the dynamic incremental discovery, it MUST provide a 
+[ProjectContainer](#projectcontainer) resource as a root resource. The [ProjectContainer] resource MUST be an [LDP Container](http://www.w3.org/TR/ldp/#ldpc) for [Project](#project-1) resources. 
+</p>
 
-A PROMCODE server which supports static up-front discovery MUST provide service provider catalog as a root resource that has its `oslc:domain` property set as `http://open-services.net/ns/promcode#`.
-
-The root resource can be retrieved at an implementation dependent URI.
+ <p class="conformance" strength="MUST, SHOULD"> 
+If the implementation uses the static up-front discovery, it MUST provide service provider catalog as a root resource that has its `oslc:domain` property set as `http://open-services.net/ns/promcode#`.
+The root resource, in this case, SHOULD be accessible at an implementation dependent URI.
+</p>
 
 ### PROMCODE LDP Containers
 
-A PROMCODE server which supports dynamic incremental discovery MUST provide a set of LDP containers.
+ <p class="conformance" strength="MUST"> 
+When the implementation uses the dynamic incremental discovery, it MUST provide a LDP container for each domain resource it supports. 
+</p>
+
 The diagram below illustrates the PROMCODE LDP containers and relationships with other PROMCODE resources.
 
 <figure id="fig-containers">
@@ -68,30 +80,47 @@ This section describes frequently used resource operations.
 
 ### Create Resources
 
-A PROMCODE client can create a PROMCODE resource through a corresponding PROMCODE LDP container if the server supports the dynamic incremental discovery or through a corresponding creation factory if the server supports the static up-front discovery.
-For example, a [Plan](#plan-1) resource can be created by sending an HTTP POST request to the [PlanContainer](#plancontainer) resource or to an URL of creation factory for [Plan] resource advertised in Service resource. 
+<p class="conformance" strength="MAY"> 
+A PROMCODE client MAY create a PROMCODE domain resource by requesting a POST operation to a PROMCODE LDP container if the implementation uses the dynamic incremental discovery or by using a creation factory if it uses the static up-front discovery. 
+</p>
 
+For example, a [Plan](#plan-1) resource may be created by sending an HTTP POST request to the [PlanContainer](#plancontainer) resource or to an URL of creation factory for [Plan] resource advertised in Service resource. 
+
+<p class="conformance" strength="MAY"> 
+Alternatively, creation of a domain resource MAY be done outside of the PROMCODE framework, i.e., by using existing project management tool that creates a new resource and makes it visible to the PROMCODE framework.
+</p>
+
+For example, a project manager may create a new project management data such as a project plan using existing tool and the data created is stored into a server which acts as a PROMCODE server, supporting the data to be accessible as a PROMCODE [Plan](#plan-1) resource.
 
 In a PROMCODE server which supports the dynamic incremental discovery,
-the container resources [PlanContainer](#plancontainer), [ReportContainer](#reportcontainer), [ScopeItemContainer](#scopeitemcontainer), [WorkItemContainer](#workitemcontainer), [ArtifactContainer](#artifactcontainer), [MeasureContainer](#measurecontainer), [MeasurementContainer](#measurementcontainer), [RiskContainer](#riskcontainer), [IssueContainer](#issuecontainer), [RiskCollectionContainer](#riskcollectioncontainer), and [IssueCollectionContainer](#issuecollectioncontainer)  are created implicitly when a [Project] resource is created. 
+the container resources for domain resources the server supports, i.e., a subset of [PlanContainer](#plancontainer), [ReportContainer](#reportcontainer), [ScopeItemContainer](#scopeitemcontainer), [WorkItemContainer](#workitemcontainer), [ArtifactContainer](#artifactcontainer), [MeasureContainer](#measurecontainer), [MeasurementContainer](#measurementcontainer), [RiskContainer](#riskcontainer), [IssueContainer](#issuecontainer), [RiskCollectionContainer](#riskcollectioncontainer), and [IssueCollectionContainer](#issuecollectioncontainer)  are created implicitly at the start up stage of the server. 
 
 ### Get Resources
 
+ <p class="conformance" strength="MUST"> 
 A PROMCODE server MUST support the HTTP GET method to obtain the representation of a resource it supports. The detailed behavior of the GET method is described in [[!LDP]].
+</p>
+
 
 ### Update Resources
 
+ <p class="conformance" strength="MAY"> 
 A PROMCODE server MAY support the HTTP PUT method or the HTTP PATCH method to update resources. The detailed behavior of the PUT and PATCH methods is described in [[!LDP]].
+</p>
 
 
 ### Delete Resources
 
+ <p class="conformance" strength="MAY"> 
 A PROMCODE server MAY support the HTTP DELETE method to delete resources. The detailed behavior of the DELETE method is described in [[!LDP]].
+</p>
 
 
 The Container resources [PlanContainer], [ReportContainer], [MeasureContainer], [MeasurementContainer],   [ScopeItemContainer], [WorkItemContainer], [ArtifactContainer], [RiskContainer], [IssueContainer], [RiskCollectionContainer], and [IssueCollectionContainer] are deleted implicitly when the [Project] resource is deleted.
 
 ## Query Capabilities
 
+ <p class="conformance" strength="SHOULD"> 
 PROMCODE Servers SHOULD support query capabilities, as defined by [[!OSLCCore3]]. Servers SHOULD also provide oslc:ResourceShape on oslc:QueryCapability resources as defined by [[!OSLC-Shapes]]. 
+</p>
 
