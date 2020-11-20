@@ -3,6 +3,7 @@
 ## Conformance Targets
 The PROMCODE specification is based on [[!OSLCCore3]], and therefore both PROMCODE servers and clients MUST conform to OSLC servers and clients defined in [[!OSLCCore3]].
 
+<!--
 ## PROMCODE Server
 Chapters 5 and 6 define resources that represent a comprehensive range of activities in project management. In practice, it is common that some subset of resources is used in project management. To address the situation, conformance level is introduced. 
 
@@ -26,6 +27,8 @@ A PROMCODE client conforms this specification if it satisfies the following.
 
 *   It conforms to OSLC Client as defined in [[OSLCCore3]].
 *   It implements all of 'MUST'-level client side resource operations as defined in Chapter 6 for the resources used by the client. These operations are used for using resource operations of resources supported by a PROMCODE server.
+-->
+
 
 ## Conformance Clauses
 
