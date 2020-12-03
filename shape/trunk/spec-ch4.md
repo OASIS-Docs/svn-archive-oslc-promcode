@@ -177,7 +177,7 @@ For HTTP PUT/POST requests for the PROMCODE resources that support the requests:
 		
 For HTTP GET response formats for Query requests,
 
--	<p class="conformance">PROMCODE servers MUST provide Turtle and JSON-LD, SHOULD provide RDF/XML, XML, and MAY provide Atom Syndication Format XML representations.</p>
+-	<p class="conformance">PROMCODE servers MUST provide Turtle and JSON-LD, SHOULD provide RDF/XML and XML, and MAY provide Atom Syndication Format XML representations.</p>
 
  <div class="conformance" 
   <p>When PROMCODE clients request:</p>
