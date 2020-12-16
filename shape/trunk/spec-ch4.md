@@ -2,7 +2,7 @@
 
 ## Base Requirements
 
-This sub-sections define the mandatory and optional requirements for an OSLC PROMCODE server.
+This sections describes the mandatory and optional requirements for an OSLC PROMCODE server.
 
  <p class="conformance" strength="MUST, SHOULD"> 
 The PROMCODE specification is based on OSLC Core 3.0 [[!OSLCCore3]].
@@ -12,16 +12,18 @@ and SHOULD follow all the guidelines and recommendations in both of these specif
 </p>
 
  <p class="conformance" strength="MUST, SHOULD"> 
-A PROMCODE server SHOULD implement the domain vocabulary defined in [](#vocabulary-details) of this specification.
+A PROMCODE server MUST implement the domain vocabulary defined in [](#vocabulary-details) of this specification.
 </p>
 
+<!--
 -	<p class="conformance" strength="MUST">
 A PROMOCODE server is a *standard resource server*, or *standard server* for short, if it  implements Project, ScopeItem, WorkItem, Artifact, Plan, Report, Measure and Measurement resources and properties used in these resources. If the server supports containers, it MUST implement containers for these resources as well as properties that have these containers as their domains or ranges. If the implementation of the server is based on OSLC Core 2 [[!OSLCCore2]], it can exclude containers and properties that have containers as their domains or ranges.
+
 </p>
 -	<p class="conformance" strength="MUST">
 A PROMOCODE server is a *full server*, if it implements all the resources as well as their properties given in [](#vocabulary-details). If the implementation is based on OSLC Core 2 [[!OSLCCore2]], it can exclude containers and properties that have containers as their domains or ranges. If the server supports containers, it MUST implement all the containers and properties given in [](#vocabulary-details).
 </p>
- 
+--> 
 
 The following table summarizes the requirements from OSLC Core Specification as well as some additional requirements specific to the PROMCODE specification. Note that this specification further restricts some of the requirements for OSLC Core Specification. See subsequent sections in this specification or the OSLC Core Specification to get further details on each of these requirements.
 
@@ -66,13 +68,13 @@ OSLC services <em class="rfc2119" title="MAY">MAY</em> support partial update of
 <tr>
   <td>Discovery</td>
   <td class="conformance" strength="MUST">
-OSLC servers <em class="rfc2119" title="MUST">MUST</em> support OSLC Core 3.0 Discovery, <em class="rfc2119" title="MAY">MAY</em> provide a ServiceProviderCatalog and <em class="rfc2119" title="SHOULD">SHOULD</em> provide a ServiceProvider resource for Core v2 compatibility.
+OSLC servers <em class="rfc2119" title="MUST">SHOULD</em> support OSLC Core 3.0 Discovery, <em class="rfc2119" title="MAY">MAY</em> provide a ServiceProviderCatalog and <em class="rfc2119" title="SHOULD">SHOULD</em> provide a ServiceProvider resource for Core v2 compatibility.
   </td>
 </tr>
 <tr>
   <td>Creation Factories</td>
   <td class="conformance" strength="MAY">
-OSLC servers <em class="rfc2119" title="MAY">MAY</em> provide LDPC creation factories to enable resource creation of Quality Management resources via HTTP POST.
+OSLC servers <em class="rfc2119" title="MAY">MAY</em> provide LDPC creation factories to enable resource creation of PROMCODE resources via HTTP POST.
   </td>
 </tr>
 <tr>
@@ -227,7 +229,7 @@ Format representation rules are outlined in Core <a href="http://open-services.n
 
 ### Requesting a Subset of Properties
 
-<p class="conformance"> A client MAY request a subset of a resource's properties as well as properties from a referenced resource. In order to support this behavior a server MUST support the <code>oslc.properties</code> and <code>oslc.prefix</code> URL parameter on a HTTP GET request on individual resource request or a collection of resources by query. If the oslc.properties parameter is omitted on the request, then all resource properties MUST be provided in the response.</p>  
+<p class="conformance"> A client MAY request a subset of a resource's properties as well as properties from a referenced resource. In order to support this behavior, a server MUST support the <code>oslc.properties</code> and <code>oslc.prefix</code> URL parameter on a HTTP GET request on individual resource request or a collection of resources by query. If the oslc.properties parameter is omitted on the request, then all resource properties MUST be provided in the response.</p>  
 
 ### Updating a Subset of Properties
 
@@ -242,7 +244,7 @@ Format representation rules are outlined in Core <a href="http://open-services.n
 <p class="conformance"> For multi-valued properties that contain a large number of values, it may be difficult and inefficient to add or remove property values. PROMCODE servers MAY provide support for a partial update of the multi-valued properties as defined by OSLC Core Partial Update.</p> 
 
 
-
+<!--
 ## Service Discovery
 
 There are two approaches described in the OSLC Core Version 3.0 Discovery specification [[!OSLCCore3-Discovery]]. 
@@ -281,9 +283,9 @@ Black boxes are domain resources and orange boxes are LDP container resources.
 
 Chapter 6 gives definitions of all these resources using resource shapes. In addition to these resource shapes, there are two additional resource shape definitions: [ManagedItem](#manageditem) and [ManagedItemCollection](#manageditemcollection). These are used only as resource shapes that abstract common properties of other resource shapes.  Therefore, Fig. 7 does not contain these "abstract" resources.
 
-<!--
+
 All PROMCODE LDP containers MUST be [LDP Basic Containers](http://www.w3.org/TR/ldp/#ldpbc).
--->
+
 
 ### Discovery
 
@@ -298,6 +300,7 @@ If not, the resources are not supported.
 Once the existence of each container is assured, the client can send an HTTP OPTIONS message to the container to get a list of all the services supported by the container. Similarly, once a domain resource is created, the client can send an HTTP OPTIONS message to the resource to get a list of all the services supported by the resource. In this way, a PROMCODE client communicates with a PROMCODE server to get the information on all the resource types the server supports and all the services supported for each of such resource types.
 
 The static up-front discovery is done as described in OSLC Core 2.0 [[!OSLCCore2]].
+-->
 
 ## Resource Operations
 
@@ -306,24 +309,28 @@ This section describes frequently used resource operations.
 ### Create Resources
 
 <p class="conformance" strength="MAY"> 
-A PROMCODE client MAY create a PROMCODE domain resource by requesting a POST operation to a PROMCODE LDP container if the implementation uses the dynamic incremental discovery or by using a creation factory if it uses the static up-front discovery. 
+A PROMCODE client MAY request the creation of a PROMCODE domain resource via HTTP/POST operation to a PROMCODE server that supports creation of a resource using Creation Factories as defined in [[!OSLCCore3]]. 
 </p>
 
+<!--
 For example, a [Plan](#plan-1) resource may be created by sending an HTTP POST request to the [PlanContainer](#plancontainer) resource or to an URL of creation factory for [Plan] resource advertised in Service resource. 
+-->
 
 <p class="conformance" strength="MAY"> 
-Alternatively, creation of a domain resource MAY be done outside of the PROMCODE framework, i.e., by using existing project management tool that creates a new resource and makes it visible to the PROMCODE framework.
+Alternatively, creation of a domain resource MAY be done outside of the PROMCODE framework, i.e., by using an existing project management tool that creates a new resource and makes the  resource visible to the PROMCODE framework.
 </p>
 
+<!--
 For example, a project manager may create a new project management data such as a project plan using existing tool and the data created is stored into a server which acts as a PROMCODE server, supporting the data to be accessible as a PROMCODE [Plan](#plan-1) resource.
 
 In a PROMCODE server which supports the dynamic incremental discovery,
 the container resources for domain resources the server supports, i.e., a subset of [PlanContainer](#plancontainer), [ReportContainer](#reportcontainer), [ScopeItemContainer](#scopeitemcontainer), [WorkItemContainer](#workitemcontainer), [ArtifactContainer](#artifactcontainer), [MeasureContainer](#measurecontainer), [MeasurementContainer](#measurementcontainer), [RiskContainer](#riskcontainer), [IssueContainer](#issuecontainer), [RiskCollectionContainer](#riskcollectioncontainer), and [IssueCollectionContainer](#issuecollectioncontainer)  are created implicitly before the containers are used by the PROMCODE server and/or the PROMCODE client. 
+-->
 
 ### Get Resources
 
  <p class="conformance" strength="MUST"> 
-A PROMCODE server MUST support the HTTP GET method to obtain the representation of a resource it supports. The detailed behavior of the GET method is described in [[!LDP]].
+A PROMCODE server MUST support the HTTP GET method to obtain the representation of a resource. The detailed behavior of the GET method is described in [[!LDP]].
 </p>
 
 
@@ -340,12 +347,44 @@ A PROMCODE server MAY support the HTTP PUT method or the HTTP PATCH method to up
 A PROMCODE server MAY support the HTTP DELETE method to delete resources. The detailed behavior of the DELETE method is described in [[!LDP]].
 </p>
 
-
+<!--
 The Container resources [PlanContainer], [ReportContainer], [MeasureContainer], [MeasurementContainer],   [ScopeItemContainer], [WorkItemContainer], [ArtifactContainer], [RiskContainer], [IssueContainer], [RiskCollectionContainer], and [IssueCollectionContainer] are deleted implicitly when the [Project] resource is deleted.
+-->
 
-## Query Capabilities
+## PROMCODE Server Capabilities
+
+### Server Resources
+
+ <p class="conformance" strength="MUST"> 
+PROMCODE servers MUST support OSLC Discovery capabilities defined by [[!OSLCCore3]]. Specifically, they SHOULD support LDPC Creation Factories, MAY provide a ServiceProviderCatalog and a ServiceProvider resource for Core v2 compatibility.  
+</p>
+
+ <p class="conformance" strength="MAY"> 
+PROMCODE servers MAY provide a ServiceProvider Resource that can be retrieved at a implementation dependent URI. 
+</p>
+
+<p class="conformance" strength="MAY"> 
+PROMCODE servers MAY provide a ServiceProviderCatalog Resource that can be retrieved at a implementation dependent URI.
+</p>
+
+ <p class="conformance" strength="MAY"> 
+PROMCODE servers MAY provide a <code>oslc:serviceProvider</code> property for their defined resources that will be the URI to a ServiceProvider Resource. 
+</p>
+
+ <p class="conformance" strength="MUST"> 
+PROMCODE servers MUST supply a value of <code>http://open-services.net/ns/promcode</code> for the property <code>oslc:domain</code> on either <code>oslc:Service</code> or <code>oslc:ServiceProviderCatalog</code> resources. 
+</p>
+
+
+### Creation Capabilities
 
  <p class="conformance" strength="SHOULD"> 
-PROMCODE Servers SHOULD support query capabilities, as defined by [[!OSLCCore3]]. Servers SHOULD also provide oslc:ResourceShape on oslc:QueryCapability resources as defined by [[!OSLC-Shapes]]. 
+PROMCODE servers SHOULD support Creation Factories and list them in the Service Provider Resource as defined by OSLC Core. PROMCODE servers SHOULD support Resource Shapes for Creation Factories as defined in [[!OSLCCore3]]
+</p>
+
+### Query Capabilities
+
+ <p class="conformance" strength="SHOULD"> 
+PROMCODE Servers SHOULD support query capabilities, as defined by [[!OSLCCore3]]. Servers SHOULD also provide <code>oslc:ResourceShape</code> on <code>oslc:QueryCapability</code> resources as defined by [[!OSLC-Shapes]]. 
 </p>
 

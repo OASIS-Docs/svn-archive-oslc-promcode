@@ -2,20 +2,23 @@
 
 Property value types that are not defined in the following sections,
 are defined in [[!OSLCCore3]].
+<!--
 Descriptions of resources in this chapter assume the use of LDP containers [[!LDP]]. 
 For implementation based on OSLC 2.0, the resources needed are the subset of all the resources except containers.
+-->
 
 ## HTTP Requests on PROMCODE Resources
 
-Class as defined in [[!rdf-schema]] is used as a grouping of resources in PROMCODE.  Every PROMCODE resource is a member of any class and has a type property whose value is the class it belongs to.  PROMCODE resources are categorized into two kinds: containers when they are used, and domain resources. A PROMCODE server MUST support GET requests to retrieve the content of PROMOCDE resources. A PROMCODE servers MAY support POST request to
-a container resource to create a domain resource managed by the container resource. A PROMCODE server MAY support PUT/PATCH request to a domain resource with its URL to
-update the resource, and MAY support DELETE request to delete the resource. 
+Class as defined in [[!rdf-schema]] is used as a grouping of resources in PROMCODE.  Every PROMCODE resource is a member of any class and has a type property whose value is the class it belongs to.  A PROMCODE server MUST support GET requests to retrieve the content of PROMOCDE resources.  A PROMCODE server MAY support PUT/PATCH request to a domain resource with its URL to update the resource, and MAY support DELETE request to delete the resource. 
 
+<!--
 Containers are LDP container resources. Each container resource MUST accept a GET
 request to return the representation of the resource. The representation contains all URLs of domain resources it manages and links with `ldp:contains` property. 
+-->
 
 The following table shows the summary of HTTP requests to PROMCODE resources.
 
+<!--
 <table class='simple' width='70%'>
  <caption>Table 3: HTTP requests for PROMCODE resources</caption>
  <tr>
@@ -70,17 +73,51 @@ The following table shows the summary of HTTP requests to PROMCODE resources.
   <td>Deletes the resource.</td>
  </tr>
 </table>
+-->
+
+<table class='simple' width='80%'>
+ <caption>Table 3: HTTP requests for PROMCODE resources</caption>
+ <tr>
+  <th>Category</th>
+  <th>Resource type of Http request URI</th>
+  <th>Request type</th>
+  <th>Operation</th>
+ </tr>
+
+ <tr>
+  <td rowspan='5'>PROMCODE Resources</td>
+   <tr>
+  <td rowspan='4'>`Project`, `Artifact`, `ScopeItem`, `WorkItem`, `RiskCollection`, `IssueCollection`, `Risk`, `Issue`, `Measure`,  `Measurement`, `Plan`, `Report` <br> </td>
+  <td>GET</td>
+  <td>Returns the resource. MUST be supported</td>
+ </tr>
+ <tr>
+  <td>POST</td>
+  <td>Creates the resource. POST operation SHOULD be supported by the server through Creation Factories.</td>
+ </tr>
+ <tr>
+  <td>PUT/PATCH</td>
+  <td>Updates the resource with the request body. MAY be supported</td>
+ </tr>
+ <tr>
+  <td>DELETE</td>
+  <td>Deletes the resource. MAY be supported</td>
+ </tr>
+</table>
+
 
 In addition to these resources, there are two additional domain resource types used in the specification: `ManagedItem` and `ManagedItemCollection`.
 These are used as "abstract class" of some domain resources.
 More specifically, `ManagedItem` is a resource type that abstracts common properties of `ScopeItem`, `WorkItem`, `Artifact`, `Issue` and `Risk`. 
 Also, `ManagedItemCollection` abstracts common properties of `Plan`, `Report`, `RiskCollection` and `IssueCollection`.
-Neither `ManagedItem` nor `ManagedItemCollection` has a container.
+<!-- Neither `ManagedItem` nor `ManagedItemCollection` has a container. -->
 The properties defined in the shape of "abstract class" resource types are included in all of the resource shapes of the "subclass" resources.
 
 Representation of a property of a resource has influence on the result of a GET request. When a first resource is linked to a second resource by a property of the first resource and the representation of the property is 'inline', a GET request to the first resource returns the representation of the first resource that contains the representation of the second resource. A link, either from the property `targets` of an `Artifact` resource or from the `observes` property of a `Measurement` resource, to a `Measure` resource is an example. If the representation is 'reference', a GET request to the first resource returns its representation that contains URI of the second resource.
 
+<!--
 When there is a link from a resource of type *A* to a resource of type *B*, an implementation may have its server supporting HTTP access to a resource of type *A*, but not to a resource of type *B*. In that case, if the resource shape of *A* defines the representation of the link as 'Either', the implementation can support the link as 'inline'.  A link from a `Plan` resource to a `ManagedItem` resource of an *issue and risk server* is such an example. See [](#conformance). If the implementation decides to implement the link as 'reference', access to the resource of type *B* may result in an error. If the implementation supports query capability, it can avoid an error by running a query on the server to determine the resource types and HTTP requests supported before such a request is made.  
+-->
 
 
 ## Resource Shape
@@ -96,6 +133,8 @@ In this section, a resource shape is represented in RDF+Turtle format [[!turtle-
 	@prefix ldp: <http://www.w3.org/ns/ldp#> .
 	@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 ~~~~~
+
+<!--
 
 ## Container Resources
 
@@ -301,10 +340,11 @@ a `ReportContainer` resource.
 
 Back to [](#container-resources)
 
+-->
 
 
 
-## Domain Resources
+## PROMCODE Resources
 
 There are fourteen resource shapes for domain resources in PROMCODE. They are listed here and presented in the subsequent subsections.
 
@@ -324,7 +364,7 @@ A `Project` resource represents the information on a project, including the proj
  data-include-replace='true' 
  data-include-format='html'></div> 
 
-Back to [](#domain-resources)
+Back to [](#promcode-resources)
 
 ### ManagedItem
 
@@ -337,7 +377,7 @@ Back to [](#domain-resources)
  data-include-replace='true' 
  data-include-format='html'></div> 
 
-Back to [](#domain-resources)
+Back to [](#promcode-resources)
 
 ### ScopeItem
 
@@ -351,7 +391,7 @@ A set of all the `ScopeItem` resources for the `Project` represents the content 
  data-include-replace='true' 
  data-include-format='html'></div> 
 
-Back to [](#domain-resources)
+Back to [](#promcode-resources)
 
 
 
@@ -372,7 +412,7 @@ aggregate the information described by a set of finer grained `WorkItem` resourc
  data-include-replace='true' 
  data-include-format='html'></div> 
 
-Back to [](#domain-resources)
+Back to [](#promcode-resources)
 
 
 ### Artifact
@@ -387,7 +427,7 @@ source code, test report, and so on. A work product described by an `Artifact` r
  data-include-replace='true' 
  data-include-format='html'></div> 
 
-Back to [](#domain-resources)
+Back to [](#promcode-resources)
 
 
 ### Measure
@@ -405,7 +445,7 @@ Note: There is a work by the OSLC working group on estimation and measurement [[
 
 <!--The work, however, has not reached the level of approved standard by OSLC, and is currently inactive. PROMCODE uses its work and therefore, the definitions of `Measure` with its properties are included in the PROMCODE resource definition as well as in the vocabulary of PROMCODE. -->
 
-Back to [](#domain-resources)
+Back to [](#promcode-resources)
 
 
 ### Measurement
@@ -419,7 +459,7 @@ A `Measurement` resource links an `Artifact` resource to `Measure` resources tha
  data-include-format='html'></div> 
 
 
-Back to [](#domain-resources)
+Back to [](#promcode-resources)
 
 
 ### Risk
@@ -435,7 +475,7 @@ If a risk described by a `Risk` resource causes the situation to occur, it typic
  data-include-replace='true' 
  data-include-format='html'></div> 
 
-Back to [](#domain-resources)
+Back to [](#promcode-resources)
 
 
 ### Issue
@@ -449,7 +489,7 @@ An `Issue` resource represents a situation that must be resolved to avoid negati
  data-include-replace='true' 
  data-include-format='html'></div> 
 
-Back to [](#domain-resources)
+Back to [](#promcode-resources)
 
 ### ManagedItemCollection
 
@@ -462,7 +502,7 @@ Back to [](#domain-resources)
  data-include-replace='true' 
  data-include-format='html'></div> 
 
-Back to [](#domain-resources)
+Back to [](#promcode-resources)
 
 
 ### RiskCollection
@@ -476,7 +516,7 @@ Examples of some useful collections are a collection of all `Risk` resources of 
  data-include-replace='true' 
  data-include-format='html'></div> 
 
-Back to [](#domain-resources)
+Back to [](#promcode-resources)
 
 
 ### IssueCollection
@@ -490,7 +530,7 @@ Examples of some useful collections are a collection of all `Issue` resources of
  data-include-replace='true' 
  data-include-format='html'></div> 
 
-Back to [](#domain-resources)
+Back to [](#promcode-resources)
 
 
 ### Plan
@@ -504,7 +544,7 @@ A `Plan` resource is a collection in a project that collects `ScopeItem` resourc
  data-include-replace='true' 
  data-include-format='html'></div> 
 
-Back to [](#domain-resources)
+Back to [](#promcode-resources)
 
 
 ### Report
@@ -521,7 +561,7 @@ A `ScopeItem` resource in the collection may have its `actualSize` property fill
  data-include-replace='true' 
  data-include-format='html'></div> 
 
-Back to [](#domain-resources)
+Back to [](#promcode-resources)
 
 
 ## Vocabulary
