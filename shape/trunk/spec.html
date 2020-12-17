@@ -252,7 +252,7 @@ table.conformance-table th {
   <p></p>
   <h1 class="title" id="title" property="dcterms:title">OSLC PROMCODE Specification Version 1.0</h1>
   
-  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2020-12-16T08:38:05.000Z" id="x16-december-2020"><time class="dt-published" datetime="2020-12-16">16 December 2020</time></h2>
+  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2020-12-17T00:37:42.000Z" id="x17-december-2020"><time class="dt-published" datetime="2020-12-17">17 December 2020</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -4972,8 +4972,12 @@ PROMCODE Servers <em class="rfc2119" title="SHOULD">SHOULD</em> support query ca
 <p>In this chapter, the following tools are used to illustrate the systems and data flow sequences.</p>
 <dl>
 <dt>PROMCODE server</dt>
-<dd>A PROMCODE full server that supports OSLC PROMCODE services defined in the PROMCODE Specification. In addition to being a full server, the server also supports the POST and PUT methods to create and update PROMCODE resources as explained in <a href="#environment-for-use-cases" class="sec-ref"><span class="secno">7.2</span> <span class="sec-title">Environment for Use Cases</span></a>. Both the acquirer and the supplier have an access to the common PROMCODE server. <br> <br>
+<dd>A PROMCODE full server that supports OSLC PROMCODE services defined in the PROMCODE Specification. In addition to being a full server, the server also supports the POST and PUT methods to create and update PROMCODE resources as explained in <a href="#environment-for-use-cases" class="sec-ref"><span class="secno">7.2</span> <span class="sec-title">Environment for Use Cases</span></a>. For creation of resources, the server supports LDP containers. The LDP container of the Project resource can be retrieved by getting /pm URL of the server. LDP containers for other PROMCODE resources can be retrieved from the Project resource. For example: <sub>~</sub>~~{.example title="Example of a Project resource which contains LDP containers of PROMCODE Resources"} <a href="http://example.com/pm/projects/100" class="uri">http://example.com/pm/projects/100</a> a oslc_promcode:Project ; dcterms:identifier "100" ; dcterms:title "PJ1" ; oslc_promcode:plannedStartDate "2017-03-01T00:00:00Z" ; oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ; oslc_promcode:metricOfScopeItemSize <a href="http://example.com/metric#FunctionSize" class="uri">http://example.com/metric#FunctionSize</a> ; oslc_promcode:unitOfScopeItemSize <a href="http://example.com/unit#FunctionPoint" class="uri">http://example.com/unit#FunctionPoint</a> ; ldp:BasicContainer <a href="http://example.com/pm/projects/100/planContainer" class="uri">http://example.com/pm/projects/100/planContainer</a> ; ldp:BasicContainer <a href="http://example.com/pm/projects/100/reportContainer" class="uri">http://example.com/pm/projects/100/reportContainer</a> ; ldp:BasicContainer <a href="http://example.com/pm/projects/100/scopeItemContainer" class="uri">http://example.com/pm/projects/100/scopeItemContainer</a> ; ldp:BasicContainer <a href="http://example.com/pm/projects/100/workItemContainer" class="uri">http://example.com/pm/projects/100/workItemContainer</a> ; ldp:BasicContainer <a href="http://example.com/pm/projects/100/artifactContainer" class="uri">http://example.com/pm/projects/100/artifactContainer</a> ; ldp:BasicContainer <a href="http://example.com/pm/projects/100/measurementContainer" class="uri">http://example.com/pm/projects/100/measurementContainer</a> ; ldp:BasicContainer <a href="http://example.com/pm/projects/100/measureContainer" class="uri">http://example.com/pm/projects/100/measureContainer</a> ; ldp:BasicContainer <a href="http://example.com/pm/projects/100/riskContainer" class="uri">http://example.com/pm/projects/100/riskContainer</a> ; ldp:BasicContainer <a href="http://example.com/pm/projects/100/issueContainer" class="uri">http://example.com/pm/projects/100/issueContainer</a> ; ldp:BasicContainer <a href="http://example.com/pm/projects/100/riskCollectionContainer" class="uri">http://example.com/pm/projects/100/riskCollectionContainer</a> ; ldp:BasicContainer <a href="http://example.com/pm/projects/100/issueCollectionContainer" class="uri">http://example.com/pm/projects/100/issueCollectionContainer</a> .
 </dd>
+</dl>
+<p><sub>~</sub>~~</p>
+<p>Both the acquirer and the supplier have an access to the common PROMCODE server. <br> <br></p>
+<dl>
 <dt>PROMCODE client</dt>
 <dd>A PROMCODE client that provides the user with the capability of invoking the following operations. The acquirer and the supplier must install a PROMCODE client in each environment:
 </dd>
@@ -5034,10 +5038,10 @@ Status Value: http://example.com/project/status#closed</code></pre></div>
 </ul></li>
 <li><p>The PROMCODE client submits an HTTP GET request to the PROMCODE Sever and retrieves the <code>ProjectContainer</code> resource. A <code>ProjectContainer</code> resource has already been created in the beginning by default.</p></li>
 </ol>
-<div class="example"><div class="example-title"><span>Example 6</span>: Request - retrieving a ProjectContainer resource</div><pre class="example"><code>GET /pm/ HTTP/1.1
+<div class="example"><div class="example-title"><span>Example 6</span>: Request - retrieving a LDP container for the Project resource</div><pre class="example"><code>GET /pm/ HTTP/1.1
 Host: example.com
 Accept: text/turtle</code></pre></div>
-<div class="example"><div class="example-title"><span>Example 7</span>: Response - retrieving a ProjectContainer resource</div><pre class="example"><code>HTTP/1.1 200 OK 
+<div class="example"><div class="example-title"><span>Example 7</span>: Response - retrieving a LDP container for the Project resource</div><pre class="example"><code>HTTP/1.1 200 OK 
 Content-Type: text/turtle; charset=UTF-8
 Link: &lt;http://www.w3.org/ns/ldp#BasicContainer&gt;; rel="type", &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Allow: OPTIONS,HEAD,GET,POST,PUT,PATCH
@@ -5050,10 +5054,10 @@ ETag: W/'123456780'
 @prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
 
     
-&lt;http://example.com/pm/&gt; a ldp:Container, ldp:BasicContainer, oslc_promcode:ProjectContainer .</code></pre></div>
-<ol type="1" start="3">
+&lt;http://example.com/pm/&gt; a ldp:Container, ldp:BasicContainer .</code></pre></div>
+<ol type="1">
 <li><p>The PROMCODE client creates the content of the new <code>Project</code> resource to be created with title "PJ1" in RDF (e.g. Turtle format) with the information set in step 1.</p></li>
-<li><p>The PROMCODE client submits an HTTP POST request with the content created in step 3 to the <code>ProjectContainer</code> resource URL.</p></li>
+<li><p>The PROMCODE client submits an HTTP POST request with the content created in step 3 to the LDP container URL for the Project resource.</p></li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 8</span>: Request - creating a Project resource</div><pre class="example"><code>POST /pm/ HTTP/1.1
 Host: example.com
@@ -5102,21 +5106,21 @@ ETag: W/'123456781'
   oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
   oslc_promcode:metricOfScopeItemSize &lt;http://example.com/metric#FunctionSize&gt; ;
   oslc_promcode:unitOfScopeItemSize &lt;http://example.com/unit#FunctionPoint&gt; ;
-  oslc_promcode:planContainer &lt;http://example.com/pm/projects/100/planContainer&gt; ;
-  oslc_promcode:reportContainer &lt;http://example.com/pm/projects/100/reportContainer&gt; ;
-  oslc_promcode:scopeItemContainer &lt;http://example.com/pm/projects/100/scopeItemContainer&gt; ;
-  oslc_promcode:workItemContainer &lt;http://example.com/pm/projects/100/workItemContainer&gt; ;
-  oslc_promcode:artifactContainer &lt;http://example.com/pm/projects/100/artifactContainer&gt; ;
-  oslc_promcode:measurementContainer &lt;http://example.com/pm/projects/100/measurementContainer&gt; ;
-  oslc_promcode:measureContainer &lt;http://example.com/pm/projects/100/measureContainer&gt; ;
-  oslc_promcode:riskContainer &lt;http://example.com/pm/projects/100/riskContainer&gt; ;
-  oslc_promcode:issueContainer &lt;http://example.com/pm/projects/100/issueContainer&gt; ;
-  oslc_promcode:riskCollectionContainer &lt;http://example.com/pm/projects/100/riskCollectionContainer&gt; ;
-  oslc_promcode:issueCollectionContainer &lt;http://example.com/pm/projects/100/issueCollectionContainer&gt; .
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/planContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/reportContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/scopeItemContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/workItemContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/artifactContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/measurementContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/measureContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/riskContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/issueContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/riskCollectionContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/issueCollectionContainer&gt; .
 </code></pre></div>
 <ol type="1" start="7">
 <li><p>The PROMCODE client creates the content of the new <code>Plan</code> resource with title "PN1" in RDF with the information set in step 1.</p></li>
-<li><p>The PROMCODE client submits an HTTP POST request with the content created in step 7 to the <code>PlanContainer</code> resource URL.</p></li>
+<li><p>The PROMCODE client submits an HTTP POST request with the content created in step 7 to the LDP container URL for the Project resource.</p></li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 12</span>: Request - creating a Plan resource</div><pre class="example"><code>POST /pm/projects/100/planContainer HTTP/1.1
 Host: example.com
@@ -5191,19 +5195,19 @@ ETag: W/'123456781'
   oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
   oslc_promcode:metricOfScopeItemSize &lt;http://example.com/metric#FunctionSize&gt; ;
   oslc_promcode:unitOfScopeItemSize &lt;http://example.com/unit#FunctionPoint&gt; ;
-  oslc_promcode:planContainer &lt;http://example.com/pm/projects/100/planContainer&gt; ;
-  oslc_promcode:reportContainer &lt;http://example.com/pm/projects/100/reportContainer&gt; ;
-  oslc_promcode:scopeItemContainer &lt;http://example.com/pm/projects/100/scopeItemContainer&gt; ;
-  oslc_promcode:workItemContainer &lt;http://example.com/pm/projects/100/workItemContainer&gt; ;
-  oslc_promcode:artifactContainer &lt;http://example.com/pm/projects/100/artifactContainer&gt; ;
-  oslc_promcode:measurementContainer &lt;http://example.com/pm/projects/100/measurementContainer&gt; ;
-  oslc_promcode:measureContainer &lt;http://example.com/pm/projects/100/measureContainer&gt; ;
-  oslc_promcode:riskContainer &lt;http://example.com/pm/projects/100/riskContainer&gt; ;
-  oslc_promcode:issueContainer &lt;http://example.com/pm/projects/100/issueContainer&gt; ;
-  oslc_promcode:riskCollectionContainer &lt;http://example.com/pm/projects/100/riskCollectionContainer&gt; ;
-  oslc_promcode:issueCollectionContainer &lt;http://example.com/pm/projects/100/issueCollectionContainer&gt; .
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/planContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/reportContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/scopeItemContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/workItemContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/artifactContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/measurementContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/measureContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/riskContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/issueContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/riskCollectionContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/issueCollectionContainer&gt; .
 </code></pre></div>
-<ol type="1" start="12">
+<ol type="1">
 <li><p>The PROMCODE client converts the contents to <code>ScopeItem</code> resources, <code>WorkItem</code> resources, and <code>Artifact</code> resources in RDF. The PROMCODE client also creates the contents of <code>Measure</code> resources in RDF that will be linked from each <code>Artifact</code> resource by its <code>targets</code> property with inline representation.</p></li>
 <li><p>The PROMCODE client submits a set of HTTP POST requests to containers to create <code>ScopeItem</code> resources, <code>WorkItem</code> resources, and <code>Artifact</code> resources. The PROMCODE server creates these <code>ScopeItem</code> resources, <code>WorkItem</code> resources, and <code>Artifact</code> resources, and returns the URLs to the PROMCODE client.</p></li>
 </ol>
@@ -5281,7 +5285,7 @@ Content-Type: text/turtle
 Location: http://example.com/pm/workitems/3010
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Length: 0 </code></pre></div>
-<ol type="1" start="14">
+<ol type="1">
 <li><p>The PROMCODE client adds <code>ScopeItem</code> resources, <code>WorkItem</code> resources, and <code>Artifact</code> resources as the values of <code>collects</code> property of <code>Plan</code> resource PN1 so that the supplier can retrieve the information on these resources from PN1.</p></li>
 <li><p>The PROMCODE client submits an HTTP PUT request to update PN1.</p></li>
 </ol>
@@ -5352,17 +5356,17 @@ If-Match: W/'123456781'
   oslc_promcode:actualStartDate "2017-03-01T00:00:00Z" ;
   oslc_promcode:metricOfScopeItemSize &lt;http://example.com/metric#FunctionSize&gt; ;
   oslc_promcode:unitOfScopeItemSize &lt;http://example.com/unit#FunctionPoint&gt; ;
-  oslc_promcode:planContainer &lt;http://example.com/pm/projects/100/planContainer&gt; ;
-  oslc_promcode:reportContainer &lt;http://example.com/pm/projects/100/reportContainer&gt; ;
-  oslc_promcode:scopeItemContainer &lt;http://example.com/pm/projects/100/scopeItemContainer&gt; ;
-  oslc_promcode:workItemContainer &lt;http://example.com/pm/projects/100/workItemContainer&gt; ;
-  oslc_promcode:artifactContainer &lt;http://example.com/pm/projects/100/artifactContainer&gt; ;
-  oslc_promcode:measurementContainer &lt;http://example.com/pm/projects/100/measurementContainer&gt; ;
-  oslc_promcode:measureContainer &lt;http://example.com/pm/projects/100/measureContainer&gt; ;
-  oslc_promcode:riskContainer &lt;http://example.com/pm/projects/100/riskContainer&gt; ;
-  oslc_promcode:issueContainer &lt;http://example.com/pm/projects/100/issueContainer&gt; ;
-  oslc_promcode:riskCollectionContainer &lt;http://example.com/pm/projects/100/riskCollectionContainer&gt; ;
-  oslc_promcode:issueCollectionContainer &lt;http://example.com/pm/projects/100/issueCollectionContainer&gt; .</code></pre></div>
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/planContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/reportContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/scopeItemContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/workItemContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/artifactContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/measurementContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/measureContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/riskContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/issueContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/riskCollectionContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/issueCollectionContainer&gt; .</code></pre></div>
 <div class="example"><div class="example-title"><span>Example 29</span>: Response - updating Project resource PJ1</div><pre class="example"><code>HTTP/1.1 204 No Content 
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type" 
 ETag: W/'123456784'</code></pre></div>
@@ -5451,7 +5455,7 @@ Project Start
 <ol type="1" start="6">
 <li><p>The supplier selects resources and executes "Create a report" operation on the PROMCODE client.</p></li>
 <li><p>The PROMCODE client creates a content of the new <code>Report</code> resource with title "RP1" in RDF.</p></li>
-<li><p>The PROMCODE client extracts the URL of <code>ReportContainer</code> resource from PJ1, and submits an HTTP POST request to the container with the content created in step 7.</p></li>
+<li><p>The PROMCODE client extracts the LDP container URL for the <code>Report</code> resource from PJ1, and submits an HTTP POST request to the container with the content created in step 7.</p></li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 34</span>: Request - creating a Report resource</div><pre class="example"><code>POST /pm/projects/100/reportContainer HTTP/1.1
 Host: example.com
@@ -5482,7 +5486,7 @@ Content-Length: 0 </code></pre></div>
 <li><p>The supplier executes "Update a report" operation with the PROMCODE client.</p></li>
 <li><p>The supplier updates the <code>ScopeItem</code> resources, <code>WorkItem</code> resources, and <code>Artifact</code> resources, and creates <code>Measurement</code> resources and <code>Measure</code> resources, based on the current status of the project.</p></li>
 <li><p>The PROMCODE client creates a content of the new <code>Measure</code> resource in RDF with the update by the supplier.</p></li>
-<li><p>The PROMCODE client extracts the URL of the <code>MeasureContainer</code> resource from <code>Project</code> resource PJ1, and submits HTTP POST request to the container with the content created in step 12.</p></li>
+<li><p>The PROMCODE client extracts the LDP container URL for the <code>Measure</code> resource from <code>Project</code> resource PJ1, and submits HTTP POST request to the container with the content created in step 12.</p></li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 36</span>: Request - creating a Measure resource</div><pre class="example"><code>POST /pm/projects/100/measureContainer HTTP/1.1
 Host: example.com
@@ -5505,7 +5509,7 @@ Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Length: 0 </code></pre></div>
 <ol type="1" start="14">
 <li><p>The PROMCODE client creates a content of the new <code>Measurement</code> resource in RDF.</p></li>
-<li><p>The PROMCODE client extracts the URL of the <code>MeasurementContainer</code> resource from <code>Project</code> resource PJ1, and submits HTTP POST request to the container with the content created in step 12.</p></li>
+<li><p>The PROMCODE client extracts the LDP container URL for the <code>Measurement</code> resource from <code>Project</code> resource PJ1, and submits HTTP POST request to the container with the content created in step 12.</p></li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 38</span>: Request - creating a Measurement resource</div><pre class="example"><code>POST /pm/projects/100/measurementContainer HTTP/1.1
 Host: example.com
@@ -5613,7 +5617,7 @@ Status Reporting
 <p>Next, the acquirer creates and registers a <code>RiskCollection</code> resource RC1 if it is not created yet.</p>
 <ol type="1" start="5">
 <li><p>The acquirer starts "Create a risk collection" operation on the PROMCODE client.</p></li>
-<li><p>The PROMCODE client extracts the <code>RiskCollectionContainer</code> resource from PJ1.</p></li>
+<li><p>The PROMCODE client extracts the LDP container URL for the <code>RiskCollection</code> resource from PJ1.</p></li>
 <li><p>The PROMCODE client creates the content of the new <code>RiskCollection</code> resource with title "RC1" in RDF, and submits an HTTP POST request with the content to the container.</p></li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 43</span>: Request - creating a RiskCollection resource</div><pre class="example"><code>POST /pm/projects/100/riskCollectionContainer HTTP/1.1
@@ -5647,7 +5651,7 @@ Content-Length: 0 </code></pre></div>
 <li><p>The supplier sets the URL of RC1 to the PROMCODE client.</p></li>
 <li><p>The supplier executes "Create a risk" operation on the PROMCODE client.</p></li>
 <li><p>The PROMCODE client creates a content of the new <code>Risk</code> resource with title "RS1" in RDF.</p></li>
-<li><p>The PROMCODE client extracts a <code>RiskContainer</code> resource from <code>Project</code> resource PJ1, and submits an HTTP POST request with RS1 to the container.</p></li>
+<li><p>The PROMCODE client extracts the LDP container URL for the <code>Risk</code> resource from <code>Project</code> resource PJ1, and submits an HTTP POST request with RS1 to the container.</p></li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 45</span>: Request - creating a Risk resource</div><pre class="example"><code>POST /pm/projects/100/riskContainer HTTP/1.1
 Host: example.com
@@ -5744,7 +5748,7 @@ Risk Management
 <ol type="1">
 <li><p>The acquirer executes "Create an issue collection" operation on the PROMCODE client if the <code>IssueCollection</code> resource has not been created yet.</p></li>
 <li><p>The PROMCODE client creates a content of the new <code>IssueCollection</code> resource with title "IC1" in RDF.</p></li>
-<li><p>The PROMCODE client extracts the <code>IssueCollectionContainer</code> resource from <code>Project</code> resource PJ1, and submits an HTTP POST request with the content created in step 2 to the container.</p></li>
+<li><p>The PROMCODE client extracts the LDP container URL for the <code>IssueCollection</code> resource from <code>Project</code> resource PJ1, and submits an HTTP POST request with the content created in step 2 to the container.</p></li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 50</span>: Request - creating an IssueCollection resource</div><pre class="example"><code>POST /pm/projects/100/issueCollectionContainer HTTP/1.1
 Host: example.com
@@ -5774,7 +5778,7 @@ Content-Length: 0 </code></pre></div>
 <li><p>The supplier sets the URL of IC1 to the PROMCODE client.</p></li>
 <li><p>The supplier executes "Create an issue" operation for each identified issue on the PROMCODE client.</p></li>
 <li><p>The PROMCODE client creates a content of the new <code>Issue</code> resource with title "IS1" in RDF.</p></li>
-<li><p>The PROMCODE client extracts an <code>IssueContainer</code> resource from <code>Project</code> resource PJ1, and submits an HTTP POST request to the container with the content created in step 9.</p></li>
+<li><p>The PROMCODE client extracts the LDP container URL for the <code>Issue</code> resource from <code>Project</code> resource PJ1, and submits an HTTP POST request to the container with the content created in step 9.</p></li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 52</span>: Request - creating an Issue resource</div><pre class="example"><code>POST /pm/projects/100/issueContainer HTTP/1.1
 Host: example.com
@@ -5791,14 +5795,14 @@ Content-Type: text/turtle
   oslc_promcode:raisedDate "2017-03-16T17:00:00Z" ;
   oslc_promcode:raisedBy &lt;http://example.com/pm/scopeitem/1010&gt; ;
   oslc_promcode:stateOfIssue &lt;http://example.com/project/status#open&gt; .</code></pre></div>
-<ol type="1" start="11">
+<ol type="1">
 <li>The PROMCODE server returns the URL of <code>Issue</code> resource IS1 to the PROMCODE client.</li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 53</span>: Response - creating an Issue resource</div><pre class="example"><code>HTTP/1.1 201 Created
 Location:http://example.com/pm/issues/7010
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 Content-Length: 0 </code></pre></div>
-<ol type="1" start="12">
+<ol type="1">
 <li>The PROMCODE client submits an HTTP PUT request to the PROMCODE server to update <code>IssueCollection</code> resource IC1 to include the <code>Issue</code> resource IS1.</li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 54</span>: Request - updating an IssueCollection resource</div><pre class="example"><code>PUT http://example.com/pm/issuecollections/710 HTTP/1.1
@@ -5819,11 +5823,11 @@ If-Match: W/'123456788'
 <div class="example"><div class="example-title"><span>Example 55</span>: Response - updating an IssueCollection resource</div><pre class="example"><code>HTTP/1.1 204 No Content 
 Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type" 
 ETag: W/'123456789'</code></pre></div>
-<ol type="1" start="13">
+<ol type="1">
 <li>The supplier repeats steps from 8 to 12 for each newly identified issue to create <code>Issue</code> resource and register it into IC1. When all new issues are handled, the supplier notifies the acquirer that IC1 is updated.</li>
 </ol>
 <p>The acquirer reviews <code>Issue</code> resources in the <code>IssueCollection</code> resource IC1. If it determines that a plan change is needed, the plan change scenario is triggered.</p>
-<ol type="1" start="14">
+<ol type="1">
 <li><p>The acquirer sets the URL of IC1 to get the resource to the PROMCODE client.</p></li>
 <li><p>The PROMCODE client submits an HTTP GET request to the PROMCODE server, and retrieves IC1.</p></li>
 <li><p>The PROMCODE server returns IC1 to the PROMCODE client.</p></li>
@@ -5922,7 +5926,7 @@ Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
 ETag: W/'123456791'</code></pre></div>
 <ol type="1" start="9">
 <li><p>The PROMCODE client creates a content of the new <code>Plan</code> resource with title "PN2" in RDF.</p></li>
-<li><p>The PROMCODE client extracts the <code>PlanContainer</code> resource from <code>Project</code> resource PJ1, and submits an HTTP POST request with the content created in step 9 to the container.</p></li>
+<li><p>The PROMCODE client extracts the LDP container URL for the <code>Plan</code> resource from <code>Project</code> resource PJ1, and submits an HTTP POST request with the content created in step 9 to the container.</p></li>
 </ol>
 <div class="example"><div class="example-title"><span>Example 61</span>: Request - creating an updated Plan resource</div><pre class="example"><code>POST /pm/projects/100/planContainer HTTP/1.1
 Host: example.com
