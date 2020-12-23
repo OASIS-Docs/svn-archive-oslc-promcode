@@ -1,9 +1,15 @@
 
+ <br><dt class="loc-heading">Related document:</dt>
+ There is an non-normative document that shows how PROMCODE model can be used in a typical contract software delivery. The document describes typical project management activities using use cases and use case scenarios of the OASIS PROMCODE model. It also describes detailed flow of activities. The document is titled  "Use case, Scenarios and Detailed Flow of OASIS PROMCODE", and can be accessed at <a href=http://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/usecase.html>http://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/usecase.html</a>.
+
+
 
 <section id='abstract'>
 Defines the overall approach to PROMCODE (PROject Management of COntracted DElivery) based on the Open Services for Lifecycle Collaboration (OSLC) Core 3.0 [[!OSLCCore3]] Specification. 
 PROMCODE specification constitutes the approach outlined in this document and interface definitions referenced in other documents.
+
 </section>
+
 
 <section id='sotd'></section>
 <section id='toc'></section>

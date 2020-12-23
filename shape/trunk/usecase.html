@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html dir="ltr" typeof="bibo:Document oasis:WD" about="" property="dcterms:language" content="en" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="generator" content="pandoc">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Use Case, Scenarios and Detailed Flow of OASIS PROMCODE</title>
+  <style type="text/css">code{white-space: pre;}</style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+  
+  
+<style>/*****************************************************************
+ * ReSpec 3 CSS
+ * Robin Berjon - http://berjon.com/
+ *****************************************************************/
+
+/* --- INLINES --- */
+em.rfc2119 { 
+    text-transform:     lowercase;
+    font-variant:       small-caps;
+    font-style:         normal;
+    color:              #900;
+}
+
+h1 acronym, h2 acronym, h3 acronym, h4 acronym, h5 acronym, h6 acronym, a acronym,
+h1 abbr, h2 abbr, h3 abbr, h4 abbr, h5 abbr, h6 abbr, a abbr {
+    border: none;
+}
+
+dfn {
+    font-weight:    bold;
+}
+
+a.internalDFN {
+    color:  inherit;
+    border-bottom:  1px solid #99c;
+    text-decoration:    none;
+}
+
+a.externalDFN {
+    color:  inherit;
+    border-bottom:  1px dotted #ccc;
+    text-decoration:    none;
+}
+
+a.bibref {
+    text-decoration:    none;
+}
+
+cite .bibref {
+    font-style: normal;
+}
+
+code {
+    color:  #C83500;
+}
+
+/* --- TOC --- */
+.toc a, .tof a {
+    text-decoration:    none;
+}
+
+a .secno, a .figno {
+    color:  #000;
+}
+
+ul.tof, ol.tof {
+    list-style: none outside none;
+}
+
+.caption {
+    margin-top: 0.5em;
+    font-style:   italic;
+}
+
+/* --- TABLE --- */
+table.simple {
+    border-spacing: 0;
+    border-collapse:    collapse;
+    border-bottom:  3px solid #005a9c;
+}
+
+.simple th {
+    background: #005a9c;
+    color:  #fff;
+    padding:    3px 5px;
+    text-align: left;
+}
+
+.simple th[scope="row"] {
+    background: inherit;
+    color:  inherit;
+    border-top: 1px solid #ddd;
+}
+
+.simple td {
+    padding:    3px 10px;
+    border-top: 1px solid #ddd;
+}
+
+.simple tr:nth-child(even) {
+    background: #f0f6ff;
+}
+
+/* --- DL --- */
+.section dd > p:first-child {
+    margin-top: 0;
+}
+
+.section dd > p:last-child {
+    margin-bottom: 0;
+}
+
+.section dd {
+    margin-bottom:  1em;
+}
+
+.section dl.attrs dd, .section dl.eldef dd {
+    margin-bottom:  0;
+}
+
+@media print {
+    .removeOnSave {
+        display: none;
+    }
+}
+</style><style>/* --- EXAMPLES --- */
+div.example-title {
+    min-width: 7.5em;
+    color: #b9ab2d;
+}
+div.example-title span {
+    text-transform: uppercase;   
+}
+aside.example, div.example, div.illegal-example {
+    padding: 0.5em;
+    margin: 1em 0;
+    position: relative;
+    clear: both;
+}
+div.illegal-example { color: red }
+div.illegal-example p { color: black }
+aside.example, div.example {
+    padding: .5em;
+    border-left-width: .5em;
+    border-left-style: solid;
+    border-color: #e0cb52;
+    background: #fcfaee;    
+}
+
+aside.example div.example {
+    border-left-width: .1em;
+    border-color: #999;
+    background: #fff;
+}
+aside.example div.example div.example-title {
+    color: #999;
+}
+</style><link rel="stylesheet" href="https://www.oasis-open.org/spectools/css/spec.css"><link rel="stylesheet" href="https://ndjc.github.io/respec/js/oasis/css/default.css"><!--[if lt IE 9]><script src='https://www.w3.org/2008/site/js/html5shiv.js'></script><![endif]--></head>
+<body class="h-entry" role="document" id="respecDocument"><div class="head" role="contentinfo" id="respecHeader">
+  <p class="logo">
+    
+      <a href="https://www.oasis-open.org/"><img src="http://docs.oasis-open.org/templates/OASISLogo.jpg" alt="OASIS" width="203" height="54" border="0"></a>
+      </p><hr>
+    
+  <p></p>
+  <h1 class="title" id="title" property="dcterms:title">Use Case, Scenarios and Detailed Flow of OASIS PROMCODE</h1>
+  
+  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2020-12-23T02:07:38.000Z" id="x23-december-2020"><time class="dt-published" datetime="2020-12-23">23 December 2020</time></h2>
+  <dl>
+    <dt><span class="loc-heading" style="font-size: 125%">Document URIs</span></dt>
+  </dl>
+  <dl>
+    
+      <br><dt class="loc-heading">This version:</dt>
+      <dd><a class="u-url" href="https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/usecase.html">https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/usecase.html</a> (Authoritative)<br>
+      <a class="u-url" href="https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/usecase.pdf">https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/usecase.pdf</a></dd>
+        
+      <br><dt class="loc-heading">Latest version:</dt>
+      <dd>none</dd>
+    
+    
+      <br><dt class="loc-heading">Latest editor's draft:</dt>
+      <dd><a href="http://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/usecase.html">http://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/usecase.html</a></dd>
+    
+    
+    
+    
+      <br><dt class="loc-heading">Technical Committee:</dt>
+      <dd><a href="https://www.oasis-open.org/committees/tc_home.php?wg_abbrev=oslc-promcode">OASIS OSLC PROMCODE TC</a></dd>
+    
+    
+    <br><dt class="loc-heading">Editors:</dt>
+    <dd class="p-author h-card vcard" rel="bibo:editor" inlist=""><span typeof="foaf:Person"><span property="foaf:name" class="p-name fn">Mikio Aoyama</span> (<span class="ed_mailto"><a class="u-email email" rel="foaf:mbox" href="mailto:amikio@nanzan.jp">amikio@nanzan.jp</a></span>), <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="http://www.nanzan-u.ac.jp">Nanzan University</a></span>
+</dd>
+<dd class="p-author h-card vcard" rel="bibo:editor" inlist=""><span typeof="foaf:Person"><span property="foaf:name" class="p-name fn">Yoshio Horiuchi</span> (<span class="ed_mailto"><a class="u-email email" rel="foaf:mbox" href="mailto:hoy@jp.ibm.com">hoy@jp.ibm.com</a></span>), <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="http://ibm.com/">IBM</a></span>
+</dd>
+<dd class="p-author h-card vcard" rel="bibo:editor" inlist=""><span typeof="foaf:Person"><span property="foaf:name" class="p-name fn">Tom Kamimura</span> (<span class="ed_mailto"><a class="u-email email" rel="foaf:mbox" href="mailto:tomk@nanzan.jp">tomk@nanzan.jp</a></span>), <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="http://www.nanzan-u.ac.jp">Nanzan University</a></span>
+</dd>
+<dd class="p-author h-card vcard" rel="bibo:editor" inlist=""><span typeof="foaf:Person"><span property="foaf:name" class="p-name fn">Shinji Matsuoka</span> (<span class="ed_mailto"><a class="u-email email" rel="foaf:mbox" href="mailto:matuoka.sinji@jp.fujitsu.com">matuoka.sinji@jp.fujitsu.com</a></span>), <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="https://www.fujitsu.com/">Fujitsu Limited</a></span>
+</dd>
+<dd class="p-author h-card vcard" rel="bibo:editor" inlist=""><span typeof="foaf:Person"><span property="foaf:name" class="p-name fn">Shigeaki Matsumoto</span> (<span class="ed_mailto"><a class="u-email email" rel="foaf:mbox" href="mailto:shigeaki.m@nec.com">shigeaki.m@nec.com</a></span>), <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="http://www.nec.com/">NEC Corporation</a></span>
+</dd>
+<dd class="p-author h-card vcard" rel="bibo:editor" inlist=""><span typeof="foaf:Person"><span property="foaf:name" class="p-name fn">Masaki Wakao</span> (<span class="ed_mailto"><a class="u-email email" rel="foaf:mbox" href="mailto:wakao@jp.ibm.com">wakao@jp.ibm.com</a></span>), <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="http://ibm.com/">IBM</a></span>
+</dd>
+<dd class="p-author h-card vcard" rel="bibo:editor" inlist=""><span typeof="foaf:Person"><span property="foaf:name" class="p-name fn">Kazuo Yabuta</span> (<span class="ed_mailto"><a class="u-email email" rel="foaf:mbox" href="mailto:yabuta@nanzan.jp">yabuta@nanzan.jp</a></span>), <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="http://www.nanzan-u.ac.jp">Nanzan University</a></span>
+</dd>
+<dd class="p-author h-card vcard" rel="bibo:editor" inlist=""><span typeof="foaf:Person"><span property="foaf:name" class="p-name fn">Hiroyuki Yoshida</span> (<span class="ed_mailto"><a class="u-email email" rel="foaf:mbox" href="mailto:yhryuki@nanzan-u.ac.jp">yhryuki@nanzan-u.ac.jp</a></span>), <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="http://www.nanzan-u.ac.jp">Nanzan University</a></span>
+</dd>
+
+    
+    
+    
+    
+    
+    
+    <br><dt class="loc-heading">Abstract:</dt>
+    <dd>
+<p>This document describes use cases, scenarios and flow of detailed activities of scenarios of the OASIS PROMCODE specification to provide the reader with understanding of real situations of project management in contracted software delivery. that the OASIS PROMCODE specification model</p>
+</dd>
+    <br><dt class="loc-heading">Status:</dt>
+    <dd>
+  
+      This document was last revised or approved by the <a href="https://www.oasis-open.org/committees/tc_home.php?wg_abbrev=oslc-promcode">OASIS OSLC PROMCODE TC</a> on the above date.
+      The level of approval is also listed above.
+      Check the “Latest version” location noted above for possible later revisions of this document.
+      Any other numbered Versions and other technical work produced by the Technical Committee (TC) are listed at
+      <a href="https://www.oasis-open.org/committees/tc_home.php?wg_abbrev=oslc-promcode#technical">
+      https://www.oasis-open.org/committees/tc_home.php?wg_abbrev=oslc-promcode#technical</a>.
+    <p>
+      TC members should send comments on this specification to the TC’s email list.
+      Others should send comments to the TC’s public comment list
+      <a href="https://www.oasis-open.org/committees/comments/index.php?wg_abbrev=oslc-promcode">oslc-promcode-comment@lists.oasis-open.org</a>,
+      after subscribing to it by following the instructions at the “Send A Comment” button on the TC’s web page at
+      <a href="https://www.oasis-open.org/committees/oslc-promcode/">https://www.oasis-open.org/committees/oslc-promcode/</a>.
+    </p>
+    <p>
+      This specification is being provided under the <a href="https://www.oasis-open.org/policies-guidelines/ipr#RF-on-Limited-Mode">RF on Limited Terms</a> Mode of the <a href="https://www.oasis-open.org/policies-guidelines/ipr">OASIS IPR Policy</a>, the mode chosen when the Technical Committee was established. For information on whether any patents have been disclosed that may be essential to implementing this specification,
+      and any offers of patent licensing terms, please refer to the Intellectual Property Rights section of the TC’s web page
+      (<a href="https://www.oasis-open.org/committees/oslc-promcode/ipr.php">https://www.oasis-open.org/committees/oslc-promcode/ipr.php</a>).
+    </p>
+    
+    <p>
+      Note that any machine-readable content (<a href="https://www.oasis-open.org/policies-guidelines/tc-process#wpComponentsCompLang">Computer Language Definitions</a>) declared Normative for this Work Product is provided in separate plain text files. In the event of a discrepancy between any such plain text file and display content in the Work Product's prose narrative document(s), the content in the separate plain text file prevails.
+    </p>
+    
+
+    
+    
+    
+  
+
+</dd>
+    
+  </dl>
+  
+  
+  
+
+
+</div>
+<br>
+<dt class="loc-heading">
+Related document:
+</dt>
+<p>The OASIS PROMCODE specification is defined by the following document: OSLC PROMCODE Specification Version 1 at <a href="https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/spec.html">https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/spec.html</a>.</p>
+
+
+<hr>
+
+<h2 id="notices">Notices</h2>
+
+
+  
+   <p class="copyright">
+     </p><p>Copyright ©
+        
+        OASIS Open
+        2020.
+        All Rights Reserved.</p>
+
+<p>All capitalized terms in the following text have the
+meanings assigned to them in the OASIS Intellectual Property Rights Policy (the
+"OASIS IPR Policy"). The full <a href="https://www.oasis-open.org/policies-guidelines/ipr">Policy</a> may be
+found at the OASIS website.</p>
+
+<p>This document and translations of it may be copied and
+furnished to others, and derivative works that comment on or otherwise explain
+it or assist in its implementation may be prepared, copied, published, and
+distributed, in whole or in part, without restriction of any kind, provided
+that the above copyright notice and this section are included on all such
+copies and derivative works. However, this document itself may not be modified
+in any way, including by removing the copyright notice or references to OASIS,
+except as needed for the purpose of developing any document or deliverable
+produced by an OASIS Technical Committee (in which case the rules applicable to
+copyrights, as set forth in the OASIS IPR Policy, must be followed) or as
+required to translate it into languages other than English.</p>
+
+<p>The limited permissions granted above are perpetual and will
+not be revoked by OASIS or its successors or assigns.</p>
+
+<p>This document and the information contained herein is
+provided on an "AS IS" basis and OASIS DISCLAIMS ALL WARRANTIES,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTY THAT THE USE OF
+THE INFORMATION HEREIN WILL NOT INFRINGE ANY OWNERSHIP RIGHTS OR ANY IMPLIED
+WARRANTIES OF MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.</p>
+
+<p>OASIS requests that any OASIS Party or any other party that
+believes it has patent claims that would necessarily be infringed by
+implementations of this OASIS Committee Specification or OASIS Standard, to
+notify OASIS TC Administrator and provide an indication of its willingness to
+grant patent licenses to such patent claims in a manner consistent with the IPR
+Mode of the OASIS Technical Committee that produced this specification.</p>
+
+<p>OASIS invites any party to contact the OASIS TC
+Administrator if it is aware of a claim of ownership of any patent claims that
+would necessarily be infringed by implementations of this specification by a
+patent holder that is not willing to provide a license to such patent claims in
+a manner consistent with the IPR Mode of the OASIS Technical Committee that
+produced this specification. OASIS may include such claims on its website, but
+disclaims any obligation to do so.</p>
+
+<p>OASIS takes no position regarding the validity or scope of
+any intellectual property or other rights that might be claimed to pertain to
+the implementation or use of the technology described in this document or the
+extent to which any license under such rights might or might not be available;
+neither does it represent that it has made any effort to identify any such
+rights. Information on OASIS' procedures with respect to rights in any document
+or deliverable produced by an OASIS Technical Committee can be found on the
+OASIS website. Copies of claims of rights made available for publication and
+any assurances of licenses to be made available, or the result of an attempt
+made to obtain a general license or permission for the use of such proprietary
+rights by implementers or users of this OASIS Committee Specification or OASIS
+Standard, can be obtained from the OASIS TC Administrator. OASIS makes no
+representation that any information or list of intellectual property rights
+will at any time be complete, or that any claims in such list are, in fact,
+Essential Claims.</p>
+
+<p>The name "OASIS" is a trademark of <a href="https://www.oasis-open.org/">OASIS</a>, the owner and developer of this
+specification, and should be used only to refer to the organization and its
+official outputs. OASIS welcomes reference to, and implementation and use of,
+specifications, while reserving the right to enforce its marks against
+misleading uses. Please see <span class="MsoHyperlink"><a href="https://www.oasis-open.org/policies-guidelines/trademark">https://www.oasis-open.org/policies-guidelines/trademark</a></span>
+for above guidance.</p>
+      <p></p>
+  
+
+<hr><section id="toc"><h2 class="introductory" aria-level="1" role="heading" id="h2_toc">Table of Contents</h2><ul class="toc" role="directory" id="respecContents"><li class="tocline"><a href="#introduction" class="tocxref"><span class="secno">1. </span>Introduction</a></li><li class="tocline"><a href="#use-cases-and-scenarios" class="tocxref"><span class="secno">2. </span>Use Cases and Scenarios</a><ul class="toc"><li class="tocline"><a href="#scope-of-use-cases" class="tocxref"><span class="secno">2.1 </span>Scope of Use Cases</a></li><li class="tocline"><a href="#environment-for-use-cases" class="tocxref"><span class="secno">2.2 </span>Environment for Use Cases</a></li><li class="tocline"><a href="#project-planning" class="tocxref"><span class="secno">2.3 </span>Project Planning</a></li><li class="tocline"><a href="#project-execution-and-control" class="tocxref"><span class="secno">2.4 </span>Project Execution and Control</a><ul class="toc"></ul></li><li class="tocline"><a href="#project-closing" class="tocxref"><span class="secno">2.5 </span>Project Closing</a></li></ul></li><li class="tocline"><a href="#an-implementation-of-the-promcode-specification-with-ldpc" class="tocxref"><span class="secno">3. </span>An Implementation of the PROMCODE specification with LDPC</a><ul class="toc"><li class="tocline"><a href="#projectcontainer" class="tocxref"><span class="secno">3.1 </span>ProjectContainer</a></li><li class="tocline"><a href="#service-discovery" class="tocxref"><span class="secno">3.2 </span>Service Discovery</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a href="#systems-and-data-flow-for-scenarios" class="tocxref"><span class="secno">4. </span>Systems and Data Flow for Scenarios</a><ul class="toc"><li class="tocline"><a href="#tools" class="tocxref"><span class="secno">4.1 </span>Tools</a></li><li class="tocline"><a href="#assumption-precondition" class="tocxref"><span class="secno">4.2 </span>Assumption (Precondition)</a></li><li class="tocline"><a href="#scenarios" class="tocxref"><span class="secno">4.3 </span>Scenarios</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a href="#change-history" class="tocxref"><span class="secno">Appendix A. </span>Change History</a></li><li class="tocline"><a href="#acknowledgments" class="tocxref"><span class="secno">Appendix B. </span>Acknowledgments</a></li><li class="tocline"><a href="#references" class="tocxref"><span class="secno">Appendix C. </span>References</a><ul class="toc"><li class="tocline"><a href="#normative-references" class="tocxref"><span class="secno">C.1 </span>Normative references</a></li><li class="tocline"><a href="#informative-references" class="tocxref"><span class="secno">C.2 </span>Informative references</a></li></ul></li></ul></section>
+<section id="introduction" class="level1" typeof="bibo:Chapter" resource="#introduction" rel="bibo:Chapter">
+<!--OddPage--><h2 aria-level="1" role="heading" id="h2_introduction"><span class="secno">1. </span>Introduction</h2>
+<p>This document describes use cases, scenarios and flow of detailed activities of scenarios of the PROMCODE specification [<cite><a class="bibref" href="#bib-OSLCPROMCODE">OSLCPROMCODE</a></cite>] to provide the reader with understanding of real situation of project management in contracted software delivery with the OASIS PROMCODE specification model. It is intended to provide the reader with understanding of real situations of project management in contracted software delivery with the OASIS PROMCODE model. There are three chapters in this document.</p>
+<p>In the next chapter <a href="#use-cases-and-scenarios" class="sec-ref"><span class="secno">2.</span> <span class="sec-title">Use Cases and Scenarios</span></a>, the scope of use cases and an assumed environment for use cases are described first, and then, three use cases are described. These are project planning, project execution and control and project closing. The use case of project execution and control are broken into eight use case scenarios. These use cases and the use case scenarios are described in detail.</p>
+<p>The chapter<a href="#an-implementation-of-the-promcode-specification-with-ldpc" class="sec-ref"><span class="secno">3.</span> <span class="sec-title">An Implementation of the PROMCODE specification with LDPC</span></a> describes one implementation of the OASIS PROMCODE specification [<cite><a class="bibref" href="#bib-OSLCPROMCODE">OSLCPROMCODE</a></cite>] that uses LDPC that accepts POST operations to create resources and supports dynamic service discovery. Known existing implementations so far follow the implementation described.</p>
+<p>The last chapter <a href="#systems-and-data-flow-for-scenarios" class="sec-ref"><span class="secno">4.</span> <span class="sec-title">Systems and Data Flow for Scenarios</span></a>, detailed flow of activities in the use cases and use case scenarios are described in an implementation of the PROMCODE model. The chapter first describes assumption of the implementation. Then, it will describe each of use cases and scenarios with details of flow of activities including sequence diagrams.</p>
+</section>
+<section id="use-cases-and-scenarios" class="level1" typeof="bibo:Chapter" resource="#use-cases-and-scenarios" rel="bibo:Chapter">
+<!--OddPage--><h2 aria-level="1" role="heading" id="h2_use-cases-and-scenarios"><span class="secno">2. </span>Use Cases and Scenarios</h2>
+<p>This chapter describes use cases and use case scenarios, or scenarios for short, for the PROMCODE Specification. The next chapter gives detailed systems and data flow of the scenarios described in this chapter.</p>
+<p>The vocabulary used in this chapter is based on commonly used terms in many real project management activities in contracted delivery. It is also consistent with global standards such as [<cite><a class="bibref" href="#bib-PMBOK5">PMBOK5</a></cite>] and [<cite><a class="bibref" href="#bib-ISO21500">ISO21500</a></cite>].</p>
+<p>In this chapter and in Appendix A, the terms <em>acquirer</em> and <em>supplier</em> are used to refer to the project manager responsible for each organization to manage the project.</p>
+<section id="scope-of-use-cases" class="level2" typeof="bibo:Chapter" resource="#scope-of-use-cases" rel="bibo:Chapter">
+<h3 aria-level="2" role="heading" id="h3_scope-of-use-cases"><span class="secno">2.1 </span>Scope of Use Cases</h3>
+<p>There are three use cases as shown in <a href="#scope-of-use-cases" class="fig-ref">Fig. <span class="figno">1</span> <span class="fig-title">
+Scope of Use Cases
+</span></a>: Project Planning, Project Execution and Control, and Project Closing. Each use case can contain multiple use case scenarios, each of which represents a single path of sequential activities to achieve its goal. Each of these use cases and use case scenarios is described in the subsequent sections. Details of each use case scenario depend on various elements such as relationships between an acquirer and a supplier, how much information is shared between them, and tools used and project management environment of an acquirer and a supplier. In particular, an environment in which PROMCODE servers and clients are configured has a major influence on the detailed sequence of activities of interaction between an acquirer and a supplier.</p>
+<figure id="scope-of-use-cases">
+<img src="img/scope-of-use-cases.png" width="50%">
+<figcaption>Fig. <span class="figno">1</span> <span class="fig-title">
+Scope of Use Cases
+</span></figcaption>
+</figure>
+</section>
+<section id="environment-for-use-cases" class="level2" typeof="bibo:Chapter" resource="#environment-for-use-cases" rel="bibo:Chapter">
+<h3 aria-level="2" role="heading" id="h3_environment-for-use-cases"><span class="secno">2.2 </span>Environment for Use Cases</h3>
+<p>There is a variety of environments that influence interaction between an acquirer and a supplier in reality. Among them, the following two environments seem typical. One is an environment that has a common PROMOCODE server available that can be accessed by both an acquirer and a supplier. This environment is called shared server environment. Each of an acquirer and a supplier uses its own tool to manage their work, and information sharing between them is done by using the common PROMCODE server. The second typical environment is non-shared environment. Non-shared server environment is an environment where there is no common server available between an acquirer and a supplier, and information sharing is done by sending and receiving information explicitly. The two common server environments explained are shown in <a href="#environment-of-use-cases" class="fig-ref">Fig. <span class="figno">2</span> <span class="fig-title">
+Environment of Use Cases
+</span></a>.</p>
+<figure id="environment-of-use-cases">
+<img src="img/environment-of-use-cases.png" width="50%">
+<figcaption>Fig. <span class="figno">2</span> <span class="fig-title">
+Environment of Use Cases
+</span></figcaption>
+</figure>
+<p>In this chapter as well as in Appendix A, we primarily use the shared server environment since sequences of activities are simpler than those in non-shared environment. For non-shared server environment, similar sequences can be used to guide activities of an acquirer and a suppler. When helpful, differences on the sequences of activities in non-shared server environment will be described in the relevant portions in the sequences.</p>
+<p>In the shared server environment, there is a common PROMOCODE server that can be accessed by both an acquirer and a supplier. In this chapter and in Appendix A, we also assume that the common server supports all the resources and resource operations described in the PROMCODE specification. <!-- This is called a PROMCODE full server, as defined in [](#conformance). --></p>
+<p>Also assumed is that the common PROMCODE server supports POST operations to create resources and PUT operations to update resources. Under this assumption, all actions in use cases and use case scenarios can be described using HTTP operations of the resources. In reality, however, the data used for project management may be created, modified and stored into a server using proprietary tools that do not support HTTP POST nor PUT operations, but the data may be made accessible as PROMCODE resources through GET operations. This is particularly common in the non-shared server environment. Note that as described in <a href="#http-requests-on-promcode-resources"></a>, PROMCODE servers have only the GET operations as '<em class="rfc2119" title="MUST">MUST</em>'-level operations.</p>
+</section>
+<section id="project-planning" class="level2" typeof="bibo:Chapter" resource="#project-planning" rel="bibo:Chapter">
+<h3 aria-level="2" role="heading" id="h3_project-planning"><span class="secno">2.3 </span>Project Planning</h3>
+<p>This use case has a single use case scenario. Systems and data flow of this use case is described in <a href="#project-planning-1" class="sec-ref"><span class="secno">4.3.1</span> <span class="sec-title">Project Planning</span></a>.</p>
+<p><strong>Preconditions</strong></p>
+<p>Project definition is already completed. A plan is defined to agree on activities by an acquirer and a supplier and to track the progress with the reports by the supplier. In some cases, a single plan may be used for activities from the project initiation to the closure. In other cases, multiple plans may be used for planning some aspects of progress such as scheduling or quality. Also, a project may be decomposed into a sequence of "phases" and a plan may be created for each phase. In all cases, a plan defines resources to be tracked and agreed on between the acquirer and the supplier.</p>
+<p>A plan includes scope items that define the work by the supplier, work items to describe the work by the supplier, artifacts to be produced by the supplier and target measure of the artifacts. A plan does not necessarily have to have all three types of managed items. It must have scope items since they provide binding between the acquirer and the supplier. A plan to track the scheduling may have only scope items and work items, and a plan to track the quality of artifacts may have scope items and artifacts. An acquirer and a supplier also agree on metric and unit size of scope items.</p>
+<p><strong>Scenario</strong></p>
+<ol type="1">
+<li><p>An acquirer creates a <code>Project</code> resource and a <code>Plan</code> resource. As described above, it is possible to create more than one <code>Plan</code> resource. For example, one may create a scheduling <code>Plan</code> and a quality <code>Plan</code> and then report the progress for each plan. For the use case and scenario discussion in this chapter, however, only a simple case where a single plan is used to cover both scheduling and quality aspects of the whole project is explained. In this case, a single <code>Report</code> resource is created to report the progress on scheduling and quality at each reporting timing.</p></li>
+<li><p>The acquirer then creates resources that need to be included in the single <code>Plan</code> resource such as <code>ScopeItem</code> resources, <code>WorkItem</code> resources, <code>Artifact</code> resources with <code>Measure</code> resources as their target values using acquirer's project management tool.</p></li>
+<li><p>The acquirer publishes these resources to the PROMCODE server using the project management tool it uses.</p></li>
+<li><p>The PROMCODE server accepts PROMCODE resources and generates the URL for each resource.</p></li>
+<li><p>The acquirer obtains URLs of these resources and notifies the supplier of the URLs when needed.</p></li>
+</ol>
+<p>In non-shared server environment, steps 3-5 will be different. In a typical case, sharing is done using a <code>Plan</code> resource and a <code>Report</code> resource. Each of an acquirer and a supplier uses its own PROMCODE server that can be accessed by its partner. Then, the first step is for the acquirer to create a <code>Project</code> resource and a <code>Plan</code> resource and publish them on its PROMCODE server. Then, the suppler reads them from the acquirer’s server. A supplier then creates corresponding copies of <code>Project</code> resource and <code>Plan</code> resource in its own server. A <code>source</code> attribute is used to identify the original resource for each copy resource. All other attributes of a copy of <code>Project</code> resource should be the same as those of the original. <!--Its properties may vary since containers supported in the supplier's server may be different from those in the acquirer's server. 
+--> The content of the copy of a <code>Plan</code> resource should be the same as those of the original. A <code>Plan</code> resource has a collection of <code>ScopeItem</code> resources, <code>WorkItem</code> resources and <code>Artifact</code> resources. When the acquirer's server does not provide access to these resources, the supplier creates copies of these resources in its PROMCODE server. In that case, <code>source</code> attribute can be included in each copy to indicate its original source resource. <code>Measure</code> resource linked from an <code>Artifact</code> resource can be created without the <code>source</code> attribute. If the supplier's server does not support explicit creation of these resources, the supplier creates a copy of <code>Plan</code> resource into the server that ensures that these resources are included in the supplier's server by collaborating with the supplier's project management tool. The <code>Plan</code> resource in the supplier's server can use the <code>source</code> attribute to indicate that it is a copy of the original <code>Plan</code> in the acquirer's server.</p>
+</section>
+<section id="project-execution-and-control" class="level2" typeof="bibo:Chapter" resource="#project-execution-and-control" rel="bibo:Chapter">
+<h3 aria-level="2" role="heading" id="h3_project-execution-and-control"><span class="secno">2.4 </span>Project Execution and Control</h3>
+<p>In the project execution and control use case, there are eight scenarios, i.e., Project Start, Status Reporting, Review and Actions for Scope Items, Review and Actions for Schedule Problems, Review and Actions for Quality Problems, Risk Management, Issue Management and Plan Change. As in the case of Project Planning section of 7.2, scenario descriptions in the subsequent subsections assume the use of common PROMCODE full server shared by the acquirer and the supplier. For non-shared environment, description will be given on the different portions when relevant.</p>
+<section id="project-start" class="level3" typeof="bibo:Chapter" resource="#project-start" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_project-start"><span class="secno">2.4.1 </span>Project Start</h4>
+<p>Project start scenario is the first step of the project execution and control use case. Systems and data flow of the scenario are described in <a href="#project-start-1" class="sec-ref"><span class="secno">4.3.2</span> <span class="sec-title">Project Start</span></a>.</p>
+<p><strong>Preconditions</strong></p>
+<p>A supplier may use a project management tool different from that of the acquirer. Each tool needs to convert project information to PROMCODE resources and should be able to enter PROMCODE resources to the PROMCODE server and to retrieve them from the server.</p>
+<p>Before the project starts, an acquirer and a supplier need to agree on rules and guidance to run and manage the project. This includes reporting frequency and timing, and criteria used for raising and managing issues and risks.</p>
+<p><strong>Scenario</strong></p>
+<ol type="1">
+<li><p>An acquirer fills in <code>actualStartDate</code> of the <code>Project</code> resource with the acquirer's project management tool and submits it to the PROMCODE server.</p></li>
+<li><p>The PROMCODE server updates the PROMCODE resource.</p></li>
+<li><p>A supplier retrieves the resource and imports the information to supplier's project management tool.</p></li>
+<li><p>The supplier starts execution and control of the project using its own project management tool that understands the information.</p></li>
+</ol>
+<p>In non-shared environment, sharing is done by first the acquirer publishing the information in its server and the supplier reading the information. Then, the supplier enters the information to its own server using the supplier's project management tool.</p>
+</section>
+<section id="status-reporting" class="level3" typeof="bibo:Chapter" resource="#status-reporting" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_status-reporting"><span class="secno">2.4.2 </span>Status Reporting</h4>
+<p>Status reporting scenario describes reporting activities that take place periodically at pre-agreed timing during the project execution. Reporting is done by using a <code>Report</code> resource that describes the project status against the <code>Plan</code> resource linked by the <code>correspondsTo</code> property. Based on the agreement between the acquirer and the supplier, a <code>Report</code> resource may describe the information of all the <code>ManagedItem</code> resources collected in the <code>Plan</code> resource, or may describe a subset of such <code>ManagedItem</code> resources. For the sake of simplicity, a <code>Report</code> resource that collects all the <code>ManagedItem</code> resources collected in the <code>Plan</code> resource is described in <a href="#systems-and-data-flow-for-scenarios" class="sec-ref"><span class="secno">4.</span> <span class="sec-title">Systems and Data Flow for Scenarios</span></a>. Details of systems and data flow of the status reporting scenario are described in <a href="#status-reporting-1" class="sec-ref"><span class="secno">4.3.3</span> <span class="sec-title">Status Reporting</span></a>.</p>
+<p><strong>Preconditions</strong></p>
+<p>The acquirer and the supplier agree on reporting information and its timing. Each time the supplier reports the information, a new <code>Report</code> resource is created in the PROMCODE server. The acquirer retrieves it to review the information. As in the previous sections, the acquirer and the supplier may use their own propriety project tools for their own management activities.</p>
+<p><strong>Scenario</strong></p>
+<ol type="1">
+<li><p>The supplier creates a <code>Report</code> resource at agreed timing based on the agreed plan. A <code>Report</code> resource collects a subset of the resources collected by the <code>Plan</code> resource with updated properties of some of the resources in the subset. Specifically, for <code>ScopeItem</code> resources, <code>actualSize</code> property might be calculated, for <code>WorkItem</code> resources, <code>actualStartDate</code> and <code>actualEndDate</code> properties might be updated, and for <code>Artifact</code> resources, the <code>Report</code> resource may include a set of <code>Measurement</code> resources that measure the <code>Artifact</code> resources. The supplier enters the <code>Report</code> resource into the PROMCODE server.</p></li>
+<li><p>The acquirer's project management tool retrieves the <code>Report</code> resource and the resources included in the <code>Report</code> resource from the PROMCODE server.</p></li>
+</ol>
+<p>In non-shared environment, this is done by the supplier creating a new <code>Report</code> resource into its own server, and the acquirer reading it. After the acquirer reads <code>Report</code> resource, a copy of the <code>Report</code> resource is created with <code>source</code> attribute, and values and properties of resources that are linked from the <code>Report</code> resource and are already in the acquirer's server are updated. The <code>source</code> attribute of such resources are used to map a copy resource to its original resource. Also, a copy of <code>Measurement</code> resource is created without <code>source</code> attribute in the acquirer's server for each <code>Measurement</code> resource in the <code>Report</code>.</p>
+</section>
+<section id="review-and-actions-for-scope-items" class="level3" typeof="bibo:Chapter" resource="#review-and-actions-for-scope-items" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_review-and-actions-for-scope-items"><span class="secno">2.4.3 </span>Review and Actions for Scope Items</h4>
+<p>Review and actions for scope items is concerned with activities during the project execution when the value of scope item size becomes calculated. Systems and data flow of the scenario are described in <a href="#review-and-actions-for-scope-items-1" class="sec-ref"><span class="secno">4.3.4</span> <span class="sec-title">Review and Actions for Scope Items</span></a></p>
+<p><strong>Preconditions</strong></p>
+<p>Status reporting is done from the supplier to the acquirer at pre-agreed timing.</p>
+<p><strong>Scenario</strong></p>
+<ol type="1">
+<li><p>The acquirer reviews the value of <code>actualSize</code> of each <code>ScopeItem</code> resource that is available from the <code>Report</code> resource, and compares it with the value of <code>plannedSize</code> of the <code>ScopeItem</code> resource.</p></li>
+<li><p>Based on the comparison of all such <code>ScopeItem</code> resources, the acquirer takes one of the following actions.</p>
+<ol type="1">
+<li><p>No formal action, and the project stays with the current plan.</p></li>
+<li><p>Escalate the situation to stakeholders for possible plan change. A plan change triggered from the change of a <code>ScopeItem</code> resource is likely to result in the change of a contract between the acquirer and the supplier with possible major impact on them. Therefore, the situation needs to be considered with extreme caution.</p></li>
+</ol></li>
+<li><p>If a plan change is necessary, it will trigger the scenario of the plan change. See details in the <a href="#plan-change" class="sec-ref"><span class="secno">2.4.8</span> <span class="sec-title">Plan Change</span></a> scenario.</p></li>
+</ol>
+</section>
+<section id="review-and-actions-for-schedule-problems" class="level3" typeof="bibo:Chapter" resource="#review-and-actions-for-schedule-problems" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_review-and-actions-for-schedule-problems"><span class="secno">2.4.4 </span>Review and Actions for Schedule Problems</h4>
+<p>Review and actions for schedule problem scenario is concerned with activities during the project execution that review and take actions on potential schedule problems. Systems and data flow of the scenario are described in <a href="#review-and-actions-for-schedule-problems-1" class="sec-ref"><span class="secno">4.3.5</span> <span class="sec-title">Review and Actions for Schedule Problems</span></a>.</p>
+<p><strong>Preconditions</strong></p>
+<p>Status reporting is done from the supplier to the acquirer at pre-agreed timing.</p>
+<p><strong>Scenario</strong></p>
+<ol type="1">
+<li><p>The acquirer reviews the difference between the previous <code>Report</code> resource and the current <code>Report</code> resource, and raises a concern if the following is observed.</p>
+<ul>
+<li><p>Condition 1: Progress is not sufficient.</p></li>
+<li><p>Condition 2: Risk of not meeting a schedule emerges with the current pace of progress. The acquirer may use past project data for risk identification.</p></li>
+</ul></li>
+<li><p>The acquirer interacts with the supplier on further update.</p>
+<ul>
+<li><p>Reasons for delay</p></li>
+<li><p>Outlook of meeting a schedule</p></li>
+</ul></li>
+<li><p>Based on the interaction, the acquirer takes one of the following actions.</p>
+<ol type="1">
+<li><p>No formal action, but continue to monitor the situation.</p></li>
+<li><p>Take an action to mitigate the problem raised by the supplier without plan change. This may include new risk to be identified that results in creation of a <code>Risk</code> resource.</p></li>
+<li><p>Escalate the situation to stakeholders for possible plan change.</p></li>
+</ol></li>
+<li><p>If a plan change is necessary, it will trigger the scenario of the plan change. See details in the <a href="#plan-change" class="sec-ref"><span class="secno">2.4.8</span> <span class="sec-title">Plan Change</span></a> scenario.</p></li>
+</ol>
+</section>
+<section id="review-and-actions-for-quality-problems" class="level3" typeof="bibo:Chapter" resource="#review-and-actions-for-quality-problems" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_review-and-actions-for-quality-problems"><span class="secno">2.4.5 </span>Review and Actions for Quality Problems</h4>
+<p>This scenario is concerned with activities during the project execution that review and take actions on potential quality problems. Systems and data flow of the scenario are described in <a href="#review-and-actions-for-quality-problems-1" class="sec-ref"><span class="secno">4.3.6</span> <span class="sec-title">Review and Actions for Quality Problems</span></a>.</p>
+<p><strong>Preconditions</strong></p>
+<p>Status reporting is done from suppliers to the acquirer at pre-agreed timing.</p>
+<p><strong>Scenario</strong></p>
+<ol type="1">
+<li><p>The acquirer compares the previous <code>Report</code> resource and current <code>Report</code> resource and reviews the difference.</p></li>
+<li><p>The acquirer raises a concern if the current level of quality is not sufficient and there is a risk of not meeting quality goals.</p></li>
+<li><p>The acquirer interacts with the supplier on further update.</p>
+<ol type="1">
+<li><p>Reasons of the current problem</p></li>
+<li><p>Outlook of meeting a goal</p></li>
+<li><p>Assess the impact to the overall project.</p></li>
+</ol></li>
+<li><p>Based on the interaction, the acquirer takes one of the following actions.</p>
+<ol type="1">
+<li><p>Stay with the current plan and monitor the situation.</p></li>
+<li><p>Take an action to mitigate the problem raised by the supplier without plan change. This may include new risk to be identified that results in creation of a <code>Risk</code> resource.</p></li>
+<li><p>Escalate the situation to stakeholders for possible plan change.</p></li>
+</ol></li>
+<li><p>If plan change is necessary, it will trigger the scenario of the plan change. See details in the <a href="#plan-change" class="sec-ref"><span class="secno">2.4.8</span> <span class="sec-title">Plan Change</span></a> scenario.</p></li>
+</ol>
+</section>
+<section id="risk-management" class="level3" typeof="bibo:Chapter" resource="#risk-management" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_risk-management"><span class="secno">2.4.6 </span>Risk Management</h4>
+<p>Risk is an event that may or may not happen in the future with adverse effect to the project. Risk may typically be concerned with project cost, project schedule, project scope, quality, and so forth. Systems and data flow of the scenario are described in <a href="#risk-management-1" class="sec-ref"><span class="secno">4.3.7</span> <span class="sec-title">Risk Management</span></a>.</p>
+<p><strong>Preconditions</strong></p>
+<p>Risks are examined by reviewing the information in previous and current <code>Report</code> resources including resources linked from the <code>Report</code> resources such as <code>ScopeItem</code> resources, <code>WorkItem</code> resources, <code>Artifact</code> resources and <code>Measurement</code> resources with their values of properties. The acquirer identifies a collection of risks to be managed in the project and maintains the collection with <code>RiskCollection</code> resource.</p>
+<p><strong>Scenario</strong></p>
+<ol type="1">
+<li><p>The acquirer evaluates each risk, such as cost overrun, schedule delay and shortage of skills for the project.</p></li>
+<li><p>The acquirer asks a supplier to create a <code>Risk</code> resource by examining the information contained in the previous and current <code>Report</code> resources in the PROMCODE server.</p></li>
+<li><p>The supplier creates a <code>Risk</code> resource for each identified risk and registers it in the <code>RiskCollection</code> resource in the PROMCODE server. The <code>Risk</code> resource has links to other resources that caused the risk to be raised.</p></li>
+<li><p>The supplier notifies the registration of <code>Risk</code> resources to the acquirer.</p></li>
+<li><p>The acquirer obtains the information on each <code>Risk</code> resource in the <code>RiskCollection</code> resource from the PROMCODE server.</p></li>
+<li><p>The acquirer reviews a risk represented by each <code>Risk</code> resource in the <code>RiskCollection</code> resource and creates a risk mitigation plan. A risk mitigation plan can include monitoring the situation, actions to remove or reduce the risk, or closure of the risk for now. <code>Risk</code> resources reviewed include all <code>Risk</code> resources including non-closed <code>Risk</code> resources registered at previous risk review activities.</p></li>
+</ol>
+<p>In non-shared environment, identifying, reporting and managing risks may be done by exchanging <code>Risk</code> and <code>Issue</code> resources.</p>
+</section>
+<section id="issue-management" class="level3" typeof="bibo:Chapter" resource="#issue-management" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_issue-management"><span class="secno">2.4.7 </span>Issue Management</h4>
+<p>In contrast to risk, issue is an event that already took place that requires attention and resolution to minimize negative impact to the project. Issue management scenario can take place after status reporting scenario, or it can take place on as needed basis during project execution. Systems and data flow of the scenario are described in <a href="#issue-management-1" class="sec-ref"><span class="secno">4.3.8</span> <span class="sec-title">Issue Management</span></a>.</p>
+<p><strong>Preconditions</strong></p>
+<p>The acquirer determines a collection of issues to be managed for the project and maintains the collection with <code>IssueCollection</code> resource.</p>
+<p><strong>Scenario</strong></p>
+<ol type="1">
+<li><p>The acquirer evaluates each issue and determines the issues to be managed in the project. The acquirer interacts with the supplier for the evaluation if necessary.</p></li>
+<li><p>The acquirer asks a supplier to create an <code>Issue</code> resource for each issue to be managed by examining the information contained in the previous and current <code>Report</code> resources in the PROMCODE server.</p></li>
+<li><p>The supplier creates <code>Issue</code> resources and registers them in the <code>IssueCollection</code> resource on the PROMCODE server. Each <code>Issue</code> resource has links to other resources that caused the issue to be raised.</p></li>
+<li><p>The supplier notifies the acquirer of the registration of the <code>Issue</code> resources.</p></li>
+<li><p>The acquirer obtains the information on each registered <code>Issue</code> resource in the <code>IssueCollection</code> resource from the PROMCODE server.</p></li>
+<li><p>The acquirer reviews the situation represented by each <code>Issue</code> resource in the <code>IssueCollection</code> resource and create an issue management plan to address it. An issue management plan can include mitigation actions, monitoring the situation, and closure. <code>Issue</code> resources to be reviewed include all non-closed <code>Issue</code> resources including <code>Issue</code> resources registered at previous issue review activities.</p></li>
+<li><p>An <code>Issue</code> resource is closed if the acquirer decides that neither resolution action nor monitoring is needed for it.</p></li>
+</ol>
+<p>Activities in non-shared environment are similar to those in Risk Management.</p>
+</section>
+<section id="plan-change" class="level3" typeof="bibo:Chapter" resource="#plan-change" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_plan-change"><span class="secno">2.4.8 </span>Plan Change</h4>
+<p>Plan change scenario occurs when change on some parts of a current plan becomes necessary. Typical cases may be a change on scope items, a change on work items, a change on artifacts, and a change on the collections of resources to be reported. Reasons for the change could be a change of requirements, possible schedule delay, and possible quality issues. Some of these changes might impact the project with the change such as <code>plannedEndDate</code> of the <code>Project</code> resource. Systems and data flow of the scenario are described in <a href="#plan-change-1" class="sec-ref"><span class="secno">4.3.9</span> <span class="sec-title">Plan Change</span></a>.</p>
+<p><strong>Preconditions</strong></p>
+<p>All stakeholders of the project agree on the change of a current project plan.</p>
+<p><strong>Scenario</strong></p>
+<ol type="1">
+<li><p>The acquirer decides to change a current plan. The acquirer notifies the supplier of the plan change and proposes a revised plan.</p></li>
+<li><p>A supplier reviews a revised plan. The acquirer interacts with the supplier for the change, and updates it if necessary.</p></li>
+<li><p>The acquirer and the supplier agree.</p></li>
+<li><p>The acquirer creates a new <code>Plan</code> resource to represent a revised plan and enters it to the PROMCODE server.</p></li>
+<li><p>A supplier retrieves the new <code>Plan</code> resource from the PROMCODE server.</p></li>
+</ol>
+</section>
+</section>
+<section id="project-closing" class="level2" typeof="bibo:Chapter" resource="#project-closing" rel="bibo:Chapter">
+<h3 aria-level="2" role="heading" id="h3_project-closing"><span class="secno">2.5 </span>Project Closing</h3>
+<p>The use case for project closing has a single scenario closes the project. Detailed sequence of operations is described in <a href="#project-closing-1" class="sec-ref"><span class="secno">4.3.10</span> <span class="sec-title">Project Closing</span></a>.</p>
+<p><strong>Preconditions</strong></p>
+<p>All the target of <code>Artifact</code> resources has been achieved. All the <code>Risk</code> resources and <code>Issue</code> resources are closed.</p>
+<p><strong>Scenario</strong></p>
+<ol type="1">
+<li><p>A supplier registers <code>actualEndDate</code> of the <code>Project</code> resource and <code>actualSize</code> of all the <code>ScopeItem</code> resources to the PROMCODE server.</p></li>
+<li><p>The supplier notifies the registration of the data to the acquirer.</p></li>
+<li><p>The acquirer obtains the published actual data from PROMCODE server.</p></li>
+<li><p>The acquirer preserves the whole project information for future work such as project analysis.</p></li>
+</ol>
+<p>In non-shared environment, the scenario is modified by the supplier publishing information into its own server and the acquirer retrieving it from the server.</p>
+</section>
+</section>
+<section id="an-implementation-of-the-promcode-specification-with-ldpc" class="level1" typeof="bibo:Chapter" resource="#an-implementation-of-the-promcode-specification-with-ldpc" rel="bibo:Chapter">
+<!--OddPage--><h2 aria-level="1" role="heading" id="h2_an-implementation-of-the-promcode-specification-with-ldpc"><span class="secno">3. </span>An Implementation of the PROMCODE specification with LDPC</h2>
+<p>This chapter describes one implementation that uses LDPC that accepts POST operations to create resources and that supports dynamic service discovery. Known existing implementations so far follow the implementation described here.</p>
+<p>The implementation introduces an LDP container for each PROMCODE resource type. Therefore, the following containers are implemented.</p>
+<p><em>ProjectContainer, ScopeItemContainer, WorkItemContainer, ArtifactContainer, MeasureContainer, MeasurementContainer, RiskContainer, IssueContainer, RiskCollectionContainer, IssueCollectionContainer, PlanContainer</em>, and <em>ReportContainer.</em></p>
+<p>There is no container for <em>ManagedItem</em> and <em>ManagedItemCollection</em>, since they are abstract types that define common attributes and properties for their subclass resource types.</p>
+<p>ProjectContainer is defined with the following shape.</p>
+<section id="projectcontainer" class="level3" typeof="bibo:Chapter" resource="#projectcontainer" rel="bibo:Chapter">
+<h3 aria-level="2" role="heading" id="h3_projectcontainer"><span class="secno">3.1 </span>ProjectContainer</h3>
+<p>A <code>ProjectContainer</code> resource is a container for a resource type <code>Project</code> resources. A <code>Project</code> resource can be created by sending an <code>HTTP POST</code> request to a <code>ProjectContainer</code> resource.</p>
+
+<ul>
+<li><strong>Name:</strong> <code>ProjectContainer</code></li>
+<li><strong>Type URI: </strong> <code>http://open-services.net/ns/promcode#ProjectContainer</code></li>
+<li><strong>Summary:</strong> Shape resource of a <code>ProjectContainer</code> resource.</li>
+
+</ul>
+
+
+<b>ProjectContainer Properties</b>
+
+<table class="simple">
+<thead>
+<tr>
+  <th><em>Prefixed Name</em></th>
+  <th><em>Occurs</em></th>
+  <th><em>Read-only</em></th>
+  <th><em>Value-type</em></th>
+  <th><em>Representation</em></th>
+  <th><em>Range</em></th>
+  <th><em>Description</em></th>
+</tr>
+</thead>
+<tbody>
+
+<tr>
+  <td><code>ldp:contains</code></td>
+  <td>Zero-or-many</td>
+  <td>unspecified</td>
+  <td>Resource</td>
+  <td>Reference</td>
+  <td><code>oslc_promcode:Project</code></td>
+  <td><code>ldp:contains</code> is a relation between a <code>ProjectContainer</code> resource and a <code>Project</code> resource.</td>
+</tr>
+
+<tr>
+  <td><code>rdf:type</code></td>
+  <td>One-or-many</td>
+  <td>unspecified</td>
+  <td>Resource</td>
+  <td>Reference</td>
+  <td><code>rdfs:Class</code></td>
+  <td>The resource type URIs.</td>
+</tr>
+
+</tbody></table>
+<p>All other containers are defined with the similar shape content.</p>
+</section>
+<section id="service-discovery" class="level2" typeof="bibo:Chapter" resource="#service-discovery" rel="bibo:Chapter">
+<h3 aria-level="2" role="heading" id="h3_service-discovery"><span class="secno">3.2 </span>Service Discovery</h3>
+<p>There are two approaches described in the OSLC Core Version 3.0 Discovery specification [<cite><a class="bibref" href="#bib-OSLCCore3-Discovery">OSLCCore3-Discovery</a></cite>].</p>
+<p class="conformance" strength="MUST">
+</p><p>Theimplementation supports the dynamic resource discovery, namely the dynamic incremental discovery as described in OSLC Core 3.0 [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>].</p>
+<section id="root-resource" class="level3" typeof="bibo:Chapter" resource="#root-resource" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_root-resource"><span class="secno">3.2.1 </span>Root Resource</h4>
+<p class="conformance" strength="MUST">
+<a href="#projectcontainer">ProjectContainer</a> resource as a root resource in the implementation. The <a href="#projectcontainer">ProjectContainer</a> resource is the <a href="http://www.w3.org/TR/ldp/#ldpc">LDP Container</a> for <a href="#project-1">Project</a> resources.
+</p>
+</section>
+<section id="ldp-containers" class="level3" typeof="bibo:Chapter" resource="#ldp-containers" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_ldp-containers"><span class="secno">3.2.2 </span>LDP Containers</h4>
+<p class="conformance" strength="MUST">
+When the implementation uses the dynamic incremental discovery, it <em class="rfc2119" title="MUST">MUST</em> provide a LDP container for each domain resource it supports.
+</p>
+<p>The diagram below illustrates the LDP containers and relationships with the PROMCODE resources.</p>
+<figure id="fig-containers">
+<img src="img/containers.png" width="100%">
+<figcaption>Fig. <span class="figno">3</span> <span class="fig-title">
+PROMCODE LDP Containers
+</span></figcaption>
+</figure>
+<p>Black boxes are domain resources and orange boxes are LDP container resources. To support this figure, ProjectContainer has additional properties. The implementation add a property such as <code>planContainer</code> to link to the container that supports the resources of that type such as <code>Plan</code> resource.</p>
+<!--
+In addition to these resource shapes, there are two additional resource shape definitions: [ManagedItem](#manageditem) and [ManagedItemCollection](#manageditemcollection). These are used only as resource shapes that abstract common properties of other resource shapes.  Therefore, Fig. 7 does not contain these "abstract" resources.
+-->
+<p>All PROMCODE LDP containers <em class="rfc2119" title="MUST">MUST</em> be <a href="http://www.w3.org/TR/ldp/#ldpbc">LDP Basic Containers</a>.</p>
+</section>
+<section id="discovery" class="level3" typeof="bibo:Chapter" resource="#discovery" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_discovery"><span class="secno">3.2.3 </span>Discovery</h4>
+<p>Steps with dynamic incremental discovery proceed as follows. A PROMCODE client sends an HTTP request to a PROMCODE server to access the <a href="#projectcontainer">ProjectContainer</a>, the top-level resource the server manages. After getting a list of [Project] resources from the container, it can select the [Project] resource of interest. Then, the client can determine if there is a link from the [Project] resource to each of container resources as in <a href="#fig-containers" class="fig-ref">Fig. <span class="figno">3</span> <span class="fig-title">
+PROMCODE LDP Containers
+</span></a>. If a link to a container exists, resources created by the container are supported by the server. If not, the resources are not supported. Once the existence of each container is assured, the client can send an HTTP OPTIONS message to the container to get a list of all the services supported by the container. Similarly, once a domain resource is created, the client can send an HTTP OPTIONS message to the resource to get a list of all the services supported by the resource. In this way, a PROMCODE client communicates with a PROMCODE server to get the information on all the resource types the server supports and all the services supported for each of such resource types.</p>
+<!--
+# Conformance{#conformance}
+
+## Conformance Targets
+The PROMCODE specification is based on [[!OSLCCore3]], and therefore both PROMCODE servers and clients MUST conform to OSLC servers and clients defined in [[!OSLCCore3]].
+
+## PROMCODE Server
+Chapters 5 and 6 define resources that represent a comprehensive range of activities in project management. In practice, it is common that some subset of resources is used in project management. To address the situation, conformance level is introduced. 
+
+
+A PROMCODE server is a *basic server* if it satisfies the following.
+
+*   It conforms to OSLC Server as defined in [[OSLCCore3]].
+*   The server supports Project resources.
+*   If the server supports LDP containers, it implements ProjectContainer. 
+*   It supports 'MUST'-level resource operations of all the resources implemented as described in Chapters 5 and 6. 
+
+
+A PROMOCODE server is a *standard resource server*, or *standard server* for short, if it is a *basic server* that implements at least ScopeItem, WorkItem, Artifact, Plan, Report, Measure and Measurement resources. 
+
+
+A PROMOCODE server is a *full server* if it is a *basic server* and implements all the domain resources and their 'MUST'-level operations defined in Chapters 5 and 6.  If the server supports LDP containers, it must also implement all the container resources and their operations in Chapters 5 and 6.
+
+
+## PROMCODE Client
+A PROMCODE client conforms this specification if it satisfies the following.
+
+*   It conforms to OSLC Client as defined in [[OSLCCore3]].
+*   It implements all of 'MUST'-level client side resource operations as defined in Chapter 6 for the resources used by the client. These operations are used for using resource operations of resources supported by a PROMCODE server.
+
+
+
+## Conformance Clauses
+
+The following table summarizes the conformance clauses.
+
+-->
+</section>
+</section>
+</section>
+<section id="systems-and-data-flow-for-scenarios" class="level1" typeof="bibo:Chapter" resource="#systems-and-data-flow-for-scenarios" rel="bibo:Chapter">
+<!--OddPage--><h2 aria-level="1" role="heading" id="h2_systems-and-data-flow-for-scenarios"><span class="secno">4. </span>Systems and Data Flow for Scenarios</h2>
+<p>This chapter describes detailed flows of activities including sequential diagrams among tools and users for each use case scenario described in Chapter 1 for the implementation described in Chapter 2.</p>
+<section id="tools" class="level2" typeof="bibo:Chapter" resource="#tools" rel="bibo:Chapter">
+<h3 aria-level="2" role="heading" id="h3_tools"><span class="secno">4.1 </span>Tools</h3>
+<p>In this chapter, the following tools are used to illustrate the systems and data flow sequences.</p>
+<dl>
+<dt>PROMCODE server</dt>
+<dd>A PROMCODE full server that supports OSLC PROMCODE services defined in the PROMCODE Specification. In addition to being a full server, the server also supports the POST and PUT methods to create and update PROMCODE resources as explained in <a href="#environment-for-use-cases" class="sec-ref"><span class="secno">2.2</span> <span class="sec-title">Environment for Use Cases</span></a>. For creation of resources, the server supports LDP containers. The LDP container of the Project resource can be retrieved by getting /pm URL of the server. LDP containers for other PROMCODE resources can be retrieved from the Project resource. For example:
+</dd>
+</dl>
+<div class="example"><div class="example-title"><span>Example 1</span>: Example of a Project resource which contains LDP containers of PROMCODE Resources</div><pre class="example"><code>&lt;http://example.com/pm/projects/100&gt;
+  a oslc_promcode:Project ;
+  dcterms:identifier "100" ;
+  dcterms:title "PJ1" ;
+  oslc_promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
+  oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
+  oslc_promcode:metricOfScopeItemSize &lt;http://example.com/metric#FunctionSize&gt; ;
+  oslc_promcode:unitOfScopeItemSize &lt;http://example.com/unit#FunctionPoint&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/planContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/reportContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/scopeItemContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/workItemContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/artifactContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/measurementContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/measureContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/riskContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/issueContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/riskCollectionContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/issueCollectionContainer&gt; .
+</code></pre></div>
+<p>Both the acquirer and the supplier have an access to the common PROMCODE server. <br> <br></p>
+<dl>
+<dt>PROMCODE client</dt>
+<dd>A PROMCODE client that provides the user with the capability of invoking the following operations. The acquirer and the supplier must install a PROMCODE client in each environment:
+</dd>
+</dl>
+<ul>
+<li>Create a project and a plan</li>
+<li>Update a project</li>
+<li>Update a plan</li>
+<li>Create a report</li>
+<li>Update a report</li>
+<li>List projects</li>
+<li>List plans of a project</li>
+<li>Create a risk collection</li>
+<li>Create a risk</li>
+<li>Close a risk</li>
+<li>Create an issue collection</li>
+<li>Create an issue</li>
+<li>Close an issue</li>
+</ul>
+</section>
+<section id="assumption-precondition" class="level2" typeof="bibo:Chapter" resource="#assumption-precondition" rel="bibo:Chapter">
+<h3 aria-level="2" role="heading" id="h3_assumption-precondition"><span class="secno">4.2 </span>Assumption (Precondition)</h3>
+<ul>
+<li>Initial <code>ScopeItem</code>, <code>WorkItem</code> and <code>Artifact</code> have already been defined as a result of prior agreement between the acquirer and the supplier.</li>
+<li><code>Metric</code> and <code>Unit</code> for <code>metricOfScopeItemSize</code> and <code>unitOfScopeItemSize</code> of the project have been defined as in the following example.</li>
+<li><code>Metric</code> and <code>Unit</code> for <code>Measure</code> of each <code>Artifact</code> have been defined as in the following examples.</li>
+</ul>
+<div class="example"><div class="example-title"><span>Example 2</span>: ScopeItemSize</div><pre class="example"><code>Metric: http://example.com/metric#FunctionSize
+Unit: http://example.com/unit#FunctionPoint</code></pre></div>
+<div class="example"><div class="example-title"><span>Example 3</span>: Measure for Source Code artifact</div><pre class="example"><code>Metric: http://example.com/metric#Sloc
+Unit: http://example.com/unit#Loc</code></pre></div>
+<div class="example"><div class="example-title"><span>Example 4</span>: Measure for Test Case artifact</div><pre class="example"><code>Metric: http://example.com/metric#Defects
+Unit: http://example.com/unit#Defect</code></pre></div>
+<ul>
+<li>Status values for <code>Issue</code> and <code>Risk</code> resources have been defined as in the following example.</li>
+</ul>
+<div class="example"><div class="example-title"><span>Example 5</span>: Status for Issue and Risk</div><pre class="example"><code>Status Value: http://example.com/project/status#open
+Status Value: http://example.com/project/status#inprogress
+Status Value: http://example.com/project/status#closed</code></pre></div>
+</section>
+<section id="scenarios" class="level2" typeof="bibo:Chapter" resource="#scenarios" rel="bibo:Chapter">
+<h3 aria-level="2" role="heading" id="h3_scenarios"><span class="secno">4.3 </span>Scenarios</h3>
+<section id="project-planning-1" class="level3" typeof="bibo:Chapter" resource="#project-planning-1" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_project-planning-1"><span class="secno">4.3.1 </span>Project Planning</h4>
+<p>This scenario illustrates how the PROMCODE services can be used in the process of project planning. The corresponding use case scenario is described in <a href="#project-planning" class="sec-ref"><span class="secno">2.3</span> <span class="sec-title">Project Planning</span></a>.</p>
+<p>Project planning is the first phase in the lifecycle of a project.</p>
+<section id="scenario" class="level4" typeof="bibo:Chapter" resource="#scenario" rel="bibo:Chapter">
+<h5 aria-level="4" role="heading" id="h5_scenario"><span class="secno">4.3.1.1 </span>Scenario</h5>
+<p>The first step of project planning is to create a <code>Project</code> resource and a <code>Plan</code> resource on the PROMCODE server through the PROMCODE client.</p>
+<ol type="1">
+<li><p>The acquirer executes "Create a project and a plan" operation and enters the following information into the PROMCDE client.</p>
+<ul>
+<li><p>Project name : "PJ1"</p></li>
+<li><p>Plan name : "PN1"</p></li>
+<li><p>Planned start date : "2017/3/1"</p></li>
+<li><p>Planned end date: "2017/12/31"</p></li>
+<li><p>Metric and Unit linked from the project : "Function Size" and "1 Function Point".</p></li>
+</ul></li>
+<li><p>The PROMCODE client submits an HTTP GET request to the PROMCODE Sever and retrieves the <code>ProjectContainer</code> resource. A <code>ProjectContainer</code> resource has already been created in the beginning by default.</p></li>
+</ol>
+<div class="example"><div class="example-title"><span>Example 6</span>: Request - retrieving a LDP container for the Project resource</div><pre class="example"><code>GET /pm/ HTTP/1.1
+Host: example.com
+Accept: text/turtle</code></pre></div>
+<div class="example"><div class="example-title"><span>Example 7</span>: Response - retrieving a LDP container for the Project resource</div><pre class="example"><code>HTTP/1.1 200 OK 
+Content-Type: text/turtle; charset=UTF-8
+Link: &lt;http://www.w3.org/ns/ldp#BasicContainer&gt;; rel="type", &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
+Allow: OPTIONS,HEAD,GET,POST,PUT,PATCH
+Accept-Post: text/turtle, application/ld+json
+Content-Length: 250
+ETag: W/'123456780'
+
+@prefix dcterms: &lt;http://purl.org/dc/terms/&gt;.
+@prefix ldp: &lt;http://www.w3.org/ns/ldp#&gt;.
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+
+    
+&lt;http://example.com/pm/&gt; a ldp:Container, ldp:BasicContainer .</code></pre></div>
+<ol type="1">
+<li><p>The PROMCODE client creates the content of the new <code>Project</code> resource to be created with title "PJ1" in RDF (e.g. Turtle format) with the information set in step 1.</p></li>
+<li><p>The PROMCODE client submits an HTTP POST request with the content created in step 3 to the LDP container URL for the Project resource.</p></li>
+</ol>
+<div class="example"><div class="example-title"><span>Example 8</span>: Request - creating a Project resource</div><pre class="example"><code>POST /pm/ HTTP/1.1
+Host: example.com
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
+Content-Type: text/turtle
+
+@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+
+&lt;&gt;
+  a oslc_promcode:Project ;
+  dcterms:title "PJ1" ;
+  oslc_promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
+  oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
+  oslc_promcode:metricOfScopeItemSize &lt;http://example.com/metric#FunctionSize&gt; ;
+  oslc_promcode:unitOfScopeItemSize &lt;http://example.com/unit#FunctionPoint&gt; .</code></pre></div>
+<ol type="1" start="5">
+<li>The PROMCODE server creates <code>Project</code> resource PJ1 and returns the URL to the PROMCODE client.</li>
+</ol>
+<div class="example"><div class="example-title"><span>Example 9</span>: Response - creating a Project resource</div><pre class="example"><code>HTTP/1.1 201 Created
+Location: http://example.com/pm/projects/100
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
+Content-Length: 0 </code></pre></div>
+<ol type="1" start="6">
+<li>The PROMCODE client submits an HTTP GET request to the PROMCODE server, retrieves PJ1, and extracts containers.</li>
+</ol>
+<div class="example"><div class="example-title"><span>Example 10</span>: Request - container retrieval after resource created</div><pre class="example"><code>GET /pm/projects/100 HTTP/1.1
+Host: example.com
+Accept: text/turtle</code></pre></div>
+<div class="example"><div class="example-title"><span>Example 11</span>: Response - container retrieval after resource created</div><pre class="example"><code>HTTP/1.1 200 OK 
+Content-Type: text/turtle; charset=UTF-8
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
+Allow: OPTIONS,HEAD,GET,PUT,PATCH,DELETE
+Accept-Post: text/turtle, application/ld+json
+Content-Length: 250
+ETag: W/'123456781'
+
+@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+
+&lt;http://example.com/pm/projects/100&gt;
+  a oslc_promcode:Project ;
+  dcterms:identifier "100" ;
+  dcterms:title "PJ1" ;
+  oslc_promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
+  oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
+  oslc_promcode:metricOfScopeItemSize &lt;http://example.com/metric#FunctionSize&gt; ;
+  oslc_promcode:unitOfScopeItemSize &lt;http://example.com/unit#FunctionPoint&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/planContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/reportContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/scopeItemContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/workItemContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/artifactContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/measurementContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/measureContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/riskContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/issueContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/riskCollectionContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/issueCollectionContainer&gt; .
+</code></pre></div>
+<ol type="1" start="7">
+<li><p>The PROMCODE client creates the content of the new <code>Plan</code> resource with title "PN1" in RDF with the information set in step 1.</p></li>
+<li><p>The PROMCODE client submits an HTTP POST request with the content created in step 7 to the LDP container URL for the Project resource.</p></li>
+</ol>
+<div class="example"><div class="example-title"><span>Example 12</span>: Request - creating a Plan resource</div><pre class="example"><code>POST /pm/projects/100/planContainer HTTP/1.1
+Host: example.com
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
+Content-Type: text/turtle
+
+@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+
+&lt;&gt;
+  a oslc_promcode:Plan ;
+  dcterms:title "PN1" ;
+  oslc_promcode:belongsTo &lt;http://example.com/pm/projects/100&gt; .</code></pre></div>
+<ol type="1" start="9">
+<li>The PROMCODE server creates <code>Plan</code> PN1, and returns its URL to the acquirer.</li>
+</ol>
+<div class="example"><div class="example-title"><span>Example 13</span>: Response - creating a Plan resource</div><pre class="example"><code>HTTP/1.1 201 Created
+Location: http://example.com/pm/plans/200
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
+Content-Length: 0 </code></pre></div>
+<p>The next step is to create <code>ScopeItem</code> resources, <code>WorkItem</code> resources, and <code>Artifact</code> resources for the <code>Plan</code> resource PN1.</p>
+<ol type="1" start="10">
+<li>The acquirer creates all <code>ScopeItem</code> resources, <code>WorkItem</code> resources, and <code>Artifact</code> resources for PN1. In many cases, information on these resources and their relationships is summarized with spreadsheet like the following. <br> A color in the heading rows indicates the type of resources described by each column; green for <code>ScopeItem</code> resources, orange for <code>Artifact</code> resources and blue for <code>WorkItem</code> resources. In this sample spreadsheet, a very simple case is considered in which a single <code>Artifact</code> is produced for each <code>ScopeItem</code>, i.e., there is a single <code>Artifact</code> resource that is linked to each <code>ScopeItem</code> resource with <code>producedFor</code> link. Similarly, for each <code>ScopeItem</code> resource and therefore for each <code>Artifact</code> resource, it is assumed that there is a single coding <code>WorkItem</code> resource and also a single testing <code>WorkItem</code> resource, respectively. Then, an entire row that has a <code>ScopeItem</code> resource also contains the <code>Artifact</code> resource that are linked to the <code>ScopeItem</code> resource, and two <code>WorkItem</code> resources that are linked to the <code>Artifact</code> resource, i.e., the <code>WorkItem</code> resource for testing and the <code>WorkItem</code> resource for unit test.</li>
+</ol>
+<figure id="fig-data-xls">
+<img src="img/data-xls.png" style="width:100%">
+<figcaption>Fig. <span class="figno">4</span> <span class="fig-title">
+Data in the PROMCODE client
+</span></figcaption>
+</figure>
+<ol type="1" start="11">
+<li>The PROMCODE client submits an HTTP GET request to the PROMCODE server to retrieve PN1 and the associated <code>Project</code> resource PJ1. PROMCODE client then extracts URLs to the containers stored in PJ1.</li>
+</ol>
+<div class="example"><div class="example-title"><span>Example 14</span>: Request - retrieving Plan resource PN1</div><pre class="example"><code>GET /pm/plans/200 HTTP/1.1
+Host: example.com
+Accept: text/turtle</code></pre></div>
+<div class="example"><div class="example-title"><span>Example 15</span>: Response - retrieving Plan resource PN1</div><pre class="example"><code>HTTP/1.1 200 OK 
+Content-Type: text/turtle; charset=UTF-8
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
+Allow: OPTIONS,HEAD,GET,PUT,PATCH,DELETE
+Accept-Post: text/turtle, application/ld+json
+Content-Length: 250
+ETag: W/'123456782'
+
+@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+
+&lt;http://example.com/pm/plans/200&gt;
+  a oslc_promcode:Plan ;
+  dcterms:identifier "200" ;
+  dcterms:title "PN1" ;
+  oslc_promcode:belongsTo &lt;http://example.com/pm/projects/100&gt; .</code></pre></div>
+<div class="example"><div class="example-title"><span>Example 16</span>: Request - retrieving project PJ1</div><pre class="example"><code>GET /pm/projects/100 HTTP/1.1
+Host: example.com
+Accept: text/turtle</code></pre></div>
+<div class="example"><div class="example-title"><span>Example 17</span>: Response - retrieving project PJ1</div><pre class="example"><code>HTTP/1.1 200 OK 
+Content-Type: text/turtle; charset=UTF-8
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
+Allow: OPTIONS,HEAD,GET,PUT,PATCH,DELETE
+Accept-Post: text/turtle, application/ld+json
+Content-Length: 250
+ETag: W/'123456781'
+
+@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+
+&lt;http://example.com/pm/projects/100&gt;
+  a oslc_promcode:Project ;
+  dcterms:identifier "100" ;
+  dcterms:title "PJ1" ;
+  oslc_promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
+  oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
+  oslc_promcode:metricOfScopeItemSize &lt;http://example.com/metric#FunctionSize&gt; ;
+  oslc_promcode:unitOfScopeItemSize &lt;http://example.com/unit#FunctionPoint&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/planContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/reportContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/scopeItemContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/workItemContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/artifactContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/measurementContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/measureContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/riskContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/issueContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/riskCollectionContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/issueCollectionContainer&gt; .
+</code></pre></div>
+<ol type="1">
+<li><p>The PROMCODE client converts the contents to <code>ScopeItem</code> resources, <code>WorkItem</code> resources, and <code>Artifact</code> resources in RDF. The PROMCODE client also creates the contents of <code>Measure</code> resources in RDF that will be linked from each <code>Artifact</code> resource by its <code>targets</code> property with inline representation.</p></li>
+<li><p>The PROMCODE client submits a set of HTTP POST requests to containers to create <code>ScopeItem</code> resources, <code>WorkItem</code> resources, and <code>Artifact</code> resources. The PROMCODE server creates these <code>ScopeItem</code> resources, <code>WorkItem</code> resources, and <code>Artifact</code> resources, and returns the URLs to the PROMCODE client.</p></li>
+</ol>
+<p>The following code shows an example for each resource type.</p>
+<div class="example"><div class="example-title"><span>Example 18</span>: Request - creating a ScopeItem resource</div><pre class="example"><code>POST /pm/projects/100/scopeItemContainer HTTP/1.1
+Host: example.com
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
+Content-Type: text/turtle
+
+@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+
+&lt;&gt;
+  a oslc_promcode:ScopeItem ;
+  dcterms:title "SI1" ;
+  dcterms:description "UI for making a reservation" ;
+  oslc_promcode:plannedSize "20" .</code></pre></div>
+<div class="example"><div class="example-title"><span>Example 19</span>: Response - creating a ScopeItem resource</div><pre class="example"><code>HTTP/1.1 201 Created
+Location: http://example.com/pm/scopeitems/1010
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
+Content-Length: 0 </code></pre></div>
+<div class="example"><div class="example-title"><span>Example 20</span>: Request - creating a Measure resource</div><pre class="example"><code>POST /pm/projects/100/measureContainer HTTP/1.1
+Host: example.com
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
+Content-Type: text/turtle
+
+@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+
+&lt;&gt;
+  a oslc_promcode:Measure ;
+  dcterms:title "ME1" ;
+  dcterms:description "Code size (kloc)" ;
+  oslc_promcode:valueOfMeasure "10" ;
+  oslc_promcode:metricOfMeasure &lt;http://example.com/metric#Sloc&gt; ;
+  oslc_promcode:unitOfMeasure &lt;http://example.com/unit#Loc&gt; .</code></pre></div>
+<div class="example"><div class="example-title"><span>Example 21</span>: Response - creating a Measure resource</div><pre class="example"><code>HTTP/1.1 201 Created
+Location: http://example.com/pm/measures/6010
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
+Content-Length: 0 </code></pre></div>
+<div class="example"><div class="example-title"><span>Example 22</span>: Request - creating an Artifact resource</div><pre class="example"><code>POST /pm/projects/100/artifactContainer HTTP/1.1
+Host: example.com
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
+Content-Type: text/turtle
+
+@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+
+&lt;&gt;
+  a oslc_promcode:Artifact ;
+  dcterms:title "AR1" ;
+  dcterms:description "Source Code for UI for making a reservation" ;
+  oslc_promcode:producedFor &lt;http://example.com/pm/scopeitem/1010&gt; ;
+  oslc_promcode:targets &lt;http://example.com/pm/measures/6010&gt;, &lt;http://example.com/pm/measures/6011&gt; .</code></pre></div>
+<div class="example"><div class="example-title"><span>Example 23</span>: Response - creating an Artifact resource</div><pre class="example"><code>HTTP/1.1 201 Created
+Location: http://example.com/pm/artifacts/2010
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
+Content-Length: 0 </code></pre></div>
+<div class="example"><div class="example-title"><span>Example 24</span>: Request - creating a WorkItem resource</div><pre class="example"><code>POST /pm/projects/100/workItemContainer HTTP/1.1
+Host: example.com
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
+Content-Type: text/turtle
+
+@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+
+&lt;&gt;
+  a oslc_promcode:WorkItem ;
+  dcterms:title "WI1" ;
+  dcterms:description "Implement UI for making a reservation" ;
+  oslc_promcode:plannedStartDate "2017-03-05T09:00:00Z" ;
+  oslc_promcode:plannedEndDate "2017-03-31T18:00:00Z" ;
+  oslc_promcode:requiredBy &lt;http://example.com/pm/artifacts/2010&gt; .</code></pre></div>
+<div class="example"><div class="example-title"><span>Example 25</span>: Response - creating a WorkItem resource</div><pre class="example"><code>HTTP/1.1 201 Created
+Location: http://example.com/pm/workitems/3010
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
+Content-Length: 0 </code></pre></div>
+<ol type="1">
+<li><p>The PROMCODE client adds <code>ScopeItem</code> resources, <code>WorkItem</code> resources, and <code>Artifact</code> resources as the values of <code>collects</code> property of <code>Plan</code> resource PN1 so that the supplier can retrieve the information on these resources from PN1.</p></li>
+<li><p>The PROMCODE client submits an HTTP PUT request to update PN1.</p></li>
+</ol>
+<div class="example"><div class="example-title"><span>Example 26</span>: Request - updating Plan resource PN1</div><pre class="example"><code>PUT /pm/plans/200 HTTP/1.1
+Host: example.com
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
+Content-Type: text/turtle
+If-Match: W/'123456782'
+
+@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+
+&lt;http://example.com/pm/plans/200&gt;
+  a oslc_promcode:Plan ;
+  dcterms:identifier "200" ;
+  dcterms:title "PN1" ;
+  oslc_promcode:belongsTo &lt;http://example.com/pm/projects/100&gt; ;
+  oslc_promcode:collects &lt;http://example.com/pm/scopeitems/1010&gt;, &lt;http://example.com/pm/scopeitems/1011&gt;, 
+                &lt;http://example.com/pm/artifacts/2010&gt;, &lt;http://example.com/pm/artifacts/2011&gt;,
+                &lt;http://example.com/pm/workitems/3010&gt;, &lt;http://example.com/pm/workitems/3011&gt;,
+                &lt;http://example.com/pm/workitems/3012&gt;, &lt;http://example.com/pm/workitems/3013&gt; .</code></pre></div>
+<div class="example"><div class="example-title"><span>Example 27</span>: Response - updating Plan resource PN1</div><pre class="example"><code>HTTP/1.1 204 No Content 
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type" 
+ETag: W/'123456783'</code></pre></div>
+<ol type="1" start="16">
+<li>The acquirer notifies the supplier of the URL of PN1 for a review by the supplier.</li>
+</ol>
+</section>
+<section id="summary-sequence-diagram" class="level4" typeof="bibo:Chapter" resource="#summary-sequence-diagram" rel="bibo:Chapter">
+<h5 aria-level="4" role="heading" id="h5_summary-sequence-diagram"><span class="secno">4.3.1.2 </span>Summary Sequence Diagram</h5>
+<p>The following sequence diagram summarizes Project Planning scenario:</p>
+<figure id="fig-project-planning">
+<img src="img/project-planning-with-promcode.png" style="width:90%">
+<figcaption>Fig. <span class="figno">5</span> <span class="fig-title">
+Project Planning
+</span></figcaption>
+</figure>
+</section>
+</section>
+<section id="project-start-1" class="level3" typeof="bibo:Chapter" resource="#project-start-1" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_project-start-1"><span class="secno">4.3.2 </span>Project Start</h4>
+<p>This scenario illustrates how the PROMCODE services can be used for starting a project. The corresponding use case scenario is described in <a href="#project-start" class="sec-ref"><span class="secno">2.4.1</span> <span class="sec-title">Project Start</span></a>.</p>
+<p>Project start is the first phase of the project execution and control use case.</p>
+<section id="scenario-1" class="level4" typeof="bibo:Chapter" resource="#scenario-1" rel="bibo:Chapter">
+<h5 aria-level="4" role="heading" id="h5_scenario-1"><span class="secno">4.3.2.1 </span>Scenario</h5>
+<p>The first step of project start is to set the actual start date of <code>Project</code> resource PJ1.</p>
+<ol type="1">
+<li><p>The acquirer sets the URL of PJ1 to the PROMCODE client.</p></li>
+<li><p>The PROMCODE client submits an HTTP GET request to the PROMCODE server and retrieves PJ1.</p></li>
+<li><p>The acquirer executes "Update a project" operation and sets the actual start date with the PROMCODE client.</p></li>
+<li><p>The PROMCODE client submits an HTTP PUT request to the PROMCODE server.</p></li>
+</ol>
+<div class="example"><div class="example-title"><span>Example 28</span>: Request - updating Project resource PJ1</div><pre class="example"><code>PUT http://example.com/pm/projects/100 HTTP/1.1
+Host: example.com
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
+Content-Type: text/turtle
+If-Match: W/'123456781'
+
+@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+
+&lt;http://example.com/pm/projects/100&gt;
+  a oslc_promcode:Project ;
+  dcterms:identifier "100" ;
+  dcterms:title "PJ1" ;
+  oslc_promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
+  oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
+  oslc_promcode:actualStartDate "2017-03-01T00:00:00Z" ;
+  oslc_promcode:metricOfScopeItemSize &lt;http://example.com/metric#FunctionSize&gt; ;
+  oslc_promcode:unitOfScopeItemSize &lt;http://example.com/unit#FunctionPoint&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/planContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/reportContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/scopeItemContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/workItemContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/artifactContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/measurementContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/measureContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/riskContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/issueContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/riskCollectionContainer&gt; ;
+  ldp:BasicContainer &lt;http://example.com/pm/projects/100/issueCollectionContainer&gt; .</code></pre></div>
+<div class="example"><div class="example-title"><span>Example 29</span>: Response - updating Project resource PJ1</div><pre class="example"><code>HTTP/1.1 204 No Content 
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type" 
+ETag: W/'123456784'</code></pre></div>
+<ol type="1" start="5">
+<li>The acquirer notifies the supplier of the URL of PN1 to review it.</li>
+</ol>
+<p>When the supplier receives the notification from the acquirer, the supplier reviews <code>Plan</code> resource PN1 using PROMCODE client and starts its execution.</p>
+<ol type="1" start="6">
+<li><p>The supplier sets the URL of PN1 to the PROMCODE client.</p></li>
+<li><p>The PROMCODE client submits an HTTP GET request to the PROMCODE server and retrieves PN1.</p></li>
+</ol>
+<div class="example"><div class="example-title"><span>Example 30</span>: Request - retrieving Plan resource PN1</div><pre class="example"><code>GET /pm/plans/200 HTTP/1.1
+Host: example.com
+Accept: text/turtle</code></pre></div>
+<div class="example"><div class="example-title"><span>Example 31</span>: Response - retrieving Plan resource PN1</div><pre class="example"><code>HTTP/1.1 200 OK 
+Content-Type: text/turtle; charset=UTF-8
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
+Allow: OPTIONS,HEAD,GET,PUT,PATCH,DELETE
+Accept-Post: text/turtle, application/ld+json
+Content-Length: 250
+ETag: W/'123456783'
+
+@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+
+&lt;http://example.com/pm/plans/200&gt;
+  a oslc_promcode:Plan ;
+  dcterms:identifier "200" ;
+  dcterms:title "PN1" ;
+  oslc_promcode:belongsTo &lt;http://example.com/pm/projects/100&gt; ;
+  oslc_promcode:collects &lt;http://example.com/pm/scopeitems/1010&gt;, &lt;http://example.com/pm/scopeitems/1011&gt;,
+                &lt;http://example.com/pm/artifacts/2010&gt;, &lt;http://example.com/pm/artifacts/2011&gt;,
+                &lt;http://example.com/pm/workitems/3010&gt;, &lt;http://example.com/pm/workitems/3011&gt;,
+                &lt;http://example.com/pm/workitems/3012&gt;, &lt;http://example.com/pm/workitems/3013&gt; .</code></pre></div>
+<ol type="1" start="8">
+<li>The PROMCODE client submits an HTTP GET request to the PROMCODE server and retrieves <code>ScopeItem</code> resources for <code>Plan</code> resource PN1.</li>
+</ol>
+<div class="example"><div class="example-title"><span>Example 32</span>: Request - retrieving a ScopeItem resource</div><pre class="example"><code>GET /pm/scopeitems/1010 HTTP/1.1
+Host: example.com
+Accept: text/turtle</code></pre></div>
+<div class="example"><div class="example-title"><span>Example 33</span>: Response - retrieving a ScopeItem resource</div><pre class="example"><code>HTTP/1.1 200 OK 
+Content-Type: text/turtle; charset=UTF-8
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
+Allow: OPTIONS,HEAD,GET,PUT,PATCH,DELETE
+Accept-Post: text/turtle, application/ld+json
+Content-Length: 250
+ETag: W/'123456785'
+
+@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+
+&lt;http://example.com/pm/scopeitems/1010&gt;
+  a oslc_promcode:ScopeItem ;
+  dcterms:title "SI1" ;
+  dcterms:description "UI for making a reservation" ;
+  oslc_promcode:plannedSize "20" .</code></pre></div>
+<ol type="1" start="9">
+<li>The supplier reviews the plan PN1 and starts its execution.</li>
+</ol>
+</section>
+<section id="summary-sequence-diagram-1" class="level4" typeof="bibo:Chapter" resource="#summary-sequence-diagram-1" rel="bibo:Chapter">
+<h5 aria-level="4" role="heading" id="h5_summary-sequence-diagram-1"><span class="secno">4.3.2.2 </span>Summary Sequence Diagram</h5>
+<p>The following sequence diagram summarizes Project Start scenario:</p>
+<figure id="fig-project-start">
+<img src="img/project-start-with-promcode.png" style="width:90%">
+<figcaption>Fig. <span class="figno">6</span> <span class="fig-title">
+Project Start
+</span></figcaption>
+</figure>
+</section>
+</section>
+<section id="status-reporting-1" class="level3" typeof="bibo:Chapter" resource="#status-reporting-1" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_status-reporting-1"><span class="secno">4.3.3 </span>Status Reporting</h4>
+<p>This scenario illustrates how the PROMCODE services can be used in the process of status reporting. The corresponding use case scenario is described in <a href="#status-reporting" class="sec-ref"><span class="secno">2.4.2</span> <span class="sec-title">Status Reporting</span></a>.</p>
+<section id="scenario-2" class="level4" typeof="bibo:Chapter" resource="#scenario-2" rel="bibo:Chapter">
+<h5 aria-level="4" role="heading" id="h5_scenario-2"><span class="secno">4.3.3.1 </span>Scenario</h5>
+<p>First, the supplier retrieves <code>Plan</code> resource PN1 and <code>ScopeItem</code> resources, <code>WorkItem</code> resources and <code>Artifact</code> resources that are collected in PN1.</p>
+<ol type="1">
+<li><p>The supplier inputs the URL of PN1 to the PROMCODE client.</p></li>
+<li><p>The PROMCODE client submits an HTTP GET request to the PROMCODE server and retrieves PN1 and associated <code>Project</code> resource PJ1.</p></li>
+<li><p>The PROMCODE client parses PN1 and obtains URLs of resources collected in PN1, i.e., <code>ScopeItem</code> resources, <code>WorkItem</code> resources and <code>Artifact</code> resources and <code>Measure</code>.</p></li>
+<li><p>The PROMCODE client then submits a GET request to the PROMCODE server and retrieves the <code>ScopeItem</code> resources, <code>WorkItem</code>, resources, <code>Artifact</code> resources.</p></li>
+<li><p>The PROMCODE client parses the resources and displays them.</p></li>
+</ol>
+<p>Next, the supplier selects resources, and collects them into a <code>Report</code> resource.</p>
+<ol type="1" start="6">
+<li><p>The supplier selects resources and executes "Create a report" operation on the PROMCODE client.</p></li>
+<li><p>The PROMCODE client creates a content of the new <code>Report</code> resource with title "RP1" in RDF.</p></li>
+<li><p>The PROMCODE client extracts the LDP container URL for the <code>Report</code> resource from PJ1, and submits an HTTP POST request to the container with the content created in step 7.</p></li>
+</ol>
+<div class="example"><div class="example-title"><span>Example 34</span>: Request - creating a Report resource</div><pre class="example"><code>POST /pm/projects/100/reportContainer HTTP/1.1
+Host: example.com
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
+Content-Type: text/turtle
+
+@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+
+&lt;&gt;
+  a oslc_promcode:Report ;
+  dcterms:title "RP1" ;
+  dcterms:date "2017-03-15T18:00:00Z" ;
+  oslc_promcode:belongsTo &lt;http://example.com/pm/projects/100&gt; ;
+  oslc_promcode:collects &lt;http://example.com/pm/scopeitems/1010&gt;, &lt;http://example.com/pm/scopeitems/1011&gt;,
+                &lt;http://example.com/pm/artifacts/2010&gt;, &lt;http://example.com/pm/artifacts/2011&gt;,
+                &lt;http://example.com/pm/workitems/3010&gt;, &lt;http://example.com/pm/workitems/3011&gt;,
+                &lt;http://example.com/pm/workitems/3012&gt;, &lt;http://example.com/pm/workitems/3013&gt; .  </code></pre></div>
+<ol type="1" start="9">
+<li>The PROMCODE server returns the URL of <code>Report</code> resource RP1.</li>
+</ol>
+<div class="example"><div class="example-title"><span>Example 35</span>: Response - creating a Report resource</div><pre class="example"><code>HTTP/1.1 201 Created
+Location: http://example.com/pm/reports/300
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
+Content-Length: 0 </code></pre></div>
+<p>Next, the supplier updates <code>Report</code> resource RP1.</p>
+<ol type="1" start="10">
+<li><p>The supplier executes "Update a report" operation with the PROMCODE client.</p></li>
+<li><p>The supplier updates the <code>ScopeItem</code> resources, <code>WorkItem</code> resources, and <code>Artifact</code> resources, and creates <code>Measurement</code> resources and <code>Measure</code> resources, based on the current status of the project.</p></li>
+<li><p>The PROMCODE client creates a content of the new <code>Measure</code> resource in RDF with the update by the supplier.</p></li>
+<li><p>The PROMCODE client extracts the LDP container URL for the <code>Measure</code> resource from <code>Project</code> resource PJ1, and submits HTTP POST request to the container with the content created in step 12.</p></li>
+</ol>
+<div class="example"><div class="example-title"><span>Example 36</span>: Request - creating a Measure resource</div><pre class="example"><code>POST /pm/projects/100/measureContainer HTTP/1.1
+Host: example.com
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
+Content-Type: text/turtle
+
+@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+
+&lt;&gt;
+  a oslc_promcode:Measure ;
+  dcterms:title "ME3" ;
+  dcterms:description "Code size (kloc)" ;
+  oslc_promcode:valueOfMeasure "15" ;
+  oslc_promcode:metricOfMeasure &lt;http://example.com/metric#Sloc&gt; ;
+  oslc_promcode:unitOfMeasure &lt;http://example.com/unit#Loc&gt; .</code></pre></div>
+<div class="example"><div class="example-title"><span>Example 37</span>: Response - creating a Measure resource</div><pre class="example"><code>HTTP/1.1 201 Created
+Location: http://example.com/pm/measures/6012
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
+Content-Length: 0 </code></pre></div>
+<ol type="1" start="14">
+<li><p>The PROMCODE client creates a content of the new <code>Measurement</code> resource in RDF.</p></li>
+<li><p>The PROMCODE client extracts the LDP container URL for the <code>Measurement</code> resource from <code>Project</code> resource PJ1, and submits HTTP POST request to the container with the content created in step 12.</p></li>
+</ol>
+<div class="example"><div class="example-title"><span>Example 38</span>: Request - creating a Measurement resource</div><pre class="example"><code>POST /pm/projects/100/measurementContainer HTTP/1.1
+Host: example.com
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
+Content-Type: text/turtle
+
+@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+
+&lt;&gt;
+  a oslc_promcode:Measurement ;
+  dcterms:date "2017-03-15T18:00:00Z" ;
+  oslc_promcode:measures &lt;http://example.com/pm/artifacts/2010&gt; ;
+  oslc_promcode:observes &lt;http://example.com/pm/measures/6012&gt; .</code></pre></div>
+<div class="example"><div class="example-title"><span>Example 39</span>: Response - creating a Measurement resource with Measure resources</div><pre class="example"><code>HTTP/1.1 201 Created
+Location: http://example.com/pm/measurements/5010
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
+Content-Length: 0 </code></pre></div>
+<ol type="1" start="16">
+<li>The PROMCODE client submits an HTTP PUT request to the PROMCODE server to update <code>Report</code> resource RP1 to include the <code>Measurement</code> resource as well as to update other resources in the report.</li>
+</ol>
+<div class="example"><div class="example-title"><span>Example 40</span>: Report resource</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+
+&lt;http://example.com/pm/reports/300&gt;
+  a oslc_promcode:Report ;
+  dcterms:identifier "300" ;
+  dcterms:title "RP1" ;
+  dcterms:date "2017-03-15T18:00:00Z" ;
+  oslc_promcode:belongsTo &lt;http://example.com/pm/projects/100&gt; ;
+  oslc_promcode:collects &lt;http://example.com/pm/scopeitems/1010&gt;, &lt;http://example.com/pm/scopeitems/1011&gt;,
+                &lt;http://example.com/pm/artifacts/2010&gt;, &lt;http://example.com/pm/artifacts/2011&gt;,
+                &lt;http://example.com/pm/workitems/3010&gt;, &lt;http://example.com/pm/workitems/3011&gt;,
+                &lt;http://example.com/pm/workitems/3012&gt;, &lt;http://example.com/pm/workitems/3013&gt; ;
+  oslc_promcode:includes &lt;http://example.com/pm/measurements/5010&gt; .
+  </code></pre></div>
+<div class="example"><div class="example-title"><span>Example 41</span>: ScopeItem resource</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+
+&lt;http://example.com/pm/scopeitems/1010&gt;
+  a oslc_promcode:ScopeItem ;
+  dcterms:identifier "1010" ;
+  dcterms:title "SI1" ;
+  dcterms:description "UI for making a reservation" ;
+  oslc_promcode:plannedSize "20" .</code></pre></div>
+<div class="example"><div class="example-title"><span>Example 42</span>: WorkItem resource</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+
+&lt;http://example.com/pm/workitems/3010&gt;
+  a oslc_promcode:WorkItem ;
+  dcterms:identifier "3010" ;
+  dcterms:title "WI1" ;
+  dcterms:description "Implement UI for making a reservation" ;
+  oslc_promcode:plannedStartDate "2017-03-05T09:00:00Z" ;
+  oslc_promcode:actualStartDate "2017-03-05T09:00:00Z" ;
+  oslc_promcode:plannedEndDate "2017-03-31T18:00:00Z" ;
+  oslc_promcode:requiredBy &lt;http://example.com/pm/artifacts/2010&gt; .</code></pre></div>
+<ol type="1" start="17">
+<li>The supplier notifies the acquirer of the URL of RP1.</li>
+</ol>
+<p>Upon the notification, the acquirer starts reviewing the status of the project.</p>
+<ol type="1" start="18">
+<li><p>The acquirer gets the URL of RP1, then set it to the PROMCODE client.</p></li>
+<li><p>The PROMCODE client submits an HTTP GET request to the PROMCODE server and retrieves RP1.</p></li>
+<li><p>The PROMCODE client parses RP1 and gets the list of collected resources, i.e., <code>ScopeItem</code> resources, <code>WorkItem</code> resources and <code>Artifact</code> resources.</p></li>
+<li><p>The PROMCODE client then submits an HTTP GET request to the PROMCODE server and retrieves the <code>ScopeItem</code> resources, <code>WorkItem</code> resources, <code>Artifact</code> resources, and <code>Measurement</code> resources.</p></li>
+<li><p>The acquirer reviews the resources.</p></li>
+</ol>
+</section>
+<section id="summary-sequence-diagram-2" class="level4" typeof="bibo:Chapter" resource="#summary-sequence-diagram-2" rel="bibo:Chapter">
+<h5 aria-level="4" role="heading" id="h5_summary-sequence-diagram-2"><span class="secno">4.3.3.2 </span>Summary Sequence Diagram</h5>
+<p>The following sequence diagram summarizes Status Reporting scenario:</p>
+<figure id="fig-status-reporting">
+<img src="img/revised-status-reporting.png" style="width:90%; Height:auto">
+<figcaption>Fig. <span class="figno">7</span> <span class="fig-title">
+Status Reporting
+</span></figcaption>
+</figure>
+</section>
+</section>
+<section id="review-and-actions-for-scope-items-1" class="level3" typeof="bibo:Chapter" resource="#review-and-actions-for-scope-items-1" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_review-and-actions-for-scope-items-1"><span class="secno">4.3.4 </span>Review and Actions for Scope Items</h4>
+<p>The corresponding use case scenario is described in <a href="#review-and-actions-for-scope-items" class="sec-ref"><span class="secno">2.4.3</span> <span class="sec-title">Review and Actions for Scope Items</span></a>. This scenario doesn't have any interaction with systems.</p>
+</section>
+<section id="review-and-actions-for-schedule-problems-1" class="level3" typeof="bibo:Chapter" resource="#review-and-actions-for-schedule-problems-1" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_review-and-actions-for-schedule-problems-1"><span class="secno">4.3.5 </span>Review and Actions for Schedule Problems</h4>
+<p>The corresponding use case scenario is described in <a href="#review-and-actions-for-schedule-problems" class="sec-ref"><span class="secno">2.4.4</span> <span class="sec-title">Review and Actions for Schedule Problems</span></a>. This scenario doesn't have any interaction with systems.</p>
+</section>
+<section id="review-and-actions-for-quality-problems-1" class="level3" typeof="bibo:Chapter" resource="#review-and-actions-for-quality-problems-1" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_review-and-actions-for-quality-problems-1"><span class="secno">4.3.6 </span>Review and Actions for Quality Problems</h4>
+<p>The corresponding use case scenario is described in <a href="#review-and-actions-for-quality-problems" class="sec-ref"><span class="secno">2.4.5</span> <span class="sec-title">Review and Actions for Quality Problems</span></a> This scenario doesn't have any interaction with systems.</p>
+</section>
+<section id="risk-management-1" class="level3" typeof="bibo:Chapter" resource="#risk-management-1" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_risk-management-1"><span class="secno">4.3.7 </span>Risk Management</h4>
+<p>This scenario illustrates how the PROMCODE services can be used in the process of risk management. The corresponding use case scenario is described in <a href="#risk-management" class="sec-ref"><span class="secno">2.4.6</span> <span class="sec-title">Risk Management</span></a></p>
+<section id="scenario-3" class="level4" typeof="bibo:Chapter" resource="#scenario-3" rel="bibo:Chapter">
+<h5 aria-level="4" role="heading" id="h5_scenario-3"><span class="secno">4.3.7.1 </span>Scenario</h5>
+<p>First the acquirer evaluates <code>Report</code> resource RP1 and finds possible risks.</p>
+<ol type="1">
+<li><p>The acquirer sets the URL of RP1 to PROMCODE client</p></li>
+<li><p>The PROMCODE client submits an HTTP GET request to the PROMCODE server to retrieve RP1 and linked resources including <code>Project</code> resource PJ1, and <code>Plan</code> resource PN1.</p></li>
+<li><p>The PROMCODE client parses RP1 and obtains the list of collected resources, i.e., <code>ScopeItem</code> resources, <code>WorkItem</code> resources and <code>Artifact</code> resources, <code>Measurement</code> resources included in RP1 and <code>Measure</code> resources linked from those resources.</p></li>
+<li><p>The acquirer then reviews the resources and identifies risks.</p></li>
+</ol>
+<p>Next, the acquirer creates and registers a <code>RiskCollection</code> resource RC1 if it is not created yet.</p>
+<ol type="1" start="5">
+<li><p>The acquirer starts "Create a risk collection" operation on the PROMCODE client.</p></li>
+<li><p>The PROMCODE client extracts the LDP container URL for the <code>RiskCollection</code> resource from PJ1.</p></li>
+<li><p>The PROMCODE client creates the content of the new <code>RiskCollection</code> resource with title "RC1" in RDF, and submits an HTTP POST request with the content to the container.</p></li>
+</ol>
+<div class="example"><div class="example-title"><span>Example 43</span>: Request - creating a RiskCollection resource</div><pre class="example"><code>POST /pm/projects/100/riskCollectionContainer HTTP/1.1
+Host: example.com
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
+Content-Type: text/turtle
+
+@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+
+&lt;&gt;
+  a oslc_promcode:RiskCollection ;
+  dcterms:title "RC1" ;
+  oslc_promcode:belongsTo &lt;http://example.com/pm/projects/100&gt; .</code></pre></div>
+<ol type="1" start="8">
+<li>The PROMCODE server returns the URL of <code>RiskCollection</code> RC1 to the PROMCODE client.</li>
+</ol>
+<div class="example"><div class="example-title"><span>Example 44</span>: Response - creating a RiskCollection resource</div><pre class="example"><code>HTTP/1.1 201 Created
+Location:http://example.com/pm/riskcollections/800
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
+Content-Length: 0 </code></pre></div>
+<ol type="1" start="9">
+<li>The PROMCODE client displays the URL of <code>RiskCollection</code> RC1.</li>
+</ol>
+<p>The acquirer notifies the supplier of the URL of <code>RiskCollection</code> resource RC1, and asks the supplier to register the risks.</p>
+<ol type="1" start="10">
+<li>The acquirer notifies the supplier of the URL of RC1.</li>
+</ol>
+<p>The supplier obtains the risks and then creates <code>Risk</code> resources and registers them into <code>RiskCollection</code> resource RC1.</p>
+<ol type="1" start="11">
+<li><p>The supplier sets the URL of RC1 to the PROMCODE client.</p></li>
+<li><p>The supplier executes "Create a risk" operation on the PROMCODE client.</p></li>
+<li><p>The PROMCODE client creates a content of the new <code>Risk</code> resource with title "RS1" in RDF.</p></li>
+<li><p>The PROMCODE client extracts the LDP container URL for the <code>Risk</code> resource from <code>Project</code> resource PJ1, and submits an HTTP POST request with RS1 to the container.</p></li>
+</ol>
+<div class="example"><div class="example-title"><span>Example 45</span>: Request - creating a Risk resource</div><pre class="example"><code>POST /pm/projects/100/riskContainer HTTP/1.1
+Host: example.com
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
+Content-Type: text/turtle
+
+@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+
+&lt;&gt;
+  a oslc_promcode:Risk ;
+  dcterms:title "RS1" ;
+  dcterms:description "Work load for UI for making a reservation may exceed estimation" ;
+  oslc_promcode:raisedDate "2017-03-15T20:00:00Z" ;
+  oslc_promcode:identifiedFor &lt;http://example.com/pm/scopeitem/1010&gt; ;
+  oslc_promcode:stateOfRisk &lt;http://example.com/project/status#open&gt; .</code></pre></div>
+<ol type="1" start="15">
+<li>The PROMCODE server returns the URL of RS1 to the PROMCODE client.</li>
+</ol>
+<div class="example"><div class="example-title"><span>Example 46</span>: Response - creating a Risk resource</div><pre class="example"><code>HTTP/1.1 201 Created
+Location:http://example.com/pm/risks/8000
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
+Content-Length: 0 </code></pre></div>
+<ol type="1" start="16">
+<li>The PROMCODE client submits an HTTP PUT request to the PROMCODE server to update <code>RiskCollection</code> resource RC1 to include <code>Risk</code> resource RS1.</li>
+</ol>
+<div class="example"><div class="example-title"><span>Example 47</span>: Request - updating a RiskCollection resource</div><pre class="example"><code>PUT http://example.com/pm/riskcollections/800 HTTP/1.1
+Host: example.com
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
+Content-Type: text/turtle
+If-Match: W/'123456786'
+
+@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+
+&lt;http://example.com/pm/riskcollections/800&gt;
+  a oslc_promcode:RiskCollection ;
+  dcterms:identifier "800" ;
+  dcterms:title "RC1" ;
+  oslc_promcode:belongsTo &lt;http://example.com/pm/projects/100&gt; ;
+  oslc_promcode:collects &lt;http://example.com/pm/risks/8000&gt; .</code></pre></div>
+<div class="example"><div class="example-title"><span>Example 48</span>: Response - updating a RiskCollection resource</div><pre class="example"><code>HTTP/1.1 204 No Content 
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type" 
+ETag: W/'123456787'</code></pre></div>
+<ol type="1" start="17">
+<li>The supplier repeats the steps from 11 to 16 for each risk identified. When all <code>Risk</code> resources are created and registered to RC1, the supplier notifies the acquirer that RC1 is updated.</li>
+</ol>
+<p>The acquirer reviews <code>Risk</code> resources in the <code>RiskCollection</code> resource RC1 and creates a new <code>Issue</code> resource if necessary.</p>
+<ol type="1" start="18">
+<li><p>The acquirer sets the URL of RC1 to the PROMCODE client.</p></li>
+<li><p>The PROMCODE client submits an HTTP GET request to the PROMCODE server, and retrieves RC1.</p></li>
+<li><p>The PROMCODE server returns RC1 to the PROMCODE client.</p></li>
+<li><p>The acquirer selects RS1 on the PROMCODE client.</p></li>
+<li><p>The PROMCODE client submits an HTTP GET request to the PROMCODE server, and retrieves RS1.</p></li>
+<li><p>The PROMCODE server returns RS1 to the PROMCODE client.</p></li>
+<li><p>The acquire reviews RS1 and creates a risk mitigation plan.</p></li>
+<li><p>One of the actions of the plan can be to raise an issue. In that case, the acquirer can create a new <code>Issue</code> resource by following the steps of Issue Management scenario.</p></li>
+<li><p>If the risk is resolved and no longer needed, the acquirer closes <code>Risk</code> RS1 by executing "Close a risk" operation on the PROMCODE client.</p></li>
+<li><p>In that case, the PROMCODE client submits an HTTP PUT request to the PROMCODE server to update the <code>stateOfRisk</code> property of RS1.</p></li>
+</ol>
+<div class="example"><div class="example-title"><span>Example 49</span>: The content of Risk resource RS1</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+
+&lt;http://example.com/pm/risks/8000&gt;
+  a oslc_promcode:Risk ;
+  dcterms:identifier "8000" ;
+  dcterms:title "RS1" ;
+  dcterms:description "Work load for UI for making a reservation may exceed estimation" ;
+  oslc_promcode:raisedDate "2017-03-15T20:00:00Z" ;
+  oslc_promcode:identifiedFor &lt;http://example.com/pm/scopeitem/1010&gt; ;
+  oslc_promcode:stateOfRisk &lt;http://example.com/project/status#closed&gt; .</code></pre></div>
+<ol type="1" start="28">
+<li><p>The PROMCODE server returns the closed RS1 to the PROMCODE client.</p></li>
+<li><p>Repeat steps from 21 to 28 for each <code>Risk</code> resource RSi.</p></li>
+</ol>
+</section>
+<section id="summary-sequence-diagram-3" class="level4" typeof="bibo:Chapter" resource="#summary-sequence-diagram-3" rel="bibo:Chapter">
+<h5 aria-level="4" role="heading" id="h5_summary-sequence-diagram-3"><span class="secno">4.3.7.2 </span>Summary Sequence Diagram</h5>
+<p>The following sequence diagram summarizes Risk Management scenario:</p>
+<figure id="fig-risk-management">
+<img src="img/risk-management.png" style="width:90%">
+<figcaption>Fig. <span class="figno">8</span> <span class="fig-title">
+Risk Management
+</span></figcaption>
+</figure>
+</section>
+</section>
+<section id="issue-management-1" class="level3" typeof="bibo:Chapter" resource="#issue-management-1" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_issue-management-1"><span class="secno">4.3.8 </span>Issue Management</h4>
+<p>This scenario illustrates how the PROMCODE services can be used in the process of issue management. The corresponding use case scenario is described in <a href="#issue-management" class="sec-ref"><span class="secno">2.4.7</span> <span class="sec-title">Issue Management</span></a></p>
+<section id="scenario-4" class="level4" typeof="bibo:Chapter" resource="#scenario-4" rel="bibo:Chapter">
+<h5 aria-level="4" role="heading" id="h5_scenario-4"><span class="secno">4.3.8.1 </span>Scenario</h5>
+<p>First, the acquirer registers an <code>IssueCollection</code> resource.</p>
+<ol type="1">
+<li><p>The acquirer executes "Create an issue collection" operation on the PROMCODE client if the <code>IssueCollection</code> resource has not been created yet.</p></li>
+<li><p>The PROMCODE client creates a content of the new <code>IssueCollection</code> resource with title "IC1" in RDF.</p></li>
+<li><p>The PROMCODE client extracts the LDP container URL for the <code>IssueCollection</code> resource from <code>Project</code> resource PJ1, and submits an HTTP POST request with the content created in step 2 to the container.</p></li>
+</ol>
+<div class="example"><div class="example-title"><span>Example 50</span>: Request - creating an IssueCollection resource</div><pre class="example"><code>POST /pm/projects/100/issueCollectionContainer HTTP/1.1
+Host: example.com
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
+Content-Type: text/turtle
+
+@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+
+&lt;&gt;
+  a oslc_promcode:IssueCollection ;
+  dcterms:title "IC1" ;
+  oslc_promcode:belongsTo &lt;http://example.com/pm/projects/100&gt; .</code></pre></div>
+<ol type="1" start="4">
+<li>The PROMCODE server returns the URL of <code>IssueCollection</code> resource IC1 to the PROMCODE client.</li>
+</ol>
+<div class="example"><div class="example-title"><span>Example 51</span>: Response - creating an IssueCollection resource</div><pre class="example"><code>HTTP/1.1 201 Created
+Location:http://example.com/pm/issuecollections/710
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
+Content-Length: 0 </code></pre></div>
+<ol type="1" start="5">
+<li><p>The PROMCODE client displays the URL of IC1.</p></li>
+<li><p>The acquirer notifies the supplier of the URL of IC1.</p></li>
+</ol>
+<p>If the supplier already identified issues during the project execution, then registers <code>Issue</code> resources in <code>IssueCollection</code> resource IC1.</p>
+<ol type="1" start="7">
+<li><p>The supplier sets the URL of IC1 to the PROMCODE client.</p></li>
+<li><p>The supplier executes "Create an issue" operation for each identified issue on the PROMCODE client.</p></li>
+<li><p>The PROMCODE client creates a content of the new <code>Issue</code> resource with title "IS1" in RDF.</p></li>
+<li><p>The PROMCODE client extracts the LDP container URL for the <code>Issue</code> resource from <code>Project</code> resource PJ1, and submits an HTTP POST request to the container with the content created in step 9.</p></li>
+</ol>
+<div class="example"><div class="example-title"><span>Example 52</span>: Request - creating an Issue resource</div><pre class="example"><code>POST /pm/projects/100/issueContainer HTTP/1.1
+Host: example.com
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
+Content-Type: text/turtle
+
+@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+
+&lt;&gt;
+  a oslc_promcode:Issue ;
+  dcterms:title "IS1" ;
+  dcterms:description "Estimation for UI for making a reservation needs to be updated" ;
+  oslc_promcode:raisedDate "2017-03-16T17:00:00Z" ;
+  oslc_promcode:raisedBy &lt;http://example.com/pm/scopeitem/1010&gt; ;
+  oslc_promcode:stateOfIssue &lt;http://example.com/project/status#open&gt; .</code></pre></div>
+<ol type="1">
+<li>The PROMCODE server returns the URL of <code>Issue</code> resource IS1 to the PROMCODE client.</li>
+</ol>
+<div class="example"><div class="example-title"><span>Example 53</span>: Response - creating an Issue resource</div><pre class="example"><code>HTTP/1.1 201 Created
+Location:http://example.com/pm/issues/7010
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
+Content-Length: 0 </code></pre></div>
+<ol type="1">
+<li>The PROMCODE client submits an HTTP PUT request to the PROMCODE server to update <code>IssueCollection</code> resource IC1 to include the <code>Issue</code> resource IS1.</li>
+</ol>
+<div class="example"><div class="example-title"><span>Example 54</span>: Request - updating an IssueCollection resource</div><pre class="example"><code>PUT http://example.com/pm/issuecollections/710 HTTP/1.1
+Host: example.com
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
+Content-Type: text/turtle
+If-Match: W/'123456788'
+
+@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+
+&lt;http://example.com/pm/issuecollections/710&gt;
+  a oslc_promcode:IssueCollection ;
+  dcterms:identifier "710" ;
+  dcterms:title "IC1" ;
+  oslc_promcode:belongsTo &lt;http://example.com/pm/projects/100&gt; ;
+  oslc_promcode:collects &lt;http://example.com/pm/issues/7010&gt; .</code></pre></div>
+<div class="example"><div class="example-title"><span>Example 55</span>: Response - updating an IssueCollection resource</div><pre class="example"><code>HTTP/1.1 204 No Content 
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type" 
+ETag: W/'123456789'</code></pre></div>
+<ol type="1">
+<li>The supplier repeats steps from 8 to 12 for each newly identified issue to create <code>Issue</code> resource and register it into IC1. When all new issues are handled, the supplier notifies the acquirer that IC1 is updated.</li>
+</ol>
+<p>The acquirer reviews <code>Issue</code> resources in the <code>IssueCollection</code> resource IC1. If it determines that a plan change is needed, the plan change scenario is triggered.</p>
+<ol type="1">
+<li><p>The acquirer sets the URL of IC1 to get the resource to the PROMCODE client.</p></li>
+<li><p>The PROMCODE client submits an HTTP GET request to the PROMCODE server, and retrieves IC1.</p></li>
+<li><p>The PROMCODE server returns IC1 to the PROMCODE client.</p></li>
+<li><p>The PROMCODE client displays IC1.</p></li>
+<li><p>The acquirer selects <code>Issue</code> resource IS1 on the PROMCODE client.</p></li>
+<li><p>The PROMCODE client submits an HTTP GET request to the PROMCODE server, and retrieves IS1.</p></li>
+<li><p>The PROMCODE server returns IS1 to the PROMCODE client.</p></li>
+<li><p>The acquire reviews IS1.</p></li>
+<li><p>The acquire creates an issue management plan to address IS1. In some cases, it may result in the plan change, triggering the execution of the Plan Change scenario.</p></li>
+<li><p>If IS1 is resolved and is no longer necessary to keep it in the issue management process, the acquirer can execute "Close an issue" operation on the PROMCODE client.</p></li>
+<li><p>In that case, the PROMCODE client changes the <code>stateOfIssue</code> property of IS1 to "Closed", and submits an HTTP PUT request to the PROMCODE server.</p></li>
+</ol>
+<div class="example"><div class="example-title"><span>Example 56</span>: The content of Issue resource IS1</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+
+&lt;http://example.com/pm/issues/7010&gt;
+  a oslc_promcode:Issue ;
+  dcterms:identifier "7010" ;
+  dcterms:title "IS1" ;
+  dcterms:description "Estimation for UI for making a reservation needs to be updated" ;
+  oslc_promcode:raisedDate "2017-03-16T17:00:00Z" ;
+  oslc_promcode:raisedBy &lt;http://example.com/pm/scopeitem/1010&gt; ;
+  oslc_promcode:stateOfIssue &lt;http://example.com/project/status#closed&gt; .</code></pre></div>
+<ol type="1" start="25">
+<li><p>The PROMCODE server returns the closed <code>Issue</code> resource IS1 to the PROMCODE client.</p></li>
+<li><p>The acquirer repeats the steps from 18 to 25 for each <code>Issue</code> resource ISi.</p></li>
+</ol>
+</section>
+<section id="summary-sequence-diagram-4" class="level4" typeof="bibo:Chapter" resource="#summary-sequence-diagram-4" rel="bibo:Chapter">
+<h5 aria-level="4" role="heading" id="h5_summary-sequence-diagram-4"><span class="secno">4.3.8.2 </span>Summary Sequence Diagram</h5>
+<p>The following sequence diagram summarizes Issue Management scenario:</p>
+<figure id="fig-issue-management">
+<img src="img/issue-management.png" style="width:90%">
+<figcaption>Fig. <span class="figno">9</span> <span class="fig-title">
+Issue Management
+</span></figcaption>
+</figure>
+</section>
+</section>
+<section id="plan-change-1" class="level3" typeof="bibo:Chapter" resource="#plan-change-1" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_plan-change-1"><span class="secno">4.3.9 </span>Plan Change</h4>
+<p>This scenario illustrates how the PROMCODE services can be used in the process of the plan change. The corresponding use case scenario is described in <a href="#plan-change" class="sec-ref"><span class="secno">2.4.8</span> <span class="sec-title">Plan Change</span></a>.</p>
+<p>The PROMCODE specification does not specify how changes on resources are implemented. However, implementation on how changes on resources are made is needed to understand the details of the sequence of steps. Therefore, the following rules are used in the appendix.</p>
+<ol type="1">
+<li><p>When there is a change on the content of a resource for any resource except a <code>Plan</code> resource and a <code>Measure</code> resource, the content of the original resource is replaced with a new content. When this is done, the description property of the resource is updated to include the information on the change such as what property is changed, the old value and the new value with the change, and the date and time of the change.</p></li>
+<li><p>When there is a need to do plan change, a new Plan resource is created with its description property containing the information on the details of the plan change from a current Plan resource to the new Plan resource. Therefore, the content of a current Plan resource is never modified. A change of a plan may involve a change on the content of resources that are linked from the current <code>Plan</code> resource. In that case, a new <code>Plan</code> resource should include the information on the change in its description property. The reason for treating <code>Plan</code> resources uniquely is because it is easier to keep all the plans managed this way with capability of recovering the content of an old plan. For <code>Measure</code> resources, the Appendix decided to treat them similarly to Decimal resources.</p></li>
+</ol>
+<p>Alternatively, changes of resources can be modeled more systematically using [<cite><a class="bibref" href="#bib-OSLC-ConfigM">OSLC-ConfigM</a></cite>]. In the Appendix, however, a simple and tactical implementation is used as described above to avoid adding complexity of the systematic framework to the description of the scenario .</p>
+<section id="scenario-5" class="level4" typeof="bibo:Chapter" resource="#scenario-5" rel="bibo:Chapter">
+<h5 aria-level="4" role="heading" id="h5_scenario-5"><span class="secno">4.3.9.1 </span>Scenario</h5>
+<p>First, the acquirer obtains <code>Plan</code> resource PN1 and collected resources, i.e., <code>ScopeItem</code>, <code>WorkItem</code> and <code>Artifact</code> resources.</p>
+<ol type="1">
+<li><p>The acquirer inputs the URL of PN1 to PROMCODE client.</p></li>
+<li><p>The PROMCODE client submits an HTTP GET request to the PROMCODE server and retrieves PN1 and associated <code>Project</code> resource PJ1.</p></li>
+<li><p>The PROMCODE client parses PN1 and gets the list of collected resources, i.e., <code>ScopeItem</code> resources, <code>WorkItem</code> resources and <code>Artifact</code> resources.</p></li>
+<li><p>The PROMCODE client then submits an HTTP GET request to the PROMCODE server and retrieve the <code>ScopeItem</code> resources, the <code>WorkItem</code> resources, and the <code>Artifact</code> resources.</p></li>
+</ol>
+<p>Next, the acquirer updates the <code>ScopeItem</code> resources, <code>WorkItem</code> resources, <code>Artifact</code> resources and <code>Measure</code> resources for the change of plan. In some cases, it may need to change some properties of the project PJ1 such as <code>plannedEndDate</code>. In the example to follow, a simple case is considered where the change is only on <code>target</code> property of an <code>Artifact</code> resource.</p>
+<ol type="1" start="5">
+<li>The acquirer updates the resources on PROMCODE client.</li>
+</ol>
+<p>Next, the acquirer publishes the <code>Plan</code> resource to the PROMCODE server.</p>
+<ol type="1" start="6">
+<li><p>The acquirer executes "Update a plan" operation on the PROMCODE client.</p></li>
+<li><p>The PROMCODE client submits an HTTP POST request to the PROMCODE server to create a <code>Measure</code> resource with new target value of code size.</p></li>
+</ol>
+<div class="example"><div class="example-title"><span>Example 57</span>: The content of the Measure resource</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+
+&lt;&gt;
+  a oslc_promcode:Measure ;
+  dcterms:title "ME10" ;
+  dcterms:description "Code size (kloc)" ;
+  oslc_promcode:valueOfMeasure "15" ;
+  oslc_promcode:metricOfMeasure &lt;http://example.com/metric#Sloc&gt; ;
+  oslc_promcode:unitOfMeasure &lt;http://example.com/unit#Loc&gt; .</code></pre></div>
+<div class="example"><div class="example-title"><span>Example 58</span>: Response - creating a Measure resource</div><pre class="example"><code>HTTP/1.1 201 Created 
+Location: http://example.com/pm/measures/6013
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
+Content-Length: 0 </code></pre></div>
+<ol type="1" start="8">
+<li>The PROMCODE client submits an HTTP PUT request to the PROMCODE server to update an <code>Artifact</code> resource with new target value of code size.</li>
+</ol>
+<div class="example"><div class="example-title"><span>Example 59</span>: The content of the Artifact resource</div><pre class="example"><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+
+&lt;http://example.com/pm/artifacts/2010&gt;
+  a oslc_promcode:Artifact ;
+  dcterms:title "AR1" ;
+  dcterms:description "Source Code for UI for making a reservation. Updated one of targets from http://example.com/pm/measures/6010 
+to http://example.com/pm/measures/6013 on XX/XX/XX" ;
+  oslc_promcode:producedFor &lt;http://example.com/pm/scopeitem/1010&gt; ;
+  oslc_promcode:targets &lt;http://example.com/pm/measures/6013&gt;, &lt;http://example.com/pm/measures/6011&gt; .</code></pre></div>
+<div class="example"><div class="example-title"><span>Example 60</span>: Response - updating an Artifact resource</div><pre class="example"><code>HTTP/1.1 204 No Content 
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type" 
+ETag: W/'123456791'</code></pre></div>
+<ol type="1" start="9">
+<li><p>The PROMCODE client creates a content of the new <code>Plan</code> resource with title "PN2" in RDF.</p></li>
+<li><p>The PROMCODE client extracts the LDP container URL for the <code>Plan</code> resource from <code>Project</code> resource PJ1, and submits an HTTP POST request with the content created in step 9 to the container.</p></li>
+</ol>
+<div class="example"><div class="example-title"><span>Example 61</span>: Request - creating an updated Plan resource</div><pre class="example"><code>POST /pm/projects/100/planContainer HTTP/1.1
+Host: example.com
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
+Content-Type: text/turtle
+
+@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+
+&lt;&gt;
+  a oslc_promcode:Plan ;
+  dcterms:title "PN2" ;
+  dcterms:description "Plan PN2 is a revised plan of http://example/pm/plans/200 with the change of one of targets of Artifact http://example.com/pm/artifacts/2010
+ from http://example.com/pm/measures/6010 to http://example.com/pm/measures/6013 on XX/XX/XX" ;
+  oslc_promcode:belongsTo &lt;http://example.com/pm/projects/100&gt; ;
+  oslc_promcode:collects &lt;http://example.com/pm/scopeitems/1010&gt;, &lt;http://example.com/pm/scopeitems/1011&gt;, 
+                &lt;http://example.com/pm/artifacts/2010&gt;, &lt;http://example.com/pm/artifacts/2011&gt;,
+                &lt;http://example.com/pm/workitems/3010&gt;, &lt;http://example.com/pm/workitems/3011&gt;,
+                &lt;http://example.com/pm/workitems/3012&gt;, &lt;http://example.com/pm/workitems/3013&gt; .</code></pre></div>
+<ol type="1" start="11">
+<li>The PROMCODE server returns the URL of <code>Plan</code> resource PN2.</li>
+</ol>
+<div class="example"><div class="example-title"><span>Example 62</span>: Response - creating an updated Plan resource</div><pre class="example"><code>HTTP/1.1 201 Created
+Location: http://example.com/pm/plans/201
+Link: &lt;http://www.w3.org/ns/ldp#Resource&gt;; rel="type"
+Content-Length: 0 </code></pre></div>
+<ol type="1" start="12">
+<li><p>The PROMCODE client displays the URL of <code>Plan</code> resource PN2 so that the acquirer can get the URL.</p></li>
+<li><p>Now a new <code>Plan</code> resource PN2 is created and is ready for review by the supplier. The acquirer notifies the supplier of the URL of PN2.</p></li>
+</ol>
+<p>Upon the notification, the supplier starts reviewing the change of the plan.</p>
+<ol type="1" start="14">
+<li><p>The supplier sets the URL of PN2 to the PROMCODE client.</p></li>
+<li><p>The PROMCODE client submits an HTTP GET request to the PROMCODE server and retrieves PN2.</p></li>
+<li><p>The PROMCODE client parses PN2 and gets the list of collected resources, i.e., <code>ScopeItem</code> resources, <code>WorkItem</code> resources and <code>Artifact</code> resources.</p></li>
+<li><p>The PROMCODE client then submits an HTTP GET request to the PROMCODE server and retrieves the <code>ScopeItem</code> resources, the <code>WorkItem</code> resources and the <code>Artifact</code> resources.</p></li>
+<li><p>The supplier reviews the resources.</p></li>
+<li><p>The supplier notifies the acquirer of the result of the review.</p></li>
+</ol>
+<p>If necessary, the acquirer further updates the plan by going through the scenario again.</p>
+</section>
+<section id="summary-sequence-diagram-5" class="level4" typeof="bibo:Chapter" resource="#summary-sequence-diagram-5" rel="bibo:Chapter">
+<h5 aria-level="4" role="heading" id="h5_summary-sequence-diagram-5"><span class="secno">4.3.9.2 </span>Summary Sequence Diagram</h5>
+<p>The following sequence diagram summarizes Plan Change scenario:</p>
+<figure id="fig-plan-change">
+<img src="img/plan-change-with-promcode.png" style="width:90%">
+<figcaption>Fig. <span class="figno">10</span> <span class="fig-title">
+Plan Change
+</span></figcaption>
+</figure>
+</section>
+</section>
+<section id="project-closing-1" class="level3" typeof="bibo:Chapter" resource="#project-closing-1" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_project-closing-1"><span class="secno">4.3.10 </span>Project Closing</h4>
+<p>This scenario illustrates how the PROMCODE 1services can be used in the process of project closing. The corresponding use case is described in <a href="#project-closing" class="sec-ref"><span class="secno">2.5</span> <span class="sec-title">Project Closing</span></a>.</p>
+<section id="scenario-6" class="level4" typeof="bibo:Chapter" resource="#scenario-6" rel="bibo:Chapter">
+<h5 aria-level="4" role="heading" id="h5_scenario-6"><span class="secno">4.3.10.1 </span>Scenario</h5>
+<ol type="1">
+<li><p>The supplier sets URL of <code>Project</code> resource PJ1 to the PROMCODE client.</p></li>
+<li><p>The PROMCODE client submits an HTTP GET request to the PROMCODE server and retrieves PJ1.</p></li>
+<li><p>The supplier executes "Update a project" operation and sets the actual end date and the actual size of the project with the PROMCODE client.</p></li>
+<li><p>The PROMCODE client submits an HTTP PUT request to the PROMCODE server.</p></li>
+<li><p>The supplier notifies the acquirer of the URL of PJ1.</p></li>
+<li><p>The acquirer sets the URL of PJ1 to PROMCODE client.</p></li>
+<li><p>The PROMCODE client submits an HTTP GET request to the PROMCODE server and retrieves PJ1.</p></li>
+<li><p>The acquirer confirms the actual end date and the actual size.</p></li>
+</ol>
+</section>
+</section>
+</section>
+</section>
+<section id="change-history" class="level1 informative appendix" typeof="bibo:Chapter" resource="#change-history" rel="bibo:Chapter">
+<!--OddPage--><h2 aria-level="1" role="heading" id="h2_change-history"><span class="secno">Appendix A. </span>Change History</h2><p><em>This section is non-normative.</em></p>
+<p>Below is a summary of some of the changes in this draft.</p>
+<ul>
+<li>2017-12-08 Working Draft was newly created</li>
+</ul>
+</section>
+<section id="acknowledgments" class="level1 informative appendix" typeof="bibo:Chapter" resource="#acknowledgments" rel="bibo:Chapter">
+<!--OddPage--><h2 aria-level="1" role="heading" id="h2_acknowledgments"><span class="secno">Appendix B. </span>Acknowledgments</h2><p><em>This section is non-normative.</em></p>
+<p>The PROMCODE TC would like to thank the members of the PROMCODE Consortium for their constructive discussions during the development of the specification. Thanks also go to Arthur Ryman and Kazuhiko Funakoshi who helped in creating technical content at an early stage of the project.</p>
+</section>
+
+
+<section id="references" class="appendix" typeof="bibo:Chapter" resource="#references" rel="bibo:Chapter"><!--OddPage--><h2 aria-level="1" role="heading" id="h2_references"><span class="secno">Appendix C. </span>References</h2><section id="normative-references" typeof="bibo:Chapter" resource="#normative-references" rel="bibo:Chapter"><h3 aria-level="2" role="heading" id="h3_normative-references"><span class="secno">C.1 </span>Normative references</h3><dl class="bibliography" about=""><dt id="bib-OSLCCore3">[OSLCCore3]</dt><dd rel="dcterms:requires">Jim Amsden; Martin Sarabura. <a href="http://tools.oasis-open.org/version-control/browse/wsvn/oslc-core/trunk/specs/oslc-core.html"><cite>OSLC Core 3.0</cite></a>. URL: <a href="http://tools.oasis-open.org/version-control/browse/wsvn/oslc-core/trunk/specs/oslc-core.html">http://tools.oasis-open.org/version-control/browse/wsvn/oslc-core/trunk/specs/oslc-core.html</a>
+</dd><dt id="bib-OSLCCore3-Discovery">[OSLCCore3-Discovery]</dt><dd rel="dcterms:requires">Jim Amsden; Martin Sarabura. <a href="https://tools.oasis-open.org/version-control/svn/oslc-core/trunk/specs/discovery.html"><cite>OSLC Core Version 3.0. Part2: Discovery</cite></a>. URL: <a href="https://tools.oasis-open.org/version-control/svn/oslc-core/trunk/specs/discovery.html">https://tools.oasis-open.org/version-control/svn/oslc-core/trunk/specs/discovery.html</a>
+</dd></dl></section><section id="informative-references" typeof="bibo:Chapter" resource="#informative-references" rel="bibo:Chapter"><h3 aria-level="2" role="heading" id="h3_informative-references"><span class="secno">C.2 </span>Informative references</h3><dl class="bibliography" about=""><dt id="bib-ISO21500">[ISO21500]</dt><dd rel="dcterms:references"><a href="https://www.iso.org/standard/50003.html"><cite>ISO 21500:2012, Guidance on Project Management</cite></a>. URL: <a href="https://www.iso.org/standard/50003.html">https://www.iso.org/standard/50003.html</a>
+</dd><dt id="bib-OSLC-ConfigM">[OSLC-ConfigM]</dt><dd rel="dcterms:references">Nick Crossly. <a href="https://raw.githack.com/oslc-op/oslc-specs/master/specs/config/oslc-config-mgt.html"><cite>OSLC Configuration Management 1.0</cite></a>. URL: <a href="https://raw.githack.com/oslc-op/oslc-specs/master/specs/config/oslc-config-mgt.html">https://raw.githack.com/oslc-op/oslc-specs/master/specs/config/oslc-config-mgt.html</a>
+</dd><dt id="bib-OSLCPROMCODE">[OSLCPROMCODE]</dt><dd rel="dcterms:references">Mikio Aoyama et al.. <a href="http://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/spec.html"><cite>OSLC PROMCODE Specification Version 1.0</cite></a>. URL: <a href="http://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/spec.html">http://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/spec.html</a>
+</dd><dt id="bib-PMBOK5">[PMBOK5]</dt><dd rel="dcterms:references"><a href="http://www.pmi.org/"><cite>A Guide to Project Management Body of Knowledge, 5th ed.</cite></a>. URL: <a href="http://www.pmi.org/">http://www.pmi.org/</a>
+</dd></dl></section></section></body></html>

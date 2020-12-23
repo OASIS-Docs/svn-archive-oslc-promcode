@@ -34,7 +34,7 @@ A PROMCODE client conforms this specification if it satisfies the following.
 
 The following table summarizes the conformance clauses.
 
-
+<!--
 # Systems and Data Flow for Scenarios{.informative .appendix}
 
 This chapter describes examples of systems and data flows among tools and users for each
@@ -47,6 +47,7 @@ systems and data flow sequences.
 
 PROMCODE server
 : A PROMCODE full server that supports OSLC PROMCODE services defined in the PROMCODE Specification. In addition to being a full server, the server also supports the POST and PUT methods to create and update PROMCODE resources as explained in [](#environment-for-use-cases). For creation of resources, the server supports LDP containers. The LDP container of the Project resource can be retrieved by getting /pm URL of the server. LDP containers for other PROMCODE resources can be retrieved from the Project resource. For example:
+
 ~~~~~{.example title="Example of a Project resource which contains LDP containers of PROMCODE Resources"}
 <http://example.com/pm/projects/100>
   a oslc_promcode:Project ;
@@ -1352,6 +1353,8 @@ The corresponding use case is described in [](#project-closing).
 7.  The PROMCODE client submits an HTTP GET request to the PROMCODE server and retrieves PJ1.
 
 8.  The acquirer confirms the actual end date and the actual size.
+-->
+
 
 #Change History{.informative .appendix}
 
