@@ -50,7 +50,7 @@ When the implementation uses the dynamic incremental discovery, it MUST provide 
 The diagram below illustrates the LDP containers and relationships with the PROMCODE resources.
 
 <figure id="fig-containers">
-<img src="img/containers.png" width="100%"/>
+<img src="img/containers.png" width="80%"/>
 <figcaption>PROMCODE LDP Containers</figcaption>
 </figure>
 
