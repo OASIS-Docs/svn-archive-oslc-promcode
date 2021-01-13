@@ -56,19 +56,19 @@ PROMCODE server
   dcterms:title "PJ1" ;
   oslc_promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
   oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
-  oslc_promcode:metricOfScopeItemSize <http://example.com/metric#FunctionSize> ;
-  oslc_promcode:unitOfScopeItemSize <http://example.com/unit#FunctionPoint> ;
-  ldp:BasicContainer <http://example.com/pm/projects/100/planContainer> ;
-  ldp:BasicContainer <http://example.com/pm/projects/100/reportContainer> ;
-  ldp:BasicContainer <http://example.com/pm/projects/100/scopeItemContainer> ;
-  ldp:BasicContainer <http://example.com/pm/projects/100/workItemContainer> ;
-  ldp:BasicContainer <http://example.com/pm/projects/100/artifactContainer> ;
-  ldp:BasicContainer <http://example.com/pm/projects/100/measurementContainer> ;
-  ldp:BasicContainer <http://example.com/pm/projects/100/measureContainer> ;
-  ldp:BasicContainer <http://example.com/pm/projects/100/riskContainer> ;
-  ldp:BasicContainer <http://example.com/pm/projects/100/issueContainer> ;
-  ldp:BasicContainer <http://example.com/pm/projects/100/riskCollectionContainer> ;
-  ldp:BasicContainer <http://example.com/pm/projects/100/issueCollectionContainer> .
+  oslc_promcode:metricOfScopeItemSize <http://example.com/ns/metric#FunctionSize> ;
+  oslc_promcode:unitOfScopeItemSize <http://example.com/ns/unit#FunctionPoint> ;
+  example:planContainer <http://example.com/pm/projects/100/planContainer> ;
+  example:reportContainer <http://example.com/pm/projects/100/reportContainer> ;
+  example:scopeItemContainer <http://example.com/pm/projects/100/scopeItemContainer> ;
+  example:workItemContainer <http://example.com/pm/projects/100/workItemContainer> ;
+  example:artifactContainer <http://example.com/pm/projects/100/artifactContainer> ;
+  example:measurementContainer <http://example.com/pm/projects/100/measurementContainer> ;
+  example:measureContainer <http://example.com/pm/projects/100/measureContainer> ;
+  example:riskContainer <http://example.com/pm/projects/100/riskContainer> ;
+  example:issueContainer <http://example.com/pm/projects/100/issueContainer> ;
+  example:riskCollectionContainer <http://example.com/pm/projects/100/riskCollectionContainer> ;
+  example:issueCollectionContainer <http://example.com/pm/projects/100/issueCollectionContainer> .
 
 ~~~~~
 
@@ -100,26 +100,26 @@ PROMCODE client
 -    `Metric` and `Unit` for `Measure` of each `Artifact` have been defined as in the following examples. 
 
 ~~~~~{.example title="ScopeItemSize"}
-Metric: http://example.com/metric#FunctionSize
-Unit: http://example.com/unit#FunctionPoint
+Metric: http://example.com/ns/metric#FunctionSize
+Unit: http://example.com/ns/unit#FunctionPoint
 ~~~~~
 
 ~~~~~{.example title="Measure for Source Code artifact"}
-Metric: http://example.com/metric#Sloc
-Unit: http://example.com/unit#Loc
+Metric: http://example.com/ns/metric#Sloc
+Unit: http://example.com/ns/unit#Loc
 ~~~~~
 
 ~~~~~{.example title="Measure for Test Case artifact"}
-Metric: http://example.com/metric#Defects
-Unit: http://example.com/unit#Defect
+Metric: http://example.com/ns/metric#Defects
+Unit: http://example.com/ns/unit#Defect
 ~~~~~
 
 -   Status values for `Issue` and `Risk` resources have been defined as in the following example.
 
 ~~~~~{.example title="Status for Issue and Risk"}
-Status Value: http://example.com/project/status#open
-Status Value: http://example.com/project/status#inprogress
-Status Value: http://example.com/project/status#closed
+Status Value: http://example.com/ns/status#open
+Status Value: http://example.com/ns/status#inprogress
+Status Value: http://example.com/ns/status#closed
 ~~~~~
 
 
@@ -168,12 +168,12 @@ Accept-Post: text/turtle, application/ld+json
 Content-Length: 250
 ETag: W/'123456780'
 
-@prefix dcterms: <http://purl.org/dc/terms/>.
-@prefix ldp: <http://www.w3.org/ns/ldp#>.
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ldp: <http://www.w3.org/ns/ldp#> .
 @prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
-
+@prefix example: <http://example.com/ns/> .
 	
-<http://example.com/pm/> a ldp:Container, ldp:BasicContainer .
+<http://example.com/pm/> a example:ProjectContainer .
 ~~~~~
 
 1.  The PROMCODE client creates the content of the new `Project` resource to be created with title "PJ1" in RDF (e.g. Turtle format) with the information set in step 1.
@@ -194,8 +194,8 @@ Content-Type: text/turtle
   dcterms:title "PJ1" ;
   oslc_promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
   oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
-  oslc_promcode:metricOfScopeItemSize <http://example.com/metric#FunctionSize> ;
-  oslc_promcode:unitOfScopeItemSize <http://example.com/unit#FunctionPoint> .
+  oslc_promcode:metricOfScopeItemSize <http://example.com/ns/metric#FunctionSize> ;
+  oslc_promcode:unitOfScopeItemSize <http://example.com/ns/unit#FunctionPoint> .
 ~~~~~
 
 5.  The PROMCODE server creates `Project` resource PJ1 and returns the URL to the PROMCODE client.
@@ -228,6 +228,7 @@ ETag: W/'123456781'
 
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
+@prefix example: <http://example.com/ns/> .
 
 <http://example.com/pm/projects/100>
   a oslc_promcode:Project ;
@@ -235,25 +236,25 @@ ETag: W/'123456781'
   dcterms:title "PJ1" ;
   oslc_promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
   oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
-  oslc_promcode:metricOfScopeItemSize <http://example.com/metric#FunctionSize> ;
-  oslc_promcode:unitOfScopeItemSize <http://example.com/unit#FunctionPoint> ;
-  ldp:BasicContainer <http://example.com/pm/projects/100/planContainer> ;
-  ldp:BasicContainer <http://example.com/pm/projects/100/reportContainer> ;
-  ldp:BasicContainer <http://example.com/pm/projects/100/scopeItemContainer> ;
-  ldp:BasicContainer <http://example.com/pm/projects/100/workItemContainer> ;
-  ldp:BasicContainer <http://example.com/pm/projects/100/artifactContainer> ;
-  ldp:BasicContainer <http://example.com/pm/projects/100/measurementContainer> ;
-  ldp:BasicContainer <http://example.com/pm/projects/100/measureContainer> ;
-  ldp:BasicContainer <http://example.com/pm/projects/100/riskContainer> ;
-  ldp:BasicContainer <http://example.com/pm/projects/100/issueContainer> ;
-  ldp:BasicContainer <http://example.com/pm/projects/100/riskCollectionContainer> ;
-  ldp:BasicContainer <http://example.com/pm/projects/100/issueCollectionContainer> .
+  oslc_promcode:metricOfScopeItemSize <http://example.com/ns/metric#FunctionSize> ;
+  oslc_promcode:unitOfScopeItemSize <http://example.com/ns/unit#FunctionPoint> ;
+  example:planContainer <http://example.com/pm/projects/100/planContainer> ;
+  example:reportContainer <http://example.com/pm/projects/100/reportContainer> ;
+  example:scopeItemContainer <http://example.com/pm/projects/100/scopeItemContainer> ;
+  example:workItemContainer <http://example.com/pm/projects/100/workItemContainer> ;
+  example:artifactContainer <http://example.com/pm/projects/100/artifactContainer> ;
+  example:measurementContainer <http://example.com/pm/projects/100/measurementContainer> ;
+  example:measureContainer <http://example.com/pm/projects/100/measureContainer> ;
+  example:riskContainer <http://example.com/pm/projects/100/riskContainer> ;
+  example:issueContainer <http://example.com/pm/projects/100/issueContainer> ;
+  example:riskCollectionContainer <http://example.com/pm/projects/100/riskCollectionContainer> ;
+  example:issueCollectionContainer <http://example.com/pm/projects/100/issueCollectionContainer> .
 
 ~~~~~
 
-7.  The PROMCODE client creates the content of the new `Plan` resource with title "PN1" in RDF with the information set in step 1.
+1.  The PROMCODE client creates the content of the new `Plan` resource with title "PN1" in RDF with the information set in step 1.
 
-8.  The PROMCODE client submits an HTTP POST request with the content created in step 7 
+2.  The PROMCODE client submits an HTTP POST request with the content created in step 7 
     to the LDP container URL for the Project resource.
 
 ~~~~~{.example title="Request - creating a Plan resource"}
@@ -335,6 +336,7 @@ ETag: W/'123456781'
 
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
+@prefix example: <http://example.com/ns/> .
 
 <http://example.com/pm/projects/100>
   a oslc_promcode:Project ;
@@ -342,19 +344,19 @@ ETag: W/'123456781'
   dcterms:title "PJ1" ;
   oslc_promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
   oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
-  oslc_promcode:metricOfScopeItemSize <http://example.com/metric#FunctionSize> ;
-  oslc_promcode:unitOfScopeItemSize <http://example.com/unit#FunctionPoint> ;
-  ldp:BasicContainer <http://example.com/pm/projects/100/planContainer> ;
-  ldp:BasicContainer <http://example.com/pm/projects/100/reportContainer> ;
-  ldp:BasicContainer <http://example.com/pm/projects/100/scopeItemContainer> ;
-  ldp:BasicContainer <http://example.com/pm/projects/100/workItemContainer> ;
-  ldp:BasicContainer <http://example.com/pm/projects/100/artifactContainer> ;
-  ldp:BasicContainer <http://example.com/pm/projects/100/measurementContainer> ;
-  ldp:BasicContainer <http://example.com/pm/projects/100/measureContainer> ;
-  ldp:BasicContainer <http://example.com/pm/projects/100/riskContainer> ;
-  ldp:BasicContainer <http://example.com/pm/projects/100/issueContainer> ;
-  ldp:BasicContainer <http://example.com/pm/projects/100/riskCollectionContainer> ;
-  ldp:BasicContainer <http://example.com/pm/projects/100/issueCollectionContainer> .
+  oslc_promcode:metricOfScopeItemSize <http://example.com/ns/metric#FunctionSize> ;
+  oslc_promcode:unitOfScopeItemSize <http://example.com/ns/unit#FunctionPoint> ;
+  example:planContainer <http://example.com/pm/projects/100/planContainer> ;
+  example:reportContainer <http://example.com/pm/projects/100/reportContainer> ;
+  example:scopeItemContainer <http://example.com/pm/projects/100/scopeItemContainer> ;
+  example:workItemContainer <http://example.com/pm/projects/100/workItemContainer> ;
+  example:artifactContainer <http://example.com/pm/projects/100/artifactContainer> ;
+  example:measurementContainer <http://example.com/pm/projects/100/measurementContainer> ;
+  example:measureContainer <http://example.com/pm/projects/100/measureContainer> ;
+  example:riskContainer <http://example.com/pm/projects/100/riskContainer> ;
+  example:issueContainer <http://example.com/pm/projects/100/issueContainer> ;
+  example:riskCollectionContainer <http://example.com/pm/projects/100/riskCollectionContainer> ;
+  example:issueCollectionContainer <http://example.com/pm/projects/100/issueCollectionContainer> .
 
 ~~~~~
 
@@ -404,8 +406,8 @@ Content-Type: text/turtle
   dcterms:title "ME1" ;
   dcterms:description "Code size (kloc)" ;
   oslc_promcode:valueOfMeasure "10" ;
-  oslc_promcode:metricOfMeasure <http://example.com/metric#Sloc> ;
-  oslc_promcode:unitOfMeasure <http://example.com/unit#Loc> .
+  oslc_promcode:metricOfMeasure <http://example.com/ns/metric#Sloc> ;
+  oslc_promcode:unitOfMeasure <http://example.com/ns/unit#Loc> .
 ~~~~~
 
 ~~~~~{.example title="Response - creating a Measure resource"}
@@ -538,6 +540,7 @@ If-Match: W/'123456781'
 
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
+@prefix example: <http://example.com/ns/> .
 
 <http://example.com/pm/projects/100>
   a oslc_promcode:Project ;
@@ -546,19 +549,19 @@ If-Match: W/'123456781'
   oslc_promcode:plannedStartDate "2017-03-01T00:00:00Z" ;
   oslc_promcode:plannedEndDate "2017-12-31T00:00:00Z" ;
   oslc_promcode:actualStartDate "2017-03-01T00:00:00Z" ;
-  oslc_promcode:metricOfScopeItemSize <http://example.com/metric#FunctionSize> ;
-  oslc_promcode:unitOfScopeItemSize <http://example.com/unit#FunctionPoint> ;
-  ldp:BasicContainer <http://example.com/pm/projects/100/planContainer> ;
-  ldp:BasicContainer <http://example.com/pm/projects/100/reportContainer> ;
-  ldp:BasicContainer <http://example.com/pm/projects/100/scopeItemContainer> ;
-  ldp:BasicContainer <http://example.com/pm/projects/100/workItemContainer> ;
-  ldp:BasicContainer <http://example.com/pm/projects/100/artifactContainer> ;
-  ldp:BasicContainer <http://example.com/pm/projects/100/measurementContainer> ;
-  ldp:BasicContainer <http://example.com/pm/projects/100/measureContainer> ;
-  ldp:BasicContainer <http://example.com/pm/projects/100/riskContainer> ;
-  ldp:BasicContainer <http://example.com/pm/projects/100/issueContainer> ;
-  ldp:BasicContainer <http://example.com/pm/projects/100/riskCollectionContainer> ;
-  ldp:BasicContainer <http://example.com/pm/projects/100/issueCollectionContainer> .
+  oslc_promcode:metricOfScopeItemSize <http://example.com/ns/metric#FunctionSize> ;
+  oslc_promcode:unitOfScopeItemSize <http://example.com/ns/unit#FunctionPoint> ;
+  example:planContainer <http://example.com/pm/projects/100/planContainer> ;
+  example:reportContainer <http://example.com/pm/projects/100/reportContainer> ;
+  example:scopeItemContainer <http://example.com/pm/projects/100/scopeItemContainer> ;
+  example:workItemContainer <http://example.com/pm/projects/100/workItemContainer> ;
+  example:artifactContainer <http://example.com/pm/projects/100/artifactContainer> ;
+  example:measurementContainer <http://example.com/pm/projects/100/measurementContainer> ;
+  example:measureContainer <http://example.com/pm/projects/100/measureContainer> ;
+  example:riskContainer <http://example.com/pm/projects/100/riskContainer> ;
+  example:issueContainer <http://example.com/pm/projects/100/issueContainer> ;
+  example:riskCollectionContainer <http://example.com/pm/projects/100/riskCollectionContainer> ;
+  example:issueCollectionContainer <http://example.com/pm/projects/100/issueCollectionContainer> .
 ~~~~~
 
 ~~~~~{.example title="Response - updating Project resource PJ1"}
@@ -726,8 +729,8 @@ Content-Type: text/turtle
   dcterms:title "ME3" ;
   dcterms:description "Code size (kloc)" ;
   oslc_promcode:valueOfMeasure "15" ;
-  oslc_promcode:metricOfMeasure <http://example.com/metric#Sloc> ;
-  oslc_promcode:unitOfMeasure <http://example.com/unit#Loc> .
+  oslc_promcode:metricOfMeasure <http://example.com/ns/metric#Sloc> ;
+  oslc_promcode:unitOfMeasure <http://example.com/ns/unit#Loc> .
 ~~~~~
 
 ~~~~~{.example title="Response - creating a Measure resource"}
@@ -937,7 +940,7 @@ Content-Type: text/turtle
   dcterms:description "Work load for UI for making a reservation may exceed estimation" ;
   oslc_promcode:raisedDate "2017-03-15T20:00:00Z" ;
   oslc_promcode:identifiedFor <http://example.com/pm/scopeitem/1010> ;
-  oslc_promcode:stateOfRisk <http://example.com/project/status#open> .
+  oslc_promcode:stateOfRisk <http://example.com/ns/status#open> .
 ~~~~~
 
 15. The PROMCODE server returns the URL of RS1 to the PROMCODE client.
@@ -1010,7 +1013,7 @@ The acquirer reviews `Risk` resources in the `RiskCollection` resource RC1 and c
   dcterms:description "Work load for UI for making a reservation may exceed estimation" ;
   oslc_promcode:raisedDate "2017-03-15T20:00:00Z" ;
   oslc_promcode:identifiedFor <http://example.com/pm/scopeitem/1010> ;
-  oslc_promcode:stateOfRisk <http://example.com/project/status#closed> .
+  oslc_promcode:stateOfRisk <http://example.com/ns/status#closed> .
 ~~~~~
 
 28. The PROMCODE server returns the closed RS1 to the PROMCODE client.
@@ -1095,7 +1098,7 @@ Content-Type: text/turtle
   dcterms:description "Estimation for UI for making a reservation needs to be updated" ;
   oslc_promcode:raisedDate "2017-03-16T17:00:00Z" ;
   oslc_promcode:raisedBy <http://example.com/pm/scopeitem/1010> ;
-  oslc_promcode:stateOfIssue <http://example.com/project/status#open> .
+  oslc_promcode:stateOfIssue <http://example.com/ns/status#open> .
 ~~~~~
 
 1.   The PROMCODE server returns the URL of `Issue` resource IS1 to the PROMCODE client.
@@ -1170,7 +1173,7 @@ The acquirer reviews `Issue` resources in the `IssueCollection` resource IC1. If
   dcterms:description "Estimation for UI for making a reservation needs to be updated" ;
   oslc_promcode:raisedDate "2017-03-16T17:00:00Z" ;
   oslc_promcode:raisedBy <http://example.com/pm/scopeitem/1010> ;
-  oslc_promcode:stateOfIssue <http://example.com/project/status#closed> .
+  oslc_promcode:stateOfIssue <http://example.com/ns/status#closed> .
 ~~~~~
 
 25.	The PROMCODE server returns the closed `Issue` resource IS1 to the PROMCODE client.
@@ -1235,8 +1238,8 @@ Next, the acquirer publishes the `Plan` resource to the PROMCODE server.
   dcterms:title "ME10" ;
   dcterms:description "Code size (kloc)" ;
   oslc_promcode:valueOfMeasure "15" ;
-  oslc_promcode:metricOfMeasure <http://example.com/metric#Sloc> ;
-  oslc_promcode:unitOfMeasure <http://example.com/unit#Loc> .
+  oslc_promcode:metricOfMeasure <http://example.com/ns/metric#Sloc> ;
+  oslc_promcode:unitOfMeasure <http://example.com/ns/unit#Loc> .
 ~~~~~
 
 ~~~~~{.example title="Response - creating a Measure resource"}
