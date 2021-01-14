@@ -17,7 +17,7 @@ This document describes use cases, scenarios and flow of detailed activities of 
 
 In the next chapter [](#use-cases-and-scenarios), the scope of use cases and an assumed environment for use cases are described first, and then, three use cases are described. These are project planning, project execution and control and project closing. The use case of project execution and control are broken into eight use case scenarios. These use cases and the use case scenarios are described in detail.
 
-The chapter[](#an-implementation-of-the-promcode-specification-with-ldpc) describes one implementation of the OASIS PROMCODE specification [[OSLCPROMCODE]] that uses LDPC that accepts POST operations to create resources and supports dynamic service discovery. Known existing implementations so far follow the implementation described.
+The chapter[](#an-implementation-of-the-promcode-specification-with-ldpc) describes one implementation of the OASIS PROMCODE specification [[!OSLCPROMCODE]] that uses LDPC that accepts POST operations to create resources and supports dynamic service discovery. Known existing implementations so far follow the implementation described.
 
 The last chapter [](#systems-and-data-flow-for-scenarios), detailed flow of activities in the use cases and use case scenarios are described in an implementation of the PROMCODE model. The chapter first describes assumption of the implementation. Then, it will describe each of use cases and scenarios with details of flow of activities including sequence diagrams.
 
