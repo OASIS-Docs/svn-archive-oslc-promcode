@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="generator" content="pandoc">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-  <title>Use Case, Scenarios and Detailed Flow of OASIS PROMCODE</title>
+  <title>PROMCODE: Use Cases, Scenarios, and System Flows of a Sample Implementation</title>
   <style type="text/css">code{white-space: pre;}</style>
   <!--[if lt IE 9]>
     <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
@@ -166,16 +166,16 @@ aside.example div.example div.example-title {
       </p><hr>
     
   <p></p>
-  <h1 class="title" id="title" property="dcterms:title">Use Case, Scenarios and Detailed Flow of OASIS PROMCODE</h1>
+  <h1 class="title" id="title" property="dcterms:title">PROMCODE: Use Cases, Scenarios, and System Flows of a Sample Implementation</h1>
   
-  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2021-01-14T00:34:02.000Z" id="x14-january-2021"><time class="dt-published" datetime="2021-01-14">14 January 2021</time></h2>
+  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2021-01-25T04:08:00.000Z" id="x25-january-2021"><time class="dt-published" datetime="2021-01-25">25 January 2021</time></h2>
   <dl>
-    <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
+    <dt><span class="loc-heading" style="font-size: 125%">Document URIs</span></dt>
   </dl>
   <dl>
     
       <br><dt class="loc-heading">This version:</dt>
-      <dd><a class="u-url" href="https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/usecase.html">https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/usecase.html</a> (Authoritative)<br>
+      <dd><a class="u-url" href="https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/usecase.html">https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/usecase.html</a> <br>
       <a class="u-url" href="https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/usecase.pdf">https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/usecase.pdf</a></dd>
         
       <br><dt class="loc-heading">Latest version:</dt>
@@ -347,7 +347,7 @@ for above guidance.</p>
       <p></p>
   
 
-<hr><section id="toc"><h2 class="introductory" aria-level="1" role="heading" id="h2_toc">Table of Contents</h2><ul class="toc" role="directory" id="respecContents"><li class="tocline"><a href="#introduction" class="tocxref"><span class="secno">1. </span>Introduction</a></li><li class="tocline"><a href="#use-cases-and-scenarios" class="tocxref"><span class="secno">2. </span>Use Cases and Scenarios</a><ul class="toc"><li class="tocline"><a href="#scope-of-use-cases" class="tocxref"><span class="secno">2.1 </span>Scope of Use Cases</a></li><li class="tocline"><a href="#environment-for-use-cases" class="tocxref"><span class="secno">2.2 </span>Environment for Use Cases</a></li><li class="tocline"><a href="#project-planning" class="tocxref"><span class="secno">2.3 </span>Project Planning</a></li><li class="tocline"><a href="#project-execution-and-control" class="tocxref"><span class="secno">2.4 </span>Project Execution and Control</a><ul class="toc"></ul></li><li class="tocline"><a href="#project-closing" class="tocxref"><span class="secno">2.5 </span>Project Closing</a></li></ul></li><li class="tocline"><a href="#an-implementation-of-the-promcode-specification-with-ldpc" class="tocxref"><span class="secno">3. </span>An Implementation of the PROMCODE specification with LDPC</a><ul class="toc"><li class="tocline"><a href="#projectcontainer" class="tocxref"><span class="secno">3.1 </span>ProjectContainer</a></li><li class="tocline"><a href="#service-discovery" class="tocxref"><span class="secno">3.2 </span>Service Discovery</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a href="#systems-and-data-flow-for-scenarios" class="tocxref"><span class="secno">4. </span>Systems and Data Flow for Scenarios</a><ul class="toc"><li class="tocline"><a href="#tools" class="tocxref"><span class="secno">4.1 </span>Tools</a></li><li class="tocline"><a href="#assumption-precondition" class="tocxref"><span class="secno">4.2 </span>Assumption (Precondition)</a></li><li class="tocline"><a href="#scenarios" class="tocxref"><span class="secno">4.3 </span>Scenarios</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a href="#change-history" class="tocxref"><span class="secno">Appendix A. </span>Change History</a></li><li class="tocline"><a href="#acknowledgments" class="tocxref"><span class="secno">Appendix B. </span>Acknowledgments</a></li><li class="tocline"><a href="#references" class="tocxref"><span class="secno">Appendix C. </span>References</a><ul class="toc"><li class="tocline"><a href="#normative-references" class="tocxref"><span class="secno">C.1 </span>Normative references</a></li><li class="tocline"><a href="#informative-references" class="tocxref"><span class="secno">C.2 </span>Informative references</a></li></ul></li></ul></section>
+<hr><section id="toc"><h2 class="introductory" aria-level="1" role="heading" id="h2_toc">Table of Contents</h2><ul class="toc" role="directory" id="respecContents"><li class="tocline"><a href="#introduction" class="tocxref"><span class="secno">1. </span>Introduction</a></li><li class="tocline"><a href="#use-cases-and-scenarios" class="tocxref"><span class="secno">2. </span>Use Cases and Scenarios</a><ul class="toc"><li class="tocline"><a href="#scope-of-use-cases" class="tocxref"><span class="secno">2.1 </span>Scope of Use Cases</a></li><li class="tocline"><a href="#environment-for-use-cases" class="tocxref"><span class="secno">2.2 </span>Environment for Use Cases</a></li><li class="tocline"><a href="#project-planning" class="tocxref"><span class="secno">2.3 </span>Project Planning</a></li><li class="tocline"><a href="#project-execution-and-control" class="tocxref"><span class="secno">2.4 </span>Project Execution and Control</a><ul class="toc"></ul></li><li class="tocline"><a href="#project-closing" class="tocxref"><span class="secno">2.5 </span>Project Closing</a></li></ul></li><li class="tocline"><a href="#an-implementation-of-the-promcode-specification-with-ldpc" class="tocxref"><span class="secno">3. </span>An Implementation of the PROMCODE specification with LDPC</a><ul class="toc"><li class="tocline"><a href="#projectcontainer" class="tocxref"><span class="secno">3.1 </span>ProjectContainer</a></li><li class="tocline"><a href="#service-discovery" class="tocxref"><span class="secno">3.2 </span>Service Discovery</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a href="#systems-and-data-flow-for-scenarios" class="tocxref"><span class="secno">4. </span>Systems and Data Flow for Scenarios</a><ul class="toc"><li class="tocline"><a href="#tools" class="tocxref"><span class="secno">4.1 </span>Tools</a></li><li class="tocline"><a href="#assumption-precondition" class="tocxref"><span class="secno">4.2 </span>Assumption (Precondition)</a></li><li class="tocline"><a href="#scenarios" class="tocxref"><span class="secno">4.3 </span>Scenarios</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a href="#acknowledgments" class="tocxref"><span class="secno">Appendix A. </span>Acknowledgments</a></li><li class="tocline"><a href="#references" class="tocxref"><span class="secno">Appendix B. </span>References</a><ul class="toc"><li class="tocline"><a href="#normative-references" class="tocxref"><span class="secno">B.1 </span>Normative references</a></li><li class="tocline"><a href="#informative-references" class="tocxref"><span class="secno">B.2 </span>Informative references</a></li></ul></li></ul></section>
 <section id="introduction" class="level1" typeof="bibo:Chapter" resource="#introduction" rel="bibo:Chapter">
 <!--OddPage--><h2 aria-level="1" role="heading" id="h2_introduction"><span class="secno">1. </span>Introduction</h2>
 <p>This document describes use cases, scenarios and flow of detailed activities of scenarios of the PROMCODE specification [<cite><a class="bibref" href="#bib-OSLCPROMCODE">OSLCPROMCODE</a></cite>] to provide the reader with understanding of real situation of project management in contracted software delivery with the OASIS PROMCODE specification model. It is intended to provide the reader with understanding of real situations of project management in contracted software delivery with the OASIS PROMCODE model. There are three chapters in this document.</p>
@@ -1747,27 +1747,29 @@ Plan Change
 <li><p>The PROMCODE client submits an HTTP GET request to the PROMCODE server and retrieves PJ1.</p></li>
 <li><p>The acquirer confirms the actual end date and the actual size.</p></li>
 </ol>
+<!--
+
+#Change History{.appendix}
+
+Below is a summary of some of the changes in this draft.
+
+ - 2021-1-14 The first draft was created.
+
+-->
 </section>
 </section>
 </section>
 </section>
-<section id="change-history" class="level1 informative appendix" typeof="bibo:Chapter" resource="#change-history" rel="bibo:Chapter">
-<!--OddPage--><h2 aria-level="1" role="heading" id="h2_change-history"><span class="secno">Appendix A. </span>Change History</h2><p><em>This section is non-normative.</em></p>
-<p>Below is a summary of some of the changes in this draft.</p>
-<ul>
-<li>2017-12-08 Working Draft was newly created</li>
-</ul>
-</section>
-<section id="acknowledgments" class="level1 informative appendix" typeof="bibo:Chapter" resource="#acknowledgments" rel="bibo:Chapter">
-<!--OddPage--><h2 aria-level="1" role="heading" id="h2_acknowledgments"><span class="secno">Appendix B. </span>Acknowledgments</h2><p><em>This section is non-normative.</em></p>
+<section id="acknowledgments" class="level1 appendix" typeof="bibo:Chapter" resource="#acknowledgments" rel="bibo:Chapter">
+<!--OddPage--><h2 aria-level="1" role="heading" id="h2_acknowledgments"><span class="secno">Appendix A. </span>Acknowledgments</h2>
 <p>The PROMCODE TC would like to thank the members of the PROMCODE Consortium for their constructive discussions during the development of the specification. Thanks also go to Arthur Ryman and Kazuhiko Funakoshi who helped in creating technical content at an early stage of the project.</p>
 </section>
 
 
-<section id="references" class="appendix" typeof="bibo:Chapter" resource="#references" rel="bibo:Chapter"><!--OddPage--><h2 aria-level="1" role="heading" id="h2_references"><span class="secno">Appendix C. </span>References</h2><section id="normative-references" typeof="bibo:Chapter" resource="#normative-references" rel="bibo:Chapter"><h3 aria-level="2" role="heading" id="h3_normative-references"><span class="secno">C.1 </span>Normative references</h3><dl class="bibliography" about=""><dt id="bib-OSLCCore3">[OSLCCore3]</dt><dd rel="dcterms:requires">Jim Amsden; Martin Sarabura. <a href="http://tools.oasis-open.org/version-control/browse/wsvn/oslc-core/trunk/specs/oslc-core.html"><cite>OSLC Core 3.0</cite></a>. URL: <a href="http://tools.oasis-open.org/version-control/browse/wsvn/oslc-core/trunk/specs/oslc-core.html">http://tools.oasis-open.org/version-control/browse/wsvn/oslc-core/trunk/specs/oslc-core.html</a>
+<section id="references" class="appendix" typeof="bibo:Chapter" resource="#references" rel="bibo:Chapter"><!--OddPage--><h2 aria-level="1" role="heading" id="h2_references"><span class="secno">Appendix B. </span>References</h2><section id="normative-references" typeof="bibo:Chapter" resource="#normative-references" rel="bibo:Chapter"><h3 aria-level="2" role="heading" id="h3_normative-references"><span class="secno">B.1 </span>Normative references</h3><dl class="bibliography" about=""><dt id="bib-OSLCCore3">[OSLCCore3]</dt><dd rel="dcterms:requires">Jim Amsden; Martin Sarabura. <a href="http://tools.oasis-open.org/version-control/browse/wsvn/oslc-core/trunk/specs/oslc-core.html"><cite>OSLC Core 3.0</cite></a>. URL: <a href="http://tools.oasis-open.org/version-control/browse/wsvn/oslc-core/trunk/specs/oslc-core.html">http://tools.oasis-open.org/version-control/browse/wsvn/oslc-core/trunk/specs/oslc-core.html</a>
 </dd><dt id="bib-OSLCCore3-Discovery">[OSLCCore3-Discovery]</dt><dd rel="dcterms:requires">Jim Amsden; Martin Sarabura. <a href="https://tools.oasis-open.org/version-control/svn/oslc-core/trunk/specs/discovery.html"><cite>OSLC Core Version 3.0. Part2: Discovery</cite></a>. URL: <a href="https://tools.oasis-open.org/version-control/svn/oslc-core/trunk/specs/discovery.html">https://tools.oasis-open.org/version-control/svn/oslc-core/trunk/specs/discovery.html</a>
 </dd><dt id="bib-OSLCPROMCODE">[OSLCPROMCODE]</dt><dd rel="dcterms:requires">Mikio Aoyama et al.. <a href="http://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/spec.html"><cite>OSLC PROMCODE Specification Version 1.0</cite></a>. URL: <a href="http://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/spec.html">http://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/spec.html</a>
-</dd></dl></section><section id="informative-references" typeof="bibo:Chapter" resource="#informative-references" rel="bibo:Chapter"><h3 aria-level="2" role="heading" id="h3_informative-references"><span class="secno">C.2 </span>Informative references</h3><dl class="bibliography" about=""><dt id="bib-ISO21500">[ISO21500]</dt><dd rel="dcterms:references"><a href="https://www.iso.org/standard/50003.html"><cite>ISO 21500:2012, Guidance on Project Management</cite></a>. URL: <a href="https://www.iso.org/standard/50003.html">https://www.iso.org/standard/50003.html</a>
+</dd></dl></section><section id="informative-references" typeof="bibo:Chapter" resource="#informative-references" rel="bibo:Chapter"><h3 aria-level="2" role="heading" id="h3_informative-references"><span class="secno">B.2 </span>Informative references</h3><dl class="bibliography" about=""><dt id="bib-ISO21500">[ISO21500]</dt><dd rel="dcterms:references"><a href="https://www.iso.org/standard/50003.html"><cite>ISO 21500:2012, Guidance on Project Management</cite></a>. URL: <a href="https://www.iso.org/standard/50003.html">https://www.iso.org/standard/50003.html</a>
 </dd><dt id="bib-OSLC-ConfigM">[OSLC-ConfigM]</dt><dd rel="dcterms:references">Nick Crossly. <a href="https://raw.githack.com/oslc-op/oslc-specs/master/specs/config/oslc-config-mgt.html"><cite>OSLC Configuration Management 1.0</cite></a>. URL: <a href="https://raw.githack.com/oslc-op/oslc-specs/master/specs/config/oslc-config-mgt.html">https://raw.githack.com/oslc-op/oslc-specs/master/specs/config/oslc-config-mgt.html</a>
 </dd><dt id="bib-PMBOK5">[PMBOK5]</dt><dd rel="dcterms:references"><a href="http://www.pmi.org/"><cite>A Guide to Project Management Body of Knowledge, 5th ed.</cite></a>. URL: <a href="http://www.pmi.org/">http://www.pmi.org/</a>
 </dd></dl></section></section></body></html>

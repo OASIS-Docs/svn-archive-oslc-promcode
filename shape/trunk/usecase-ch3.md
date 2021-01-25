@@ -1358,13 +1358,17 @@ The corresponding use case is described in [](#project-closing).
 
 8.  The acquirer confirms the actual end date and the actual size.
 
-#Change History{.informative .appendix}
+<!--
+
+#Change History{.appendix}
 
 Below is a summary of some of the changes in this draft.
 
- - 2017-12-08 Working Draft was newly created
+ - 2021-1-14 The first draft was created.
 
-#Acknowledgments{.informative .appendix}
+-->
+
+#Acknowledgments{.appendix}
 
 The PROMCODE TC would like to thank the members of the PROMCODE Consortium for their constructive discussions during the development of the specification. Thanks also go to Arthur Ryman and Kazuhiko Funakoshi who helped in creating technical content at an early stage of the project. 
 

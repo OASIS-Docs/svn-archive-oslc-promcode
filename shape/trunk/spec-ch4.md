@@ -12,7 +12,7 @@ and SHOULD follow all the guidelines and recommendations in both of these specif
 </p>
 
  <p class="conformance" strength="MUST, SHOULD"> 
-A PROMCODE server MUST implement the domain vocabulary defined in [](#vocabulary-details) of this specification.
+A PROMCODE server MUST implement the domain vocabulary defined in [](#vocabulary-details) of this specification with the exception of two abstract classes `ManagedItem` and `ManagedItemCollection`.
 </p>
 
 <!--
@@ -187,7 +187,7 @@ For HTTP GET response formats for Query requests,
 	
 -	<code>text/turtle</code> PROMCODE servers <em class="rfc2119" title="MUST">MUST</em> respond with Turtle representation.
 -	<code>application/ld+json</code> PROMCODE servers <em class="rfc2119" title="MUST">MUST</em> respond with JSON-LD representation.
--	<code>application/ld+xml</code> PROMCODE servers <em class="rfc2119" title="SHOULD">SHOULD</em> respond with RDF/XML representation without restrictions.
+-	<code>application/rdf+xml</code> PROMCODE servers <em class="rfc2119" title="SHOULD">SHOULD</em> respond with RDF/XML representation without restrictions.
 -	<code>application/xml</code> PROMCODE servers <em class="rfc2119" title="SHOULD">SHOULD</em> respond with OSLC-defined abbreviated XML representation as defined in the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.
 -	<code>application/atom+xml</code> PROMCODE servers <em class="rfc2119" title="SHOULD">SHOULD</em> respond with Atom Syndication FOrmat XML representation as defined in the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>. The Atom Syndication Format XML representation <em class="rfc2119" title="SHOULD">SHOULD</em> use RDF/XML representation without restrictions for the atom:content entries representing the resource representations.
 
@@ -229,7 +229,7 @@ Format representation rules are outlined in Core <a href="http://open-services.n
 
 ### Requesting a Subset of Properties
 
-<p class="conformance"> A client MAY request a subset of a resource's properties as well as properties from a referenced resource. In order to support this behavior, a server MUST support the <code>oslc.properties</code> and <code>oslc.prefix</code> URL parameter on a HTTP GET request on individual resource request or a collection of resources by query. If the oslc.properties parameter is omitted on the request, then all resource properties MUST be provided in the response.</p>  
+<p class="conformance"> A client MAY request a subset of a resource's properties as well as properties from a referenced resource. In order to support this behavior, a server MAY support the <code>oslc.properties</code> and <code>oslc.prefix</code> URL parameter on a HTTP GET request on individual resource request or a collection of resources by query. If the oslc.properties parameter is omitted on the request, then all resource properties MUST be provided in the response.</p>  
 
 ### Updating a Subset of Properties
 
@@ -371,8 +371,8 @@ PROMCODE servers MAY provide a ServiceProviderCatalog Resource that can be retri
 PROMCODE servers MAY provide a <code>oslc:serviceProvider</code> property for their defined resources that will be the URI to a ServiceProvider Resource. 
 </p>
 
- <p class="conformance" strength="MUST"> 
-PROMCODE servers MUST supply a value of <code>http://open-services.net/ns/promcode</code> for the property <code>oslc:domain</code> on either <code>oslc:Service</code> or <code>oslc:ServiceProviderCatalog</code> resources. 
+ <p class="conformance" strength="MAY"> 
+PROMCODE servers MAY supply a value of <code>http://open-services.net/ns/promcode</code> for the property <code>oslc:domain</code> on either <code>oslc:Service</code> or <code>oslc:ServiceProviderCatalog</code> resources. 
 </p>
 
 
@@ -385,6 +385,6 @@ PROMCODE servers SHOULD support Creation Factories and list them in the Service 
 ### Query Capabilities
 
  <p class="conformance" strength="SHOULD"> 
-PROMCODE Servers SHOULD support query capabilities, as defined by [[!OSLCCore3]]. Servers SHOULD also provide <code>oslc:ResourceShape</code> on <code>oslc:QueryCapability</code> resources as defined by [[!OSLC-Shapes]]. 
+PROMCODE Servers SHOULD support query capabilities, as defined by [[!OSLCCore3]]. Servers MAY also provide <code>oslc:ResourceShape</code> on <code>oslc:QueryCapability</code> resources as defined by [[!OSLC-Shapes]]. 
 </p>
 
