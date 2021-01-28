@@ -372,7 +372,7 @@ PROMCODE servers MAY provide a <code>oslc:serviceProvider</code> property for th
 </p>
 
  <p class="conformance" strength="MAY"> 
-PROMCODE servers MAY supply a value of <code>http://open-services.net/ns/promcode</code> for the property <code>oslc:domain</code> on either <code>oslc:Service</code> or <code>oslc:ServiceProviderCatalog</code> resources. 
+If a PROMCODE server supports <code>oslc:Service</code> and/or <code>oslc:ServiceProviderCatalog</code> resources for the compatibility with [[!OSLCCore2]], the server MUST supply a value of <code>http://open-services.net/ns/promcode</code> for the property <code>oslc:domain</code> on either <code>oslc:Service</code> or <code>oslc:ServiceProviderCatalog</code> resources. 
 </p>
 
 
