@@ -168,28 +168,28 @@ In addition to the requirements for resource representations in [OSLCCore3], thi
 
 For HTTP GET requests on all PROMCODE and OSLC Core defined resource types,
 
--	<p class="conformance"> PROMCODE servers MUST provide Turtle and JSON-LD, and SHOULD provide RDF/XML and XML representations. The XML and JSON representations SHOULD follow the guidelines outlined in the OSLC Core Representations Guidance to maintain compatibility with [OSLCCore2].</p>
--	<p class="conformance"> PROMCODE clients requesting RDF/XML SHOULD be prepared for any valid RDF/XML document. PROMCODE clients requesting XML SHOULD be prepared for representations that follow the guidelines outlined in the OSLC Core Representations Guidance.</p> 
--	<p class="conformance"> PROMCODE servers SHOULD support an [X]HTML representation and a user interface (UI) preview as defined by UI Preview Guidance.</p>
+-	<p class="conformance"> A PROMCODE server MUST provide Turtle and JSON-LD, and SHOULD provide RDF/XML and XML representations. The XML and JSON representations SHOULD follow the guidelines outlined in the OSLC Core Representations Guidance to maintain compatibility with [OSLCCore2].</p>
+-	<p class="conformance"> A PROMCODE client requesting RDF/XML SHOULD be prepared for any valid RDF/XML document. A PROMCODE client requesting XML SHOULD be prepared for representations that follow the guidelines outlined in the OSLC Core Representations Guidance.</p> 
+-	<p class="conformance"> A PROMCODE server SHOULD support an [X]HTML representation and a user interface (UI) preview as defined by UI Preview Guidance.</p>
 	
 
 For HTTP PUT/POST requests for the PROMCODE resources that support the requests:
 	
--	<p class="conformance">PROMCODE servers MUST accept Turtle and JSON-LD representations and SHOULD accept RDF/XML and XML representations. PROMCODE servers accepting RDF/XML SHOULD be prepared for any valid RDF/XML document. For XML PROMCODE servers SHOULD be prepared for representations that follow the guidelines outlined in the OSLC Core Representations Guidance.</p>
+-	<p class="conformance">A PROMCODE server MUST accept Turtle and JSON-LD representations and SHOULD accept RDF/XML and XML representations. A PROMCODE server accepting RDF/XML SHOULD be prepared for any valid RDF/XML document. For XML A PROMCODE server SHOULD be prepared for representations that follow the guidelines outlined in the OSLC Core Representations Guidance.</p>
 		
 For HTTP GET response formats for Query requests,
 
--	<p class="conformance">PROMCODE servers MUST provide Turtle and JSON-LD, SHOULD provide RDF/XML and XML, and MAY provide Atom Syndication Format XML representations.</p>
+-	<p class="conformance">A PROMCODE server MUST provide Turtle and JSON-LD, SHOULD provide RDF/XML and XML, and MAY provide Atom Syndication Format XML representations.</p>
 
  <div class="conformance" 
-  <p>When PROMCODE clients request:</p>
+  <p>When A PROMCODE client request:</p>
 
 	
--	<code>text/turtle</code> PROMCODE servers <em class="rfc2119" title="MUST">MUST</em> respond with Turtle representation.
--	<code>application/ld+json</code> PROMCODE servers <em class="rfc2119" title="MUST">MUST</em> respond with JSON-LD representation.
--	<code>application/rdf+xml</code> PROMCODE servers <em class="rfc2119" title="SHOULD">SHOULD</em> respond with RDF/XML representation without restrictions.
--	<code>application/xml</code> PROMCODE servers <em class="rfc2119" title="SHOULD">SHOULD</em> respond with OSLC-defined abbreviated XML representation as defined in the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.
--	<code>application/atom+xml</code> PROMCODE servers <em class="rfc2119" title="SHOULD">SHOULD</em> respond with Atom Syndication FOrmat XML representation as defined in the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>. The Atom Syndication Format XML representation <em class="rfc2119" title="SHOULD">SHOULD</em> use RDF/XML representation without restrictions for the atom:content entries representing the resource representations.
+-	<code>text/turtle</code> A PROMCODE server <em class="rfc2119" title="MUST">MUST</em> respond with Turtle representation.
+-	<code>application/ld+json</code> A PROMCODE server <em class="rfc2119" title="MUST">MUST</em> respond with JSON-LD representation.
+-	<code>application/rdf+xml</code> A PROMCODE server <em class="rfc2119" title="SHOULD">SHOULD</em> respond with RDF/XML representation without restrictions.
+-	<code>application/xml</code> A PROMCODE server <em class="rfc2119" title="SHOULD">SHOULD</em> respond with OSLC-defined abbreviated XML representation as defined in the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.
+-	<code>application/atom+xml</code> A PROMCODE server <em class="rfc2119" title="SHOULD">SHOULD</em> respond with Atom Syndication FOrmat XML representation as defined in the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>. The Atom Syndication Format XML representation <em class="rfc2119" title="SHOULD">SHOULD</em> use RDF/XML representation without restrictions for the atom:content entries representing the resource representations.
 
 </div>
 
@@ -235,13 +235,13 @@ Format representation rules are outlined in Core <a href="http://open-services.n
 
 <p class="conformance"> A client MAY request that a subset of a resource's properties be updated by using the PATCH method.</p> 
 
-<p class="conformance"> For compatibility with [[!OSLCCore2]], PROMCODE servers MAY also support partial update by identifying those properties to be modified using the <code>oslc.properties</code> URL parameter on a HTTP PUT request.</p>  
+<p class="conformance"> For compatibility with [[!OSLCCore2]], A PROMCODE server MAY also support partial update by identifying those properties to be modified using the <code>oslc.properties</code> URL parameter on a HTTP PUT request.</p>  
 
 <p class="conformance"> If the parameter <code>oslc.properties</code> contains a valid resource property on the request that is not provided in the content, the server MUST set the resource's property to a null or empty value. If the parameter <code>oslc.properties</code> contains an invalid resource property, then a 409 Conflict MUST be returned.</p>  
 
 ### Updating Multi-Valued Properties
 
-<p class="conformance"> For multi-valued properties that contain a large number of values, it may be difficult and inefficient to add or remove property values. PROMCODE servers MAY provide support for a partial update of the multi-valued properties as defined by OSLC Core Partial Update.</p> 
+<p class="conformance"> For multi-valued properties that contain a large number of values, it may be difficult and inefficient to add or remove property values. A PROMCODE server MAY provide support for a partial update of the multi-valued properties as defined by OSLC Core Partial Update.</p> 
 
 
 <!--
@@ -356,19 +356,19 @@ The Container resources [PlanContainer], [ReportContainer], [MeasureContainer], 
 ### Server Resources
 
  <p class="conformance" strength="MUST"> 
-PROMCODE servers MUST support OSLC Discovery capabilities defined by [[!OSLCCore3]]. Specifically, they SHOULD support LDPC Creation Factories, MAY provide a ServiceProviderCatalog and a ServiceProvider resource for Core v2 compatibility.  
+A PROMCODE server MUST support OSLC Discovery capabilities defined by [[!OSLCCore3]]. Specifically, they SHOULD support LDPC Creation Factories, MAY provide a ServiceProviderCatalog and a ServiceProvider resource for Core v2 compatibility.  
 </p>
 
  <p class="conformance" strength="MAY"> 
-PROMCODE servers MAY provide a ServiceProvider Resource that can be retrieved at a implementation dependent URI. 
+A PROMCODE server MAY provide a ServiceProvider Resource that can be retrieved at a implementation dependent URI. 
 </p>
 
 <p class="conformance" strength="MAY"> 
-PROMCODE servers MAY provide a ServiceProviderCatalog Resource that can be retrieved at a implementation dependent URI.
+A PROMCODE server MAY provide a ServiceProviderCatalog Resource that can be retrieved at a implementation dependent URI.
 </p>
 
  <p class="conformance" strength="MAY"> 
-PROMCODE servers MAY provide a <code>oslc:serviceProvider</code> property for their defined resources that will be the URI to a ServiceProvider Resource. 
+A PROMCODE server MAY provide a <code>oslc:serviceProvider</code> property for their defined resources that will be the URI to a ServiceProvider Resource. 
 </p>
 
  <p class="conformance" strength="MAY"> 
@@ -379,12 +379,12 @@ If a PROMCODE server supports <code>oslc:Service</code> and/or <code>oslc:Servic
 ### Creation Capabilities
 
  <p class="conformance" strength="SHOULD"> 
-PROMCODE servers SHOULD support Creation Factories and list them in the Service Provider Resource as defined by OSLC Core. PROMCODE servers SHOULD support Resource Shapes for Creation Factories as defined in [[!OSLCCore3]]
+A PROMCODE server SHOULD support Creation Factories and list them in the Service Provider Resource as defined by OSLC Core. A PROMCODE server SHOULD support Resource Shapes for Creation Factories as defined in [[!OSLCCore3]]
 </p>
 
 ### Query Capabilities
 
  <p class="conformance" strength="SHOULD"> 
-PROMCODE Servers SHOULD support query capabilities, as defined by [[!OSLCCore3]]. Servers MAY also provide <code>oslc:ResourceShape</code> on <code>oslc:QueryCapability</code> resources as defined by [[!OSLC-Shapes]]. 
+A PROMCODE Server SHOULD support query capabilities, as defined by [[!OSLCCore3]]. Servers MAY also provide <code>oslc:ResourceShape</code> on <code>oslc:QueryCapability</code> resources as defined by [[!OSLC-Shapes]]. 
 </p>
 

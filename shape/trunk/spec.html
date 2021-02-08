@@ -252,7 +252,7 @@ table.conformance-table th {
   <p></p>
   <h1 class="title" id="title" property="dcterms:title">OSLC PROMCODE Specification Version 1.0</h1>
   
-  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2021-01-28T09:13:43.000Z" id="x28-january-2021"><time class="dt-published" datetime="2021-01-28">28 January 2021</time></h2>
+  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2021-02-08T08:09:02.000Z" id="x08-february-2021"><time class="dt-published" datetime="2021-02-08">08 February 2021</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -1653,37 +1653,37 @@ OSLC services <em class="rfc2119" title="MAY"><em class="rfc2119" title="MAY">MA
 <p>In addition to the requirements for resource representations in [OSLCCore3], this section outlines further refinements and restrictions.</p>
 <p>For HTTP GET requests on all PROMCODE and OSLC Core defined resource types,</p>
 <ul>
-<li><p class="conformance" id="cc-promcode-servers-must-provide-turtle-and-json-ld-and-should-provide-rdf-xml-and-xml-representations.-the-xml-and-json-representations-should-follow-the-guidelines-outlined-in-the-oslc-core-representations-guidance-to-maintain-compatibility-with-oslccore2-.x"><a id="#cc-promcode-servers-must-provide-turtle-and-json-ld-and-should-provide-rdf-xml-and-xml-representations.-the-xml-and-json-representations-should-follow-the-guidelines-outlined-in-the-oslc-core-representations-guidance-to-maintain-compatibility-with-oslccore2-.x"></a>
-PROMCODE servers <em class="rfc2119" title="MUST">MUST</em> provide Turtle and JSON-LD, and <em class="rfc2119" title="SHOULD">SHOULD</em> provide RDF/XML and XML representations. The XML and JSON representations <em class="rfc2119" title="SHOULD">SHOULD</em> follow the guidelines outlined in the OSLC Core Representations Guidance to maintain compatibility with [OSLCCore2].
+<li><p class="conformance" id="cc-a-promcode-server-must-provide-turtle-and-json-ld-and-should-provide-rdf-xml-and-xml-representations.-the-xml-and-json-representations-should-follow-the-guidelines-outlined-in-the-oslc-core-representations-guidance-to-maintain-compatibility-with-oslccore2-.x"><a id="#cc-a-promcode-server-must-provide-turtle-and-json-ld-and-should-provide-rdf-xml-and-xml-representations.-the-xml-and-json-representations-should-follow-the-guidelines-outlined-in-the-oslc-core-representations-guidance-to-maintain-compatibility-with-oslccore2-.x"></a>
+A PROMCODE server <em class="rfc2119" title="MUST">MUST</em> provide Turtle and JSON-LD, and <em class="rfc2119" title="SHOULD">SHOULD</em> provide RDF/XML and XML representations. The XML and JSON representations <em class="rfc2119" title="SHOULD">SHOULD</em> follow the guidelines outlined in the OSLC Core Representations Guidance to maintain compatibility with [OSLCCore2].
  <span class="conformance-label">[promcode-22]</span></p></li>
-<li><p class="conformance" id="cc-promcode-clients-requesting-rdf-xml-should-be-prepared-for-any-valid-rdf-xml-document.-promcode-clients-requesting-xml-should-be-prepared-for-representations-that-follow-the-guidelines-outlined-in-the-oslc-core-representations-guidance.x"><a id="#cc-promcode-clients-requesting-rdf-xml-should-be-prepared-for-any-valid-rdf-xml-document.-promcode-clients-requesting-xml-should-be-prepared-for-representations-that-follow-the-guidelines-outlined-in-the-oslc-core-representations-guidance.x"></a>
-PROMCODE clients requesting RDF/XML <em class="rfc2119" title="SHOULD">SHOULD</em> be prepared for any valid RDF/XML document. PROMCODE clients requesting XML <em class="rfc2119" title="SHOULD">SHOULD</em> be prepared for representations that follow the guidelines outlined in the OSLC Core Representations Guidance.
+<li><p class="conformance" id="cc-a-promcode-client-requesting-rdf-xml-should-be-prepared-for-any-valid-rdf-xml-document.-a-promcode-client-requesting-xml-should-be-prepared-for-representations-that-follow-the-guidelines-outlined-in-the-oslc-core-representations-guidance.x"><a id="#cc-a-promcode-client-requesting-rdf-xml-should-be-prepared-for-any-valid-rdf-xml-document.-a-promcode-client-requesting-xml-should-be-prepared-for-representations-that-follow-the-guidelines-outlined-in-the-oslc-core-representations-guidance.x"></a>
+A PROMCODE client requesting RDF/XML <em class="rfc2119" title="SHOULD">SHOULD</em> be prepared for any valid RDF/XML document. A PROMCODE client requesting XML <em class="rfc2119" title="SHOULD">SHOULD</em> be prepared for representations that follow the guidelines outlined in the OSLC Core Representations Guidance.
  <span class="conformance-label">[promcode-23]</span></p></li>
-<li><p class="conformance" id="cc-promcode-servers-should-support-an-x-html-representation-and-a-user-interface-ui-preview-as-defined-by-ui-preview-guidance.x"><a id="#cc-promcode-servers-should-support-an-x-html-representation-and-a-user-interface-ui-preview-as-defined-by-ui-preview-guidance.x"></a>
-PROMCODE servers <em class="rfc2119" title="SHOULD">SHOULD</em> support an [X]HTML representation and a user interface (UI) preview as defined by UI Preview Guidance.
+<li><p class="conformance" id="cc-a-promcode-server-should-support-an-x-html-representation-and-a-user-interface-ui-preview-as-defined-by-ui-preview-guidance.x"><a id="#cc-a-promcode-server-should-support-an-x-html-representation-and-a-user-interface-ui-preview-as-defined-by-ui-preview-guidance.x"></a>
+A PROMCODE server <em class="rfc2119" title="SHOULD">SHOULD</em> support an [X]HTML representation and a user interface (UI) preview as defined by UI Preview Guidance.
  <span class="conformance-label">[promcode-24]</span></p></li>
 </ul>
 <p>For HTTP PUT/POST requests for the PROMCODE resources that support the requests:</p>
 <ul>
-<li><p class="conformance" id="cc-promcode-servers-must-accept-turtle-and-json-ld-representations-and-should-accept-rdf-xml-and-xml-representations.-promcode-servers-accepting-rdf-xml-should-be-prepared-for-any-valid-rdf-xml-document.-for-xml-promcode-servers-should-be-prepared-for-representations-that-follow-the-guidelines-outlined-in-the-oslc-core-representations-guidance.x"><a id="#cc-promcode-servers-must-accept-turtle-and-json-ld-representations-and-should-accept-rdf-xml-and-xml-representations.-promcode-servers-accepting-rdf-xml-should-be-prepared-for-any-valid-rdf-xml-document.-for-xml-promcode-servers-should-be-prepared-for-representations-that-follow-the-guidelines-outlined-in-the-oslc-core-representations-guidance.x"></a>
-PROMCODE servers <em class="rfc2119" title="MUST">MUST</em> accept Turtle and JSON-LD representations and <em class="rfc2119" title="SHOULD">SHOULD</em> accept RDF/XML and XML representations. PROMCODE servers accepting RDF/XML <em class="rfc2119" title="SHOULD">SHOULD</em> be prepared for any valid RDF/XML document. For XML PROMCODE servers <em class="rfc2119" title="SHOULD">SHOULD</em> be prepared for representations that follow the guidelines outlined in the OSLC Core Representations Guidance.
+<li><p class="conformance" id="cc-a-promcode-server-must-accept-turtle-and-json-ld-representations-and-should-accept-rdf-xml-and-xml-representations.-a-promcode-server-accepting-rdf-xml-should-be-prepared-for-any-valid-rdf-xml-document.-for-xml-a-promcode-server-should-be-prepared-for-representations-that-follow-the-guidelines-outlined-in-the-oslc-core-representations-guidance.x"><a id="#cc-a-promcode-server-must-accept-turtle-and-json-ld-representations-and-should-accept-rdf-xml-and-xml-representations.-a-promcode-server-accepting-rdf-xml-should-be-prepared-for-any-valid-rdf-xml-document.-for-xml-a-promcode-server-should-be-prepared-for-representations-that-follow-the-guidelines-outlined-in-the-oslc-core-representations-guidance.x"></a>
+A PROMCODE server <em class="rfc2119" title="MUST">MUST</em> accept Turtle and JSON-LD representations and <em class="rfc2119" title="SHOULD">SHOULD</em> accept RDF/XML and XML representations. A PROMCODE server accepting RDF/XML <em class="rfc2119" title="SHOULD">SHOULD</em> be prepared for any valid RDF/XML document. For XML A PROMCODE server <em class="rfc2119" title="SHOULD">SHOULD</em> be prepared for representations that follow the guidelines outlined in the OSLC Core Representations Guidance.
  <span class="conformance-label">[promcode-25]</span></p></li>
 </ul>
 <p>For HTTP GET response formats for Query requests,</p>
 <ul>
-<li><p class="conformance" id="cc-promcode-servers-must-provide-turtle-and-json-ld-should-provide-rdf-xml-and-xml-and-may-provide-atom-syndication-format-xml-representations.x"><a id="#cc-promcode-servers-must-provide-turtle-and-json-ld-should-provide-rdf-xml-and-xml-and-may-provide-atom-syndication-format-xml-representations.x"></a>
-PROMCODE servers <em class="rfc2119" title="MUST">MUST</em> provide Turtle and JSON-LD, <em class="rfc2119" title="SHOULD">SHOULD</em> provide RDF/XML and XML, and <em class="rfc2119" title="MAY">MAY</em> provide Atom Syndication Format XML representations.
+<li><p class="conformance" id="cc-a-promcode-server-must-provide-turtle-and-json-ld-should-provide-rdf-xml-and-xml-and-may-provide-atom-syndication-format-xml-representations.x"><a id="#cc-a-promcode-server-must-provide-turtle-and-json-ld-should-provide-rdf-xml-and-xml-and-may-provide-atom-syndication-format-xml-representations.x"></a>
+A PROMCODE server <em class="rfc2119" title="MUST">MUST</em> provide Turtle and JSON-LD, <em class="rfc2119" title="SHOULD">SHOULD</em> provide RDF/XML and XML, and <em class="rfc2119" title="MAY">MAY</em> provide Atom Syndication Format XML representations.
  <span class="conformance-label">[promcode-26]</span></p></li>
 </ul>
-<div class="conformance" <p="" id="cc-when-promcode-clients-request-text-turtle-promcode-servers-must-respond-with-turtle-representation.-application-ld-json-promcode-servers-must-respond-with-json-ld-representation.-application-rdf-xml-promcode-servers-should-respond-with-rdf-xml-representation-without-restrictions.-application-xml-promcode-servers-should-respond-with-oslc-defined-abbreviated-xml-representation-as-defined-in-the-oslc-core-representations-guidance.-application-atom-xml-promcode-servers-should-respond-with-atom-syndication-format-xml-representation-as-defined-in-the-oslc-core-representations-guidance.-the-atom-syndication-format-xml-representation-should-use-rdf-xml-representation-without-restrictions-for-the-atom-content-entries-representing-the-resource-representations.x"><a id="#cc-when-promcode-clients-request-text-turtle-promcode-servers-must-respond-with-turtle-representation.-application-ld-json-promcode-servers-must-respond-with-json-ld-representation.-application-rdf-xml-promcode-servers-should-respond-with-rdf-xml-representation-without-restrictions.-application-xml-promcode-servers-should-respond-with-oslc-defined-abbreviated-xml-representation-as-defined-in-the-oslc-core-representations-guidance.-application-atom-xml-promcode-servers-should-respond-with-atom-syndication-format-xml-representation-as-defined-in-the-oslc-core-representations-guidance.-the-atom-syndication-format-xml-representation-should-use-rdf-xml-representation-without-restrictions-for-the-atom-content-entries-representing-the-resource-representations.x"></a>
-When PROMCODE clients request:
+<div class="conformance" <p="" id="cc-when-a-promcode-client-request-text-turtle-a-promcode-server-must-respond-with-turtle-representation.-application-ld-json-a-promcode-server-must-respond-with-json-ld-representation.-application-rdf-xml-a-promcode-server-should-respond-with-rdf-xml-representation-without-restrictions.-application-xml-a-promcode-server-should-respond-with-oslc-defined-abbreviated-xml-representation-as-defined-in-the-oslc-core-representations-guidance.-application-atom-xml-a-promcode-server-should-respond-with-atom-syndication-format-xml-representation-as-defined-in-the-oslc-core-representations-guidance.-the-atom-syndication-format-xml-representation-should-use-rdf-xml-representation-without-restrictions-for-the-atom-content-entries-representing-the-resource-representations.x"><a id="#cc-when-a-promcode-client-request-text-turtle-a-promcode-server-must-respond-with-turtle-representation.-application-ld-json-a-promcode-server-must-respond-with-json-ld-representation.-application-rdf-xml-a-promcode-server-should-respond-with-rdf-xml-representation-without-restrictions.-application-xml-a-promcode-server-should-respond-with-oslc-defined-abbreviated-xml-representation-as-defined-in-the-oslc-core-representations-guidance.-application-atom-xml-a-promcode-server-should-respond-with-atom-syndication-format-xml-representation-as-defined-in-the-oslc-core-representations-guidance.-the-atom-syndication-format-xml-representation-should-use-rdf-xml-representation-without-restrictions-for-the-atom-content-entries-representing-the-resource-representations.x"></a>
+When A PROMCODE client request:
 <p></p>
 <ul>
-<li><code>text/turtle</code> PROMCODE servers <em class="rfc2119" title="MUST"><em class="rfc2119" title="MUST">MUST</em></em> respond with Turtle representation.</li>
-<li><code>application/ld+json</code> PROMCODE servers <em class="rfc2119" title="MUST"><em class="rfc2119" title="MUST">MUST</em></em> respond with JSON-LD representation.</li>
-<li><code>application/rdf+xml</code> PROMCODE servers <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> respond with RDF/XML representation without restrictions.</li>
-<li><code>application/xml</code> PROMCODE servers <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> respond with OSLC-defined abbreviated XML representation as defined in the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.</li>
-<li><code>application/atom+xml</code> PROMCODE servers <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> respond with Atom Syndication FOrmat XML representation as defined in the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>. The Atom Syndication Format XML representation <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> use RDF/XML representation without restrictions for the atom:content entries representing the resource representations.</li>
+<li><code>text/turtle</code> A PROMCODE server <em class="rfc2119" title="MUST"><em class="rfc2119" title="MUST">MUST</em></em> respond with Turtle representation.</li>
+<li><code>application/ld+json</code> A PROMCODE server <em class="rfc2119" title="MUST"><em class="rfc2119" title="MUST">MUST</em></em> respond with JSON-LD representation.</li>
+<li><code>application/rdf+xml</code> A PROMCODE server <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> respond with RDF/XML representation without restrictions.</li>
+<li><code>application/xml</code> A PROMCODE server <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> respond with OSLC-defined abbreviated XML representation as defined in the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.</li>
+<li><code>application/atom+xml</code> A PROMCODE server <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> respond with Atom Syndication FOrmat XML representation as defined in the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>. The Atom Syndication Format XML representation <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> use RDF/XML representation without restrictions for the atom:content entries representing the resource representations.</li>
 </ul>
  <span class="conformance-label">[promcode-27]</span></div>
 <section id="content-negotiation" class="level3" typeof="bibo:Chapter" resource="#content-negotiation" rel="bibo:Chapter">
@@ -1720,8 +1720,8 @@ A client <em class="rfc2119" title="MAY">MAY</em> request a subset of a resource
 <p class="conformance" id="cc-a-client-may-request-that-a-subset-of-a-resource-s-properties-be-updated-by-using-the-patch-method.x"><a id="#cc-a-client-may-request-that-a-subset-of-a-resource-s-properties-be-updated-by-using-the-patch-method.x"></a>
 A client <em class="rfc2119" title="MAY">MAY</em> request that a subset of a resource's properties be updated by using the PATCH method.
  <span class="conformance-label">[promcode-29]</span></p>
-<p class="conformance" id="cc-for-compatibility-with-oslccore2-promcode-servers-may-also-support-partial-update-by-identifying-those-properties-to-be-modified-using-the-oslc.properties-url-parameter-on-a-http-put-request.x"><a id="#cc-for-compatibility-with-oslccore2-promcode-servers-may-also-support-partial-update-by-identifying-those-properties-to-be-modified-using-the-oslc.properties-url-parameter-on-a-http-put-request.x"></a>
-For compatibility with [<cite><a class="bibref" href="#bib-OSLCCore2">OSLCCore2</a></cite>], PROMCODE servers <em class="rfc2119" title="MAY">MAY</em> also support partial update by identifying those properties to be modified using the <code>oslc.properties</code> URL parameter on a HTTP PUT request.
+<p class="conformance" id="cc-for-compatibility-with-oslccore2-a-promcode-server-may-also-support-partial-update-by-identifying-those-properties-to-be-modified-using-the-oslc.properties-url-parameter-on-a-http-put-request.x"><a id="#cc-for-compatibility-with-oslccore2-a-promcode-server-may-also-support-partial-update-by-identifying-those-properties-to-be-modified-using-the-oslc.properties-url-parameter-on-a-http-put-request.x"></a>
+For compatibility with [<cite><a class="bibref" href="#bib-OSLCCore2">OSLCCore2</a></cite>], A PROMCODE server <em class="rfc2119" title="MAY">MAY</em> also support partial update by identifying those properties to be modified using the <code>oslc.properties</code> URL parameter on a HTTP PUT request.
  <span class="conformance-label">[promcode-30]</span></p>
 <p class="conformance" id="cc-if-the-parameter-oslc.properties-contains-a-valid-resource-property-on-the-request-that-is-not-provided-in-the-content-the-server-must-set-the-resource-s-property-to-a-null-or-empty-value.-if-the-parameter-oslc.properties-contains-an-invalid-resource-property-then-a-409-conflict-must-be-returned.x"><a id="#cc-if-the-parameter-oslc.properties-contains-a-valid-resource-property-on-the-request-that-is-not-provided-in-the-content-the-server-must-set-the-resource-s-property-to-a-null-or-empty-value.-if-the-parameter-oslc.properties-contains-an-invalid-resource-property-then-a-409-conflict-must-be-returned.x"></a>
 If the parameter <code>oslc.properties</code> contains a valid resource property on the request that is not provided in the content, the server <em class="rfc2119" title="MUST">MUST</em> set the resource's property to a null or empty value. If the parameter <code>oslc.properties</code> contains an invalid resource property, then a 409 Conflict <em class="rfc2119" title="MUST">MUST</em> be returned.
@@ -1729,8 +1729,8 @@ If the parameter <code>oslc.properties</code> contains a valid resource property
 </section>
 <section id="updating-multi-valued-properties" class="level3" typeof="bibo:Chapter" resource="#updating-multi-valued-properties" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_updating-multi-valued-properties"><span class="secno">5.7.3 </span>Updating Multi-Valued Properties</h4>
-<p class="conformance" id="cc-for-multi-valued-properties-that-contain-a-large-number-of-values-it-may-be-difficult-and-inefficient-to-add-or-remove-property-values.-promcode-servers-may-provide-support-for-a-partial-update-of-the-multi-valued-properties-as-defined-by-oslc-core-partial-update.x"><a id="#cc-for-multi-valued-properties-that-contain-a-large-number-of-values-it-may-be-difficult-and-inefficient-to-add-or-remove-property-values.-promcode-servers-may-provide-support-for-a-partial-update-of-the-multi-valued-properties-as-defined-by-oslc-core-partial-update.x"></a>
-For multi-valued properties that contain a large number of values, it may be difficult and inefficient to add or remove property values. PROMCODE servers <em class="rfc2119" title="MAY">MAY</em> provide support for a partial update of the multi-valued properties as defined by OSLC Core Partial Update.
+<p class="conformance" id="cc-for-multi-valued-properties-that-contain-a-large-number-of-values-it-may-be-difficult-and-inefficient-to-add-or-remove-property-values.-a-promcode-server-may-provide-support-for-a-partial-update-of-the-multi-valued-properties-as-defined-by-oslc-core-partial-update.x"><a id="#cc-for-multi-valued-properties-that-contain-a-large-number-of-values-it-may-be-difficult-and-inefficient-to-add-or-remove-property-values.-a-promcode-server-may-provide-support-for-a-partial-update-of-the-multi-valued-properties-as-defined-by-oslc-core-partial-update.x"></a>
+For multi-valued properties that contain a large number of values, it may be difficult and inefficient to add or remove property values. A PROMCODE server <em class="rfc2119" title="MAY">MAY</em> provide support for a partial update of the multi-valued properties as defined by OSLC Core Partial Update.
  <span class="conformance-label">[promcode-32]</span></p>
 <!--
 ## Service Discovery
@@ -1838,17 +1838,17 @@ The Container resources [PlanContainer], [ReportContainer], [MeasureContainer], 
 <h3 aria-level="2" role="heading" id="h3_promcode-server-capabilities"><span class="secno">5.9 </span>PROMCODE Server Capabilities</h3>
 <section id="server-resources" class="level3" typeof="bibo:Chapter" resource="#server-resources" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_server-resources"><span class="secno">5.9.1 </span>Server Resources</h4>
-<p class="conformance" strength="MUST" id="cc-promcode-servers-must-support-oslc-discovery-capabilities-defined-by-oslccore3-.-specifically-they-should-support-ldpc-creation-factories-may-provide-a-serviceprovidercatalog-and-a-serviceprovider-resource-for-core-v2-compatibility.x"><a id="#cc-promcode-servers-must-support-oslc-discovery-capabilities-defined-by-oslccore3-.-specifically-they-should-support-ldpc-creation-factories-may-provide-a-serviceprovidercatalog-and-a-serviceprovider-resource-for-core-v2-compatibility.x"></a>
-PROMCODE servers <em class="rfc2119" title="MUST">MUST</em> support OSLC Discovery capabilities defined by [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>]. Specifically, they <em class="rfc2119" title="SHOULD">SHOULD</em> support LDPC Creation Factories, <em class="rfc2119" title="MAY">MAY</em> provide a ServiceProviderCatalog and a ServiceProvider resource for Core v2 compatibility.
+<p class="conformance" strength="MUST" id="cc-a-promcode-server-must-support-oslc-discovery-capabilities-defined-by-oslccore3-.-specifically-they-should-support-ldpc-creation-factories-may-provide-a-serviceprovidercatalog-and-a-serviceprovider-resource-for-core-v2-compatibility.x"><a id="#cc-a-promcode-server-must-support-oslc-discovery-capabilities-defined-by-oslccore3-.-specifically-they-should-support-ldpc-creation-factories-may-provide-a-serviceprovidercatalog-and-a-serviceprovider-resource-for-core-v2-compatibility.x"></a>
+A PROMCODE server <em class="rfc2119" title="MUST">MUST</em> support OSLC Discovery capabilities defined by [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>]. Specifically, they <em class="rfc2119" title="SHOULD">SHOULD</em> support LDPC Creation Factories, <em class="rfc2119" title="MAY">MAY</em> provide a ServiceProviderCatalog and a ServiceProvider resource for Core v2 compatibility.
  <span class="conformance-label">[promcode-38]</span></p>
-<p class="conformance" strength="MAY" id="cc-promcode-servers-may-provide-a-serviceprovider-resource-that-can-be-retrieved-at-a-implementation-dependent-uri.x"><a id="#cc-promcode-servers-may-provide-a-serviceprovider-resource-that-can-be-retrieved-at-a-implementation-dependent-uri.x"></a>
-PROMCODE servers <em class="rfc2119" title="MAY">MAY</em> provide a ServiceProvider Resource that can be retrieved at a implementation dependent URI.
+<p class="conformance" strength="MAY" id="cc-a-promcode-server-may-provide-a-serviceprovider-resource-that-can-be-retrieved-at-a-implementation-dependent-uri.x"><a id="#cc-a-promcode-server-may-provide-a-serviceprovider-resource-that-can-be-retrieved-at-a-implementation-dependent-uri.x"></a>
+A PROMCODE server <em class="rfc2119" title="MAY">MAY</em> provide a ServiceProvider Resource that can be retrieved at a implementation dependent URI.
  <span class="conformance-label">[promcode-39]</span></p>
-<p class="conformance" strength="MAY" id="cc-promcode-servers-may-provide-a-serviceprovidercatalog-resource-that-can-be-retrieved-at-a-implementation-dependent-uri.x"><a id="#cc-promcode-servers-may-provide-a-serviceprovidercatalog-resource-that-can-be-retrieved-at-a-implementation-dependent-uri.x"></a>
-PROMCODE servers <em class="rfc2119" title="MAY">MAY</em> provide a ServiceProviderCatalog Resource that can be retrieved at a implementation dependent URI.
+<p class="conformance" strength="MAY" id="cc-a-promcode-server-may-provide-a-serviceprovidercatalog-resource-that-can-be-retrieved-at-a-implementation-dependent-uri.x"><a id="#cc-a-promcode-server-may-provide-a-serviceprovidercatalog-resource-that-can-be-retrieved-at-a-implementation-dependent-uri.x"></a>
+A PROMCODE server <em class="rfc2119" title="MAY">MAY</em> provide a ServiceProviderCatalog Resource that can be retrieved at a implementation dependent URI.
  <span class="conformance-label">[promcode-40]</span></p>
-<p class="conformance" strength="MAY" id="cc-promcode-servers-may-provide-a-oslc-serviceprovider-property-for-their-defined-resources-that-will-be-the-uri-to-a-serviceprovider-resource.x"><a id="#cc-promcode-servers-may-provide-a-oslc-serviceprovider-property-for-their-defined-resources-that-will-be-the-uri-to-a-serviceprovider-resource.x"></a>
-PROMCODE servers <em class="rfc2119" title="MAY">MAY</em> provide a <code>oslc:serviceProvider</code> property for their defined resources that will be the URI to a ServiceProvider Resource.
+<p class="conformance" strength="MAY" id="cc-a-promcode-server-may-provide-a-oslc-serviceprovider-property-for-their-defined-resources-that-will-be-the-uri-to-a-serviceprovider-resource.x"><a id="#cc-a-promcode-server-may-provide-a-oslc-serviceprovider-property-for-their-defined-resources-that-will-be-the-uri-to-a-serviceprovider-resource.x"></a>
+A PROMCODE server <em class="rfc2119" title="MAY">MAY</em> provide a <code>oslc:serviceProvider</code> property for their defined resources that will be the URI to a ServiceProvider Resource.
  <span class="conformance-label">[promcode-41]</span></p>
 <p class="conformance" strength="MAY" id="cc-if-a-promcode-server-supports-oslc-service-and-or-oslc-serviceprovidercatalog-resources-for-the-compatibility-with-oslccore2-the-server-must-supply-a-value-of-http-open-services.net-ns-promcode-for-the-property-oslc-domain-on-either-oslc-service-or-oslc-serviceprovidercatalog-resources.x"><a id="#cc-if-a-promcode-server-supports-oslc-service-and-or-oslc-serviceprovidercatalog-resources-for-the-compatibility-with-oslccore2-the-server-must-supply-a-value-of-http-open-services.net-ns-promcode-for-the-property-oslc-domain-on-either-oslc-service-or-oslc-serviceprovidercatalog-resources.x"></a>
 If a PROMCODE server supports <code>oslc:Service</code> and/or <code>oslc:ServiceProviderCatalog</code> resources for the compatibility with [<cite><a class="bibref" href="#bib-OSLCCore2">OSLCCore2</a></cite>], the server <em class="rfc2119" title="MUST">MUST</em> supply a value of <code>http://open-services.net/ns/promcode</code> for the property <code>oslc:domain</code> on either <code>oslc:Service</code> or <code>oslc:ServiceProviderCatalog</code> resources.
@@ -1856,14 +1856,14 @@ If a PROMCODE server supports <code>oslc:Service</code> and/or <code>oslc:Servic
 </section>
 <section id="creation-capabilities" class="level3" typeof="bibo:Chapter" resource="#creation-capabilities" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_creation-capabilities"><span class="secno">5.9.2 </span>Creation Capabilities</h4>
-<p class="conformance" strength="SHOULD" id="cc-promcode-servers-should-support-creation-factories-and-list-them-in-the-service-provider-resource-as-defined-by-oslc-core.-promcode-servers-should-support-resource-shapes-for-creation-factories-as-defined-in-oslccore3"><a id="#cc-promcode-servers-should-support-creation-factories-and-list-them-in-the-service-provider-resource-as-defined-by-oslc-core.-promcode-servers-should-support-resource-shapes-for-creation-factories-as-defined-in-oslccore3"></a>
-PROMCODE servers <em class="rfc2119" title="SHOULD">SHOULD</em> support Creation Factories and list them in the Service Provider Resource as defined by OSLC Core. PROMCODE servers <em class="rfc2119" title="SHOULD">SHOULD</em> support Resource Shapes for Creation Factories as defined in [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>]
+<p class="conformance" strength="SHOULD" id="cc-a-promcode-server-should-support-creation-factories-and-list-them-in-the-service-provider-resource-as-defined-by-oslc-core.-a-promcode-server-should-support-resource-shapes-for-creation-factories-as-defined-in-oslccore3"><a id="#cc-a-promcode-server-should-support-creation-factories-and-list-them-in-the-service-provider-resource-as-defined-by-oslc-core.-a-promcode-server-should-support-resource-shapes-for-creation-factories-as-defined-in-oslccore3"></a>
+A PROMCODE server <em class="rfc2119" title="SHOULD">SHOULD</em> support Creation Factories and list them in the Service Provider Resource as defined by OSLC Core. A PROMCODE server <em class="rfc2119" title="SHOULD">SHOULD</em> support Resource Shapes for Creation Factories as defined in [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>]
  <span class="conformance-label">[promcode-43]</span></p>
 </section>
 <section id="query-capabilities" class="level3" typeof="bibo:Chapter" resource="#query-capabilities" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_query-capabilities"><span class="secno">5.9.3 </span>Query Capabilities</h4>
-<p class="conformance" strength="SHOULD" id="cc-promcode-servers-should-support-query-capabilities-as-defined-by-oslccore3-.-servers-may-also-provide-oslc-resourceshape-on-oslc-querycapability-resources-as-defined-by-oslc-shapes-.x"><a id="#cc-promcode-servers-should-support-query-capabilities-as-defined-by-oslccore3-.-servers-may-also-provide-oslc-resourceshape-on-oslc-querycapability-resources-as-defined-by-oslc-shapes-.x"></a>
-PROMCODE Servers <em class="rfc2119" title="SHOULD">SHOULD</em> support query capabilities, as defined by [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>]. Servers <em class="rfc2119" title="MAY">MAY</em> also provide <code>oslc:ResourceShape</code> on <code>oslc:QueryCapability</code> resources as defined by [<cite><a class="bibref" href="#bib-OSLC-Shapes">OSLC-Shapes</a></cite>].
+<p class="conformance" strength="SHOULD" id="cc-a-promcode-server-should-support-query-capabilities-as-defined-by-oslccore3-.-servers-may-also-provide-oslc-resourceshape-on-oslc-querycapability-resources-as-defined-by-oslc-shapes-.x"><a id="#cc-a-promcode-server-should-support-query-capabilities-as-defined-by-oslccore3-.-servers-may-also-provide-oslc-resourceshape-on-oslc-querycapability-resources-as-defined-by-oslc-shapes-.x"></a>
+A PROMCODE Server <em class="rfc2119" title="SHOULD">SHOULD</em> support query capabilities, as defined by [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>]. Servers <em class="rfc2119" title="MAY">MAY</em> also provide <code>oslc:ResourceShape</code> on <code>oslc:QueryCapability</code> resources as defined by [<cite><a class="bibref" href="#bib-OSLC-Shapes">OSLC-Shapes</a></cite>].
  <span class="conformance-label">[promcode-44]</span></p>
 </section>
 </section>
@@ -5933,47 +5933,47 @@ OSLC services <em class="rfc2119" title="MUST"><em class="rfc2119" title="MUST">
 OSLC services <em class="rfc2119" title="MAY"><em class="rfc2119" title="MAY">MAY</em></em> provide HTML representations for HTTP GET requests.
 </td></tr>
   
-    <tr><td class="conformance-label"><a href="#cc-promcode-servers-must-provide-turtle-and-json-ld-and-should-provide-rdf-xml-and-xml-representations.-the-xml-and-json-representations-should-follow-the-guidelines-outlined-in-the-oslc-core-representations-guidance-to-maintain-compatibility-with-oslccore2-.x">promcode-22</a></td>
+    <tr><td class="conformance-label"><a href="#cc-a-promcode-server-must-provide-turtle-and-json-ld-and-should-provide-rdf-xml-and-xml-representations.-the-xml-and-json-representations-should-follow-the-guidelines-outlined-in-the-oslc-core-representations-guidance-to-maintain-compatibility-with-oslccore2-.x">promcode-22</a></td>
     
     <td>
-PROMCODE servers <em class="rfc2119" title="MUST">MUST</em> provide Turtle and JSON-LD, and <em class="rfc2119" title="SHOULD">SHOULD</em> provide RDF/XML and XML representations. The XML and JSON representations <em class="rfc2119" title="SHOULD">SHOULD</em> follow the guidelines outlined in the OSLC Core Representations Guidance to maintain compatibility with [OSLCCore2].
+A PROMCODE server <em class="rfc2119" title="MUST">MUST</em> provide Turtle and JSON-LD, and <em class="rfc2119" title="SHOULD">SHOULD</em> provide RDF/XML and XML representations. The XML and JSON representations <em class="rfc2119" title="SHOULD">SHOULD</em> follow the guidelines outlined in the OSLC Core Representations Guidance to maintain compatibility with [OSLCCore2].
 </td></tr>
   
-    <tr><td class="conformance-label"><a href="#cc-promcode-clients-requesting-rdf-xml-should-be-prepared-for-any-valid-rdf-xml-document.-promcode-clients-requesting-xml-should-be-prepared-for-representations-that-follow-the-guidelines-outlined-in-the-oslc-core-representations-guidance.x">promcode-23</a></td>
+    <tr><td class="conformance-label"><a href="#cc-a-promcode-client-requesting-rdf-xml-should-be-prepared-for-any-valid-rdf-xml-document.-a-promcode-client-requesting-xml-should-be-prepared-for-representations-that-follow-the-guidelines-outlined-in-the-oslc-core-representations-guidance.x">promcode-23</a></td>
     
     <td>
-PROMCODE clients requesting RDF/XML <em class="rfc2119" title="SHOULD">SHOULD</em> be prepared for any valid RDF/XML document. PROMCODE clients requesting XML <em class="rfc2119" title="SHOULD">SHOULD</em> be prepared for representations that follow the guidelines outlined in the OSLC Core Representations Guidance.
+A PROMCODE client requesting RDF/XML <em class="rfc2119" title="SHOULD">SHOULD</em> be prepared for any valid RDF/XML document. A PROMCODE client requesting XML <em class="rfc2119" title="SHOULD">SHOULD</em> be prepared for representations that follow the guidelines outlined in the OSLC Core Representations Guidance.
 </td></tr>
   
-    <tr><td class="conformance-label"><a href="#cc-promcode-servers-should-support-an-x-html-representation-and-a-user-interface-ui-preview-as-defined-by-ui-preview-guidance.x">promcode-24</a></td>
+    <tr><td class="conformance-label"><a href="#cc-a-promcode-server-should-support-an-x-html-representation-and-a-user-interface-ui-preview-as-defined-by-ui-preview-guidance.x">promcode-24</a></td>
     
     <td>
-PROMCODE servers <em class="rfc2119" title="SHOULD">SHOULD</em> support an [X]HTML representation and a user interface (UI) preview as defined by UI Preview Guidance.
+A PROMCODE server <em class="rfc2119" title="SHOULD">SHOULD</em> support an [X]HTML representation and a user interface (UI) preview as defined by UI Preview Guidance.
 </td></tr>
   
-    <tr><td class="conformance-label"><a href="#cc-promcode-servers-must-accept-turtle-and-json-ld-representations-and-should-accept-rdf-xml-and-xml-representations.-promcode-servers-accepting-rdf-xml-should-be-prepared-for-any-valid-rdf-xml-document.-for-xml-promcode-servers-should-be-prepared-for-representations-that-follow-the-guidelines-outlined-in-the-oslc-core-representations-guidance.x">promcode-25</a></td>
+    <tr><td class="conformance-label"><a href="#cc-a-promcode-server-must-accept-turtle-and-json-ld-representations-and-should-accept-rdf-xml-and-xml-representations.-a-promcode-server-accepting-rdf-xml-should-be-prepared-for-any-valid-rdf-xml-document.-for-xml-a-promcode-server-should-be-prepared-for-representations-that-follow-the-guidelines-outlined-in-the-oslc-core-representations-guidance.x">promcode-25</a></td>
     
     <td>
-PROMCODE servers <em class="rfc2119" title="MUST">MUST</em> accept Turtle and JSON-LD representations and <em class="rfc2119" title="SHOULD">SHOULD</em> accept RDF/XML and XML representations. PROMCODE servers accepting RDF/XML <em class="rfc2119" title="SHOULD">SHOULD</em> be prepared for any valid RDF/XML document. For XML PROMCODE servers <em class="rfc2119" title="SHOULD">SHOULD</em> be prepared for representations that follow the guidelines outlined in the OSLC Core Representations Guidance.
+A PROMCODE server <em class="rfc2119" title="MUST">MUST</em> accept Turtle and JSON-LD representations and <em class="rfc2119" title="SHOULD">SHOULD</em> accept RDF/XML and XML representations. A PROMCODE server accepting RDF/XML <em class="rfc2119" title="SHOULD">SHOULD</em> be prepared for any valid RDF/XML document. For XML A PROMCODE server <em class="rfc2119" title="SHOULD">SHOULD</em> be prepared for representations that follow the guidelines outlined in the OSLC Core Representations Guidance.
 </td></tr>
   
-    <tr><td class="conformance-label"><a href="#cc-promcode-servers-must-provide-turtle-and-json-ld-should-provide-rdf-xml-and-xml-and-may-provide-atom-syndication-format-xml-representations.x">promcode-26</a></td>
+    <tr><td class="conformance-label"><a href="#cc-a-promcode-server-must-provide-turtle-and-json-ld-should-provide-rdf-xml-and-xml-and-may-provide-atom-syndication-format-xml-representations.x">promcode-26</a></td>
     
     <td>
-PROMCODE servers <em class="rfc2119" title="MUST">MUST</em> provide Turtle and JSON-LD, <em class="rfc2119" title="SHOULD">SHOULD</em> provide RDF/XML and XML, and <em class="rfc2119" title="MAY">MAY</em> provide Atom Syndication Format XML representations.
+A PROMCODE server <em class="rfc2119" title="MUST">MUST</em> provide Turtle and JSON-LD, <em class="rfc2119" title="SHOULD">SHOULD</em> provide RDF/XML and XML, and <em class="rfc2119" title="MAY">MAY</em> provide Atom Syndication Format XML representations.
 </td></tr>
   
-    <tr><td class="conformance-label"><a href="#cc-when-promcode-clients-request-text-turtle-promcode-servers-must-respond-with-turtle-representation.-application-ld-json-promcode-servers-must-respond-with-json-ld-representation.-application-rdf-xml-promcode-servers-should-respond-with-rdf-xml-representation-without-restrictions.-application-xml-promcode-servers-should-respond-with-oslc-defined-abbreviated-xml-representation-as-defined-in-the-oslc-core-representations-guidance.-application-atom-xml-promcode-servers-should-respond-with-atom-syndication-format-xml-representation-as-defined-in-the-oslc-core-representations-guidance.-the-atom-syndication-format-xml-representation-should-use-rdf-xml-representation-without-restrictions-for-the-atom-content-entries-representing-the-resource-representations.x">promcode-27</a></td>
+    <tr><td class="conformance-label"><a href="#cc-when-a-promcode-client-request-text-turtle-a-promcode-server-must-respond-with-turtle-representation.-application-ld-json-a-promcode-server-must-respond-with-json-ld-representation.-application-rdf-xml-a-promcode-server-should-respond-with-rdf-xml-representation-without-restrictions.-application-xml-a-promcode-server-should-respond-with-oslc-defined-abbreviated-xml-representation-as-defined-in-the-oslc-core-representations-guidance.-application-atom-xml-a-promcode-server-should-respond-with-atom-syndication-format-xml-representation-as-defined-in-the-oslc-core-representations-guidance.-the-atom-syndication-format-xml-representation-should-use-rdf-xml-representation-without-restrictions-for-the-atom-content-entries-representing-the-resource-representations.x">promcode-27</a></td>
     
     <td>
-When PROMCODE clients request:
+When A PROMCODE client request:
 <p></p>
 <ul>
-<li><code>text/turtle</code> PROMCODE servers <em class="rfc2119" title="MUST"><em class="rfc2119" title="MUST">MUST</em></em> respond with Turtle representation.</li>
-<li><code>application/ld+json</code> PROMCODE servers <em class="rfc2119" title="MUST"><em class="rfc2119" title="MUST">MUST</em></em> respond with JSON-LD representation.</li>
-<li><code>application/rdf+xml</code> PROMCODE servers <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> respond with RDF/XML representation without restrictions.</li>
-<li><code>application/xml</code> PROMCODE servers <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> respond with OSLC-defined abbreviated XML representation as defined in the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.</li>
-<li><code>application/atom+xml</code> PROMCODE servers <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> respond with Atom Syndication FOrmat XML representation as defined in the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>. The Atom Syndication Format XML representation <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> use RDF/XML representation without restrictions for the atom:content entries representing the resource representations.</li>
+<li><code>text/turtle</code> A PROMCODE server <em class="rfc2119" title="MUST"><em class="rfc2119" title="MUST">MUST</em></em> respond with Turtle representation.</li>
+<li><code>application/ld+json</code> A PROMCODE server <em class="rfc2119" title="MUST"><em class="rfc2119" title="MUST">MUST</em></em> respond with JSON-LD representation.</li>
+<li><code>application/rdf+xml</code> A PROMCODE server <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> respond with RDF/XML representation without restrictions.</li>
+<li><code>application/xml</code> A PROMCODE server <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> respond with OSLC-defined abbreviated XML representation as defined in the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.</li>
+<li><code>application/atom+xml</code> A PROMCODE server <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> respond with Atom Syndication FOrmat XML representation as defined in the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>. The Atom Syndication Format XML representation <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> use RDF/XML representation without restrictions for the atom:content entries representing the resource representations.</li>
 </ul>
 </td></tr>
   
@@ -5989,10 +5989,10 @@ A client <em class="rfc2119" title="MAY">MAY</em> request a subset of a resource
 A client <em class="rfc2119" title="MAY">MAY</em> request that a subset of a resource's properties be updated by using the PATCH method.
 </td></tr>
   
-    <tr><td class="conformance-label"><a href="#cc-for-compatibility-with-oslccore2-promcode-servers-may-also-support-partial-update-by-identifying-those-properties-to-be-modified-using-the-oslc.properties-url-parameter-on-a-http-put-request.x">promcode-30</a></td>
+    <tr><td class="conformance-label"><a href="#cc-for-compatibility-with-oslccore2-a-promcode-server-may-also-support-partial-update-by-identifying-those-properties-to-be-modified-using-the-oslc.properties-url-parameter-on-a-http-put-request.x">promcode-30</a></td>
     
     <td>
-For compatibility with [<cite><a class="bibref" href="#bib-OSLCCore2">OSLCCore2</a></cite>], PROMCODE servers <em class="rfc2119" title="MAY">MAY</em> also support partial update by identifying those properties to be modified using the <code>oslc.properties</code> URL parameter on a HTTP PUT request.
+For compatibility with [<cite><a class="bibref" href="#bib-OSLCCore2">OSLCCore2</a></cite>], A PROMCODE server <em class="rfc2119" title="MAY">MAY</em> also support partial update by identifying those properties to be modified using the <code>oslc.properties</code> URL parameter on a HTTP PUT request.
 </td></tr>
   
     <tr><td class="conformance-label"><a href="#cc-if-the-parameter-oslc.properties-contains-a-valid-resource-property-on-the-request-that-is-not-provided-in-the-content-the-server-must-set-the-resource-s-property-to-a-null-or-empty-value.-if-the-parameter-oslc.properties-contains-an-invalid-resource-property-then-a-409-conflict-must-be-returned.x">promcode-31</a></td>
@@ -6001,10 +6001,10 @@ For compatibility with [<cite><a class="bibref" href="#bib-OSLCCore2">OSLCCore2<
 If the parameter <code>oslc.properties</code> contains a valid resource property on the request that is not provided in the content, the server <em class="rfc2119" title="MUST">MUST</em> set the resource's property to a null or empty value. If the parameter <code>oslc.properties</code> contains an invalid resource property, then a 409 Conflict <em class="rfc2119" title="MUST">MUST</em> be returned.
 </td></tr>
   
-    <tr><td class="conformance-label"><a href="#cc-for-multi-valued-properties-that-contain-a-large-number-of-values-it-may-be-difficult-and-inefficient-to-add-or-remove-property-values.-promcode-servers-may-provide-support-for-a-partial-update-of-the-multi-valued-properties-as-defined-by-oslc-core-partial-update.x">promcode-32</a></td>
+    <tr><td class="conformance-label"><a href="#cc-for-multi-valued-properties-that-contain-a-large-number-of-values-it-may-be-difficult-and-inefficient-to-add-or-remove-property-values.-a-promcode-server-may-provide-support-for-a-partial-update-of-the-multi-valued-properties-as-defined-by-oslc-core-partial-update.x">promcode-32</a></td>
     
     <td>
-For multi-valued properties that contain a large number of values, it may be difficult and inefficient to add or remove property values. PROMCODE servers <em class="rfc2119" title="MAY">MAY</em> provide support for a partial update of the multi-valued properties as defined by OSLC Core Partial Update.
+For multi-valued properties that contain a large number of values, it may be difficult and inefficient to add or remove property values. A PROMCODE server <em class="rfc2119" title="MAY">MAY</em> provide support for a partial update of the multi-valued properties as defined by OSLC Core Partial Update.
 </td></tr>
   
     <tr><td class="conformance-label"><a href="#cc-a-promcode-client-may-request-the-creation-of-a-promcode-domain-resource-via-http-post-operation-to-a-promcode-server-that-supports-creation-of-a-resource-using-creation-factories-as-defined-in-oslccore3-.x">promcode-33</a></td>
@@ -6037,28 +6037,28 @@ A PROMCODE server <em class="rfc2119" title="MAY">MAY</em> support the HTTP PUT 
 A PROMCODE server <em class="rfc2119" title="MAY">MAY</em> support the HTTP DELETE method to delete resources. The detailed behavior of the DELETE method is described in [<cite><a class="bibref" href="#bib-LDP">LDP</a></cite>].
 </td></tr>
   
-    <tr><td class="conformance-label"><a href="#cc-promcode-servers-must-support-oslc-discovery-capabilities-defined-by-oslccore3-.-specifically-they-should-support-ldpc-creation-factories-may-provide-a-serviceprovidercatalog-and-a-serviceprovider-resource-for-core-v2-compatibility.x">promcode-38</a></td>
+    <tr><td class="conformance-label"><a href="#cc-a-promcode-server-must-support-oslc-discovery-capabilities-defined-by-oslccore3-.-specifically-they-should-support-ldpc-creation-factories-may-provide-a-serviceprovidercatalog-and-a-serviceprovider-resource-for-core-v2-compatibility.x">promcode-38</a></td>
     
     <td>
-PROMCODE servers <em class="rfc2119" title="MUST">MUST</em> support OSLC Discovery capabilities defined by [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>]. Specifically, they <em class="rfc2119" title="SHOULD">SHOULD</em> support LDPC Creation Factories, <em class="rfc2119" title="MAY">MAY</em> provide a ServiceProviderCatalog and a ServiceProvider resource for Core v2 compatibility.
+A PROMCODE server <em class="rfc2119" title="MUST">MUST</em> support OSLC Discovery capabilities defined by [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>]. Specifically, they <em class="rfc2119" title="SHOULD">SHOULD</em> support LDPC Creation Factories, <em class="rfc2119" title="MAY">MAY</em> provide a ServiceProviderCatalog and a ServiceProvider resource for Core v2 compatibility.
 </td></tr>
   
-    <tr><td class="conformance-label"><a href="#cc-promcode-servers-may-provide-a-serviceprovider-resource-that-can-be-retrieved-at-a-implementation-dependent-uri.x">promcode-39</a></td>
+    <tr><td class="conformance-label"><a href="#cc-a-promcode-server-may-provide-a-serviceprovider-resource-that-can-be-retrieved-at-a-implementation-dependent-uri.x">promcode-39</a></td>
     
     <td>
-PROMCODE servers <em class="rfc2119" title="MAY">MAY</em> provide a ServiceProvider Resource that can be retrieved at a implementation dependent URI.
+A PROMCODE server <em class="rfc2119" title="MAY">MAY</em> provide a ServiceProvider Resource that can be retrieved at a implementation dependent URI.
 </td></tr>
   
-    <tr><td class="conformance-label"><a href="#cc-promcode-servers-may-provide-a-serviceprovidercatalog-resource-that-can-be-retrieved-at-a-implementation-dependent-uri.x">promcode-40</a></td>
+    <tr><td class="conformance-label"><a href="#cc-a-promcode-server-may-provide-a-serviceprovidercatalog-resource-that-can-be-retrieved-at-a-implementation-dependent-uri.x">promcode-40</a></td>
     
     <td>
-PROMCODE servers <em class="rfc2119" title="MAY">MAY</em> provide a ServiceProviderCatalog Resource that can be retrieved at a implementation dependent URI.
+A PROMCODE server <em class="rfc2119" title="MAY">MAY</em> provide a ServiceProviderCatalog Resource that can be retrieved at a implementation dependent URI.
 </td></tr>
   
-    <tr><td class="conformance-label"><a href="#cc-promcode-servers-may-provide-a-oslc-serviceprovider-property-for-their-defined-resources-that-will-be-the-uri-to-a-serviceprovider-resource.x">promcode-41</a></td>
+    <tr><td class="conformance-label"><a href="#cc-a-promcode-server-may-provide-a-oslc-serviceprovider-property-for-their-defined-resources-that-will-be-the-uri-to-a-serviceprovider-resource.x">promcode-41</a></td>
     
     <td>
-PROMCODE servers <em class="rfc2119" title="MAY">MAY</em> provide a <code>oslc:serviceProvider</code> property for their defined resources that will be the URI to a ServiceProvider Resource.
+A PROMCODE server <em class="rfc2119" title="MAY">MAY</em> provide a <code>oslc:serviceProvider</code> property for their defined resources that will be the URI to a ServiceProvider Resource.
 </td></tr>
   
     <tr><td class="conformance-label"><a href="#cc-if-a-promcode-server-supports-oslc-service-and-or-oslc-serviceprovidercatalog-resources-for-the-compatibility-with-oslccore2-the-server-must-supply-a-value-of-http-open-services.net-ns-promcode-for-the-property-oslc-domain-on-either-oslc-service-or-oslc-serviceprovidercatalog-resources.x">promcode-42</a></td>
@@ -6067,16 +6067,16 @@ PROMCODE servers <em class="rfc2119" title="MAY">MAY</em> provide a <code>oslc:s
 If a PROMCODE server supports <code>oslc:Service</code> and/or <code>oslc:ServiceProviderCatalog</code> resources for the compatibility with [<cite><a class="bibref" href="#bib-OSLCCore2">OSLCCore2</a></cite>], the server <em class="rfc2119" title="MUST">MUST</em> supply a value of <code>http://open-services.net/ns/promcode</code> for the property <code>oslc:domain</code> on either <code>oslc:Service</code> or <code>oslc:ServiceProviderCatalog</code> resources.
 </td></tr>
   
-    <tr><td class="conformance-label"><a href="#cc-promcode-servers-should-support-creation-factories-and-list-them-in-the-service-provider-resource-as-defined-by-oslc-core.-promcode-servers-should-support-resource-shapes-for-creation-factories-as-defined-in-oslccore3">promcode-43</a></td>
+    <tr><td class="conformance-label"><a href="#cc-a-promcode-server-should-support-creation-factories-and-list-them-in-the-service-provider-resource-as-defined-by-oslc-core.-a-promcode-server-should-support-resource-shapes-for-creation-factories-as-defined-in-oslccore3">promcode-43</a></td>
     
     <td>
-PROMCODE servers <em class="rfc2119" title="SHOULD">SHOULD</em> support Creation Factories and list them in the Service Provider Resource as defined by OSLC Core. PROMCODE servers <em class="rfc2119" title="SHOULD">SHOULD</em> support Resource Shapes for Creation Factories as defined in [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>]
+A PROMCODE server <em class="rfc2119" title="SHOULD">SHOULD</em> support Creation Factories and list them in the Service Provider Resource as defined by OSLC Core. A PROMCODE server <em class="rfc2119" title="SHOULD">SHOULD</em> support Resource Shapes for Creation Factories as defined in [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>]
 </td></tr>
   
-    <tr><td class="conformance-label"><a href="#cc-promcode-servers-should-support-query-capabilities-as-defined-by-oslccore3-.-servers-may-also-provide-oslc-resourceshape-on-oslc-querycapability-resources-as-defined-by-oslc-shapes-.x">promcode-44</a></td>
+    <tr><td class="conformance-label"><a href="#cc-a-promcode-server-should-support-query-capabilities-as-defined-by-oslccore3-.-servers-may-also-provide-oslc-resourceshape-on-oslc-querycapability-resources-as-defined-by-oslc-shapes-.x">promcode-44</a></td>
     
     <td>
-PROMCODE Servers <em class="rfc2119" title="SHOULD">SHOULD</em> support query capabilities, as defined by [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>]. Servers <em class="rfc2119" title="MAY">MAY</em> also provide <code>oslc:ResourceShape</code> on <code>oslc:QueryCapability</code> resources as defined by [<cite><a class="bibref" href="#bib-OSLC-Shapes">OSLC-Shapes</a></cite>].
+A PROMCODE Server <em class="rfc2119" title="SHOULD">SHOULD</em> support query capabilities, as defined by [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>]. Servers <em class="rfc2119" title="MAY">MAY</em> also provide <code>oslc:ResourceShape</code> on <code>oslc:QueryCapability</code> resources as defined by [<cite><a class="bibref" href="#bib-OSLC-Shapes">OSLC-Shapes</a></cite>].
 </td></tr>
   
 </tbody></table>
