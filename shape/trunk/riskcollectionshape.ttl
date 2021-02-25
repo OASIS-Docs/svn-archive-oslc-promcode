@@ -30,7 +30,7 @@
     oslc:valueType oslc:Resource ;
     oslc:range oslc_promcode:Risk ;
     oslc:valueShape shapebase:Risk ;
-    oslc:representation oslc:Reference
+    oslc:representation oslc:Either
     .
 
 <#dcterms-identifier> a oslc:Property ;

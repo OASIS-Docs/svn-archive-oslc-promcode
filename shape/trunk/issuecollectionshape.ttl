@@ -28,7 +28,7 @@
     oslc:valueType oslc:Resource ;
     oslc:range oslc_promcode:Issue ;
     oslc:valueShape shapebase:Issue ;
-    oslc:representation oslc:Reference
+    oslc:representation oslc:Either
     .
 
 <#dcterms-identifier> a oslc:Property ;
