@@ -29,29 +29,6 @@
     oslc:range oslc_promcode:Measure ;
     oslc:valueShape shapebase:Measure
     .
-    
-<#measurementContainer> a oslc:Property ;
-    oslc:propertyDefinition oslc_promcode:measurementContainer;
-    dcterms:description "<code>measurementContainer</code> is a relation between an <code>Artifact</code> resource and a <code>MeasurementContainer</code> resource.";
-    oslc:name "measurementContainer" ;
-    oslc:occurs oslc:Zero-or-one ;
-    oslc:valueType oslc:Resource ;
-    oslc:range oslc_promcode:MeasurementContainer ;
-    oslc:valueShape shapebase:MeasurementContainer ;
-    oslc:readOnly true ;
-    oslc:representation oslc:Reference
-    .
-
-<#latestMeasurement> a oslc:Property ;
-    oslc:propertyDefinition oslc_promcode:latestMeasurement;
-    dcterms:description "<code>latestMeasurement</code> is a relation between an <code>Artifact</code> resourece and a <code>Measurement</code> resource which has the latest date property.";
-    oslc:name "latestMeasurement" ;
-    oslc:occurs oslc:Zero-or-one ;
-    oslc:valueType oslc:Resource ;
-    oslc:range oslc_promcode:Measurement ;
-    oslc:valueShape shapebase:Measurement ;
-    oslc:representation oslc:Inline
-    .
 
 
 <#isPartOf> a oslc:Property ;
