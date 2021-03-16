@@ -1,28 +1,35 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml">
+<!DOCTYPE html>
+<html>
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-  <meta http-equiv="Content-Style-Type" content="text/css" />
-  <meta name="generator" content="pandoc" />
-  <title>OSLC PROMCODE Specification – Resource Shape</title>
+  <meta charset="utf-8">
+  <meta name="generator" content="pandoc">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>OSLC PROMCODE Interface Shape Specification Version 1.0 – Resource Shape</title>
   <style type="text/css">code{white-space: pre;}</style>
-  <script src='https://sspeiche.github.io/respec/builds/oasis/respec-oasis-common.js' async class='remove'></script>
-  <script src="https://sspeiche.github.io/respec/js/n3-browser.min.js" class="remove" type="text/javascript"></script>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+  <script src='https://cdn.jsdelivr.net/gh/oasis-tcs/tab-respec@tc-v1.0.2/builds/oasis/respec-oasis-common.min.js' async class='remove'></script>
   <script class='remove'>
     var respecConfig = {
     // specification status (WD, CSD, CSPRD, CS, COS, OS, Errata, CND, CNPRD, CN). If in doubt use WD.
     // See http://docs.oasis-open.org/specGuidelines/ndr/namingDirectives.html#stage
     specStatus : "WD", // "CS",
+    revision: "01",
+    conformanceLabelPrefix: "promcode",
+    thisVersion: "https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/spec.html",
     
   
-        edDraftURI:           "http://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/shape.html",
+        edDraftURI:           "http://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/spec.html",
   
         // the specification's short name, as in http://www.w3.org/TR/short-name/
-        shortName:            "OSLC PROMCODE ResourceShape",
+        shortName:            "OSLC PROMCODE Specification",
   
         // if your specification has a subtitle that goes below the main
         // formal title, define it here
-        subtitle   :  "Resource Shape",
+        subtitle   :  "",
+  
+        // implementationReportURI: "http://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/usecase.html",
   
         // if you wish the publication date to be other than the last modification, set this
         // publishDate:  "2009-08-06",
@@ -44,7 +51,14 @@
   
         // editors, add as many as you like
         // only "name" is required
-  
+        chair:[
+            {
+                name:       "Mikio Aoyama"
+            ,   company:    "Nanzan University"
+            ,   companyURL: "http://www.nanzan-u.ac.jp"
+            ,   mailto:     "amikio@nanzan.jp"
+            }
+        ],
         editors:  [
             {
                 name:       "Mikio Aoyama"
@@ -74,7 +88,7 @@
                 name:       "Shigeaki Matsumoto"
             ,   company:    "NEC Corporation"
             ,   companyURL: "http://www.nec.com/"
-            ,   mailto:     "s-matsumoto@cw.jp.nec.com"
+            ,   mailto:     "shigeaki.m@nec.com"
             },
             
             {
@@ -97,7 +111,6 @@
             }
   
         ],
-        
   
         maxTocLevel: 2,
   
@@ -109,7 +122,7 @@
         wgShortName : "oslc-promcode",
   
         // URI of the public WG page
-        wgURI:        "https://www.oasis-open.org/apps/org/workgroup/oslc-promcode/",
+        wgURI:        "https://www.oasis-open.org/committees/tc_home.php?wg_abbrev=oslc-promcode",
   
         // name (without the @w3c.org) of the public mailing to which comments are due
         wgPublicList: "oslc-promcode-comment",
@@ -123,19 +136,101 @@
         // !!!! IMPORTANT !!!! MAKE THE ABOVE BLINK IN YOUR HEAD
         localBiblio:  {
     "OSLCPROMCODE": {
-    title:    "OSLC PROMCODE Resource Shape",
-    href:     "http://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/shape.html",
-    authors:  ["Kazuhiro Funakoshi et al."],
+    title:    "OSLC PROMCODE Specification Version 1.0",
+    href:     "http://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/spec.html",
+    authors:  ["Mikio Aoyama et al."],
     publisher:  "OSLC PROMCODE TC",
+    },
+    "PROMCODE13": {
+    title: "PROMCODE (PROject Management of COntracted Delivery), Interface Specification, Version 1",
+    href: "http://www.promcode.org/",
+    publisher: "Next-Generation Project Management Data Exchange Architecture Consortium"
+    },
+    "PROMCODE14": {
+    title: "A Resource-Oriented Services Platform for Managing Software Supply Chains and its Experience",
+    href: "http://ieeexplore.ieee.org/xpl/login.jsp?tp=&arnumber=6928949&url=http%3A%2F%2Fieeexplore.ieee.org%2Fxpls%2Fabs_all.jsp%3Farnumber%3D6928949",
+    authors: ["M. Aoyama", "K. Yabuta", "T. Kamimura", "S. Inomata", "T. Chiba", "T. Niwa", "K Sakata"],
+    publisher: "IEEE ICES"
+    },
+    "rdf11-concepts": {
+    title: "RDF 1.1 Concepts and Abstract Syntax",
+    href: "http://www.w3.org/TR/rdf11-concepts/",
+    authors:["Richard Cyganiak","David Wood","Markus Lanthaler"],
+    },
+    "ROA": {
+    title: "Principled Design of the Modern Web Architecture",
+    href: "https://www.ics.uci.edu/~taylor/documents/2002-REST-TOIT.pdf",
+    authors: ["Roy T. Fielding", "Richard N. Taylor"],
+    publisher: "ACM",
+    date: "May 2002"
+    }, 
+    "EMS": {
+    title: "Estimationa and Measurement Services Version 1.0",
+    href: "https://archive.open-services.net/wiki/estimation-and-measurement/Estimation-and-Measurement-Service-Version-1.0_-REST-API/index.html",
+    authors: ["Arthur Ryman"],
+    publisher: "OSLC",
+    date: "September 2012"
+    }, 
+  
+    "PMBOK5": {
+    title: "A Guide to Project Management Body of Knowledge, 5th ed.",
+    href: "http://www.pmi.org/",
+    publisher: "Project Management Institute"
+    },
+    "ISO21500": {
+    title: "ISO 21500:2012, Guidance on Project Management",
+    href: "https://www.iso.org/standard/50003.html",
+    publisher: "ISO"
+    },
+    "SPMC": {
+    title: "Software Project Management in a Changing World",
+    href: "https://dl.acm.org/citation.cfm?id=2677111",
+    authors: [ "G. Ruhe", "C. Wohlin (eds.)" ],
+    publisher: "Springer-Verlag",
+    date: "2014",
+    },
+    
+    "OSLCCore3":{
+    title: "OSLC Core 3.0",
+    href: "http://tools.oasis-open.org/version-control/browse/wsvn/oslc-core/trunk/specs/oslc-core.html",
+    publisher: "OASIS",
+    authors: ["Jim Amsden", "Martin Sarabura" ]
+    },
+  
+    "OSLCCore3-Discovery":{
+    title: "OSLC Core Version 3.0. Part2: Discovery",
+    href: "https://tools.oasis-open.org/version-control/svn/oslc-core/trunk/specs/discovery.html",
+    publisher: "OASIS",
+    authors: ["Jim Amsden", "Martin Sarabura" ]
+    },
+  
+     "OSLC-Shapes":{
+    title: "OSLC Core Version 3.0. Part6: Resource Shapes",
+    href: "http://docs.oasis-open.org/oslc-core/oslc-core/v3.0/oslc-core-v3.0-part6-resource-shape.html",
+    publisher: "OASIS",
+    authors: ["Arthur Ryman", "Jim Amsden" ]
+    },
+  
+    "OSLC-ConfigM":{
+    title: "OSLC Configuration Management 1.0",
+    href: "https://raw.githack.com/oslc-op/oslc-specs/master/specs/config/oslc-config-mgt.html",
+    publisher: "OASIS",
+    authors: ["Nick Crossly" ]
+    },
+  
+    "OSLCCore2":{ 
+    title: "Open Services for Lifecycle Collaboration Core Specification Version 2.0",
+    href: "https://archive.open-services.net/bin/view/Main/OslcCoreSpecification",
+    authors: ["Dave Johnson", "Steve Speicher"]
     }
       }
     };
   </script>
 </head>
 <body>
-<div id="header">
+<header>
 <h1 class="title">Resource Shape</h1>
-</div>
+</header>
 <p>An appendix of the OASIS OSLC Lifecycle Integration for Project Management of Contracted Delivery (OSLC PROMCODE)</p>
 <section id="abstract">
 This document describes the definitions of the OSLC PROMCODE Shape Resources utilizing the OSLC Core Shape Resources. Implementations may use these shapes resources as a basis for their work, providing their own property additions and additional constraints on OSLC defined properties.
