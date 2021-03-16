@@ -1,6 +1,5 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix ems: <http://open-services.net/ns/ems#> .
-@prefix ldp: <http://www.w3.org/ns/ldp#> .
 @prefix oslc: <http://open-services.net/ns/core#> .
 @prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -9,26 +8,17 @@
 @prefix xml: <http://www.w3.org/XML/1998/namespace> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<http://open-services.net/ns/promcode/shapes/1.0/Artifact#latestMeasurement> a oslc:Property ;
-    oslc:name "latestMeasurement" ;
-    oslc:occurs oslc:Zero-or-one ;
-    oslc:propertyDefinition oslc_promcode:latestMeasurement ;
-    oslc:range oslc_promcode:Measurement ;
-    oslc:representation oslc:Inline ;
-    oslc:valueShape shapebase:Measurement ;
-    oslc:valueType oslc:Resource ;
-    dcterms:description "<code>latestMeasurement</code> is a relation between an <code>Artifact</code> resourece and a <code>Measurement</code> resource which has the latest date property." .
-
-<http://open-services.net/ns/promcode/shapes/1.0/Artifact#measurementContainer> a oslc:Property ;
-    oslc:name "measurementContainer" ;
-    oslc:occurs oslc:Zero-or-one ;
-    oslc:propertyDefinition oslc_promcode:measurementContainer ;
-    oslc:range oslc_promcode:MeasurementContainer ;
-    oslc:readOnly true ;
-    oslc:representation oslc:Reference ;
-    oslc:valueShape shapebase:MeasurementContainer ;
-    oslc:valueType oslc:Resource ;
-    dcterms:description "<code>measurementContainer</code> is a relation between an <code>Artifact</code> resource and a <code>MeasurementContainer</code> resource." .
+shapebase:IssueCollection a oslc:ResourceShape ;
+    oslc:describes oslc_promcode:IssueCollection ;
+    oslc:property <http://open-services.net/ns/promcode/shapes/1.0/IssueCollection#belongsTo>,
+        <http://open-services.net/ns/promcode/shapes/1.0/IssueCollection#collects>,
+        <http://open-services.net/ns/promcode/shapes/1.0/IssueCollection#dcterms-date>,
+        <http://open-services.net/ns/promcode/shapes/1.0/IssueCollection#dcterms-description>,
+        <http://open-services.net/ns/promcode/shapes/1.0/IssueCollection#dcterms-identifier>,
+        <http://open-services.net/ns/promcode/shapes/1.0/IssueCollection#dcterms-source>,
+        <http://open-services.net/ns/promcode/shapes/1.0/IssueCollection#dcterms-title>,
+        <http://open-services.net/ns/promcode/shapes/1.0/IssueCollection#rdf-type> ;
+    dcterms:title "Shape resource of an <code>IssueCollection</code> resource."^^rdf:XMLLiteral .
 
 shapebase:ManagedItemCollection a oslc:ResourceShape ;
     oslc:describes oslc_promcode:ManagedItemCollection ;
@@ -42,17 +32,31 @@ shapebase:ManagedItemCollection a oslc:ResourceShape ;
         <http://open-services.net/ns/promcode/shapes/1.0/ManagedItemCollection#rdf-type> ;
     dcterms:title "Shape resource of <code>ManagedItemCollection</code>."^^rdf:XMLLiteral .
 
-shapebase:ManagedItemContainer a oslc:ResourceShape ;
-    oslc:describes oslc_promcode:ManagedItemContainer ;
-    oslc:property <http://open-services.net/ns/promcode/shapes/1.0/ManagedItemContainer#contains>,
-        <http://open-services.net/ns/promcode/shapes/1.0/ManagedItemContainer#rdf-type> ;
-    dcterms:title "Shape resource of a <code>ManagedItemContainer</code> resource."^^rdf:XMLLiteral .
+shapebase:Report a oslc:ResourceShape ;
+    oslc:describes oslc_promcode:Report ;
+    oslc:property <http://open-services.net/ns/promcode/shapes/1.0/Report#belongsTo>,
+        <http://open-services.net/ns/promcode/shapes/1.0/Report#collects>,
+        <http://open-services.net/ns/promcode/shapes/1.0/Report#correspondsTo>,
+        <http://open-services.net/ns/promcode/shapes/1.0/Report#dcterms-date>,
+        <http://open-services.net/ns/promcode/shapes/1.0/Report#dcterms-description>,
+        <http://open-services.net/ns/promcode/shapes/1.0/Report#dcterms-identifier>,
+        <http://open-services.net/ns/promcode/shapes/1.0/Report#dcterms-source>,
+        <http://open-services.net/ns/promcode/shapes/1.0/Report#dcterms-title>,
+        <http://open-services.net/ns/promcode/shapes/1.0/Report#includes>,
+        <http://open-services.net/ns/promcode/shapes/1.0/Report#rdf-type> ;
+    dcterms:title "Shape resource of a <code>Report</code> resource"^^rdf:XMLLiteral .
 
-shapebase:ProjectContainer a oslc:ResourceShape ;
-    oslc:describes oslc_promcode:ProjectContainer ;
-    oslc:property <http://open-services.net/ns/promcode/shapes/1.0/ProjectContainer#contains>,
-        <http://open-services.net/ns/promcode/shapes/1.0/ProjectContainer#rdf-type> ;
-    dcterms:title "Shape resource of a <code>ProjectContainer</code> resource."^^rdf:XMLLiteral .
+shapebase:RiskCollection a oslc:ResourceShape ;
+    oslc:describes oslc_promcode:RiskCollection ;
+    oslc:property <http://open-services.net/ns/promcode/shapes/1.0/RiskCollection#belongsTo>,
+        <http://open-services.net/ns/promcode/shapes/1.0/RiskCollection#collects>,
+        <http://open-services.net/ns/promcode/shapes/1.0/RiskCollection#dcterms-date>,
+        <http://open-services.net/ns/promcode/shapes/1.0/RiskCollection#dcterms-description>,
+        <http://open-services.net/ns/promcode/shapes/1.0/RiskCollection#dcterms-identifier>,
+        <http://open-services.net/ns/promcode/shapes/1.0/RiskCollection#dcterms-source>,
+        <http://open-services.net/ns/promcode/shapes/1.0/RiskCollection#dcterms-title>,
+        <http://open-services.net/ns/promcode/shapes/1.0/RiskCollection#rdf-type> ;
+    dcterms:title "Shape resource of a <code>RiskCollection</code> resource."^^rdf:XMLLiteral .
 
 <http://open-services.net/ns/promcode/shapes/1.0/Artifact#dcterms-description> a oslc:Property ;
     oslc:name "description" ;
@@ -130,30 +134,18 @@ shapebase:ProjectContainer a oslc:ResourceShape ;
     oslc:valueType oslc:AnyResource ;
     dcterms:description "<code>targets</code> is a relation between an <code>Artifact</code> resource and a <code>Measure</code> resource. The representation of this property is inline." .
 
-shapebase:ArtifactContainer a oslc:ResourceShape ;
-    oslc:describes oslc_promcode:ArtifactContainer ;
-    oslc:property <http://open-services.net/ns/promcode/shapes/1.0/ArtifactContainer#contains>,
-        <http://open-services.net/ns/promcode/shapes/1.0/ArtifactContainer#rdf-type> ;
-    dcterms:title "Shape resource of a <code>ArtifactContainer</code> resource."^^rdf:XMLLiteral .
-
-<http://open-services.net/ns/promcode/shapes/1.0/ArtifactContainer#contains> a oslc:Property ;
-    oslc:name "contains" ;
-    oslc:occurs oslc:Zero-or-many ;
-    oslc:propertyDefinition ldp:contains ;
-    oslc:range oslc_promcode:Artifact ;
-    oslc:representation oslc:Reference ;
-    oslc:valueShape shapebase:Artifact ;
-    oslc:valueType oslc:Resource ;
-    dcterms:description "<code>ldp:contains</code> is a relation between the <code>ArtifactContainer</code> resource and <code>Artifact</code> resources." .
-
-<http://open-services.net/ns/promcode/shapes/1.0/ArtifactContainer#rdf-type> a oslc:Property ;
-    oslc:name "type" ;
-    oslc:occurs oslc:One-or-many ;
-    oslc:propertyDefinition rdf:type ;
-    oslc:range rdfs:Class ;
-    oslc:representation oslc:Reference ;
-    oslc:valueType oslc:Resource ;
-    dcterms:description "The resource type URIs."^^rdf:XMLLiteral .
+shapebase:Issue a oslc:ResourceShape ;
+    oslc:describes oslc_promcode:Issue ;
+    oslc:property <http://open-services.net/ns/promcode/shapes/1.0/Issue#dcterms-description>,
+        <http://open-services.net/ns/promcode/shapes/1.0/Issue#dcterms-identifier>,
+        <http://open-services.net/ns/promcode/shapes/1.0/Issue#dcterms-source>,
+        <http://open-services.net/ns/promcode/shapes/1.0/Issue#dcterms-title>,
+        <http://open-services.net/ns/promcode/shapes/1.0/Issue#oslc_promcode-sequenceNumber>,
+        <http://open-services.net/ns/promcode/shapes/1.0/Issue#raisedBy>,
+        <http://open-services.net/ns/promcode/shapes/1.0/Issue#raisedDate>,
+        <http://open-services.net/ns/promcode/shapes/1.0/Issue#rdf-type>,
+        <http://open-services.net/ns/promcode/shapes/1.0/Issue#stateOfIssue> ;
+    dcterms:title "Shape resource of an <code>Issue</code> resource."^^rdf:XMLLiteral .
 
 <http://open-services.net/ns/promcode/shapes/1.0/Issue#dcterms-description> a oslc:Property ;
     oslc:name "description" ;
@@ -194,7 +186,11 @@ shapebase:ArtifactContainer a oslc:ResourceShape ;
     oslc:name "raisedBy" ;
     oslc:occurs oslc:Zero-or-many ;
     oslc:propertyDefinition oslc_promcode:raisedBy ;
-    oslc:range oslc_promcode:ManagedItem ;
+    oslc:range oslc_promcode:Artifact,
+        oslc_promcode:Issue,
+        oslc_promcode:Risk,
+        oslc_promcode:ScopeItem,
+        oslc_promcode:WorkItem ;
     oslc:representation oslc:Either ;
     oslc:valueShape shapebase:ManagedItem ;
     oslc:valueType oslc:Resource ;
@@ -223,19 +219,6 @@ shapebase:ArtifactContainer a oslc:ResourceShape ;
     oslc:valueType oslc:AnyResource ;
     dcterms:description "<code>stateOfIssue</code> is a property that defines the state of an <code>Issue</code> resource. The value is any resource, but is expected to describe its state such as open, action taken, monitored and closed, to represent the state of issue." .
 
-shapebase:IssueCollection a oslc:ResourceShape ;
-    oslc:describes oslc_promcode:IssueCollection ;
-    oslc:property <http://open-services.net/ns/promcode/shapes/1.0/IssueCollection#belongsTo>,
-        <http://open-services.net/ns/promcode/shapes/1.0/IssueCollection#collects>,
-        <http://open-services.net/ns/promcode/shapes/1.0/IssueCollection#contains>,
-        <http://open-services.net/ns/promcode/shapes/1.0/IssueCollection#dcterms-date>,
-        <http://open-services.net/ns/promcode/shapes/1.0/IssueCollection#dcterms-description>,
-        <http://open-services.net/ns/promcode/shapes/1.0/IssueCollection#dcterms-identifier>,
-        <http://open-services.net/ns/promcode/shapes/1.0/IssueCollection#dcterms-source>,
-        <http://open-services.net/ns/promcode/shapes/1.0/IssueCollection#dcterms-title>,
-        <http://open-services.net/ns/promcode/shapes/1.0/IssueCollection#rdf-type> ;
-    dcterms:title "Shape resource of an <code>IssueCollection</code> resource."^^rdf:XMLLiteral .
-
 <http://open-services.net/ns/promcode/shapes/1.0/IssueCollection#belongsTo> a oslc:Property ;
     oslc:name "belongsTo" ;
     oslc:occurs oslc:Exactly-one ;
@@ -251,20 +234,10 @@ shapebase:IssueCollection a oslc:ResourceShape ;
     oslc:occurs oslc:Zero-or-many ;
     oslc:propertyDefinition oslc_promcode:collects ;
     oslc:range oslc_promcode:Issue ;
-    oslc:representation oslc:Reference ;
+    oslc:representation oslc:Either ;
     oslc:valueShape shapebase:Issue ;
     oslc:valueType oslc:Resource ;
     dcterms:description "<code>collects</code> is a relation between an <code>IssueCollection</code> resource and an <code>Issue</code> resource. An <code>IssueCollection</code> resource collects only <code>Issue</code> resources." .
-
-<http://open-services.net/ns/promcode/shapes/1.0/IssueCollection#contains> a oslc:Property ;
-    oslc:name "contains" ;
-    oslc:occurs oslc:Zero-or-many ;
-    oslc:propertyDefinition ldp:contains ;
-    oslc:range oslc_promcode:IssueCollection ;
-    oslc:representation oslc:Reference ;
-    oslc:valueShape shapebase:IssueCollection ;
-    oslc:valueType oslc:Resource ;
-    dcterms:description "<code>ldp:contains</code> is a relation between an <code>IssueCollectionContainer</code> resource and an <code>IssueCollection</code> resource." .
 
 <http://open-services.net/ns/promcode/shapes/1.0/IssueCollection#dcterms-date> a oslc:Property ;
     oslc:name "date" ;
@@ -285,7 +258,7 @@ shapebase:IssueCollection a oslc:ResourceShape ;
     oslc:occurs oslc:Exactly-one ;
     oslc:propertyDefinition dcterms:identifier ;
     oslc:valueType xsd:string ;
-    dcterms:description "An identifier of the resource." .
+    dcterms:description "A unique identifier of the resource." .
 
 <http://open-services.net/ns/promcode/shapes/1.0/IssueCollection#dcterms-source> a oslc:Property ;
     oslc:name "source" ;
@@ -302,31 +275,6 @@ shapebase:IssueCollection a oslc:ResourceShape ;
     dcterms:description "A title string of this <code>IssueCollection</code> resource." .
 
 <http://open-services.net/ns/promcode/shapes/1.0/IssueCollection#rdf-type> a oslc:Property ;
-    oslc:name "type" ;
-    oslc:occurs oslc:One-or-many ;
-    oslc:propertyDefinition rdf:type ;
-    oslc:range rdfs:Class ;
-    oslc:representation oslc:Reference ;
-    oslc:valueType oslc:Resource ;
-    dcterms:description "The resource type URIs."^^rdf:XMLLiteral .
-
-shapebase:IssueContainer a oslc:ResourceShape ;
-    oslc:describes oslc_promcode:IssueContainer ;
-    oslc:property <http://open-services.net/ns/promcode/shapes/1.0/IssueContainer#contains>,
-        <http://open-services.net/ns/promcode/shapes/1.0/IssueContainer#rdf-type> ;
-    dcterms:title "Shape resource of an <code>IssueContainer</code> resource."^^rdf:XMLLiteral .
-
-<http://open-services.net/ns/promcode/shapes/1.0/IssueContainer#contains> a oslc:Property ;
-    oslc:name "contains" ;
-    oslc:occurs oslc:Zero-or-many ;
-    oslc:propertyDefinition ldp:contains ;
-    oslc:range oslc_promcode:Issue ;
-    oslc:representation oslc:Reference ;
-    oslc:valueShape shapebase:Issue ;
-    oslc:valueType oslc:Resource ;
-    dcterms:description "<code>ldp:contains</code> is a relation between an <code>IssueContainer</code> resource and an <code>Issue</code> resource." .
-
-<http://open-services.net/ns/promcode/shapes/1.0/IssueContainer#rdf-type> a oslc:Property ;
     oslc:name "type" ;
     oslc:occurs oslc:One-or-many ;
     oslc:propertyDefinition rdf:type ;
@@ -422,7 +370,7 @@ shapebase:IssueContainer a oslc:ResourceShape ;
     oslc:occurs oslc:Exactly-one ;
     oslc:propertyDefinition dcterms:identifier ;
     oslc:valueType xsd:string ;
-    dcterms:description "An identifier for a <code>ManagedItemCollection</code> resource." .
+    dcterms:description "A unique identifier for a <code>ManagedItemCollection</code> resource." .
 
 <http://open-services.net/ns/promcode/shapes/1.0/ManagedItemCollection#dcterms-source> a oslc:Property ;
     oslc:name "source" ;
@@ -447,35 +395,19 @@ shapebase:IssueContainer a oslc:ResourceShape ;
     oslc:valueType oslc:Resource ;
     dcterms:description "The resource type URIs."^^rdf:XMLLiteral .
 
-<http://open-services.net/ns/promcode/shapes/1.0/ManagedItemContainer#contains> a oslc:Property ;
-    oslc:name "contains" ;
-    oslc:occurs oslc:Zero-or-many ;
-    oslc:propertyDefinition ldp:contains ;
-    oslc:range oslc_promcode:Artifact,
-        oslc_promcode:Issues,
-        oslc_promcode:Risk,
-        oslc_promcode:ScopeItem,
-        oslc_promcode:WorkItem ;
-    oslc:representation oslc:Reference ;
-    oslc:valueShape shapebase:ManagedItem ;
-    oslc:valueType oslc:Resource ;
-    dcterms:description "<code>ldp:contains</code> is a relation between a <code>ManagedItemContainer</code> and resources of type <code>ScopeItem</code>, <code>WorkItem</code>, <code>Artifact</code>, <code>Risk</code>, and <code>Issue</code>." .
-
-<http://open-services.net/ns/promcode/shapes/1.0/ManagedItemContainer#rdf-type> a oslc:Property ;
-    oslc:name "type" ;
-    oslc:occurs oslc:One-or-many ;
-    oslc:propertyDefinition rdf:type ;
-    oslc:range rdfs:Class ;
-    oslc:representation oslc:Reference ;
-    oslc:valueType oslc:Resource ;
-    dcterms:description "The resource type URIs."^^rdf:XMLLiteral .
-
 <http://open-services.net/ns/promcode/shapes/1.0/Measure#dcterms-description> a oslc:Property ;
     oslc:name "description" ;
     oslc:occurs oslc:Zero-or-one ;
     oslc:propertyDefinition dcterms:description ;
     oslc:valueType rdf:XMLLiteral ;
     dcterms:description "<code>dcterms:description</code> is a property to help a human understand the resource." .
+
+<http://open-services.net/ns/promcode/shapes/1.0/Measure#dcterms-identifier> a oslc:Property ;
+    oslc:name "identifier" ;
+    oslc:occurs oslc:Exactly-one ;
+    oslc:propertyDefinition dcterms:identifier ;
+    oslc:valueType xsd:string ;
+    dcterms:description "A unique identifier for the <code>Measure</code> resource. " .
 
 <http://open-services.net/ns/promcode/shapes/1.0/Measure#dcterms-title> a oslc:Property ;
     oslc:name "title" ;
@@ -513,6 +445,16 @@ shapebase:IssueContainer a oslc:ResourceShape ;
     oslc:propertyDefinition oslc_promcode:valueOfMeasure ;
     oslc:valueType xsd:decimal ;
     dcterms:description "<code>valueOfMeasure</code> is a property that represents a value for the <code>Measure</code> resource." .
+
+shapebase:Measurement a oslc:ResourceShape ;
+    oslc:describes oslc_promcode:Measurement ;
+    oslc:property <http://open-services.net/ns/promcode/shapes/1.0/Measurement#dcterms-date>,
+        <http://open-services.net/ns/promcode/shapes/1.0/Measurement#dcterms-description>,
+        <http://open-services.net/ns/promcode/shapes/1.0/Measurement#dcterms-identifier>,
+        <http://open-services.net/ns/promcode/shapes/1.0/Measurement#measures>,
+        <http://open-services.net/ns/promcode/shapes/1.0/Measurement#observes>,
+        <http://open-services.net/ns/promcode/shapes/1.0/Measurement#rdf-type> ;
+    dcterms:title "Shape resource of a <code>Measurement</code> resource"^^rdf:XMLLiteral .
 
 <http://open-services.net/ns/promcode/shapes/1.0/Measurement#dcterms-date> a oslc:Property ;
     oslc:name "date" ;
@@ -564,27 +506,17 @@ shapebase:IssueContainer a oslc:ResourceShape ;
     oslc:valueType oslc:Resource ;
     dcterms:description "The resource type URIs."^^rdf:XMLLiteral .
 
-<http://open-services.net/ns/promcode/shapes/1.0/MeasurementContainer#contains> a oslc:Property ;
-    oslc:name "contains" ;
-    oslc:occurs oslc:Zero-or-many ;
-    oslc:propertyDefinition ldp:contains ;
-    oslc:range oslc_promcode:Measure,
-        oslc_promcode:Measurement ;
-    oslc:representation oslc:Reference ;
-    oslc:valueShape shapebase:Measure,
-        shapebase:Measurement ;
-    oslc:valueType oslc:Resource ;
-    dcterms:description "<code>ldp:contains</code> is a relation between a <code>MeasureContainer</code> resource and a <code>Measure</code> resource.",
-        "<code>ldp:contains</code> is a relation between a <code>MeasurementContainer</code> resource and a <code>Measurement</code> resource." .
-
-<http://open-services.net/ns/promcode/shapes/1.0/MeasurementContainer#rdf-type> a oslc:Property ;
-    oslc:name "type" ;
-    oslc:occurs oslc:One-or-many ;
-    oslc:propertyDefinition rdf:type ;
-    oslc:range rdfs:Class ;
-    oslc:representation oslc:Reference ;
-    oslc:valueType oslc:Resource ;
-    dcterms:description "The resource type URIs."^^rdf:XMLLiteral .
+shapebase:Plan a oslc:ResourceShape ;
+    oslc:describes oslc_promcode:Plan ;
+    oslc:property <http://open-services.net/ns/promcode/shapes/1.0/Plan#belongsTo>,
+        <http://open-services.net/ns/promcode/shapes/1.0/Plan#collects>,
+        <http://open-services.net/ns/promcode/shapes/1.0/Plan#dcterms-date>,
+        <http://open-services.net/ns/promcode/shapes/1.0/Plan#dcterms-description>,
+        <http://open-services.net/ns/promcode/shapes/1.0/Plan#dcterms-identifier>,
+        <http://open-services.net/ns/promcode/shapes/1.0/Plan#dcterms-source>,
+        <http://open-services.net/ns/promcode/shapes/1.0/Plan#dcterms-title>,
+        <http://open-services.net/ns/promcode/shapes/1.0/Plan#rdf-type> ;
+    dcterms:title "Shape resource of a <code>Plan</code> resource"^^rdf:XMLLiteral .
 
 <http://open-services.net/ns/promcode/shapes/1.0/Plan#belongsTo> a oslc:Property ;
     oslc:name "belongsTo" ;
@@ -627,7 +559,7 @@ shapebase:IssueContainer a oslc:ResourceShape ;
     oslc:occurs oslc:Exactly-one ;
     oslc:propertyDefinition dcterms:identifier ;
     oslc:valueType xsd:string ;
-    dcterms:description "An identifier for a <code>Plan</code> resource." .
+    dcterms:description "A unique identifier for a <code>Plan</code> resource." .
 
 <http://open-services.net/ns/promcode/shapes/1.0/Plan#dcterms-source> a oslc:Property ;
     oslc:name "source" ;
@@ -652,31 +584,6 @@ shapebase:IssueContainer a oslc:ResourceShape ;
     oslc:valueType oslc:Resource ;
     dcterms:description "The resource type URIs."^^rdf:XMLLiteral .
 
-shapebase:PlanContainer a oslc:ResourceShape ;
-    oslc:describes oslc_promcode:PlanContainer ;
-    oslc:property <http://open-services.net/ns/promcode/shapes/1.0/PlanContainer#contains>,
-        <http://open-services.net/ns/promcode/shapes/1.0/PlanContainer#rdf-type> ;
-    dcterms:title "Shape resource of a <code>PlanContainer</code> resource."^^rdf:XMLLiteral .
-
-<http://open-services.net/ns/promcode/shapes/1.0/PlanContainer#contains> a oslc:Property ;
-    oslc:name "contains" ;
-    oslc:occurs oslc:Zero-or-many ;
-    oslc:propertyDefinition ldp:contains ;
-    oslc:range oslc_promcode:Plan ;
-    oslc:representation oslc:Reference ;
-    oslc:valueShape shapebase:Plan ;
-    oslc:valueType oslc:Resource ;
-    dcterms:description "<code>ldp:contains</code> is a relation between a <code>PlanContainer</code> resource and a <code>Plan</code> resource." .
-
-<http://open-services.net/ns/promcode/shapes/1.0/PlanContainer#rdf-type> a oslc:Property ;
-    oslc:name "type" ;
-    oslc:occurs oslc:One-or-many ;
-    oslc:propertyDefinition rdf:type ;
-    oslc:range rdfs:Class ;
-    oslc:representation oslc:Reference ;
-    oslc:valueType oslc:Resource ;
-    dcterms:description "The resource type URIs."^^rdf:XMLLiteral .
-
 <http://open-services.net/ns/promcode/shapes/1.0/Project#actualEndDate> a oslc:Property ;
     oslc:name "actualEndDate" ;
     oslc:occurs oslc:Zero-or-one ;
@@ -690,17 +597,6 @@ shapebase:PlanContainer a oslc:ResourceShape ;
     oslc:propertyDefinition oslc_promcode:actualStartDate ;
     oslc:valueType xsd:dateTime ;
     dcterms:description "<code>actualStartDate</code> is a property of a <code>Project</code> resource. It is the actual start date of the project. Its value is of type <code>xsd\xef\xbc\x9adateTime</code>." .
-
-<http://open-services.net/ns/promcode/shapes/1.0/Project#artifactContainer> a oslc:Property ;
-    oslc:name "artifactContainer" ;
-    oslc:occurs oslc:Zero-or-one ;
-    oslc:propertyDefinition oslc_promcode:artifactContainer ;
-    oslc:range oslc_promcode:ArtifactContainer ;
-    oslc:readOnly true ;
-    oslc:representation oslc:Reference ;
-    oslc:valueShape shapebase:ArtifactContainer ;
-    oslc:valueType oslc:Resource ;
-    dcterms:description "<code>artifactContainer</code> is a relation between a <code>Project</code> resource and an <code>ArtifactContainer</code> resource." .
 
 <http://open-services.net/ns/promcode/shapes/1.0/Project#dcterms-description> a oslc:Property ;
     oslc:name "description" ;
@@ -730,67 +626,12 @@ shapebase:PlanContainer a oslc:ResourceShape ;
     oslc:valueType rdf:XMLLiteral ;
     dcterms:description "A title string for a <code>Project</code> resource." .
 
-<http://open-services.net/ns/promcode/shapes/1.0/Project#issueCollectionContainer> a oslc:Property ;
-    oslc:name "issueCollectionContainer" ;
-    oslc:occurs oslc:Zero-or-one ;
-    oslc:propertyDefinition oslc_promcode:issueCollectionContainer ;
-    oslc:range oslc_promcode:IssueCollectionContainer ;
-    oslc:readOnly true ;
-    oslc:representation oslc:Reference ;
-    oslc:valueShape shapebase:IssueCollectionContainer ;
-    oslc:valueType oslc:Resource ;
-    dcterms:description "<code>issueCollectionContainer</code> is a relation between a <code>Project</code> resource and an <code>IssueCollectionContainer</code> resource." .
-
-<http://open-services.net/ns/promcode/shapes/1.0/Project#issueContainer> a oslc:Property ;
-    oslc:name "issueContainer" ;
-    oslc:occurs oslc:Zero-or-one ;
-    oslc:propertyDefinition oslc_promcode:issueContainer ;
-    oslc:range oslc_promcode:IssueContainer ;
-    oslc:readOnly true ;
-    oslc:representation oslc:Reference ;
-    oslc:valueShape shapebase:IssueContainer ;
-    oslc:valueType oslc:Resource ;
-    dcterms:description "<code>issueContainer</code> is a relation between a <code>Project</code> resource and an <code>IssueContainer</code> resource." .
-
-<http://open-services.net/ns/promcode/shapes/1.0/Project#measureContainer> a oslc:Property ;
-    oslc:name "measureContainer" ;
-    oslc:occurs oslc:Zero-or-one ;
-    oslc:propertyDefinition oslc_promcode:measureContainer ;
-    oslc:range oslc_promcode:MeasureContainer ;
-    oslc:readOnly true ;
-    oslc:representation oslc:Reference ;
-    oslc:valueShape shapebase:MeasureContainer ;
-    oslc:valueType oslc:Resource ;
-    dcterms:description "<code>measureContainer</code> is a relation between a <code>Project</code> resource and a <code>MeasureContainer</code> resource." .
-
-<http://open-services.net/ns/promcode/shapes/1.0/Project#measurementContainer> a oslc:Property ;
-    oslc:name "measurementContainer" ;
-    oslc:occurs oslc:Zero-or-one ;
-    oslc:propertyDefinition oslc_promcode:measurementContainer ;
-    oslc:range oslc_promcode:MeasurementContainer ;
-    oslc:readOnly true ;
-    oslc:representation oslc:Reference ;
-    oslc:valueShape shapebase:MeasurementContainer ;
-    oslc:valueType oslc:Resource ;
-    dcterms:description "<code>measurementContainer</code> is a relation between a <code>Project</code> resource and a <code>MeasurementContainer</code> resource." .
-
 <http://open-services.net/ns/promcode/shapes/1.0/Project#metricOfScopeItemSize> a oslc:Property ;
     oslc:name "metricOfScopeItemSize" ;
     oslc:occurs oslc:Zero-or-one ;
     oslc:propertyDefinition oslc_promcode:metricOfScopeItemSize ;
     oslc:valueType oslc:AnyResource ;
     dcterms:description "<code>metricOfScopeItemSize</code> is a property that describes a metric of properties of <code>plannedSize.</code> and <code>actualSize</code> of <code>ScopeItem</code>.  The value can be any resource, but it is expected to have information on the desired metric for all the <code>ScopItem</code> resources of the project." .
-
-<http://open-services.net/ns/promcode/shapes/1.0/Project#planContainer> a oslc:Property ;
-    oslc:name "planContainer" ;
-    oslc:occurs oslc:Zero-or-one ;
-    oslc:propertyDefinition oslc_promcode:planContainer ;
-    oslc:range oslc_promcode:PlanContainer ;
-    oslc:readOnly true ;
-    oslc:representation oslc:Reference ;
-    oslc:valueShape shapebase:PlanContainer ;
-    oslc:valueType oslc:Resource ;
-    dcterms:description "<code>planContainer</code> is a relation between a <code>Project</code> resource and a <code>PlanContainer</code> resource." .
 
 <http://open-services.net/ns/promcode/shapes/1.0/Project#plannedEndDate> a oslc:Property ;
     oslc:name "plannedEndDate" ;
@@ -815,100 +656,12 @@ shapebase:PlanContainer a oslc:ResourceShape ;
     oslc:valueType oslc:Resource ;
     dcterms:description "The resource type URIs."^^rdf:XMLLiteral .
 
-<http://open-services.net/ns/promcode/shapes/1.0/Project#reportContainer> a oslc:Property ;
-    oslc:name "reportContainer" ;
-    oslc:occurs oslc:Zero-or-one ;
-    oslc:propertyDefinition oslc_promcode:reportContainer ;
-    oslc:range oslc_promcode:ReportContainer ;
-    oslc:readOnly true ;
-    oslc:representation oslc:Reference ;
-    oslc:valueShape shapebase:ReportContainer ;
-    oslc:valueType oslc:Resource ;
-    dcterms:description "<code>reportContainer</code> is a relation between a <code>Project</code> resource and a <code>Report</code> resource." .
-
-<http://open-services.net/ns/promcode/shapes/1.0/Project#riskCollectionContainer> a oslc:Property ;
-    oslc:name "riskCollectionContainer" ;
-    oslc:occurs oslc:Zero-or-one ;
-    oslc:propertyDefinition oslc_promcode:riskCollectionContainer ;
-    oslc:range oslc_promcode:RiskCollectionContainer ;
-    oslc:readOnly true ;
-    oslc:representation oslc:Reference ;
-    oslc:valueShape shapebase:RiskCollectionContainer ;
-    oslc:valueType oslc:Resource ;
-    dcterms:description "<code>riskCollectionContainer</code> is a relation between a <code>Project</code> resource and a <code>RiskCollectionContainer</code> resource." .
-
-<http://open-services.net/ns/promcode/shapes/1.0/Project#riskContainer> a oslc:Property ;
-    oslc:name "riskContainer" ;
-    oslc:occurs oslc:Zero-or-one ;
-    oslc:propertyDefinition oslc_promcode:riskContainer ;
-    oslc:range oslc_promcode:RiskContainer ;
-    oslc:readOnly true ;
-    oslc:representation oslc:Reference ;
-    oslc:valueShape shapebase:RiskContainer ;
-    oslc:valueType oslc:Resource ;
-    dcterms:description "<code>riskContainer</code> is a relation between a <code>Project</code> resource and a <code>RiskContainer</code> resource." .
-
-<http://open-services.net/ns/promcode/shapes/1.0/Project#scopeItemContainer> a oslc:Property ;
-    oslc:name "scopeItemContainer" ;
-    oslc:occurs oslc:Zero-or-one ;
-    oslc:propertyDefinition oslc_promcode:scopeItemContainer ;
-    oslc:range oslc_promcode:ScopeItemContainer ;
-    oslc:readOnly true ;
-    oslc:representation oslc:Reference ;
-    oslc:valueShape shapebase:ScopeItemContainer ;
-    oslc:valueType oslc:Resource ;
-    dcterms:description "<code>scopeItemContainer</code> is a relation between a <code>Project</code> resource and a <code>ScopeItemContainer</code> resorce." .
-
 <http://open-services.net/ns/promcode/shapes/1.0/Project#unitOfScopeItemSize> a oslc:Property ;
     oslc:name "unitOfScopeItemSize" ;
     oslc:occurs oslc:Zero-or-one ;
     oslc:propertyDefinition oslc_promcode:unitOfScopeItemSize ;
     oslc:valueType oslc:AnyResource ;
     dcterms:description "<code>unitOfScopeItemSize</code> is a property that describes a unit of size of properties of <code>plannedSize.</code> and <code>actualSize</code> of <code>ScopeItem</code>.  The value can be any resource, but it is expected to have information on the desired unit of size, describing whether the metric is a rate, a ratio, a quantity, a time, and so on for all the <code>ScopeItem</code> resources in the project. " .
-
-<http://open-services.net/ns/promcode/shapes/1.0/Project#workItemContainer> a oslc:Property ;
-    oslc:name "workItemContainer" ;
-    oslc:occurs oslc:Zero-or-one ;
-    oslc:propertyDefinition oslc_promcode:workItemContainer ;
-    oslc:range oslc_promcode:WorkItemContainer ;
-    oslc:readOnly true ;
-    oslc:representation oslc:Reference ;
-    oslc:valueShape shapebase:WorkItemContainer ;
-    oslc:valueType oslc:Resource ;
-    dcterms:description "<code>workItemContainer</code> is a relation between a <code>Project</code> resource and a <code>WorkItemContainer</code> resource." .
-
-<http://open-services.net/ns/promcode/shapes/1.0/ProjectContainer#contains> a oslc:Property ;
-    oslc:name "contains" ;
-    oslc:occurs oslc:Zero-or-many ;
-    oslc:propertyDefinition ldp:contains ;
-    oslc:range oslc_promcode:Project ;
-    oslc:representation oslc:Reference ;
-    oslc:valueShape shapebase:Project ;
-    oslc:valueType oslc:Resource ;
-    dcterms:description "<code>ldp:contains</code> is a relation between a <code>ProjectContainer</code> resource and a <code>Project</code> resource." .
-
-<http://open-services.net/ns/promcode/shapes/1.0/ProjectContainer#rdf-type> a oslc:Property ;
-    oslc:name "type" ;
-    oslc:occurs oslc:One-or-many ;
-    oslc:propertyDefinition rdf:type ;
-    oslc:range rdfs:Class ;
-    oslc:representation oslc:Reference ;
-    oslc:valueType oslc:Resource ;
-    dcterms:description "The resource type URIs."^^rdf:XMLLiteral .
-
-shapebase:Report a oslc:ResourceShape ;
-    oslc:describes oslc_promcode:Report ;
-    oslc:property <http://open-services.net/ns/promcode/shapes/1.0/Report#belongsTo>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Report#collects>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Report#correspondsTo>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Report#dcterms-date>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Report#dcterms-description>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Report#dcterms-identifier>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Report#dcterms-source>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Report#dcterms-title>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Report#includes>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Report#rdf-type> ;
-    dcterms:title "Shape resource of a <code>Report</code> resource"^^rdf:XMLLiteral .
 
 <http://open-services.net/ns/promcode/shapes/1.0/Report#belongsTo> a oslc:Property ;
     oslc:name "belongsTo" ;
@@ -961,7 +714,7 @@ shapebase:Report a oslc:ResourceShape ;
     oslc:occurs oslc:Exactly-one ;
     oslc:propertyDefinition dcterms:identifier ;
     oslc:valueType xsd:string ;
-    dcterms:description "An identifier for a <code>Report</code> resource." .
+    dcterms:description "A unique identifier for a <code>Report</code> resource." .
 
 <http://open-services.net/ns/promcode/shapes/1.0/Report#dcterms-source> a oslc:Property ;
     oslc:name "source" ;
@@ -996,30 +749,18 @@ shapebase:Report a oslc:ResourceShape ;
     oslc:valueType oslc:Resource ;
     dcterms:description "The resource type URIs."^^rdf:XMLLiteral .
 
-shapebase:ReportContainer a oslc:ResourceShape ;
-    oslc:describes oslc_promcode:ReportContainer ;
-    oslc:property <http://open-services.net/ns/promcode/shapes/1.0/ReportContainer#contains>,
-        <http://open-services.net/ns/promcode/shapes/1.0/ReportContainer#rdf-type> ;
-    dcterms:title "Shape resource of a <code>ReportContainer</code> resource."^^rdf:XMLLiteral .
-
-<http://open-services.net/ns/promcode/shapes/1.0/ReportContainer#contains> a oslc:Property ;
-    oslc:name "contains" ;
-    oslc:occurs oslc:Zero-or-many ;
-    oslc:propertyDefinition ldp:contains ;
-    oslc:range oslc_promcode:Report ;
-    oslc:representation oslc:Reference ;
-    oslc:valueShape shapebase:Report ;
-    oslc:valueType oslc:Resource ;
-    dcterms:description "<code>ldp:contains</code> is a relation between a <code>ReportContainer</code> resource and a <code>Report</code> resource." .
-
-<http://open-services.net/ns/promcode/shapes/1.0/ReportContainer#rdf-type> a oslc:Property ;
-    oslc:name "type" ;
-    oslc:occurs oslc:One-or-many ;
-    oslc:propertyDefinition rdf:type ;
-    oslc:range rdfs:Class ;
-    oslc:representation oslc:Reference ;
-    oslc:valueType oslc:Resource ;
-    dcterms:description "The resource type URIs."^^rdf:XMLLiteral .
+shapebase:Risk a oslc:ResourceShape ;
+    oslc:describes oslc_promcode:Risk ;
+    oslc:property <http://open-services.net/ns/promcode/shapes/1.0/Risk#dcterms-description>,
+        <http://open-services.net/ns/promcode/shapes/1.0/Risk#dcterms-identifier>,
+        <http://open-services.net/ns/promcode/shapes/1.0/Risk#dcterms-source>,
+        <http://open-services.net/ns/promcode/shapes/1.0/Risk#dcterms-title>,
+        <http://open-services.net/ns/promcode/shapes/1.0/Risk#identifiedBy>,
+        <http://open-services.net/ns/promcode/shapes/1.0/Risk#identifiedDate>,
+        <http://open-services.net/ns/promcode/shapes/1.0/Risk#oslc_promcode-sequenceNumber>,
+        <http://open-services.net/ns/promcode/shapes/1.0/Risk#rdf-type>,
+        <http://open-services.net/ns/promcode/shapes/1.0/Risk#stateOfRisk> ;
+    dcterms:title "Shape resource of a <code>Risk</code> resource."^^rdf:XMLLiteral .
 
 <http://open-services.net/ns/promcode/shapes/1.0/Risk#dcterms-description> a oslc:Property ;
     oslc:name "description" ;
@@ -1053,7 +794,11 @@ shapebase:ReportContainer a oslc:ResourceShape ;
     oslc:name "identifiedBy" ;
     oslc:occurs oslc:Zero-or-many ;
     oslc:propertyDefinition oslc_promcode:identifiedBy ;
-    oslc:range oslc_promcode:ManagedItem ;
+    oslc:range oslc_promcode:Artifact,
+        oslc_promcode:Issue,
+        oslc_promcode:Risk,
+        oslc_promcode:ScopeItem,
+        oslc_promcode:WorkItem ;
     oslc:representation oslc:Either ;
     oslc:valueShape shapebase:ManagedItem ;
     oslc:valueType oslc:Resource ;
@@ -1089,18 +834,6 @@ shapebase:ReportContainer a oslc:ResourceShape ;
     oslc:valueType oslc:AnyResource ;
     dcterms:description "<code>stateOfRisk</code> is a property that defines the state of a <code>Risk</code> resource. The value is any resource, but is expected to describe its state such as open, action taken, monitored and closed, to represent the state of the risk." .
 
-shapebase:RiskCollection a oslc:ResourceShape ;
-    oslc:describes oslc_promcode:RiskCollection ;
-    oslc:property <http://open-services.net/ns/promcode/shapes/1.0/RiskCollection#belongsTo>,
-        <http://open-services.net/ns/promcode/shapes/1.0/RiskCollection#collects>,
-        <http://open-services.net/ns/promcode/shapes/1.0/RiskCollection#dcterms-date>,
-        <http://open-services.net/ns/promcode/shapes/1.0/RiskCollection#dcterms-description>,
-        <http://open-services.net/ns/promcode/shapes/1.0/RiskCollection#dcterms-identifier>,
-        <http://open-services.net/ns/promcode/shapes/1.0/RiskCollection#dcterms-source>,
-        <http://open-services.net/ns/promcode/shapes/1.0/RiskCollection#dcterms-title>,
-        <http://open-services.net/ns/promcode/shapes/1.0/RiskCollection#rdf-type> ;
-    dcterms:title "Shape resource of a <code>RiskCollection</code> resource."^^rdf:XMLLiteral .
-
 <http://open-services.net/ns/promcode/shapes/1.0/RiskCollection#belongsTo> a oslc:Property ;
     oslc:occurs oslc:Exactly-one ;
     oslc:propertyDefinition oslc_promcode:belongsTo ;
@@ -1115,7 +848,7 @@ shapebase:RiskCollection a oslc:ResourceShape ;
     oslc:occurs oslc:Zero-or-many ;
     oslc:propertyDefinition oslc_promcode:collects ;
     oslc:range oslc_promcode:Risk ;
-    oslc:representation oslc:Reference ;
+    oslc:representation oslc:Either ;
     oslc:valueShape shapebase:Risk ;
     oslc:valueType oslc:Resource ;
     dcterms:description "<code>collects</code> is a relation between a <code>RiskCollection</code> resource and a <code>Risk</code> resource." .
@@ -1139,7 +872,7 @@ shapebase:RiskCollection a oslc:ResourceShape ;
     oslc:occurs oslc:Exactly-one ;
     oslc:propertyDefinition dcterms:identifier ;
     oslc:valueType xsd:string ;
-    dcterms:description "An identifier for a <code>RiskCollection</code> resource." .
+    dcterms:description "A unique identifier for a <code>RiskCollection</code> resource." .
 
 <http://open-services.net/ns/promcode/shapes/1.0/RiskCollection#dcterms-source> a oslc:Property ;
     oslc:name "source" ;
@@ -1156,56 +889,6 @@ shapebase:RiskCollection a oslc:ResourceShape ;
     dcterms:description "A title string of this <code>RiskCollection</code> resource." .
 
 <http://open-services.net/ns/promcode/shapes/1.0/RiskCollection#rdf-type> a oslc:Property ;
-    oslc:name "type" ;
-    oslc:occurs oslc:One-or-many ;
-    oslc:propertyDefinition rdf:type ;
-    oslc:range rdfs:Class ;
-    oslc:representation oslc:Reference ;
-    oslc:valueType oslc:Resource ;
-    dcterms:description "The resource type URIs."^^rdf:XMLLiteral .
-
-shapebase:RiskCollectionContainer a oslc:ResourceShape ;
-    oslc:describes oslc_promcode:RiskCollectionContainer ;
-    oslc:property <http://open-services.net/ns/promcode/shapes/1.0/RiskCollectionContainer#contains>,
-        <http://open-services.net/ns/promcode/shapes/1.0/RiskCollectionContainer#rdf-type> ;
-    dcterms:title "Shape resource of a <code>RiskCollectionContainer</code> resource."^^rdf:XMLLiteral .
-
-<http://open-services.net/ns/promcode/shapes/1.0/RiskCollectionContainer#contains> a oslc:Property ;
-    oslc:name "contains" ;
-    oslc:occurs oslc:Zero-or-many ;
-    oslc:propertyDefinition ldp:contains ;
-    oslc:range oslc_promcode:RiskCollection ;
-    oslc:representation oslc:Reference ;
-    oslc:valueShape shapebase:RiskCollection ;
-    oslc:valueType oslc:Resource ;
-    dcterms:description "<code>ldp:contains</code> is a relation between a <code>RiskCollectionContainer</code> resource and a <code>RiskCollection</code> resource." .
-
-<http://open-services.net/ns/promcode/shapes/1.0/RiskCollectionContainer#rdf-type> a oslc:Property ;
-    oslc:name "type" ;
-    oslc:occurs oslc:One-or-many ;
-    oslc:propertyDefinition rdf:type ;
-    oslc:range rdfs:Class ;
-    oslc:representation oslc:Reference ;
-    oslc:valueType oslc:Resource ;
-    dcterms:description "The resource type URIs."^^rdf:XMLLiteral .
-
-shapebase:RiskContainer a oslc:ResourceShape ;
-    oslc:describes oslc_promcode:RiskContainer ;
-    oslc:property <http://open-services.net/ns/promcode/shapes/1.0/RiskContainer#contains>,
-        <http://open-services.net/ns/promcode/shapes/1.0/RiskContainer#rdf-type> ;
-    dcterms:title "Shape resource of a <code>RiskContainer</code> resource."^^rdf:XMLLiteral .
-
-<http://open-services.net/ns/promcode/shapes/1.0/RiskContainer#contains> a oslc:Property ;
-    oslc:name "contains" ;
-    oslc:occurs oslc:Zero-or-many ;
-    oslc:propertyDefinition ldp:contains ;
-    oslc:range oslc_promcode:Risk ;
-    oslc:representation oslc:Reference ;
-    oslc:valueShape shapebase:Risk ;
-    oslc:valueType oslc:Resource ;
-    dcterms:description "<code>ldp:contains</code> is a relation between a <code>RiskContainer</code> resource and a <code>Risk</code> resource." .
-
-<http://open-services.net/ns/promcode/shapes/1.0/RiskContainer#rdf-type> a oslc:Property ;
     oslc:name "type" ;
     oslc:occurs oslc:One-or-many ;
     oslc:propertyDefinition rdf:type ;
@@ -1274,31 +957,6 @@ shapebase:RiskContainer a oslc:ResourceShape ;
     dcterms:description "<code>plannedSize</code> is a property for estimated development size for a <code>ScopItem</code> resource." .
 
 <http://open-services.net/ns/promcode/shapes/1.0/ScopeItem#rdf-type> a oslc:Property ;
-    oslc:name "type" ;
-    oslc:occurs oslc:One-or-many ;
-    oslc:propertyDefinition rdf:type ;
-    oslc:range rdfs:Class ;
-    oslc:representation oslc:Reference ;
-    oslc:valueType oslc:Resource ;
-    dcterms:description "The resource type URIs."^^rdf:XMLLiteral .
-
-shapebase:ScopeItemContainer a oslc:ResourceShape ;
-    oslc:describes oslc_promcode:ScopeItemContainer ;
-    oslc:property <http://open-services.net/ns/promcode/shapes/1.0/ScopeItemContainer#contains>,
-        <http://open-services.net/ns/promcode/shapes/1.0/ScopeItemContainer#rdf-type> ;
-    dcterms:title "Shape resource of a <code>ScopeItemContainer</code> resource."^^rdf:XMLLiteral .
-
-<http://open-services.net/ns/promcode/shapes/1.0/ScopeItemContainer#contains> a oslc:Property ;
-    oslc:name "contains" ;
-    oslc:occurs oslc:Zero-or-many ;
-    oslc:propertyDefinition ldp:contains ;
-    oslc:range oslc_promcode:ScopeItem ;
-    oslc:representation oslc:Reference ;
-    oslc:valueShape shapebase:ScopeItem ;
-    oslc:valueType oslc:Resource ;
-    dcterms:description "<code>ldp:contains</code> is a relation between a <code>ScopeItemContainer</code> resource and a <code>ScopeItem</code> resource." .
-
-<http://open-services.net/ns/promcode/shapes/1.0/ScopeItemContainer#rdf-type> a oslc:Property ;
     oslc:name "type" ;
     oslc:occurs oslc:One-or-many ;
     oslc:propertyDefinition rdf:type ;
@@ -1408,96 +1066,16 @@ shapebase:ScopeItemContainer a oslc:ResourceShape ;
     oslc:valueType oslc:Resource ;
     dcterms:description "<code>requiredBy</code> is a relation between this <code>WorkItem</code> resource and a <code>ScopeItem</code> resource or an <code>Artifact</code> resource." .
 
-shapebase:WorkItemContainer a oslc:ResourceShape ;
-    oslc:describes oslc_promcode:WorkItemContainer ;
-    oslc:property <http://open-services.net/ns/promcode/shapes/1.0/WorkItemContainer#contains>,
-        <http://open-services.net/ns/promcode/shapes/1.0/WorkItemContainer#rdf-type> ;
-    dcterms:title "Shape resource of a <code>WorkItemContainer</code> resource."^^rdf:XMLLiteral .
-
-<http://open-services.net/ns/promcode/shapes/1.0/WorkItemContainer#contains> a oslc:Property ;
-    oslc:name "contains" ;
-    oslc:occurs oslc:Zero-or-many ;
-    oslc:propertyDefinition ldp:contains ;
-    oslc:range oslc_promcode:WorkItem ;
-    oslc:representation oslc:Reference ;
-    oslc:valueShape shapebase:WorkItem ;
-    oslc:valueType oslc:Resource ;
-    dcterms:description "<code>ldp:contains</code> is a relation between a <code>WorkItemContainer</code> resource and a <code>WorkItem</code> resource." .
-
-<http://open-services.net/ns/promcode/shapes/1.0/WorkItemContainer#rdf-type> a oslc:Property ;
-    oslc:name "type" ;
-    oslc:occurs oslc:One-or-many ;
-    oslc:propertyDefinition rdf:type ;
-    oslc:range rdfs:Class ;
-    oslc:representation oslc:Reference ;
-    oslc:valueType oslc:Resource ;
-    dcterms:description "The resource type URIs."^^rdf:XMLLiteral .
-
-shapebase:Issue a oslc:ResourceShape ;
-    oslc:describes oslc_promcode:Issue ;
-    oslc:property <http://open-services.net/ns/promcode/shapes/1.0/Issue#dcterms-description>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Issue#dcterms-identifier>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Issue#dcterms-source>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Issue#dcterms-title>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Issue#oslc_promcode-sequenceNumber>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Issue#raisedBy>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Issue#raisedDate>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Issue#rdf-type>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Issue#stateOfIssue> ;
-    dcterms:title "Shape resource of an <code>Issue</code> resource."^^rdf:XMLLiteral .
-
-shapebase:MeasurementContainer a oslc:ResourceShape ;
-    oslc:describes oslc_promcode:MeasureContainer,
-        oslc_promcode:MeasurementContainer ;
-    oslc:property <http://open-services.net/ns/promcode/shapes/1.0/MeasurementContainer#contains>,
-        <http://open-services.net/ns/promcode/shapes/1.0/MeasurementContainer#rdf-type> ;
-    dcterms:title "Shape resource of a <code>MeasureContainer</code> resource."^^rdf:XMLLiteral,
-        "Shape resource of a <code>MeasurementContainer</code> resource."^^rdf:XMLLiteral .
-
-shapebase:Plan a oslc:ResourceShape ;
-    oslc:describes oslc_promcode:Plan ;
-    oslc:property <http://open-services.net/ns/promcode/shapes/1.0/Plan#belongsTo>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Plan#collects>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Plan#dcterms-date>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Plan#dcterms-description>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Plan#dcterms-identifier>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Plan#dcterms-source>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Plan#dcterms-title>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Plan#rdf-type> ;
-    dcterms:title "Shape resource of a <code>Plan</code> resource"^^rdf:XMLLiteral .
-
-shapebase:Risk a oslc:ResourceShape ;
-    oslc:describes oslc_promcode:Risk ;
-    oslc:property <http://open-services.net/ns/promcode/shapes/1.0/Risk#dcterms-description>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Risk#dcterms-identifier>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Risk#dcterms-source>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Risk#dcterms-title>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Risk#identifiedBy>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Risk#identifiedDate>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Risk#oslc_promcode-sequenceNumber>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Risk#rdf-type>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Risk#stateOfRisk> ;
-    dcterms:title "Shape resource of a <code>Risk</code> resource."^^rdf:XMLLiteral .
-
 shapebase:Measure a oslc:ResourceShape ;
     oslc:describes oslc_promcode:Measure ;
     oslc:property <http://open-services.net/ns/promcode/shapes/1.0/Measure#dcterms-description>,
+        <http://open-services.net/ns/promcode/shapes/1.0/Measure#dcterms-identifier>,
         <http://open-services.net/ns/promcode/shapes/1.0/Measure#dcterms-title>,
         <http://open-services.net/ns/promcode/shapes/1.0/Measure#metric>,
         <http://open-services.net/ns/promcode/shapes/1.0/Measure#rdf-type>,
         <http://open-services.net/ns/promcode/shapes/1.0/Measure#unitOfMeasure>,
         <http://open-services.net/ns/promcode/shapes/1.0/Measure#value> ;
     dcterms:title "Shape resource of a <code>Measure</code> resource"^^rdf:XMLLiteral .
-
-shapebase:Measurement a oslc:ResourceShape ;
-    oslc:describes oslc_promcode:Measurement ;
-    oslc:property <http://open-services.net/ns/promcode/shapes/1.0/Measurement#dcterms-date>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Measurement#dcterms-description>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Measurement#dcterms-identifier>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Measurement#measures>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Measurement#observes>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Measurement#rdf-type> ;
-    dcterms:title "Shape resource of a <code>Measurement</code> resource"^^rdf:XMLLiteral .
 
 shapebase:WorkItem a oslc:ResourceShape ;
     oslc:describes oslc_promcode:WorkItem ;
@@ -1557,25 +1135,14 @@ shapebase:Project a oslc:ResourceShape ;
     oslc:describes oslc_promcode:Project ;
     oslc:property <http://open-services.net/ns/promcode/shapes/1.0/Project#actualEndDate>,
         <http://open-services.net/ns/promcode/shapes/1.0/Project#actualStartDate>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Project#artifactContainer>,
         <http://open-services.net/ns/promcode/shapes/1.0/Project#dcterms-description>,
         <http://open-services.net/ns/promcode/shapes/1.0/Project#dcterms-identifier>,
         <http://open-services.net/ns/promcode/shapes/1.0/Project#dcterms-source>,
         <http://open-services.net/ns/promcode/shapes/1.0/Project#dcterms-title>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Project#issueCollectionContainer>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Project#issueContainer>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Project#measureContainer>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Project#measurementContainer>,
         <http://open-services.net/ns/promcode/shapes/1.0/Project#metricOfScopeItemSize>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Project#planContainer>,
         <http://open-services.net/ns/promcode/shapes/1.0/Project#plannedEndDate>,
         <http://open-services.net/ns/promcode/shapes/1.0/Project#plannedStartDate>,
         <http://open-services.net/ns/promcode/shapes/1.0/Project#rdf-type>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Project#reportContainer>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Project#riskCollectionContainer>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Project#riskContainer>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Project#scopeItemContainer>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Project#unitOfScopeItemSize>,
-        <http://open-services.net/ns/promcode/shapes/1.0/Project#workItemContainer> ;
+        <http://open-services.net/ns/promcode/shapes/1.0/Project#unitOfScopeItemSize> ;
     dcterms:title "Shape resource of a <code>Project</code> resource."^^rdf:XMLLiteral .
 
