@@ -12,17 +12,7 @@
     dcterms:title "Shape resource of a <code>Project</code> resource."^^rdf:XMLLiteral ;
     oslc:describes oslc_promcode:Project ;
     oslc:property  
-    #<#planContainer> ,
-#<#reportContainer> ,
-#<#artifactContainer> ,
-#<#scopeItemContainer> ,
-#<#workItemContainer> ,
-#<#riskContainer> ,
-#<#issueContainer> ,
-#<#measureContainer>,
-#<#measurementContainer>,
-#<#riskCollectionContainer> ,
-#<#issueCollectionContainer> ,
+
 <#metricOfScopeItemSize> ,
 <#unitOfScopeItemSize> ,
 <#plannedStartDate> ,
@@ -36,7 +26,6 @@
 <#rdf-type>
     .
     
-
 <#dcterms-identifier> a oslc:Property ;
     oslc:propertyDefinition dcterms:identifier;
     dcterms:description "A unique identifier for a <code>Project</code> resource." ;
@@ -108,131 +97,6 @@
     oslc:occurs oslc:Zero-or-one;
     oslc:valueType oslc:AnyResource
     .
-<#planContainer> a oslc:Property ;
-    oslc:propertyDefinition oslc_promcode:planContainer ;
-    dcterms:description "<code>planContainer</code> is a relation between a <code>Project</code> resource and a <code>PlanContainer</code> resource." ;
-    oslc:name "planContainer" ;
-    oslc:occurs oslc:Zero-or-one ;
-    oslc:valueType oslc:Resource ;
-    oslc:range oslc_promcode:PlanContainer ;
-    oslc:valueShape shapebase:PlanContainer ;
-    oslc:readOnly true ;
-    oslc:representation oslc:Reference
-    .
-<#reportContainer> a oslc:Property ;
-    oslc:propertyDefinition oslc_promcode:reportContainer ;
-    dcterms:description "<code>reportContainer</code> is a relation between a <code>Project</code> resource and a <code>Report</code> resource." ;
-    oslc:name "reportContainer" ;
-    oslc:occurs oslc:Zero-or-one ;
-    oslc:valueType oslc:Resource ;
-    oslc:range oslc_promcode:ReportContainer ;
-    oslc:valueShape shapebase:ReportContainer ;
-    oslc:readOnly true ;
-    oslc:representation oslc:Reference
-    .
-<#artifactContainer> a oslc:Property ;
-    oslc:propertyDefinition oslc_promcode:artifactContainer ;
-    dcterms:description "<code>artifactContainer</code> is a relation between a <code>Project</code> resource and an <code>ArtifactContainer</code> resource." ;
-    oslc:name "artifactContainer" ;
-    oslc:occurs oslc:Zero-or-one ;
-    oslc:valueType oslc:Resource ;
-    oslc:range oslc_promcode:ArtifactContainer ;
-    oslc:valueShape shapebase:ArtifactContainer ;
-    oslc:readOnly true ;
-    oslc:representation oslc:Reference
-    .
-<#scopeItemContainer> a oslc:Property ;
-    oslc:propertyDefinition oslc_promcode:scopeItemContainer ;
-    dcterms:description "<code>scopeItemContainer</code> is a relation between a <code>Project</code> resource and a <code>ScopeItemContainer</code> resorce." ;
-    oslc:name "scopeItemContainer" ;
-    oslc:occurs oslc:Zero-or-one ;
-    oslc:valueType oslc:Resource ;
-    oslc:range oslc_promcode:ScopeItemContainer ;
-    oslc:valueShape shapebase:ScopeItemContainer ;
-    oslc:readOnly true ;
-    oslc:representation oslc:Reference
-    .
-<#workItemContainer> a oslc:Property ;
-    oslc:propertyDefinition oslc_promcode:workItemContainer ;
-    dcterms:description "<code>workItemContainer</code> is a relation between a <code>Project</code> resource and a <code>WorkItemContainer</code> resource." ;
-    oslc:name "workItemContainer" ;
-    oslc:occurs oslc:Zero-or-one ;
-    oslc:valueType oslc:Resource ;
-    oslc:range oslc_promcode:WorkItemContainer ;
-    oslc:valueShape shapebase:WorkItemContainer ;
-    oslc:readOnly true ;
-    oslc:representation oslc:Reference
-    .
-<#riskContainer> a oslc:Property ;
-    oslc:propertyDefinition oslc_promcode:riskContainer ;
-    dcterms:description "<code>riskContainer</code> is a relation between a <code>Project</code> resource and a <code>RiskContainer</code> resource." ;
-    oslc:name "riskContainer" ;
-    oslc:occurs oslc:Zero-or-one ;
-    oslc:valueType oslc:Resource ;
-    oslc:range oslc_promcode:RiskContainer ;
-    oslc:valueShape shapebase:RiskContainer ;
-    oslc:readOnly true ;
-    oslc:representation oslc:Reference
-    .
-<#issueContainer> a oslc:Property ;
-    oslc:propertyDefinition oslc_promcode:issueContainer ;
-    dcterms:description "<code>issueContainer</code> is a relation between a <code>Project</code> resource and an <code>IssueContainer</code> resource." ;
-    oslc:name "issueContainer" ;
-    oslc:occurs oslc:Zero-or-one ;
-    oslc:valueType oslc:Resource ;
-    oslc:range oslc_promcode:IssueContainer ;
-    oslc:valueShape shapebase:IssueContainer ;
-    oslc:readOnly true ;
-    oslc:representation oslc:Reference
-    .
-
-<#measureContainer> a oslc:Property ;
-    oslc:propertyDefinition oslc_promcode:measureContainer;
-    dcterms:description "<code>measureContainer</code> is a relation between a <code>Project</code> resource and a <code>MeasureContainer</code> resource.";
-    oslc:name "measureContainer" ;
-    oslc:occurs oslc:Zero-or-one ;
-    oslc:valueType oslc:Resource ;
-    oslc:range oslc_promcode:MeasureContainer ;
-    oslc:valueShape shapebase:MeasureContainer ;
-    oslc:readOnly true ;
-    oslc:representation oslc:Reference
-    .
-
-<#measurementContainer> a oslc:Property ;
-    oslc:propertyDefinition oslc_promcode:measurementContainer;
-    dcterms:description "<code>measurementContainer</code> is a relation between a <code>Project</code> resource and a <code>MeasurementContainer</code> resource.";
-    oslc:name "measurementContainer" ;
-    oslc:occurs oslc:Zero-or-one ;
-    oslc:valueType oslc:Resource ;
-    oslc:range oslc_promcode:MeasurementContainer ;
-    oslc:valueShape shapebase:MeasurementContainer ;
-    oslc:readOnly true ;
-    oslc:representation oslc:Reference
-    .
-
-<#riskCollectionContainer> a oslc:Property ;
-    oslc:propertyDefinition oslc_promcode:riskCollectionContainer ;
-    dcterms:description "<code>riskCollectionContainer</code> is a relation between a <code>Project</code> resource and a <code>RiskCollectionContainer</code> resource." ;
-    oslc:name "riskCollectionContainer" ;
-    oslc:occurs oslc:Zero-or-one ;
-    oslc:valueType oslc:Resource ;
-    oslc:range oslc_promcode:RiskCollectionContainer ;
-    oslc:valueShape shapebase:RiskCollectionContainer ;
-    oslc:readOnly true ;
-    oslc:representation oslc:Reference
-    .
-<#issueCollectionContainer> a oslc:Property ;
-    oslc:propertyDefinition oslc_promcode:issueCollectionContainer ;
-    dcterms:description "<code>issueCollectionContainer</code> is a relation between a <code>Project</code> resource and an <code>IssueCollectionContainer</code> resource." ;
-    oslc:name "issueCollectionContainer" ;
-    oslc:occurs oslc:Zero-or-one ;
-    oslc:valueType oslc:Resource ;
-    oslc:range oslc_promcode:IssueCollectionContainer ;
-    oslc:valueShape shapebase:IssueCollectionContainer ;
-    oslc:readOnly true ;
-    oslc:representation oslc:Reference
-    .
-
 <#rdf-type> a oslc:Property ;
     oslc:name "type" ;
     oslc:range rdfs:Class ;
