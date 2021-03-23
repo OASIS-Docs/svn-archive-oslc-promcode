@@ -1,7 +1,19 @@
+# Copyright 2021 OASIS Open
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
 # Author: Arthur Ryman, ryman@ca.ibm.com
 #         Shigeaki Matsumoto, s-matsumoto@cw.jp.nec.com
-#
-# Last modified: 2015-06-08
 
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
@@ -9,36 +21,24 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
 
 @prefix : <http://open-services.net/ns/promcode#> .
 
-# prefixes for terms used in the vocabulary
-
-<#dcterms> a oslc:PrefixDefinition ;
-	oslc:prefix "dcterms" ;
-	oslc:prefixBase dcterms: .
-
-<#foaf> a oslc:PrefixDefinition ;
-	oslc:prefix "foaf" ;
-	oslc:prefixBase foaf: .
-
-<#oslc_promcode> a oslc:PrefixDefinition ;
-	oslc:prefix "oslc_promcode" ;
-	oslc:prefixBase : .
-
-# the vocabulary
- 
 :
 	a owl:Ontology ;
-	dcterms:title "OASIS OSLC Lifecycle Integration for Project Management of Contracted Delivery (OSLC PROMCODE) Vocabulary" ;
+	dcterms:title "The OASIS OSLC Project Management of Contracted Delivery (OSLC PROMCODE) Vocabulary" ;
 	dcterms:description """The OSLC PROMCODE vocabulary defines plans, reports, scope items, work items, artifacts, issues 
 and other related project management concepts that arise in contracted delivery projects.
 In contracted delivery, an acquirer specifies the work to be performed by a supplier.""" ;
-	rdfs:label "OSLC PROMCODE" ;
-#	rdfs:seeAlso <https://www.oasis-open.org/apps/org/workgroup/oslc-promcode/> ;
-#	dcterms:source <https://www.oasis-open.org/apps/org/workgroup/oslc-promcode/> ;
-	dcterms:license <https://www.oasis-open.org/policies-guidelines/ipr> ;
-	dcterms:dateCopyrighted "2014" .
+	rdfs:label "The OSLC PROMCODE Vocabulary" ;
+	vann:preferredNamespacePrefix "oslc_promcode" ;
+	dcterms:publisher <https://open-services.net/about/> ;
+	dcterms:source <https://github.com/oslc-op/oslc-specs/blob/master/specs/promcode/vocab.ttl> ;
+	dcterms:hasVersion "CSD01" ;
+	dcterms:issued "2021-03-23"^^<http://www.w3.org/2001/XMLSchema#date> ;
+	dcterms:isPartOf <https://docs.oasis-open-projects.org/oslc-op/promcode/v1.0/csd01/spec.html> ;
+	dcterms:license <http://www.apache.org/licenses/LICENSE-2.0> .
 	
 # classes	
 
