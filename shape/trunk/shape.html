@@ -6,9 +6,12 @@
   <meta name="generator" content="pandoc" />
   <title>OSLC PROMCODE – Resource Shape</title>
   <style type="text/css">code{white-space: pre;}</style>
-  //<script src='https://sspeiche.github.io/respec/builds/oasis/respec-oasis-common.js' async class='remove'></script>
-  <script src='https://cdn.jsdelivr.net/gh/oasis-tcs/tab-respec@tc-v1.0.2/builds/oasis/respec-oasis-common.min.js' async class='remove'></script>
-  //<script src="https://sspeiche.github.io/respec/js/n3-browser.min.js" class="remove" type="text/javascript"></script>
+<!--    
+   <script src='https://sspeiche.github.io/respec/builds/oasis/respec-oasis-common.js' async class='remove'></script>
+    <script src="https://sspeiche.github.io/respec/js/n3-browser.min.js" class="remove" type="text/javascript"></script>
+    <script src='https://cdn.jsdelivr.net/gh/oasis-tcs/tab-respec@tc-v1.0.2/builds/oasis/respec-oasis-common.min.js' async class='remove'></script>
+-->
+  <script src='https://cdn.jsdelivr.net/gh/oasis-tcs/tab-respec@v2.1.22/builds/respec-oasis-common.min.js' async class='remove'></script>
   
   <script class='remove'>
     var respecConfig = {
@@ -76,7 +79,7 @@
                 name:       "Shigeaki Matsumoto"
             ,   company:    "NEC Corporation"
             ,   companyURL: "http://www.nec.com/"
-            ,   mailto:     "s-matsumoto@cw.jp.nec.com"
+            ,   mailto:     "shigeaki.m@nec.com"
             },
             
             {
@@ -98,9 +101,17 @@
             ,   mailto:     "yhryuki@nanzan-u.ac.jp"
             }
   
+  
         ],
         
-  
+        license: "cc-by-4",
+        additionalLicenses: [
+          {
+            licenseName: "Apache License 2.0",
+            licenseURI: "https://www.apache.org/licenses/LICENSE-2.0",
+          },
+        ],
+
         maxTocLevel: 2,
   
         // previousURI: "http://open-services.net/wiki/change-management/Specification-3.0/",
@@ -127,7 +138,7 @@
     "OSLCPROMCODE": {
     title:    "OSLC PROMCODE Resource Shape",
     href:     "http://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/shape.html",
-    authors:  ["Kazuhiro Funakoshi et al."],
+    authors:  ["XXXX et al."],
     publisher:  "OSLC PROMCODE TC",
     }
       }
@@ -142,27 +153,78 @@
 <section id="abstract">
 This document describes the definitions of the OSLC PROMCODE Shape Resources utilizing the OSLC Core Shape Resources. Implementations may use these shapes resources as a basis for their work, providing their own property additions and additional constraints on OSLC defined properties.
 </section>
-<section id="sotd">
-</section>
+
 <section id="toc">
 </section>
-<p>The OSLC PROMCODE Specification introduces the following fourteen resource shapes.</p>
-<ul>
-<li><a href="./shape.html#artifact">Artifact</a></li>
-<li><a href="./shape.html#issuecollection">IssueCollection</a></li>
-<li><a href="./shape.html#issue">Issue</a></li>
-<li><a href="./shape.html#manageditemcollection">ManagedItemCollection</a></li>
-<li><a href="./shape.html#manageditem">ManagedItem</a></li>
-<li><a href="./shape.html#measure">Measure</a></li>
-<li><a href="./shape.html#measurement">Measurement</a></li>
-<li><a href="./shape.html#plan">Plan</a></li>
-<li><a href="./shape.html#project">Project</a></li>
-<li><a href="./shape.html#report">Report</a></li>
-<li><a href="./shape.html#riskcollection">RiskCollection</a></li>
-<li><a href="./shape.html#risk">Risk</a></li>
-<li><a href="./shape.html#scopeitem">ScopeItem</a></li>
-<li><a href="./shape.html#workitem">WorkItem</a></li>
-</ul>
+<section id="sotd">
+</section>
+
+    <section id="intro" class="informative">
+      <h2>Introduction</h2>
+      <p>
+        RDF vocabularies define the terms and resources for a domain of interest, life-cycle management in the case of
+        OSLC PROMCODE. These vocabularies are often specified in an open manner, without providing information such as
+        property domain and range assertions, cardinalities, etc. This helps keep the vocabulary applicable for a wide
+        range of uses and furthering integration with other vocabularies.
+      </p>
+
+      <p>
+        However, it is often desirable to closed down a vocabulary with specific constraints to facilitate using the
+        vocabulary for a specific purpose. This document specifies the constraints for using the OSLC PROMCODE vocabulary in
+        OSLC.
+        <span class="conformance"
+          >Different sets of constraints MAY be applied to a vocabulary in order to tailor its use, without overly
+          constraining the vocabulary for other usages.</span
+        >
+      </p>
+
+      <p>
+        These constraints apply to the core vocabulary defined in
+        <a href="promcode-vocab.html">OSLC PROMCODE Version 1.0. Part 1: Vocabulary Details</a>.
+      </p>
+      
+      <section id="terms">
+        <h1>Terminology</h1>
+        <p>
+          Terminology uses and extends the terminology and capabilities of
+          <a href="./oslc-promcode.html">OSLC PROMCODE Specification</a>, W3C Linked Data Platform [[!LDP]], W3C's Architecture of
+          the World Wide Web [[WEBARCH]], Hyper-text Transfer Protocol [[!HTTP11]].
+        </p>
+        <dl>
+          <dt class="loc-heading"><dfn>Archived Resource</dfn></dt>
+          <dd>
+            <span class="conformance">
+              A resource in which an explicit action has been performed to mark the resource as no longer active and MAY
+              be removed from typical user interactions.</span
+            >
+            <span class="conformance">As a consequence, an archived resource SHOULD be considered immutable.</span>
+          </dd>
+        </dl>
+      </section>
+      
+      <section id="references"><h3>References</h3></section>
+      <section id="conventions"></section>
+
+    <section id="resourceShapes">            
+		<p>The OSLC PROMCODE Specification introduces the following fourteen resource shapes.</p>
+		<ul>
+		<li><a href="./shape.html#artifact">Artifact</a></li>
+		<li><a href="./shape.html#issuecollection">IssueCollection</a></li>
+		<li><a href="./shape.html#issue">Issue</a></li>
+		<li><a href="./shape.html#manageditemcollection">ManagedItemCollection</a></li>
+		<li><a href="./shape.html#manageditem">ManagedItem</a></li>
+		<li><a href="./shape.html#measure">Measure</a></li>
+		<li><a href="./shape.html#measurement">Measurement</a></li>
+		<li><a href="./shape.html#plan">Plan</a></li>
+		<li><a href="./shape.html#project">Project</a></li>
+		<li><a href="./shape.html#report">Report</a></li>
+		<li><a href="./shape.html#riskcollection">RiskCollection</a></li>
+		<li><a href="./shape.html#risk">Risk</a></li>
+		<li><a href="./shape.html#scopeitem">ScopeItem</a></li>
+		<li><a href="./shape.html#workitem">WorkItem</a></li>
+		</ul>
+	</section>
+
 <h2 id="conventions">Conventions</h2>
 <p>In this section, Resource Shape is represented in RDF+Turtle format. The following common URI prefixes are used throughout this section.</p>
 <pre><code>$ ManagedItem.ttl
@@ -242,5 +304,14 @@ This document describes the definitions of the OSLC PROMCODE Shape Resources uti
 <div title="Shape of WorkItem" data-include="./workitemshape.ttl" data-oninclude="shapeToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
 
 </div>
+
+    <section id="conformance">
+      <h2>Conformance</h2>
+      <p class="conformance">
+        OSLC servers MUST follow the constraints defined here where required, and with the meanings defined here.
+      </p>
+      <p class="conformance">OSLC servers MAY provide additional constraints for specific purposes.</p>
+    </section>
+
 </body>
 </html>
