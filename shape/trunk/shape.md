@@ -1,13 +1,21 @@
 % Resource Shape
 
-An appendix of the OASIS OSLC Lifecycle Integration for Project Management of Contracted Delivery (OSLC PROMCODE)
+This is an appendix of the OASIS OSLC Lifecycle Integration for Project Management of Contracted Delivery (OSLC PROMCODE)
+
+
 
 <section id='abstract'>
 This document describes the definitions of the OSLC PROMCODE Shape Resources utilizing the OSLC Core Shape Resources. Implementations may use these shapes resources as a basis for their work, providing their own property additions and additional constraints on OSLC defined properties.
 </section>
 
+
+
 <section id='sotd'></section>
+
 <section id='toc'></section>
+
+
+The OSLC PROMCODE Specification introduces the following fourteen resource shapes.
 
 * [Artifact](./shape.html#artifact)
 * [IssueCollection](./shape.html#issuecollection)
