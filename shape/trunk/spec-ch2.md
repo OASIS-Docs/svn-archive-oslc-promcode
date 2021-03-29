@@ -56,12 +56,10 @@ and notes in this specification are non-normative. Everything else in this speci
 *  4. PROMCODE Domain Model Specification: **non-normative**
 *  5. PROMCODE Service Specification: **normative**
 *  6. PROMCODE Resource Definitions: **normative**
-*  7. Use Cases and Scenarios: **non-normative**
-*  8. Conformance: **normative** 
-*  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Appendix A. Systems and Data Flow for Scenarios: **non-normative**
-*  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Appendix B. Change History: **non-normative**
-*  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Appendix C. Acknowledgments: **non-normative**
-*  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Appendix D. References: **normative and non-normative**
+*  7. Conformance: **normative** 
+*  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Appendix A. Change History: **non-normative**
+*  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Appendix B. Acknowledgments: **non-normative**
+*  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Appendix C. References: **normative and non-normative**
 
 
 # Terminology
