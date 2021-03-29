@@ -271,6 +271,7 @@
 :RiskCollection a oslc:ResourceShape ;
     oslc:describes oslc_promcode:RiskCollection ;
     oslc:property [ a oslc:Property ;
+    				oslc:name "belongsTo" ;
 				    oslc:occurs oslc:Exactly-one ;
 				    oslc:propertyDefinition oslc_promcode:belongsTo ;
 				    oslc:range oslc_promcode:Project ;
@@ -406,6 +407,7 @@
 				    oslc:name "stateOfIssue" ;
 				    oslc:occurs oslc:Zero-or-one ;
 				    oslc:propertyDefinition oslc_promcode:stateOfIssue ;
+				    oslc:representation oslc:Either ;
 				    oslc:valueType oslc:AnyResource ;
 				    dcterms:description "<code>stateOfIssue</code> is a property that defines the state of an <code>Issue</code> resource. The value is any resource, but is expected to describe its state such as open, action taken, monitored and closed, to represent the state of issue." 
                   ];
@@ -607,8 +609,9 @@
                   ];
     oslc:property [ a oslc:Property ;
 				    oslc:name "stateOfRisk" ;
-				    oslc:occurs oslc:exactly-one ;
+				    oslc:occurs oslc:Exactly-one ;
 				    oslc:propertyDefinition oslc_promcode:stateOfRisk ;
+				    oslc:representation oslc:Either ;
 				    oslc:valueType oslc:AnyResource ;
 				    dcterms:description "<code>stateOfRisk</code> is a property that defines the state of a <code>Risk</code> resource. The value is any resource, but is expected to describe its state such as open, action taken, monitored and closed, to represent the state of the risk." 
                   ];
@@ -642,6 +645,7 @@
 				    oslc:name "metricOfMeasure" ;
 				    oslc:occurs oslc:Zero-or-one ;
 				    oslc:propertyDefinition oslc_promcode:metricOfMeasure ;
+				    oslc:representation oslc:Either ;
 				    oslc:valueType oslc:AnyResource ;
 				    dcterms:description "<code>metricOfMeasure</code> is a property that defines a metric of measure of this resource. The value is any resource, but is expected to have information on the metric of this <code>Measure</code> resource." 
                   ];
@@ -658,6 +662,7 @@
 				    oslc:name "unitOfMeasure" ;
 				    oslc:occurs oslc:Zero-or-one ;
 				    oslc:propertyDefinition oslc_promcode:unitOfMeasure ;
+				    oslc:representation oslc:Either ;
 				    oslc:valueType oslc:AnyResource ;
 				    dcterms:description "<code>unitOfMeasure</code> is a property that defines a unit of measure of this <code>Measure</code> resource. The value is any resource, but is expected to have information on the unit of measure of this <code>Measure</code> resource, describing whether the metric is a rate, a ratio, a quantity, a time, etc." 
                   ];
@@ -685,7 +690,7 @@
 				    oslc:occurs oslc:Zero-or-one ;
 				    oslc:propertyDefinition oslc_promcode:actualStartDate ;
 				    oslc:valueType xsd:dateTime ;
-#				    dcterms:description "<code>actualStartDate</code> is a property of a <code>WorkItem</code> resource. It is the actual start date of the work item. Its value is of type <code>xsd:dateTime</code>." 
+				    dcterms:description "<code>actualStartDate</code> is a property of a <code>WorkItem</code> resource. It is the actual start date of the work item. Its value is of type <code>xsd:dateTime</code>." 
                   ];
     oslc:property [ a oslc:Property ;
 				    oslc:name "description" ;
@@ -737,7 +742,7 @@
 				    oslc:occurs oslc:Zero-or-one ;
 				    oslc:propertyDefinition oslc_promcode:plannedEndDate ;
 				    oslc:valueType xsd:dateTime ;
-#				    dcterms:description "<code>plannedEndDate</code> is a property of a <code>WorkItem</code> resource. It is the planned end date of the work item. Its value is of type <code>xsd:dateTime</code>." 
+				    dcterms:description "<code>plannedEndDate</code> is a property of a <code>WorkItem</code> resource. It is the planned end date of the work item. Its value is of type <code>xsd:dateTime</code>." 
                   ];
     oslc:property [ a oslc:Property ;
 				    oslc:name "plannedStartDate" ;
@@ -759,6 +764,7 @@
 				    oslc:name "representedBy" ;
 				    oslc:occurs oslc:Zero-or-one ;
 				    oslc:propertyDefinition oslc_promcode:representedBy ;
+				    oslc:representation oslc:Either ;
 				    oslc:valueType oslc:AnyResource ;
 				    dcterms:description "<code>representedBy</code> is a relation between the <code>WorkItem</code> resource and a resource that represents a person responsible for the progress of the work described by this resource. The value is any resource, but is expected to describe a person such as a <code>foaf:Person</code> resource. " 
                   ];
@@ -769,8 +775,7 @@
 				    oslc:range oslc_promcode:Artifact,
 				        oslc_promcode:ScopeItem ;
 				    oslc:representation oslc:Reference ;
-				    oslc:valueShape :Artifact,
-				        :ScopeItem ;
+				    oslc:valueShape :ManagedItem ;
 				    oslc:valueType oslc:Resource ;
 				    dcterms:description "<code>requiredBy</code> is a relation between this <code>WorkItem</code> resource and a <code>ScopeItem</code> resource or an <code>Artifact</code> resource." 
                   ];
@@ -825,13 +830,12 @@
                   ];
     oslc:property [ a oslc:Property ;
 				    oslc:name "producedFor" ;
-				    oslc:occurs oslc:Zeor-or-many ;
+				    oslc:occurs oslc:Zero-or-many ;
 				    oslc:propertyDefinition oslc_promcode:producedFor ;
 				    oslc:range oslc_promcode:ScopeItem,
 				        oslc_promcode:WorkItem ;
 				    oslc:representation oslc:Reference ;
-				    oslc:valueShape :ScopeItem,
-				        :WorkItem ;
+				    oslc:valueShape :ManagedItem;
 				    oslc:valueType oslc:Resource ;
 				    dcterms:description "<code>producedFor</code> is a relation between an <code>Artifact</code> resource and a <code>ScopeItem</code> resource or a <code>WorkItem</code> resorce. <code>Artifact</code> is produced as a result of implementation of the <code>ScopeItem</code> resources or as a result of the work described by the <code>WorkItem</code> resource." 
                   ];
@@ -1024,6 +1028,7 @@
 				    oslc:name "metricOfScopeItemSize" ;
 				    oslc:occurs oslc:Zero-or-one ;
 				    oslc:propertyDefinition oslc_promcode:metricOfScopeItemSize ;
+				    oslc:representation oslc:Either ;
 				    oslc:valueType oslc:AnyResource ;
 				    dcterms:description "<code>metricOfScopeItemSize</code> is a property that describes a metric of properties of <code>plannedSize.</code> and <code>actualSize</code> of <code>ScopeItem</code>.  The value can be any resource, but it is expected to have information on the desired metric for all the <code>ScopItem</code> resources of the project." 
                   ];
@@ -1054,6 +1059,7 @@
 				    oslc:name "unitOfScopeItemSize" ;
 				    oslc:occurs oslc:Zero-or-one ;
 				    oslc:propertyDefinition oslc_promcode:unitOfScopeItemSize ;
+				    oslc:representation oslc:Either ;
 				    oslc:valueType oslc:AnyResource ;
 				    dcterms:description "<code>unitOfScopeItemSize</code> is a property that describes a unit of size of properties of <code>plannedSize.</code> and <code>actualSize</code> of <code>ScopeItem</code>.  The value can be any resource, but it is expected to have information on the desired unit of size, describing whether the metric is a rate, a ratio, a quantity, a time, and so on for all the <code>ScopeItem</code> resources in the project. " 
                   ];
