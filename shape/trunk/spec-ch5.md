@@ -2,78 +2,17 @@
 
 Property value types that are not defined in the following sections,
 are defined in [[!OSLCCore3]].
-<!--
-Descriptions of resources in this chapter assume the use of LDP containers [[!LDP]]. 
-For implementation based on OSLC 2.0, the resources needed are the subset of all the resources except containers.
--->
+
 
 ## HTTP Requests on PROMCODE Resources
 
 Class as defined in [[!rdf-schema]] is used as a grouping of resources in PROMCODE.  Every PROMCODE resource is a member of any class and has a type property whose value is the class it belongs to.  A PROMCODE server MUST support GET requests to retrieve the content of PROMOCDE resources.  A PROMCODE server MAY support PUT/PATCH request to a domain resource with its URL to update the resource, and MAY support DELETE request to delete the resource. 
 
-<!--
-Containers are LDP container resources. Each container resource MUST accept a GET
-request to return the representation of the resource. The representation contains all URLs of domain resources it manages and links with `ldp:contains` property. 
--->
+
 
 The following table shows the summary of HTTP requests to PROMCODE resources.
 
-<!--
-<table class='simple' width='70%'>
- <caption>Table 3: HTTP requests for PROMCODE resources</caption>
- <tr>
-  <th>Category</th>
-  <th>Resource type of Http request URI</th>
-  <th>Request type</th>
-  <th>Operation</th>
- </tr>
- <tr>
-  <td rowspan=4>Container</td>
-  <td rowspan=4>`ProjectContainer`, `PlanContainer`, <BR>`ReportContainer`, `RiskCollectionContainer`, <BR>`IssueCollectionContainer`, `MeasureContainer`, `MeasurementContainer`, <BR>`ArtifactContainer`, `ScopeItemContainer`, <BR>`WorkItemContainer`, `RiskContainer`, <BR>`IssueContainer`</td>
-  <td>GET(MUST)</font></td>
-  <td>Returns the container resource including its ldp:contains
-  contents' URI.</td>
- </tr>
- <tr>
-  <td>POST</td>
-  <td>Generates resources. Generating container
-  resources is not supported.</td>
- </tr>
- <tr>
-  <td>PUT/PATCH</td>
-  <td>Not supported.</td>
- </tr>
- <tr>
-  <td>DELETE</td>
-  <td>Not supported.</td>
- </tr>
- <tr>
-  <td></td>
-  <td></td>
-  <td></td>
-  <td></td>
- </tr>
- <tr>
-  <td rowspan='5'>Domain Resource</td>
-   <tr>
-  <td rowspan='4'>`Project`, `Artifact`, `ScopeItem`, `WorkItem`, `RiskCollection`, `IssueCollection`, `Risk`, `Issue`, `Measure`,  `Measurement`, `Plan`, `Report` <br> </td>
-  <td>GET(MUST)</td>
-  <td>Returns the resource.</td>
- </tr>
- <tr>
-  <td>POST</td>
-  <td>Not Supported.</td>
- </tr>
- <tr>
-  <td>PUT/PATCH</td>
-  <td>Updates the resource with the request body.</td>
- </tr>
- <tr>
-  <td>DELETE</td>
-  <td>Deletes the resource.</td>
- </tr>
-</table>
--->
+
 
 <table class='simple' width='80%'>
  <caption>Table 3: HTTP requests for PROMCODE resources</caption>
@@ -110,14 +49,11 @@ In addition to these resources, there are two additional domain resource types u
 These are used as "abstract class" of some domain resources.
 More specifically, `ManagedItem` is a resource type that abstracts common properties of `ScopeItem`, `WorkItem`, `Artifact`, `Issue` and `Risk`. 
 Also, `ManagedItemCollection` abstracts common properties of `Plan`, `Report`, `RiskCollection` and `IssueCollection`.
-<!-- Neither `ManagedItem` nor `ManagedItemCollection` has a container. -->
+
 The properties defined in the shape of "abstract class" resource types are included in all of the resource shapes of the "subclass" resources.
 
 Representation of a property of a resource has influence on the result of a GET request. When a first resource is linked to a second resource by a property of the first resource and the representation of the property is 'inline', a GET request to the first resource returns the representation of the first resource that contains the representation of the second resource. A link, either from the property `targets` of an `Artifact` resource or from the `observes` property of a `Measurement` resource, to a `Measure` resource is an example. If the representation is 'reference', a GET request to the first resource returns its representation that contains URI of the second resource.
 
-<!--
-When there is a link from a resource of type *A* to a resource of type *B*, an implementation may have its server supporting HTTP access to a resource of type *A*, but not to a resource of type *B*. In that case, if the resource shape of *A* defines the representation of the link as 'Either', the implementation can support the link as 'inline'.  A link from a `Plan` resource to a `ManagedItem` resource of an *issue and risk server* is such an example. See [](#conformance). If the implementation decides to implement the link as 'reference', access to the resource of type *B* may result in an error. If the implementation supports query capability, it can avoid an error by running a query on the server to determine the resource types and HTTP requests supported before such a request is made.  
--->
 
 
 ## Resource Shape
@@ -134,213 +70,6 @@ In this section, a resource shape is represented in RDF+Turtle format [[!turtle-
 	@prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 ~~~~~
 
-<!--
-
-## Container Resources
-
-There are twelve resource shapes for container resources in PROMCODE. They are listed here and are described in the subsequent subsections.
-
-[ProjectContainer],  [ScopeItemContainer],  [WorkItemContainer], [ArtifactContainer],  [MeasureContainer],  [MeasurementContainer], 
-[RiskContainer], [IssueContainer], [RiskCollectionContainer],   [IssueCollectionContainer], [PlanContainer], and  [ReportContainer]. 
-
-
-### ProjectContainer
-
-A `ProjectContainer` resource is a container for `Project`
-resources. A `Project` resource can be created by sending an `HTTP POST` request 
-to a `ProjectContainer` resource.
-
-<div title='Shape of ProjectContainer' 
- data-include='./projectcontainershape.ttl' 
- data-oninclude='shapeToSpec' 
- data-include-sync='true' 
- data-include-replace='true' 
- data-include-format='html'></div> 
-
-
-Back to [](#container-resources)
-
-
-
-### ScopeItemContainer
-
-A `ScopeItemContainer` resource is a container for 
-`ScopeItem` resources. A `ScopeItem` resource can be created
-by sending an `HTTP POST` request to a `ScopeItemContainer`
-resource.
-
-<div title='Shape of ScopeItemContainer' 
- data-include='./ScopeItemContainershape.ttl' 
- data-oninclude='shapeToSpec' 
- data-include-sync='true' 
- data-include-replace='true' 
- data-include-format='html'></div> 
-
-Back to [](#container-resources)
- 
-
-### WorkItemContainer
-
-A `WorkItemContainer` resource is a container for 
-`WorkItem` resources. A `WorkItem` resource can be created
-by sending an `HTTP POST` request to a `WorkItemContainer`
-resource.
-
-<div title='Shape of WorkItemContainer' 
- data-include='./WorkItemContainershape.ttl' 
- data-oninclude='shapeToSpec' 
- data-include-sync='true' 
- data-include-replace='true' 
- data-include-format='html'></div> 
-
-Back to [](#container-resources)
-
-### ArtifactContainer
-
-An `ArtifactContainer` resource is a container for 
-`Artifact` resources. An `Artifact` resource can be created
-by sending an `HTTP POST` request to a `ArtifactContainer`
-resource.
-
-<div title='Shape of ArtifactContainer' 
- data-include='./ArtifactContainershape.ttl' 
- data-oninclude='shapeToSpec' 
- data-include-sync='true' 
- data-include-replace='true' 
- data-include-format='html'></div> 
-
-Back to [](#container-resources)
-
-### MeasureContainer
-
-A `MeasureContainer` resource is a container for `Measure`
-resources. A `Measure` resource can be created by sending an `HTTP POST` request to a `MeasureContainer` resource.
-
-<div title='Shape of MeasureContainer' 
- data-include='./measurecontainershape.ttl' 
- data-oninclude='shapeToSpec' 
- data-include-sync='true' 
- data-include-replace='true' 
- data-include-format='html'></div> 
-
-Back to [](#container-resources)
-
-
-### MeasurementContainer
-
-A `MeasurementContainer` resource is a container for `Measurement`
-resources. A `Measurement` resource can be created by sending an `HTTP POST` request to a `MeasurementContainer` resource.
-
-<div title='Shape of MeasurementContainer' 
- data-include='./measurementcontainershape.ttl' 
- data-oninclude='shapeToSpec' 
- data-include-sync='true' 
- data-include-replace='true' 
- data-include-format='html'></div> 
-
-Back to [](#container-resources)
-
-
-### RiskContainer
-
-A `RiskContainer` resource is a container for 
-`Risk` resources. A `Risk` resource can be created
-by sending an `HTTP POST` request to a `RiskContainer`
-resource.
-
-<div title='Shape of RiskContainer' 
- data-include='./RiskContainershape.ttl' 
- data-oninclude='shapeToSpec' 
- data-include-sync='true' 
- data-include-replace='true' 
- data-include-format='html'></div> 
-
-Back to [](#container-resources)
-
-
-### IssueContainer
-
-An `IssueContainer` resource is a container for 
-`Issue` resources. An `Issue` resource can be created
-by sending an `HTTP POST` request to an `IssueContainer`
-resource.
-
-<div title='Shape of IssueContainer' 
- data-include='./IssueContainershape.ttl' 
- data-oninclude='shapeToSpec' 
- data-include-sync='true' 
- data-include-replace='true' 
- data-include-format='html'></div> 
-
-Back to [](#container-resources)
-
-### RiskCollectionContainer
-
-A `RiskCollectionContainer` resource is a container for
-`RiskCollection` resources. A `RiskCollection` resource can be created
-by sending an `HTTP POST` request to a `RiskCollectionContainer`
-resource.
-
-<div title='Shape of RiskCollectionContainer' 
- data-include='./riskcollectioncontainershape.ttl' 
- data-oninclude='shapeToSpec' 
- data-include-sync='true' 
- data-include-replace='true' 
- data-include-format='html'></div> 
-
-Back to [](#container-resources)
-
-
-
-### IssueCollectionContainer
-
-An `IssueCollectionContainer` resource is a container for 
-`IssueCollection` resources. An `IssueCollection` resource can be
-created by sending an `HTTP POST` request to an
-`IssueCollectionContainer` resource.
-
-<div title='Shape of IssueCollectionContainer' 
- data-include='./issuecollectioncontainershape.ttl' 
- data-oninclude='shapeToSpec' 
- data-include-sync='true' 
- data-include-replace='true' 
- data-include-format='html'></div> 
-
-Back to [](#container-resources)
-
-
-### PlanContainer
-
-A `PlanContainer` resource is a container for `Plan` resources. A
-`Plan` resource can be created by sending an `HTTP POST` request to a
-`PlanContainer` resource.
-
-<div title='Shape of PlanContainer' 
- data-include='./plancontainershape.ttl' 
- data-oninclude='shapeToSpec' 
- data-include-sync='true' 
- data-include-replace='true' 
- data-include-format='html'></div> 
-
-Back to [](#container-resources)
-
-
-### ReportContainer
-
-A `ReportContainer` resource is a container for `Report` resources. A
-`Report` resource can be created by sending an `HTTP POST` request to
-a `ReportContainer` resource.
-
-<div title='Shape of ReportContainer' 
- data-include='./reportcontainershape.ttl' 
- data-oninclude='shapeToSpec' 
- data-include-sync='true' 
- data-include-replace='true' 
- data-include-format='html'></div> 
-
-Back to [](#container-resources)
-
--->
 
 
 
@@ -443,7 +172,6 @@ A `Measure` resource describes an observable value used in two places, one for a
 
 Note: There is a work by the OSLC working group on estimation and measurement [[EMS]]. PROMCODE uses the work in essence. However, due to the challenge of synchronizing two evolving efforts, PROMCODE decided to include necessary resources in its vocabulary of the PROMCODE namespace. 
 
-<!--The work, however, has not reached the level of approved standard by OSLC, and is currently inactive. PROMCODE uses its work and therefore, the definitions of `Measure` with its properties are included in the PROMCODE resource definition as well as in the vocabulary of PROMCODE. -->
 
 Back to [](#promcode-resources)
 
