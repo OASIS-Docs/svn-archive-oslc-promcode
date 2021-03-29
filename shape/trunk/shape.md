@@ -187,3 +187,10 @@ A work item describes work to be performed in a project delivery contract. It ad
  data-include-replace='true' 
  data-include-format='html'></div> 
 
+<section id="conformance">
+  <h2>Conformance</h2>
+  <p class="conformance">
+    OSLC servers MUST follow the constraints defined here where required, and with the meanings defined here.
+  </p>
+  <p class="conformance">OSLC servers MAY provide additional constraints for specific purposes.</p>
+</section>
