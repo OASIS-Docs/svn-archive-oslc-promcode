@@ -13,7 +13,6 @@
 # limitations under the License.
 
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix ems: <http://open-services.net/ns/ems#> .
 @prefix oslc: <http://open-services.net/ns/core#> .
 @prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .

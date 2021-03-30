@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>OSLC PROMCODE Interface Spec Specification Version 1.0</title>
+  <title>OSLC PROMCODE Specification Version 1.0. Part 3: Resource Shape</title>
   <style>
       code{white-space: pre-wrap;}
       span.smallcaps{font-variant: small-caps;}
@@ -16,12 +16,17 @@
   <![endif]-->
   <script src='https://cdn.jsdelivr.net/gh/oasis-tcs/tab-respec@tc-v1.0.2/builds/oasis/respec-oasis-common.min.js' async
       class='remove'></script>
-  <script class='remove'>
   
+  <link rel="stylesheet" type="text/css" href="styles/oslc-styles.css" />
+  <link rel="stylesheet" type="text/css" href="styles/table-styles.css" />
+  <link rel="stylesheet" type="text/css" href="styles/definition-styles.css" />
+  
+  <script class='remove'>
       var respecConfig = {
           // specification status (WD, CSD, CSPRD, CS, COS, OS, Errata, CND, CNPRD, CN). If in doubt use WD.
           // See http://docs.oasis-open.org/specGuidelines/ndr/namingDirectives.html#stage
-          specStatus: "WD", // "CS",
+          specStatus : "WD", // "CS",
+   
           revision: "01",
           conformanceLabelPrefix: "promcode",
           thisVersion: "https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/shape.html",
@@ -230,16 +235,45 @@
                   title: "Open Services for Lifecycle Collaboration Core Specification Version 2.0",
                   href: "https://archive.open-services.net/bin/view/Main/OslcCoreSpecification",
                   authors: ["Dave Johnson", "Steve Speicher"]
-              }
+              },
+              
+              "HTTP11": {
+                  authors: ["R. Fielding, Ed.", "J. Reschke, Ed."],
+                  title: "Hypertext Transfer Protocol (HTTP/1.1): Message Syntax and Routing",
+                  href: "https://httpwg.org/specs/rfc7230.html",
+                  date: "June 2014",
+                  status: "Proposed Standard"
+              },
+              "LDP": {
+                  authors: ["Steve Speicher", "John Arwe","Ashok Malhotra"],
+                  title: " Linked Data Platform 1.0",
+                  href: "https://www.w3.org/TR/ldp/",
+                  date: "26 February 2015",
+                  status: "W3C Recommendation"
+              },
+              "WEBARCH": {
+                  authors: ["Ian Jacobs", "Norman Walsh"],
+                  title: "Architecture of the World Wide Web, Volume One",
+                  href: "https://www.w3.org/TR/webarch/",
+                  date: "15 December 2004",
+                  status: "W3C Recommendation"
+              },
+              "RFC2119": {
+  		        "authors": [
+  		            "S. Bradner"
+  		        ],
+  		        "date": "March 1997",
+  		        "href": "http://www.ietf.org/rfc/rfc2119.txt",
+  		        "id": "rfc2119",
+  		        "publisher": "IETF",
+  		        "status": "Best Current Practice",
+  		        "title": "Key words for use in RFCs to Indicate Requirement Levels"
+  		    }
           }
       };
   </script>
 </head>
 <body>
-<header id="title-block-header">
-<h1 class="title">Resource Shape</h1>
-</header>
-<p>This is an appendix of the OASIS OSLC Lifecycle Integration for Project Management of Contracted Delivery (OSLC PROMCODE)</p>
 <section id="abstract">
 This document describes the definitions of the OSLC PROMCODE Shape Resources utilizing the OSLC Core Shape Resources. Implementations may use these shapes resources as a basis for their work, providing their own property additions and additional constraints on OSLC defined properties.
 </section>
@@ -247,142 +281,137 @@ This document describes the definitions of the OSLC PROMCODE Shape Resources uti
 </section>
 <section id="toc">
 </section>
-<p>The OSLC PROMCODE Specification introduces the following fourteen resource shapes.</p>
-<ul>
-<li><a href="./shape.html#artifact">Artifact</a></li>
-<li><a href="./shape.html#issuecollection">IssueCollection</a></li>
-<li><a href="./shape.html#issue">Issue</a></li>
-<li><a href="./shape.html#manageditemcollection">ManagedItemCollection</a></li>
-<li><a href="./shape.html#manageditem">ManagedItem</a></li>
-<li><a href="./shape.html#measure">Measure</a></li>
-<li><a href="./shape.html#measurement">Measurement</a></li>
-<li><a href="./shape.html#plan">Plan</a></li>
-<li><a href="./shape.html#project">Project</a></li>
-<li><a href="./shape.html#report">Report</a></li>
-<li><a href="./shape.html#riskcollection">RiskCollection</a></li>
-<li><a href="./shape.html#risk">Risk</a></li>
-<li><a href="./shape.html#scopeitem">ScopeItem</a></li>
-<li><a href="./shape.html#workitem">WorkItem</a></li>
-</ul>
-<section id="conventions" class="level2">
-<h2>Conventions</h2>
-<p>In this section, Resource Shape is represented in RDF+Turtle format. The following common URI prefixes are used throughout this section.</p>
-<pre><code>$ ManagedItem.ttl
-@prefix rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
-@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
-@prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
-@prefix oslc: &lt;http://open-services.net/ns/core#&gt; .
-@prefix ext: &lt;http://ww.w3.org/TODO:extendsShapeNameSpace&gt; .
-@prefix promcode: &lt;http://open-services.net/ns/promcode#&gt; .
-@prefix shapebase &lt;http://open-services.net/ns/promcode/shapes/1.0/&gt; .
-@prefix ems: &lt;http://open-services.net/ns/ems#&gt; .</code></pre>
+<section id="introduction" class="level2 informative">
+<h2>Introduction</h2>
+<p>
+This specification defines a vocabulary and resource shapes for OSLC Architecture Management resources. The intent is to define resources needed to support common integration scenarios and not to provide a comprehensive definition of an architecture resource. The resource formats are intended to define a high-level resource that can be specialized by enterprise architecture, analysis or design artifacts. The approach to supporting these scenarios is to delegate operations, as driven by service provider contributed user interfaces, as much as possible and not require a service provider to expose its complete data model and application logic.
+</p>
+<section id="terminology" class="level3 informative">
+<h3>Terminology</h3>
+<p>
+Terminology is based on OSLC Core Overview [[!OSLCCore3]] , W3C Linked Data Platform [[!LDP]], W3C’s Architecture of the World Wide Web [[!WEBARCH]], Hyper-text Transfer Protocol [[!HTTP11]]. Terminology for this specification is defined in part 1 of the multi-part specification.
+</p>
 </section>
-<section id="artifact" class="level2">
-<h2>Artifact</h2>
+<section id="conventions" class="level3">
+<h3>Conventions</h3>
+<p>In this section, Resource Shape is represented in RDF+Turtle format. The following common URI prefixes are used throughout this section.</p>
+<pre><code>@prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .
+@prefix oslc: &lt;http://open-services.net/ns/core#&gt; .
+@prefix oslc_promcode: &lt;http://open-services.net/ns/promcode#&gt; .
+@prefix rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
+@prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+@prefix xml: &lt;http://www.w3.org/XML/1998/namespace&gt; .
+@prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .</code></pre>
+</section>
+</section>
+<section id="resource-constrains" class="level2">
+<h2>Resource Constrains</h2>
+<p>This section specifies the constraints for the PROMCODE resources. The resource properties are not limited to the ones defined in this specification, PROMCODE Servers may provide additional properties. It is recommended that any additional properties exist in their own unique namespace and not use the namespaces defined in these specifications.</p>
+<section id="artifact" class="level3">
+<h3>Artifact</h3>
 <p>An artifact is a work product that is produced in a project. An artifact may be physical or digital.</p>
 <div title="Shape of Artifact" data-include="./artifactshape.ttl" data-oninclude="shapeToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
 
 </div>
 </section>
-<section id="issuecollection" class="level2">
-<h2>IssueCollection</h2>
+<section id="issuecollection" class="level3">
+<h3>IssueCollection</h3>
 <p>An IssueCollection is a resource which is a subclass of ManagedItemCollection. An IssueCollection only collects Issues. All of Issues raised in a project should be collected by an IssueCollection.</p>
 <div title="Shape of IssueCollection" data-include="./issuecollectionshape.ttl" data-oninclude="shapeToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
 
 </div>
 </section>
-<section id="issue" class="level2">
-<h2>Issue</h2>
+<section id="issue" class="level3">
+<h3>Issue</h3>
 <p>An issue is a situation that must be resolved in order to meet the objectives of a project. Failure to resolve the situation may result in negative consequences for the project, such as a schedule delay.</p>
 <div title="Shape of Issue" data-include="./issueshape.ttl" data-oninclude="shapeToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
 
 </div>
 </section>
-<section id="manageditemcollection" class="level2">
-<h2>ManagedItemCollection</h2>
+<section id="manageditemcollection" class="level3">
+<h3>ManagedItemCollection</h3>
 <p>A managed item collection is container of managed items. Any combination of subclass such as a scope item, work item, artifact or issue can be hold in a ManagedItemCollection as a snapshot. ManagedItemCollection has concrete subclasses such as Plan, Report and IssueCollection.</p>
 <div title="Shape of ManagedItemCollection" data-include="./manageditemcollectionshape.ttl" data-oninclude="shapeToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
 
 </div>
 </section>
-<section id="manageditem" class="level2">
-<h2>ManagedItem</h2>
+<section id="manageditem" class="level3">
+<h3>ManagedItem</h3>
 <p>A managed item is a scope item, work item, artifact, issue, or some other entity that is part of a project. Managed item resources use dcterms:type to specify concrete subclasses. This practice is deprecated in OSLC Core 3.0.</p>
 <div title="Shape of ManagedItem" data-include="./manageditemshape.ttl" data-oninclude="shapeToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
 
 </div>
 </section>
-<section id="measure" class="level2">
-<h2>Measure</h2>
+<section id="measure" class="level3">
+<h3>Measure</h3>
 <p>A measure is an observation of some measurable aspect of an artifact.</p>
 <div title="Shape of Measure" data-include="./measureshape.ttl" data-oninclude="shapeToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
 
 </div>
 </section>
-<section id="measurement" class="level2">
-<h2>Measurement</h2>
+<section id="measurement" class="level3">
+<h3>Measurement</h3>
 <p>A measurement measures some aspect of an artifact at some point in time.</p>
 <div title="Shape of Measurement" data-include="./measurementshape.ttl" data-oninclude="shapeToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
 
 </div>
 </section>
-<section id="plan" class="level2">
-<h2>Plan</h2>
+<section id="plan" class="level3">
+<h3>Plan</h3>
 <p>A Plan is a resource which is a subclass of ManagedItemCollection to describe a plan, which is agreed between an acquirer and a supplier at project initiation. A plan consists of ScopeItems, WorkItems, Artifacts, Targets and Measures.</p>
 <div title="Shape of Plan" data-include="./planshape.ttl" data-oninclude="shapeToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
 
 </div>
 </section>
-<section id="project" class="level2">
-<h2>Project</h2>
+<section id="project" class="level3">
+<h3>Project</h3>
 <p>A project is software development work to achieve some business goal.</p>
 <div title="Shape of Project" data-include="./projectshape.ttl" data-oninclude="shapeToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
 
 </div>
 </section>
-<section id="report" class="level2">
-<h2>Report</h2>
+<section id="report" class="level3">
+<h3>Report</h3>
 <p>A Report is a resource which is a subclass of ManagedItemCollection to describe a report. A Report is associated to corresponding Plan.</p>
 <div title="Shape of Report" data-include="./reportshape.ttl" data-oninclude="shapeToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
 
 </div>
 </section>
-<section id="riskcollection" class="level2">
-<h2>RiskCollection</h2>
+<section id="riskcollection" class="level3">
+<h3>RiskCollection</h3>
 <div title="Shape of RiskCollection" data-include="./riskcollectionshape.ttl" data-oninclude="shapeToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
 
 </div>
 </section>
-<section id="risk" class="level2">
-<h2>Risk</h2>
+<section id="risk" class="level3">
+<h3>Risk</h3>
 <div title="Shape of Risk" data-include="./riskshape.ttl" data-oninclude="shapeToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
 
 </div>
 </section>
-<section id="scopeitem" class="level2">
-<h2>ScopeItem</h2>
+<section id="scopeitem" class="level3">
+<h3>ScopeItem</h3>
 <p>A ScopeItem defines the work to be included in or excluded from a project. It defines the boundaries of the project.</p>
 <div title="Shape of ScopeItem" data-include="./scopeitemshape.ttl" data-oninclude="shapeToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
 
 </div>
 </section>
-<section id="workitem" class="level2">
-<h2>WorkItem</h2>
+<section id="workitem" class="level3">
+<h3>WorkItem</h3>
 <p>A work item describes work to be performed in a project delivery contract. It adds detail to the description of work that is described by a scope item. These details typically include cost, schedule, and resource requirements. The set of all work items in a project form a work breakdown structure.</p>
 <div title="Shape of WorkItem" data-include="./workitemshape.ttl" data-oninclude="shapeToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
 
 </div>
-<section id="conformance">
-<h2>
-Conformance
-</h2>
-<p class="conformance">
-OSLC servers MUST follow the constraints defined here where required, and with the meanings defined here.
-</p>
-<p class="conformance">
-OSLC servers MAY provide additional constraints for specific purposes.
-</p>
 </section>
+</section>
+<section id="conformance" class="level2">
+<h2>Conformance</h2>
+<p>
+PROMCODE servers MUST follow the constraints defined here where required, and with the meanings defined here.
+</p>
+<p>
+PROMCODE servers MAY provide additional constraints for specific purposes.
+</p>
 </section>
 </body>
 </html>

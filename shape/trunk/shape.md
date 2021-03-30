@@ -1,9 +1,3 @@
-% Resource Shape
-
-This is an appendix of the OASIS OSLC Lifecycle Integration for Project Management of Contracted Delivery (OSLC PROMCODE)
-
-
-
 <section id='abstract'>
 This document describes the definitions of the OSLC PROMCODE Shape Resources utilizing the OSLC Core Shape Resources. Implementations may use these shapes resources as a basis for their work, providing their own property additions and additional constraints on OSLC defined properties.
 </section>
@@ -14,38 +8,47 @@ This document describes the definitions of the OSLC PROMCODE Shape Resources uti
 
 <section id='toc'></section>
 
+## Introduction{.informative}
 
-The OSLC PROMCODE Specification introduces the following fourteen resource shapes.
+<p>
+	This specification defines a vocabulary and resource shapes for OSLC
+	Architecture Management resources. The intent is to define resources needed to
+	support common integration scenarios and not to provide a comprehensive
+	definition of an architecture resource. The resource formats are intended to define a high-level resource that can be specialized by enterprise architecture, analysis or design artifacts. The approach to supporting these
+	scenarios is to delegate operations, as driven by service provider
+	contributed user interfaces, as much as possible and not require a service
+	provider to expose its complete data model and application logic.
+</p>
 
-* [Artifact](./shape.html#artifact)
-* [IssueCollection](./shape.html#issuecollection)
-* [Issue](./shape.html#issue)
-* [ManagedItemCollection](./shape.html#manageditemcollection)
-* [ManagedItem](./shape.html#manageditem)
-* [Measure](./shape.html#measure)
-* [Measurement](./shape.html#measurement)
-* [Plan](./shape.html#plan)
-* [Project](./shape.html#project)
-* [Report](./shape.html#report)
-* [RiskCollection](./shape.html#riskcollection)
-* [Risk](./shape.html#risk)
-* [ScopeItem](./shape.html#scopeitem)
-* [WorkItem](./shape.html#workitem)
 
-## Conventions
+### Terminology{.informative}
+		
+<p>Terminology is based on OSLC Core Overview [[!OSLCCore3]] , 
+W3C Linked Data Platform [[!LDP]], 
+W3C's Architecture of the World Wide Web [[!WEBARCH]],
+Hyper-text Transfer Protocol [[!HTTP11]]. 
+Terminology for this specification is defined in part 1 of the multi-part specification.</p>
+
+
+### Conventions
 In this section, Resource Shape is represented in RDF+Turtle format. The following common URI prefixes are used throughout this section.
 
-    $ ManagedItem.ttl
-    @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
     @prefix dcterms: <http://purl.org/dc/terms/> .
-    @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
     @prefix oslc: <http://open-services.net/ns/core#> .
-    @prefix ext: <http://ww.w3.org/TODO:extendsShapeNameSpace> .
-    @prefix promcode: <http://open-services.net/ns/promcode#> .
-    @prefix shapebase <http://open-services.net/ns/promcode/shapes/1.0/> .
-    @prefix ems: <http://open-services.net/ns/ems#> .
+    @prefix oslc_promcode: <http://open-services.net/ns/promcode#> .
+    @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+    @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+    @prefix xml: <http://www.w3.org/XML/1998/namespace> .
+    @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-## Artifact
+
+## Resource Constrains
+
+This section specifies the constraints for the PROMCODE resources. 
+The resource properties are not limited to the ones defined in this specification, PROMCODE Servers may provide additional properties. 
+It is recommended that any additional properties exist in their own unique namespace and not use the namespaces defined in these specifications.
+
+### Artifact
 An artifact is a work product that is produced in a project. An artifact may be physical or digital.
 
 <div title='Shape of Artifact' 
@@ -55,7 +58,7 @@ An artifact is a work product that is produced in a project. An artifact may be 
  data-include-replace='true' 
  data-include-format='html'></div> 
 
-## IssueCollection
+### IssueCollection
 An IssueCollection is a resource which is a subclass of ManagedItemCollection. An IssueCollection only collects Issues. All of Issues raised in a project should be collected by an IssueCollection.
 
 <div title='Shape of IssueCollection' 
@@ -65,7 +68,7 @@ An IssueCollection is a resource which is a subclass of ManagedItemCollection. A
  data-include-replace='true' 
  data-include-format='html'></div> 
 
-## Issue
+### Issue
 An issue is a situation that must be resolved in order to meet the objectives of a project. Failure to resolve the situation may result in negative consequences for the project, such as a schedule delay.
 
 <div title='Shape of Issue' 
@@ -75,7 +78,7 @@ An issue is a situation that must be resolved in order to meet the objectives of
  data-include-replace='true' 
  data-include-format='html'></div> 
 
-## ManagedItemCollection
+### ManagedItemCollection
 
 A managed item collection is container of managed items. Any combination of subclass such as a scope item, work item, artifact or issue can be hold in a ManagedItemCollection as a snapshot. ManagedItemCollection has concrete subclasses such as Plan, Report and IssueCollection.
 
@@ -86,7 +89,7 @@ A managed item collection is container of managed items. Any combination of subc
  data-include-replace='true' 
  data-include-format='html'></div> 
 
-## ManagedItem
+### ManagedItem
 
 A managed item is a scope item, work item, artifact, issue, or some other entity that is part of a project. Managed item resources use dcterms:type to specify concrete subclasses. This practice is deprecated in OSLC Core 3.0.
 
@@ -97,7 +100,7 @@ A managed item is a scope item, work item, artifact, issue, or some other entity
  data-include-replace='true' 
  data-include-format='html'></div> 
 
-## Measure
+### Measure
 A measure is an observation of some measurable aspect of an artifact. 
 
 <div title='Shape of Measure' 
@@ -107,7 +110,7 @@ A measure is an observation of some measurable aspect of an artifact.
  data-include-replace='true' 
  data-include-format='html'></div> 
 
-## Measurement
+### Measurement
 A measurement measures some aspect of an artifact at some point in time. 
 
 <div title='Shape of Measurement' 
@@ -117,7 +120,7 @@ A measurement measures some aspect of an artifact at some point in time.
  data-include-replace='true' 
  data-include-format='html'></div> 
 
-## Plan
+### Plan
 A Plan is a resource which is a subclass of ManagedItemCollection to describe a plan, which is agreed between an acquirer and a supplier at project initiation. A plan consists of ScopeItems, WorkItems, Artifacts, Targets and Measures.
 
 <div title='Shape of Plan' 
@@ -127,7 +130,7 @@ A Plan is a resource which is a subclass of ManagedItemCollection to describe a 
  data-include-replace='true' 
  data-include-format='html'></div> 
 
-## Project
+### Project
 A project is software development work to achieve some business goal.
 
 <div title='Shape of Project' 
@@ -137,7 +140,7 @@ A project is software development work to achieve some business goal.
  data-include-replace='true' 
  data-include-format='html'></div> 
 
-## Report
+### Report
 A Report is a resource which is a subclass of ManagedItemCollection to describe a report. A Report is associated to corresponding Plan.
 
 <div title='Shape of Report' 
@@ -147,7 +150,7 @@ A Report is a resource which is a subclass of ManagedItemCollection to describe 
  data-include-replace='true' 
  data-include-format='html'></div> 
 
-## RiskCollection
+### RiskCollection
 
 <div title='Shape of RiskCollection' 
  data-include='./riskcollectionshape.ttl' 
@@ -156,7 +159,7 @@ A Report is a resource which is a subclass of ManagedItemCollection to describe 
  data-include-replace='true' 
  data-include-format='html'></div> 
 
-## Risk
+### Risk
 
 <div title='Shape of Risk' 
  data-include='./riskshape.ttl' 
@@ -165,7 +168,7 @@ A Report is a resource which is a subclass of ManagedItemCollection to describe 
  data-include-replace='true' 
  data-include-format='html'></div> 
 
-## ScopeItem
+### ScopeItem
 A ScopeItem defines the work to be included in or excluded from a project. It defines the boundaries of the project.
 
 <div title='Shape of ScopeItem' 
@@ -177,7 +180,7 @@ A ScopeItem defines the work to be included in or excluded from a project. It de
 
 
 
-## WorkItem
+### WorkItem
 A work item describes work to be performed in a project delivery contract. It adds detail to the description of work that is described by a scope item. These details typically include cost, schedule, and resource requirements. The set of all work items in a project form a work breakdown structure.
 
 <div title='Shape of WorkItem' 
@@ -187,10 +190,7 @@ A work item describes work to be performed in a project delivery contract. It ad
  data-include-replace='true' 
  data-include-format='html'></div> 
 
-<section id="conformance">
-  <h2>Conformance</h2>
-  <p class="conformance">
-    OSLC servers MUST follow the constraints defined here where required, and with the meanings defined here.
-  </p>
-  <p class="conformance">OSLC servers MAY provide additional constraints for specific purposes.</p>
-</section>
+## Conformance
+  <p>PROMCODE servers MUST follow the constraints defined here where required, and with the meanings defined here.</p>
+  <p>PROMCODE servers MAY provide additional constraints for specific purposes.</p>
+
