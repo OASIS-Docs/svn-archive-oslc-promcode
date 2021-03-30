@@ -4,191 +4,63 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>OSLC PROMCODE Specification Version 1.0</title>
+  <title>OSLC PROMCODE Specification Version 1.0. Part 2: Vocabulary</title>
   <style>
-    html {
-      line-height: 1.5;
-      font-family: Georgia, serif;
-      font-size: 20px;
-      color: #1a1a1a;
-      background-color: #fdfdfd;
-    }
-    body {
-      margin: 0 auto;
-      max-width: 36em;
-      padding-left: 50px;
-      padding-right: 50px;
-      padding-top: 50px;
-      padding-bottom: 50px;
-      hyphens: auto;
-      word-wrap: break-word;
-      text-rendering: optimizeLegibility;
-      font-kerning: normal;
-    }
-    @media (max-width: 600px) {
-      body {
-        font-size: 0.9em;
-        padding: 1em;
-      }
-    }
-    @media print {
-      body {
-        background-color: transparent;
-        color: black;
-        font-size: 12pt;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }
-    p {
-      margin: 1em 0;
-    }
-    a {
-      color: #1a1a1a;
-    }
-    a:visited {
-      color: #1a1a1a;
-    }
-    img {
-      max-width: 100%;
-    }
-    h1, h2, h3, h4, h5, h6 {
-      margin-top: 1.4em;
-    }
-    h5, h6 {
-      font-size: 1em;
-      font-style: italic;
-    }
-    h6 {
-      font-weight: normal;
-    }
-    ol, ul {
-      padding-left: 1.7em;
-      margin-top: 1em;
-    }
-    li > ol, li > ul {
-      margin-top: 0;
-    }
-    blockquote {
-      margin: 1em 0 1em 1.7em;
-      padding-left: 1em;
-      border-left: 2px solid #e6e6e6;
-      color: #606060;
-    }
-    code {
-      font-family: Menlo, Monaco, 'Lucida Console', Consolas, monospace;
-      font-size: 85%;
-      margin: 0;
-    }
-    pre {
-      margin: 1em 0;
-      overflow: auto;
-    }
-    pre code {
-      padding: 0;
-      overflow: visible;
-    }
-    .sourceCode {
-     background-color: transparent;
-     overflow: visible;
-    }
-    hr {
-      background-color: #1a1a1a;
-      border: none;
-      height: 1px;
-      margin: 1em 0;
-    }
-    table {
-      margin: 1em 0;
-      border-collapse: collapse;
-      width: 100%;
-      overflow-x: auto;
-      display: block;
-      font-variant-numeric: lining-nums tabular-nums;
-    }
-    table caption {
-      margin-bottom: 0.75em;
-    }
-    tbody {
-      margin-top: 0.5em;
-      border-top: 1px solid #1a1a1a;
-      border-bottom: 1px solid #1a1a1a;
-    }
-    th {
-      border-top: 1px solid #1a1a1a;
-      padding: 0.25em 0.5em 0.25em 0.5em;
-    }
-    td {
-      padding: 0.125em 0.5em 0.25em 0.5em;
-    }
-    header {
-      margin-bottom: 4em;
-      text-align: center;
-    }
-    #TOC li {
-      list-style: none;
-    }
-    #TOC a:not(:hover) {
-      text-decoration: none;
-    }
-    code{white-space: pre-wrap;}
-    span.smallcaps{font-variant: small-caps;}
-    span.underline{text-decoration: underline;}
-    div.column{display: inline-block; vertical-align: top; width: 50%;}
-    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-    ul.task-list{list-style: none;}
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+      code{white-space: pre-wrap;}
+      span.smallcaps{font-variant: small-caps;}
+      span.underline{text-decoration: underline;}
+      div.column{display: inline-block; vertical-align: top; width: 50%;}
   </style>
   <!--[if lt IE 9]>
     <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
   <![endif]-->
   <script src='https://cdn.jsdelivr.net/gh/oasis-tcs/tab-respec@tc-v1.0.2/builds/oasis/respec-oasis-common.min.js' async
       class='remove'></script>
+  
+  <link rel="stylesheet" type="text/css" href="styles/oslc-styles.css" />
+  <link rel="stylesheet" type="text/css" href="styles/table-styles.css" />
+  <link rel="stylesheet" type="text/css" href="styles/definition-styles.css" />
+  
   <script class='remove'>
-
       var respecConfig = {
           // specification status (WD, CSD, CSPRD, CS, COS, OS, Errata, CND, CNPRD, CN). If in doubt use WD.
           // See http://docs.oasis-open.org/specGuidelines/ndr/namingDirectives.html#stage
-          specStatus: "WD", // "CS",
+          specStatus : "WD", // "CS",
+   
           revision: "01",
           conformanceLabelPrefix: "promcode",
-          thisVersion: "https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/vocab.html",
-
-
+          thisVersion: "https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/shape.html",
+  
+  
           edDraftURI: "http://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/spec.html",
-
+  
           // the specification's short name, as in http://www.w3.org/TR/short-name/
           shortName: "OSLC PROMCODE Specification",
-
+  
           // if your specification has a subtitle that goes below the main
           // formal title, define it here
           subtitle: "",
-
+  
           // implementationReportURI: "http://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/usecase.html",
-
+  
           // if you wish the publication date to be other than the last modification, set this
           // publishDate:  "2009-08-06",
-
+  
           // if the specification's copyright date is a range of years, specify
           // the start date here:
           // copyrightStart: "2005"
-
+  
           // if there is a previously published draft, uncomment this and set its YYYY-MM-DD date
           // and its maturity status
           // previousPublishDate:  "1977-03-15",
           // previousMaturity:  "WD",
-
+  
           // if there a publicly available Editor's Draft, this is the link
           // edDraftURI:           "http://berjon.com/",
-
+  
           // if this is a LCWD, uncomment and set the end of its review period
           // lcEnd: "2009-08-05",
-
+  
           // editors, add as many as you like
           // only "name" is required
           chair: [
@@ -230,7 +102,7 @@
                   , companyURL: "http://www.nec.com/"
                   , mailto: "shigeaki.m@nec.com"
               },
-
+  
               {
                   name: "Masaki Wakao"
                   , company: "IBM"
@@ -249,25 +121,25 @@
                   , companyURL: "http://www.nanzan-u.ac.jp"
                   , mailto: "yhryuki@nanzan-u.ac.jp"
               }
-
+  
           ],
-
-
+  
+  
           maxTocLevel: 2,
-
+  
           // previousURI: "http://open-services.net/wiki/change-management/Specification-3.0/",
           // prevED: "http://open-services.net/bin/view/Main/OslcCoreUiPreview",
-
+  
           // name of the WG
           wg: "OASIS OSLC PROMCODE TC",
           wgShortName: "oslc-promcode",
-
+  
           // URI of the public WG page
           wgURI: "https://www.oasis-open.org/committees/tc_home.php?wg_abbrev=oslc-promcode",
-
+  
           // name (without the @w3c.org) of the public mailing to which comments are due
           wgPublicList: "oslc-promcode-comment",
-
+  
           // URI of the patent status for this WG, for Rec-track documents
           // !!!! IMPORTANT !!!!
           // This is important for Rec-track documents, do not copy a patent URI from a random
@@ -312,7 +184,7 @@
                   publisher: "OSLC",
                   date: "September 2012"
               },
-
+  
               "PMBOK5": {
                   title: "A Guide to Project Management Body of Knowledge, 5th ed.",
                   href: "http://www.pmi.org/",
@@ -330,40 +202,73 @@
                   publisher: "Springer-Verlag",
                   date: "2014",
               },
-
+  
               "OSLCCore3": {
                   title: "OSLC Core 3.0",
                   href: "http://tools.oasis-open.org/version-control/browse/wsvn/oslc-core/trunk/specs/oslc-core.html",
                   publisher: "OASIS",
                   authors: ["Jim Amsden", "Martin Sarabura"]
               },
-
+  
               "OSLCCore3-Discovery": {
                   title: "OSLC Core Version 3.0. Part2: Discovery",
                   href: "https://tools.oasis-open.org/version-control/svn/oslc-core/trunk/specs/discovery.html",
                   publisher: "OASIS",
                   authors: ["Jim Amsden", "Martin Sarabura"]
               },
-
+  
               "OSLC-Shapes": {
                   title: "OSLC Core Version 3.0. Part6: Resource Shapes",
                   href: "http://docs.oasis-open.org/oslc-core/oslc-core/v3.0/oslc-core-v3.0-part6-resource-shape.html",
                   publisher: "OASIS",
                   authors: ["Arthur Ryman", "Jim Amsden"]
               },
-
+  
               "OSLC-ConfigM": {
                   title: "OSLC Configuration Management 1.0",
                   href: "https://raw.githack.com/oslc-op/oslc-specs/master/specs/config/oslc-config-mgt.html",
                   publisher: "OASIS",
                   authors: ["Nick Crossly"]
               },
-
+  
               "OSLCCore2": {
                   title: "Open Services for Lifecycle Collaboration Core Specification Version 2.0",
                   href: "https://archive.open-services.net/bin/view/Main/OslcCoreSpecification",
                   authors: ["Dave Johnson", "Steve Speicher"]
-              }
+              },
+              
+              "HTTP11": {
+                  authors: ["R. Fielding, Ed.", "J. Reschke, Ed."],
+                  title: "Hypertext Transfer Protocol (HTTP/1.1): Message Syntax and Routing",
+                  href: "https://httpwg.org/specs/rfc7230.html",
+                  date: "June 2014",
+                  status: "Proposed Standard"
+              },
+              "LDP": {
+                  authors: ["Steve Speicher", "John Arwe","Ashok Malhotra"],
+                  title: " Linked Data Platform 1.0",
+                  href: "https://www.w3.org/TR/ldp/",
+                  date: "26 February 2015",
+                  status: "W3C Recommendation"
+              },
+              "WEBARCH": {
+                  authors: ["Ian Jacobs", "Norman Walsh"],
+                  title: "Architecture of the World Wide Web, Volume One",
+                  href: "https://www.w3.org/TR/webarch/",
+                  date: "15 December 2004",
+                  status: "W3C Recommendation"
+              },
+              "RFC2119": {
+  		        "authors": [
+  		            "S. Bradner"
+  		        ],
+  		        "date": "March 1997",
+  		        "href": "http://www.ietf.org/rfc/rfc2119.txt",
+  		        "id": "rfc2119",
+  		        "publisher": "IETF",
+  		        "status": "Best Current Practice",
+  		        "title": "Key words for use in RFCs to Indicate Requirement Levels"
+  		    }
           }
       };
   </script>
@@ -382,7 +287,7 @@ This defines the definitions of the OSLC PROMCODE defined vocabularies.
 </section>
 <section id="vocabulary" class="level1">
 <h1>Vocabulary</h1>
-<div title="RDF Vocabulary for Template" data-include="./vocab.ttl" data-oninclude="vocabToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
+<div title="RDF Vocabulary for Template" data-include="./promcode-vocab.ttl" data-oninclude="vocabToSpec" data-include-sync="true" data-include-replace="true" data-include-format="html">
 
 </div>
 </section>

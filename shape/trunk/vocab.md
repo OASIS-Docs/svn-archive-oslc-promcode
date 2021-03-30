@@ -12,7 +12,7 @@ This defines the definitions of the OSLC PROMCODE defined vocabularies.
 # Vocabulary
 
 <div title='RDF Vocabulary for Template'
- data-include='./vocab.ttl'
+ data-include='./promcode-vocab.ttl'
  data-oninclude='vocabToSpec'
  data-include-sync='true'
  data-include-replace='true'
