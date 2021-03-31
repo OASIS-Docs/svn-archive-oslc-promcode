@@ -1,6 +1,3 @@
-% Vocabulary
-
-An appendix of the OASIS OSLC Lifecycle Integration for Project Management of Contracted Delivery (OSLC PROMCODE)
 
 <section id='abstract'>
 This defines the definitions of the OSLC PROMCODE defined vocabularies.
@@ -8,8 +5,6 @@ This defines the definitions of the OSLC PROMCODE defined vocabularies.
 
 <section id='sotd'></section>
 <section id='toc'></section>
-
-# Vocabulary
 
 <div title='RDF Vocabulary for Template'
  data-include='./promcode-vocab.ttl'
