@@ -17,3 +17,8 @@ This defines the definitions of the OSLC PROMCODE defined vocabularies.
  data-include-sync='true'
  data-include-replace='true'
  data-include-format='html'></div>
+ 
+ 
+# Conformance
+  <p>PROMCODE servers MUST follow the constraints defined here where required, and with the meanings defined here.</p>
+  <p>PROMCODE servers MAY provide additional constraints for specific purposes.</p>
