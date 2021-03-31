@@ -42,7 +42,7 @@ In this section, Resource Shape is represented in RDF+Turtle format. The followi
     @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 
-## Resource Constrains
+## Resource Constraints
 
 This section specifies the constraints for the PROMCODE resources. 
 The resource properties are not limited to the ones defined in this specification, PROMCODE Servers may provide additional properties. 
