@@ -75,9 +75,7 @@
     oslc:occurs oslc:Zero-or-many ;
     oslc:valueType oslc:Resource ;
     oslc:range oslc_promcode:ScopeItem, oslc_promcode:Artifact ;
-    oslc:valueShape
-        shapebase:ScopeItem ,
-        shapebase:Artifact ;
+    oslc:valueShape shapebase:ManagedItem ;
     oslc:representation oslc:Reference
     .
 

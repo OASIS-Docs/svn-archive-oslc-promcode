@@ -49,7 +49,7 @@
     oslc:occurs oslc:Zeor-or-many ;
     oslc:valueType oslc:Resource ;
     oslc:range oslc_promcode:ScopeItem, oslc_promcode:WorkItem ;
-    oslc:valueShape shapebase:ScopeItem, shapebase:WorkItem ;
+    oslc:valueShape shapebase:ManagedItem ;
     oslc:representation oslc:Reference
     .
 
