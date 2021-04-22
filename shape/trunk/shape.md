@@ -1,3 +1,16 @@
+<br><dt class="loc-heading">Additional documents:</dt>
+
+This specification is one component of a Work Product that also includes:
+
+* OSLC PROMCODE Version 1.0. Part 1: Specification <a href="https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/spec.html"> https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/spec.html </a>
+* OSLC PROMCODE Version 1.0. Part 2: Vocabulary <a href="https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/vocab.html"> https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/vocab.html </a>
+* OSLC PROMCODE Version 1.0. Part 3: Constraints (this document) <a href="https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/shape.html"> https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/shape.html </a>
+ 
+
+
+<p> There is an informative document that shows how PROMCODE model can be used in a typical contract software delivery. The document describes typical project management activities using use cases and use case scenarios of the OASIS PROMCODE model. It also describes detailed flow of activities. The document is titled  "OSLC PROMCODE: Use case, Scenarios and System Flows of a Sample Implementation", and can be accessed at <a href=http://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/usecase.html>http://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/usecase.html</a>.
+</p>
+
 <section id='abstract'>
 This document describes the definitions of the OSLC PROMCODE Shape Resources utilizing the OSLC Core Shape Resources. Implementations may use these shapes resources as a basis for their work, providing their own property additions and additional constraints on OSLC defined properties.
 </section>
@@ -10,16 +23,17 @@ This document describes the definitions of the OSLC PROMCODE Shape Resources uti
 
 ## Introduction{.informative}
 
-<p>
-	This specification defines a vocabulary and resource shapes for OSLC PROMCODE resources. 
-	The intent is to define resources needed to support project management information exchange under software supply chain. 
-	
+This specification describes the resource shapes for OSLC PROMCODE resources. PROMMCODE introduces  the collection of fourteen classes and each resource shape defined in this document corresponds to a class in the collection. Two classes in the collection are used as "abstract" classes. These are `ManagedItem` and `ManagedItemCollection`.  The resource shape for `ManagedItem` is a resource that defines common properties of `ScopeItem`, `WorkItem`, `Artifact`, `Issue` and `Risk`, and the resource shape for `ManagedItemCollection` abstracts common properties of `Plan`, `Report`, `RiskCollection` and `IssueCollection`.
+
+Representation of a property defined in a resource shape affects the result of a GET request. When a first resource is linked to a second resource by a property of the first resource, and the representation of the property is 'inline', a GET request to the first resource returns the representation of the first resource that imbeds the representation of the second resource.  There are two such cases in PROMCODE, i.e., the representations of the property `targets` of an `Artifact` resource and the representation of the property `observes` of a `Measurement` resource. For all other properties, their representations are either not defined i.e, N/A, or defined as 'reference' or 'Either'. If the representation is 'reference', a GET request to the first resource returns the representation that contains URI of the second resource. If it is 'Either', an implementation determines its representation.
+
+<!--
+he intent is to define resources needed to support project management information exchange under software supply chain. 
 	The resource formats are intended to define a high-level resource that can be specialized by enterprise architecture, analysis or design artifacts. The approach to supporting these
 	scenarios is to delegate operations, as driven by service provider
 	contributed user interfaces, as much as possible and not require a service
 	provider to expose its complete data model and application logic.
-</p>
-
+-->
 
 ### Terminology{.informative}
 		
@@ -42,7 +56,7 @@ In this section, Resource Shape is represented in RDF+Turtle format. The followi
     @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 
-## Resource Constraints
+## Resource Constrains
 
 This section specifies the constraints for the PROMCODE resources. 
 The resource properties are not limited to the ones defined in this specification, PROMCODE Servers may provide additional properties. 
