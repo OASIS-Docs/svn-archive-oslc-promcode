@@ -1,7 +1,16 @@
 
- <br><dt class="loc-heading">Related document:</dt>
- There is an informative document that shows how PROMCODE model can be used in a typical contract software delivery. The document describes typical project management activities using use cases and use case scenarios of the OASIS PROMCODE model. It also describes detailed flow of activities. The document is titled  "OSLC PROMCODE: Use case, Scenarios and System Flows of a Sample Implementation", and can be accessed at <a href=http://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/usecase.html>http://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/usecase.html</a>.
+ <br><dt class="loc-heading">Additional documents:</dt>
 
+This specification is one component of a Work Product that also includes:
+
+* OSLC PROMCODE Version 1.0. Part 1: Specification (this document)<a href="https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/spec.html"> https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/spec.html </a>
+* OSLC PROMCODE Version 1.0. Part 2: Vocabulary <a href="https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/vocab.html"> https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/vocab.html </a>
+* OSLC PROMCODE Version 1.0. Part 3: Constraints <a href="https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/shape.html"> https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/shape.html </a>
+ 
+
+
+<p> There is an informative document that shows how PROMCODE model can be used in a typical contract software delivery. The document describes typical project management activities using use cases and use case scenarios of the OASIS PROMCODE model. It also describes detailed flow of activities. The document is titled  "OSLC PROMCODE: Use case, Scenarios and System Flows of a Sample Implementation", and can be accessed at <a href=http://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/usecase.html>http://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/usecase.html</a>.
+</p>
 
 
 <section id='abstract'>

@@ -4,13 +4,8 @@
   <meta charset="utf-8">
   <meta name="generator" content="pandoc">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-  <title>OSLC PROMCODE Specification Version 1.0. Part 2: Vocabulary</title>
-  <style>
-      code{white-space: pre-wrap;}
-      span.smallcaps{font-variant: small-caps;}
-      span.underline{text-decoration: underline;}
-      div.column{display: inline-block; vertical-align: top; width: 50%;}
-  </style>
+  <title>OSLC PROMCODE Version 1.0 Part 2 : Vocabulary</title>
+  <style type="text/css">code{white-space: pre;}</style>
   <!--[if lt IE 9]>
     <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
   <![endif]-->
@@ -144,9 +139,9 @@ table.simple {
       </p><hr>
     
   <p></p>
-  <h1 class="title" id="title" property="dcterms:title">OSLC PROMCODE Specification Version 1.0. Part 2: Vocabulary</h1>
+  <h1 class="title" id="title" property="dcterms:title">OSLC PROMCODE Version 1.0 Part 2 : Vocabulary</h1>
   
-  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2021-03-31T06:33:58.000Z" id="x31-march-2021"><time class="dt-published" datetime="2021-03-31">31 March 2021</time></h2>
+  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2021-04-22T01:50:17.000Z" id="x22-april-2021"><time class="dt-published" datetime="2021-04-22">22 April 2021</time></h2>
   <dl>
     <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
   </dl>
@@ -239,6 +234,19 @@ This defines the definitions of the OSLC PROMCODE defined vocabularies.
 
 
 </div>
+<br>
+<dt class="loc-heading">
+Additional documents:
+</dt>
+<p>This specification is one component of a Work Product that also includes:</p>
+<ul>
+<li>OSLC PROMCODE Version 1.0. Part 1: Specification <a href="https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/spec.html"> https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/spec.html </a></li>
+<li>OSLC PROMCODE Version 1.0. Part 2: Vocabulary (this document) <a href="https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/vocab.html"> https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/vocab.html </a></li>
+<li>OSLC PROMCODE Version 1.0. Part 3: Constraints <a href="https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/shape.html"> https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/shape.html </a></li>
+</ul>
+<p>
+There is an informative document that shows how PROMCODE model can be used in a typical contract software delivery. The document describes typical project management activities using use cases and use case scenarios of the OASIS PROMCODE model. It also describes detailed flow of activities. The document is titled "OSLC PROMCODE: Use case, Scenarios and System Flows of a Sample Implementation", and can be accessed at <a href="http://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/usecase.html">http://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/usecase.html</a>.
+</p>
 
 
 <hr>
@@ -320,9 +328,21 @@ for above guidance.</p>
       <p></p>
   
 
-<hr><section id="toc"><h2 class="introductory" aria-level="1" role="heading" id="h2_toc">Table of Contents</h2><ul class="toc" role="directory" id="respecContents"><li class="tocline"><a href="#vocabulary-details" class="tocxref"><span class="secno">1. </span>Vocabulary Details</a><ul class="toc"><li class="tocline"><a href="#rdfs-classes-in-this-namespace" class="tocxref"><span class="secno">1.1 </span>RDFS Classes in this namespace</a></li><li class="tocline"><a href="#rdf-properties-in-this-namespace" class="tocxref"><span class="secno">1.2 </span>RDF Properties in this namespace</a></li><li class="tocline"><a href="#artifact" class="tocxref"><span class="secno">1.3 </span>Artifact</a></li><li class="tocline"><a href="#issue" class="tocxref"><span class="secno">1.4 </span>Issue</a></li><li class="tocline"><a href="#issuecollection" class="tocxref"><span class="secno">1.5 </span>IssueCollection</a></li><li class="tocline"><a href="#manageditem" class="tocxref"><span class="secno">1.6 </span>ManagedItem</a></li><li class="tocline"><a href="#manageditemcollection" class="tocxref"><span class="secno">1.7 </span>ManagedItemCollection</a></li><li class="tocline"><a href="#measure" class="tocxref"><span class="secno">1.8 </span>Measure</a></li><li class="tocline"><a href="#measurement" class="tocxref"><span class="secno">1.9 </span>Measurement</a></li><li class="tocline"><a href="#plan" class="tocxref"><span class="secno">1.10 </span>Plan</a></li><li class="tocline"><a href="#project" class="tocxref"><span class="secno">1.11 </span>Project</a></li><li class="tocline"><a href="#report" class="tocxref"><span class="secno">1.12 </span>Report</a></li><li class="tocline"><a href="#risk" class="tocxref"><span class="secno">1.13 </span>Risk</a></li><li class="tocline"><a href="#riskcollection" class="tocxref"><span class="secno">1.14 </span>RiskCollection</a></li><li class="tocline"><a href="#scopeitem" class="tocxref"><span class="secno">1.15 </span>ScopeItem</a></li><li class="tocline"><a href="#workitem" class="tocxref"><span class="secno">1.16 </span>WorkItem</a></li><li class="tocline"><a href="#actualenddate" class="tocxref"><span class="secno">1.17 </span>actualEndDate</a></li><li class="tocline"><a href="#actualsize" class="tocxref"><span class="secno">1.18 </span>actualSize</a></li><li class="tocline"><a href="#actualstartdate" class="tocxref"><span class="secno">1.19 </span>actualStartDate</a></li><li class="tocline"><a href="#belongsto" class="tocxref"><span class="secno">1.20 </span>belongsTo</a></li><li class="tocline"><a href="#collects-1" class="tocxref"><span class="secno">1.21 </span>collects</a></li><li class="tocline"><a href="#correspondsto" class="tocxref"><span class="secno">1.22 </span>correspondsTo</a></li><li class="tocline"><a href="#identifiedby" class="tocxref"><span class="secno">1.23 </span>identifiedBy</a></li><li class="tocline"><a href="#identifieddate" class="tocxref"><span class="secno">1.24 </span>identifiedDate</a></li><li class="tocline"><a href="#includes-1" class="tocxref"><span class="secno">1.25 </span>includes</a></li><li class="tocline"><a href="#ispartof" class="tocxref"><span class="secno">1.26 </span>isPartOf</a></li><li class="tocline"><a href="#measures-1" class="tocxref"><span class="secno">1.27 </span>measures</a></li><li class="tocline"><a href="#metricofmeasure" class="tocxref"><span class="secno">1.28 </span>metricOfMeasure</a></li><li class="tocline"><a href="#metricofscopeitemsize" class="tocxref"><span class="secno">1.29 </span>metricOfScopeItemSize</a></li><li class="tocline"><a href="#observes-1" class="tocxref"><span class="secno">1.30 </span>observes</a></li><li class="tocline"><a href="#plannedenddate" class="tocxref"><span class="secno">1.31 </span>plannedEndDate</a></li><li class="tocline"><a href="#plannedsize" class="tocxref"><span class="secno">1.32 </span>plannedSize</a></li><li class="tocline"><a href="#plannedstartdate" class="tocxref"><span class="secno">1.33 </span>plannedStartDate</a></li><li class="tocline"><a href="#producedfor" class="tocxref"><span class="secno">1.34 </span>producedFor</a></li><li class="tocline"><a href="#raisedby" class="tocxref"><span class="secno">1.35 </span>raisedBy</a></li><li class="tocline"><a href="#raiseddate" class="tocxref"><span class="secno">1.36 </span>raisedDate</a></li><li class="tocline"><a href="#representedby" class="tocxref"><span class="secno">1.37 </span>representedBy</a></li><li class="tocline"><a href="#requiredby" class="tocxref"><span class="secno">1.38 </span>requiredBy</a></li><li class="tocline"><a href="#sequencenumber" class="tocxref"><span class="secno">1.39 </span>sequenceNumber</a></li><li class="tocline"><a href="#stateofissue" class="tocxref"><span class="secno">1.40 </span>stateOfIssue</a></li><li class="tocline"><a href="#stateofrisk" class="tocxref"><span class="secno">1.41 </span>stateOfRisk</a></li><li class="tocline"><a href="#targets-1" class="tocxref"><span class="secno">1.42 </span>targets</a></li><li class="tocline"><a href="#unitofmeasure" class="tocxref"><span class="secno">1.43 </span>unitOfMeasure</a></li><li class="tocline"><a href="#unitofscopeitemsize" class="tocxref"><span class="secno">1.44 </span>unitOfScopeItemSize</a></li><li class="tocline"><a href="#valueofmeasure" class="tocxref"><span class="secno">1.45 </span>valueOfMeasure</a></li></ul></li><li class="tocline"><a href="#conformance" class="tocxref"><span class="secno">2. </span>Conformance</a></li></ul></section>
+<hr><section id="toc"><h2 class="introductory" aria-level="1" role="heading" id="h2_toc">Table of Contents</h2><ul class="toc" role="directory" id="respecContents"><li class="tocline"><a href="#introduction" class="tocxref"><span class="secno">1. </span>Introduction</a></li><li class="tocline"><a href="#terminology" class="tocxref"><span class="secno">2. </span>Terminology</a></li><li class="tocline"><a href="#vocabulary" class="tocxref"><span class="secno">3. </span>Vocabulary</a><ul class="toc"><li class="tocline"><a href="#vocabulary-details" class="tocxref"><span class="secno">3.1 </span>Vocabulary Details</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a href="#conformance" class="tocxref"><span class="secno">4. </span>Conformance</a></li><li class="tocline"><a href="#references" class="tocxref"><span class="secno">Appendix A. </span>References</a><ul class="toc"><li class="tocline"><a href="#normative-references" class="tocxref"><span class="secno">A.1 </span>Normative references</a></li></ul></li></ul></section>
+<section id="introduction" class="level1 informative" typeof="bibo:Chapter" resource="#introduction" rel="bibo:Chapter">
+<!--OddPage--><h2 aria-level="1" role="heading" id="h2_introduction"><span class="secno">1. </span>Introduction</h2><p><em>This section is non-normative.</em></p>
+<p>This specification describes the vocabulary of OSLC PROMCODE specification. Class as defined in [<cite><a class="bibref" href="#bib-rdf-schema">rdf-schema</a></cite>] is used as a grouping of resources in PROMCODE. Every PROMCODE resource is a member of some class defined in PROMCODE. Properties are instances of Class rdf:Property defined in [<cite><a class="bibref" href="#bib-rdf-schema">rdf-schema</a></cite>] and describe a relation between subject resources and object resources. PROMCODE specification introduces fourteen classes and twenty nine properties. Among the fourteen classes, two classes are used as "abstract class" of other classes as "subclasses". More specifically, ManagedItem is an abstract class that has ScopeItem, WorkItem, Artifact, Issue and Risk classes as subclasses. Also, ManagedItemCollection is an abstract class with Plan, Report, RiskCollection and IssueCollection classes as subclasses.</p>
+</section>
+<section id="terminology" class="level1 informative" typeof="bibo:Chapter" resource="#terminology" rel="bibo:Chapter">
+<!--OddPage--><h2 aria-level="1" role="heading" id="h2_terminology"><span class="secno">2. </span>Terminology</h2><p><em>This section is non-normative.</em></p>
+<p>
+Terminology is based on OSLC Core Overview [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>] , W3C Linked Data Platform [<cite><a class="bibref" href="#bib-LDP">LDP</a></cite>], W3C's Architecture of the World Wide Web [<cite><a class="bibref" href="#bib-WEBARCH">WEBARCH</a></cite>], Hyper-text Transfer Protocol [<cite><a class="bibref" href="#bib-HTTP11">HTTP11</a></cite>]. Terminology for this specification is defined in part 1 of the multi-part specification.
+</p>
+</section>
+<section id="vocabulary" class="level1" typeof="bibo:Chapter" resource="#vocabulary" rel="bibo:Chapter">
+<!--OddPage--><h2 aria-level="1" role="heading" id="h2_vocabulary"><span class="secno">3. </span>Vocabulary</h2>
 <section id="vocabulary-details">
-<!--OddPage--><h2 aria-level="1" role="heading" id="h2_vocabulary-details"><span class="secno">1. </span>Vocabulary Details</h2>
+<h3 aria-level="2" role="heading" id="h3_vocabulary-details"><span class="secno">3.1 </span>Vocabulary Details</h3>
 <p>The namespace URI for this vocabulary is:
 <code>http://open-services.net/ns/promcode#</code></p>
 <p>All vocabulary URIs defined in The OSLC PROMCODE namespace.</p>
@@ -331,13 +351,13 @@ for above guidance.</p>
 
 
 
-<section id="rdfs-classes-in-this-namespace"><h3 aria-level="2" role="heading" id="h3_rdfs-classes-in-this-namespace"><span class="secno">1.1 </span>RDFS Classes in this namespace</h3>
+<section id="rdfs-classes-in-this-namespace"><h4 aria-level="3" role="heading" id="h4_rdfs-classes-in-this-namespace"><span class="secno">3.1.1 </span>RDFS Classes in this namespace</h4>
 <p><a href="#Artifact">Artifact</a>, <a href="#Issue">Issue</a>, <a href="#IssueCollection">IssueCollection</a>, <a href="#ManagedItem">ManagedItem</a>, <a href="#ManagedItemCollection">ManagedItemCollection</a>, <a href="#Measure">Measure</a>, <a href="#Measurement">Measurement</a>, <a href="#Plan">Plan</a>, <a href="#Project">Project</a>, <a href="#Report">Report</a>, <a href="#Risk">Risk</a>, <a href="#RiskCollection">RiskCollection</a>, <a href="#ScopeItem">ScopeItem</a>, <a href="#WorkItem">WorkItem</a></p>
 </section>
 
 
 
-<section id="rdf-properties-in-this-namespace"><h3 aria-level="2" role="heading" id="h3_rdf-properties-in-this-namespace"><span class="secno">1.2 </span>RDF Properties in this namespace</h3>
+<section id="rdf-properties-in-this-namespace"><h4 aria-level="3" role="heading" id="h4_rdf-properties-in-this-namespace"><span class="secno">3.1.2 </span>RDF Properties in this namespace</h4>
 <p><a href="#actualEndDate">actualEndDate</a>, <a href="#actualSize">actualSize</a>, <a href="#actualStartDate">actualStartDate</a>, <a href="#belongsTo">belongsTo</a>, <a href="#collects">collects</a>, <a href="#correspondsTo">correspondsTo</a>, <a href="#identifiedBy">identifiedBy</a>, <a href="#identifiedDate">identifiedDate</a>, <a href="#includes">includes</a>, <a href="#isPartOf">isPartOf</a>, <a href="#measures">measures</a>, <a href="#metricOfMeasure">metricOfMeasure</a>, <a href="#metricOfScopeItemSize">metricOfScopeItemSize</a>, <a href="#observes">observes</a>, <a href="#plannedEndDate">plannedEndDate</a>, <a href="#plannedSize">plannedSize</a>, <a href="#plannedStartDate">plannedStartDate</a>, <a href="#producedFor">producedFor</a>, <a href="#raisedBy">raisedBy</a>, <a href="#raisedDate">raisedDate</a>, <a href="#representedBy">representedBy</a>, <a href="#requiredBy">requiredBy</a>, <a href="#sequenceNumber">sequenceNumber</a>, <a href="#stateOfIssue">stateOfIssue</a>, <a href="#stateOfRisk">stateOfRisk</a>, <a href="#targets">targets</a>, <a href="#unitOfMeasure">unitOfMeasure</a>, <a href="#unitOfScopeItemSize">unitOfScopeItemSize</a>, <a href="#valueOfMeasure">valueOfMeasure</a></p>
 </section>
 
@@ -348,7 +368,7 @@ for above guidance.</p>
 
 <section typeof="bibo:Chapter" resource="#Artifact" rel="bibo:Chapter" id="artifact">
 
-<h3 class="TML" id="Artifact" aria-level="2" role="heading"><span class="secno">1.3 </span>Artifact</h3>
+<h4 class="TML" id="Artifact" aria-level="3" role="heading"><span class="secno">3.1.3 </span>Artifact</h4>
 
 <p><verbatim>http://open-services.net/ns/promcode#Artifact</verbatim></p>
 <p><em>Artifact</em> is an RDFS class.</p>
@@ -359,7 +379,7 @@ for above guidance.</p>
 
 <section typeof="bibo:Chapter" resource="#Issue" rel="bibo:Chapter" id="issue">
 
-<h3 class="TML" id="Issue" aria-level="2" role="heading"><span class="secno">1.4 </span>Issue</h3>
+<h4 class="TML" id="Issue" aria-level="3" role="heading"><span class="secno">3.1.4 </span>Issue</h4>
 
 <p><verbatim>http://open-services.net/ns/promcode#Issue</verbatim></p>
 <p><em>Issue</em> is an RDFS class.</p>
@@ -374,7 +394,7 @@ consequences for the project, such as a schedule delay.</p>
 
 <section typeof="bibo:Chapter" resource="#IssueCollection" rel="bibo:Chapter" id="issuecollection">
 
-<h3 class="TML" id="IssueCollection" aria-level="2" role="heading"><span class="secno">1.5 </span>IssueCollection</h3>
+<h4 class="TML" id="IssueCollection" aria-level="3" role="heading"><span class="secno">3.1.5 </span>IssueCollection</h4>
 
 <p><verbatim>http://open-services.net/ns/promcode#IssueCollection</verbatim></p>
 <p><em>IssueCollection</em> is an RDFS class.</p>
@@ -386,7 +406,7 @@ Depending on the situation, a collection may collect all Issues resources to be 
 
 <section typeof="bibo:Chapter" resource="#ManagedItem" rel="bibo:Chapter" id="manageditem">
 
-<h3 class="TML" id="ManagedItem" aria-level="2" role="heading"><span class="secno">1.6 </span>ManagedItem</h3>
+<h4 class="TML" id="ManagedItem" aria-level="3" role="heading"><span class="secno">3.1.6 </span>ManagedItem</h4>
 
 <p><verbatim>http://open-services.net/ns/promcode#ManagedItem</verbatim></p>
 <p><em>ManagedItem</em> is an RDFS class.</p>
@@ -397,7 +417,7 @@ Depending on the situation, a collection may collect all Issues resources to be 
 
 <section typeof="bibo:Chapter" resource="#ManagedItemCollection" rel="bibo:Chapter" id="manageditemcollection">
 
-<h3 class="TML" id="ManagedItemCollection" aria-level="2" role="heading"><span class="secno">1.7 </span>ManagedItemCollection</h3>
+<h4 class="TML" id="ManagedItemCollection" aria-level="3" role="heading"><span class="secno">3.1.7 </span>ManagedItemCollection</h4>
 
 <p><verbatim>http://open-services.net/ns/promcode#ManagedItemCollection</verbatim></p>
 <p><em>ManagedItemCollection</em> is an RDFS class.</p>
@@ -411,7 +431,7 @@ A ManagedItemCollection resource is linked to a Project resource it belongs to. 
 
 <section typeof="bibo:Chapter" resource="#Measure" rel="bibo:Chapter" id="measure">
 
-<h3 class="TML" id="Measure" aria-level="2" role="heading"><span class="secno">1.8 </span>Measure</h3>
+<h4 class="TML" id="Measure" aria-level="3" role="heading"><span class="secno">3.1.8 </span>Measure</h4>
 
 <p><verbatim>http://open-services.net/ns/promcode#Measure</verbatim></p>
 <p><em>Measure</em> is an RDFS class.</p>
@@ -422,7 +442,7 @@ A ManagedItemCollection resource is linked to a Project resource it belongs to. 
 
 <section typeof="bibo:Chapter" resource="#Measurement" rel="bibo:Chapter" id="measurement">
 
-<h3 class="TML" id="Measurement" aria-level="2" role="heading"><span class="secno">1.9 </span>Measurement</h3>
+<h4 class="TML" id="Measurement" aria-level="3" role="heading"><span class="secno">3.1.9 </span>Measurement</h4>
 
 <p><verbatim>http://open-services.net/ns/promcode#Measurement</verbatim></p>
 <p><em>Measurement</em> is an RDFS class.</p>
@@ -433,7 +453,7 @@ A ManagedItemCollection resource is linked to a Project resource it belongs to. 
 
 <section typeof="bibo:Chapter" resource="#Plan" rel="bibo:Chapter" id="plan">
 
-<h3 class="TML" id="Plan" aria-level="2" role="heading"><span class="secno">1.10 </span>Plan</h3>
+<h4 class="TML" id="Plan" aria-level="3" role="heading"><span class="secno">3.1.10 </span>Plan</h4>
 
 <p><verbatim>http://open-services.net/ns/promcode#Plan</verbatim></p>
 <p><em>Plan</em> is an RDFS class.</p>
@@ -445,7 +465,7 @@ A ManagedItemCollection resource is linked to a Project resource it belongs to. 
 
 <section typeof="bibo:Chapter" resource="#Project" rel="bibo:Chapter" id="project">
 
-<h3 class="TML" id="Project" aria-level="2" role="heading"><span class="secno">1.11 </span>Project</h3>
+<h4 class="TML" id="Project" aria-level="3" role="heading"><span class="secno">3.1.11 </span>Project</h4>
 
 <p><verbatim>http://open-services.net/ns/promcode#Project</verbatim></p>
 <p><em>Project</em> is an RDFS class.</p>
@@ -457,7 +477,7 @@ A Project resource also specifies the metric and the unit type of size of ScopeI
 
 <section typeof="bibo:Chapter" resource="#Report" rel="bibo:Chapter" id="report">
 
-<h3 class="TML" id="Report" aria-level="2" role="heading"><span class="secno">1.12 </span>Report</h3>
+<h4 class="TML" id="Report" aria-level="3" role="heading"><span class="secno">3.1.12 </span>Report</h4>
 
 <p><verbatim>http://open-services.net/ns/promcode#Report</verbatim></p>
 <p><em>Report</em> is an RDFS class.</p>
@@ -470,7 +490,7 @@ It is also linked to Measurement resources that represent the quality data of th
 
 <section typeof="bibo:Chapter" resource="#Risk" rel="bibo:Chapter" id="risk">
 
-<h3 class="TML" id="Risk" aria-level="2" role="heading"><span class="secno">1.13 </span>Risk</h3>
+<h4 class="TML" id="Risk" aria-level="3" role="heading"><span class="secno">3.1.13 </span>Risk</h4>
 
 <p><verbatim>http://open-services.net/ns/promcode#Risk</verbatim></p>
 <p><em>Risk</em> is an RDFS class.</p>
@@ -484,7 +504,7 @@ consequences for the project, such as a schedule delay.</p>
 
 <section typeof="bibo:Chapter" resource="#RiskCollection" rel="bibo:Chapter" id="riskcollection">
 
-<h3 class="TML" id="RiskCollection" aria-level="2" role="heading"><span class="secno">1.14 </span>RiskCollection</h3>
+<h4 class="TML" id="RiskCollection" aria-level="3" role="heading"><span class="secno">3.1.14 </span>RiskCollection</h4>
 
 <p><verbatim>http://open-services.net/ns/promcode#RiskCollection</verbatim></p>
 <p><em>RiskCollection</em> is an RDFS class.</p>
@@ -498,7 +518,7 @@ Examples are a collection of all Risk resources of the project on a specific dat
 
 <section typeof="bibo:Chapter" resource="#ScopeItem" rel="bibo:Chapter" id="scopeitem">
 
-<h3 class="TML" id="ScopeItem" aria-level="2" role="heading"><span class="secno">1.15 </span>ScopeItem</h3>
+<h4 class="TML" id="ScopeItem" aria-level="3" role="heading"><span class="secno">3.1.15 </span>ScopeItem</h4>
 
 <p><verbatim>http://open-services.net/ns/promcode#ScopeItem</verbatim></p>
 <p><em>ScopeItem</em> is an RDFS class.</p>
@@ -510,7 +530,7 @@ It defines the binding between an acquirer and a supplier for the project.</p>
 
 <section typeof="bibo:Chapter" resource="#WorkItem" rel="bibo:Chapter" id="workitem">
 
-<h3 class="TML" id="WorkItem" aria-level="2" role="heading"><span class="secno">1.16 </span>WorkItem</h3>
+<h4 class="TML" id="WorkItem" aria-level="3" role="heading"><span class="secno">3.1.16 </span>WorkItem</h4>
 
 <p><verbatim>http://open-services.net/ns/promcode#WorkItem</verbatim></p>
 <p><em>WorkItem</em> is an RDFS class.</p>
@@ -526,7 +546,7 @@ The set of all WorkItem resources in a project may form a work breakdown structu
 
 <section typeof="bibo:Chapter" resource="#actualEndDate" rel="bibo:Chapter" id="actualenddate">
 
-<h3 class="TML" id="actualEndDate" aria-level="2" role="heading"><span class="secno">1.17 </span>actualEndDate</h3>
+<h4 class="TML" id="actualEndDate" aria-level="3" role="heading"><span class="secno">3.1.17 </span>actualEndDate</h4>
 
 <p><verbatim>http://open-services.net/ns/promcode#actualEndDate</verbatim></p>
 <p><em>actualEndDate</em> is an RDF property.</p>
@@ -537,7 +557,7 @@ The set of all WorkItem resources in a project may form a work breakdown structu
 
 <section typeof="bibo:Chapter" resource="#actualSize" rel="bibo:Chapter" id="actualsize">
 
-<h3 class="TML" id="actualSize" aria-level="2" role="heading"><span class="secno">1.18 </span>actualSize</h3>
+<h4 class="TML" id="actualSize" aria-level="3" role="heading"><span class="secno">3.1.18 </span>actualSize</h4>
 
 <p><verbatim>http://open-services.net/ns/promcode#actualSize</verbatim></p>
 <p><em>actualSize</em> is an RDF property.</p>
@@ -548,7 +568,7 @@ The set of all WorkItem resources in a project may form a work breakdown structu
 
 <section typeof="bibo:Chapter" resource="#actualStartDate" rel="bibo:Chapter" id="actualstartdate">
 
-<h3 class="TML" id="actualStartDate" aria-level="2" role="heading"><span class="secno">1.19 </span>actualStartDate</h3>
+<h4 class="TML" id="actualStartDate" aria-level="3" role="heading"><span class="secno">3.1.19 </span>actualStartDate</h4>
 
 <p><verbatim>http://open-services.net/ns/promcode#actualStartDate</verbatim></p>
 <p><em>actualStartDate</em> is an RDF property.</p>
@@ -561,7 +581,7 @@ Its value is a dateTime.</p>
 
 <section typeof="bibo:Chapter" resource="#belongsTo" rel="bibo:Chapter" id="belongsto">
 
-<h3 class="TML" id="belongsTo" aria-level="2" role="heading"><span class="secno">1.20 </span>belongsTo</h3>
+<h4 class="TML" id="belongsTo" aria-level="3" role="heading"><span class="secno">3.1.20 </span>belongsTo</h4>
 
 <p><verbatim>http://open-services.net/ns/promcode#belongsTo</verbatim></p>
 <p><em>belongsTo</em> is an RDF property.</p>
@@ -574,7 +594,7 @@ This relation is used to identify which collection belongs to which project.</p>
 
 <section typeof="bibo:Chapter" resource="#collects" rel="bibo:Chapter" id="collects-1">
 
-<h3 class="TML" id="collects" aria-level="2" role="heading"><span class="secno">1.21 </span>collects</h3>
+<h4 class="TML" id="collects" aria-level="3" role="heading"><span class="secno">3.1.21 </span>collects</h4>
 
 <p><verbatim>http://open-services.net/ns/promcode#collects</verbatim></p>
 <p><em>collects</em> is an RDF property.</p>
@@ -587,7 +607,7 @@ An IssueCollection resource collects only Issue resources and a RiskCollection c
 
 <section typeof="bibo:Chapter" resource="#correspondsTo" rel="bibo:Chapter" id="correspondsto">
 
-<h3 class="TML" id="correspondsTo" aria-level="2" role="heading"><span class="secno">1.22 </span>correspondsTo</h3>
+<h4 class="TML" id="correspondsTo" aria-level="3" role="heading"><span class="secno">3.1.22 </span>correspondsTo</h4>
 
 <p><verbatim>http://open-services.net/ns/promcode#correspondsTo</verbatim></p>
 <p><em>correspondsTo</em> is an RDF property.</p>
@@ -600,7 +620,7 @@ If a new Plan resource is created, a Report resource may need to be related to t
 
 <section typeof="bibo:Chapter" resource="#identifiedBy" rel="bibo:Chapter" id="identifiedby">
 
-<h3 class="TML" id="identifiedBy" aria-level="2" role="heading"><span class="secno">1.23 </span>identifiedBy</h3>
+<h4 class="TML" id="identifiedBy" aria-level="3" role="heading"><span class="secno">3.1.23 </span>identifiedBy</h4>
 
 <p><verbatim>http://open-services.net/ns/promcode#identifiedBy</verbatim></p>
 <p><em>identifiedBy</em> is an RDF property.</p>
@@ -612,7 +632,7 @@ A Risk may be identified by one or more ManagedItem resources.</p>
 
 <section typeof="bibo:Chapter" resource="#identifiedDate" rel="bibo:Chapter" id="identifieddate">
 
-<h3 class="TML" id="identifiedDate" aria-level="2" role="heading"><span class="secno">1.24 </span>identifiedDate</h3>
+<h4 class="TML" id="identifiedDate" aria-level="3" role="heading"><span class="secno">3.1.24 </span>identifiedDate</h4>
 
 <p><verbatim>http://open-services.net/ns/promcode#identifiedDate</verbatim></p>
 <p><em>identifiedDate</em> is an RDF property.</p>
@@ -625,7 +645,7 @@ Its value is a dateTime.</p>
 
 <section typeof="bibo:Chapter" resource="#includes" rel="bibo:Chapter" id="includes-1">
 
-<h3 class="TML" id="includes" aria-level="2" role="heading"><span class="secno">1.25 </span>includes</h3>
+<h4 class="TML" id="includes" aria-level="3" role="heading"><span class="secno">3.1.25 </span>includes</h4>
 
 <p><verbatim>http://open-services.net/ns/promcode#includes</verbatim></p>
 <p><em>includes</em> is an RDF property.</p>
@@ -636,7 +656,7 @@ Its value is a dateTime.</p>
 
 <section typeof="bibo:Chapter" resource="#isPartOf" rel="bibo:Chapter" id="ispartof">
 
-<h3 class="TML" id="isPartOf" aria-level="2" role="heading"><span class="secno">1.26 </span>isPartOf</h3>
+<h4 class="TML" id="isPartOf" aria-level="3" role="heading"><span class="secno">3.1.26 </span>isPartOf</h4>
 
 <p><verbatim>http://open-services.net/ns/promcode#isPartOf</verbatim></p>
 <p><em>isPartOf</em> is an RDF property.</p>
@@ -648,7 +668,7 @@ It represents the parent and child relationship of ManagedItem resources of the 
 
 <section typeof="bibo:Chapter" resource="#measures" rel="bibo:Chapter" id="measures-1">
 
-<h3 class="TML" id="measures" aria-level="2" role="heading"><span class="secno">1.27 </span>measures</h3>
+<h4 class="TML" id="measures" aria-level="3" role="heading"><span class="secno">3.1.27 </span>measures</h4>
 
 <p><verbatim>http://open-services.net/ns/promcode#measures</verbatim></p>
 <p><em>measures</em> is an RDF property.</p>
@@ -660,7 +680,7 @@ A Measurement measures an Artifact.</p>
 
 <section typeof="bibo:Chapter" resource="#metricOfMeasure" rel="bibo:Chapter" id="metricofmeasure">
 
-<h3 class="TML" id="metricOfMeasure" aria-level="2" role="heading"><span class="secno">1.28 </span>metricOfMeasure</h3>
+<h4 class="TML" id="metricOfMeasure" aria-level="3" role="heading"><span class="secno">3.1.28 </span>metricOfMeasure</h4>
 
 <p><verbatim>http://open-services.net/ns/promcode#metricOfMeasure</verbatim></p>
 <p><em>metricOfMeasure</em> is an RDF property.</p>
@@ -672,7 +692,7 @@ It defines a metric of Measure. </p>
 
 <section typeof="bibo:Chapter" resource="#metricOfScopeItemSize" rel="bibo:Chapter" id="metricofscopeitemsize">
 
-<h3 class="TML" id="metricOfScopeItemSize" aria-level="2" role="heading"><span class="secno">1.29 </span>metricOfScopeItemSize</h3>
+<h4 class="TML" id="metricOfScopeItemSize" aria-level="3" role="heading"><span class="secno">3.1.29 </span>metricOfScopeItemSize</h4>
 
 <p><verbatim>http://open-services.net/ns/promcode#metricOfScopeItemSize</verbatim></p>
 <p><em>metricOfScopeItemSize</em> is an RDF property.</p>
@@ -684,7 +704,7 @@ It defines a metric of the size which all the ScopeItem resources in the project
 
 <section typeof="bibo:Chapter" resource="#observes" rel="bibo:Chapter" id="observes-1">
 
-<h3 class="TML" id="observes" aria-level="2" role="heading"><span class="secno">1.30 </span>observes</h3>
+<h4 class="TML" id="observes" aria-level="3" role="heading"><span class="secno">3.1.30 </span>observes</h4>
 
 <p><verbatim>http://open-services.net/ns/promcode#observes</verbatim></p>
 <p><em>observes</em> is an RDF property.</p>
@@ -696,7 +716,7 @@ One Measurement observes zero or many Measures.</p>
 
 <section typeof="bibo:Chapter" resource="#plannedEndDate" rel="bibo:Chapter" id="plannedenddate">
 
-<h3 class="TML" id="plannedEndDate" aria-level="2" role="heading"><span class="secno">1.31 </span>plannedEndDate</h3>
+<h4 class="TML" id="plannedEndDate" aria-level="3" role="heading"><span class="secno">3.1.31 </span>plannedEndDate</h4>
 
 <p><verbatim>http://open-services.net/ns/promcode#plannedEndDate</verbatim></p>
 <p><em>plannedEndDate</em> is an RDF property.</p>
@@ -709,7 +729,7 @@ Its value is a dateTime.</p>
 
 <section typeof="bibo:Chapter" resource="#plannedSize" rel="bibo:Chapter" id="plannedsize">
 
-<h3 class="TML" id="plannedSize" aria-level="2" role="heading"><span class="secno">1.32 </span>plannedSize</h3>
+<h4 class="TML" id="plannedSize" aria-level="3" role="heading"><span class="secno">3.1.32 </span>plannedSize</h4>
 
 <p><verbatim>http://open-services.net/ns/promcode#plannedSize</verbatim></p>
 <p><em>plannedSize</em> is an RDF property.</p>
@@ -720,7 +740,7 @@ Its value is a dateTime.</p>
 
 <section typeof="bibo:Chapter" resource="#plannedStartDate" rel="bibo:Chapter" id="plannedstartdate">
 
-<h3 class="TML" id="plannedStartDate" aria-level="2" role="heading"><span class="secno">1.33 </span>plannedStartDate</h3>
+<h4 class="TML" id="plannedStartDate" aria-level="3" role="heading"><span class="secno">3.1.33 </span>plannedStartDate</h4>
 
 <p><verbatim>http://open-services.net/ns/promcode#plannedStartDate</verbatim></p>
 <p><em>plannedStartDate</em> is an RDF property.</p>
@@ -733,7 +753,7 @@ Its value is a dateTime.</p>
 
 <section typeof="bibo:Chapter" resource="#producedFor" rel="bibo:Chapter" id="producedfor">
 
-<h3 class="TML" id="producedFor" aria-level="2" role="heading"><span class="secno">1.34 </span>producedFor</h3>
+<h4 class="TML" id="producedFor" aria-level="3" role="heading"><span class="secno">3.1.34 </span>producedFor</h4>
 
 <p><verbatim>http://open-services.net/ns/promcode#producedFor</verbatim></p>
 <p><em>producedFor</em> is an RDF property.</p>
@@ -745,7 +765,7 @@ Artifact resources are produced as deliverables of the scope defined by a ScopeI
 
 <section typeof="bibo:Chapter" resource="#raisedBy" rel="bibo:Chapter" id="raisedby">
 
-<h3 class="TML" id="raisedBy" aria-level="2" role="heading"><span class="secno">1.35 </span>raisedBy</h3>
+<h4 class="TML" id="raisedBy" aria-level="3" role="heading"><span class="secno">3.1.35 </span>raisedBy</h4>
 
 <p><verbatim>http://open-services.net/ns/promcode#raisedBy</verbatim></p>
 <p><em>raisedBy</em> is an RDF property.</p>
@@ -757,7 +777,7 @@ An Issue may be raised by one or more ManagedItem resources.</p>
 
 <section typeof="bibo:Chapter" resource="#raisedDate" rel="bibo:Chapter" id="raiseddate">
 
-<h3 class="TML" id="raisedDate" aria-level="2" role="heading"><span class="secno">1.36 </span>raisedDate</h3>
+<h4 class="TML" id="raisedDate" aria-level="3" role="heading"><span class="secno">3.1.36 </span>raisedDate</h4>
 
 <p><verbatim>http://open-services.net/ns/promcode#raisedDate</verbatim></p>
 <p><em>raisedDate</em> is an RDF property.</p>
@@ -770,7 +790,7 @@ Its value is a dateTime.</p>
 
 <section typeof="bibo:Chapter" resource="#representedBy" rel="bibo:Chapter" id="representedby">
 
-<h3 class="TML" id="representedBy" aria-level="2" role="heading"><span class="secno">1.37 </span>representedBy</h3>
+<h4 class="TML" id="representedBy" aria-level="3" role="heading"><span class="secno">3.1.37 </span>representedBy</h4>
 
 <p><verbatim>http://open-services.net/ns/promcode#representedBy</verbatim></p>
 <p><em>representedBy</em> is an RDF property.</p>
@@ -784,7 +804,7 @@ This person may or may not actually do the required work.</p>
 
 <section typeof="bibo:Chapter" resource="#requiredBy" rel="bibo:Chapter" id="requiredby">
 
-<h3 class="TML" id="requiredBy" aria-level="2" role="heading"><span class="secno">1.38 </span>requiredBy</h3>
+<h4 class="TML" id="requiredBy" aria-level="3" role="heading"><span class="secno">3.1.38 </span>requiredBy</h4>
 
 <p><verbatim>http://open-services.net/ns/promcode#requiredBy</verbatim></p>
 <p><em>requiredBy</em> is an RDF property.</p>
@@ -797,7 +817,7 @@ A WorkItem resource may also be required to implement the scope described by a S
 
 <section typeof="bibo:Chapter" resource="#sequenceNumber" rel="bibo:Chapter" id="sequencenumber">
 
-<h3 class="TML" id="sequenceNumber" aria-level="2" role="heading"><span class="secno">1.39 </span>sequenceNumber</h3>
+<h4 class="TML" id="sequenceNumber" aria-level="3" role="heading"><span class="secno">3.1.39 </span>sequenceNumber</h4>
 
 <p><verbatim>http://open-services.net/ns/promcode#sequenceNumber</verbatim></p>
 <p><em>sequenceNumber</em> is an RDF property.</p>
@@ -808,7 +828,7 @@ A WorkItem resource may also be required to implement the scope described by a S
 
 <section typeof="bibo:Chapter" resource="#stateOfIssue" rel="bibo:Chapter" id="stateofissue">
 
-<h3 class="TML" id="stateOfIssue" aria-level="2" role="heading"><span class="secno">1.40 </span>stateOfIssue</h3>
+<h4 class="TML" id="stateOfIssue" aria-level="3" role="heading"><span class="secno">3.1.40 </span>stateOfIssue</h4>
 
 <p><verbatim>http://open-services.net/ns/promcode#stateOfIssue</verbatim></p>
 <p><em>stateOfIssue</em> is an RDF property.</p>
@@ -820,7 +840,7 @@ The State resource defines a set of values which represent the state of an issue
 
 <section typeof="bibo:Chapter" resource="#stateOfRisk" rel="bibo:Chapter" id="stateofrisk">
 
-<h3 class="TML" id="stateOfRisk" aria-level="2" role="heading"><span class="secno">1.41 </span>stateOfRisk</h3>
+<h4 class="TML" id="stateOfRisk" aria-level="3" role="heading"><span class="secno">3.1.41 </span>stateOfRisk</h4>
 
 <p><verbatim>http://open-services.net/ns/promcode#stateOfRisk</verbatim></p>
 <p><em>stateOfRisk</em> is an RDF property.</p>
@@ -832,7 +852,7 @@ The State resource defines a set of values which represent the state of a Risk r
 
 <section typeof="bibo:Chapter" resource="#targets" rel="bibo:Chapter" id="targets-1">
 
-<h3 class="TML" id="targets" aria-level="2" role="heading"><span class="secno">1.42 </span>targets</h3>
+<h4 class="TML" id="targets" aria-level="3" role="heading"><span class="secno">3.1.42 </span>targets</h4>
 
 <p><verbatim>http://open-services.net/ns/promcode#targets</verbatim></p>
 <p><em>targets</em> is an RDF property.</p>
@@ -843,7 +863,7 @@ The State resource defines a set of values which represent the state of a Risk r
 
 <section typeof="bibo:Chapter" resource="#unitOfMeasure" rel="bibo:Chapter" id="unitofmeasure">
 
-<h3 class="TML" id="unitOfMeasure" aria-level="2" role="heading"><span class="secno">1.43 </span>unitOfMeasure</h3>
+<h4 class="TML" id="unitOfMeasure" aria-level="3" role="heading"><span class="secno">3.1.43 </span>unitOfMeasure</h4>
 
 <p><verbatim>http://open-services.net/ns/promcode#unitOfMeasure</verbatim></p>
 <p><em>unitOfMeasure</em> is an RDF property.</p>
@@ -856,7 +876,7 @@ If an acquirer sums up the same type of measures in a report, the value should b
 
 <section typeof="bibo:Chapter" resource="#unitOfScopeItemSize" rel="bibo:Chapter" id="unitofscopeitemsize">
 
-<h3 class="TML" id="unitOfScopeItemSize" aria-level="2" role="heading"><span class="secno">1.44 </span>unitOfScopeItemSize</h3>
+<h4 class="TML" id="unitOfScopeItemSize" aria-level="3" role="heading"><span class="secno">3.1.44 </span>unitOfScopeItemSize</h4>
 
 <p><verbatim>http://open-services.net/ns/promcode#unitOfScopeItemSize</verbatim></p>
 <p><em>unitOfScopeItemSize</em> is an RDF property.</p>
@@ -868,7 +888,7 @@ It defines a unit of size which all the ScopeItem resources refer to in the proj
 
 <section typeof="bibo:Chapter" resource="#valueOfMeasure" rel="bibo:Chapter" id="valueofmeasure">
 
-<h3 class="TML" id="valueOfMeasure" aria-level="2" role="heading"><span class="secno">1.45 </span>valueOfMeasure</h3>
+<h4 class="TML" id="valueOfMeasure" aria-level="3" role="heading"><span class="secno">3.1.45 </span>valueOfMeasure</h4>
 
 <p><verbatim>http://open-services.net/ns/promcode#valueOfMeasure</verbatim></p>
 <p><em>valueOfMeasure</em> is an RDF property.</p>
@@ -883,8 +903,9 @@ It defines a unit of size which all the ScopeItem resources refer to in the proj
 
 </section>
 
+</section>
 <section id="conformance" class="level1" typeof="bibo:Chapter" resource="#conformance" rel="bibo:Chapter">
-<!--OddPage--><h2 aria-level="1" role="heading" id="h2_conformance"><span class="secno">2. </span>Conformance</h2>
+<!--OddPage--><h2 aria-level="1" role="heading" id="h2_conformance"><span class="secno">4. </span>Conformance</h2>
 <p>
 PROMCODE servers <em class="rfc2119" title="MUST">MUST</em> follow the constraints defined here where required, and with the meanings defined here.
 </p>
@@ -894,4 +915,9 @@ PROMCODE servers <em class="rfc2119" title="MAY">MAY</em> provide additional con
 </section>
 
 
-</body></html>
+<section id="references" class="appendix" typeof="bibo:Chapter" resource="#references" rel="bibo:Chapter"><!--OddPage--><h2 aria-level="1" role="heading" id="h2_references"><span class="secno">Appendix A. </span>References</h2><section id="normative-references" typeof="bibo:Chapter" resource="#normative-references" rel="bibo:Chapter"><h3 aria-level="2" role="heading" id="h3_normative-references"><span class="secno">A.1 </span>Normative references</h3><dl class="bibliography" about=""><dt id="bib-HTTP11">[HTTP11]</dt><dd rel="dcterms:requires">R. Fielding, Ed.; J. Reschke, Ed.. <a href="https://httpwg.org/specs/rfc7230.html"><cite>Hypertext Transfer Protocol (HTTP/1.1): Message Syntax and Routing</cite></a>. June 2014. Proposed Standard. URL: <a href="https://httpwg.org/specs/rfc7230.html">https://httpwg.org/specs/rfc7230.html</a>
+</dd><dt id="bib-LDP">[LDP]</dt><dd rel="dcterms:requires">Steve Speicher; John Arwe; Ashok Malhotra. <a href="https://www.w3.org/TR/ldp/"><cite> Linked Data Platform 1.0</cite></a>. 26 February 2015. W3C Recommendation. URL: <a href="https://www.w3.org/TR/ldp/">https://www.w3.org/TR/ldp/</a>
+</dd><dt id="bib-OSLCCore3">[OSLCCore3]</dt><dd rel="dcterms:requires">Jim Amsden; Martin Sarabura. <a href="http://tools.oasis-open.org/version-control/browse/wsvn/oslc-core/trunk/specs/oslc-core.html"><cite>OSLC Core 3.0</cite></a>. URL: <a href="http://tools.oasis-open.org/version-control/browse/wsvn/oslc-core/trunk/specs/oslc-core.html">http://tools.oasis-open.org/version-control/browse/wsvn/oslc-core/trunk/specs/oslc-core.html</a>
+</dd><dt id="bib-WEBARCH">[WEBARCH]</dt><dd rel="dcterms:requires">Ian Jacobs; Norman Walsh. <a href="https://www.w3.org/TR/webarch/"><cite>Architecture of the World Wide Web, Volume One</cite></a>. 15 December 2004. W3C Recommendation. URL: <a href="https://www.w3.org/TR/webarch/">https://www.w3.org/TR/webarch/</a>
+</dd><dt id="bib-rdf-schema">[rdf-schema]</dt><dd rel="dcterms:requires">Dan Brickley; Ramanathan Guha. <a href="https://www.w3.org/TR/rdf-schema/"><cite>RDF Schema 1.1</cite></a>. 25 February 2014. W3C Recommendation. URL: <a href="https://www.w3.org/TR/rdf-schema/">https://www.w3.org/TR/rdf-schema/</a>
+</dd></dl></section></section></body></html>
