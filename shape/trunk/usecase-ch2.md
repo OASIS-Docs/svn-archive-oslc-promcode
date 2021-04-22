@@ -3,28 +3,27 @@
 
 This chapter describes one implementation that uses LDPC that accepts POST operations to create resources and that supports dynamic service discovery. Known existing implementations so far follow the implementation described here.
 
+## Containers
+
 The implementation introduces an LDP container for each PROMCODE resource type. Therefore, the following containers are implemented.
 
 *ProjectContainer,  ScopeItemContainer,  WorkItemContainer, ArtifactContainer,  MeasureContainer,  MeasurementContainer, RiskContainer, IssueContainer, RiskCollectionContainer,   IssueCollectionContainer, PlanContainer*, and  *ReportContainer.* 
 
-There is no container for *ManagedItem* and *ManagedItemCollection*, since they are abstract types that define common attributes and properties for their subclass resource types.
+For class X, XContainer, the container for X, is defined with the following resource shape.
 
-ProjectContainer is defined with the following shape.
 
-### ProjectContainer
-
-A `ProjectContainer` resource is a container for a resource type `Project`
-resources. A `Project` resource can be created by sending an `HTTP POST` request 
-to a `ProjectContainer` resource.
-
-<div title='Shape of ProjectContainer' 
- data-include='./projectcontainershape.ttl' 
+<div title='Shape of XContainer' 
+ data-include='./Xcontainershape.ttl' 
  data-oninclude='shapeToSpec' 
  data-include-sync='true' 
  data-include-replace='true' 
  data-include-format='html'></div> 
 
-All other containers are defined with the similar shape content. 
+A resource of X can be created by sending an `HTTP POST` request 
+to the `XContainer` resource.
+
+There is no container for *ManagedItem* and *ManagedItemCollection*, since they are abstract types that define common attributes and properties for their subclass resource types.
+
 
 
 ## Service Discovery
@@ -36,33 +35,33 @@ Theimplementation supports the dynamic resource discovery, namely the dynamic in
 
 ### Root Resource
 
- <p class="conformance" strength="MUST"> 
-[ProjectContainer](#projectcontainer) resource as a root resource in the implementation. The [ProjectContainer] resource is the  [LDP Container](http://www.w3.org/TR/ldp/#ldpc) for [Project](#project-1) resources. 
+<p class="conformance" strength="MUST"> 
+The ProjectContainer resource serves as a root resource for the implementation. The ProjectContainer resource is an [LDP Container](http://www.w3.org/TR/ldp/#ldpc) for Project resources. 
 </p>
 
 
-### LDP Containers
+### Links among containers and PROMCODE resources
 
  <p class="conformance" strength="MUST"> 
-When the implementation uses the dynamic incremental discovery, it MUST provide a LDP container for each domain resource it supports. 
+When the implementation uses the dynamic incremental discovery, it MUST provide a container resource for each PROMCODE resource it supports. 
 </p>
 
-The diagram below illustrates the LDP containers and relationships with the PROMCODE resources.
+The diagram below illustrates the containers and relationships with the PROMCODE resources.
 
 <figure id="fig-containers">
 <img src="img/containers.png" width="80%"/>
 <figcaption>PROMCODE LDP Containers</figcaption>
 </figure>
 
-Black boxes are domain resources and orange boxes are LDP container resources.
-To support this figure, ProjectContainer has additional properties. The implementation add a property such as <code>planContainer</code> to link to the container that supports the resources of that type such as <code>Plan</code> resource.
+Black boxes are domain resources and orange boxes are the container resources.
+To enable the relationships, a project resource needs to have a property to link it to the container for resources of type that is implemented in the project. For example, if an implementation of a project supports plan resources, the project resource has a property <code>planContainer</code> to link the resource to <code>PlanContainer</code> resource.
 
 <!--
 In addition to these resource shapes, there are two additional resource shape definitions: [ManagedItem](#manageditem) and [ManagedItemCollection](#manageditemcollection). These are used only as resource shapes that abstract common properties of other resource shapes.  Therefore, Fig. 7 does not contain these "abstract" resources.
 -->
 
 
-All PROMCODE LDP containers MUST be [LDP Basic Containers](http://www.w3.org/TR/ldp/#ldpbc).
+In the sample implementation, it is assumed that all containers are implemented as [LDP Basic Containers](http://www.w3.org/TR/ldp/#ldpbc).
 
 
 ### Discovery
