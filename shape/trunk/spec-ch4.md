@@ -12,7 +12,7 @@ and SHOULD follow all the guidelines and recommendations in both of these specif
 </p>
 
  <p class="conformance" strength="MUST, SHOULD"> 
-A PROMCODE server MUST implement the domain vocabulary defined in [](#vocabulary-details) of this specification with the exception of two abstract classes `ManagedItem` and `ManagedItemCollection`.
+A PROMCODE server MUST implement the vocabulary defined in [](#vocabulary-terms-and-constraints) of this specification with the exception of two abstract classes `ManagedItem` and `ManagedItemCollection`.
 </p>
 
 
@@ -314,3 +314,6 @@ A PROMCODE server SHOULD support Creation Factories and list them in the Service
 A PROMCODE Server SHOULD support query capabilities, as defined by [[!OSLCCore3]]. Servers MAY also provide <code>oslc:ResourceShape</code> on <code>oslc:QueryCapability</code> resources as defined by [[!OSLC-Shapes]]. 
 </p>
 
+# Vocabulary Terms and Constraints
+
+<a href="https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/vocab.html"> OSLC PROMCODE Version 1: Part 2 Vocabulary </a> defines the vocabulary terms and constraints for OSLC PROMCODE resources. These terms and constraints are specified according to [[!OSLC-Vocabulary]].  <a href="https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/shape.html"> OSLC PROMCODE Version 1: Part 3 Constraints </a> defines the constraints for OSLC resources based on [[!OSLC-Shapes]].
