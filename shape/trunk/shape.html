@@ -1,20 +1,17 @@
 <!DOCTYPE html>
 <html dir="ltr" typeof="bibo:Document oasis:WD" about="" property="dcterms:language" content="en" lang="en">
 <head>
+<base href="https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs02/promcode-shapes.html">
+<meta name="description" content="This document describes the definitions of the OSLC PROMCODE Shape Resources.">
   <meta charset="utf-8">
   <meta name="generator" content="pandoc">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-  <title>OSLC PROMCODE Version 1.0 Part 3 : Constraints</title>
+  <title>OSLC PROMCODE Version 1.0. Part 3: Constraints</title>
   <style type="text/css">code{white-space: pre;}</style>
   <!--[if lt IE 9]>
     <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
   <![endif]-->
-  
-  
-  <link rel="stylesheet" type="text/css" href="styles/oslc-styles.css">
-  <link rel="stylesheet" type="text/css" href="styles/table-styles.css">
-  <link rel="stylesheet" type="text/css" href="styles/definition-styles.css">
-  
+    
   
 <style>/*****************************************************************
  * ReSpec 3 CSS
@@ -26,6 +23,8 @@ em.rfc2119 {
     text-transform:     lowercase;
     font-variant:       small-caps;
     font-style:         normal;
+    font-weight:        bold;
+    font-size:          105%;
     color:              #900;
 }
 
@@ -131,74 +130,97 @@ table.simple {
         display: none;
     }
 }
-</style><link rel="stylesheet" href="https://www.oasis-open.org/spectools/css/spec.css"><link rel="stylesheet" href="https://ndjc.github.io/respec/js/oasis/css/default.css"><!--[if lt IE 9]><script src='https://www.w3.org/2008/site/js/html5shiv.js'></script><![endif]--></head>
+</style><link rel="stylesheet" href="https://docs.oasis-open.org/templates/css/spec-2020.css"><link rel="stylesheet" href="https://ndjc.github.io/respec/js/oasis/css/default.css"><!--[if lt IE 9]><script src='https://www.w3.org/2008/site/js/html5shiv.js'></script><![endif]--></head>
 <body class="h-entry" role="document" id="respecDocument"><div class="head" role="contentinfo" id="respecHeader">
   <p class="logo">
     
-      <a href="https://www.oasis-open.org/"><img src="http://docs.oasis-open.org/templates/OASISLogo.jpg" alt="OASIS" width="203" height="54" border="0"></a>
-      </p><hr>
+      <a href="https://www.oasis-open.org/"><img src="https://docs.oasis-open.org/templates/OASISLogo-v3.0.png" alt="OASIS" width="306" height="63" border="0"></a>
+      </p>
+	  <hr style="page-break-before: avoid" />
     
   <p></p>
-  <h1 class="title" id="title" property="dcterms:title">OSLC PROMCODE Version 1.0 Part 3 : Constraints</h1>
+  <h1 class="title" id="title" property="dcterms:title">OSLC PROMCODE Version 1.0. Part 3: Constraints</h1>
+  <h2>Committee Specification Draft</h2>
+
   
-  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2021-04-30T02:56:18.000Z" id="x30-april-2021"><time class="dt-published" datetime="2021-04-30">30 April 2021</time></h2>
-  <dl>
-    <dt><span class="loc-heading" style="font-size: 125%">Specification URIs</span></dt>
-  </dl>
-  <dl>
+  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2021-04-30T02:56:18.000Z" id="x30-april-2021"><time class="dt-published" datetime="2021-04-30">10 November 2021</time></h2>
     
-      <br><dt class="loc-heading">This version:</dt>
-      <dd><a class="u-url" href="https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/shape.html">https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/shape.html</a> (Authoritative)<br>
-      <a class="u-url" href="https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/shape.pdf">https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/shape.pdf</a></dd>
-        
-      <br><dt class="loc-heading">Latest version:</dt>
-      <dd>none</dd>
-    
+      <br><dt class="loc-heading">This stage:</dt>
+      <a href="https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs02/promcode-shapes.html">https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs02/promcode-shapes.html</a> (Authoritative)<br>
+	  <a href="https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs02/promcode-shapes.pdf">https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs02/promcode-shapes.pdf</a></p>
+	  
+       <br><dt class="loc-heading">Previous stage:</dt>
+      <a href="https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs01/promcode-shapes.html">https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs01/promcode-shapes.html</a> (Authoritative)<br>
+	  <a href="https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs01/promcode-shapes.pdf">https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs01/promcode-shapes.pdf</a></p>
+	  
+      <br><dt class="loc-heading">Latest stage:</dt>
+      <a href="https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/promcode-shapes.html">https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/promcode-shapes.html</a> (Authoritative)<br>
+	  <a href="https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/promcode-shapes.pdf">https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/promcode-shapes.pdf</a></p>
     
       <br><dt class="loc-heading">Latest editor's draft:</dt>
-      <dd><a href="http://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/spec.html">http://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/spec.html</a></dd>
-    
-    
-    
+       <a href="http://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/shape.html">http://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/shape.html</a><br>
     
       <br><dt class="loc-heading">Technical Committee:</dt>
-      <dd><a href="https://www.oasis-open.org/committees/tc_home.php?wg_abbrev=oslc-promcode">OASIS OSLC PROMCODE TC</a></dd>
+       <a href="https://www.oasis-open.org/committees/tc_home.php?wg_abbrev=oslc-promcode">OASIS OSLC Lifecycle Integration for Project Management of Contracted Delivery (OSLC PROMCODE) TC</a><br>
     
-    
-    <br><dt class="loc-heading">Editors:</dt>
-    <dd class="p-author h-card vcard" rel="bibo:editor" inlist=""><span typeof="foaf:Person"><span property="foaf:name" class="p-name fn">Mikio Aoyama</span> (<span class="ed_mailto"><a class="u-email email" rel="foaf:mbox" href="mailto:amikio@nanzan.jp">amikio@nanzan.jp</a></span>), <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="http://www.nanzan-u.ac.jp">Nanzan University</a></span>
-</dd>
-<dd class="p-author h-card vcard" rel="bibo:editor" inlist=""><span typeof="foaf:Person"><span property="foaf:name" class="p-name fn">Yoshio Horiuchi</span> (<span class="ed_mailto"><a class="u-email email" rel="foaf:mbox" href="mailto:hoy@jp.ibm.com">hoy@jp.ibm.com</a></span>), <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="http://ibm.com/">IBM</a></span>
-</dd>
-<dd class="p-author h-card vcard" rel="bibo:editor" inlist=""><span typeof="foaf:Person"><span property="foaf:name" class="p-name fn">Tom Kamimura</span> (<span class="ed_mailto"><a class="u-email email" rel="foaf:mbox" href="mailto:tomk@nanzan.jp">tomk@nanzan.jp</a></span>), <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="http://www.nanzan-u.ac.jp">Nanzan University</a></span>
-</dd>
-<dd class="p-author h-card vcard" rel="bibo:editor" inlist=""><span typeof="foaf:Person"><span property="foaf:name" class="p-name fn">Shinji Matsuoka</span> (<span class="ed_mailto"><a class="u-email email" rel="foaf:mbox" href="mailto:matuoka.sinji@jp.fujitsu.com">matuoka.sinji@jp.fujitsu.com</a></span>), <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="https://www.fujitsu.com/">Fujitsu Limited</a></span>
-</dd>
-<dd class="p-author h-card vcard" rel="bibo:editor" inlist=""><span typeof="foaf:Person"><span property="foaf:name" class="p-name fn">Shigeaki Matsumoto</span> (<span class="ed_mailto"><a class="u-email email" rel="foaf:mbox" href="mailto:shigeaki.m@nec.com">shigeaki.m@nec.com</a></span>), <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="http://www.nec.com/">NEC Corporation</a></span>
-</dd>
-<dd class="p-author h-card vcard" rel="bibo:editor" inlist=""><span typeof="foaf:Person"><span property="foaf:name" class="p-name fn">Masaki Wakao</span> (<span class="ed_mailto"><a class="u-email email" rel="foaf:mbox" href="mailto:wakao@jp.ibm.com">wakao@jp.ibm.com</a></span>), <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="http://ibm.com/">IBM</a></span>
-</dd>
-<dd class="p-author h-card vcard" rel="bibo:editor" inlist=""><span typeof="foaf:Person"><span property="foaf:name" class="p-name fn">Kazuo Yabuta</span> (<span class="ed_mailto"><a class="u-email email" rel="foaf:mbox" href="mailto:yabuta@nanzan.jp">yabuta@nanzan.jp</a></span>), <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="http://www.nanzan-u.ac.jp">Nanzan University</a></span>
-</dd>
-<dd class="p-author h-card vcard" rel="bibo:editor" inlist=""><span typeof="foaf:Person"><span property="foaf:name" class="p-name fn">Hiroyuki Yoshida</span> (<span class="ed_mailto"><a class="u-email email" rel="foaf:mbox" href="mailto:yhryuki@nanzan-u.ac.jp">yhryuki@nanzan-u.ac.jp</a></span>), <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="http://www.nanzan-u.ac.jp">Nanzan University</a></span>
-</dd>
+<!-- Chairs section added - pk -->
+    <br><dt class="loc-heading">Chair:</dt>
+ Tom Kamimura  ( <a class="u-email email" rel="foaf:mbox" href="mailto:tomk@nanzan.jp">tomk@nanzan.jp</a> ), <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="http://www.nanzan-u.ac.jp">Nanzan University</a><br>
 
     
-    
-    
-    
-    
-    
-    <br><dt class="loc-heading">Abstract:</dt>
-    <dd>
-This document describes the definitions of the OSLC PROMCODE Shape Resources utilizing the OSLC Core Shape Resources. Implementations may use these shapes resources as a basis for their work, providing their own property additions and additional constraints on OSLC defined properties.
-</dd>
-    <br><dt class="loc-heading">Status:</dt>
-    <dd>
-  
-      This document was last revised or approved by the <a href="https://www.oasis-open.org/committees/tc_home.php?wg_abbrev=oslc-promcode">OASIS OSLC PROMCODE TC</a> on the above date.
+    <br><dt class="loc-heading">Editors:</dt>
+     Mikio Aoyama  ( <a class="u-email email" rel="foaf:mbox" href="mailto:amikio@nanzan.jp">amikio@nanzan.jp</a> ), <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="http://www.nanzan-u.ac.jp">Nanzan University</a> 
+<br>
+ Yoshio Horiuchi  ( <a class="u-email email" rel="foaf:mbox" href="mailto:hoy@jp.ibm.com">hoy@jp.ibm.com</a> ), <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="http://ibm.com/">IBM</a> 
+<br>
+ Tom Kamimura  ( <a class="u-email email" rel="foaf:mbox" href="mailto:tomk@nanzan.jp">tomk@nanzan.jp</a> ), <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="http://www.nanzan-u.ac.jp">Nanzan University</a> 
+<br>
+ Shinji Matsuoka  ( <a class="u-email email" rel="foaf:mbox" href="mailto:matuoka.sinji@jp.fujitsu.com">matuoka.sinji@jp.fujitsu.com</a> ), <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="https://www.fujitsu.com/">Fujitsu Limited</a> 
+<br>
+ Shigeaki Matsumoto  ( <a class="u-email email" rel="foaf:mbox" href="mailto:shigeaki.m@nec.com">shigeaki.m@nec.com</a> ), <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="http://www.nec.com/">NEC Corporation</a> 
+<br>
+ Masaki Wakao  ( <a class="u-email email" rel="foaf:mbox" href="mailto:wakao@jp.ibm.com">wakao@jp.ibm.com</a> ), <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="http://ibm.com/">IBM</a> 
+<br>
+ Kazuo Yabuta  ( <a class="u-email email" rel="foaf:mbox" href="mailto:yabuta@nanzan.jp">yabuta@nanzan.jp</a> ), <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="http://www.nanzan-u.ac.jp">Nanzan University</a> 
+<br>
+ Hiroyuki Yoshida  ( <a class="u-email email" rel="foaf:mbox" href="mailto:yhryuki@nanzan-u.ac.jp">yhryuki@nanzan-u.ac.jp</a> ), <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="http://www.nanzan-u.ac.jp">Nanzan University</a> 
+<br>
+
+<br>
+<dt class="loc-heading" id="AdditionalArtifacts">
+Additional artifacts:
+</dt>
+<p>This specification is one component of a Work Product that also includes:</p>
+
+<ul>
+<li><i>OSLC PROMCODE Version 1.0. Part 1: Specification</i>. <a href="https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs02/promcode-spec.html">https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs02/promcode-spec.html</a>.<br>
+</li>
+<li><i>OSLC PROMCODE Version 1.0. Part 2: Vocabulary</i>. <a href="https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs02/promcode-vocab.html">https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs02/promcode-vocab.html</a>. <br>
+</li>
+<li><i>OSLC PROMCODE Version 1.0. Part 3: Constraints</i> (this document). <a href="https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs02/promcode-shapes.html">https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs02/promcode-shapes.html</a>.<br>
+</li>
+<li>Machine-readable vocabulary terms: <a href="https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs02/promcode-vocab.ttl">https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs02/promcode-vocab.ttl</a>.<br>
+</li>
+<li>Machine-readable constraints: <a href="https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs02/promcode-shapes.ttl">https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs02/promcode-shapes.ttl</a>.</p></li>
+</ul>
+
+<dt class="loc-heading">
+Related work:
+</dt>
+<p>This document is related to:</p>
+
+<ul>
+<li><i>OSLC PROMCODE Use Cases Version 1.0.</i> Edited by Mikio Aoyama, Yoshio Horiuchi, Tom Kamimura, Shinji Matsuoka, Shigeaki Matsumoto, Masaki Wakao, Kazuo Yabuta, and Hiroyuki Yoshida. Latest stage: <a href="https://docs.oasis-open.org/oslc-promcode/usecase/v1.0/usecase-v1.0.html">https://docs.oasis-open.org/oslc-promcode/usecase/v1.0/usecase-v1.0.html</a>.</li>
+</ul>    
+<dt class="loc-heading">Abstract:</dt>
+     
+<p>This document describes the definitions of the OSLC PROMCODE Shape Resources utilizing the OSLC Core Shape Resources. Implementations may use these shapes resources as a basis for their work, providing their own property additions and additional constraints on OSLC defined properties.</p>
+
+    <dt class="loc-heading">Status:</dt>
+     
+      This document was last revised or approved by the <a href="https://www.oasis-open.org/committees/tc_home.php?wg_abbrev=oslc-promcode">OASIS OSLC Lifecycle Integration for Project Management of Contracted Delivery (OSLC PROMCODE) TC</a> on the above date.
       The level of approval is also listed above.
-      Check the “Latest version” location noted above for possible later revisions of this document.
+      Check the “Latest stage” location noted above for possible later revisions of this document.
       Any other numbered Versions and other technical work produced by the Technical Committee (TC) are listed at
       <a href="https://www.oasis-open.org/committees/tc_home.php?wg_abbrev=oslc-promcode#technical">
       https://www.oasis-open.org/committees/tc_home.php?wg_abbrev=oslc-promcode#technical</a>.
@@ -210,7 +232,7 @@ This document describes the definitions of the OSLC PROMCODE Shape Resources uti
       <a href="https://www.oasis-open.org/committees/oslc-promcode/">https://www.oasis-open.org/committees/oslc-promcode/</a>.
     </p>
     <p>
-      This specification is being provided under the <a href="https://www.oasis-open.org/policies-guidelines/ipr#RF-on-Limited-Mode">RF on Limited Terms</a> Mode of the <a href="https://www.oasis-open.org/policies-guidelines/ipr">OASIS IPR Policy</a>, the mode chosen when the Technical Committee was established. For information on whether any patents have been disclosed that may be essential to implementing this specification,
+      This specification is provided under the <a href="https://www.oasis-open.org/policies-guidelines/ipr#RF-on-Limited-Mode">RF on Limited Terms</a> Mode of the <a href="https://www.oasis-open.org/policies-guidelines/ipr">OASIS IPR Policy</a>, the mode chosen when the Technical Committee was established. For information on whether any patents have been disclosed that may be essential to implementing this specification,
       and any offers of patent licensing terms, please refer to the Intellectual Property Rights section of the TC’s web page
       (<a href="https://www.oasis-open.org/committees/oslc-promcode/ipr.php">https://www.oasis-open.org/committees/oslc-promcode/ipr.php</a>).
     </p>
@@ -218,38 +240,18 @@ This document describes the definitions of the OSLC PROMCODE Shape Resources uti
     <p>
       Note that any machine-readable content (<a href="https://www.oasis-open.org/policies-guidelines/tc-process#wpComponentsCompLang">Computer Language Definitions</a>) declared Normative for this Work Product is provided in separate plain text files. In the event of a discrepancy between any such plain text file and display content in the Work Product's prose narrative document(s), the content in the separate plain text file prevails.
     </p>
-    
 
-    
-    
-    
-  
-
-</dd>
-    
-  </dl>
-  
-  
-  
-
-
-</div>
-<br>
-<dt class="loc-heading">
-Additional documents:
-</dt>
-<p>This specification is one component of a Work Product that also includes:</p>
-<ul>
-<li>OSLC PROMCODE Version 1.0. Part 1: Specification <a href="https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/spec.html"> https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/spec.html </a></li>
-<li>OSLC PROMCODE Version 1.0. Part 2: Vocabulary <a href="https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/vocab.html"> https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/vocab.html </a></li>
-<li>OSLC PROMCODE Version 1.0. Part 3: Constraints (this document) <a href="https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/shape.html"> https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/shape.html </a></li>
-<li>OSLC PROMCODE Version 1.0. Part 4: Machine Readable Vocabulary Terms <a href="https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/promcode-vocab.ttl"> https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/promcode-vocab.ttl </a></li>
-<li>OSLC PROMCODE Version 1.0. Part 5: Machine Readable Constraints <a href="https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/promcode-shapes.ttl"> https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/promcode-shapes.ttl </a></li>
-</ul>
-<p>
-There is an informative document that shows how PROMCODE model can be used in a typical contract software delivery. The document describes typical project management activities using use cases and use case scenarios of the OASIS PROMCODE model. It also describes detailed flow of activities. The document is titled "OSLC PROMCODE: Use case, Scenarios and System Flows of a Sample Implementation", and can be accessed at <a href="http://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/usecase.html">http://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/usecase.html</a>.
-</p>
-
+    <dt class="loc-heading">Citation format:</dt>
+    When referencing this specification, the following citation format should be used:
+    <p>
+    <span class="citationLabel"><strong>[OSLC-PROMCODE-v1.0-Shapes]</strong></span><br>
+    <span class="citationTitle">OSLC PROMCODE Version 1.0. Part 3: Constraints</span>.
+    Edited by Mikio Aoyama, Yoshio Horiuchi, Tom Kamimura, Shinji Matsuoka, Shigeaki Matsumoto, Masaki Wakao, Kazuo Yabuta, and Hiroyuki Yoshida.
+    10 November 2021.
+    OASIS Committee Specification 02.
+     <a class="u-url" href="https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs02/promcode-shapes.html">https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs02/promcode-shapes.html</a>.
+     Latest stage: <a href="https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/promcode-shapes.html">https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/promcode-shapes.html</a>.
+    </p>
 
 <hr>
 
@@ -330,10 +332,11 @@ for above guidance.</p>
       <p></p>
   
 
-<hr><section id="toc"><h2 class="introductory" aria-level="1" role="heading" id="h2_toc">Table of Contents</h2><ul class="toc" role="directory" id="respecContents"><li class="tocline"><a href="#introduction" class="tocxref"><span class="secno">1. </span>Introduction</a><ul class="toc"><li class="tocline"><a href="#terminology" class="tocxref"><span class="secno">1.1 </span>Terminology</a></li><li class="tocline"><a href="#conventions" class="tocxref"><span class="secno">1.2 </span>Typographical Conventions and Use of RFC Terms</a></li></ul></li><li class="tocline"><a href="#resource-constrains" class="tocxref"><span class="secno">2. </span>Resource Constrains</a><ul class="toc"><li class="tocline"><a href="#artifact" class="tocxref"><span class="secno">2.1 </span>Artifact</a></li><li class="tocline"><a href="#issuecollection" class="tocxref"><span class="secno">2.2 </span>IssueCollection</a></li><li class="tocline"><a href="#issue" class="tocxref"><span class="secno">2.3 </span>Issue</a></li><li class="tocline"><a href="#manageditemcollection" class="tocxref"><span class="secno">2.4 </span>ManagedItemCollection</a></li><li class="tocline"><a href="#manageditem" class="tocxref"><span class="secno">2.5 </span>ManagedItem</a></li><li class="tocline"><a href="#measure" class="tocxref"><span class="secno">2.6 </span>Measure</a></li><li class="tocline"><a href="#measurement" class="tocxref"><span class="secno">2.7 </span>Measurement</a></li><li class="tocline"><a href="#plan" class="tocxref"><span class="secno">2.8 </span>Plan</a></li><li class="tocline"><a href="#project" class="tocxref"><span class="secno">2.9 </span>Project</a></li><li class="tocline"><a href="#report" class="tocxref"><span class="secno">2.10 </span>Report</a></li><li class="tocline"><a href="#riskcollection" class="tocxref"><span class="secno">2.11 </span>RiskCollection</a></li><li class="tocline"><a href="#risk" class="tocxref"><span class="secno">2.12 </span>Risk</a></li><li class="tocline"><a href="#scopeitem" class="tocxref"><span class="secno">2.13 </span>ScopeItem</a></li><li class="tocline"><a href="#workitem" class="tocxref"><span class="secno">2.14 </span>WorkItem</a></li></ul></li><li class="tocline"><a href="#conformance" class="tocxref"><span class="secno">3. </span>Conformance</a></li><li class="tocline"><a href="#references" class="tocxref"><span class="secno">Appendix A. </span>References</a><ul class="toc"><li class="tocline"><a href="#normative-references" class="tocxref"><span class="secno">A.1 </span>Normative references</a></li></ul></li></ul></section>
+<hr><section id="toc"><h2 class="introductory" aria-level="1" role="heading" id="h2_toc">Table of Contents</h2><ul class="toc" role="directory" id="respecContents"><li class="tocline"><a href="#introduction" class="tocxref"><span class="secno">1. </span>Introduction</a><ul class="toc"><li class="tocline"><a href="#terminology" class="tocxref"><span class="secno">1.1 </span>Terminology</a></li><li class="tocline"><a href="#conventions" class="tocxref"><span class="secno">1.2 </span>Typographical Conventions and Use of RFC Terms</a></li></ul></li><li class="tocline"><a href="#resource-constraints" class="tocxref"><span class="secno">2. </span>Resource Constraints</a><ul class="toc"><li class="tocline"><a href="#Artifact" class="tocxref"><span class="secno">2.1 </span>Artifact</a></li><li class="tocline"><a href="#IssueCollection" class="tocxref"><span class="secno">2.2 </span>IssueCollection</a></li><li class="tocline"><a href="#Issue" class="tocxref"><span class="secno">2.3 </span>Issue</a></li><li class="tocline"><a href="#ManagedItemCollection" class="tocxref"><span class="secno">2.4 </span>ManagedItemCollection</a></li><li class="tocline"><a href="#ManagedItem" class="tocxref"><span class="secno">2.5 </span>ManagedItem</a></li><li class="tocline"><a href="#Measure" class="tocxref"><span class="secno">2.6 </span>Measure</a></li><li class="tocline"><a href="#Measurement" class="tocxref"><span class="secno">2.7 </span>Measurement</a></li><li class="tocline"><a href="#Plan" class="tocxref"><span class="secno">2.8 </span>Plan</a></li><li class="tocline"><a href="#Project" class="tocxref"><span class="secno">2.9 </span>Project</a></li><li class="tocline"><a href="#Report" class="tocxref"><span class="secno">2.10 </span>Report</a></li><li class="tocline"><a href="#RiskCollection" class="tocxref"><span class="secno">2.11 </span>RiskCollection</a></li><li class="tocline"><a href="#Risk" class="tocxref"><span class="secno">2.12 </span>Risk</a></li><li class="tocline"><a href="#ScopeItem" class="tocxref"><span class="secno">2.13 </span>ScopeItem</a></li><li class="tocline"><a href="#WorkItem" class="tocxref"><span class="secno">2.14 </span>WorkItem</a></li></ul></li><li class="tocline"><a href="#conformance" class="tocxref"><span class="secno">3. </span>Conformance</a></li><li class="tocline"><a href="#references" class="tocxref"><span class="secno">Appendix A. </span>References</a><ul class="toc"><li class="tocline"><a href="#normative-references" class="tocxref"><span class="secno">A.1 </span>Normative references</a></li></ul></li></ul></section>
+<hr>
 <section id="introduction" class="level2 informative" typeof="bibo:Chapter" resource="#introduction" rel="bibo:Chapter">
 <!--OddPage--><h2 aria-level="1" role="heading" id="h2_introduction"><span class="secno">1. </span>Introduction</h2><p><em>This section is non-normative.</em></p>
-<p>This specification describes the resource shapes for OSLC PROMCODE resources. PROMMCODE introduces the collection of fourteen classes and each resource shape defined in this document corresponds to a class in the collection. Two classes in the collection are used as "abstract" classes. These are <code>ManagedItem</code> and <code>ManagedItemCollection</code>. The resource shape for <code>ManagedItem</code> is a resource that defines common properties of <code>ScopeItem</code>, <code>WorkItem</code>, <code>Artifact</code>, <code>Issue</code> and <code>Risk</code>, and the resource shape for <code>ManagedItemCollection</code> abstracts common properties of <code>Plan</code>, <code>Report</code>, <code>RiskCollection</code> and <code>IssueCollection</code>.</p>
+<p>This specification describes the resource shapes for OSLC PROMCODE resources. PROMCODE introduces the collection of fourteen classes and each resource shape defined in this document corresponds to a class in the collection. Two classes in the collection are used as "abstract" classes. These are <code>ManagedItem</code> and <code>ManagedItemCollection</code>. The resource shape for <code>ManagedItem</code> is a resource that defines common properties of <code>ScopeItem</code>, <code>WorkItem</code>, <code>Artifact</code>, <code>Issue</code> and <code>Risk</code>, and the resource shape for <code>ManagedItemCollection</code> abstracts common properties of <code>Plan</code>, <code>Report</code>, <code>RiskCollection</code> and <code>IssueCollection</code>.</p>
 <p>As described in [<cite><a class="bibref" href="#bib-OSLC-Shapes">OSLC-Shapes</a></cite>], the representation of a property defined in a resource shape affects the result of a GET request. PROMCODE uses 'inline' representation for two properties, i.e., the representation of the property <code>targets</code> of an <code>Artifact</code> resource and the representation of the property <code>observes</code> of a <code>Measurement</code> resource. Both of these properties link the subject resources to <code>Measure</code> resources. Even though <code>Measure</code> resources are resources, they describe values in a similar way to decimals. Defining the representations of these properties to 'inline' establishes the similarity. It avoids additional network traffic to access the values that would occur if 'reference' representation is used.</p>
 <!--
 When a first resource is linked to a second resource by a property of the first resource, and the representation of the property is 'inline', a GET request to the first resource returns the representation of the first resource that imbeds the representation of the second resource.  There are two such cases in PROMCODE, i.e., the representations of the property `targets` of an `Artifact` resource and the representation of the property `observes` of a `Measurement` resource. For all other properties, their representations are either not defined i.e, N/A, or defined as 'reference' or 'Either'. If the representation is 'reference', a GET request to the first resource returns the representation that contains URI of the second resource. If it is 'Either', an implementation determines its representation.
@@ -373,10 +376,11 @@ Terminology is based on OSLC Core Overview [<cite><a class="bibref" href="#bib-O
 @prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .</code></pre>
 </section>
 </section>
-<section id="resource-constrains" class="level2" typeof="bibo:Chapter" resource="#resource-constrains" rel="bibo:Chapter">
-<!--OddPage--><h2 aria-level="1" role="heading" id="h2_resource-constrains"><span class="secno">2. </span>Resource Constrains</h2>
+<hr>
+<section id="resource-constraints" class="level2" typeof="bibo:Chapter" resource="#resource-constraints" rel="bibo:Chapter">
+<!--OddPage--><h2 aria-level="1" role="heading" id="h2_resource-constraints"><span class="secno">2. </span>Resource Constraints</h2>
 <p>This section specifies the constraints for the PROMCODE resources. The resource properties are not limited to the ones defined in this specification, PROMCODE Servers may provide additional properties. It is recommended that any additional properties exist in their own unique namespace and not use the namespaces defined in these specifications.</p>
-<section id="artifact" class="level3" typeof="bibo:Chapter" resource="#artifact" rel="bibo:Chapter">
+<section id="Artifact" class="level3" typeof="bibo:Chapter" resource="#artifact" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_artifact"><span class="secno">2.1 </span>Artifact</h3>
 <p>An artifact is a work product that is produced in a project. An artifact may be physical or digital.</p>
 
@@ -496,7 +500,7 @@ Terminology is based on OSLC Core Overview [<cite><a class="bibref" href="#bib-O
 
 </tbody></table>
 </section>
-<section id="issuecollection" class="level3" typeof="bibo:Chapter" resource="#issuecollection" rel="bibo:Chapter">
+<section id="IssueCollection" class="level3" typeof="bibo:Chapter" resource="#issuecollection" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_issuecollection"><span class="secno">2.2 </span>IssueCollection</h3>
 <p>An IssueCollection is a resource which is a subclass of ManagedItemCollection. An IssueCollection only collects Issues. All of Issues raised in a project should be collected by an IssueCollection.</p>
 
@@ -606,7 +610,7 @@ Terminology is based on OSLC Core Overview [<cite><a class="bibref" href="#bib-O
 
 </tbody></table>
 </section>
-<section id="issue" class="level3" typeof="bibo:Chapter" resource="#issue" rel="bibo:Chapter">
+<section id="Issue" class="level3" typeof="bibo:Chapter" resource="#issue" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_issue"><span class="secno">2.3 </span>Issue</h3>
 <p>An issue is a situation that must be resolved in order to meet the objectives of a project. Failure to resolve the situation may result in negative consequences for the project, such as a schedule delay.</p>
 
@@ -726,7 +730,7 @@ Terminology is based on OSLC Core Overview [<cite><a class="bibref" href="#bib-O
 
 </tbody></table>
 </section>
-<section id="manageditemcollection" class="level3" typeof="bibo:Chapter" resource="#manageditemcollection" rel="bibo:Chapter">
+<section id="ManagedItemCollection" class="level3" typeof="bibo:Chapter" resource="#manageditemcollection" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_manageditemcollection"><span class="secno">2.4 </span>ManagedItemCollection</h3>
 <p>A managed item collection is container of managed items. Any combination of subclass such as a scope item, work item, artifact or issue can be hold in a ManagedItemCollection as a snapshot. ManagedItemCollection has concrete subclasses such as Plan, Report and IssueCollection.</p>
 
@@ -836,7 +840,7 @@ Terminology is based on OSLC Core Overview [<cite><a class="bibref" href="#bib-O
 
 </tbody></table>
 </section>
-<section id="manageditem" class="level3" typeof="bibo:Chapter" resource="#manageditem" rel="bibo:Chapter">
+<section id="ManagedItem" class="level3" typeof="bibo:Chapter" resource="#manageditem" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_manageditem"><span class="secno">2.5 </span>ManagedItem</h3>
 <p>A managed item is a scope item, work item, artifact, issue, or some other entity that is part of a project. Managed item resources use dcterms:type to specify concrete subclasses. This practice is deprecated in OSLC Core 3.0.</p>
 
@@ -926,7 +930,7 @@ Terminology is based on OSLC Core Overview [<cite><a class="bibref" href="#bib-O
 
 </tbody></table>
 </section>
-<section id="measure" class="level3" typeof="bibo:Chapter" resource="#measure" rel="bibo:Chapter">
+<section id="Measure" class="level3" typeof="bibo:Chapter" resource="#measure" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_measure"><span class="secno">2.6 </span>Measure</h3>
 <p>A measure is an observation of some measurable aspect of an artifact.</p>
 
@@ -1026,7 +1030,7 @@ Terminology is based on OSLC Core Overview [<cite><a class="bibref" href="#bib-O
 
 </tbody></table>
 </section>
-<section id="measurement" class="level3" typeof="bibo:Chapter" resource="#measurement" rel="bibo:Chapter">
+<section id="Measurement" class="level3" typeof="bibo:Chapter" resource="#measurement" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_measurement"><span class="secno">2.7 </span>Measurement</h3>
 <p>A measurement measures some aspect of an artifact at some point in time.</p>
 
@@ -1116,7 +1120,7 @@ Terminology is based on OSLC Core Overview [<cite><a class="bibref" href="#bib-O
 
 </tbody></table>
 </section>
-<section id="plan" class="level3" typeof="bibo:Chapter" resource="#plan" rel="bibo:Chapter">
+<section id="Plan" class="level3" typeof="bibo:Chapter" resource="#plan" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_plan"><span class="secno">2.8 </span>Plan</h3>
 <p>A Plan is a resource which is a subclass of ManagedItemCollection to describe a plan, which is agreed between an acquirer and a supplier at project initiation. A plan consists of ScopeItems, WorkItems, Artifacts, Targets and Measures.</p>
 
@@ -1226,7 +1230,7 @@ Terminology is based on OSLC Core Overview [<cite><a class="bibref" href="#bib-O
 
 </tbody></table>
 </section>
-<section id="project" class="level3" typeof="bibo:Chapter" resource="#project" rel="bibo:Chapter">
+<section id="Project" class="level3" typeof="bibo:Chapter" resource="#project" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_project"><span class="secno">2.9 </span>Project</h3>
 <p>A project is software development work to achieve some business goal.</p>
 
@@ -1366,7 +1370,7 @@ Terminology is based on OSLC Core Overview [<cite><a class="bibref" href="#bib-O
 
 </tbody></table>
 </section>
-<section id="report" class="level3" typeof="bibo:Chapter" resource="#report" rel="bibo:Chapter">
+<section id="Report" class="level3" typeof="bibo:Chapter" resource="#report" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_report"><span class="secno">2.10 </span>Report</h3>
 <p>A Report is a resource which is a subclass of ManagedItemCollection to describe a report. A Report is associated to corresponding Plan.</p>
 
@@ -1496,7 +1500,7 @@ Terminology is based on OSLC Core Overview [<cite><a class="bibref" href="#bib-O
 
 </tbody></table>
 </section>
-<section id="riskcollection" class="level3" typeof="bibo:Chapter" resource="#riskcollection" rel="bibo:Chapter">
+<section id="RiskCollection" class="level3" typeof="bibo:Chapter" resource="#riskcollection" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_riskcollection"><span class="secno">2.11 </span>RiskCollection</h3>
 
 <ul>
@@ -1605,7 +1609,7 @@ Terminology is based on OSLC Core Overview [<cite><a class="bibref" href="#bib-O
 
 </tbody></table>
 </section>
-<section id="risk" class="level3" typeof="bibo:Chapter" resource="#risk" rel="bibo:Chapter">
+<section id="Risk" class="level3" typeof="bibo:Chapter" resource="#risk" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_risk"><span class="secno">2.12 </span>Risk</h3>
 
 <ul>
@@ -1724,7 +1728,7 @@ Terminology is based on OSLC Core Overview [<cite><a class="bibref" href="#bib-O
 
 </tbody></table>
 </section>
-<section id="scopeitem" class="level3" typeof="bibo:Chapter" resource="#scopeitem" rel="bibo:Chapter">
+<section id="ScopeItem" class="level3" typeof="bibo:Chapter" resource="#scopeitem" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_scopeitem"><span class="secno">2.13 </span>ScopeItem</h3>
 <p>A ScopeItem defines the work to be included in or excluded from a project. It defines the boundaries of the project.</p>
 
@@ -1844,7 +1848,7 @@ Terminology is based on OSLC Core Overview [<cite><a class="bibref" href="#bib-O
 
 </tbody></table>
 </section>
-<section id="workitem" class="level3" typeof="bibo:Chapter" resource="#workitem" rel="bibo:Chapter">
+<section id="WorkItem" class="level3" typeof="bibo:Chapter" resource="#workitem" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_workitem"><span class="secno">2.14 </span>WorkItem</h3>
 <p>A work item describes work to be performed in a project delivery contract. It adds detail to the description of work that is described by a scope item. These details typically include cost, schedule, and resource requirements. The set of all work items in a project form a work breakdown structure.</p>
 
@@ -2005,6 +2009,7 @@ Terminology is based on OSLC Core Overview [<cite><a class="bibref" href="#bib-O
 </tbody></table>
 </section>
 </section>
+<hr>
 <section id="conformance" class="level2" typeof="bibo:Chapter" resource="#conformance" rel="bibo:Chapter">
 <!--OddPage--><h2 aria-level="1" role="heading" id="h2_conformance"><span class="secno">3. </span>Conformance</h2>
 <p>
@@ -2016,10 +2021,11 @@ PROMCODE servers <em class="rfc2119" title="MAY">MAY</em> provide additional con
 </section>
 
 
+<hr>
 <section id="references" class="appendix" typeof="bibo:Chapter" resource="#references" rel="bibo:Chapter"><!--OddPage--><h2 aria-level="1" role="heading" id="h2_references"><span class="secno">Appendix A. </span>References</h2><section id="normative-references" typeof="bibo:Chapter" resource="#normative-references" rel="bibo:Chapter"><h3 aria-level="2" role="heading" id="h3_normative-references"><span class="secno">A.1 </span>Normative references</h3><dl class="bibliography" about=""><dt id="bib-HTTP11">[HTTP11]</dt><dd rel="dcterms:requires">R. Fielding, Ed.; J. Reschke, Ed.. <a href="https://httpwg.org/specs/rfc7230.html"><cite>Hypertext Transfer Protocol (HTTP/1.1): Message Syntax and Routing</cite></a>. June 2014. Proposed Standard. URL: <a href="https://httpwg.org/specs/rfc7230.html">https://httpwg.org/specs/rfc7230.html</a>
 </dd><dt id="bib-LDP">[LDP]</dt><dd rel="dcterms:requires">Steve Speicher; John Arwe; Ashok Malhotra. <a href="https://www.w3.org/TR/ldp/"><cite> Linked Data Platform 1.0</cite></a>. 26 February 2015. W3C Recommendation. URL: <a href="https://www.w3.org/TR/ldp/">https://www.w3.org/TR/ldp/</a>
-</dd><dt id="bib-OSLC-Shapes">[OSLC-Shapes]</dt><dd rel="dcterms:requires">Arthur Ryman; Jim Amsden. <a href="https://docs.oasis-open-projects.org/oslc-op/core/v3.0/ps01/resource-shape.html"><cite>OSLC Core Version 3.0. Part6: Resource Shapes</cite></a>. URL: <a href="https://docs.oasis-open-projects.org/oslc-op/core/v3.0/ps01/resource-shape.html">https://docs.oasis-open-projects.org/oslc-op/core/v3.0/ps01/resource-shape.html</a>
-</dd><dt id="bib-OSLCCore3">[OSLCCore3]</dt><dd rel="dcterms:requires">Jim Amsden; Martin Sarabura. <a href="https://docs.oasis-open-projects.org/oslc-op/core/v3.0/ps01/oslc-core.html"><cite>OSLC Core 3.0</cite></a>. URL: <a href="https://docs.oasis-open-projects.org/oslc-op/core/v3.0/ps01/oslc-core.html">https://docs.oasis-open-projects.org/oslc-op/core/v3.0/ps01/oslc-core.html</a>
+</dd><dt id="bib-OSLC-Shapes">[OSLC-Shapes]</dt><dd rel="dcterms:requires">Arthur Ryman; Jim Amsden. <a href="https://docs.oasis-open-projects.org/oslc-op/core/v3.0/resource-shape.html"><cite>OSLC Core Version 3.0. Part6: Resource Shapes</cite></a>. URL: <a href="https://docs.oasis-open-projects.org/oslc-op/core/v3.0/resource-shape.html">https://docs.oasis-open-projects.org/oslc-op/core/v3.0/resource-shape.html</a>
+</dd><dt id="bib-OSLCCore3">[OSLCCore3]</dt><dd rel="dcterms:requires">Jim Amsden; Martin Sarabura. <a href="https://docs.oasis-open-projects.org/oslc-op/core/v3.0/oslc-core.html"><cite>OSLC Core 3.0</cite></a>. URL: <a href="https://docs.oasis-open-projects.org/oslc-op/core/v3.0/oslc-core.html">https://docs.oasis-open-projects.org/oslc-op/core/v3.0/oslc-core.html</a>
 </dd><dt id="bib-RFC2119">[RFC2119]</dt><dd rel="dcterms:requires">S. Bradner. <a href="http://www.ietf.org/rfc/rfc2119.txt"><cite>Key words for use in RFCs to Indicate Requirement Levels</cite></a>. March 1997. Best Current Practice. URL: <a href="http://www.ietf.org/rfc/rfc2119.txt">http://www.ietf.org/rfc/rfc2119.txt</a>
 </dd><dt id="bib-WEBARCH">[WEBARCH]</dt><dd rel="dcterms:requires">Ian Jacobs; Norman Walsh. <a href="https://www.w3.org/TR/webarch/"><cite>Architecture of the World Wide Web, Volume One</cite></a>. 15 December 2004. W3C Recommendation. URL: <a href="https://www.w3.org/TR/webarch/">https://www.w3.org/TR/webarch/</a>
 </dd></dl></section></section></body></html>

@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html dir="ltr" typeof="bibo:Document oasis:WD" about="" property="dcterms:language" content="en" lang="en">
 <head>
+<base href="https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs02/promcode-spec.html">
+<meta name="description" content="This document defines OSLC PROMCODE (PROject Management of COntracted DElivery).">
   <meta charset="utf-8">
   <meta name="generator" content="pandoc">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
@@ -9,296 +11,417 @@
   <!--[if lt IE 9]>
     <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
   <![endif]-->
-  <script src="https://cdn.jsdelivr.net/gh/oasis-tcs/tab-respec@v2.1.27/builds/respec-oasis-common.js" async class="remove"></script>
-  <script class='remove'>
-    var respecConfig = {
-    // specification status (WD, CSD, CSPRD, CS, COS, OS, Errata, CND, CNPRD, CN). If in doubt use WD.
-    // See http://docs.oasis-open.org/specGuidelines/ndr/namingDirectives.html#stage
-    specStatus : "WD", // "CS",
-    revision: "01",
-    conformanceLabelPrefix: "promcode",
-    thisVersion: "https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/spec.html",
-    
   
-        edDraftURI:           "http://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/spec.html",
   
-        // the specification's short name, as in http://www.w3.org/TR/short-name/
-        shortName:            "OSLC PROMCODE Specification",
-  
-        // if your specification has a subtitle that goes below the main
-        // formal title, define it here
-        subtitle   :  "",
-  
-        // implementationReportURI: "http://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/usecase.html",
-  
-        // if you wish the publication date to be other than the last modification, set this
-        // publishDate:  "2009-08-06",
-  
-        // if the specification's copyright date is a range of years, specify
-        // the start date here:
-        // copyrightStart: "2005"
-  
-        // if there is a previously published draft, uncomment this and set its YYYY-MM-DD date
-        // and its maturity status
-        // previousPublishDate:  "1977-03-15",
-        // previousMaturity:  "WD",
-  
-        // if there a publicly available Editor's Draft, this is the link
-        // edDraftURI:           "http://berjon.com/",
-  
-        // if this is a LCWD, uncomment and set the end of its review period
-        // lcEnd: "2009-08-05",
-  
-        // editors, add as many as you like
-        // only "name" is required
-        chair:[
-            {
-                name:       "Mikio Aoyama"
-            ,   company:    "Nanzan University"
-            ,   companyURL: "http://www.nanzan-u.ac.jp"
-            ,   mailto:     "amikio@nanzan.jp"
-            }
-        ],
-        editors:  [
-            {
-                name:       "Mikio Aoyama"
-            ,   company:    "Nanzan University"
-            ,   companyURL: "http://www.nanzan-u.ac.jp"
-            ,   mailto:     "amikio@nanzan.jp"
-            },
-            {
-                name:       "Yoshio Horiuchi"
-            ,   company:    "IBM"
-            ,   companyURL: "http://ibm.com/"
-            ,   mailto:     "hoy@jp.ibm.com"
-            },
-            {
-                name:       "Tom Kamimura"
-            ,   company:    "Nanzan University"
-            ,   companyURL: "http://www.nanzan-u.ac.jp"
-            ,   mailto:     "tomk@nanzan.jp"
-            },
-            {
-                name:       "Shinji Matsuoka"
-            ,   company:    "Fujitsu Limited"
-            ,   companyURL: "https://www.fujitsu.com/"
-            ,   mailto:     "matuoka.sinji@jp.fujitsu.com"
-            },
-            {
-                name:       "Shigeaki Matsumoto"
-            ,   company:    "NEC Corporation"
-            ,   companyURL: "http://www.nec.com/"
-            ,   mailto:     "shigeaki.m@nec.com"
-            },
-            
-            {
-                name:       "Masaki Wakao"
-            ,   company:    "IBM"
-            ,   mailto:     "wakao@jp.ibm.com"
-            ,   companyURL: "http://ibm.com/"
-            },
-            {
-                name:       "Kazuo Yabuta"
-            ,   company:    "Nanzan University"
-            ,   companyURL: "http://www.nanzan-u.ac.jp"
-            ,   mailto:     "yabuta@nanzan.jp"
-            },
-            {
-                name:       "Hiroyuki Yoshida"
-            ,   company:    "Nanzan University"
-            ,   companyURL: "http://www.nanzan-u.ac.jp"
-            ,   mailto:     "yhryuki@nanzan-u.ac.jp"
-            }
-  
-        ],
-  
-        maxTocLevel: 2,
-  
-        // previousURI: "http://open-services.net/wiki/change-management/Specification-3.0/",
-        // prevED: "http://open-services.net/bin/view/Main/OslcCoreUiPreview",
-  
-        // name of the WG
-        wg:           "OASIS OSLC PROMCODE TC",
-        wgShortName : "oslc-promcode",
-  
-        // URI of the public WG page
-        wgURI:        "https://www.oasis-open.org/committees/tc_home.php?wg_abbrev=oslc-promcode",
-  
-        // name (without the @w3c.org) of the public mailing to which comments are due
-        wgPublicList: "oslc-promcode-comment",
-  
-        // URI of the patent status for this WG, for Rec-track documents
-        // !!!! IMPORTANT !!!!
-        // This is important for Rec-track documents, do not copy a patent URI from a random
-        // document unless you know what you're doing. If in doubt ask your friendly neighbourhood
-        // Team Contact.
-        wgPatentURI:  "",
-        // !!!! IMPORTANT !!!! MAKE THE ABOVE BLINK IN YOUR HEAD
-        localBiblio:  {
-    "OSLCPROMCODE": {
-    title:    "OSLC PROMCODE Specification Version 1.0",
-    href:     "http://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/spec.html",
-    authors:  ["Mikio Aoyama et al."],
-    publisher:  "OSLC PROMCODE TC",
-    },
-    "PROMCODE13": {
-    title: "PROMCODE (PROject Management of COntracted Delivery), Interface Specification, Version 1",
-    href: "http://www.promcode.org/",
-    publisher: "Next-Generation Project Management Data Exchange Architecture Consortium"
-    },
-    "PROMCODE14": {
-    title: "A Resource-Oriented Services Platform for Managing Software Supply Chains and its Experience",
-    href: "http://ieeexplore.ieee.org/xpl/login.jsp?tp=&arnumber=6928949&url=http%3A%2F%2Fieeexplore.ieee.org%2Fxpls%2Fabs_all.jsp%3Farnumber%3D6928949",
-    authors: ["M. Aoyama", "K. Yabuta", "T. Kamimura", "S. Inomata", "T. Chiba", "T. Niwa", "K Sakata"],
-    publisher: "IEEE ICES"
-    },
-    "rdf11-concepts": {
-    title: "RDF 1.1 Concepts and Abstract Syntax",
-    href: "http://www.w3.org/TR/rdf11-concepts/",
-    authors:["Richard Cyganiak","David Wood","Markus Lanthaler"],
-    },
-    "ROA": {
-    title: "Principled Design of the Modern Web Architecture",
-    href: "https://www.ics.uci.edu/~taylor/documents/2002-REST-TOIT.pdf",
-    authors: ["Roy T. Fielding", "Richard N. Taylor"],
-    publisher: "ACM",
-    date: "May 2002"
-    }, 
-    "EMS": {
-    title: "Estimationa and Measurement Services Version 1.0",
-    href: "https://archive.open-services.net/wiki/estimation-and-measurement/Estimation-and-Measurement-Service-Version-1.0_-REST-API/index.html",
-    authors: ["Arthur Ryman"],
-    publisher: "OSLC",
-    date: "September 2012"
-    }, 
-  
-    "PMBOK5": {
-    title: "A Guide to Project Management Body of Knowledge, 5th ed.",
-    href: "http://www.pmi.org/",
-    publisher: "Project Management Institute"
-    },
-    "ISO21500": {
-    title: "ISO 21500:2012, Guidance on Project Management",
-    href: "https://www.iso.org/standard/50003.html",
-    publisher: "ISO"
-    },
-    "SPMC": {
-    title: "Software Project Management in a Changing World",
-    href: "https://dl.acm.org/citation.cfm?id=2677111",
-    authors: [ "G. Ruhe", "C. Wohlin (eds.)" ],
-    publisher: "Springer-Verlag",
-    date: "2014",
-    },
-    
-    "OSLCCore3":{
-    title: "OSLC Core 3.0",
-    href: "https://docs.oasis-open-projects.org/oslc-op/core/v3.0/ps01/oslc-core.html",
-    publisher: "OASIS",
-    authors: ["Jim Amsden", "Martin Sarabura" ]
-    },
-  
-    "OSLCCore3-Discovery":{
-    title: "OSLC Core Version 3.0. Part2: Discovery",
-    href: "https://docs.oasis-open-projects.org/oslc-op/core/v3.0/ps01/discovery.html",
-    publisher: "OASIS",
-    authors: ["Jim Amsden", "Martin Sarabura" ]
-    },
-  
-    "OSLC-Vocabulary": {
-     title: "OSLC Core Version 3.0. Part7: Vocabulary",
-     href: "https://docs.oasis-open-projects.org/oslc-op/core/v3.0/ps01/core-vocab.html",
-     publisher: "OASIS",
-     authors: ["Jim Amsden", "Martin Sarabura"]
-   },
-  
-     "OSLC-Shapes":{
-    title: "OSLC Core Version 3.0. Part6: Resource Shapes",
-    href: "https://docs.oasis-open-projects.org/oslc-op/core/v3.0/ps01/core-shapes.html",
-    publisher: "OASIS",
-    authors: ["Arthur Ryman", "Jim Amsden" ]
-    },
-  
-    "OSLC-ConfigM":{
-    title: "OSLC Configuration Management 1.0",
-    href: "https://raw.githack.com/oslc-op/oslc-specs/master/specs/config/oslc-config-mgt.html",
-    publisher: "OASIS",
-    authors: ["Nick Crossly" ]
-    },
-  
-    "OSLCCore2":{ 
-    title: "Open Services for Lifecycle Collaboration Core Specification Version 2.0",
-    href: "https://archive.open-services.net/bin/view/Main/OslcCoreSpecification",
-    authors: ["Dave Johnson", "Steve Speicher"]
+<style>/*****************************************************************
+ * ReSpec 3 CSS
+ * Robin Berjon - http://berjon.com/
+ *****************************************************************/
+
+/* --- INLINES --- */
+em.rfc2119 {
+    text-transform:     lowercase;
+    font-variant:       small-caps;
+    font-style:         normal;
+    font-weight:        bold;
+    font-size:          105%;
+    color:              #900;
+}
+
+h1 acronym, h2 acronym, h3 acronym, h4 acronym, h5 acronym, h6 acronym, a acronym,
+h1 abbr, h2 abbr, h3 abbr, h4 abbr, h5 abbr, h6 abbr, a abbr {
+    border: none;
+}
+
+dfn {
+    font-weight:    bold;
+}
+
+a.internalDFN {
+    color:  inherit;
+    border-bottom:  1px solid #99c;
+    text-decoration:    none;
+}
+
+a.externalDFN {
+    color:  inherit;
+    border-bottom:  1px dotted #ccc;
+    text-decoration:    none;
+}
+
+a.bibref {
+    text-decoration:    none;
+}
+
+cite .bibref {
+    font-style: normal;
+}
+
+code {
+    color:  #C83500;
+}
+
+/* --- TOC --- */
+.toc a, .tof a {
+    text-decoration:    none;
+}
+
+a .secno, a .figno {
+    color:  #000000;
+}
+ul.tof, ol.tof {
+    list-style: none outside none;
+}
+
+.caption {
+    margin-top: 0.5em;
+    font-style:   italic;
+}
+
+/* --- TABLE --- */
+table.simple {
+    border-spacing: 0;
+    border-collapse:    collapse;
+    border-bottom:  3px solid #005a9c;
+}
+
+.simple th {
+    background: #005a9c;
+    color:  #fff;
+    padding:    3px 5px;
+    text-align: left;
+}
+
+.simple th[scope="row"] {
+    background: inherit;
+    color:  inherit;
+    border-top: 1px solid #dddddd;
+}
+
+.simple td {
+    padding:    3px 10px;
+    border-top: 1px solid #dddddd;
+}
+
+.simple tr:nth-child(even) {
+    background: #f0f6ff;
+}
+
+/* --- DL --- */
+.section dd > p:first-child {
+    margin-top: 0;
+}
+
+.section dd > p:last-child {
+    margin-bottom: 0;
+}
+
+.section dd {
+    margin-bottom:  1em;
+}
+
+.section dl.attrs dd, .section dl.eldef dd {
+    margin-bottom:  0;
+}
+
+@media print {
+    .removeOnSave {
+        display: none;
     }
-      }
-    };
-  </script>
-</head>
-<body>
+}
+</style><style>.conformance {
+    background-color: #FFFFA0;
+ }
+
+.conformance-label {
+    text-transform:     lowercase;
+    font-variant:       small-caps;
+    font-style:         normal;
+    color:              #00B900;
+ }
+
+ table.conformance-table {
+	border: 1px solid gray;
+	border-collapse: collapse;
+	border-spacing: 0px;
+	padding-left: 0.5em;
+	padding-right: 1em;
+	padding-top: 3px;
+	padding-bottom: 0px;
+	vertical-align: top;
+}
+
+table.conformance-table td {
+	border: 1px solid gray;
+	border-collapse: collapse;
+	border-spacing: 0px;
+	padding-left: 0.5em;
+	padding-right: 2em;
+	padding-top: 3px;
+	padding-bottom: 0px;
+	vertical-align: top;
+}
+
+table.conformance-table th {
+	border: 1px solid gray;
+	border-collapse: collapse;
+	border-spacing: 0px;
+	padding-left: 0.5em;
+	padding-right: 2em;
+	padding-top: 4px;
+	padding-bottom: 2px;
+	vertical-align: middle;
+	text-align: left;
+	font-weight: bold;
+}
+</style><!-- OLD: link rel="stylesheet" href="https://www.oasis-open.org/spectools/css/spec.css"--><link rel="stylesheet" href="https://docs.oasis-open.org/templates/css/spec-2020.css"><link rel="stylesheet" href="https://ndjc.github.io/respec/js/oasis/css/default.css"><!--[if lt IE 9]><script src='https://www.w3.org/2008/site/js/html5shiv.js'></script><![endif]--></head>
+<body class="h-entry" role="document" id="respecDocument"><div class="head" role="contentinfo" id="respecHeader">
+  <p class="logo">
+    
+      <a href="https://www.oasis-open.org/"><img src="https://docs.oasis-open.org/templates/OASISLogo-v3.0.png" alt="OASIS" width="306" height="63" border="0"></a>
+      </p>
+	  <hr style="page-break-before: avoid" />
+    
+  <p></p>
+  <h1 class="title" id="title" property="dcterms:title">OSLC PROMCODE Version 1.0. Part 1: Specification</h1>
+  <h2>Committee Specification Draft</h2>
+
+  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2021-04-30T03:00:41.000Z" id="x30-april-2021"><time class="dt-published" datetime="2021-04-30">10 November 2021</time></h2>
+  
+    
+      <br><dt class="loc-heading">This stage:</dt>
+      <a href="https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs02/promcode-spec.html">https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs02/promcode-spec.html</a> (Authoritative)<br>
+	  <a href="https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs02/promcode-spec.pdf">https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs02/promcode-spec.pdf</a></p>
+	  
+       <br><dt class="loc-heading">Previous stage:</dt>
+      <a href="https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs01/promcode-spec.html">https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs01/promcode-spec.html</a> (Authoritative)<br>
+	  <a href="https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs01/promcode-spec.pdf">https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs01/promcode-spec.pdf</a></p>
+	  
+      <br><dt class="loc-heading">Latest stage:</dt>
+      <a href="https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/promcode-spec.html">https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/promcode-spec.html</a> (Authoritative)<br>
+	  <a href="https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/promcode-spec.pdf">https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/promcode-spec.pdf</a></p>
+    
+      <br><dt class="loc-heading">Latest editor's draft:</dt>
+       <a href="http://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/spec.html">http://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/spec.html</a><br>
+    
+      <br><dt class="loc-heading">Technical Committee:</dt>
+       <a href="https://www.oasis-open.org/committees/tc_home.php?wg_abbrev=oslc-promcode">OASIS OSLC Lifecycle Integration for Project Management of Contracted Delivery (OSLC PROMCODE) TC</a><br>
+    
+<!-- Chairs section added - pk -->
+    <br><dt class="loc-heading">Chair:</dt>
+ Tom Kamimura  ( <a class="u-email email" rel="foaf:mbox" href="mailto:tomk@nanzan.jp">tomk@nanzan.jp</a> ), <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="http://www.nanzan-u.ac.jp">Nanzan University</a><br>
+
+    
+    <br><dt class="loc-heading">Editors:</dt>
+     Mikio Aoyama  ( <a class="u-email email" rel="foaf:mbox" href="mailto:amikio@nanzan.jp">amikio@nanzan.jp</a> ), <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="http://www.nanzan-u.ac.jp">Nanzan University</a> 
 <br>
-<dt class="loc-heading">
-Additional documents:
+ Yoshio Horiuchi  ( <a class="u-email email" rel="foaf:mbox" href="mailto:hoy@jp.ibm.com">hoy@jp.ibm.com</a> ), <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="http://ibm.com/">IBM</a> 
+<br>
+ Tom Kamimura  ( <a class="u-email email" rel="foaf:mbox" href="mailto:tomk@nanzan.jp">tomk@nanzan.jp</a> ), <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="http://www.nanzan-u.ac.jp">Nanzan University</a> 
+<br>
+ Shinji Matsuoka  ( <a class="u-email email" rel="foaf:mbox" href="mailto:matuoka.sinji@jp.fujitsu.com">matuoka.sinji@jp.fujitsu.com</a> ), <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="https://www.fujitsu.com/">Fujitsu Limited</a> 
+<br>
+ Shigeaki Matsumoto  ( <a class="u-email email" rel="foaf:mbox" href="mailto:shigeaki.m@nec.com">shigeaki.m@nec.com</a> ), <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="http://www.nec.com/">NEC Corporation</a> 
+<br>
+ Masaki Wakao  ( <a class="u-email email" rel="foaf:mbox" href="mailto:wakao@jp.ibm.com">wakao@jp.ibm.com</a> ), <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="http://ibm.com/">IBM</a> 
+<br>
+ Kazuo Yabuta  ( <a class="u-email email" rel="foaf:mbox" href="mailto:yabuta@nanzan.jp">yabuta@nanzan.jp</a> ), <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="http://www.nanzan-u.ac.jp">Nanzan University</a> 
+<br>
+ Hiroyuki Yoshida  ( <a class="u-email email" rel="foaf:mbox" href="mailto:yhryuki@nanzan-u.ac.jp">yhryuki@nanzan-u.ac.jp</a> ), <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="http://www.nanzan-u.ac.jp">Nanzan University</a> 
+<br>
+
+<br>
+<dt class="loc-heading" id="AdditionalArtifacts">
+Additional artifacts:
 </dt>
 <p>This specification is one component of a Work Product that also includes:</p>
+
 <ul>
-<li>OSLC PROMCODE Version 1.0. Part 1: Specification (this document)<a href="https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/spec.html"> https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/spec.html </a></li>
-<li>OSLC PROMCODE Version 1.0. Part 2: Vocabulary <a href="https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/vocab.html"> https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/vocab.html </a></li>
-<li>OSLC PROMCODE Version 1.0. Part 3: Constraints <a href="https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/shape.html"> https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/shape.html </a></li>
-<li>OSLC PROMCODE Version 1.0. Part 4: Machine Readable Vocabulary Terms <a href="https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/promcode-vocab.ttl"> https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/promcode-vocab.ttl </a></li>
-<li>OSLC PROMCODE Version 1.0. Part 5: Machine Readable Constraints <a href="https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/promcode-shapes.ttl"> https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/promcode-shapes.ttl </a></li>
+<li><i>OSLC PROMCODE Version 1.0. Part 1: Specification</i> (this document). <a href="https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs02/promcode-spec.html">https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs02/promcode-spec.html</a>.<br>
+</li>
+<li><i>OSLC PROMCODE Version 1.0. Part 2: Vocabulary</i>. <a href="https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs02/promcode-vocab.html">https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs02/promcode-vocab.html</a>. <br>
+</li>
+<li><i>OSLC PROMCODE Version 1.0. Part 3: Constraints</i>. <a href="https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs02/promcode-shapes.html">https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs02/promcode-shapes.html</a>.<br>
+</li>
+<li>Machine-readable vocabulary terms: <a href="https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs02/promcode-vocab.ttl">https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs02/promcode-vocab.ttl</a>.<br>
+</li>
+<li>Machine-readable constraints: <a href="https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs02/promcode-shapes.ttl">https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs02/promcode-shapes.ttl</a>.</p></li>
 </ul>
-<p>
-There is an informative document that shows how PROMCODE model can be used in a typical contract software delivery. The document describes typical project management activities using use cases and use case scenarios of the OASIS PROMCODE model. It also describes detailed flow of activities. The document is titled &quot;OSLC PROMCODE: Use case, Scenarios and System Flows of a Sample Implementation&quot;, and can be accessed at <a href=http://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/usecase.html>http://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/usecase.html</a>.
-</p>
-<section id="abstract">
-<p>Defines the overall approach to PROMCODE (PROject Management of COntracted DElivery) based on the Open Services for Lifecycle Collaboration (OSLC) Core 3.0 [[!OSLCCore3]] Specification. PROMCODE specification constitutes the approach outlined in this document and interface definitions referenced in other documents.</p>
+
+<dt class="loc-heading">
+Related work:
+</dt>
+<p>This document is related to:</p>
+
+<ul>
+<li><i>OSLC PROMCODE Use Cases Version 1.0.</i> Edited by Mikio Aoyama, Yoshio Horiuchi, Tom Kamimura, Shinji Matsuoka, Shigeaki Matsumoto, Masaki Wakao, Kazuo Yabuta, and Hiroyuki Yoshida. Latest stage: <a href="https://docs.oasis-open.org/oslc-promcode/usecase/v1.0/usecase-v1.0.html">https://docs.oasis-open.org/oslc-promcode/usecase/v1.0/usecase-v1.0.html</a>.</li>
+</ul>    
+<dt class="loc-heading">Abstract:</dt>
+     
+<p>This document defines the overall approach to PROMCODE (PROject Management of COntracted DElivery) based on the Open Services for Lifecycle Collaboration (OSLC) Core 3.0 [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>] Specification. PROMCODE specification constitutes the approach outlined in this document and interface definitions referenced in other documents.</p>
+
+    <dt class="loc-heading">Status:</dt>
+     
+      This document was last revised or approved by the <a href="https://www.oasis-open.org/committees/tc_home.php?wg_abbrev=oslc-promcode">OASIS OSLC Lifecycle Integration for Project Management of Contracted Delivery (OSLC PROMCODE) TC</a> on the above date.
+      The level of approval is also listed above.
+      Check the “Latest stage” location noted above for possible later revisions of this document.
+      Any other numbered Versions and other technical work produced by the Technical Committee (TC) are listed at
+      <a href="https://www.oasis-open.org/committees/tc_home.php?wg_abbrev=oslc-promcode#technical">
+      https://www.oasis-open.org/committees/tc_home.php?wg_abbrev=oslc-promcode#technical</a>.
+    <p>
+      TC members should send comments on this specification to the TC’s email list.
+      Others should send comments to the TC’s public comment list
+      <a href="https://www.oasis-open.org/committees/comments/index.php?wg_abbrev=oslc-promcode">oslc-promcode-comment@lists.oasis-open.org</a>,
+      after subscribing to it by following the instructions at the “Send A Comment” button on the TC’s web page at
+      <a href="https://www.oasis-open.org/committees/oslc-promcode/">https://www.oasis-open.org/committees/oslc-promcode/</a>.
+    </p>
+    <p>
+      This specification is provided under the <a href="https://www.oasis-open.org/policies-guidelines/ipr#RF-on-Limited-Mode">RF on Limited Terms</a> Mode of the <a href="https://www.oasis-open.org/policies-guidelines/ipr">OASIS IPR Policy</a>, the mode chosen when the Technical Committee was established. For information on whether any patents have been disclosed that may be essential to implementing this specification,
+      and any offers of patent licensing terms, please refer to the Intellectual Property Rights section of the TC’s web page
+      (<a href="https://www.oasis-open.org/committees/oslc-promcode/ipr.php">https://www.oasis-open.org/committees/oslc-promcode/ipr.php</a>).
+    </p>
+    
+    <p>
+      Note that any machine-readable content (<a href="https://www.oasis-open.org/policies-guidelines/tc-process#wpComponentsCompLang">Computer Language Definitions</a>) declared Normative for this Work Product is provided in separate plain text files. In the event of a discrepancy between any such plain text file and display content in the Work Product's prose narrative document(s), the content in the separate plain text file prevails.
+    </p>
+
+    <dt class="loc-heading">Citation format:</dt>
+    When referencing this specification, the following citation format should be used:
+    <p>
+    <span class="citationLabel"><strong>[OSLC-PROMCODE-v1.0-Spec]</strong></span><br>
+    <span class="citationTitle">OSLC PROMCODE Version 1.0. Part 1: Specification</span>.
+    Edited by Mikio Aoyama, Yoshio Horiuchi, Tom Kamimura, Shinji Matsuoka, Shigeaki Matsumoto, Masaki Wakao, Kazuo Yabuta, and Hiroyuki Yoshida.
+    10 November 2021.
+    OASIS Committee Specification 02.
+     <a class="u-url" href="https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs02/promcode-spec.html">https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs02/promcode-spec.html</a>.
+     Latest stage: <a href="https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/promcode-spec.html">https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/promcode-spec.html</a>.
+    </p>
+
+    
+</div>
+
+<hr>
+
+<h2 id="notices">Notices</h2>
+
+
+  
+   <p class="copyright">
+     </p><p>Copyright ©
+        
+        OASIS Open
+        2021.
+        All Rights Reserved.</p>
+
+<p>All capitalized terms in the following text have the
+meanings assigned to them in the OASIS Intellectual Property Rights Policy (the
+"OASIS IPR Policy"). The full <a href="https://www.oasis-open.org/policies-guidelines/ipr">Policy</a> may be
+found at the OASIS website.</p>
+
+<p>This document and translations of it may be copied and
+furnished to others, and derivative works that comment on or otherwise explain
+it or assist in its implementation may be prepared, copied, published, and
+distributed, in whole or in part, without restriction of any kind, provided
+that the above copyright notice and this section are included on all such
+copies and derivative works. However, this document itself may not be modified
+in any way, including by removing the copyright notice or references to OASIS,
+except as needed for the purpose of developing any document or deliverable
+produced by an OASIS Technical Committee (in which case the rules applicable to
+copyrights, as set forth in the OASIS IPR Policy, must be followed) or as
+required to translate it into languages other than English.</p>
+
+<p>The limited permissions granted above are perpetual and will
+not be revoked by OASIS or its successors or assigns.</p>
+
+<p>This document and the information contained herein is
+provided on an "AS IS" basis and OASIS DISCLAIMS ALL WARRANTIES,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTY THAT THE USE OF
+THE INFORMATION HEREIN WILL NOT INFRINGE ANY OWNERSHIP RIGHTS OR ANY IMPLIED
+WARRANTIES OF MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.</p>
+
+<p>OASIS requests that any OASIS Party or any other party that
+believes it has patent claims that would necessarily be infringed by
+implementations of this OASIS Committee Specification or OASIS Standard, to
+notify OASIS TC Administrator and provide an indication of its willingness to
+grant patent licenses to such patent claims in a manner consistent with the IPR
+Mode of the OASIS Technical Committee that produced this specification.</p>
+
+<p>OASIS invites any party to contact the OASIS TC
+Administrator if it is aware of a claim of ownership of any patent claims that
+would necessarily be infringed by implementations of this specification by a
+patent holder that is not willing to provide a license to such patent claims in
+a manner consistent with the IPR Mode of the OASIS Technical Committee that
+produced this specification. OASIS may include such claims on its website, but
+disclaims any obligation to do so.</p>
+
+<p>OASIS takes no position regarding the validity or scope of
+any intellectual property or other rights that might be claimed to pertain to
+the implementation or use of the technology described in this document or the
+extent to which any license under such rights might or might not be available;
+neither does it represent that it has made any effort to identify any such
+rights. Information on OASIS' procedures with respect to rights in any document
+or deliverable produced by an OASIS Technical Committee can be found on the
+OASIS website. Copies of claims of rights made available for publication and
+any assurances of licenses to be made available, or the result of an attempt
+made to obtain a general license or permission for the use of such proprietary
+rights by implementers or users of this OASIS Committee Specification or OASIS
+Standard, can be obtained from the OASIS TC Administrator. OASIS makes no
+representation that any information or list of intellectual property rights
+will at any time be complete, or that any claims in such list are, in fact,
+Essential Claims.</p>
+
+<p>The name "OASIS" is a trademark of <a href="https://www.oasis-open.org/">OASIS</a>, the owner and developer of this
+specification, and should be used only to refer to the organization and its
+official outputs. OASIS welcomes reference to, and implementation and use of,
+specifications, while reserving the right to enforce its marks against
+misleading uses. Please see <span class="MsoHyperlink"><a href="https://www.oasis-open.org/policies-guidelines/trademark">https://www.oasis-open.org/policies-guidelines/trademark</a></span>
+for above guidance.</p>
+      <p></p>
+  
+
+<hr><section id="toc"><h2 class="introductory" aria-level="1" role="heading" id="h2_toc">Table of Contents</h2><ul class="toc" role="directory" id="respecContents"><li class="tocline"><a href="#introduction" class="tocxref"><span class="secno">1. </span>Introduction</a><ul class="toc"><li class="tocline"><a href="#background-and-motivation" class="tocxref"><span class="secno">1.1 </span>Background and Motivation</a></li><li class="tocline"><a href="#goal-and-solution" class="tocxref"><span class="secno">1.2 </span>Goal and Solution</a></li><li class="tocline"><a href="#promcode-software-architecture" class="tocxref"><span class="secno">1.3 </span>PROMCODE Software Architecture</a></li><li class="tocline"><a href="#rdf-namespaces" class="tocxref"><span class="secno">1.4 </span>RDF Namespaces</a></li><li class="tocline"><a href="#typographical-conventions-and-use-of-rfc-terms" class="tocxref"><span class="secno">1.5 </span>Typographical Conventions and Use of RFC Terms</a></li></ul></li><li class="tocline"><a href="#normative-and-non-normative" class="tocxref"><span class="secno">2. </span>Normative and Non-normative</a></li><li class="tocline"><a href="#terminology" class="tocxref"><span class="secno">3. </span>Terminology</a></li><li class="tocline"><a href="#promcode-domain-model-specification" class="tocxref"><span class="secno">4. </span>PROMCODE Domain Model Specification</a><ul class="toc"><li class="tocline"><a href="#domain-model" class="tocxref"><span class="secno">4.1 </span>Domain Model</a><ul class="toc"></ul></li><li class="tocline"><a href="#samples-of-two-project-specific-models" class="tocxref"><span class="secno">4.2 </span>Samples of Two Project-Specific Models</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a href="#promcode-service-specification" class="tocxref"><span class="secno">5. </span>PROMCODE Service Specification</a><ul class="toc"><li class="tocline"><a href="#base-requirements" class="tocxref"><span class="secno">5.1 </span>Base Requirements</a></li><li class="tocline"><a href="#namespaces" class="tocxref"><span class="secno">5.2 </span>Namespaces</a></li><li class="tocline"><a href="#resource-formats" class="tocxref"><span class="secno">5.3 </span>Resource Formats</a><ul class="toc"></ul></li><li class="tocline"><a href="#authentication" class="tocxref"><span class="secno">5.4 </span>Authentication</a></li><li class="tocline"><a href="#error-responses" class="tocxref"><span class="secno">5.5 </span>Error Responses</a></li><li class="tocline"><a href="#pagination" class="tocxref"><span class="secno">5.6 </span>Pagination</a></li><li class="tocline"><a href="#requesting-and-updating-properties" class="tocxref"><span class="secno">5.7 </span>Requesting and Updating Properties</a><ul class="toc"></ul></li><li class="tocline"><a href="#resource-operations" class="tocxref"><span class="secno">5.8 </span>Resource Operations</a><ul class="toc"></ul></li><li class="tocline"><a href="#promcode-server-capabilities" class="tocxref"><span class="secno">5.9 </span>PROMCODE Server Capabilities</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a href="#vocabulary-terms-and-constraints" class="tocxref"><span class="secno">6. </span>Vocabulary Terms and Constraints</a></li><li class="tocline"><a href="#conformance" class="tocxref"><span class="secno">7. </span>Conformance</a><ul class="toc"><li class="tocline"><a href="#conformance-targets" class="tocxref"><span class="secno">7.1 </span>Conformance Targets</a></li><li class="tocline"><a href="#conformance-clauses" class="tocxref"><span class="secno">7.2 </span>Conformance Clauses</a></li></ul></li><li class="tocline"><a href="#change-history" class="tocxref"><span class="secno">Appendix A. </span>Change History</a></li><li class="tocline"><a href="#acknowledgments" class="tocxref"><span class="secno">Appendix B. </span>Acknowledgments</a></li><li class="tocline"><a href="#references" class="tocxref"><span class="secno">Appendix C. </span>References</a><ul class="toc"><li class="tocline"><a href="#normative-references" class="tocxref"><span class="secno">C.1 </span>Normative references</a></li><li class="tocline"><a href="#informative-references" class="tocxref"><span class="secno">C.2 </span>Informative references</a></li></ul></li></ul></section>
+<hr><section id="introduction" class="level1 informative" typeof="bibo:Chapter" resource="#introduction" rel="bibo:Chapter">
+<!--OddPage--><h2 aria-level="1" role="heading" id="h2_introduction"><span class="secno">1. </span>Introduction</h2><p><em>This section is non-normative.</em></p>
+<section id="background-and-motivation" class="level2" typeof="bibo:Chapter" resource="#background-and-motivation" rel="bibo:Chapter">
+<h3 aria-level="2" role="heading" id="h3_background-and-motivation"><span class="secno">1.1 </span>Background and Motivation</h3>
+<p>Global software delivery is commonplace today. With ever increasing pressure on the delivery of software projects for faster delivery, lower cost, and improved quality, it is becoming common for software delivery to be performed with collaboration of multiple organizations. Effective collaboration between multiple organizations requires activities to be managed and data to be shared across organizational boundaries. The management of software delivery can be highly challenging due to the diversity of the development processes, methods, tools and platforms used by organizations participating in a project [<cite><a class="bibref" href="#bib-SPMC">SPMC</a></cite>]. Management data and management practice are usually unique to each organization. Typically, manual operations are performed in exchanging proprietary management data and in coordinating activities, resulting in inefficient, error-prone and inflexible operations. As the number of organizations involved increases in a software delivery, the need for more systematic and standards-based data sharing and coordination becomes critical.</p>
+<p>To address the need of systematic sharing of project management information, the PROMCODE consortium was created in Japan with seven member organizations consisting of Nanzan University and six IT service companies which are IBM, Hitachi, Fujitsu, NEC, NRI, and NTT Data. The consortium worked on defining standard information for management of contracted software delivery and published a specification document in 2013 [<cite><a class="bibref" href="#bib-PROMCODE13">PROMCODE13</a></cite>][<cite><a class="bibref" href="#bib-PROMCODE14">PROMCODE14</a></cite>]. The work was built on the OSLC framework and the technical content was based on the OSLC Core specification at that time. As a center of OSLC activities moved to OASIS, some of the core members of the consortium decided to bring its content to OASIS for global standard creation, and created the OASIS PROMCODE project. The main difference of the OASIS project from the work done by the consortium is an extended scope in OASIS and synchronization with the evolution of the OSLC Core specification [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>]. The consortium work focused on minimal set of resources considered at that time. When each company implemented the specification, it was recognized that more resources were needed to reflect the general practice used in the industry. In particular, when two collaborating organizations do not share the management environment, one organization sends to another organization a status of all relevant project information as a report. This is a common practice and the consortium specification did not address that. The OASIS project decided to address that with addition of further resources needed.</p>
 </section>
-<section id="sotd">
-</section>
-<section id="toc">
-</section>
-<section id="introduction" class="level1 informative">
-<h1>Introduction</h1>
-<section id="background-and-motivation" class="level2">
-<h2>Background and Motivation</h2>
-<p>Global software delivery is commonplace today. With ever increasing pressure on the delivery of software projects for faster delivery, lower cost, and improved quality, it is becoming common for software delivery to be performed with collaboration of multiple organizations. Effective collaboration between multiple organizations requires activities to be managed and data to be shared across organizational boundaries. The management of software delivery can be highly challenging due to the diversity of the development processes, methods, tools and platforms used by organizations participating in a project [[SPMC]]. Management data and management practice are usually unique to each organization. Typically, manual operations are performed in exchanging proprietary management data and in coordinating activities, resulting in inefficient, error-prone and inflexible operations. As the number of organizations involved increases in a software delivery, the need for more systematic and standards-based data sharing and coordination becomes critical.</p>
-<p>To address the need of systematic sharing of project management information, the PROMCODE consortium was created in Japan with seven member organizations consisting of Nanzan University and six IT service companies which are IBM, Hitachi, Fujitsu, NEC, NRI, and NTT Data. The consortium worked on defining standard information for management of contracted software delivery and published a specification document in 2013 [[PROMCODE13]][[PROMCODE14]]. The work was built on the OSLC framework and the technical content was based on the OSLC Core specification at that time. As a center of OSLC activities moved to OASIS, some of the core members of the consortium decided to bring its content to OASIS for global standard creation, and created the OASIS PROMCODE project. The main difference of the OASIS project from the work done by the consortium is an extended scope in OASIS and synchronization with the evolution of the OSLC Core specification [[OSLCCore3]]. The consortium work focused on minimal set of resources considered at that time. When each company implemented the specification, it was recognized that more resources were needed to reflect the general practice used in the industry. In particular, when two collaborating organizations do not share the management environment, one organization sends to another organization a status of all relevant project information as a report. This is a common practice and the consortium specification did not address that. The OASIS project decided to address that with addition of further resources needed.</p>
-</section>
-<section id="goal-and-solution" class="level2">
-<h2>Goal and Solution</h2>
+<section id="goal-and-solution" class="level2" typeof="bibo:Chapter" resource="#goal-and-solution" rel="bibo:Chapter">
+<h3 aria-level="2" role="heading" id="h3_goal-and-solution"><span class="secno">1.2 </span>Goal and Solution</h3>
 <p>The PROMCODE specification is intended to provide a common interface to exchange project management (PM) data across organizational boundaries. Figure 1 illustrates a generic model of collaborative software development. A set of organizations, including <em>A, B<sub>1</sub>, …, B<sub>n</sub>, C<sub>1,1</sub>, …, C<sub>1,m</sub>, …,C<sub>n,m</sub></em>, are working together to deliver a software system. Each organization employs own management process, tools and a model of management data. Therefore, we assume a model of management data and management tools used by each organization are different from those of other organizations. As a generic collaboration model, the two roles are assumed between any two organizations working together, that is, acquirer and supplier. The goal of the PROMCODE specification is to provide an open standard interface to exchange the management data between an acquirer and a supplier. In many real situations, each organization uses its own management data schema and management tools.</p>
 <figure id="fig-collaborative-software-development">
-<img src="img/CollaborativeSoftwareDevelopment.png" width="60%"/>
-<figcaption>
+<img src="img/CollaborativeSoftwareDevelopment.png" width="60%">
+<figcaption>Fig. <span class="figno">1</span> <span class="fig-title">
 Collaborative Software Development
-</figcaption>
+</span></figcaption>
 </figure>
-<p>To meet the goal, the PROMCODE specification defines a solution of two layers as illustrated in Fig. 2. The left-hand column represents the project management space and right-hand column does the corresponding OSLC Resource Definition in RDF [[!rdf11-concepts]]. The upper layer is the PROMCODE specification and the lower layer is the Project-Specific Definitions. The PROMCODE Domain Model is an abstract definition of the structure of the project management data to be exchanged. The PROMCODE Domain Model is formulated for contracted delivery, derived from the project management knowledge [[PMBOK5]] and practices of contracted delivery of software [[PROMCODE13]], [[PROMCODE14]]. The PROMCODE Resource Definition is a representation of the PROMCODE Domain Model in terms of OSLC Resource Definition in RDF. For a specific project, the PROMCODE Domain Model is specialized to the Project-Specific Model, which extends the PROMCODE Domain Model. Similarly, the PROMCODE Resource Definition is specialized to the Project-Specific Resource Definition for a specific project. By this framework, different data in the different project management tools can be exchanged through the Project-Specific Resource Definition.</p>
+<p>To meet the goal, the PROMCODE specification defines a solution of two layers as illustrated in Fig. 2. The left-hand column represents the project management space and right-hand column does the corresponding OSLC Resource Definition in RDF [<cite><a class="bibref" href="#bib-rdf11-concepts">rdf11-concepts</a></cite>]. The upper layer is the PROMCODE specification and the lower layer is the Project-Specific Definitions. The PROMCODE Domain Model is an abstract definition of the structure of the project management data to be exchanged. The PROMCODE Domain Model is formulated for contracted delivery, derived from the project management knowledge [<cite><a class="bibref" href="#bib-PMBOK5">PMBOK5</a></cite>] and practices of contracted delivery of software [<cite><a class="bibref" href="#bib-PROMCODE13">PROMCODE13</a></cite>], [<cite><a class="bibref" href="#bib-PROMCODE14">PROMCODE14</a></cite>]. The PROMCODE Resource Definition is a representation of the PROMCODE Domain Model in terms of OSLC Resource Definition in RDF. For a specific project, the PROMCODE Domain Model is specialized to the Project-Specific Model, which extends the PROMCODE Domain Model. Similarly, the PROMCODE Resource Definition is specialized to the Project-Specific Resource Definition for a specific project. By this framework, different data in the different project management tools can be exchanged through the Project-Specific Resource Definition.</p>
 <figure id="fig-solution-framework">
-<img src="img/PROMCODESolutionFramework.png" width="60%"/>
-<figcaption>
+<img src="img/PROMCODESolutionFramework.png" width="60%">
+<figcaption>Fig. <span class="figno">2</span> <span class="fig-title">
 PROMCODE Solution
-</figcaption>
+</span></figcaption>
 </figure>
 </section>
-<section id="promcode-software-architecture" class="level2">
-<h2>PROMCODE Software Architecture</h2>
-<p>The PROMCODE software architecture is a typical software architecture that implements the specification. Since the PROMCODE specification is based on the OSLC Core 3.0, the architecture assumes an implementation of OSLC Core 3.0 [[!OSLCCore3]] as an underlying platform. The goal of the PROMCODE software architecture is to enable exchanging project management data through the PROMCODE specification between multiple organizations that may use different data models of project management with different tools and methods.</p>
-<p>The architecture is illustrated in Figure 3. As the figure shows, the PROMCODE clients and servers coordinate mapping of the organization-specific data instances from and to the Project-Specific Resources that are the instances of the Project-Specific PROMCODE Resource Definition. The interaction between the clients and servers takes place in the Resource-Oriented manner [[ROA]] with HTTP operations[[!HTTP11]]. For example, supplier <em>B<sub>1</sub></em> and supplier <em>B<sub>2</sub></em> transform their respective <em>B<sub>1</sub></em>-specific PM (Project Management) data and <em>B<sub>2</sub></em>-Specific PM data, to the project-specific PROMCODE resources through their PROMCODE servers. Then, acquirer <em>A</em> can translate project-specific PROMCODE resources to <em>A</em>-specific PM data through either its PROMCODE client or its PROMCODE server. Note that the project management data of suppliers <em>B<sub>1</sub></em> and <em>B<sub>2</sub></em> may be defined as data of two separate data models, but it is possible to transform them to the data of a single model used by <em>A</em>. In this way, the PROMCODE specification can avoid the combinatorial explosion of transforming data across different data models.</p>
+<section id="promcode-software-architecture" class="level2" typeof="bibo:Chapter" resource="#promcode-software-architecture" rel="bibo:Chapter">
+<h3 aria-level="2" role="heading" id="h3_promcode-software-architecture"><span class="secno">1.3 </span>PROMCODE Software Architecture</h3>
+<p>The PROMCODE software architecture is a typical software architecture that implements the specification. Since the PROMCODE specification is based on the OSLC Core 3.0, the architecture assumes an implementation of OSLC Core 3.0 [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>] as an underlying platform. The goal of the PROMCODE software architecture is to enable exchanging project management data through the PROMCODE specification between multiple organizations that may use different data models of project management with different tools and methods.</p>
+<p>The architecture is illustrated in Figure 3. As the figure shows, the PROMCODE clients and servers coordinate mapping of the organization-specific data instances from and to the Project-Specific Resources that are the instances of the Project-Specific PROMCODE Resource Definition. The interaction between the clients and servers takes place in the Resource-Oriented manner [<cite><a class="bibref" href="#bib-ROA">ROA</a></cite>] with HTTP operations[<cite><a class="bibref" href="#bib-HTTP11">HTTP11</a></cite>]. For example, supplier <em>B<sub>1</sub></em> and supplier <em>B<sub>2</sub></em> transform their respective <em>B<sub>1</sub></em>-specific PM (Project Management) data and <em>B<sub>2</sub></em>-Specific PM data, to the project-specific PROMCODE resources through their PROMCODE servers. Then, acquirer <em>A</em> can translate project-specific PROMCODE resources to <em>A</em>-specific PM data through either its PROMCODE client or its PROMCODE server. Note that the project management data of suppliers <em>B<sub>1</sub></em> and <em>B<sub>2</sub></em> may be defined as data of two separate data models, but it is possible to transform them to the data of a single model used by <em>A</em>. In this way, the PROMCODE specification can avoid the combinatorial explosion of transforming data across different data models.</p>
 <figure id="fig-PROMCODE-architecture">
-<img src="img/PROMCODEArchitecture.png" width="80%"/>
-<figcaption>
+<img src="img/PROMCODEArchitecture.png" width="80%">
+<figcaption>Fig. <span class="figno">3</span> <span class="fig-title">
 PROMCODE Software Architecture for Project Management
-</figcaption>
+</span></figcaption>
 </figure>
 </section>
-<section id="rdf-namespaces" class="level2">
-<h2>RDF Namespaces</h2>
+<section id="rdf-namespaces" class="level2" typeof="bibo:Chapter" resource="#rdf-namespaces" rel="bibo:Chapter">
+<h3 aria-level="2" role="heading" id="h3_rdf-namespaces"><span class="secno">1.4 </span>RDF Namespaces</h3>
 <p>PROMCODE defines the namespace URI of <code>http://open-services.net/ns/promcode#</code> with a namespace prefix of <code>oslc_promcode</code>.</p>
 <p>In addition, PROMCODE uses the following prefixes:</p>
-<table>
 <blockquote>
-<tr>
+</blockquote><table>
+<tbody><tr>
 <th>
 Prefix
 </th>
@@ -335,7 +458,7 @@ Namespace
 <code>oslc</code>
 </td>
 <td>
-<a href="http://open-services.net/ns/core#" target=_blank>http://open-services.net/ns/core#</a>
+<a href="http://open-services.net/ns/core#" target="_blank">http://open-services.net/ns/core#</a>
 </td>
 </tr>
 <tr>
@@ -362,51 +485,51 @@ Namespace
 <a href="http://www.w3.org/2001/XMLSchema#" target="_blank">http://www.w3.org/2001/XMLSchema#</a>
 </td>
 </tr>
-</blockquote>
-</table>
+
+</tbody></table>
 </section>
-<section id="typographical-conventions-and-use-of-rfc-terms" class="level2">
-<h2>Typographical Conventions and Use of RFC Terms</h2>
+<section id="typographical-conventions-and-use-of-rfc-terms" class="level2" typeof="bibo:Chapter" resource="#typographical-conventions-and-use-of-rfc-terms" rel="bibo:Chapter">
+<h3 aria-level="2" role="heading" id="h3_typographical-conventions-and-use-of-rfc-terms"><span class="secno">1.5 </span>Typographical Conventions and Use of RFC Terms</h3>
 <p>
-The key words <em title="MUST" class="rfc2119">MUST</em>, <em title="MUST NOT" class="rfc2119">MUST NOT</em>, <em title="REQUIRED" class="rfc2119">REQUIRED</em>, <em title="SHOULD" class="rfc2119">SHOULD</em>, <em title="SHOULD NOT" class="rfc2119">SHOULD NOT</em>, <em title="RECOMMENDED" class="rfc2119">RECOMMENDED</em>, <em title="MAY" class="rfc2119">MAY</em>, and <em title="OPTIONAL" class="rfc2119">OPTIONAL</em> in this specification are to be interpreted as described in [[!RFC2119]].
+The key words <em title="MUST" class="rfc2119"><em class="rfc2119" title="MUST">MUST</em></em>, <em title="MUST NOT" class="rfc2119"><em class="rfc2119" title="MUST NOT">MUST NOT</em></em>, <em title="REQUIRED" class="rfc2119"><em class="rfc2119" title="REQUIRED">REQUIRED</em></em>, <em title="SHOULD" class="rfc2119"><em class="rfc2119" title="SHOULD">SHOULD</em></em>, <em title="SHOULD NOT" class="rfc2119"><em class="rfc2119" title="SHOULD NOT">SHOULD NOT</em></em>, <em title="RECOMMENDED" class="rfc2119"><em class="rfc2119" title="RECOMMENDED">RECOMMENDED</em></em>, <em title="MAY" class="rfc2119"><em class="rfc2119" title="MAY">MAY</em></em>, and <em title="OPTIONAL" class="rfc2119"><em class="rfc2119" title="OPTIONAL">OPTIONAL</em></em> in this specification are to be interpreted as described in [<cite><a class="bibref" href="#bib-RFC2119">RFC2119</a></cite>].
 </p>
 </section>
 </section>
-</section>
-</section>
-<section id="normative-and-non-normative" class="level1">
-<h1>Normative and Non-normative</h1>
+
+
+<hr><section id="normative-and-non-normative" class="level1" typeof="bibo:Chapter" resource="#normative-and-non-normative" rel="bibo:Chapter">
+<!--OddPage--><h2 aria-level="1" role="heading" id="h2_normative-and-non-normative"><span class="secno">2. </span>Normative and Non-normative</h2>
 <p>As well as sections marked as non-normative, all authoring guidelines, diagrams, examples, and notes in this specification are non-normative. Everything else in this specification is normative. Specifically the following list indicates normative and non-normative sections in this specification.</p>
 <ul>
 <li><ol type="1">
 <li>Introduction: <strong>non-normative</strong></li>
 </ol></li>
-<li><ol start="2" type="1">
+<li><ol type="1" start="2">
 <li>Normative and Non-normative: <strong>normative</strong></li>
 </ol></li>
-<li><ol start="3" type="1">
+<li><ol type="1" start="3">
 <li>Terminology: <strong>normative</strong></li>
 </ol></li>
-<li><ol start="4" type="1">
+<li><ol type="1" start="4">
 <li>PROMCODE Domain Model Specification: <strong>non-normative</strong></li>
 </ol></li>
-<li><ol start="5" type="1">
+<li><ol type="1" start="5">
 <li>PROMCODE Service Specification: <strong>normative</strong></li>
 </ol></li>
-<li><ol start="6" type="1">
+<li><ol type="1" start="6">
 <li>PROMCODE Resource Definitions: <strong>normative</strong></li>
 </ol></li>
-<li><ol start="7" type="1">
+<li><ol type="1" start="7">
 <li>Conformance: <strong>normative</strong></li>
 </ol></li>
-<li>      Appendix A. Change History: <strong>non-normative</strong></li>
-<li>      Appendix B. Acknowledgments: <strong>non-normative</strong></li>
-<li>      Appendix C. References: <strong>normative and non-normative</strong></li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Appendix A. Change History: <strong>non-normative</strong></li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Appendix B. Acknowledgments: <strong>non-normative</strong></li>
+<li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Appendix C. References: <strong>normative and non-normative</strong></li>
 </ul>
 </section>
-<section id="terminology" class="level1">
-<h1>Terminology</h1>
-<p>Terminology is based on OSLC Core 3.0 [[!OSLCCore3]], W3C Linked Data Platform [[!LDP]], W3C's Architecture of the World Wide Web [[WEBARCH]] and Hyper-text Transfer Protocol [[!HTTP11]].</p>
+<hr><section id="terminology" class="level1" typeof="bibo:Chapter" resource="#terminology" rel="bibo:Chapter">
+<!--OddPage--><h2 aria-level="1" role="heading" id="h2_terminology"><span class="secno">3. </span>Terminology</h2>
+<p>Terminology is based on OSLC Core 3.0 [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>], W3C Linked Data Platform [<cite><a class="bibref" href="#bib-LDP">LDP</a></cite>], W3C's Architecture of the World Wide Web [<cite><a class="bibref" href="#bib-WEBARCH">WEBARCH</a></cite>] and Hyper-text Transfer Protocol [<cite><a class="bibref" href="#bib-HTTP11">HTTP11</a></cite>].</p>
 <dl class="glossary">
 <dt>
 Acquirer
@@ -424,19 +547,19 @@ Supplier is an entity to supply software to be delivered to an Acquirer.
 Project
 </dt>
 <dd>
-Project is a temporary endeavor undertaken to create unique software [[PMBOK5]].
+Project is a temporary endeavor undertaken to create unique software [<cite><a class="bibref" href="#bib-PMBOK5">PMBOK5</a></cite>].
 </dd>
 <dt>
 Project Management
 </dt>
 <dd>
-Project Management is an application of knowledge, skills, tools, techniques, to project activities to meet project requirements [[PMBOK5]].
+Project Management is an application of knowledge, skills, tools, techniques, to project activities to meet project requirements [<cite><a class="bibref" href="#bib-PMBOK5">PMBOK5</a></cite>].
 </dd>
 <dt>
 PROMCODE Resource
 </dt>
 <dd>
-PROMCODE Resource is an OSLC Resource [[!OSLCCore3]] to represent project management data.
+PROMCODE Resource is an OSLC Resource [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>] to represent project management data.
 </dd>
 <dt>
 PROMCODE Service
@@ -448,30 +571,32 @@ PROMCODE service is a service to exchange project management data defined by PRO
 PROMCODE Server
 </dt>
 <dd>
-PROMCODE Server is an OSLC Server [[!OSLCCore3]] that also supports the capabilities defined by the PROMCODE specification. See Server [[!OSLCCore3]].
+PROMCODE Server is an OSLC Server [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>] that also supports the capabilities defined by the PROMCODE specification. See Server [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>].
 </dd>
 <dt>
 PROMCODE Client
 </dt>
 <dd>
-PROMCODE Client is an OSLC Client [[!OSLCCore3]]that also supports the capabilities defined by the PROMCODE specification. See Client [[!OSLCCore3]].
+PROMCODE Client is an OSLC Client [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>]that also supports the capabilities defined by the PROMCODE specification. See Client [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>].
 </dd>
 </dl>
 </section>
-<section id="promcode-domain-model-specification" class="level1 informative">
-<h1>PROMCODE Domain Model Specification</h1>
-<section id="domain-model" class="level2">
-<h2>Domain Model</h2>
-<a href="#fig-domain-model"></a> illustrates PROMCODE Domain Model denoted by a UML class diagram.
-<figure id="fig-domain-model">
-<img src="img/DomainModel.png" width="100%"/>
-<figcaption>
+<hr><section id="promcode-domain-model-specification" class="level1 informative" typeof="bibo:Chapter" resource="#promcode-domain-model-specification" rel="bibo:Chapter">
+<!--OddPage--><h2 aria-level="1" role="heading" id="h2_promcode-domain-model-specification"><span class="secno">4. </span>PROMCODE Domain Model Specification</h2><p><em>This section is non-normative.</em></p>
+<section id="domain-model" class="level2" typeof="bibo:Chapter" resource="#domain-model" rel="bibo:Chapter">
+<h3 aria-level="2" role="heading" id="h3_domain-model"><span class="secno">4.1 </span>Domain Model</h3>
+<a href="#fig-domain-model" class="fig-ref">Fig. <span class="figno">4</span> <span class="fig-title">
 PROMCODE Domain Model
-</figcaption>
+</span></a> illustrates PROMCODE Domain Model denoted by a UML class diagram.
+<figure id="fig-domain-model">
+<img src="img/DomainModel.png" width="100%">
+<figcaption>Fig. <span class="figno">4</span> <span class="fig-title">
+PROMCODE Domain Model
+</span></figcaption>
 </figure>
 <p>In this figure, if no multiplicity is shown on an association end, it implies a multiplicity of zero to unlimited (0 .. *). The multiplicity of an attribute is also omitted for simplification. While its default is a multiplicity of zero to one (0 .. 1), there are exceptional cases where the multiplicity is exactly 1 in which it will be explicitly described as such in the subsequent part of this section.</p>
-<section id="scopeitem" class="level3">
-<h3>ScopeItem</h3>
+<section id="scopeitem" class="level3" typeof="bibo:Chapter" resource="#scopeitem" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_scopeitem"><span class="secno">4.1.1 </span>ScopeItem</h4>
 <p>A scope item represents a scope of work from the acquirer's view of a software development contract. It represents a unit of value to be accomplished by the software supplier in the contract. For example, it may represent a function required, a use case in which the software will be used, a requirement which the acquirer expects, or a screen which will provide some concrete functions to the user of the software. A scope item is not an activity and therefore, cannot be started nor ended.</p>
 <p>A ScopeItem entity has the size property that is used to determine the size of a contract between an acquirer and a supplier. This property is not used to track the progress of work. In this sense, a ScopeItem entity is different from an Artifact entity or a WorkItem entity.</p>
 <p>An acquirer can use a set of ScopeItem entities as managed units to manage a whole scope of development. Both an acquirer and a supplier also use a set of ScopeItem entities to track the size of development. Attributes plannedSize and actualSize of a ScopeItem are used for the purpose. There should be agreement between an acquirer and a supplier on what kind of ScopeItem entities should be used and on how large each ScopeItem entity is. Change of a ScopeItem entity or its estimated size needs a change of the agreement. A ScopeItem entity can be decomposed into finer grained ScopeItem entities to be used in detailed management. In that case, a coarse grained ScopeItem entity may be used to aggregate a set of finer grained ScopeItem entities.</p>
@@ -500,8 +625,8 @@ PROMCODE Domain Model
 </ul></li>
 </ul>
 </section>
-<section id="workitem" class="level3">
-<h3>WorkItem</h3>
+<section id="workitem" class="level3" typeof="bibo:Chapter" resource="#workitem" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_workitem"><span class="secno">4.1.2 </span>WorkItem</h4>
 <p>A work item describes an activity to be performed in a software development contract. It adds details to the description of the work that is described by a scope item. These details typically include cost, schedule, and resource requirements. The set of all work items in a project forms a work breakdown structure.</p>
 <p>A WorkItem entity represents the supplier's internal activity. For example, it may represent a development phase such as analysis, design, implementation, or test. It may also represent a finer grained activity such as document writing, reviewing, or coding. A WorkItem entity is a managed unit of activity required to implement a ScopeItem entity or to produce an Artifact entity.</p>
 <p>Progress of a WorkItem entity is managed by comparing planned and actual dates on which it is started and ended.</p>
@@ -551,8 +676,8 @@ PROMCODE Domain Model
 </ul></li>
 </ul>
 </section>
-<section id="artifact" class="level3">
-<h3>Artifact</h3>
+<section id="artifact" class="level3" typeof="bibo:Chapter" resource="#artifact" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_artifact"><span class="secno">4.1.3 </span>Artifact</h4>
 <p>An artifact is a work product that is produced in a project such as design documents, source code, test report, and so on. An artifact may be physical or digital. An artifact is produced for a work item or a scope item.</p>
 <p>An Artifact entity can be measured using Measure entities, and their measured values may vary at each point of time on a project. The quality of an Artifact entity is managed by comparing targeted and actual Measure entities.</p>
 <p>An Artifact entity can be decomposed into finer grained Artifact entities to be used in detailed management. A coarse grained Artifact entity may be used to aggregate a set of finer grained Artifact entities.</p>
@@ -582,8 +707,8 @@ PROMCODE Domain Model
 </ul></li>
 </ul>
 </section>
-<section id="risk" class="level3">
-<h3>Risk</h3>
+<section id="risk" class="level3" typeof="bibo:Chapter" resource="#risk" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_risk"><span class="secno">4.1.4 </span>Risk</h4>
 <p>A risk is a potential problem that must be controlled before it occurs in order to meet the objectives of a project. Failure to control the risk may result in a situation that can negatively impact the project, such as a schedule delay and quality problems. If a risk actually causes the situation to occur, it typically becomes an issue.</p>
 <ul>
 <li>Super Class
@@ -610,8 +735,8 @@ PROMCODE Domain Model
 </ul></li>
 </ul>
 </section>
-<section id="issue" class="level3">
-<h3>Issue</h3>
+<section id="issue" class="level3" typeof="bibo:Chapter" resource="#issue" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_issue"><span class="secno">4.1.5 </span>Issue</h4>
 <p>An issue is a situation that must be resolved to avoid negative impact to the project. Failure to resolve the issue may result in negative consequences to the project, such as a schedule delay and not meeting quality goals.</p>
 <ul>
 <li>Super Class
@@ -638,8 +763,8 @@ PROMCODE Domain Model
 </ul></li>
 </ul>
 </section>
-<section id="manageditem" class="level3">
-<h3>ManagedItem</h3>
+<section id="manageditem" class="level3" typeof="bibo:Chapter" resource="#manageditem" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_manageditem"><span class="secno">4.1.6 </span>ManagedItem</h4>
 <p>A managed item is one of a scope item, a work item, an artifact, a risk, or an issue.</p>
 <p>ManagedItem is a super class which abstracts five classes, that is, ScopeItem, WorkItem, Artifact, Risk, and Issue.</p>
 <ul>
@@ -668,8 +793,8 @@ PROMCODE Domain Model
 </ul></li>
 </ul>
 </section>
-<section id="plan" class="level3">
-<h3>Plan</h3>
+<section id="plan" class="level3" typeof="bibo:Chapter" resource="#plan" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_plan"><span class="secno">4.1.7 </span>Plan</h4>
 <p>A plan is a collection, or a snapshot, of managed entities which is agreed on between an acquirer and a supplier at the project initiation and on the timing when a plan is changed.</p>
 <p>A Plan entity is a ManagedItemCollection entity which is a collection of planned ScopeItem, WorkItem, and Artifact entities together with targeting Measure entities.</p>
 <ul>
@@ -679,8 +804,8 @@ PROMCODE Domain Model
 </ul></li>
 </ul>
 </section>
-<section id="report" class="level3">
-<h3>Report</h3>
+<section id="report" class="level3" typeof="bibo:Chapter" resource="#report" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_report"><span class="secno">4.1.8 </span>Report</h4>
 <p>A report is a collection, or a snapshot, of managed items which is created by a supplier for project monitoring.</p>
 <p>A Report entity is a ManagedItemCollection entity which is a collection of ScopeItem, WorkItem, and Artifact entities together with associated Measurement entities and Measure entities. It represents the situation of the project on a specific date.</p>
 <ul>
@@ -701,8 +826,8 @@ PROMCODE Domain Model
 </ul></li>
 </ul>
 </section>
-<section id="riskcollection" class="level3">
-<h3>RiskCollection</h3>
+<section id="riskcollection" class="level3" typeof="bibo:Chapter" resource="#riskcollection" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_riskcollection"><span class="secno">4.1.9 </span>RiskCollection</h4>
 <p>A risk collection is a collection, or a snapshot, of risks.</p>
 <p>Only Risk entities can be collected in a RiskCollection entity. It may collect all Risk entities of the project on a specific date, all Risk entities of some categories such as those in certain state or those with priority above some value, and all Risk entities related to the specific ScopeItem entity.</p>
 <ul>
@@ -712,8 +837,8 @@ PROMCODE Domain Model
 </ul></li>
 </ul>
 </section>
-<section id="issuecollection" class="level3">
-<h3>IssueCollection</h3>
+<section id="issuecollection" class="level3" typeof="bibo:Chapter" resource="#issuecollection" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_issuecollection"><span class="secno">4.1.10 </span>IssueCollection</h4>
 <p>An issue collection is a collection, or a snapshot, of issues.</p>
 <p>Only Issue entities can be collected in an IssueCollection entity. It may collect all Issue entities of the project on a specific date, all Issue entities of some categories such as those in certain state or those with priority above some value, and all Issue entities related to the specific ScopeItem entity.</p>
 <ul>
@@ -723,8 +848,8 @@ PROMCODE Domain Model
 </ul></li>
 </ul>
 </section>
-<section id="manageditemcollection" class="level3">
-<h3>ManagedItemCollection</h3>
+<section id="manageditemcollection" class="level3" typeof="bibo:Chapter" resource="#manageditemcollection" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_manageditemcollection"><span class="secno">4.1.11 </span>ManagedItemCollection</h4>
 <p>A managed item collection is a collection of managed items. Four kinds of such a collection are used: a plan, a report, a risk collection, and an issue collection.</p>
 <p>ManagedItemCollection is a super class which abstracts four kinds of collections of managed items, that is, Plan, Report, RiskCollection, and IssueCollection. A ManagedItemCollection entity must collect managed items belonging to only one project.</p>
 <ul>
@@ -764,11 +889,11 @@ PROMCODE Domain Model
 </ul></li>
 </ul>
 </section>
-<section id="measure" class="level3">
-<h3>Measure</h3>
+<section id="measure" class="level3" typeof="bibo:Chapter" resource="#measure" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_measure"><span class="secno">4.1.12 </span>Measure</h4>
 <p>A measure is an observation of measurable attribute of an artifact.</p>
-<p>A Measure entity has a metric such as &quot;number of lines of codes (LOC)&quot;, &quot;number of found bugs&quot;, and so on.</p>
-<p>It also has a unit which defines the unit of the numbered value, for example, &quot;1&quot; means one line or one kilo lines. A Measure entity must be either targeted by one Artifact entity or observed by one Measurement entity.</p>
+<p>A Measure entity has a metric such as "number of lines of codes (LOC)", "number of found bugs", and so on.</p>
+<p>It also has a unit which defines the unit of the numbered value, for example, "1" means one line or one kilo lines. A Measure entity must be either targeted by one Artifact entity or observed by one Measurement entity.</p>
 <ul>
 <li>Attributes
 <ul>
@@ -802,8 +927,8 @@ PROMCODE Domain Model
 </ul></li>
 </ul>
 </section>
-<section id="measurement" class="level3">
-<h3>Measurement</h3>
+<section id="measurement" class="level3" typeof="bibo:Chapter" resource="#measurement" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_measurement"><span class="secno">4.1.13 </span>Measurement</h4>
 <p>A Measurement entity links between an Artifact entity and its actual Measure entities. It also represents the date on which the Measure entities are taken.</p>
 <ul>
 <li>Attributes
@@ -838,8 +963,8 @@ PROMCODE Domain Model
 </ul></li>
 </ul>
 </section>
-<section id="project" class="level3">
-<h3>Project</h3>
+<section id="project" class="level3" typeof="bibo:Chapter" resource="#project" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_project"><span class="secno">4.1.14 </span>Project</h4>
 <p>A software development project is a collaborative activity to be executed in a fixed time period to produce software systems and/or products.</p>
 <p>A Project entity represents the information of the whole project such as the name of the project, the descriptions of the project, and progress of the whole project. A Project entity also specifies a Metric entity and the unit of size of ScopeItem entities because they should be unique in a project.</p>
 <ul>
@@ -891,28 +1016,28 @@ PROMCODE Domain Model
 </ul></li>
 </ul>
 </section>
-<section id="string" class="level3">
-<h3>String</h3>
+<section id="string" class="level3" typeof="bibo:Chapter" resource="#string" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_string"><span class="secno">4.1.15 </span>String</h4>
 <p>A String entity represents a character string.</p>
 </section>
-<section id="datetime" class="level3">
-<h3>DateTime</h3>
+<section id="datetime" class="level3" typeof="bibo:Chapter" resource="#datetime" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_datetime"><span class="secno">4.1.16 </span>DateTime</h4>
 <p>A DateTime entity represents a date and time.</p>
 </section>
-<section id="decimal" class="level3">
-<h3>Decimal</h3>
+<section id="decimal" class="level3" typeof="bibo:Chapter" resource="#decimal" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_decimal"><span class="secno">4.1.17 </span>Decimal</h4>
 <p>A Decimal entity represents a decimal number.</p>
 </section>
 </section>
-<section id="samples-of-two-project-specific-models" class="level2">
-<h2>Samples of Two Project-Specific Models</h2>
-<section id="applying-to-progress-management" class="level3">
-<h3>Applying to Progress Management</h3>
+<section id="samples-of-two-project-specific-models" class="level2" typeof="bibo:Chapter" resource="#samples-of-two-project-specific-models" rel="bibo:Chapter">
+<h3 aria-level="2" role="heading" id="h3_samples-of-two-project-specific-models"><span class="secno">4.2 </span>Samples of Two Project-Specific Models</h3>
+<section id="applying-to-progress-management" class="level3" typeof="bibo:Chapter" resource="#applying-to-progress-management" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_applying-to-progress-management"><span class="secno">4.2.1 </span>Applying to Progress Management</h4>
 <p>Table 1 shows a typical progress management table. The table describes the status of implementing functions defined in the first column. Each function is divided into a collection of sub-functions. Each sub-function has phases of analysis, design, and coding activities. Note that the real management tables are more complex than shown in the case. Functions and sub-functions form a tree structure with several levels. There are more activities required to implement sub-functions.</p>
 <p>Table 1 only shows the essential structure of real management tables.</p>
 <center>
-<table id="table-example-of-progress-management" border="1" style="text-align:center">
-<tr>
+<table id="table-example-of-progress-management" style="text-align:center" border="1">
+<tbody><tr>
 <th rowspan="2">
 Function
 </th>
@@ -1102,28 +1227,30 @@ Actual
 6/28
 </td>
 </tr>
-<caption>
+</tbody><caption>
 Table 1 Example of Progress Management Table
 </caption>
 </table>
 </center>
-<p><a href="#fig-example-project-model"></a> illustrates the corresponding project-specific model. Function and Sub Function are subclasses of ScopeItem, and the Analysis, Design, and Coding activities are subclasses of WorkItem. A Function is decomposed into a collection of Sub Functions which have three kinds of required WorkItems for implementation. This structure indicates that all project management data in Table 1 can be represented as instances of the PROMCODE Domain Model classes of ScopeItem and WorkItem.</p>
-<figure id="fig-example-project-model">
-<img src="img/example-project-model.png"/>
-<figcaption>
+<p><a href="#fig-example-project-model" class="fig-ref">Fig. <span class="figno">5</span> <span class="fig-title">
 Example of Project-Specific Model for Progress Management
-</figcaption>
+</span></a> illustrates the corresponding project-specific model. Function and Sub Function are subclasses of ScopeItem, and the Analysis, Design, and Coding activities are subclasses of WorkItem. A Function is decomposed into a collection of Sub Functions which have three kinds of required WorkItems for implementation. This structure indicates that all project management data in Table 1 can be represented as instances of the PROMCODE Domain Model classes of ScopeItem and WorkItem.</p>
+<figure id="fig-example-project-model">
+<img src="img/example-project-model.png">
+<figcaption>Fig. <span class="figno">5</span> <span class="fig-title">
+Example of Project-Specific Model for Progress Management
+</span></figcaption>
 </figure>
 </section>
-<section id="applying-quality-management" class="level3">
-<h3>Applying Quality Management</h3>
+<section id="applying-quality-management" class="level3" typeof="bibo:Chapter" resource="#applying-quality-management" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_applying-quality-management"><span class="secno">4.2.2 </span>Applying Quality Management</h4>
 <p>Table 2 shows a typical quality management table. Main managed items are modules which are grouped under requirements. Each module is measured using several KPIs including lines of code, number of test cases, and number of defects found.</p>
 <center>
-<table border="1" style="text-align:center">
+<table style="text-align:center" border="1">
 <caption>
 Table 2 Example of Quality Management Table
 </caption>
-<tr>
+<tbody><tr>
 <th rowspan="2">
 Requirement
 </th>
@@ -1258,31 +1385,33 @@ M2-2
 2
 </td>
 </tr>
-</table>
+</tbody></table>
 </center>
-<p><a href="#fig-example-project-model-quality"></a> illustrates the corresponding project-specific model. Requirement is a subclass of ScopeItem and Module is a subclass of Artifact. A Requirement entity requires to produce some Modules entities. The structure indicates that all project management data in Table 2 can be represented as instances of PROMCODE Domain Model classes of ScopeItem, Artifact, and Measure.</p>
-<figure id="fig-example-project-model-quality">
-<img src="img/example-project-model-quality.png"/>
-<figcaption>
+<p><a href="#fig-example-project-model-quality" class="fig-ref">Fig. <span class="figno">6</span> <span class="fig-title">
 Example of Project-Specific Model for Quality Management
-</figcaption>
+</span></a> illustrates the corresponding project-specific model. Requirement is a subclass of ScopeItem and Module is a subclass of Artifact. A Requirement entity requires to produce some Modules entities. The structure indicates that all project management data in Table 2 can be represented as instances of PROMCODE Domain Model classes of ScopeItem, Artifact, and Measure.</p>
+<figure id="fig-example-project-model-quality">
+<img src="img/example-project-model-quality.png">
+<figcaption>Fig. <span class="figno">6</span> <span class="fig-title">
+Example of Project-Specific Model for Quality Management
+</span></figcaption>
 </figure>
 </section>
 </section>
 </section>
-<section id="promcode-service-specification" class="level1">
-<h1>PROMCODE Service Specification</h1>
-<section id="base-requirements" class="level2">
-<h2>Base Requirements</h2>
+<hr><section id="promcode-service-specification" class="level1" typeof="bibo:Chapter" resource="#promcode-service-specification" rel="bibo:Chapter">
+<!--OddPage--><h2 aria-level="1" role="heading" id="h2_promcode-service-specification"><span class="secno">5. </span>PROMCODE Service Specification</h2>
+<section id="base-requirements" class="level2" typeof="bibo:Chapter" resource="#base-requirements" rel="bibo:Chapter">
+<h3 aria-level="2" role="heading" id="h3_base-requirements"><span class="secno">5.1 </span>Base Requirements</h3>
 <p>This sections describes the mandatory and optional requirements for an OSLC PROMCODE server.</p>
-<p class="conformance" strength="MUST, SHOULD">
-The PROMCODE specification is based on OSLC Core 3.0 [[!OSLCCore3]]. PROMCODE servers and clients MUST be compliant with both the [[!OSLCCore3]] specification and the PROMCODE specification, and SHOULD follow all the guidelines and recommendations in both of these specifications.
-</p>
-<p class="conformance" strength="MUST, SHOULD">
-A PROMCODE server MUST implement the vocabulary defined in <a href="#vocabulary-terms-and-constraints"></a> of this specification with the exception of two abstract classes <code>ManagedItem</code> and <code>ManagedItemCollection</code>.
-</p>
+<p class="conformance" strength="MUST, SHOULD" id="cc-the-promcode-specification-is-based-on-oslc-core-3.0-oslccore3-.-promcode-servers-and-clients-must-be-compliant-with-both-the-oslccore3-specification-and-the-promcode-specification-and-should-follow-all-the-guidelines-and-recommendations-in-both-of-these-specifications.x"><a id="#cc-the-promcode-specification-is-based-on-oslc-core-3.0-oslccore3-.-promcode-servers-and-clients-must-be-compliant-with-both-the-oslccore3-specification-and-the-promcode-specification-and-should-follow-all-the-guidelines-and-recommendations-in-both-of-these-specifications.x"></a>
+The PROMCODE specification is based on OSLC Core 3.0 [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>]. PROMCODE servers and clients <em class="rfc2119" title="MUST">MUST</em> be compliant with both the [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>] specification and the PROMCODE specification, and <em class="rfc2119" title="SHOULD">SHOULD</em> follow all the guidelines and recommendations in both of these specifications.
+ <span class="conformance-label">[promcode-1]</span></p>
+<p class="conformance" strength="MUST, SHOULD" id="cc-a-promcode-server-must-implement-the-vocabulary-defined-in-6.-vocabulary-terms-and-constraints-of-this-specification-with-the-exception-of-two-abstract-classes-manageditem-and-manageditemcollection.x"><a id="#cc-a-promcode-server-must-implement-the-vocabulary-defined-in-6.-vocabulary-terms-and-constraints-of-this-specification-with-the-exception-of-two-abstract-classes-manageditem-and-manageditemcollection.x"></a>
+A PROMCODE server <em class="rfc2119" title="MUST">MUST</em> implement the vocabulary defined in <a href="#vocabulary-terms-and-constraints" class="sec-ref"><span class="secno">6.</span> <span class="sec-title">Vocabulary Terms and Constraints</span></a> of this specification with the exception of two abstract classes <code>ManagedItem</code> and <code>ManagedItemCollection</code>.
+ <span class="conformance-label">[promcode-2]</span></p>
 <p>The following table summarizes the requirements from OSLC Core Specification as well as some additional requirements specific to the PROMCODE specification. Note that this specification further restricts some of the requirements for OSLC Core Specification. See subsequent sections in this specification or the OSLC Core Specification to get further details on each of these requirements.</p>
-<table border="1" cellspacing="0" cellpadding="5">
+<table cellspacing="0" cellpadding="5" border="1">
 <thead>
 <tr>
 <th>
@@ -1298,338 +1427,647 @@ Meaning
 <td>
 Unknown properties and content
 </td>
-<td class="conformance" strength="MAY">
-OSLC services <em class="rfc2119" title="MAY">MAY</em> ignore unknown content and OSLC clients <em class="rfc2119" title="MUST">MUST</em> preserve unknown content.
-</td>
+<td class="conformance" strength="MAY" id="cc-oslc-services-may-ignore-unknown-content-and-oslc-clients-must-preserve-unknown-content.x"><a id="#cc-oslc-services-may-ignore-unknown-content-and-oslc-clients-must-preserve-unknown-content.x"></a>
+OSLC services <em class="rfc2119" title="MAY"><em class="rfc2119" title="MAY">MAY</em></em> ignore unknown content and OSLC clients <em class="rfc2119" title="MUST"><em class="rfc2119" title="MUST">MUST</em></em> preserve unknown content.
+ <span class="conformance-label">[promcode-3]</span></td>
 </tr>
 <tr>
 <td>
 Resource Operations
 </td>
-<td class="conformance" strength="MAY">
-OSLC service <em class="rfc2119" title="MUST">MUST</em> support resource operations via standard HTTP operations.
-</td>
+<td class="conformance" strength="MAY" id="cc-oslc-service-must-support-resource-operations-via-standard-http-operations.x"><a id="#cc-oslc-service-must-support-resource-operations-via-standard-http-operations.x"></a>
+OSLC service <em class="rfc2119" title="MUST"><em class="rfc2119" title="MUST">MUST</em></em> support resource operations via standard HTTP operations.
+ <span class="conformance-label">[promcode-4]</span></td>
 </tr>
 <tr>
 <td>
 Resource Paging
 </td>
-<td class="conformance" strength="MAY">
-OSLC services <em class="rfc2119" title="MAY">MAY</em> provide paging for resources but only when specifically requested by client.
-</td>
+<td class="conformance" strength="MAY" id="cc-oslc-services-may-provide-paging-for-resources-but-only-when-specifically-requested-by-client.x"><a id="#cc-oslc-services-may-provide-paging-for-resources-but-only-when-specifically-requested-by-client.x"></a>
+OSLC services <em class="rfc2119" title="MAY"><em class="rfc2119" title="MAY">MAY</em></em> provide paging for resources but only when specifically requested by client.
+ <span class="conformance-label">[promcode-5]</span></td>
 </tr>
 <tr>
 <td>
 Partial Resource Representations
 </td>
-<td class="conformance" strength="SHOULD">
-OSLC services <em class="rfc2119" title="SHOULD">SHOULD</em> support request for a subset of a resource’s properties via the oslc.properties URL parameter retrieval via HTTP GET.
-</td>
+<td class="conformance" strength="SHOULD" id="cc-oslc-services-should-support-request-for-a-subset-of-a-resource-s-properties-via-the-oslc.properties-url-parameter-retrieval-via-http-get.x"><a id="#cc-oslc-services-should-support-request-for-a-subset-of-a-resource-s-properties-via-the-oslc.properties-url-parameter-retrieval-via-http-get.x"></a>
+OSLC services <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> support request for a subset of a resource’s properties via the oslc.properties URL parameter retrieval via HTTP GET.
+ <span class="conformance-label">[promcode-6]</span></td>
 </tr>
 <tr>
 <td>
 Partial Update
 </td>
-<td class="conformance" strength="MAY">
-OSLC services <em class="rfc2119" title="MAY">MAY</em> support partial update of resources using patch semantics and <em class="rfc2119" title="MAY">MAY</em> support via HTTP PUT.
-</td>
+<td class="conformance" strength="MAY" id="cc-oslc-services-may-support-partial-update-of-resources-using-patch-semantics-and-may-support-via-http-put.x"><a id="#cc-oslc-services-may-support-partial-update-of-resources-using-patch-semantics-and-may-support-via-http-put.x"></a>
+OSLC services <em class="rfc2119" title="MAY"><em class="rfc2119" title="MAY">MAY</em></em> support partial update of resources using patch semantics and <em class="rfc2119" title="MAY"><em class="rfc2119" title="MAY">MAY</em></em> support via HTTP PUT.
+ <span class="conformance-label">[promcode-7]</span></td>
 </tr>
 <tr>
 <td>
 Discovery
 </td>
-<td class="conformance" strength="MUST">
-OSLC servers <em class="rfc2119" title="MUST">SHOULD</em> support OSLC Core 3.0 Discovery, <em class="rfc2119" title="MAY">MAY</em> provide a ServiceProviderCatalog and <em class="rfc2119" title="SHOULD">SHOULD</em> provide a ServiceProvider resource for Core v2 compatibility.
-</td>
+<td class="conformance" strength="MUST" id="cc-oslc-servers-should-support-oslc-core-3.0-discovery-may-provide-a-serviceprovidercatalog-and-should-provide-a-serviceprovider-resource-for-core-v2-compatibility.x"><a id="#cc-oslc-servers-should-support-oslc-core-3.0-discovery-may-provide-a-serviceprovidercatalog-and-should-provide-a-serviceprovider-resource-for-core-v2-compatibility.x"></a>
+OSLC servers <em class="rfc2119" title="MUST"><em class="rfc2119" title="SHOULD">SHOULD</em></em> support OSLC Core 3.0 Discovery, <em class="rfc2119" title="MAY"><em class="rfc2119" title="MAY">MAY</em></em> provide a ServiceProviderCatalog and <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> provide a ServiceProvider resource for Core v2 compatibility.
+ <span class="conformance-label">[promcode-8]</span></td>
 </tr>
 <tr>
 <td>
 Creation Factories
 </td>
-<td class="conformance" strength="MAY">
-OSLC servers <em class="rfc2119" title="MAY">MAY</em> provide LDPC creation factories to enable resource creation of PROMCODE resources via HTTP POST.
-</td>
+<td class="conformance" strength="MAY" id="cc-oslc-servers-may-provide-ldpc-creation-factories-to-enable-resource-creation-of-promcode-resources-via-http-post.x"><a id="#cc-oslc-servers-may-provide-ldpc-creation-factories-to-enable-resource-creation-of-promcode-resources-via-http-post.x"></a>
+OSLC servers <em class="rfc2119" title="MAY"><em class="rfc2119" title="MAY">MAY</em></em> provide LDPC creation factories to enable resource creation of PROMCODE resources via HTTP POST.
+ <span class="conformance-label">[promcode-9]</span></td>
 </tr>
 <tr>
 <td>
 Query Capabilities
 </td>
-<td class="conformance" strength="SHOULD">
-OSLC servers <em class="rfc2119" title="SHOULD">SHOULD</em> provide query capabilities to enable clients to query for resources.
-</td>
+<td class="conformance" strength="SHOULD" id="cc-oslc-servers-should-provide-query-capabilities-to-enable-clients-to-query-for-resources.x"><a id="#cc-oslc-servers-should-provide-query-capabilities-to-enable-clients-to-query-for-resources.x"></a>
+OSLC servers <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> provide query capabilities to enable clients to query for resources.
+ <span class="conformance-label">[promcode-10]</span></td>
 </tr>
 <tr>
 <td>
 Query Syntax
 </td>
-<td class="conformance" strength="SHOULD">
-OSLC query capabilities <em class="rfc2119" title="SHOULD">SHOULD</em> support the OSLC Core Query Syntax and <em class="rfc2119" title="MAY">MAY</em> use other query syntax.
-</td>
+<td class="conformance" strength="SHOULD" id="cc-oslc-query-capabilities-should-support-the-oslc-core-query-syntax-and-may-use-other-query-syntax.x"><a id="#cc-oslc-query-capabilities-should-support-the-oslc-core-query-syntax-and-may-use-other-query-syntax.x"></a>
+OSLC query capabilities <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> support the OSLC Core Query Syntax and <em class="rfc2119" title="MAY"><em class="rfc2119" title="MAY">MAY</em></em> use other query syntax.
+ <span class="conformance-label">[promcode-11]</span></td>
 </tr>
 <tr>
 <td>
 Delegated UI Dialogs
 </td>
-<td class="conformance" strength="MAY">
-OSLC Services <em class="rfc2119" title="MAY">MAY</em> offer delegated UI dialogs (creation and selections) specified via OSLC Core 3.0 Delegated Dialogs and <em class="rfc2119" title="SHOULD">SHOULD</em> include discovery through a ServiceProvider resource for OSLC v2 compatibility.
-</td>
+<td class="conformance" strength="MAY" id="cc-oslc-services-may-offer-delegated-ui-dialogs-creation-and-selections-specified-via-oslc-core-3.0-delegated-dialogs-and-should-include-discovery-through-a-serviceprovider-resource-for-oslc-v2-compatibility.x"><a id="#cc-oslc-services-may-offer-delegated-ui-dialogs-creation-and-selections-specified-via-oslc-core-3.0-delegated-dialogs-and-should-include-discovery-through-a-serviceprovider-resource-for-oslc-v2-compatibility.x"></a>
+OSLC Services <em class="rfc2119" title="MAY"><em class="rfc2119" title="MAY">MAY</em></em> offer delegated UI dialogs (creation and selections) specified via OSLC Core 3.0 Delegated Dialogs and <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> include discovery through a ServiceProvider resource for OSLC v2 compatibility.
+ <span class="conformance-label">[promcode-12]</span></td>
 </tr>
 <tr>
 <td>
 UI Preview
 </td>
-<td class="conformance" strength="MAY">
-OSLC Services <em class="rfc2119" title="MAY">MAY</em> offer UI previews for resources that may be referenced by other resources specified via OSLC Core 3.0 Preview and <em class="rfc2119" title="SHOULD">SHOULD</em> include discovery through a server resource for OSLC v2 compatibility.
-</td>
+<td class="conformance" strength="MAY" id="cc-oslc-services-may-offer-ui-previews-for-resources-that-may-be-referenced-by-other-resources-specified-via-oslc-core-3.0-preview-and-should-include-discovery-through-a-server-resource-for-oslc-v2-compatibility.x"><a id="#cc-oslc-services-may-offer-ui-previews-for-resources-that-may-be-referenced-by-other-resources-specified-via-oslc-core-3.0-preview-and-should-include-discovery-through-a-server-resource-for-oslc-v2-compatibility.x"></a>
+OSLC Services <em class="rfc2119" title="MAY"><em class="rfc2119" title="MAY">MAY</em></em> offer UI previews for resources that may be referenced by other resources specified via OSLC Core 3.0 Preview and <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> include discovery through a server resource for OSLC v2 compatibility.
+ <span class="conformance-label">[promcode-13]</span></td>
 </tr>
 <tr>
 <td>
 HTTP Basic Authentication
 </td>
-<td class="conformance" strength="MAY">
-OSLC Services <em class="rfc2119" title="MAY">MAY</em> support Basic Auth and should do so only over HTTPS.
-</td>
+<td class="conformance" strength="MAY" id="cc-oslc-services-may-support-basic-auth-and-should-do-so-only-over-https.x"><a id="#cc-oslc-services-may-support-basic-auth-and-should-do-so-only-over-https.x"></a>
+OSLC Services <em class="rfc2119" title="MAY"><em class="rfc2119" title="MAY">MAY</em></em> support Basic Auth and should do so only over HTTPS.
+ <span class="conformance-label">[promcode-14]</span></td>
 </tr>
 <tr>
 <td>
 OAuth Authentication
 </td>
-<td class="conformance" strength="MAY">
-OSLC Services <em class="rfc2119" title="MAY">MAY</em> support OAuth and can indicate the required OAuth URLs via the ServiceProviderCatalog or ServiceProvider resources.
-</td>
+<td class="conformance" strength="MAY" id="cc-oslc-services-may-support-oauth-and-can-indicate-the-required-oauth-urls-via-the-serviceprovidercatalog-or-serviceprovider-resources.x"><a id="#cc-oslc-services-may-support-oauth-and-can-indicate-the-required-oauth-urls-via-the-serviceprovidercatalog-or-serviceprovider-resources.x"></a>
+OSLC Services <em class="rfc2119" title="MAY"><em class="rfc2119" title="MAY">MAY</em></em> support OAuth and can indicate the required OAuth URLs via the ServiceProviderCatalog or ServiceProvider resources.
+ <span class="conformance-label">[promcode-15]</span></td>
 </tr>
 <tr>
 <td>
 Error Responses
 </td>
-<td class="conformance" strength="MAY">
-OSLC Services <em class="rfc2119" title="MAY">MAY</em> provide error responses using OSLC Core 3.0 defined error formats.
-</td>
+<td class="conformance" strength="MAY" id="cc-oslc-services-may-provide-error-responses-using-oslc-core-3.0-defined-error-formats.x"><a id="#cc-oslc-services-may-provide-error-responses-using-oslc-core-3.0-defined-error-formats.x"></a>
+OSLC Services <em class="rfc2119" title="MAY"><em class="rfc2119" title="MAY">MAY</em></em> provide error responses using OSLC Core 3.0 defined error formats.
+ <span class="conformance-label">[promcode-16]</span></td>
 </tr>
 <tr>
 <td>
 Turtle Representations
 </td>
-<td class="conformance" strength="MUST">
-OSLC services <em class="rfc2119" title="MUST">MUST</em> provide a Turtle representation for HTTP GET requests and <em class="rfc2119" title="SHOULD">SHOULD</em> support Turtle representations on POST and PUT requests.
-</td>
+<td class="conformance" strength="MUST" id="cc-oslc-services-must-provide-a-turtle-representation-for-http-get-requests-and-should-support-turtle-representations-on-post-and-put-requests.x"><a id="#cc-oslc-services-must-provide-a-turtle-representation-for-http-get-requests-and-should-support-turtle-representations-on-post-and-put-requests.x"></a>
+OSLC services <em class="rfc2119" title="MUST"><em class="rfc2119" title="MUST">MUST</em></em> provide a Turtle representation for HTTP GET requests and <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> support Turtle representations on POST and PUT requests.
+ <span class="conformance-label">[promcode-17]</span></td>
 </tr>
 <tr>
 <td>
 RDF/XML Representations
 </td>
-<td class="conformance" strength="SHOULD">
-OSLC services <em class="rfc2119" title="SHOULD">SHOULD</em> provide an RDF/XML representation for HTTP GET requests and <em class="rfc2119" title="SHOULD">SHOULD</em> support RDF/XML representations on POST and PUT requests.
-</td>
+<td class="conformance" strength="SHOULD" id="cc-oslc-services-should-provide-an-rdf-xml-representation-for-http-get-requests-and-should-support-rdf-xml-representations-on-post-and-put-requests.x"><a id="#cc-oslc-services-should-provide-an-rdf-xml-representation-for-http-get-requests-and-should-support-rdf-xml-representations-on-post-and-put-requests.x"></a>
+OSLC services <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> provide an RDF/XML representation for HTTP GET requests and <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> support RDF/XML representations on POST and PUT requests.
+ <span class="conformance-label">[promcode-18]</span></td>
 </tr>
 <tr>
 <td>
 XML Representations
 </td>
-<td class="conformance" strength="SHOULD">
-OSLC services <em class="rfc2119" title="SHOULD">SHOULD</em> provide a XML representation for HTTP GET, POST and PUT requests that conform to the Core 2.0 Guidelines for XML.
-</td>
+<td class="conformance" strength="SHOULD" id="cc-oslc-services-should-provide-a-xml-representation-for-http-get-post-and-put-requests-that-conform-to-the-core-2.0-guidelines-for-xml.x"><a id="#cc-oslc-services-should-provide-a-xml-representation-for-http-get-post-and-put-requests-that-conform-to-the-core-2.0-guidelines-for-xml.x"></a>
+OSLC services <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> provide a XML representation for HTTP GET, POST and PUT requests that conform to the Core 2.0 Guidelines for XML.
+ <span class="conformance-label">[promcode-19]</span></td>
 </tr>
 <tr>
 <td>
 JSON Representations
 </td>
-<td class="conformance" strength="MUST">
-OSLC services <em class="rfc2119" title="MUST">MUST</em> provide JSON-LD representations for HTTP GET, POST and PUT requests that conform to the Core Guidelines for JSON-LD.
-</td>
+<td class="conformance" strength="MUST" id="cc-oslc-services-must-provide-json-ld-representations-for-http-get-post-and-put-requests-that-conform-to-the-core-guidelines-for-json-ld.x"><a id="#cc-oslc-services-must-provide-json-ld-representations-for-http-get-post-and-put-requests-that-conform-to-the-core-guidelines-for-json-ld.x"></a>
+OSLC services <em class="rfc2119" title="MUST"><em class="rfc2119" title="MUST">MUST</em></em> provide JSON-LD representations for HTTP GET, POST and PUT requests that conform to the Core Guidelines for JSON-LD.
+ <span class="conformance-label">[promcode-20]</span></td>
 </tr>
 <tr>
 <td>
 HTML Representations
 </td>
-<td class="conformance" strength="MAY">
-OSLC services <em class="rfc2119" title="MAY">MAY</em> provide HTML representations for HTTP GET requests.
-</td>
+<td class="conformance" strength="MAY" id="cc-oslc-services-may-provide-html-representations-for-http-get-requests.x"><a id="#cc-oslc-services-may-provide-html-representations-for-http-get-requests.x"></a>
+OSLC services <em class="rfc2119" title="MAY"><em class="rfc2119" title="MAY">MAY</em></em> provide HTML representations for HTTP GET requests.
+ <span class="conformance-label">[promcode-21]</span></td>
 </tr>
 </tbody>
 </table>
-<p>The following sections describe further restrictions and guidance on the requirements of [[!OSLCCore3]].</p>
+<p>The following sections describe further restrictions and guidance on the requirements of [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>].</p>
 </section>
-<section id="namespaces" class="level2">
-<h2>Namespaces</h2>
+<section id="namespaces" class="level2" typeof="bibo:Chapter" resource="#namespaces" rel="bibo:Chapter">
+<h3 aria-level="2" role="heading" id="h3_namespaces"><span class="secno">5.2 </span>Namespaces</h3>
 <p>As defined in <a href="#rdf-namespaces">RDF Namespaces</a>, PROMCODE defines the namespace URI of <code>http://open-services.net/ns/promcode#</code> with a preferred namespace prefix <code>oslc_promcode</code>. Also, the common URL prefixes given there are used when they are needed.</p>
 </section>
-<section id="resource-formats" class="level2">
-<h2>Resource Formats</h2>
+<section id="resource-formats" class="level2" typeof="bibo:Chapter" resource="#resource-formats" rel="bibo:Chapter">
+<h3 aria-level="2" role="heading" id="h3_resource-formats"><span class="secno">5.3 </span>Resource Formats</h3>
 <p>In addition to the requirements for resource representations in [OSLCCore3], this section outlines further refinements and restrictions.</p>
 <p>For HTTP GET requests on all PROMCODE and OSLC Core defined resource types,</p>
 <ul>
-<li><p class="conformance">
-A PROMCODE server MUST provide Turtle and JSON-LD, and SHOULD provide RDF/XML and XML representations. The XML and JSON representations SHOULD follow the guidelines outlined in the OSLC Core Representations Guidance to maintain compatibility with [OSLCCore2].
-</p></li>
-<li><p class="conformance">
-A PROMCODE client requesting RDF/XML SHOULD be prepared for any valid RDF/XML document. A PROMCODE client requesting XML SHOULD be prepared for representations that follow the guidelines outlined in the OSLC Core Representations Guidance.
-</p></li>
-<li><p class="conformance">
-A PROMCODE server SHOULD support an [X]HTML representation and a user interface (UI) preview as defined by UI Preview Guidance.
-</p></li>
+<li><p class="conformance" id="cc-a-promcode-server-must-provide-turtle-and-json-ld-and-should-provide-rdf-xml-and-xml-representations.-the-xml-and-json-representations-should-follow-the-guidelines-outlined-in-the-oslc-core-representations-guidance-to-maintain-compatibility-with-oslccore2-.x"><a id="#cc-a-promcode-server-must-provide-turtle-and-json-ld-and-should-provide-rdf-xml-and-xml-representations.-the-xml-and-json-representations-should-follow-the-guidelines-outlined-in-the-oslc-core-representations-guidance-to-maintain-compatibility-with-oslccore2-.x"></a>
+A PROMCODE server <em class="rfc2119" title="MUST">MUST</em> provide Turtle and JSON-LD, and <em class="rfc2119" title="SHOULD">SHOULD</em> provide RDF/XML and XML representations. The XML and JSON representations <em class="rfc2119" title="SHOULD">SHOULD</em> follow the guidelines outlined in the OSLC Core Representations Guidance to maintain compatibility with [OSLCCore2].
+ <span class="conformance-label">[promcode-22]</span></p></li>
+<li><p class="conformance" id="cc-a-promcode-client-requesting-rdf-xml-should-be-prepared-for-any-valid-rdf-xml-document.-a-promcode-client-requesting-xml-should-be-prepared-for-representations-that-follow-the-guidelines-outlined-in-the-oslc-core-representations-guidance.x"><a id="#cc-a-promcode-client-requesting-rdf-xml-should-be-prepared-for-any-valid-rdf-xml-document.-a-promcode-client-requesting-xml-should-be-prepared-for-representations-that-follow-the-guidelines-outlined-in-the-oslc-core-representations-guidance.x"></a>
+A PROMCODE client requesting RDF/XML <em class="rfc2119" title="SHOULD">SHOULD</em> be prepared for any valid RDF/XML document. A PROMCODE client requesting XML <em class="rfc2119" title="SHOULD">SHOULD</em> be prepared for representations that follow the guidelines outlined in the OSLC Core Representations Guidance.
+ <span class="conformance-label">[promcode-23]</span></p></li>
+<li><p class="conformance" id="cc-a-promcode-server-should-support-an-x-html-representation-and-a-user-interface-ui-preview-as-defined-by-ui-preview-guidance.x"><a id="#cc-a-promcode-server-should-support-an-x-html-representation-and-a-user-interface-ui-preview-as-defined-by-ui-preview-guidance.x"></a>
+A PROMCODE server <em class="rfc2119" title="SHOULD">SHOULD</em> support an [X]HTML representation and a user interface (UI) preview as defined by UI Preview Guidance.
+ <span class="conformance-label">[promcode-24]</span></p></li>
 </ul>
 <p>For HTTP PUT/POST requests for the PROMCODE resources that support the requests:</p>
 <ul>
-<li><p class="conformance">
-A PROMCODE server MUST accept Turtle and JSON-LD representations and SHOULD accept RDF/XML and XML representations. A PROMCODE server accepting RDF/XML SHOULD be prepared for any valid RDF/XML document. For XML A PROMCODE server SHOULD be prepared for representations that follow the guidelines outlined in the OSLC Core Representations Guidance.
-</p></li>
+<li><p class="conformance" id="cc-a-promcode-server-must-accept-turtle-and-json-ld-representations-and-should-accept-rdf-xml-and-xml-representations.-a-promcode-server-accepting-rdf-xml-should-be-prepared-for-any-valid-rdf-xml-document.-for-xml-a-promcode-server-should-be-prepared-for-representations-that-follow-the-guidelines-outlined-in-the-oslc-core-representations-guidance.x"><a id="#cc-a-promcode-server-must-accept-turtle-and-json-ld-representations-and-should-accept-rdf-xml-and-xml-representations.-a-promcode-server-accepting-rdf-xml-should-be-prepared-for-any-valid-rdf-xml-document.-for-xml-a-promcode-server-should-be-prepared-for-representations-that-follow-the-guidelines-outlined-in-the-oslc-core-representations-guidance.x"></a>
+A PROMCODE server <em class="rfc2119" title="MUST">MUST</em> accept Turtle and JSON-LD representations and <em class="rfc2119" title="SHOULD">SHOULD</em> accept RDF/XML and XML representations. A PROMCODE server accepting RDF/XML <em class="rfc2119" title="SHOULD">SHOULD</em> be prepared for any valid RDF/XML document. For XML A PROMCODE server <em class="rfc2119" title="SHOULD">SHOULD</em> be prepared for representations that follow the guidelines outlined in the OSLC Core Representations Guidance.
+ <span class="conformance-label">[promcode-25]</span></p></li>
 </ul>
 <p>For HTTP GET response formats for Query requests,</p>
 <ul>
-<li><p class="conformance">
-A PROMCODE server MUST provide Turtle and JSON-LD, SHOULD provide RDF/XML and XML, and MAY provide Atom Syndication Format XML representations.
-</p></li>
+<li><p class="conformance" id="cc-a-promcode-server-must-provide-turtle-and-json-ld-should-provide-rdf-xml-and-xml-and-may-provide-atom-syndication-format-xml-representations.x"><a id="#cc-a-promcode-server-must-provide-turtle-and-json-ld-should-provide-rdf-xml-and-xml-and-may-provide-atom-syndication-format-xml-representations.x"></a>
+A PROMCODE server <em class="rfc2119" title="MUST">MUST</em> provide Turtle and JSON-LD, <em class="rfc2119" title="SHOULD">SHOULD</em> provide RDF/XML and XML, and <em class="rfc2119" title="MAY">MAY</em> provide Atom Syndication Format XML representations.
+ <span class="conformance-label">[promcode-26]</span></p></li>
 </ul>
-<div class="conformance" <p="">
+<div class="conformance" <p="" id="cc-when-a-promcode-client-request-text-turtle-a-promcode-server-must-respond-with-turtle-representation.-application-ld-json-a-promcode-server-must-respond-with-json-ld-representation.-application-rdf-xml-a-promcode-server-should-respond-with-rdf-xml-representation-without-restrictions.-application-xml-a-promcode-server-should-respond-with-oslc-defined-abbreviated-xml-representation-as-defined-in-the-oslc-core-representations-guidance.-application-atom-xml-a-promcode-server-should-respond-with-atom-syndication-format-xml-representation-as-defined-in-the-oslc-core-representations-guidance.-the-atom-syndication-format-xml-representation-should-use-rdf-xml-representation-without-restrictions-for-the-atom-content-entries-representing-the-resource-representations.x"><a id="#cc-when-a-promcode-client-request-text-turtle-a-promcode-server-must-respond-with-turtle-representation.-application-ld-json-a-promcode-server-must-respond-with-json-ld-representation.-application-rdf-xml-a-promcode-server-should-respond-with-rdf-xml-representation-without-restrictions.-application-xml-a-promcode-server-should-respond-with-oslc-defined-abbreviated-xml-representation-as-defined-in-the-oslc-core-representations-guidance.-application-atom-xml-a-promcode-server-should-respond-with-atom-syndication-format-xml-representation-as-defined-in-the-oslc-core-representations-guidance.-the-atom-syndication-format-xml-representation-should-use-rdf-xml-representation-without-restrictions-for-the-atom-content-entries-representing-the-resource-representations.x"></a>
 When A PROMCODE client request:
-</p>
+<p></p>
 <ul>
-<li><code>text/turtle</code> A PROMCODE server <em class="rfc2119" title="MUST">MUST</em> respond with Turtle representation.</li>
-<li><code>application/ld+json</code> A PROMCODE server <em class="rfc2119" title="MUST">MUST</em> respond with JSON-LD representation.</li>
-<li><code>application/rdf+xml</code> A PROMCODE server <em class="rfc2119" title="SHOULD">SHOULD</em> respond with RDF/XML representation without restrictions.</li>
-<li><code>application/xml</code> A PROMCODE server <em class="rfc2119" title="SHOULD">SHOULD</em> respond with OSLC-defined abbreviated XML representation as defined in the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.</li>
-<li><code>application/atom+xml</code> A PROMCODE server <em class="rfc2119" title="SHOULD">SHOULD</em> respond with Atom Syndication FOrmat XML representation as defined in the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>. The Atom Syndication Format XML representation <em class="rfc2119" title="SHOULD">SHOULD</em> use RDF/XML representation without restrictions for the atom:content entries representing the resource representations.</li>
+<li><code>text/turtle</code> A PROMCODE server <em class="rfc2119" title="MUST"><em class="rfc2119" title="MUST">MUST</em></em> respond with Turtle representation.</li>
+<li><code>application/ld+json</code> A PROMCODE server <em class="rfc2119" title="MUST"><em class="rfc2119" title="MUST">MUST</em></em> respond with JSON-LD representation.</li>
+<li><code>application/rdf+xml</code> A PROMCODE server <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> respond with RDF/XML representation without restrictions.</li>
+<li><code>application/xml</code> A PROMCODE server <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> respond with OSLC-defined abbreviated XML representation as defined in the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.</li>
+<li><code>application/atom+xml</code> A PROMCODE server <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> respond with Atom Syndication FOrmat XML representation as defined in the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>. The Atom Syndication Format XML representation <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> use RDF/XML representation without restrictions for the atom:content entries representing the resource representations.</li>
 </ul>
-</div>
-<section id="content-negotiation" class="level3">
-<h3>Content Negotiation</h3>
-<p>OSLC Core 3.0 [[!OSLCCore3]] specifies RDF representations (and specifically Turtle and JSON-LD) as a convention that all OSLC server implementations minimally provide and accept. OSLC PROMCODE server implementations are strongly encouraged to adopt this convention. Future versions of this specification are expected to require RDF representations for all operations and relax requirements for specialized XML representations.</p>
+ <span class="conformance-label">[promcode-27]</span></div>
+<section id="content-negotiation" class="level3" typeof="bibo:Chapter" resource="#content-negotiation" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_content-negotiation"><span class="secno">5.3.1 </span>Content Negotiation</h4>
+<p>OSLC Core 3.0 [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>] specifies RDF representations (and specifically Turtle and JSON-LD) as a convention that all OSLC server implementations minimally provide and accept. OSLC PROMCODE server implementations are strongly encouraged to adopt this convention. Future versions of this specification are expected to require RDF representations for all operations and relax requirements for specialized XML representations.</p>
 <p><strong>XML Representation</strong> - identified by the <code>application/xml</code> content type. Format representation rules are outlined in Core <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Resource Formats section</a>.</p>
 <p><strong>RDF/XML Representation</strong> - identified by the <code>application/rdf+xml</code> content type. No additional guidance is given.</p>
 <p><strong>JSON-LD Representation</strong> - identified by the <code>application/ld+json</code> content type. Format representation rules are specified in <a href="http://www.w3.org/TR/json-ld/">JSON-LD 1.0</a>.</p>
 <p><strong>Atom Syndication Format XML Representation</strong> - identified by the <code>application/atom+xml</code> content type. Format representation rules are outlined in Core <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Resource Formats section</a>.</p>
 </section>
 </section>
-<section id="authentication" class="level2">
-<h2>Authentication</h2>
-<p>[[!OSLCCore3]] specifies the recommended OSLC authentication mechanisms. The PROMCODE specification introduces no additional constraints on error responses.</p>
+<section id="authentication" class="level2" typeof="bibo:Chapter" resource="#authentication" rel="bibo:Chapter">
+<h3 aria-level="2" role="heading" id="h3_authentication"><span class="secno">5.4 </span>Authentication</h3>
+<p>[<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>] specifies the recommended OSLC authentication mechanisms. The PROMCODE specification introduces no additional constraints on error responses.</p>
 </section>
-<section id="error-responses" class="level2">
-<h2>Error Responses</h2>
-<p>[[!OSLCCore3]] specifies the OSLC Core error responses. The PROMCODE specification introduces no additional constraints on error responses.</p>
+<section id="error-responses" class="level2" typeof="bibo:Chapter" resource="#error-responses" rel="bibo:Chapter">
+<h3 aria-level="2" role="heading" id="h3_error-responses"><span class="secno">5.5 </span>Error Responses</h3>
+<p>[<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>] specifies the OSLC Core error responses. The PROMCODE specification introduces no additional constraints on error responses.</p>
 </section>
-<section id="pagination" class="level2">
-<h2>Pagination</h2>
-<p>[[!OSLCCore3]] specifies the support of pagination of query results. The PROMCODE specification introduces no additional constraints on error responses.</p>
+<section id="pagination" class="level2" typeof="bibo:Chapter" resource="#pagination" rel="bibo:Chapter">
+<h3 aria-level="2" role="heading" id="h3_pagination"><span class="secno">5.6 </span>Pagination</h3>
+<p>[<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>] specifies the support of pagination of query results. The PROMCODE specification introduces no additional constraints on error responses.</p>
 </section>
-<section id="requesting-and-updating-properties" class="level2">
-<h2>Requesting and Updating Properties</h2>
-<section id="requesting-a-subset-of-properties" class="level3">
-<h3>Requesting a Subset of Properties</h3>
-<p class="conformance">
-A client MAY request a subset of a resource's properties as well as properties from a referenced resource. In order to support this behavior, a server MAY support the <code>oslc.properties</code> and <code>oslc.prefix</code> URL parameter on a HTTP GET request on individual resource request or a collection of resources by query. If the oslc.properties parameter is omitted on the request, then all resource properties MUST be provided in the response.
-</p>
+<section id="requesting-and-updating-properties" class="level2" typeof="bibo:Chapter" resource="#requesting-and-updating-properties" rel="bibo:Chapter">
+<h3 aria-level="2" role="heading" id="h3_requesting-and-updating-properties"><span class="secno">5.7 </span>Requesting and Updating Properties</h3>
+<section id="requesting-a-subset-of-properties" class="level3" typeof="bibo:Chapter" resource="#requesting-a-subset-of-properties" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_requesting-a-subset-of-properties"><span class="secno">5.7.1 </span>Requesting a Subset of Properties</h4>
+<p class="conformance" id="cc-a-client-may-request-a-subset-of-a-resource-s-properties-as-well-as-properties-from-a-referenced-resource.-in-order-to-support-this-behavior-a-server-may-support-the-oslc.properties-and-oslc.prefix-url-parameter-on-a-http-get-request-on-individual-resource-request-or-a-collection-of-resources-by-query.-if-the-oslc.properties-parameter-is-omitted-on-the-request-then-all-resource-properties-must-be-provided-in-the-response.x"><a id="#cc-a-client-may-request-a-subset-of-a-resource-s-properties-as-well-as-properties-from-a-referenced-resource.-in-order-to-support-this-behavior-a-server-may-support-the-oslc.properties-and-oslc.prefix-url-parameter-on-a-http-get-request-on-individual-resource-request-or-a-collection-of-resources-by-query.-if-the-oslc.properties-parameter-is-omitted-on-the-request-then-all-resource-properties-must-be-provided-in-the-response.x"></a>
+A client <em class="rfc2119" title="MAY">MAY</em> request a subset of a resource's properties as well as properties from a referenced resource. In order to support this behavior, a server <em class="rfc2119" title="MAY">MAY</em> support the <code>oslc.properties</code> and <code>oslc.prefix</code> URL parameter on a HTTP GET request on individual resource request or a collection of resources by query. If the oslc.properties parameter is omitted on the request, then all resource properties <em class="rfc2119" title="MUST">MUST</em> be provided in the response.
+ <span class="conformance-label">[promcode-28]</span></p>
 </section>
-<section id="updating-a-subset-of-properties" class="level3">
-<h3>Updating a Subset of Properties</h3>
-<p class="conformance">
-A client MAY request that a subset of a resource's properties be updated by using the PATCH method.
-</p>
-<p class="conformance">
-For compatibility with [[!OSLCCore2]], A PROMCODE server MAY also support partial update by identifying those properties to be modified using the <code>oslc.properties</code> URL parameter on a HTTP PUT request.
-</p>
-<p class="conformance">
-If the parameter <code>oslc.properties</code> contains a valid resource property on the request that is not provided in the content, the server MUST set the resource's property to a null or empty value. If the parameter <code>oslc.properties</code> contains an invalid resource property, then a 409 Conflict MUST be returned.
-</p>
+<section id="updating-a-subset-of-properties" class="level3" typeof="bibo:Chapter" resource="#updating-a-subset-of-properties" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_updating-a-subset-of-properties"><span class="secno">5.7.2 </span>Updating a Subset of Properties</h4>
+<p class="conformance" id="cc-a-client-may-request-that-a-subset-of-a-resource-s-properties-be-updated-by-using-the-patch-method.x"><a id="#cc-a-client-may-request-that-a-subset-of-a-resource-s-properties-be-updated-by-using-the-patch-method.x"></a>
+A client <em class="rfc2119" title="MAY">MAY</em> request that a subset of a resource's properties be updated by using the PATCH method.
+ <span class="conformance-label">[promcode-29]</span></p>
+<p class="conformance" id="cc-for-compatibility-with-oslccore2-a-promcode-server-may-also-support-partial-update-by-identifying-those-properties-to-be-modified-using-the-oslc.properties-url-parameter-on-a-http-put-request.x"><a id="#cc-for-compatibility-with-oslccore2-a-promcode-server-may-also-support-partial-update-by-identifying-those-properties-to-be-modified-using-the-oslc.properties-url-parameter-on-a-http-put-request.x"></a>
+For compatibility with [<cite><a class="bibref" href="#bib-OSLCCore2">OSLCCore2</a></cite>], A PROMCODE server <em class="rfc2119" title="MAY">MAY</em> also support partial update by identifying those properties to be modified using the <code>oslc.properties</code> URL parameter on a HTTP PUT request.
+ <span class="conformance-label">[promcode-30]</span></p>
+<p class="conformance" id="cc-if-the-parameter-oslc.properties-contains-a-valid-resource-property-on-the-request-that-is-not-provided-in-the-content-the-server-must-set-the-resource-s-property-to-a-null-or-empty-value.-if-the-parameter-oslc.properties-contains-an-invalid-resource-property-then-a-409-conflict-must-be-returned.x"><a id="#cc-if-the-parameter-oslc.properties-contains-a-valid-resource-property-on-the-request-that-is-not-provided-in-the-content-the-server-must-set-the-resource-s-property-to-a-null-or-empty-value.-if-the-parameter-oslc.properties-contains-an-invalid-resource-property-then-a-409-conflict-must-be-returned.x"></a>
+If the parameter <code>oslc.properties</code> contains a valid resource property on the request that is not provided in the content, the server <em class="rfc2119" title="MUST">MUST</em> set the resource's property to a null or empty value. If the parameter <code>oslc.properties</code> contains an invalid resource property, then a 409 Conflict <em class="rfc2119" title="MUST">MUST</em> be returned.
+ <span class="conformance-label">[promcode-31]</span></p>
 </section>
-<section id="updating-multi-valued-properties" class="level3">
-<h3>Updating Multi-Valued Properties</h3>
-<p class="conformance">
-For multi-valued properties that contain a large number of values, it may be difficult and inefficient to add or remove property values. A PROMCODE server MAY provide support for a partial update of the multi-valued properties as defined by OSLC Core Partial Update.
-</p>
+<section id="updating-multi-valued-properties" class="level3" typeof="bibo:Chapter" resource="#updating-multi-valued-properties" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_updating-multi-valued-properties"><span class="secno">5.7.3 </span>Updating Multi-Valued Properties</h4>
+<p class="conformance" id="cc-for-multi-valued-properties-that-contain-a-large-number-of-values-it-may-be-difficult-and-inefficient-to-add-or-remove-property-values.-a-promcode-server-may-provide-support-for-a-partial-update-of-the-multi-valued-properties-as-defined-by-oslc-core-partial-update.x"><a id="#cc-for-multi-valued-properties-that-contain-a-large-number-of-values-it-may-be-difficult-and-inefficient-to-add-or-remove-property-values.-a-promcode-server-may-provide-support-for-a-partial-update-of-the-multi-valued-properties-as-defined-by-oslc-core-partial-update.x"></a>
+For multi-valued properties that contain a large number of values, it may be difficult and inefficient to add or remove property values. A PROMCODE server <em class="rfc2119" title="MAY">MAY</em> provide support for a partial update of the multi-valued properties as defined by OSLC Core Partial Update.
+ <span class="conformance-label">[promcode-32]</span></p>
 </section>
 </section>
-<section id="resource-operations" class="level2">
-<h2>Resource Operations</h2>
+<section id="resource-operations" class="level2" typeof="bibo:Chapter" resource="#resource-operations" rel="bibo:Chapter">
+<h3 aria-level="2" role="heading" id="h3_resource-operations"><span class="secno">5.8 </span>Resource Operations</h3>
 <p>This section describes frequently used resource operations.</p>
-<section id="create-resources" class="level3">
-<h3>Create Resources</h3>
-<p class="conformance" strength="MAY">
-A PROMCODE client MAY request the creation of a PROMCODE domain resource via HTTP/POST operation to a PROMCODE server that supports creation of a resource using Creation Factories as defined in [[!OSLCCore3]].
-</p>
-<p class="conformance" strength="MAY">
-Alternatively, creation of a domain resource MAY be done outside of the PROMCODE framework, i.e., by using an existing project management tool that creates a new resource and makes the resource visible to the PROMCODE framework.
-</p>
+<section id="create-resources" class="level3" typeof="bibo:Chapter" resource="#create-resources" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_create-resources"><span class="secno">5.8.1 </span>Create Resources</h4>
+<p class="conformance" strength="MAY" id="cc-a-promcode-client-may-request-the-creation-of-a-promcode-domain-resource-via-http-post-operation-to-a-promcode-server-that-supports-creation-of-a-resource-using-creation-factories-as-defined-in-oslccore3-.x"><a id="#cc-a-promcode-client-may-request-the-creation-of-a-promcode-domain-resource-via-http-post-operation-to-a-promcode-server-that-supports-creation-of-a-resource-using-creation-factories-as-defined-in-oslccore3-.x"></a>
+A PROMCODE client <em class="rfc2119" title="MAY">MAY</em> request the creation of a PROMCODE domain resource via HTTP/POST operation to a PROMCODE server that supports creation of a resource using Creation Factories as defined in [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>].
+ <span class="conformance-label">[promcode-33]</span></p>
+<p class="conformance" strength="MAY" id="cc-alternatively-creation-of-a-domain-resource-may-be-done-outside-of-the-promcode-framework-i.e.-by-using-an-existing-project-management-tool-that-creates-a-new-resource-and-makes-the-resource-visible-to-the-promcode-framework.x"><a id="#cc-alternatively-creation-of-a-domain-resource-may-be-done-outside-of-the-promcode-framework-i.e.-by-using-an-existing-project-management-tool-that-creates-a-new-resource-and-makes-the-resource-visible-to-the-promcode-framework.x"></a>
+Alternatively, creation of a domain resource <em class="rfc2119" title="MAY">MAY</em> be done outside of the PROMCODE framework, i.e., by using an existing project management tool that creates a new resource and makes the resource visible to the PROMCODE framework.
+ <span class="conformance-label">[promcode-34]</span></p>
 </section>
-<section id="get-resources" class="level3">
-<h3>Get Resources</h3>
-<p class="conformance" strength="MUST">
-A PROMCODE server MUST support the HTTP GET method to obtain the representation of a resource. The detailed behavior of the GET method is described in [[!LDP]].
-</p>
+<section id="get-resources" class="level3" typeof="bibo:Chapter" resource="#get-resources" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_get-resources"><span class="secno">5.8.2 </span>Get Resources</h4>
+<p class="conformance" strength="MUST" id="cc-a-promcode-server-must-support-the-http-get-method-to-obtain-the-representation-of-a-resource.-the-detailed-behavior-of-the-get-method-is-described-in-ldp-.x"><a id="#cc-a-promcode-server-must-support-the-http-get-method-to-obtain-the-representation-of-a-resource.-the-detailed-behavior-of-the-get-method-is-described-in-ldp-.x"></a>
+A PROMCODE server <em class="rfc2119" title="MUST">MUST</em> support the HTTP GET method to obtain the representation of a resource. The detailed behavior of the GET method is described in [<cite><a class="bibref" href="#bib-LDP">LDP</a></cite>].
+ <span class="conformance-label">[promcode-35]</span></p>
 </section>
-<section id="update-resources" class="level3">
-<h3>Update Resources</h3>
-<p class="conformance" strength="MAY">
-A PROMCODE server MAY support the HTTP PUT method or the HTTP PATCH method to update resources. The detailed behavior of the PUT and PATCH methods is described in [[!LDP]].
-</p>
+<section id="update-resources" class="level3" typeof="bibo:Chapter" resource="#update-resources" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_update-resources"><span class="secno">5.8.3 </span>Update Resources</h4>
+<p class="conformance" strength="MAY" id="cc-a-promcode-server-may-support-the-http-put-method-or-the-http-patch-method-to-update-resources.-the-detailed-behavior-of-the-put-and-patch-methods-is-described-in-ldp-.x"><a id="#cc-a-promcode-server-may-support-the-http-put-method-or-the-http-patch-method-to-update-resources.-the-detailed-behavior-of-the-put-and-patch-methods-is-described-in-ldp-.x"></a>
+A PROMCODE server <em class="rfc2119" title="MAY">MAY</em> support the HTTP PUT method or the HTTP PATCH method to update resources. The detailed behavior of the PUT and PATCH methods is described in [<cite><a class="bibref" href="#bib-LDP">LDP</a></cite>].
+ <span class="conformance-label">[promcode-36]</span></p>
 </section>
-<section id="delete-resources" class="level3">
-<h3>Delete Resources</h3>
-<p class="conformance" strength="MAY">
-A PROMCODE server MAY support the HTTP DELETE method to delete resources. The detailed behavior of the DELETE method is described in [[!LDP]].
-</p>
-</section>
-</section>
-<section id="promcode-server-capabilities" class="level2">
-<h2>PROMCODE Server Capabilities</h2>
-<section id="server-resources" class="level3">
-<h3>Server Resources</h3>
-<p class="conformance" strength="MUST">
-A PROMCODE server MUST support OSLC Discovery capabilities defined by [[!OSLCCore3]]. Specifically, they SHOULD support LDPC Creation Factories, MAY provide a ServiceProviderCatalog and a ServiceProvider resource for Core v2 compatibility.
-</p>
-<p class="conformance" strength="MAY">
-A PROMCODE server MAY provide a ServiceProvider Resource that can be retrieved at a implementation dependent URI.
-</p>
-<p class="conformance" strength="MAY">
-A PROMCODE server MAY provide a ServiceProviderCatalog Resource that can be retrieved at a implementation dependent URI.
-</p>
-<p class="conformance" strength="MAY">
-A PROMCODE server MAY provide a <code>oslc:serviceProvider</code> property for their defined resources that will be the URI to a ServiceProvider Resource.
-</p>
-<p class="conformance" strength="MAY">
-If a PROMCODE server supports <code>oslc:Service</code> and/or <code>oslc:ServiceProviderCatalog</code> resources for the compatibility with [[!OSLCCore2]], the server MUST supply a value of <code>http://open-services.net/ns/promcode</code> for the property <code>oslc:domain</code> on either <code>oslc:Service</code> or <code>oslc:ServiceProviderCatalog</code> resources.
-</p>
-</section>
-<section id="creation-capabilities" class="level3">
-<h3>Creation Capabilities</h3>
-<p class="conformance" strength="SHOULD">
-A PROMCODE server SHOULD support Creation Factories and list them in the Service Provider Resource as defined by OSLC Core. A PROMCODE server SHOULD support Resource Shapes for Creation Factories as defined in [[!OSLCCore3]]
-</p>
-</section>
-<section id="query-capabilities" class="level3">
-<h3>Query Capabilities</h3>
-<p class="conformance" strength="SHOULD">
-A PROMCODE Server SHOULD support query capabilities, as defined by [[!OSLCCore3]]. Servers MAY also provide <code>oslc:ResourceShape</code> on <code>oslc:QueryCapability</code> resources as defined by [[!OSLC-Shapes]].
-</p>
+<section id="delete-resources" class="level3" typeof="bibo:Chapter" resource="#delete-resources" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_delete-resources"><span class="secno">5.8.4 </span>Delete Resources</h4>
+<p class="conformance" strength="MAY" id="cc-a-promcode-server-may-support-the-http-delete-method-to-delete-resources.-the-detailed-behavior-of-the-delete-method-is-described-in-ldp-.x"><a id="#cc-a-promcode-server-may-support-the-http-delete-method-to-delete-resources.-the-detailed-behavior-of-the-delete-method-is-described-in-ldp-.x"></a>
+A PROMCODE server <em class="rfc2119" title="MAY">MAY</em> support the HTTP DELETE method to delete resources. The detailed behavior of the DELETE method is described in [<cite><a class="bibref" href="#bib-LDP">LDP</a></cite>].
+ <span class="conformance-label">[promcode-37]</span></p>
 </section>
 </section>
+<section id="promcode-server-capabilities" class="level2" typeof="bibo:Chapter" resource="#promcode-server-capabilities" rel="bibo:Chapter">
+<h3 aria-level="2" role="heading" id="h3_promcode-server-capabilities"><span class="secno">5.9 </span>PROMCODE Server Capabilities</h3>
+<section id="server-resources" class="level3" typeof="bibo:Chapter" resource="#server-resources" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_server-resources"><span class="secno">5.9.1 </span>Server Resources</h4>
+<p class="conformance" strength="MUST" id="cc-a-promcode-server-must-support-oslc-discovery-capabilities-defined-by-oslccore3-.-specifically-they-should-support-ldpc-creation-factories-may-provide-a-serviceprovidercatalog-and-a-serviceprovider-resource-for-core-v2-compatibility.x"><a id="#cc-a-promcode-server-must-support-oslc-discovery-capabilities-defined-by-oslccore3-.-specifically-they-should-support-ldpc-creation-factories-may-provide-a-serviceprovidercatalog-and-a-serviceprovider-resource-for-core-v2-compatibility.x"></a>
+A PROMCODE server <em class="rfc2119" title="MUST">MUST</em> support OSLC Discovery capabilities defined by [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>]. Specifically, they <em class="rfc2119" title="SHOULD">SHOULD</em> support LDPC Creation Factories, <em class="rfc2119" title="MAY">MAY</em> provide a ServiceProviderCatalog and a ServiceProvider resource for Core v2 compatibility.
+ <span class="conformance-label">[promcode-38]</span></p>
+<p class="conformance" strength="MAY" id="cc-a-promcode-server-may-provide-a-serviceprovider-resource-that-can-be-retrieved-at-a-implementation-dependent-uri.x"><a id="#cc-a-promcode-server-may-provide-a-serviceprovider-resource-that-can-be-retrieved-at-a-implementation-dependent-uri.x"></a>
+A PROMCODE server <em class="rfc2119" title="MAY">MAY</em> provide a ServiceProvider Resource that can be retrieved at a implementation dependent URI.
+ <span class="conformance-label">[promcode-39]</span></p>
+<p class="conformance" strength="MAY" id="cc-a-promcode-server-may-provide-a-serviceprovidercatalog-resource-that-can-be-retrieved-at-a-implementation-dependent-uri.x"><a id="#cc-a-promcode-server-may-provide-a-serviceprovidercatalog-resource-that-can-be-retrieved-at-a-implementation-dependent-uri.x"></a>
+A PROMCODE server <em class="rfc2119" title="MAY">MAY</em> provide a ServiceProviderCatalog Resource that can be retrieved at a implementation dependent URI.
+ <span class="conformance-label">[promcode-40]</span></p>
+<p class="conformance" strength="MAY" id="cc-a-promcode-server-may-provide-a-oslc-serviceprovider-property-for-their-defined-resources-that-will-be-the-uri-to-a-serviceprovider-resource.x"><a id="#cc-a-promcode-server-may-provide-a-oslc-serviceprovider-property-for-their-defined-resources-that-will-be-the-uri-to-a-serviceprovider-resource.x"></a>
+A PROMCODE server <em class="rfc2119" title="MAY">MAY</em> provide a <code>oslc:serviceProvider</code> property for their defined resources that will be the URI to a ServiceProvider Resource.
+ <span class="conformance-label">[promcode-41]</span></p>
+<p class="conformance" strength="MAY" id="cc-if-a-promcode-server-supports-oslc-service-and-or-oslc-serviceprovidercatalog-resources-for-the-compatibility-with-oslccore2-the-server-must-supply-a-value-of-http-open-services.net-ns-promcode-for-the-property-oslc-domain-on-either-oslc-service-or-oslc-serviceprovidercatalog-resources.x"><a id="#cc-if-a-promcode-server-supports-oslc-service-and-or-oslc-serviceprovidercatalog-resources-for-the-compatibility-with-oslccore2-the-server-must-supply-a-value-of-http-open-services.net-ns-promcode-for-the-property-oslc-domain-on-either-oslc-service-or-oslc-serviceprovidercatalog-resources.x"></a>
+If a PROMCODE server supports <code>oslc:Service</code> and/or <code>oslc:ServiceProviderCatalog</code> resources for the compatibility with [<cite><a class="bibref" href="#bib-OSLCCore2">OSLCCore2</a></cite>], the server <em class="rfc2119" title="MUST">MUST</em> supply a value of <code>http://open-services.net/ns/promcode</code> for the property <code>oslc:domain</code> on either <code>oslc:Service</code> or <code>oslc:ServiceProviderCatalog</code> resources.
+ <span class="conformance-label">[promcode-42]</span></p>
 </section>
-<section id="vocabulary-terms-and-constraints" class="level1">
-<h1>Vocabulary Terms and Constraints</h1>
-<p><a href="https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/vocab.html"> OSLC PROMCODE Version 1: Part 2 Vocabulary </a> defines the vocabulary terms and constraints for OSLC PROMCODE resources. These terms and constraints are specified according to [[!OSLC-Vocabulary]]. <a href="https://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/shape.html"> OSLC PROMCODE Version 1: Part 3 Constraints </a> defines the constraints for OSLC resources based on [[!OSLC-Shapes]].</p>
+<section id="creation-capabilities" class="level3" typeof="bibo:Chapter" resource="#creation-capabilities" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_creation-capabilities"><span class="secno">5.9.2 </span>Creation Capabilities</h4>
+<p class="conformance" strength="SHOULD" id="cc-a-promcode-server-should-support-creation-factories-and-list-them-in-the-service-provider-resource-as-defined-by-oslc-core.-a-promcode-server-should-support-resource-shapes-for-creation-factories-as-defined-in-oslccore3"><a id="#cc-a-promcode-server-should-support-creation-factories-and-list-them-in-the-service-provider-resource-as-defined-by-oslc-core.-a-promcode-server-should-support-resource-shapes-for-creation-factories-as-defined-in-oslccore3"></a>
+A PROMCODE server <em class="rfc2119" title="SHOULD">SHOULD</em> support Creation Factories and list them in the Service Provider Resource as defined by OSLC Core. A PROMCODE server <em class="rfc2119" title="SHOULD">SHOULD</em> support Resource Shapes for Creation Factories as defined in [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>]
+ <span class="conformance-label">[promcode-43]</span></p>
 </section>
-<section id="conformance" class="level1">
-<h1>Conformance</h1>
-<section id="conformance-targets" class="level2">
-<h2>Conformance Targets</h2>
-<p>The PROMCODE specification is based on [[!OSLCCore3]], and therefore both PROMCODE servers and clients MUST conform to OSLC servers and clients defined in [[!OSLCCore3]].</p>
+<section id="query-capabilities" class="level3" typeof="bibo:Chapter" resource="#query-capabilities" rel="bibo:Chapter">
+<h4 aria-level="3" role="heading" id="h4_query-capabilities"><span class="secno">5.9.3 </span>Query Capabilities</h4>
+<p class="conformance" strength="SHOULD" id="cc-a-promcode-server-should-support-query-capabilities-as-defined-by-oslccore3-.-servers-may-also-provide-oslc-resourceshape-on-oslc-querycapability-resources-as-defined-by-oslc-shapes-.x"><a id="#cc-a-promcode-server-should-support-query-capabilities-as-defined-by-oslccore3-.-servers-may-also-provide-oslc-resourceshape-on-oslc-querycapability-resources-as-defined-by-oslc-shapes-.x"></a>
+A PROMCODE Server <em class="rfc2119" title="SHOULD">SHOULD</em> support query capabilities, as defined by [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>]. Servers <em class="rfc2119" title="MAY">MAY</em> also provide <code>oslc:ResourceShape</code> on <code>oslc:QueryCapability</code> resources as defined by [<cite><a class="bibref" href="#bib-OSLC-Shapes">OSLC-Shapes</a></cite>].
+ <span class="conformance-label">[promcode-44]</span></p>
 </section>
-<section id="conformance-clauses" class="level2">
-<h2>Conformance Clauses</h2>
+</section>
+</section>
+<hr><section id="vocabulary-terms-and-constraints" class="level1" typeof="bibo:Chapter" resource="#vocabulary-terms-and-constraints" rel="bibo:Chapter">
+<!--OddPage--><h2 aria-level="1" role="heading" id="h2_vocabulary-terms-and-constraints"><span class="secno">6. </span>Vocabulary Terms and Constraints</h2>
+<p><a href="#AdditionalArtifacts"> OSLC PROMCODE Version 1.0. Part 2: Vocabulary </a> defines the vocabulary terms and constraints for OSLC PROMCODE resources. These terms and constraints are specified according to [<cite><a class="bibref" href="#bib-OSLC-Vocabulary">OSLC-Vocabulary</a></cite>]. <a href="#AdditionalArtifacts"> OSLC PROMCODE Version 1.0. Part 3: Constraints </a> defines the constraints for OSLC resources based on [<cite><a class="bibref" href="#bib-OSLC-Shapes">OSLC-Shapes</a></cite>].</p>
+</section>
+<hr><section id="conformance" class="level1" typeof="bibo:Chapter" resource="#conformance" rel="bibo:Chapter">
+<!--OddPage--><h2 aria-level="1" role="heading" id="h2_conformance"><span class="secno">7. </span>Conformance</h2>
+<section id="conformance-targets" class="level2" typeof="bibo:Chapter" resource="#conformance-targets" rel="bibo:Chapter">
+<h3 aria-level="2" role="heading" id="h3_conformance-targets"><span class="secno">7.1 </span>Conformance Targets</h3>
+<p>The PROMCODE specification is based on [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>], and therefore both PROMCODE servers and clients <em class="rfc2119" title="MUST">MUST</em> conform to OSLC servers and clients defined in [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>].</p>
+</section>
+<section id="conformance-clauses" class="level2" typeof="bibo:Chapter" resource="#conformance-clauses" rel="bibo:Chapter">
+<h3 aria-level="2" role="heading" id="h3_conformance-clauses"><span class="secno">7.2 </span>Conformance Clauses</h3>
 <p>The following table summarizes the conformance clauses.</p>
 </section>
+
+<table id="conformance-table" class="conformance-table">
+  <thead>
+    <tr><th>Clause Number</th>
+    
+    <th>Requirement</th></tr>
+  </thead>
+  
+    <tbody><tr><td class="conformance-label"><a href="#cc-the-promcode-specification-is-based-on-oslc-core-3.0-oslccore3-.-promcode-servers-and-clients-must-be-compliant-with-both-the-oslccore3-specification-and-the-promcode-specification-and-should-follow-all-the-guidelines-and-recommendations-in-both-of-these-specifications.x">promcode-1</a></td>
+    
+    <td>
+The PROMCODE specification is based on OSLC Core 3.0 [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>]. PROMCODE servers and clients <em class="rfc2119" title="MUST">MUST</em> be compliant with both the [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>] specification and the PROMCODE specification, and <em class="rfc2119" title="SHOULD">SHOULD</em> follow all the guidelines and recommendations in both of these specifications.
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-a-promcode-server-must-implement-the-vocabulary-defined-in-6.-vocabulary-terms-and-constraints-of-this-specification-with-the-exception-of-two-abstract-classes-manageditem-and-manageditemcollection.x">promcode-2</a></td>
+    
+    <td>
+A PROMCODE server <em class="rfc2119" title="MUST">MUST</em> implement the vocabulary defined in <a href="#vocabulary-terms-and-constraints" class="sec-ref"><span class="secno">6.</span> <span class="sec-title">Vocabulary Terms and Constraints</span></a> of this specification with the exception of two abstract classes <code>ManagedItem</code> and <code>ManagedItemCollection</code>.
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-oslc-services-may-ignore-unknown-content-and-oslc-clients-must-preserve-unknown-content.x">promcode-3</a></td>
+    
+    <td>
+OSLC services <em class="rfc2119" title="MAY"><em class="rfc2119" title="MAY">MAY</em></em> ignore unknown content and OSLC clients <em class="rfc2119" title="MUST"><em class="rfc2119" title="MUST">MUST</em></em> preserve unknown content.
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-oslc-service-must-support-resource-operations-via-standard-http-operations.x">promcode-4</a></td>
+    
+    <td>
+OSLC service <em class="rfc2119" title="MUST"><em class="rfc2119" title="MUST">MUST</em></em> support resource operations via standard HTTP operations.
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-oslc-services-may-provide-paging-for-resources-but-only-when-specifically-requested-by-client.x">promcode-5</a></td>
+    
+    <td>
+OSLC services <em class="rfc2119" title="MAY"><em class="rfc2119" title="MAY">MAY</em></em> provide paging for resources but only when specifically requested by client.
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-oslc-services-should-support-request-for-a-subset-of-a-resource-s-properties-via-the-oslc.properties-url-parameter-retrieval-via-http-get.x">promcode-6</a></td>
+    
+    <td>
+OSLC services <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> support request for a subset of a resource’s properties via the oslc.properties URL parameter retrieval via HTTP GET.
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-oslc-services-may-support-partial-update-of-resources-using-patch-semantics-and-may-support-via-http-put.x">promcode-7</a></td>
+    
+    <td>
+OSLC services <em class="rfc2119" title="MAY"><em class="rfc2119" title="MAY">MAY</em></em> support partial update of resources using patch semantics and <em class="rfc2119" title="MAY"><em class="rfc2119" title="MAY">MAY</em></em> support via HTTP PUT.
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-oslc-servers-should-support-oslc-core-3.0-discovery-may-provide-a-serviceprovidercatalog-and-should-provide-a-serviceprovider-resource-for-core-v2-compatibility.x">promcode-8</a></td>
+    
+    <td>
+OSLC servers <em class="rfc2119" title="MUST"><em class="rfc2119" title="SHOULD">SHOULD</em></em> support OSLC Core 3.0 Discovery, <em class="rfc2119" title="MAY"><em class="rfc2119" title="MAY">MAY</em></em> provide a ServiceProviderCatalog and <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> provide a ServiceProvider resource for Core v2 compatibility.
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-oslc-servers-may-provide-ldpc-creation-factories-to-enable-resource-creation-of-promcode-resources-via-http-post.x">promcode-9</a></td>
+    
+    <td>
+OSLC servers <em class="rfc2119" title="MAY"><em class="rfc2119" title="MAY">MAY</em></em> provide LDPC creation factories to enable resource creation of PROMCODE resources via HTTP POST.
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-oslc-servers-should-provide-query-capabilities-to-enable-clients-to-query-for-resources.x">promcode-10</a></td>
+    
+    <td>
+OSLC servers <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> provide query capabilities to enable clients to query for resources.
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-oslc-query-capabilities-should-support-the-oslc-core-query-syntax-and-may-use-other-query-syntax.x">promcode-11</a></td>
+    
+    <td>
+OSLC query capabilities <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> support the OSLC Core Query Syntax and <em class="rfc2119" title="MAY"><em class="rfc2119" title="MAY">MAY</em></em> use other query syntax.
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-oslc-services-may-offer-delegated-ui-dialogs-creation-and-selections-specified-via-oslc-core-3.0-delegated-dialogs-and-should-include-discovery-through-a-serviceprovider-resource-for-oslc-v2-compatibility.x">promcode-12</a></td>
+    
+    <td>
+OSLC Services <em class="rfc2119" title="MAY"><em class="rfc2119" title="MAY">MAY</em></em> offer delegated UI dialogs (creation and selections) specified via OSLC Core 3.0 Delegated Dialogs and <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> include discovery through a ServiceProvider resource for OSLC v2 compatibility.
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-oslc-services-may-offer-ui-previews-for-resources-that-may-be-referenced-by-other-resources-specified-via-oslc-core-3.0-preview-and-should-include-discovery-through-a-server-resource-for-oslc-v2-compatibility.x">promcode-13</a></td>
+    
+    <td>
+OSLC Services <em class="rfc2119" title="MAY"><em class="rfc2119" title="MAY">MAY</em></em> offer UI previews for resources that may be referenced by other resources specified via OSLC Core 3.0 Preview and <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> include discovery through a server resource for OSLC v2 compatibility.
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-oslc-services-may-support-basic-auth-and-should-do-so-only-over-https.x">promcode-14</a></td>
+    
+    <td>
+OSLC Services <em class="rfc2119" title="MAY"><em class="rfc2119" title="MAY">MAY</em></em> support Basic Auth and should do so only over HTTPS.
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-oslc-services-may-support-oauth-and-can-indicate-the-required-oauth-urls-via-the-serviceprovidercatalog-or-serviceprovider-resources.x">promcode-15</a></td>
+    
+    <td>
+OSLC Services <em class="rfc2119" title="MAY"><em class="rfc2119" title="MAY">MAY</em></em> support OAuth and can indicate the required OAuth URLs via the ServiceProviderCatalog or ServiceProvider resources.
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-oslc-services-may-provide-error-responses-using-oslc-core-3.0-defined-error-formats.x">promcode-16</a></td>
+    
+    <td>
+OSLC Services <em class="rfc2119" title="MAY"><em class="rfc2119" title="MAY">MAY</em></em> provide error responses using OSLC Core 3.0 defined error formats.
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-oslc-services-must-provide-a-turtle-representation-for-http-get-requests-and-should-support-turtle-representations-on-post-and-put-requests.x">promcode-17</a></td>
+    
+    <td>
+OSLC services <em class="rfc2119" title="MUST"><em class="rfc2119" title="MUST">MUST</em></em> provide a Turtle representation for HTTP GET requests and <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> support Turtle representations on POST and PUT requests.
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-oslc-services-should-provide-an-rdf-xml-representation-for-http-get-requests-and-should-support-rdf-xml-representations-on-post-and-put-requests.x">promcode-18</a></td>
+    
+    <td>
+OSLC services <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> provide an RDF/XML representation for HTTP GET requests and <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> support RDF/XML representations on POST and PUT requests.
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-oslc-services-should-provide-a-xml-representation-for-http-get-post-and-put-requests-that-conform-to-the-core-2.0-guidelines-for-xml.x">promcode-19</a></td>
+    
+    <td>
+OSLC services <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> provide a XML representation for HTTP GET, POST and PUT requests that conform to the Core 2.0 Guidelines for XML.
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-oslc-services-must-provide-json-ld-representations-for-http-get-post-and-put-requests-that-conform-to-the-core-guidelines-for-json-ld.x">promcode-20</a></td>
+    
+    <td>
+OSLC services <em class="rfc2119" title="MUST"><em class="rfc2119" title="MUST">MUST</em></em> provide JSON-LD representations for HTTP GET, POST and PUT requests that conform to the Core Guidelines for JSON-LD.
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-oslc-services-may-provide-html-representations-for-http-get-requests.x">promcode-21</a></td>
+    
+    <td>
+OSLC services <em class="rfc2119" title="MAY"><em class="rfc2119" title="MAY">MAY</em></em> provide HTML representations for HTTP GET requests.
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-a-promcode-server-must-provide-turtle-and-json-ld-and-should-provide-rdf-xml-and-xml-representations.-the-xml-and-json-representations-should-follow-the-guidelines-outlined-in-the-oslc-core-representations-guidance-to-maintain-compatibility-with-oslccore2-.x">promcode-22</a></td>
+    
+    <td>
+A PROMCODE server <em class="rfc2119" title="MUST">MUST</em> provide Turtle and JSON-LD, and <em class="rfc2119" title="SHOULD">SHOULD</em> provide RDF/XML and XML representations. The XML and JSON representations <em class="rfc2119" title="SHOULD">SHOULD</em> follow the guidelines outlined in the OSLC Core Representations Guidance to maintain compatibility with [OSLCCore2].
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-a-promcode-client-requesting-rdf-xml-should-be-prepared-for-any-valid-rdf-xml-document.-a-promcode-client-requesting-xml-should-be-prepared-for-representations-that-follow-the-guidelines-outlined-in-the-oslc-core-representations-guidance.x">promcode-23</a></td>
+    
+    <td>
+A PROMCODE client requesting RDF/XML <em class="rfc2119" title="SHOULD">SHOULD</em> be prepared for any valid RDF/XML document. A PROMCODE client requesting XML <em class="rfc2119" title="SHOULD">SHOULD</em> be prepared for representations that follow the guidelines outlined in the OSLC Core Representations Guidance.
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-a-promcode-server-should-support-an-x-html-representation-and-a-user-interface-ui-preview-as-defined-by-ui-preview-guidance.x">promcode-24</a></td>
+    
+    <td>
+A PROMCODE server <em class="rfc2119" title="SHOULD">SHOULD</em> support an [X]HTML representation and a user interface (UI) preview as defined by UI Preview Guidance.
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-a-promcode-server-must-accept-turtle-and-json-ld-representations-and-should-accept-rdf-xml-and-xml-representations.-a-promcode-server-accepting-rdf-xml-should-be-prepared-for-any-valid-rdf-xml-document.-for-xml-a-promcode-server-should-be-prepared-for-representations-that-follow-the-guidelines-outlined-in-the-oslc-core-representations-guidance.x">promcode-25</a></td>
+    
+    <td>
+A PROMCODE server <em class="rfc2119" title="MUST">MUST</em> accept Turtle and JSON-LD representations and <em class="rfc2119" title="SHOULD">SHOULD</em> accept RDF/XML and XML representations. A PROMCODE server accepting RDF/XML <em class="rfc2119" title="SHOULD">SHOULD</em> be prepared for any valid RDF/XML document. For XML A PROMCODE server <em class="rfc2119" title="SHOULD">SHOULD</em> be prepared for representations that follow the guidelines outlined in the OSLC Core Representations Guidance.
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-a-promcode-server-must-provide-turtle-and-json-ld-should-provide-rdf-xml-and-xml-and-may-provide-atom-syndication-format-xml-representations.x">promcode-26</a></td>
+    
+    <td>
+A PROMCODE server <em class="rfc2119" title="MUST">MUST</em> provide Turtle and JSON-LD, <em class="rfc2119" title="SHOULD">SHOULD</em> provide RDF/XML and XML, and <em class="rfc2119" title="MAY">MAY</em> provide Atom Syndication Format XML representations.
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-when-a-promcode-client-request-text-turtle-a-promcode-server-must-respond-with-turtle-representation.-application-ld-json-a-promcode-server-must-respond-with-json-ld-representation.-application-rdf-xml-a-promcode-server-should-respond-with-rdf-xml-representation-without-restrictions.-application-xml-a-promcode-server-should-respond-with-oslc-defined-abbreviated-xml-representation-as-defined-in-the-oslc-core-representations-guidance.-application-atom-xml-a-promcode-server-should-respond-with-atom-syndication-format-xml-representation-as-defined-in-the-oslc-core-representations-guidance.-the-atom-syndication-format-xml-representation-should-use-rdf-xml-representation-without-restrictions-for-the-atom-content-entries-representing-the-resource-representations.x">promcode-27</a></td>
+    
+    <td>
+When A PROMCODE client request:
+<p></p>
+<ul>
+<li><code>text/turtle</code> A PROMCODE server <em class="rfc2119" title="MUST"><em class="rfc2119" title="MUST">MUST</em></em> respond with Turtle representation.</li>
+<li><code>application/ld+json</code> A PROMCODE server <em class="rfc2119" title="MUST"><em class="rfc2119" title="MUST">MUST</em></em> respond with JSON-LD representation.</li>
+<li><code>application/rdf+xml</code> A PROMCODE server <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> respond with RDF/XML representation without restrictions.</li>
+<li><code>application/xml</code> A PROMCODE server <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> respond with OSLC-defined abbreviated XML representation as defined in the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>.</li>
+<li><code>application/atom+xml</code> A PROMCODE server <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> respond with Atom Syndication FOrmat XML representation as defined in the <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Representations Guidance</a>. The Atom Syndication Format XML representation <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> use RDF/XML representation without restrictions for the atom:content entries representing the resource representations.</li>
+</ul>
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-a-client-may-request-a-subset-of-a-resource-s-properties-as-well-as-properties-from-a-referenced-resource.-in-order-to-support-this-behavior-a-server-may-support-the-oslc.properties-and-oslc.prefix-url-parameter-on-a-http-get-request-on-individual-resource-request-or-a-collection-of-resources-by-query.-if-the-oslc.properties-parameter-is-omitted-on-the-request-then-all-resource-properties-must-be-provided-in-the-response.x">promcode-28</a></td>
+    
+    <td>
+A client <em class="rfc2119" title="MAY">MAY</em> request a subset of a resource's properties as well as properties from a referenced resource. In order to support this behavior, a server <em class="rfc2119" title="MAY">MAY</em> support the <code>oslc.properties</code> and <code>oslc.prefix</code> URL parameter on a HTTP GET request on individual resource request or a collection of resources by query. If the oslc.properties parameter is omitted on the request, then all resource properties <em class="rfc2119" title="MUST">MUST</em> be provided in the response.
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-a-client-may-request-that-a-subset-of-a-resource-s-properties-be-updated-by-using-the-patch-method.x">promcode-29</a></td>
+    
+    <td>
+A client <em class="rfc2119" title="MAY">MAY</em> request that a subset of a resource's properties be updated by using the PATCH method.
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-for-compatibility-with-oslccore2-a-promcode-server-may-also-support-partial-update-by-identifying-those-properties-to-be-modified-using-the-oslc.properties-url-parameter-on-a-http-put-request.x">promcode-30</a></td>
+    
+    <td>
+For compatibility with [<cite><a class="bibref" href="#bib-OSLCCore2">OSLCCore2</a></cite>], A PROMCODE server <em class="rfc2119" title="MAY">MAY</em> also support partial update by identifying those properties to be modified using the <code>oslc.properties</code> URL parameter on a HTTP PUT request.
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-if-the-parameter-oslc.properties-contains-a-valid-resource-property-on-the-request-that-is-not-provided-in-the-content-the-server-must-set-the-resource-s-property-to-a-null-or-empty-value.-if-the-parameter-oslc.properties-contains-an-invalid-resource-property-then-a-409-conflict-must-be-returned.x">promcode-31</a></td>
+    
+    <td>
+If the parameter <code>oslc.properties</code> contains a valid resource property on the request that is not provided in the content, the server <em class="rfc2119" title="MUST">MUST</em> set the resource's property to a null or empty value. If the parameter <code>oslc.properties</code> contains an invalid resource property, then a 409 Conflict <em class="rfc2119" title="MUST">MUST</em> be returned.
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-for-multi-valued-properties-that-contain-a-large-number-of-values-it-may-be-difficult-and-inefficient-to-add-or-remove-property-values.-a-promcode-server-may-provide-support-for-a-partial-update-of-the-multi-valued-properties-as-defined-by-oslc-core-partial-update.x">promcode-32</a></td>
+    
+    <td>
+For multi-valued properties that contain a large number of values, it may be difficult and inefficient to add or remove property values. A PROMCODE server <em class="rfc2119" title="MAY">MAY</em> provide support for a partial update of the multi-valued properties as defined by OSLC Core Partial Update.
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-a-promcode-client-may-request-the-creation-of-a-promcode-domain-resource-via-http-post-operation-to-a-promcode-server-that-supports-creation-of-a-resource-using-creation-factories-as-defined-in-oslccore3-.x">promcode-33</a></td>
+    
+    <td>
+A PROMCODE client <em class="rfc2119" title="MAY">MAY</em> request the creation of a PROMCODE domain resource via HTTP/POST operation to a PROMCODE server that supports creation of a resource using Creation Factories as defined in [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>].
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-alternatively-creation-of-a-domain-resource-may-be-done-outside-of-the-promcode-framework-i.e.-by-using-an-existing-project-management-tool-that-creates-a-new-resource-and-makes-the-resource-visible-to-the-promcode-framework.x">promcode-34</a></td>
+    
+    <td>
+Alternatively, creation of a domain resource <em class="rfc2119" title="MAY">MAY</em> be done outside of the PROMCODE framework, i.e., by using an existing project management tool that creates a new resource and makes the resource visible to the PROMCODE framework.
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-a-promcode-server-must-support-the-http-get-method-to-obtain-the-representation-of-a-resource.-the-detailed-behavior-of-the-get-method-is-described-in-ldp-.x">promcode-35</a></td>
+    
+    <td>
+A PROMCODE server <em class="rfc2119" title="MUST">MUST</em> support the HTTP GET method to obtain the representation of a resource. The detailed behavior of the GET method is described in [<cite><a class="bibref" href="#bib-LDP">LDP</a></cite>].
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-a-promcode-server-may-support-the-http-put-method-or-the-http-patch-method-to-update-resources.-the-detailed-behavior-of-the-put-and-patch-methods-is-described-in-ldp-.x">promcode-36</a></td>
+    
+    <td>
+A PROMCODE server <em class="rfc2119" title="MAY">MAY</em> support the HTTP PUT method or the HTTP PATCH method to update resources. The detailed behavior of the PUT and PATCH methods is described in [<cite><a class="bibref" href="#bib-LDP">LDP</a></cite>].
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-a-promcode-server-may-support-the-http-delete-method-to-delete-resources.-the-detailed-behavior-of-the-delete-method-is-described-in-ldp-.x">promcode-37</a></td>
+    
+    <td>
+A PROMCODE server <em class="rfc2119" title="MAY">MAY</em> support the HTTP DELETE method to delete resources. The detailed behavior of the DELETE method is described in [<cite><a class="bibref" href="#bib-LDP">LDP</a></cite>].
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-a-promcode-server-must-support-oslc-discovery-capabilities-defined-by-oslccore3-.-specifically-they-should-support-ldpc-creation-factories-may-provide-a-serviceprovidercatalog-and-a-serviceprovider-resource-for-core-v2-compatibility.x">promcode-38</a></td>
+    
+    <td>
+A PROMCODE server <em class="rfc2119" title="MUST">MUST</em> support OSLC Discovery capabilities defined by [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>]. Specifically, they <em class="rfc2119" title="SHOULD">SHOULD</em> support LDPC Creation Factories, <em class="rfc2119" title="MAY">MAY</em> provide a ServiceProviderCatalog and a ServiceProvider resource for Core v2 compatibility.
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-a-promcode-server-may-provide-a-serviceprovider-resource-that-can-be-retrieved-at-a-implementation-dependent-uri.x">promcode-39</a></td>
+    
+    <td>
+A PROMCODE server <em class="rfc2119" title="MAY">MAY</em> provide a ServiceProvider Resource that can be retrieved at a implementation dependent URI.
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-a-promcode-server-may-provide-a-serviceprovidercatalog-resource-that-can-be-retrieved-at-a-implementation-dependent-uri.x">promcode-40</a></td>
+    
+    <td>
+A PROMCODE server <em class="rfc2119" title="MAY">MAY</em> provide a ServiceProviderCatalog Resource that can be retrieved at a implementation dependent URI.
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-a-promcode-server-may-provide-a-oslc-serviceprovider-property-for-their-defined-resources-that-will-be-the-uri-to-a-serviceprovider-resource.x">promcode-41</a></td>
+    
+    <td>
+A PROMCODE server <em class="rfc2119" title="MAY">MAY</em> provide a <code>oslc:serviceProvider</code> property for their defined resources that will be the URI to a ServiceProvider Resource.
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-if-a-promcode-server-supports-oslc-service-and-or-oslc-serviceprovidercatalog-resources-for-the-compatibility-with-oslccore2-the-server-must-supply-a-value-of-http-open-services.net-ns-promcode-for-the-property-oslc-domain-on-either-oslc-service-or-oslc-serviceprovidercatalog-resources.x">promcode-42</a></td>
+    
+    <td>
+If a PROMCODE server supports <code>oslc:Service</code> and/or <code>oslc:ServiceProviderCatalog</code> resources for the compatibility with [<cite><a class="bibref" href="#bib-OSLCCore2">OSLCCore2</a></cite>], the server <em class="rfc2119" title="MUST">MUST</em> supply a value of <code>http://open-services.net/ns/promcode</code> for the property <code>oslc:domain</code> on either <code>oslc:Service</code> or <code>oslc:ServiceProviderCatalog</code> resources.
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-a-promcode-server-should-support-creation-factories-and-list-them-in-the-service-provider-resource-as-defined-by-oslc-core.-a-promcode-server-should-support-resource-shapes-for-creation-factories-as-defined-in-oslccore3">promcode-43</a></td>
+    
+    <td>
+A PROMCODE server <em class="rfc2119" title="SHOULD">SHOULD</em> support Creation Factories and list them in the Service Provider Resource as defined by OSLC Core. A PROMCODE server <em class="rfc2119" title="SHOULD">SHOULD</em> support Resource Shapes for Creation Factories as defined in [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>]
+</td></tr>
+  
+    <tr><td class="conformance-label"><a href="#cc-a-promcode-server-should-support-query-capabilities-as-defined-by-oslccore3-.-servers-may-also-provide-oslc-resourceshape-on-oslc-querycapability-resources-as-defined-by-oslc-shapes-.x">promcode-44</a></td>
+    
+    <td>
+A PROMCODE Server <em class="rfc2119" title="SHOULD">SHOULD</em> support query capabilities, as defined by [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>]. Servers <em class="rfc2119" title="MAY">MAY</em> also provide <code>oslc:ResourceShape</code> on <code>oslc:QueryCapability</code> resources as defined by [<cite><a class="bibref" href="#bib-OSLC-Shapes">OSLC-Shapes</a></cite>].
+</td></tr>
+  
+</tbody></table>
 </section>
-<section id="change-history" class="level1 informative appendix">
-<h1>Change History</h1>
+<hr><section id="change-history" class="level1 informative appendix" typeof="bibo:Chapter" resource="#change-history" rel="bibo:Chapter">
+<!--OddPage--><h2 aria-level="1" role="heading" id="h2_change-history"><span class="secno">Appendix A. </span>Change History</h2><p><em>This section is non-normative.</em></p>
 <p>Below is a summary of some of the changes in this draft.</p>
 <ul>
 <li>2017-12-08 Working Draft was newly created</li>
 </ul>
 </section>
-<section id="acknowledgments" class="level1 informative appendix">
-<h1>Acknowledgments</h1>
+<hr><section id="acknowledgments" class="level1 informative appendix" typeof="bibo:Chapter" resource="#acknowledgments" rel="bibo:Chapter">
+<!--OddPage--><h2 aria-level="1" role="heading" id="h2_acknowledgments"><span class="secno">Appendix B. </span>Acknowledgments</h2><p><em>This section is non-normative.</em></p>
+ <br>
+ <strong>Members of the OSLC PROMCODE TC: </strong><br>
+Amsden, Mr. James - IBM <br>
+Horiuchi, Mr. Yoshio - IBM <br>
+Kamimura, Dr. Tom - Nanzan University <br>
+LaRochelle, Mr. Robert - IBM <br>
+Matsumoto, Mr. Shigeaki - NEC Corporation <br>
+Matsuoka, Mr. Shinji - Fujitsu Limited <br>
+Speicher, Steve - IBM <br>
+Wakao, Mr. Masaki - IBM <br>
+Watanabe, Mr. Takeshi - IBM <br>
+Yabuta, Mr. Kazuo - Nanzan University <br>
+Yoshida, Dr. Hiroyuki - Nanzan University <br>
 <p>The PROMCODE TC would like to thank the members of the PROMCODE Consortium for their constructive discussions during the development of the specification. Thanks also go to Arthur Ryman and Kazuhiko Funakoshi who helped in creating technical content at an early stage of the project.</p>
 </section>
-</body>
-</html>
+
+
+<hr><section id="references" class="appendix" typeof="bibo:Chapter" resource="#references" rel="bibo:Chapter"><!--OddPage--><h2 aria-level="1" role="heading" id="h2_references"><span class="secno">Appendix C. </span>References</h2><section id="normative-references" typeof="bibo:Chapter" resource="#normative-references" rel="bibo:Chapter"><h3 aria-level="2" role="heading" id="h3_normative-references"><span class="secno">C.1 </span>Normative references</h3><dl class="bibliography" about=""><dt id="bib-HTTP11">[HTTP11]</dt><dd rel="dcterms:requires">R. Fielding, Ed.; J. Reschke, Ed.. <a href="https://httpwg.org/specs/rfc7230.html"><cite>Hypertext Transfer Protocol (HTTP/1.1): Message Syntax and Routing</cite></a>. June 2014. Proposed Standard. URL: <a href="https://httpwg.org/specs/rfc7230.html">https://httpwg.org/specs/rfc7230.html</a>
+</dd><dt id="bib-LDP">[LDP]</dt><dd rel="dcterms:requires">Steve Speicher; John Arwe; Ashok Malhotra. <a href="https://www.w3.org/TR/ldp/"><cite>Linked Data Platform 1.0</cite></a>. 26 February 2015. W3C Recommendation. URL: <a href="https://www.w3.org/TR/ldp/">https://www.w3.org/TR/ldp/</a>
+</dd><dt id="bib-OSLC-Shapes">[OSLC-Shapes]</dt><dd rel="dcterms:requires">Arthur Ryman; Jim Amsden. <a href="https://docs.oasis-open-projects.org/oslc-op/core/v3.0/core-shapes.html"><cite>OSLC Core Version 3.0. Part6: Resource Shapes</cite></a>. URL: <a href="https://docs.oasis-open-projects.org/oslc-op/core/v3.0/core-shapes.html">https://docs.oasis-open-projects.org/oslc-op/core/v3.0/core-shapes.html</a>
+</dd><dt id="bib-OSLC-Vocabulary">[OSLC-Vocabulary]</dt><dd rel="dcterms:requires">Jim Amsden; Martin Sarabura. <a href="https://docs.oasis-open-projects.org/oslc-op/core/v3.0/core-vocab.html"><cite>OSLC Core Version 3.0. Part7: Vocabulary</cite></a>. URL: <a href="https://docs.oasis-open-projects.org/oslc-op/core/v3.0/core-vocab.html">https://docs.oasis-open-projects.org/oslc-op/core/v3.0/core-vocab.html</a>
+</dd><dt id="bib-OSLCCore2">[OSLCCore2]</dt><dd rel="dcterms:requires">Dave Johnson; Steve Speicher. <a href="https://archive.open-services.net/bin/view/Main/OslcCoreSpecification"><cite>Open Services for Lifecycle Collaboration Core Specification Version 2.0</cite></a>. URL: <a href="https://archive.open-services.net/bin/view/Main/OslcCoreSpecification">https://archive.open-services.net/bin/view/Main/OslcCoreSpecification</a>
+</dd><dt id="bib-OSLCCore3">[OSLCCore3]</dt><dd rel="dcterms:requires">Jim Amsden; Martin Sarabura. <a href="https://docs.oasis-open-projects.org/oslc-op/core/v3.0/oslc-core.html"><cite>OSLC Core 3.0</cite></a>. URL: <a href="https://docs.oasis-open-projects.org/oslc-op/core/v3.0/oslc-core.html">https://docs.oasis-open-projects.org/oslc-op/core/v3.0/oslc-core.html</a>
+</dd><dt id="bib-RFC2119">[RFC2119]</dt><dd rel="dcterms:requires">S. Bradner. <a href="https://datatracker.ietf.org/doc/html/rfc2119"><cite>Key words for use in RFCs to Indicate Requirement Levels</cite></a>. March 1997. Best Current Practice. URL: <a href="https://datatracker.ietf.org/doc/html/rfc2119">https://datatracker.ietf.org/doc/html/rfc2119</a>
+</dd><dt id="bib-rdf11-concepts">[rdf11-concepts]</dt><dd rel="dcterms:requires">Richard Cyganiak; David Wood; Markus Lanthaler. <a href="http://www.w3.org/TR/rdf11-concepts/"><cite>RDF 1.1 Concepts and Abstract Syntax</cite></a>. URL: <a href="http://www.w3.org/TR/rdf11-concepts/">http://www.w3.org/TR/rdf11-concepts/</a>
+</dd></dl></section><section id="informative-references" typeof="bibo:Chapter" resource="#informative-references" rel="bibo:Chapter"><h3 aria-level="2" role="heading" id="h3_informative-references"><span class="secno">C.2 </span>Informative references</h3><dl class="bibliography" about=""><dt id="bib-PMBOK5">[PMBOK5]</dt><dd rel="dcterms:references"><a href="http://www.pmi.org/"><cite>A Guide to Project Management Body of Knowledge, 5th ed.</cite></a>. URL: <a href="http://www.pmi.org/">http://www.pmi.org/</a>
+</dd><dt id="bib-PROMCODE13">[PROMCODE13]</dt><dd rel="dcterms:references"><a href="http://www.promcode.org/"><cite>PROMCODE (PROject Management of COntracted Delivery), Interface Specification, Version 1</cite></a>. URL: <a href="http://www.promcode.org/">http://www.promcode.org/</a>
+</dd><dt id="bib-PROMCODE14">[PROMCODE14]</dt><dd rel="dcterms:references">M. Aoyama; K. Yabuta; T. Kamimura; S. Inomata; T. Chiba; T. Niwa; K Sakata. <a href="https://ieeexplore.ieee.org/document/6928949"><cite>A Resource-Oriented Services Platform for Managing Software Supply Chains and its Experience</cite></a>. URL: <a href="https://ieeexplore.ieee.org/document/6928949">https://ieeexplore.ieee.org/document/6928949</a>
+</dd><dt id="bib-ROA">[ROA]</dt><dd rel="dcterms:references">Roy T. Fielding; Richard N. Taylor. <a href="https://www.ics.uci.edu/~taylor/documents/2002-REST-TOIT.pdf"><cite>Principled Design of the Modern Web Architecture</cite></a>. May 2002. URL: <a href="https://www.ics.uci.edu/~taylor/documents/2002-REST-TOIT.pdf">https://www.ics.uci.edu/~taylor/documents/2002-REST-TOIT.pdf</a>
+</dd><dt id="bib-SPMC">[SPMC]</dt><dd rel="dcterms:references">G. Ruhe; C. Wohlin (eds.). <a href="https://dl.acm.org/citation.cfm?id=2677111"><cite>Software Project Management in a Changing World</cite></a>. 2014. URL: <a href="https://dl.acm.org/citation.cfm?id=2677111">https://dl.acm.org/citation.cfm?id=2677111</a>
+</dd><dt id="bib-WEBARCH">[WEBARCH]</dt><dd rel="dcterms:references">Ian Jacobs; Norman Walsh. <a href="https://www.w3.org/TR/webarch/"><cite>Architecture of the World Wide Web, Volume One</cite></a>. 15 December 2004. W3C Recommendation. URL: <a href="https://www.w3.org/TR/webarch/">https://www.w3.org/TR/webarch/</a>
+</dd></dl></section></section></body></html>
