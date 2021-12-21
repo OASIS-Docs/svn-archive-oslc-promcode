@@ -339,7 +339,7 @@ for above guidance.</p>
 <hr>
 <section id="introduction" class="level1 informative" typeof="bibo:Chapter" resource="#introduction" rel="bibo:Chapter">
 <!--OddPage--><h2 aria-level="1" role="heading" id="h2_introduction"><span class="secno">1. </span>Introduction</h2><p><em>This section is non-normative.</em></p>
-<p>This specification describes the vocabulary of OSLC PROMCODE specification. Class as defined in [<cite><a class="bibref" href="#bib-rdf-schema">rdf-schema</a></cite>] is used as a grouping of resources in PROMCODE. Every PROMCODE resource is a member of some class defined in PROMCODE. Properties are instances of Class rdf:Property defined in [<cite><a class="bibref" href="#bib-rdf-schema">rdf-schema</a></cite>] and describe a relation between subject resources and object resources. PROMCODE specification introduces fourteen classes and twenty nine properties. Among the fourteen classes, two classes are used as "abstract class" of other classes as "subclasses". More specifically, ManagedItem is an abstract class that has ScopeItem, WorkItem, Artifact, Issue and Risk classes as subclasses. Also, ManagedItemCollection is an abstract class with Plan, Report, RiskCollection and IssueCollection classes as subclasses.</p>
+<p>This specification describes the vocabulary of OSLC PROMCODE specification. Class as defined in [<cite><a class="bibref" href="#bib-rdf-schema">rdf-schema</a></cite>] is used as a grouping of resources in PROMCODE. Every PROMCODE resource is a member of some class defined in PROMCODE. Properties are instances of Class <code>rdf:Property</code> defined in [<cite><a class="bibref" href="#bib-rdf-schema">rdf-schema</a></cite>] and describe a relation between subject resources and object resources. PROMCODE specification introduces fourteen classes and twenty nine properties. Among the fourteen classes, two classes are used as "abstract class" of other classes as "subclasses". More specifically, ManagedItem is an abstract class that has ScopeItem, WorkItem, Artifact, Issue and Risk classes as subclasses. Also, ManagedItemCollection is an abstract class with Plan, Report, RiskCollection and IssueCollection classes as subclasses.</p>
 </section>
 <hr>
 <section id="terminology" class="level1 informative" typeof="bibo:Chapter" resource="#terminology" rel="bibo:Chapter">
@@ -420,7 +420,7 @@ Depending on the situation, a collection may collect all Issues resources to be 
 
 <p><verbatim>http://open-services.net/ns/promcode#ManagedItem</verbatim></p>
 <p><em>ManagedItem</em> is an RDFS class.</p>
-<p>ManageItem is a super class which abstracts its five concrete subclasses, that are, ScopeItem, WorkItem, Artifact, Issue, and Risk.</p>
+<p>ManagedItem is a super class which abstracts its five concrete subclasses, that are, ScopeItem, WorkItem, Artifact, Issue, and Risk.</p>
 
 
 </section>
@@ -480,7 +480,7 @@ A ManagedItemCollection resource is linked to a Project resource it belongs to. 
 <p><verbatim>http://open-services.net/ns/promcode#Project</verbatim></p>
 <p><em>Project</em> is an RDFS class.</p>
 <p>A Project resource represents the information on the project including the name of the project, the descriptions of the project, and start and end dates, both planned and actual, of the project.
-A Project resource also specifies the metric and the unit type of size of ScopeItem resources because they should be unique in a project. </p>
+A Project resource also specifies the metric and the unit of size of ScopeItem resources, each of which is unique in the project. </p>
 
 
 </section>
@@ -545,9 +545,9 @@ It defines the binding between an acquirer and a supplier for the project.</p>
 <p><verbatim>http://open-services.net/ns/promcode#WorkItem</verbatim></p>
 <p><em>WorkItem</em> is an RDFS class.</p>
 <p>WorkItem is a subclass of ManagedItem. A WorkItem resource describes the work to be performed in a contract. 
-It adds details to the description of the work that is described by a ScopeItem resource.
-These details typically include cost, schedule, and resource requirements.
-The set of all WorkItem resources in a project may form a work breakdown structure.</p>
+It defines the work to be performed to create a (part of) content described by a ScopeItem. 
+The work may typically include cost, schedule, and resource requirements.
+The set of all WorkItem resources in a project might form a work breakdown structure.</p>
 
 
 </section>
@@ -571,7 +571,7 @@ The set of all WorkItem resources in a project may form a work breakdown structu
 
 <p><verbatim>http://open-services.net/ns/promcode#actualSize</verbatim></p>
 <p><em>actualSize</em> is an RDF property.</p>
-<p>actualSize is a property actual development size of the scope described by the ScopItem resource.</p>
+<p>actualSize is a property actual development size of the scope described by the ScopeItem resource.</p>
 
 
 </section>
@@ -743,7 +743,7 @@ Its value is a dateTime.</p>
 
 <p><verbatim>http://open-services.net/ns/promcode#plannedSize</verbatim></p>
 <p><em>plannedSize</em> is an RDF property.</p>
-<p>plannedSize is a property on the estimated development size of the scope described by a ScopItem resource.</p>
+<p>plannedSize is a property on the estimated development size of the scope described by a ScopeItem resource.</p>
 
 
 </section>
@@ -819,7 +819,7 @@ This person may or may not actually do the required work.</p>
 <p><verbatim>http://open-services.net/ns/promcode#requiredBy</verbatim></p>
 <p><em>requiredBy</em> is an RDF property.</p>
 <p>requiredBy is a relation either between a WorkItem resource and an Artifact resource, or between a WorkItem resource and a ScopeItem resource.
-A WorkItem resource, such as reviewing the design, is required by producing an Artifact resource such as a review record.
+A WorkItem resource, such as reviewing the design, is required for producing an Artifact resource such as a review record.
 A WorkItem resource may also be required to implement the scope described by a ScopeItem resource.</p>
 
 
@@ -866,7 +866,7 @@ The State resource defines a set of values which represent the state of a Risk r
 
 <p><verbatim>http://open-services.net/ns/promcode#targets</verbatim></p>
 <p><em>targets</em> is an RDF property.</p>
-<p>targets is a relation between an Artifact resource and a Measure resource. The Measure resource represents a target goal of quality measure of the Artificat resource.</p>
+<p>targets is a relation between an Artifact resource and a Measure resource. The Measure resource represents a target goal of quality measure of the Artifact resource.</p>
 
 
 </section>
@@ -918,10 +918,10 @@ It defines a unit of size which all the ScopeItem resources refer to in the proj
 <section id="conformance" class="level1" typeof="bibo:Chapter" resource="#conformance" rel="bibo:Chapter">
 <!--OddPage--><h2 aria-level="1" role="heading" id="h2_conformance"><span class="secno">4. </span>Conformance</h2>
 <p>
-PROMCODE servers <em class="rfc2119" title="MUST">MUST</em> follow the constraints defined here where required, and with the meanings defined here.
+PROMCODE servers <em class="rfc2119" title="MUST">MUST</em> use the vocabulary terms defined here where required, and with the meanings defined here. 
 </p>
 <p>
-PROMCODE servers <em class="rfc2119" title="MAY">MAY</em> provide additional constraints for specific purposes.
+PROMCODE servers <em class="rfc2119" title="MAY">MAY</em> augment this vocabulary with additional classes, properties, and individuals.
 </p>
 </section>
 

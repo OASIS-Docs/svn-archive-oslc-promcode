@@ -1,3 +1,11 @@
+# OSLC PROMCODE Version 1.0
+# Committee Specification Draft
+# 2 November 2021
+# Copyright (c) OASIS Open 2021. All Rights Reserved.
+# Source: https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs01/
+# Latest stage of narrative specification: https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/promcode-spec.html
+# TC IPR Statement: https://www.oasis-open.org/committees/oslc-promcode/ipr.php 
+
 # This document is a part of specification being provided under the RF on Limited Terms Mode of 
 # the OASIS IPR Policy, the mode chosen when the Technical Committee was established. For information 
 # on whether any patents have been disclosed that may be essential to implementing this specification, 
@@ -61,7 +69,7 @@ Depending on the situation, a collection may collect all Issues resources to be 
 	a rdfs:Class ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "ManagedItem" ;
-	rdfs:comment """ManageItem is a super class which abstracts its five concrete subclasses, that are, ScopeItem, WorkItem, Artifact, Issue, and Risk.""" .
+	rdfs:comment """ManagedItem is a super class which abstracts its five concrete subclasses, that are, ScopeItem, WorkItem, Artifact, Issue, and Risk.""" .
 
 :ManagedItemCollection
 	a rdfs:Class ;
@@ -97,7 +105,7 @@ A ManagedItemCollection resource is linked to a Project resource it belongs to. 
 	rdfs:isDefinedBy : ;
 	rdfs:label "Project" ;
 	rdfs:comment """A Project resource represents the information on the project including the name of the project, the descriptions of the project, and start and end dates, both planned and actual, of the project.
-A Project resource also specifies the metric and the unit type of size of ScopeItem resources because they should be unique in a project. """ .
+A Project resource also specifies the metric and the unit of size of ScopeItem resources, each of which is unique in the project. """ .
 
 :Report
 	a rdfs:Class ;
@@ -142,9 +150,9 @@ It defines the binding between an acquirer and a supplier for the project.""" .
 	rdfs:isDefinedBy : ;
 	rdfs:label "WorkItem" ;
 	rdfs:comment """WorkItem is a subclass of ManagedItem. A WorkItem resource describes the work to be performed in a contract. 
-It adds details to the description of the work that is described by a ScopeItem resource.
-These details typically include cost, schedule, and resource requirements.
-The set of all WorkItem resources in a project may form a work breakdown structure.""" .
+It defines the work to be performed to create a (part of) content described by a ScopeItem. 
+The work may typically include cost, schedule, and resource requirements.
+The set of all WorkItem resources in a project might form a work breakdown structure.""" .
 
 # properties
 
@@ -159,7 +167,7 @@ The set of all WorkItem resources in a project may form a work breakdown structu
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "actualSize" ;
-	rdfs:comment """actualSize is a property actual development size of the scope described by the ScopItem resource.""" ;
+	rdfs:comment """actualSize is a property actual development size of the scope described by the ScopeItem resource.""" ;
 	.
 	
 :actualStartDate
@@ -276,7 +284,7 @@ Its value is a dateTime.""" ;
 	a rdf:Property ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "plannedSize" ;
-	rdfs:comment """plannedSize is a property on the estimated development size of the scope described by a ScopItem resource.""" ;
+	rdfs:comment """plannedSize is a property on the estimated development size of the scope described by a ScopeItem resource.""" ;
    .
 
 :plannedStartDate
@@ -328,7 +336,7 @@ This person may or may not actually do the required work.""" ;
 	rdfs:isDefinedBy : ;
 	rdfs:label "requiredBy" ;
 	rdfs:comment """requiredBy is a relation either between a WorkItem resource and an Artifact resource, or between a WorkItem resource and a ScopeItem resource.
-A WorkItem resource, such as reviewing the design, is required by producing an Artifact resource such as a review record.
+A WorkItem resource, such as reviewing the design, is required for producing an Artifact resource such as a review record.
 A WorkItem resource may also be required to implement the scope described by a ScopeItem resource.""" ;
    .
 

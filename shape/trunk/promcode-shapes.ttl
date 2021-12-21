@@ -1,3 +1,11 @@
+# OSLC PROMCODE Version 1.0
+# Committee Specification Draft
+# 2 November 2021
+# Copyright (c) OASIS Open 2021. All Rights Reserved.
+# Source: https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs01/
+# Latest stage of narrative specification: https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/promcode-spec.html
+# TC IPR Statement: https://www.oasis-open.org/committees/oslc-promcode/ipr.php 
+
 # This document is a part of specification being provided under the RF on Limited Terms Mode of 
 # the OASIS IPR Policy, the mode chosen when the Technical Committee was established. For information 
 # on whether any patents have been disclosed that may be essential to implementing this specification, 
@@ -13,7 +21,7 @@
 @prefix xml: <http://www.w3.org/XML/1998/namespace> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-@prefix : <http://open-services.net/ns/promcode/shapes/1.0/> .
+@prefix : <http://open-services.net/ns/promcode/shapes/1.0#> .
 
 # OSLC PROMCODE Resource Shapes
 
@@ -40,7 +48,7 @@
 					 oslc:representation oslc:Reference ;
 					 oslc:valueShape :Project ;
 					 oslc:valueType oslc:Resource ;
-					 dcterms:description "<code>belongsTo</code> is a relation between the <code>IssueCollection</code> resource and a <code>Project</code> resource. An acquirer and a supplier may have multiple projects in operation. The Project resource linked is used to identify the project this <code>IssuCollection</code> resource belongs to. " 
+					 dcterms:description "<code>belongsTo</code> is a relation between the <code>IssueCollection</code> resource and a <code>Project</code> resource. An acquirer and a supplier may have multiple projects in operation. The Project resource linked is used to identify the project this <code>IssueCollection</code> resource belongs to. " 
 				  ] ;
 	oslc:property [ a oslc:Property ;
 				    oslc:name "collects" ;
@@ -78,7 +86,7 @@
 				    oslc:occurs oslc:Zero-or-one ;
 				    oslc:propertyDefinition dcterms:source ;
 				    oslc:valueType xsd:string ;
-				    dcterms:description "A string that identifies the <code>IssuCollection</code> resource that is a source of this <code>IssueCollection</code> resource."
+				    dcterms:description "A string that identifies the <code>IssueCollection</code> resource that is a source of this <code>IssueCollection</code> resource."
                   ];
     oslc:property [ a oslc:Property ;
 				    oslc:name "title" ;
@@ -193,7 +201,7 @@
 				    oslc:representation oslc:Either ;
 				    oslc:valueShape :ManagedItem ;
 				    oslc:valueType oslc:Resource ;
-				    dcterms:description "<code>collects</code> is a relation between the <code>Report</code> resource and resources, where each linked resource from the <code>Plan</code> resource is a <code>Scopeitem</code> resource, a <code>Workitem</code>resource or an <code>Artifact</code> resource. The <code>Report</code> resource collects a subset of resources collected by the <code>Plan</code> resource that is linked by <code>correspondsTo</code> property." 
+				    dcterms:description "<code>collects</code> is a relation between the <code>Report</code> resource and resources, where each linked resource from the <code>Plan</code> resource is a <code>ScopeItem</code> resource, a <code>WorkItem</code>resource or an <code>Artifact</code> resource. The <code>Report</code> resource collects a subset of resources collected by the <code>Plan</code> resource that is linked by <code>correspondsTo</code> property." 
                   ];
     oslc:property [ a oslc:Property ;
 				    oslc:name "correspondsTo" ;
@@ -484,7 +492,7 @@
 				    oslc:representation oslc:Either ;
 				    oslc:valueShape :ManagedItem ;
 				    oslc:valueType oslc:Resource ;
-				    dcterms:description "<code>collects</code> is a relation between a <code>Plan</code> resource and resources, where each linked resource from the <code>Plan</code> resource is a <code>Scopeitem</code> resource, a <code>Workitem</code>resource or an <code>Artifact</code> resource." 
+				    dcterms:description "<code>collects</code> is a relation between a <code>Plan</code> resource and resources, where each linked resource from the <code>Plan</code> resource is a <code>Scopeitem</code> resource, a <code>WorkItem</code>resource or an <code>Artifact</code> resource." 
                   ];
     oslc:property [ a oslc:Property ;
 				    oslc:name "date" ;
@@ -788,7 +796,7 @@
 				    oslc:occurs oslc:Exactly-one ;
 				    oslc:propertyDefinition dcterms:identifier ;
 				    oslc:valueType xsd:string ;
-				    dcterms:description "A unique identifier for the <code>Artifct</code> resource." 
+				    dcterms:description "A unique identifier for the <code>Artifact</code> resource." 
                   ];
     oslc:property [ a oslc:Property ;
 				    oslc:name "source" ;
@@ -830,7 +838,7 @@
 				    oslc:representation oslc:Reference ;
 				    oslc:valueShape :ManagedItem;
 				    oslc:valueType oslc:Resource ;
-				    dcterms:description "<code>producedFor</code> is a relation between an <code>Artifact</code> resource and a <code>ScopeItem</code> resource or a <code>WorkItem</code> resorce. <code>Artifact</code> is produced as a result of implementation of the <code>ScopeItem</code> resources or as a result of the work described by the <code>WorkItem</code> resource." 
+				    dcterms:description "<code>producedFor</code> is a relation between an <code>Artifact</code> resource and a <code>ScopeItem</code> resource or a <code>WorkItem</code> resource. <code>Artifact</code> is produced as a result of implementation of the <code>ScopeItem</code> resources or as a result of the work described by the <code>WorkItem</code> resource." 
                   ];
     oslc:property [ a oslc:Property ;
 				    oslc:name "type" ;
@@ -860,7 +868,7 @@
 				    oslc:occurs oslc:Zero-or-one ;
 				    oslc:propertyDefinition oslc_promcode:actualSize ;
 				    oslc:valueType xsd:decimal ;
-				    dcterms:description "<code>actualSize</code> is a property for actual development size for a <code>ScopItem</code> resource." 
+				    dcterms:description "<code>actualSize</code> is a property for actual development size for a <code>ScopeItem</code> resource." 
                   ];
     oslc:property [ a oslc:Property ;
 				    oslc:name "description" ;
@@ -912,7 +920,7 @@
 				    oslc:occurs oslc:Zero-or-one ;
 				    oslc:propertyDefinition oslc_promcode:plannedSize ;
 				    oslc:valueType xsd:decimal ;
-				    dcterms:description "<code>plannedSize</code> is a property for estimated development size for a <code>ScopItem</code> resource." 
+				    dcterms:description "<code>plannedSize</code> is a property for estimated development size for a <code>ScopeItem</code> resource." 
                   ];
     oslc:property [ a oslc:Property ;
 				    oslc:name "type" ;
@@ -1023,7 +1031,7 @@
 				    oslc:propertyDefinition oslc_promcode:metricOfScopeItemSize ;
 				    oslc:representation oslc:Either ;
 				    oslc:valueType oslc:AnyResource ;
-				    dcterms:description "<code>metricOfScopeItemSize</code> is a property that describes a metric of properties of <code>plannedSize.</code> and <code>actualSize</code> of <code>ScopeItem</code>.  The value can be any resource, but it is expected to have information on the desired metric for all the <code>ScopItem</code> resources of the project." 
+				    dcterms:description "<code>metricOfScopeItemSize</code> is a property that describes a metric of properties of <code>plannedSize.</code> and <code>actualSize</code> of <code>ScopeItem</code>.  The value can be any resource, but it is expected to have information on the desired metric for all the <code>ScopeItem</code> resources of the project." 
                   ];
     oslc:property [ a oslc:Property ;
 				    oslc:name "plannedEndDate" ;

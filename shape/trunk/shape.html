@@ -460,12 +460,12 @@ Terminology is based on OSLC Core Overview [<cite><a class="bibref" href="#bib-O
 
 <tr>
   <td><code>oslc_promcode:producedFor</code></td>
-  <td>Zeor-or-many</td>
+  <td>Zero-or-many</td>
   <td>unspecified</td>
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:WorkItem</code>, <code>oslc_promcode:ScopeItem</code></td>
-  <td><code>producedFor</code> is a relation between an <code>Artifact</code> resource and a <code>ScopeItem</code> resource or a <code>WorkItem</code> resorce. <code>Artifact</code> is produced as a result of implementation of the <code>ScopeItem</code> resources or as a result of the work described by the <code>WorkItem</code> resource.</td>
+  <td><code>producedFor</code> is a relation between an <code>Artifact</code> resource and a <code>ScopeItem</code> resource or a <code>WorkItem</code> resource. <code>Artifact</code> is produced as a result of implementation of the <code>ScopeItem</code> resources or as a result of the work described by the <code>WorkItem</code> resource.</td>
 </tr>
 
 <tr>
@@ -565,7 +565,7 @@ Terminology is based on OSLC Core Overview [<cite><a class="bibref" href="#bib-O
   <td>string</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td>A string that identifies the <code>IssuCollection</code> resource that is a source of this <code>IssueCollection</code> resource.</td>
+  <td>A string that identifies the <code>IssueCollection</code> resource that is a source of this <code>IssueCollection</code> resource.</td>
 </tr>
 
 <tr>
@@ -585,7 +585,7 @@ Terminology is based on OSLC Core Overview [<cite><a class="bibref" href="#bib-O
   <td>Resource</td>
   <td>Reference</td>
   <td><code>oslc_promcode:Project</code></td>
-  <td><code>belongsTo</code> is a relation between the <code>IssueCollection</code> resource and a <code>Project</code> resource. An acquirer and a supplier may have multiple projects in operation. The Project resource linked is used to identify the project this <code>IssuCollection</code> resource belongs to. </td>
+  <td><code>belongsTo</code> is a relation between the <code>IssueCollection</code> resource and a <code>Project</code> resource. An acquirer and a supplier may have multiple projects in operation. The Project resource linked is used to identify the project this <code>IssueCollection</code> resource belongs to. </td>
 </tr>
 
 <tr>
@@ -1215,7 +1215,7 @@ Terminology is based on OSLC Core Overview [<cite><a class="bibref" href="#bib-O
   <td>Resource</td>
   <td>Either</td>
   <td><code>oslc_promcode:Artifact</code>, <code>oslc_promcode:WorkItem</code>, <code>oslc_promcode:ScopeItem</code></td>
-  <td><code>collects</code> is a relation between a <code>Plan</code> resource and resources, where each linked resource from the <code>Plan</code> resource is a <code>Scopeitem</code> resource, a <code>Workitem</code>resource or an <code>Artifact</code> resource.</td>
+  <td><code>collects</code> is a relation between a <code>Plan</code> resource and resources, where each linked resource from the <code>Plan</code> resource is a <code>Scopeitem</code> resource, a <code>Workitem</code> resource or an <code>Artifact</code> resource.</td>
 </tr>
 
 <tr>
@@ -1325,7 +1325,7 @@ Terminology is based on OSLC Core Overview [<cite><a class="bibref" href="#bib-O
   <td>AnyResource</td>
   <td>Either</td>
   <td>Unspecified</td>
-  <td><code>metricOfScopeItemSize</code> is a property that describes a metric of properties of <code>plannedSize.</code> and <code>actualSize</code> of <code>ScopeItem</code>.  The value can be any resource, but it is expected to have information on the desired metric for all the <code>ScopItem</code> resources of the project.</td>
+  <td><code>metricOfScopeItemSize</code> is a property that describes a metric of properties of <code>plannedSize</code> and <code>actualSize</code> of <code>ScopeItem</code>.  The value can be any resource, but it is expected to have information on the desired metric for all the <code>ScopeItem</code> resources of the project.</td>
 </tr>
 
 <tr>
@@ -1355,7 +1355,7 @@ Terminology is based on OSLC Core Overview [<cite><a class="bibref" href="#bib-O
   <td>AnyResource</td>
   <td>Either</td>
   <td>Unspecified</td>
-  <td><code>unitOfScopeItemSize</code> is a property that describes a unit of size of properties of <code>plannedSize.</code> and <code>actualSize</code> of <code>ScopeItem</code>.  The value can be any resource, but it is expected to have information on the desired unit of size, describing whether the metric is a rate, a ratio, a quantity, a time, and so on for all the <code>ScopeItem</code> resources in the project. </td>
+  <td><code>unitOfScopeItemSize</code> is a property that describes a unit of size of properties of <code>plannedSize</code> and <code>actualSize</code> of <code>ScopeItem</code>.  The value can be any resource, but it is expected to have information on the desired unit of size, describing whether the metric is a rate, a ratio, a quantity, a time, and so on for all the <code>ScopeItem</code> resources in the project. </td>
 </tr>
 
 <tr>
@@ -1465,7 +1465,7 @@ Terminology is based on OSLC Core Overview [<cite><a class="bibref" href="#bib-O
   <td>Resource</td>
   <td>Either</td>
   <td><code>oslc_promcode:Artifact</code>, <code>oslc_promcode:WorkItem</code>, <code>oslc_promcode:ScopeItem</code></td>
-  <td><code>collects</code> is a relation between the <code>Report</code> resource and resources, where each linked resource from the <code>Plan</code> resource is a <code>Scopeitem</code> resource, a <code>Workitem</code>resource or an <code>Artifact</code> resource. The <code>Report</code> resource collects a subset of resources collected by the <code>Plan</code> resource that is linked by <code>correspondsTo</code> property.</td>
+  <td><code>collects</code> is a relation between the <code>Report</code> resource and resources, where each linked resource from the <code>Plan</code> resource is a <code>Scopeitem</code> resource, a <code>Workitem</code> resource or an <code>Artifact</code> resource. The <code>Report</code> resource collects a subset of resources collected by the <code>Plan</code> resource that is linked by <code>correspondsTo</code> property.</td>
 </tr>
 
 <tr>
@@ -1803,7 +1803,7 @@ Terminology is based on OSLC Core Overview [<cite><a class="bibref" href="#bib-O
   <td>decimal</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td><code>actualSize</code> is a property for actual development size for a <code>ScopItem</code> resource.</td>
+  <td><code>actualSize</code> is a property for actual development size for a <code>ScopeItem</code> resource.</td>
 </tr>
 
 <tr>
@@ -1823,7 +1823,7 @@ Terminology is based on OSLC Core Overview [<cite><a class="bibref" href="#bib-O
   <td>decimal</td>
   <td>N/A</td>
   <td>Unspecified</td>
-  <td><code>plannedSize</code> is a property for estimated development size for a <code>ScopItem</code> resource.</td>
+  <td><code>plannedSize</code> is a property for estimated development size for a <code>ScopeItem</code> resource.</td>
 </tr>
 
 <tr>

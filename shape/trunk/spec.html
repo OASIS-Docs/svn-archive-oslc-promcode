@@ -599,7 +599,7 @@ PROMCODE Domain Model
 <h4 aria-level="3" role="heading" id="h4_scopeitem"><span class="secno">4.1.1 </span>ScopeItem</h4>
 <p>A scope item represents a scope of work from the acquirer's view of a software development contract. It represents a unit of value to be accomplished by the software supplier in the contract. For example, it may represent a function required, a use case in which the software will be used, a requirement which the acquirer expects, or a screen which will provide some concrete functions to the user of the software. A scope item is not an activity and therefore, cannot be started nor ended.</p>
 <p>A ScopeItem entity has the size property that is used to determine the size of a contract between an acquirer and a supplier. This property is not used to track the progress of work. In this sense, a ScopeItem entity is different from an Artifact entity or a WorkItem entity.</p>
-<p>An acquirer can use a set of ScopeItem entities as managed units to manage a whole scope of development. Both an acquirer and a supplier also use a set of ScopeItem entities to track the size of development. Attributes plannedSize and actualSize of a ScopeItem are used for the purpose. There should be agreement between an acquirer and a supplier on what kind of ScopeItem entities should be used and on how large each ScopeItem entity is. Change of a ScopeItem entity or its estimated size needs a change of the agreement. A ScopeItem entity can be decomposed into finer grained ScopeItem entities to be used in detailed management. In that case, a coarse grained ScopeItem entity may be used to aggregate a set of finer grained ScopeItem entities.</p>
+<p>An acquirer can use a set of ScopeItem entities as managed units to manage a whole scope of development. Both an acquirer and a supplier also use a set of ScopeItem entities to track the size of development. Attributes plannedSize and actualSize of a ScopeItem are used for the purpose. There should be agreement between an acquirer and a supplier on what kind of ScopeItem entities should be used and on how large each ScopeItem entity is. Change of a ScopeItem entity or its estimated size needs a change of the agreement. A ScopeItem entity can be decomposed into finer-grained ScopeItem entities to be used in detailed management. In that case, a coarse-grained ScopeItem entity may be used to aggregate a set of finer-grained ScopeItem entities.</p>
 <ul>
 <li>Super Class
 <ul>
@@ -628,9 +628,9 @@ PROMCODE Domain Model
 <section id="workitem" class="level3" typeof="bibo:Chapter" resource="#workitem" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_workitem"><span class="secno">4.1.2 </span>WorkItem</h4>
 <p>A work item describes an activity to be performed in a software development contract. It adds details to the description of the work that is described by a scope item. These details typically include cost, schedule, and resource requirements. The set of all work items in a project forms a work breakdown structure.</p>
-<p>A WorkItem entity represents the supplier's internal activity. For example, it may represent a development phase such as analysis, design, implementation, or test. It may also represent a finer grained activity such as document writing, reviewing, or coding. A WorkItem entity is a managed unit of activity required to implement a ScopeItem entity or to produce an Artifact entity.</p>
+<p>A WorkItem entity represents the supplier's internal activity. For example, it may represent a development phase such as analysis, design, implementation, or test. It may also represent a finer-grained activity such as document writing, reviewing, or coding. A WorkItem entity is a managed unit of activity required to implement a ScopeItem entity or to produce an Artifact entity.</p>
 <p>Progress of a WorkItem entity is managed by comparing planned and actual dates on which it is started and ended.</p>
-<p>A WorkItem entity can be decomposed into finer grained WorkItem entities to be used in detailed management. A coarse grained WorkItem entity is used to aggregate a set of fine grained WorkItem entities.</p>
+<p>A WorkItem entity can be decomposed into finer-grained WorkItem entities to be used in detailed management. A coarse-grained WorkItem entity is used to aggregate a set of fine-grained WorkItem entities.</p>
 <ul>
 <li>Super Class
 <ul>
@@ -680,7 +680,7 @@ PROMCODE Domain Model
 <h4 aria-level="3" role="heading" id="h4_artifact"><span class="secno">4.1.3 </span>Artifact</h4>
 <p>An artifact is a work product that is produced in a project such as design documents, source code, test report, and so on. An artifact may be physical or digital. An artifact is produced for a work item or a scope item.</p>
 <p>An Artifact entity can be measured using Measure entities, and their measured values may vary at each point of time on a project. The quality of an Artifact entity is managed by comparing targeted and actual Measure entities.</p>
-<p>An Artifact entity can be decomposed into finer grained Artifact entities to be used in detailed management. A coarse grained Artifact entity may be used to aggregate a set of finer grained Artifact entities.</p>
+<p>An Artifact entity can be decomposed into finer-grained Artifact entities to be used in detailed management. A coarse-grained Artifact entity may be used to aggregate a set of finer-grained Artifact entities.</p>
 <ul>
 <li>Super Class
 <ul>
@@ -786,7 +786,7 @@ PROMCODE Domain Model
 <ul>
 <li>A text which describes of this ManagedItem entity.</li>
 </ul></li>
-<li>source: String[0 .. 1]
+<li>source: String [0 .. 1]
 <ul>
 <li>A ManagedItem entity may be created as derived entity of another ManagedItem entity as a source entity. In that case, this property links from the derived entity to the source entity. The value is a string such as a URI that uniquely identifies the source entity.</li>
 </ul></li>
@@ -817,7 +817,7 @@ PROMCODE Domain Model
 <ul>
 <li>correspondsTo: Plan [0 .. 1]
 <ul>
-<li>A Plan entity of this Report entity. A Report entity is created to the corresponding Plan entity. If the Plan entity is changed, the Report entity is created to link to the new Plan entity.</li>
+<li>A Plan entity of this Report entity. A Report entity is created to the corresponding Plan entity. If the Plan entity is changed, a Report entity is created to link to the new Plan entity.</li>
 </ul></li>
 <li>includes: Measurement [*]
 <ul>
@@ -871,7 +871,7 @@ PROMCODE Domain Model
 <ul>
 <li>A date on which this ManagedItemCollection entity collects ManagedItem entities. More specific definition of date is left to a project.</li>
 </ul></li>
-<li>source: String[0 .. 1]
+<li>source: String [0 .. 1]
 <ul>
 <li>A ManagedItemCollection entity may be created as derived entity of another ManagedItemCollection entity as a source entity. In that case, this property links from the derived entity to the source entity. The value is a string such as a URI that uniquely identifies the source entity.</li>
 </ul></li>
@@ -998,7 +998,7 @@ PROMCODE Domain Model
 <ul>
 <li>An actual date to end this Project entity.</li>
 </ul></li>
-<li>source: String[0 .. 1]
+<li>source: String [0 .. 1]
 <ul>
 <li>A Project entity may be created as derived entity of another Project entity as a source entity. In that case, this property links from the derived entity to the source entity. The value is a string such as a URI that uniquely identifies the source entity.</li>
 </ul></li>
@@ -1009,7 +1009,7 @@ PROMCODE Domain Model
 <ul>
 <li>A metric of size of ScopeItem entities in this Project entity.</li>
 </ul></li>
-<li>unitOfScopeItemSize: Unit[0 .. 1]
+<li>unitOfScopeItemSize: Unit [0 .. 1]
 <ul>
 <li>A unit of size of ScopeItem entities in this Project entity.</li>
 </ul></li>
@@ -1258,7 +1258,7 @@ Requirement
 Module
 </th>
 <th colspan="2">
-Line of Code
+Lines of Code
 </th>
 <th colspan="2">
 #Test Case
@@ -1389,7 +1389,7 @@ M2-2
 </center>
 <p><a href="#fig-example-project-model-quality" class="fig-ref">Fig. <span class="figno">6</span> <span class="fig-title">
 Example of Project-Specific Model for Quality Management
-</span></a> illustrates the corresponding project-specific model. Requirement is a subclass of ScopeItem and Module is a subclass of Artifact. A Requirement entity requires to produce some Modules entities. The structure indicates that all project management data in Table 2 can be represented as instances of PROMCODE Domain Model classes of ScopeItem, Artifact, and Measure.</p>
+</span></a> illustrates the corresponding project-specific model. Requirement is a subclass of ScopeItem and Module is a subclass of Artifact. A Requirement entity requires to produce some Modules entities. The structure indicates that all project management data in Table 2 can be represented as instances of PROMCODE Domain Model classes of ScopeItem, Artifact, Measurement and Measure.</p>
 <figure id="fig-example-project-model-quality">
 <img src="img/example-project-model-quality.png">
 <figcaption>Fig. <span class="figno">6</span> <span class="fig-title">
@@ -1403,7 +1403,7 @@ Example of Project-Specific Model for Quality Management
 <!--OddPage--><h2 aria-level="1" role="heading" id="h2_promcode-service-specification"><span class="secno">5. </span>PROMCODE Service Specification</h2>
 <section id="base-requirements" class="level2" typeof="bibo:Chapter" resource="#base-requirements" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_base-requirements"><span class="secno">5.1 </span>Base Requirements</h3>
-<p>This sections describes the mandatory and optional requirements for an OSLC PROMCODE server.</p>
+<p>This section describes the mandatory and optional requirements for an OSLC PROMCODE server.</p>
 <p class="conformance" strength="MUST, SHOULD" id="cc-the-promcode-specification-is-based-on-oslc-core-3.0-oslccore3-.-promcode-servers-and-clients-must-be-compliant-with-both-the-oslccore3-specification-and-the-promcode-specification-and-should-follow-all-the-guidelines-and-recommendations-in-both-of-these-specifications.x"><a id="#cc-the-promcode-specification-is-based-on-oslc-core-3.0-oslccore3-.-promcode-servers-and-clients-must-be-compliant-with-both-the-oslccore3-specification-and-the-promcode-specification-and-should-follow-all-the-guidelines-and-recommendations-in-both-of-these-specifications.x"></a>
 The PROMCODE specification is based on OSLC Core 3.0 [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>]. PROMCODE servers and clients <em class="rfc2119" title="MUST">MUST</em> be compliant with both the [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>] specification and the PROMCODE specification, and <em class="rfc2119" title="SHOULD">SHOULD</em> follow all the guidelines and recommendations in both of these specifications.
  <span class="conformance-label">[promcode-1]</span></p>
@@ -1516,7 +1516,7 @@ OSLC Services <em class="rfc2119" title="MAY"><em class="rfc2119" title="MAY">MA
 HTTP Basic Authentication
 </td>
 <td class="conformance" strength="MAY" id="cc-oslc-services-may-support-basic-auth-and-should-do-so-only-over-https.x"><a id="#cc-oslc-services-may-support-basic-auth-and-should-do-so-only-over-https.x"></a>
-OSLC Services <em class="rfc2119" title="MAY"><em class="rfc2119" title="MAY">MAY</em></em> support Basic Auth and should do so only over HTTPS.
+OSLC Services <em class="rfc2119" title="MAY"><em class="rfc2119" title="MAY">MAY</em></em> support Basic Auth and <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> do so only over HTTPS.
  <span class="conformance-label">[promcode-14]</span></td>
 </tr>
 <tr>
@@ -1624,12 +1624,14 @@ When A PROMCODE client request:
 <section id="content-negotiation" class="level3" typeof="bibo:Chapter" resource="#content-negotiation" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_content-negotiation"><span class="secno">5.3.1 </span>Content Negotiation</h4>
 <p>OSLC Core 3.0 [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>] specifies RDF representations (and specifically Turtle and JSON-LD) as a convention that all OSLC server implementations minimally provide and accept. OSLC PROMCODE server implementations are strongly encouraged to adopt this convention. Future versions of this specification are expected to require RDF representations for all operations and relax requirements for specialized XML representations.</p>
-<p><strong>XML Representation</strong> - identified by the <code>application/xml</code> content type. Format representation rules are outlined in Core <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Resource Formats section</a>.</p>
-<p><strong>RDF/XML Representation</strong> - identified by the <code>application/rdf+xml</code> content type. No additional guidance is given.</p>
-<p><strong>JSON-LD Representation</strong> - identified by the <code>application/ld+json</code> content type. Format representation rules are specified in <a href="http://www.w3.org/TR/json-ld/">JSON-LD 1.0</a>.</p>
-<p><strong>Atom Syndication Format XML Representation</strong> - identified by the <code>application/atom+xml</code> content type. Format representation rules are outlined in Core <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Resource Formats section</a>.</p>
+<ul>
+<li><strong>XML Representation</strong> - identified by the <code>application/xml</code> content type. Format representation rules are outlined in Core <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Resource Formats section</a>.</li>
+<li><strong>RDF/XML Representation</strong> - identified by the <code>application/rdf+xml</code> content type. No additional guidance is given.</li>
+<li><strong>JSON-LD Representation</strong> - identified by the <code>application/ld+json</code> content type. Format representation rules are specified in <a href="http://www.w3.org/TR/json-ld/">JSON-LD 1.0</a>.</li>
+<li><strong>Atom Syndication Format XML Representation</strong> - identified by the <code>application/atom+xml</code> content type. Format representation rules are outlined in Core <a href="http://open-services.net/bin/view/Main/OSLCCoreSpecAppendixRepresentations">OSLC Core Resource Formats section</a>.</li>
+</ul>
 </section>
-</section>
+
 <section id="authentication" class="level2" typeof="bibo:Chapter" resource="#authentication" rel="bibo:Chapter">
 <h3 aria-level="2" role="heading" id="h3_authentication"><span class="secno">5.4 </span>Authentication</h3>
 <p>[<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>] specifies the recommended OSLC authentication mechanisms. The PROMCODE specification introduces no additional constraints on error responses.</p>
@@ -1723,7 +1725,7 @@ If a PROMCODE server supports <code>oslc:Service</code> and/or <code>oslc:Servic
 <section id="creation-capabilities" class="level3" typeof="bibo:Chapter" resource="#creation-capabilities" rel="bibo:Chapter">
 <h4 aria-level="3" role="heading" id="h4_creation-capabilities"><span class="secno">5.9.2 </span>Creation Capabilities</h4>
 <p class="conformance" strength="SHOULD" id="cc-a-promcode-server-should-support-creation-factories-and-list-them-in-the-service-provider-resource-as-defined-by-oslc-core.-a-promcode-server-should-support-resource-shapes-for-creation-factories-as-defined-in-oslccore3"><a id="#cc-a-promcode-server-should-support-creation-factories-and-list-them-in-the-service-provider-resource-as-defined-by-oslc-core.-a-promcode-server-should-support-resource-shapes-for-creation-factories-as-defined-in-oslccore3"></a>
-A PROMCODE server <em class="rfc2119" title="SHOULD">SHOULD</em> support Creation Factories and list them in the Service Provider Resource as defined by OSLC Core. A PROMCODE server <em class="rfc2119" title="SHOULD">SHOULD</em> support Resource Shapes for Creation Factories as defined in [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>]
+A PROMCODE server <em class="rfc2119" title="SHOULD">SHOULD</em> support Creation Factories and list them in the Service Provider Resource as defined by OSLC Core. A PROMCODE server <em class="rfc2119" title="SHOULD">SHOULD</em> support Resource Shapes for Creation Factories as defined in [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>].
  <span class="conformance-label">[promcode-43]</span></p>
 </section>
 <section id="query-capabilities" class="level3" typeof="bibo:Chapter" resource="#query-capabilities" rel="bibo:Chapter">
@@ -1837,7 +1839,7 @@ OSLC Services <em class="rfc2119" title="MAY"><em class="rfc2119" title="MAY">MA
     <tr><td class="conformance-label"><a href="#cc-oslc-services-may-support-basic-auth-and-should-do-so-only-over-https.x">promcode-14</a></td>
     
     <td>
-OSLC Services <em class="rfc2119" title="MAY"><em class="rfc2119" title="MAY">MAY</em></em> support Basic Auth and should do so only over HTTPS.
+OSLC Services <em class="rfc2119" title="MAY"><em class="rfc2119" title="MAY">MAY</em></em> support Basic Auth and <em class="rfc2119" title="SHOULD"><em class="rfc2119" title="SHOULD">SHOULD</em></em> do so only over HTTPS.
 </td></tr>
   
     <tr><td class="conformance-label"><a href="#cc-oslc-services-may-support-oauth-and-can-indicate-the-required-oauth-urls-via-the-serviceprovidercatalog-or-serviceprovider-resources.x">promcode-15</a></td>
