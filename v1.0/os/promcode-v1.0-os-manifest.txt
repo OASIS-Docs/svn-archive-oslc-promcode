@@ -1,0 +1,121 @@
+Work Product Manifest File
+
+This manifest file is an administrative metadata document produced
+by OASIS Staff as part of the approved Work Product publication
+process.  It provides detailed information about the artifacts
+which constitute the Work Product in any published release, viz.,
+for each specific level of approval (csd01, csd02, cs01, cos, etc).
+
+Users may find the manifest file useful in the following situations,
+or similar situations, to help answer basic questions:
+
+1) "Can I examine the extent/content/structure of the published Work
+   Product without having to download the distribution package from
+   the OASIS Library and then UNzip the entire canonical release
+   package from the ZIP format?"  Yes: scan the manifest file
+   published in any release directory (e.g. in /csd01/, /csprd02/)
+   and inspect the section "ZIP archive contents"
+
+2) "Someone sent me an XML schema file for the level CS01 instance
+   of an OASIS specification: how can I determine whether this
+   schema file is identical to the one published by OASIS?"
+   Compute the MD5 or SHA-1 digest for the file you have, and
+   compare it to the value(s) presented in the manifest file.
+
+===============================
+Contents of this manifest file
+===============================
+
+  - Essential bibliographic information
+  - ZIP archive listing for contents and storage hierarchy
+  - Digest/hash values (MD5, SHA-1) for files in the release directory
+
+* Note that the digest/hash values are not intended to support
+security per se: they are provided simply for casual checking
+of a local file's hash value against the published file to
+detect disk corruption or other non-malicious alteration.
+
+* Note that the MD5/SHA-1 digest/hash values for primary ".html" format
+files in the OASIS Library release directory, as displayed below, are
+computed for OASIS server function, whereas the same ".html" files
+included in the ZIP package file, as prepared for local use, vary by a
+few bytes. The ZIP archive contents listing includes the digest/hash
+(CRC-32) and byte count for these ".html" files in the ZIP package.
+
+======================================
+Essential bibliographic information
+======================================
+
+OSLC PROMCODE Version 1.0
+OASIS Standard
+11 March 2022
+Copyright (c) OASIS Open 2022.  All Rights Reserved.
+Produced by:  OASIS OSLC Lifecycle Integration for Project Management of Contracted Delivery (OSLC PROMCODE) TC
+              https://www.oasis-open.org/committees/oslc-promcode/
+Release URI:  https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/os/promcode-v1.0-os.zip
+Manifest URI: https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/os/promcode-v1.0-os-manifest.txt
+
+===========================
+ZIP archive contents
+===========================
+
+Archive:  promcode-v1.0-os.zip
+ Length   Method    Size  Cmpr    Date    Time   CRC-32   Name
+--------  ------  ------- ---- ---------- ----- --------  ----
+       0  Stored        0   0% 03-11-2022 17:00 00000000  img/
+   27346  Defl:N    26290   4% 03-11-2022 17:00 eeda1c10  img/example-project-model-quality.png
+   65732  Defl:N    64407   2% 03-11-2022 17:00 d6d4ffcc  img/PROMCODEArchitecture.png
+   56720  Defl:N    40600  28% 03-11-2022 17:00 a448dbea  img/CollaborativeSoftwareDevelopment.png
+   19645  Defl:N    18831   4% 03-11-2022 17:00 33ad21a1  img/example-project-model.png
+ 2280315  Defl:N  1226368  46% 03-11-2022 17:00 032e3307  img/PROMCODESolutionFramework.png
+  319125  Defl:N   303412   5% 03-11-2022 17:00 c6fb1645  img/DomainModel.png
+   79712  Defl:N    12464  84% 03-11-2022 17:00 94646b2e  promcode-shapes.html
+  177477  Defl:N   141755  20% 03-11-2022 17:00 cdf511ce  promcode-shapes.pdf
+   56256  Defl:N     4317  92% 03-11-2022 17:00 d382fd69  promcode-shapes.ttl
+  147192  Defl:N    26939  82% 03-11-2022 17:00 bcdc1b91  promcode-spec.html
+  856470  Defl:N   756834  12% 03-11-2022 17:00 0bd17b2e  promcode-spec.pdf
+   50610  Defl:N    11051  78% 03-11-2022 17:00 ab4c3785  promcode-vocab.html
+  137556  Defl:N    96062  30% 03-11-2022 17:00 6eb9f738  promcode-vocab.pdf
+   17431  Defl:N     3927  78% 03-11-2022 17:00 48e133b6  promcode-vocab.ttl
+--------          -------  ---                            -------
+ 4291587          2733257  36%                            15 files
+
+========================================================================
+MD5 digest/hash values for files in the OASIS Library release directory
+========================================================================
+
+c285db45fcc18d5456d596e15b051917  img/CollaborativeSoftwareDevelopment.png
+03860db4a687a0b386ab0af64b97f58e  img/DomainModel.png
+769d8dead162622528e31701e4ab11e3  img/example-project-model.png
+6152ec48db4f417514e862116d70e547  img/example-project-model-quality.png
+fcf4b87c3ca4be916e1758d1f1186442  img/PROMCODEArchitecture.png
+6c5e407f2ca8bed958a14ee4b0c5b179  img/PROMCODESolutionFramework.png
+d28e46e6818a4807529907a9792c3a59  promcode-shapes.html
+42884cfaa4af11a942cffe5509be648f  promcode-shapes.pdf
+5747e0eb0a0374c1b1ae7a5601840590  promcode-shapes.ttl
+178c3d326068233de4599caec11bd9cd  promcode-spec.html
+570ef15854b3ef179f0cdbb46f4309ef  promcode-spec.pdf
+da74be56cf3a119c3df81e8ebae71f31  promcode-v1.0-os.zip
+578cfdaac715e3e833f0cb6106bcbffa  promcode-vocab.html
+a56e299f246e8990ac0f556943d64826  promcode-vocab.pdf
+325bba727a7fe7252f1bfef38bfa5c4d  promcode-vocab.ttl
+
+==========================================================================
+SHA-1 digest/hash values for files in the OASIS Library release directory
+==========================================================================
+
+c9c3378dae5174c332fb476334f404ac51ccdb09  img/CollaborativeSoftwareDevelopment.png
+88801f51e382fe87dbf703ec17812ecc7b49391f  img/DomainModel.png
+601c68108d3f0ba829245e6f4028409dad9147f6  img/example-project-model.png
+c6023b1241e7a406dfcf06b8f39556bc1aca2bf7  img/example-project-model-quality.png
+f576c4fdc9667cbc2933e8f1d1d13f5f917e26a2  img/PROMCODEArchitecture.png
+cf2c66e7d0c44b99678184ca63f800d4f8d0a32e  img/PROMCODESolutionFramework.png
+acdb2d88c58143803a1d6554ed66d5341b1adfcc  promcode-shapes.html
+621934179d73f44d55ccb67aaedc19f270decef0  promcode-shapes.pdf
+adf674b5f24761b196031023e7163921bf868253  promcode-shapes.ttl
+ac9ef66ee094eb5e2665da3a2758b45117359d84  promcode-spec.html
+ca23f8f24bd89e9ecef7b56149ca473b1fe48c91  promcode-spec.pdf
+8c440f6cdbbf5ab0659189571f4000d9876f2a5e  promcode-v1.0-os.zip
+685117088dedfe75ad472707e7abca07ce58e1b2  promcode-vocab.html
+c4be2e1d5fe9883f33f7a4cca569dd9d841496ef  promcode-vocab.pdf
+d0b40349ac4d28c2192c3e88bfd291d01545d5e8  promcode-vocab.ttl

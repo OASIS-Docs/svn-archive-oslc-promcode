@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html dir="ltr" typeof="bibo:Document oasis:WD" about="" property="dcterms:language" content="en" lang="en">
+<head>
+<base href="https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/os/promcode-vocab.html">
+<meta name="description" content="This document describes vocabulary terms of the OSLC PROMCODE specification.">
+  <meta charset="utf-8">
+  <meta name="generator" content="pandoc">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>OSLC PROMCODE Version 1.0. Part 2: Vocabulary</title>
+  <style type="text/css">code{white-space: pre;}</style>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+  
+  
+<style>/*****************************************************************
+ * ReSpec 3 CSS
+ * Robin Berjon - http://berjon.com/
+ *****************************************************************/
+
+/* --- INLINES --- */
+em.rfc2119 { 
+    text-transform:     lowercase;
+    font-variant:       small-caps;
+    font-style:         normal;
+    font-weight:        bold;
+    font-size:          105%;
+    color:              #900;
+}
+
+h1 acronym, h2 acronym, h3 acronym, h4 acronym, h5 acronym, h6 acronym, a acronym,
+h1 abbr, h2 abbr, h3 abbr, h4 abbr, h5 abbr, h6 abbr, a abbr {
+    border: none;
+}
+
+dfn {
+    font-weight:    bold;
+}
+
+a.internalDFN {
+    color:  inherit;
+    border-bottom:  1px solid #99c;
+    text-decoration:    none;
+}
+
+a.externalDFN {
+    color:  inherit;
+    border-bottom:  1px dotted #ccc;
+    text-decoration:    none;
+}
+
+a.bibref {
+    text-decoration:    none;
+}
+
+cite .bibref {
+    font-style: normal;
+}
+
+code {
+    color:  #C83500;
+}
+
+/* --- TOC --- */
+.toc a, .tof a {
+    text-decoration:    none;
+}
+
+a .secno, a .figno {
+    color:  #000;
+}
+
+ul.tof, ol.tof {
+    list-style: none outside none;
+}
+
+.caption {
+    margin-top: 0.5em;
+    font-style:   italic;
+}
+
+/* --- TABLE --- */
+table.simple {
+    border-spacing: 0;
+    border-collapse:    collapse;
+    border-bottom:  3px solid #005a9c;
+}
+
+.simple th {
+    background: #005a9c;
+    color:  #fff;
+    padding:    3px 5px;
+    text-align: left;
+}
+
+.simple th[scope="row"] {
+    background: inherit;
+    color:  inherit;
+    border-top: 1px solid #ddd;
+}
+
+.simple td {
+    padding:    3px 10px;
+    border-top: 1px solid #ddd;
+}
+
+.simple tr:nth-child(even) {
+    background: #f0f6ff;
+}
+
+/* --- DL --- */
+.section dd > p:first-child {
+    margin-top: 0;
+}
+
+.section dd > p:last-child {
+    margin-bottom: 0;
+}
+
+.section dd {
+    margin-bottom:  1em;
+}
+
+.section dl.attrs dd, .section dl.eldef dd {
+    margin-bottom:  0;
+}
+
+@media print {
+    .removeOnSave {
+        display: none;
+    }
+}
+</style><link rel="stylesheet" href="https://docs.oasis-open.org/templates/css/spec-2020.css"><link rel="stylesheet" href="https://ndjc.github.io/respec/js/oasis/css/default.css"><!--[if lt IE 9]><script src='https://www.w3.org/2008/site/js/html5shiv.js'></script><![endif]--></head>
+<body class="h-entry" role="document" id="respecDocument"><div class="head" role="contentinfo" id="respecHeader">
+  <p class="logo">
+    
+      <a href="https://www.oasis-open.org/"><img src="https://docs.oasis-open.org/templates/OASISLogo-v3.0.png" alt="OASIS" width="306" height="63" border="0"></a>
+      </p><hr style="page-break-before: avoid" />
+    
+  <p></p>
+  <h1 class="title" id="title" property="dcterms:title">OSLC PROMCODE Version 1.0. Part 2: Vocabulary</h1>
+  <h2>OASIS Standard</h2>
+
+  
+  <h2 property="dcterms:issued" datatype="xsd:dateTime" content="2021-04-30T02:56:21.000Z" id="x30-april-2021"><time class="dt-published" datetime="2021-04-30">11 March 2022</time></h2>
+  <dl>
+    
+      <br><dt class="loc-heading">This stage:</dt>
+      <a href="https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/os/promcode-vocab.html">https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/os/promcode-vocab.html</a> (Authoritative)<br>
+	  <a href="https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/os/promcode-vocab.pdf">https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/os/promcode-vocab.pdf</a></p>
+	  
+       <br><dt class="loc-heading">Previous stage:</dt>
+      <a href="https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs03/promcode-vocab.html">https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs03/promcode-vocab.html</a> (Authoritative)<br>
+	  <a href="https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs03/promcode-vocab.pdf">https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/cs03/promcode-vocab.pdf</a></p>
+	  
+      <br><dt class="loc-heading">Latest stage:</dt>
+      <a href="https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/promcode-vocab.html">https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/promcode-vocab.html</a> (Authoritative)<br>
+	  <a href="https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/promcode-vocab.pdf">https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/promcode-vocab.pdf</a></p>
+    
+      <br><dt class="loc-heading">Latest editor's draft:</dt>
+       <a href="http://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/vocab.html">http://tools.oasis-open.org/version-control/browse/wsvn/oslc-promcode/shape/trunk/vocab.html</a><br>
+    
+      <br><dt class="loc-heading">Technical Committee:</dt>
+       <a href="https://www.oasis-open.org/committees/tc_home.php?wg_abbrev=oslc-promcode">OASIS OSLC Lifecycle Integration for Project Management of Contracted Delivery (OSLC PROMCODE) TC</a><br>
+    
+<!-- Chairs section added - pk -->
+
+<br><dt class="loc-heading">Chair:</dt>
+Tom Kamimura  ( <a class="u-email email" rel="foaf:mbox" href="mailto:tomk@iCloud.com">tomkamimura@iCloud.com</a> ), Individual<br>
+
+   
+   <br><dt class="loc-heading">Editors:</dt>
+    Mikio Aoyama  ( <a class="u-email email" rel="foaf:mbox" href="mailto:amikio@nanzan.jp">amikio@nanzan.jp</a> ), <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="http://www.nanzan-u.ac.jp">Nanzan University</a> 
+<br>
+Yoshio Horiuchi  ( <a class="u-email email" rel="foaf:mbox" href="mailto:hoy@jp.ibm.com">hoy@jp.ibm.com</a> ), <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="http://ibm.com/">IBM</a> 
+<br>
+Tom Kamimura  ( <a class="u-email email" rel="foaf:mbox" href="mailto:tomkamimura@iCloud.com">tomkamimura@iCloud.com</a> ), Individual
+<br>
+Shinji Matsuoka  ( <a class="u-email email" rel="foaf:mbox" href="mailto:matuoka.sinji@jp.fujitsu.com">matuoka.sinji@jp.fujitsu.com</a> ), <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="https://www.fujitsu.com/">Fujitsu Limited</a> 
+<br>
+Shigeaki Matsumoto  ( <a class="u-email email" rel="foaf:mbox" href="mailto:shigeaki.m@nec.com">shigeaki.m@nec.com</a> ), <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="http://www.nec.com/">NEC Corporation</a> 
+<br>
+Masaki Wakao  ( <a class="u-email email" rel="foaf:mbox" href="mailto:wakao@jp.ibm.com">wakao@jp.ibm.com</a> ), <a rel="foaf:workplaceHomepage" class="p-org org h-org h-card" href="http://ibm.com/">IBM</a> 
+<br>
+Kazuo Yabuta  ( <a class="u-email email" rel="foaf:mbox" href="mailto:kazuo.yabuta@gmail.com">kazuo.yabuta@gmail.com</a> ), Individual
+<br>
+Hiroyuki Yoshida  ( <a class="u-email email" rel="foaf:mbox" href="mailto:yoshida_hiroyuki@nifty.com">yoshida_hiroyuki@nifty.com</a> ), Individual
+<br>
+   
+<br>
+<dt class="loc-heading" id="AdditionalArtifacts">
+Additional artifacts:
+</dt>
+<p>This specification is one component of a Work Product that also includes:</p>
+
+<ul>
+<li><i>OSLC PROMCODE Version 1.0. Part 1: Specification</i>. <a href="https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/os/promcode-spec.html">https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/os/promcode-spec.html</a>.<br>
+</li>
+<li><i>OSLC PROMCODE Version 1.0. Part 2: Vocabulary</i> (this document). <a href="https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/os/promcode-vocab.html">https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/os/promcode-vocab.html</a>. <br>
+</li>
+<li><i>OSLC PROMCODE Version 1.0. Part 3: Constraints</i>. <a href="https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/os/promcode-shapes.html">https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/os/promcode-shapes.html</a>.<br>
+</li>
+<li>Machine-readable vocabulary terms: <a href="https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/os/promcode-vocab.ttl">https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/os/promcode-vocab.ttl</a>.<br>
+</li>
+<li>Machine-readable constraints: <a href="https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/os/promcode-shapes.ttl">https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/os/promcode-shapes.ttl</a>.</p></li>
+</ul>
+
+<dt class="loc-heading">
+Related work:
+</dt>
+<p>This document is related to:</p>
+
+<ul>
+<li><i>OSLC PROMCODE Use Cases Version 1.0.</i> Edited by Mikio Aoyama, Yoshio Horiuchi, Tom Kamimura, Shinji Matsuoka, Shigeaki Matsumoto, Masaki Wakao, Kazuo Yabuta, and Hiroyuki Yoshida. Latest stage: <a href="https://docs.oasis-open.org/oslc-promcode/usecase/v1.0/usecase-v1.0.html">https://docs.oasis-open.org/oslc-promcode/usecase/v1.0/usecase-v1.0.html</a>.</li>
+</ul>    
+    
+    <dt class="loc-heading">Abstract:</dt>
+<p>This document describes vocabulary terms of the OSLC PROMCODE specification.<p/>
+
+    <dt class="loc-heading">Status:</dt>
+  
+      This document was last revised or approved by the membership of OASIS on the above date.
+      The level of approval is also listed above.
+      Check the “Latest stage” location noted above for possible later revisions of this document.
+      Any other numbered Versions and other technical work produced by the Technical Committee (TC) are listed at
+      <a href="https://www.oasis-open.org/committees/tc_home.php?wg_abbrev=oslc-promcode#technical">
+      https://www.oasis-open.org/committees/tc_home.php?wg_abbrev=oslc-promcode#technical</a>.
+    <p>
+      TC members should send comments on this specification to the TC’s email list.
+      Others should send comments to the TC’s public comment list
+      <a href="https://www.oasis-open.org/committees/comments/index.php?wg_abbrev=oslc-promcode">oslc-promcode-comment@lists.oasis-open.org</a>,
+      after subscribing to it by following the instructions at the “Send A Comment” button on the TC’s web page at
+      <a href="https://www.oasis-open.org/committees/oslc-promcode/">https://www.oasis-open.org/committees/oslc-promcode/</a>.
+    </p>
+    <p>
+      This specification is provided under the <a href="https://www.oasis-open.org/policies-guidelines/ipr/#RF-on-Limited-Mode">RF on Limited Terms</a> Mode of the <a href="https://www.oasis-open.org/policies-guidelines/ipr/">OASIS IPR Policy</a>, the mode chosen when the Technical Committee was established. For information on whether any patents have been disclosed that may be essential to implementing this specification,
+      and any offers of patent licensing terms, please refer to the Intellectual Property Rights section of the TC’s web page
+      (<a href="https://www.oasis-open.org/committees/oslc-promcode/ipr.php">https://www.oasis-open.org/committees/oslc-promcode/ipr.php</a>).
+    </p>
+    
+    <p>
+      Note that any machine-readable content (<a href="https://www.oasis-open.org/policies-guidelines/tc-process-2017-05-26/#wpComponentsCompLang">Computer Language Definitions</a>) declared Normative for this Work Product is provided in separate plain text files. In the event of a discrepancy between any such plain text file and display content in the Work Product's prose narrative document(s), the content in the separate plain text file prevails.
+    </p>
+    
+
+  </dl>
+</div>
+    <dt class="loc-heading">Citation format:</dt>
+    When referencing this specification, the following citation format should be used:
+    <p>
+    <span class="citationLabel"><strong>[OSLC-PROMCODE-v1.0-Vocab]</strong></span><br>
+    <span class="citationTitle">OSLC PROMCODE Version 1.0. Part 2: Vocabulary</span>.
+    Edited by Mikio Aoyama, Yoshio Horiuchi, Tom Kamimura, Shinji Matsuoka, Shigeaki Matsumoto, Masaki Wakao, Kazuo Yabuta, and Hiroyuki Yoshida.
+    11 March 2022.
+    OASIS Standard.
+     <a class="u-url" href="https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/os/promcode-vocab.html">https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/os/promcode-vocab.html</a>.
+     Latest stage: <a href="https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/promcode-vocab.html">https://docs.oasis-open.org/oslc-promcode/promcode/v1.0/promcode-vocab.html</a>.
+    </p>
+</p>
+<hr>
+
+<h2 id="notices">Notices</h2>
+
+
+  
+   <p class="copyright">
+     </p><p>Copyright ©
+        
+        OASIS Open
+        2022.
+        All Rights Reserved.</p>
+
+<p>All capitalized terms in the following text have the
+meanings assigned to them in the OASIS Intellectual Property Rights Policy (the
+"OASIS IPR Policy"). The full <a href="https://www.oasis-open.org/policies-guidelines/ipr/">Policy</a> may be
+found at the OASIS website.</p>
+
+<p>This document and translations of it may be copied and
+furnished to others, and derivative works that comment on or otherwise explain
+it or assist in its implementation may be prepared, copied, published, and
+distributed, in whole or in part, without restriction of any kind, provided
+that the above copyright notice and this section are included on all such
+copies and derivative works. However, this document itself may not be modified
+in any way, including by removing the copyright notice or references to OASIS,
+except as needed for the purpose of developing any document or deliverable
+produced by an OASIS Technical Committee (in which case the rules applicable to
+copyrights, as set forth in the OASIS IPR Policy, must be followed) or as
+required to translate it into languages other than English.</p>
+
+<p>The limited permissions granted above are perpetual and will
+not be revoked by OASIS or its successors or assigns.</p>
+
+<p>This document and the information contained herein is
+provided on an "AS IS" basis and OASIS DISCLAIMS ALL WARRANTIES,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTY THAT THE USE OF
+THE INFORMATION HEREIN WILL NOT INFRINGE ANY OWNERSHIP RIGHTS OR ANY IMPLIED
+WARRANTIES OF MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.</p>
+
+<p>OASIS requests that any OASIS Party or any other party that
+believes it has patent claims that would necessarily be infringed by
+implementations of this OASIS Committee Specification or OASIS Standard, to
+notify OASIS TC Administrator and provide an indication of its willingness to
+grant patent licenses to such patent claims in a manner consistent with the IPR
+Mode of the OASIS Technical Committee that produced this specification.</p>
+
+<p>OASIS invites any party to contact the OASIS TC
+Administrator if it is aware of a claim of ownership of any patent claims that
+would necessarily be infringed by implementations of this specification by a
+patent holder that is not willing to provide a license to such patent claims in
+a manner consistent with the IPR Mode of the OASIS Technical Committee that
+produced this specification. OASIS may include such claims on its website, but
+disclaims any obligation to do so.</p>
+
+<p>OASIS takes no position regarding the validity or scope of
+any intellectual property or other rights that might be claimed to pertain to
+the implementation or use of the technology described in this document or the
+extent to which any license under such rights might or might not be available;
+neither does it represent that it has made any effort to identify any such
+rights. Information on OASIS' procedures with respect to rights in any document
+or deliverable produced by an OASIS Technical Committee can be found on the
+OASIS website. Copies of claims of rights made available for publication and
+any assurances of licenses to be made available, or the result of an attempt
+made to obtain a general license or permission for the use of such proprietary
+rights by implementers or users of this OASIS Committee Specification or OASIS
+Standard, can be obtained from the OASIS TC Administrator. OASIS makes no
+representation that any information or list of intellectual property rights
+will at any time be complete, or that any claims in such list are, in fact,
+Essential Claims.</p>
+
+<p>The name "OASIS" is a trademark of <a href="https://www.oasis-open.org/">OASIS</a>, the owner and developer of this
+specification, and should be used only to refer to the organization and its
+official outputs. OASIS welcomes reference to, and implementation and use of,
+specifications, while reserving the right to enforce its marks against
+misleading uses. Please see <span class="MsoHyperlink"><a href="https://www.oasis-open.org/policies-guidelines/trademark/">https://www.oasis-open.org/policies-guidelines/trademark/</a></span>
+for above guidance.</p>
+      <p></p>
+  
+
+<hr><section id="toc"><h2 class="introductory" aria-level="1" role="heading" id="h2_toc">Table of Contents</h2><ul class="toc" role="directory" id="respecContents"><li class="tocline"><a href="#introduction" class="tocxref"><span class="secno">1. </span>Introduction</a></li><li class="tocline"><a href="#terminology" class="tocxref"><span class="secno">2. </span>Terminology</a></li><li class="tocline"><a href="#vocabulary" class="tocxref"><span class="secno">3. </span>Vocabulary</a><ul class="toc"><li class="tocline"><a href="#vocabulary-details" class="tocxref"><span class="secno">3.1 </span>Vocabulary Details</a><ul class="toc"></ul></li></ul></li><li class="tocline"><a href="#conformance" class="tocxref"><span class="secno">4. </span>Conformance</a></li><li class="tocline"><a href="#references" class="tocxref"><span class="secno">Appendix A. </span>References</a><ul class="toc"><li class="tocline"><a href="#normative-references" class="tocxref"><span class="secno">A.1 </span>Normative references</a></li></ul></li></ul></section>
+<hr>
+<section id="introduction" class="level1 informative" typeof="bibo:Chapter" resource="#introduction" rel="bibo:Chapter">
+<!--OddPage--><h2 aria-level="1" role="heading" id="h2_introduction"><span class="secno">1. </span>Introduction</h2><p><em>This section is non-normative.</em></p>
+<p>This specification describes the vocabulary of OSLC PROMCODE specification. Class as defined in [<cite><a class="bibref" href="#bib-rdf-schema">rdf-schema</a></cite>] is used as a grouping of resources in PROMCODE. Every PROMCODE resource is a member of some class defined in PROMCODE. Properties are instances of Class <code>rdf:Property</code> defined in [<cite><a class="bibref" href="#bib-rdf-schema">rdf-schema</a></cite>] and describe a relation between subject resources and object resources. PROMCODE specification introduces fourteen classes and twenty nine properties. Among the fourteen classes, two classes are used as "abstract class" of other classes as "subclasses". More specifically, ManagedItem is an abstract class that has ScopeItem, WorkItem, Artifact, Issue and Risk classes as subclasses. Also, ManagedItemCollection is an abstract class with Plan, Report, RiskCollection and IssueCollection classes as subclasses.</p>
+</section>
+<hr>
+<section id="terminology" class="level1 informative" typeof="bibo:Chapter" resource="#terminology" rel="bibo:Chapter">
+<!--OddPage--><h2 aria-level="1" role="heading" id="h2_terminology"><span class="secno">2. </span>Terminology</h2><p><em>This section is non-normative.</em></p>
+<p>
+Terminology is based on OSLC Core Overview [<cite><a class="bibref" href="#bib-OSLCCore3">OSLCCore3</a></cite>] , W3C Linked Data Platform [<cite><a class="bibref" href="#bib-LDP">LDP</a></cite>], W3C's Architecture of the World Wide Web [<cite><a class="bibref" href="#bib-WEBARCH">WEBARCH</a></cite>], Hyper-text Transfer Protocol [<cite><a class="bibref" href="#bib-HTTP11">HTTP11</a></cite>]. Terminology for this specification is defined in part 1 of the multi-part specification.
+</p>
+</section>
+<hr>
+<section id="vocabulary" class="level1" typeof="bibo:Chapter" resource="#vocabulary" rel="bibo:Chapter">
+<!--OddPage--><h2 aria-level="1" role="heading" id="h2_vocabulary"><span class="secno">3. </span>Vocabulary</h2>
+<section id="vocabulary-details">
+<h3 aria-level="2" role="heading" id="h3_vocabulary-details"><span class="secno">3.1 </span>Vocabulary Details</h3>
+<p>The namespace URI for this vocabulary is:
+<code>http://open-services.net/ns/promcode#</code></p>
+<p>All vocabulary URIs defined in The OSLC PROMCODE namespace.</p>
+
+  
+
+
+
+<section id="rdfs-classes-in-this-namespace"><h4 aria-level="3" role="heading" id="h4_rdfs-classes-in-this-namespace"><span class="secno">3.1.1 </span>RDFS Classes in this namespace</h4>
+<p><a href="#Artifact">Artifact</a>, <a href="#Issue">Issue</a>, <a href="#IssueCollection">IssueCollection</a>, <a href="#ManagedItem">ManagedItem</a>, <a href="#ManagedItemCollection">ManagedItemCollection</a>, <a href="#Measure">Measure</a>, <a href="#Measurement">Measurement</a>, <a href="#Plan">Plan</a>, <a href="#Project">Project</a>, <a href="#Report">Report</a>, <a href="#Risk">Risk</a>, <a href="#RiskCollection">RiskCollection</a>, <a href="#ScopeItem">ScopeItem</a>, <a href="#WorkItem">WorkItem</a></p>
+</section>
+
+
+
+<section id="rdf-properties-in-this-namespace"><h4 aria-level="3" role="heading" id="h4_rdf-properties-in-this-namespace"><span class="secno">3.1.2 </span>RDF Properties in this namespace</h4>
+<p><a href="#actualEndDate">actualEndDate</a>, <a href="#actualSize">actualSize</a>, <a href="#actualStartDate">actualStartDate</a>, <a href="#belongsTo">belongsTo</a>, <a href="#collects">collects</a>, <a href="#correspondsTo">correspondsTo</a>, <a href="#identifiedBy">identifiedBy</a>, <a href="#identifiedDate">identifiedDate</a>, <a href="#includes">includes</a>, <a href="#isPartOf">isPartOf</a>, <a href="#measures">measures</a>, <a href="#metricOfMeasure">metricOfMeasure</a>, <a href="#metricOfScopeItemSize">metricOfScopeItemSize</a>, <a href="#observes">observes</a>, <a href="#plannedEndDate">plannedEndDate</a>, <a href="#plannedSize">plannedSize</a>, <a href="#plannedStartDate">plannedStartDate</a>, <a href="#producedFor">producedFor</a>, <a href="#raisedBy">raisedBy</a>, <a href="#raisedDate">raisedDate</a>, <a href="#representedBy">representedBy</a>, <a href="#requiredBy">requiredBy</a>, <a href="#sequenceNumber">sequenceNumber</a>, <a href="#stateOfIssue">stateOfIssue</a>, <a href="#stateOfRisk">stateOfRisk</a>, <a href="#targets">targets</a>, <a href="#unitOfMeasure">unitOfMeasure</a>, <a href="#unitOfScopeItemSize">unitOfScopeItemSize</a>, <a href="#valueOfMeasure">valueOfMeasure</a></p>
+</section>
+
+
+
+
+
+
+<section typeof="bibo:Chapter" resource="#Artifact" rel="bibo:Chapter" id="artifact">
+
+<h4 class="TML" id="Artifact" aria-level="3" role="heading"><span class="secno">3.1.3 </span>Artifact</h4>
+
+<p><verbatim>http://open-services.net/ns/promcode#Artifact</verbatim></p>
+<p><em>Artifact</em> is an RDFS class.</p>
+<p>Artifact is a subclass of ManagedItem class. An Artifact resource is a work product that is produced in a project such as design documents, source code, test report, and so on.</p>
+
+
+</section>
+
+<section typeof="bibo:Chapter" resource="#Issue" rel="bibo:Chapter" id="issue">
+
+<h4 class="TML" id="Issue" aria-level="3" role="heading"><span class="secno">3.1.4 </span>Issue</h4>
+
+<p><verbatim>http://open-services.net/ns/promcode#Issue</verbatim></p>
+<p><em>Issue</em> is an RDFS class.</p>
+<p>Issue is a subclass of ManagedItem. An Issue resource represents a situation that must be resolved in order to meet the objectives
+of a project. Issue resources shared between an acquirer and a supplier must be managed.
+Internal issues which must be resolved by a supplier alone may not be shared.
+Failure to resolve the situation may result in negative
+consequences for the project, such as a schedule delay.</p>
+
+
+</section>
+
+<section typeof="bibo:Chapter" resource="#IssueCollection" rel="bibo:Chapter" id="issuecollection">
+
+<h4 class="TML" id="IssueCollection" aria-level="3" role="heading"><span class="secno">3.1.5 </span>IssueCollection</h4>
+
+<p><verbatim>http://open-services.net/ns/promcode#IssueCollection</verbatim></p>
+<p><em>IssueCollection</em> is an RDFS class.</p>
+<p>IssueCollection is a subclass of ManagedItemCollection. An IssueCollection resource is a collection of Issue resources. Once an Issue resource is collected, it continues to be included in the collection regardless of its state value.
+Depending on the situation, a collection may collect all Issues resources to be shared in the project on a specific date, or it may collect only certain Issues resources of some categories, such as certain status, priority, those related to a ScopeItem resource, and so on.</p>
+
+
+</section>
+
+<section typeof="bibo:Chapter" resource="#ManagedItem" rel="bibo:Chapter" id="manageditem">
+
+<h4 class="TML" id="ManagedItem" aria-level="3" role="heading"><span class="secno">3.1.6 </span>ManagedItem</h4>
+
+<p><verbatim>http://open-services.net/ns/promcode#ManagedItem</verbatim></p>
+<p><em>ManagedItem</em> is an RDFS class.</p>
+<p>ManagedItem is a super class which abstracts its five concrete subclasses, that are, ScopeItem, WorkItem, Artifact, Issue, and Risk.</p>
+
+
+</section>
+
+<section typeof="bibo:Chapter" resource="#ManagedItemCollection" rel="bibo:Chapter" id="manageditemcollection">
+
+<h4 class="TML" id="ManagedItemCollection" aria-level="3" role="heading"><span class="secno">3.1.7 </span>ManagedItemCollection</h4>
+
+<p><verbatim>http://open-services.net/ns/promcode#ManagedItemCollection</verbatim></p>
+<p><em>ManagedItemCollection</em> is an RDFS class.</p>
+<p>A ManagedItemCollection resource is a collection of ManagedItem resources of a specific interest. 
+A resource in the collection can be a resource of any subclass of ManagedItems, that is, ScopeItem, WorkItem, Artifact, Issue, or Risk.  
+ManagedItemCollection has four concrete subclasses which are Plan, Report, IssueCollection, and RiskCollection. 
+A ManagedItemCollection resource is linked to a Project resource it belongs to. </p>
+
+
+</section>
+
+<section typeof="bibo:Chapter" resource="#Measure" rel="bibo:Chapter" id="measure">
+
+<h4 class="TML" id="Measure" aria-level="3" role="heading"><span class="secno">3.1.8 </span>Measure</h4>
+
+<p><verbatim>http://open-services.net/ns/promcode#Measure</verbatim></p>
+<p><em>Measure</em> is an RDFS class.</p>
+<p>A Measure resource represents an observation of some measurable aspect of an Artifact. </p>
+
+
+</section>
+
+<section typeof="bibo:Chapter" resource="#Measurement" rel="bibo:Chapter" id="measurement">
+
+<h4 class="TML" id="Measurement" aria-level="3" role="heading"><span class="secno">3.1.9 </span>Measurement</h4>
+
+<p><verbatim>http://open-services.net/ns/promcode#Measurement</verbatim></p>
+<p><em>Measurement</em> is an RDFS class.</p>
+<p>A Measurement resource has a link to an Artifact resource and a link to measure resources that represent actual measures of the Artifact. It also has the date on which the measures are taken.</p>
+
+
+</section>
+
+<section typeof="bibo:Chapter" resource="#Plan" rel="bibo:Chapter" id="plan">
+
+<h4 class="TML" id="Plan" aria-level="3" role="heading"><span class="secno">3.1.10 </span>Plan</h4>
+
+<p><verbatim>http://open-services.net/ns/promcode#Plan</verbatim></p>
+<p><em>Plan</em> is an RDFS class.</p>
+<p>A Plan resource is a collection of ScopeItem resources, WorkItem resources and Artifact resources with associated Measure resources. A Plan resource represents a project plan that is agreed on between an acquirer and a supplier at project initiation.
+	Plan is a subclass of ManagedItemCollection. </p>
+
+
+</section>
+
+<section typeof="bibo:Chapter" resource="#Project" rel="bibo:Chapter" id="project">
+
+<h4 class="TML" id="Project" aria-level="3" role="heading"><span class="secno">3.1.11 </span>Project</h4>
+
+<p><verbatim>http://open-services.net/ns/promcode#Project</verbatim></p>
+<p><em>Project</em> is an RDFS class.</p>
+<p>A Project resource represents the information on the project including the name of the project, the descriptions of the project, and start and end dates, both planned and actual, of the project.
+A Project resource also specifies the metric and the unit of size of ScopeItem resources, each of which is unique in the project. </p>
+
+
+</section>
+
+<section typeof="bibo:Chapter" resource="#Report" rel="bibo:Chapter" id="report">
+
+<h4 class="TML" id="Report" aria-level="3" role="heading"><span class="secno">3.1.12 </span>Report</h4>
+
+<p><verbatim>http://open-services.net/ns/promcode#Report</verbatim></p>
+<p><em>Report</em> is an RDFS class.</p>
+<p>A Report resource represents a project status information reported by a supplier to an acquirer at agreed timing as a project report. 
+It is a ManagedItemCollection resource that collects ScopeItem resources, WorkItem resources, and Artifact resources whose properties are reported in the report.
+It is also linked to Measurement resources that represent the quality data of the Artifact resources collected in the ManagedItemCollection resource. </p>
+
+
+</section>
+
+<section typeof="bibo:Chapter" resource="#Risk" rel="bibo:Chapter" id="risk">
+
+<h4 class="TML" id="Risk" aria-level="3" role="heading"><span class="secno">3.1.13 </span>Risk</h4>
+
+<p><verbatim>http://open-services.net/ns/promcode#Risk</verbatim></p>
+<p><em>Risk</em> is an RDFS class.</p>
+<p>Risk is a subclass of ManagedItem. A Risk resource represents a potential problem that must be controlled in order to meet the objectives of a project. Shared risks between an acquirer and a supplier must be managed.
+Internal risks which must be resolved by a supplier alone may not be shared.
+Failure to control the potential problem may result in negative 
+consequences for the project, such as a schedule delay.</p>
+
+
+</section>
+
+<section typeof="bibo:Chapter" resource="#RiskCollection" rel="bibo:Chapter" id="riskcollection">
+
+<h4 class="TML" id="RiskCollection" aria-level="3" role="heading"><span class="secno">3.1.14 </span>RiskCollection</h4>
+
+<p><verbatim>http://open-services.net/ns/promcode#RiskCollection</verbatim></p>
+<p><em>RiskCollection</em> is an RDFS class.</p>
+<p>RiskCollection is a subclass of ManagedItemCollection. A RiskCollection resource is a collection, or a snapshot of shared risks.
+Shared risks of resolved status continue to be included in the collection.
+Only Risk resources can be collected in a RiskCollection resource.
+Examples are a collection of all Risk resources of the project on a specific date, a collection of Risk resources of some category, such as certain status, certain priority, related ScopeItem, and so on.</p>
+
+
+</section>
+
+<section typeof="bibo:Chapter" resource="#ScopeItem" rel="bibo:Chapter" id="scopeitem">
+
+<h4 class="TML" id="ScopeItem" aria-level="3" role="heading"><span class="secno">3.1.15 </span>ScopeItem</h4>
+
+<p><verbatim>http://open-services.net/ns/promcode#ScopeItem</verbatim></p>
+<p><em>ScopeItem</em> is an RDFS class.</p>
+<p>ScopeItem is a subclass of ManagedItem. A ScopeItem resource defines the scope of the work to be included in a project. 
+It defines the binding between an acquirer and a supplier for the project.</p>
+
+
+</section>
+
+<section typeof="bibo:Chapter" resource="#WorkItem" rel="bibo:Chapter" id="workitem">
+
+<h4 class="TML" id="WorkItem" aria-level="3" role="heading"><span class="secno">3.1.16 </span>WorkItem</h4>
+
+<p><verbatim>http://open-services.net/ns/promcode#WorkItem</verbatim></p>
+<p><em>WorkItem</em> is an RDFS class.</p>
+<p>WorkItem is a subclass of ManagedItem. A WorkItem resource describes the work to be performed in a contract. 
+It defines the work to be performed to create a (part of) content described by a ScopeItem. 
+The work may typically include cost, schedule, and resource requirements.
+The set of all WorkItem resources in a project might form a work breakdown structure.</p>
+
+
+</section>
+
+
+
+<section typeof="bibo:Chapter" resource="#actualEndDate" rel="bibo:Chapter" id="actualenddate">
+
+<h4 class="TML" id="actualEndDate" aria-level="3" role="heading"><span class="secno">3.1.17 </span>actualEndDate</h4>
+
+<p><verbatim>http://open-services.net/ns/promcode#actualEndDate</verbatim></p>
+<p><em>actualEndDate</em> is an RDF property.</p>
+<p>actualEndDate is either a property of a WorkItem resource or a Project resource. It is the actual end date of the work described by the WorkItem resource or of the project described by the Project resource. Its value is a dateTime.</p>
+
+
+</section>
+
+<section typeof="bibo:Chapter" resource="#actualSize" rel="bibo:Chapter" id="actualsize">
+
+<h4 class="TML" id="actualSize" aria-level="3" role="heading"><span class="secno">3.1.18 </span>actualSize</h4>
+
+<p><verbatim>http://open-services.net/ns/promcode#actualSize</verbatim></p>
+<p><em>actualSize</em> is an RDF property.</p>
+<p>actualSize is a property actual development size of the scope described by the ScopeItem resource.</p>
+
+
+</section>
+
+<section typeof="bibo:Chapter" resource="#actualStartDate" rel="bibo:Chapter" id="actualstartdate">
+
+<h4 class="TML" id="actualStartDate" aria-level="3" role="heading"><span class="secno">3.1.19 </span>actualStartDate</h4>
+
+<p><verbatim>http://open-services.net/ns/promcode#actualStartDate</verbatim></p>
+<p><em>actualStartDate</em> is an RDF property.</p>
+<p>actualStartDate is  either a property of a WorkItem resource or a Project resource.
+It is the actual start date of the work described by the WorkItem resource or of the project described by the Project resource.
+Its value is a dateTime.</p>
+
+
+</section>
+
+<section typeof="bibo:Chapter" resource="#belongsTo" rel="bibo:Chapter" id="belongsto">
+
+<h4 class="TML" id="belongsTo" aria-level="3" role="heading"><span class="secno">3.1.20 </span>belongsTo</h4>
+
+<p><verbatim>http://open-services.net/ns/promcode#belongsTo</verbatim></p>
+<p><em>belongsTo</em> is an RDF property.</p>
+<p>belongsTo is a relation between ManagedItemCollections and a Project resource. 
+An acquirer and a supplier may operate multiple projects in parallel. 
+This relation is used to identify which collection belongs to which project.</p>
+
+
+</section>
+
+<section typeof="bibo:Chapter" resource="#collects" rel="bibo:Chapter" id="collects-1">
+
+<h4 class="TML" id="collects" aria-level="3" role="heading"><span class="secno">3.1.21 </span>collects</h4>
+
+<p><verbatim>http://open-services.net/ns/promcode#collects</verbatim></p>
+<p><em>collects</em> is an RDF property.</p>
+<p>collects is a relation between a ManagedItemCollection resource and ManagedItem resources. 
+A Plan resource and a Report resource collect any combination of resources of ScopeItem, WorkItem and Artifact.
+An IssueCollection resource collects only Issue resources and a RiskCollection collects only Risk resources.</p>
+
+
+</section>
+
+<section typeof="bibo:Chapter" resource="#correspondsTo" rel="bibo:Chapter" id="correspondsto">
+
+<h4 class="TML" id="correspondsTo" aria-level="3" role="heading"><span class="secno">3.1.22 </span>correspondsTo</h4>
+
+<p><verbatim>http://open-services.net/ns/promcode#correspondsTo</verbatim></p>
+<p><em>correspondsTo</em> is an RDF property.</p>
+<p>correspondsTo is a relation between a Plan resource and a Report resource. 
+	A Report resource has at most one correspondsTo relation to a Plan resource.
+If a new Plan resource is created, a Report resource may need to be related to the new Plan resource.</p>
+
+
+</section>
+
+<section typeof="bibo:Chapter" resource="#identifiedBy" rel="bibo:Chapter" id="identifiedby">
+
+<h4 class="TML" id="identifiedBy" aria-level="3" role="heading"><span class="secno">3.1.23 </span>identifiedBy</h4>
+
+<p><verbatim>http://open-services.net/ns/promcode#identifiedBy</verbatim></p>
+<p><em>identifiedBy</em> is an RDF property.</p>
+<p>identifiedBy is a relation between a Risk resource and ManagedItem resources.
+A Risk may be identified by one or more ManagedItem resources.</p>
+
+
+</section>
+
+<section typeof="bibo:Chapter" resource="#identifiedDate" rel="bibo:Chapter" id="identifieddate">
+
+<h4 class="TML" id="identifiedDate" aria-level="3" role="heading"><span class="secno">3.1.24 </span>identifiedDate</h4>
+
+<p><verbatim>http://open-services.net/ns/promcode#identifiedDate</verbatim></p>
+<p><em>identifiedDate</em> is an RDF property.</p>
+<p>identifiedDate is an optional property of a Risk resource.
+It is the identified date of the Risk resource.
+Its value is a dateTime.</p>
+
+
+</section>
+
+<section typeof="bibo:Chapter" resource="#includes" rel="bibo:Chapter" id="includes-1">
+
+<h4 class="TML" id="includes" aria-level="3" role="heading"><span class="secno">3.1.25 </span>includes</h4>
+
+<p><verbatim>http://open-services.net/ns/promcode#includes</verbatim></p>
+<p><em>includes</em> is an RDF property.</p>
+<p>includes is a relation between a Report resource and Measurement resources. A Measurement resource linked from the Report resource measures a quality value of the Artifact resource in the collection of the ManagedItem resources of the Report resource.</p>
+
+
+</section>
+
+<section typeof="bibo:Chapter" resource="#isPartOf" rel="bibo:Chapter" id="ispartof">
+
+<h4 class="TML" id="isPartOf" aria-level="3" role="heading"><span class="secno">3.1.26 </span>isPartOf</h4>
+
+<p><verbatim>http://open-services.net/ns/promcode#isPartOf</verbatim></p>
+<p><em>isPartOf</em> is an RDF property.</p>
+<p>isPartOf is a relation between a resource of type Artifact, ScopeItem or WorkItem and other resources of the same type. 
+It represents the parent and child relationship of ManagedItem resources of the same type.</p>
+
+
+</section>
+
+<section typeof="bibo:Chapter" resource="#measures" rel="bibo:Chapter" id="measures-1">
+
+<h4 class="TML" id="measures" aria-level="3" role="heading"><span class="secno">3.1.27 </span>measures</h4>
+
+<p><verbatim>http://open-services.net/ns/promcode#measures</verbatim></p>
+<p><em>measures</em> is an RDF property.</p>
+<p>measures is a relation between a Measurement resource and an Artifact resource.
+A Measurement measures an Artifact.</p>
+
+
+</section>
+
+<section typeof="bibo:Chapter" resource="#metricOfMeasure" rel="bibo:Chapter" id="metricofmeasure">
+
+<h4 class="TML" id="metricOfMeasure" aria-level="3" role="heading"><span class="secno">3.1.28 </span>metricOfMeasure</h4>
+
+<p><verbatim>http://open-services.net/ns/promcode#metricOfMeasure</verbatim></p>
+<p><em>metricOfMeasure</em> is an RDF property.</p>
+<p>metricOfMeasure is a relation between a Measure resource and a Metric resource.
+It defines a metric of Measure. </p>
+
+
+</section>
+
+<section typeof="bibo:Chapter" resource="#metricOfScopeItemSize" rel="bibo:Chapter" id="metricofscopeitemsize">
+
+<h4 class="TML" id="metricOfScopeItemSize" aria-level="3" role="heading"><span class="secno">3.1.29 </span>metricOfScopeItemSize</h4>
+
+<p><verbatim>http://open-services.net/ns/promcode#metricOfScopeItemSize</verbatim></p>
+<p><em>metricOfScopeItemSize</em> is an RDF property.</p>
+<p>metricOfScopeItemSize is a relation between a Project resource and a Metric resource.
+It defines a metric of the size which all the ScopeItem resources in the project refer to. </p>
+
+
+</section>
+
+<section typeof="bibo:Chapter" resource="#observes" rel="bibo:Chapter" id="observes-1">
+
+<h4 class="TML" id="observes" aria-level="3" role="heading"><span class="secno">3.1.30 </span>observes</h4>
+
+<p><verbatim>http://open-services.net/ns/promcode#observes</verbatim></p>
+<p><em>observes</em> is an RDF property.</p>
+<p>observes is a relation between a Measurement resource and a Measure resource.
+One Measurement observes zero or many Measures.</p>
+
+
+</section>
+
+<section typeof="bibo:Chapter" resource="#plannedEndDate" rel="bibo:Chapter" id="plannedenddate">
+
+<h4 class="TML" id="plannedEndDate" aria-level="3" role="heading"><span class="secno">3.1.31 </span>plannedEndDate</h4>
+
+<p><verbatim>http://open-services.net/ns/promcode#plannedEndDate</verbatim></p>
+<p><em>plannedEndDate</em> is an RDF property.</p>
+<p>plannedEndDate is either a property of a WorkItem resource or a Project resource.
+It is the planned end date of the work described by the WorkItem resource or of the project described by the Project resource.
+Its value is a dateTime.</p>
+
+
+</section>
+
+<section typeof="bibo:Chapter" resource="#plannedSize" rel="bibo:Chapter" id="plannedsize">
+
+<h4 class="TML" id="plannedSize" aria-level="3" role="heading"><span class="secno">3.1.32 </span>plannedSize</h4>
+
+<p><verbatim>http://open-services.net/ns/promcode#plannedSize</verbatim></p>
+<p><em>plannedSize</em> is an RDF property.</p>
+<p>plannedSize is a property on the estimated development size of the scope described by a ScopeItem resource.</p>
+
+
+</section>
+
+<section typeof="bibo:Chapter" resource="#plannedStartDate" rel="bibo:Chapter" id="plannedstartdate">
+
+<h4 class="TML" id="plannedStartDate" aria-level="3" role="heading"><span class="secno">3.1.33 </span>plannedStartDate</h4>
+
+<p><verbatim>http://open-services.net/ns/promcode#plannedStartDate</verbatim></p>
+<p><em>plannedStartDate</em> is an RDF property.</p>
+<p>plannedStartDate is either a property of a WorkItem resource or of a Project resource.
+It is the planned start date of the work described by the WorkItem resource or of the project described by the Project resource.
+Its value is a dateTime.</p>
+
+
+</section>
+
+<section typeof="bibo:Chapter" resource="#producedFor" rel="bibo:Chapter" id="producedfor">
+
+<h4 class="TML" id="producedFor" aria-level="3" role="heading"><span class="secno">3.1.34 </span>producedFor</h4>
+
+<p><verbatim>http://open-services.net/ns/promcode#producedFor</verbatim></p>
+<p><em>producedFor</em> is an RDF property.</p>
+<p>producedFor is a relation between an Artifact resource and a ScopeItem resource or a WorkItem resource.
+Artifact resources are produced as deliverables of the scope defined by a ScopeItem resource or the result of implementing the work described by a WorkItem resource.</p>
+
+
+</section>
+
+<section typeof="bibo:Chapter" resource="#raisedBy" rel="bibo:Chapter" id="raisedby">
+
+<h4 class="TML" id="raisedBy" aria-level="3" role="heading"><span class="secno">3.1.35 </span>raisedBy</h4>
+
+<p><verbatim>http://open-services.net/ns/promcode#raisedBy</verbatim></p>
+<p><em>raisedBy</em> is an RDF property.</p>
+<p>raisedBy is a relation between an Issue resource and ManagedItem resources.
+An Issue may be raised by one or more ManagedItem resources.</p>
+
+
+</section>
+
+<section typeof="bibo:Chapter" resource="#raisedDate" rel="bibo:Chapter" id="raiseddate">
+
+<h4 class="TML" id="raisedDate" aria-level="3" role="heading"><span class="secno">3.1.36 </span>raisedDate</h4>
+
+<p><verbatim>http://open-services.net/ns/promcode#raisedDate</verbatim></p>
+<p><em>raisedDate</em> is an RDF property.</p>
+<p>raisedDate is an optional property of an Issue resource.
+It is the raised date of the Issue resource.
+Its value is a dateTime.</p>
+
+
+</section>
+
+<section typeof="bibo:Chapter" resource="#representedBy" rel="bibo:Chapter" id="representedby">
+
+<h4 class="TML" id="representedBy" aria-level="3" role="heading"><span class="secno">3.1.37 </span>representedBy</h4>
+
+<p><verbatim>http://open-services.net/ns/promcode#representedBy</verbatim></p>
+<p><em>representedBy</em> is an RDF property.</p>
+<p>representedBy is a relation between a WorkItem resource and a person in charge.
+A work item may be represented by a person who acts as the contact for the work item.
+This person is responsible for the progress of the work described by the WorkItem resource.
+This person may or may not actually do the required work.</p>
+
+
+</section>
+
+<section typeof="bibo:Chapter" resource="#requiredBy" rel="bibo:Chapter" id="requiredby">
+
+<h4 class="TML" id="requiredBy" aria-level="3" role="heading"><span class="secno">3.1.38 </span>requiredBy</h4>
+
+<p><verbatim>http://open-services.net/ns/promcode#requiredBy</verbatim></p>
+<p><em>requiredBy</em> is an RDF property.</p>
+<p>requiredBy is a relation either between a WorkItem resource and an Artifact resource, or between a WorkItem resource and a ScopeItem resource.
+A WorkItem resource, such as reviewing the design, is required for producing an Artifact resource such as a review record.
+A WorkItem resource may also be required to implement the scope described by a ScopeItem resource.</p>
+
+
+</section>
+
+<section typeof="bibo:Chapter" resource="#sequenceNumber" rel="bibo:Chapter" id="sequencenumber">
+
+<h4 class="TML" id="sequenceNumber" aria-level="3" role="heading"><span class="secno">3.1.39 </span>sequenceNumber</h4>
+
+<p><verbatim>http://open-services.net/ns/promcode#sequenceNumber</verbatim></p>
+<p><em>sequenceNumber</em> is an RDF property.</p>
+<p>sequenceNumber is a unique number which represents the position of the resource in a sequential order of all the resources of each subclass of ManagedItem.</p>
+
+
+</section>
+
+<section typeof="bibo:Chapter" resource="#stateOfIssue" rel="bibo:Chapter" id="stateofissue">
+
+<h4 class="TML" id="stateOfIssue" aria-level="3" role="heading"><span class="secno">3.1.40 </span>stateOfIssue</h4>
+
+<p><verbatim>http://open-services.net/ns/promcode#stateOfIssue</verbatim></p>
+<p><em>stateOfIssue</em> is an RDF property.</p>
+<p>stateOfIssue is a relation between an Issue resource and a State resource.
+The State resource defines a set of values which represent the state of an issue resource.</p>
+
+
+</section>
+
+<section typeof="bibo:Chapter" resource="#stateOfRisk" rel="bibo:Chapter" id="stateofrisk">
+
+<h4 class="TML" id="stateOfRisk" aria-level="3" role="heading"><span class="secno">3.1.41 </span>stateOfRisk</h4>
+
+<p><verbatim>http://open-services.net/ns/promcode#stateOfRisk</verbatim></p>
+<p><em>stateOfRisk</em> is an RDF property.</p>
+<p>stateOfRisk is a relation between a Risk resource and a State resource.
+The State resource defines a set of values which represent the state of a Risk resource.</p>
+
+
+</section>
+
+<section typeof="bibo:Chapter" resource="#targets" rel="bibo:Chapter" id="targets-1">
+
+<h4 class="TML" id="targets" aria-level="3" role="heading"><span class="secno">3.1.42 </span>targets</h4>
+
+<p><verbatim>http://open-services.net/ns/promcode#targets</verbatim></p>
+<p><em>targets</em> is an RDF property.</p>
+<p>targets is a relation between an Artifact resource and a Measure resource. The Measure resource represents a target goal of quality measure of the Artifact resource.</p>
+
+
+</section>
+
+<section typeof="bibo:Chapter" resource="#unitOfMeasure" rel="bibo:Chapter" id="unitofmeasure">
+
+<h4 class="TML" id="unitOfMeasure" aria-level="3" role="heading"><span class="secno">3.1.43 </span>unitOfMeasure</h4>
+
+<p><verbatim>http://open-services.net/ns/promcode#unitOfMeasure</verbatim></p>
+<p><em>unitOfMeasure</em> is an RDF property.</p>
+<p>unitOfMeasure is a relation between a Measure resource and a Unit resource. 
+It is a unit of volume. 
+If an acquirer sums up the same type of measures in a report, the value should be converted according to the unit.</p>
+
+
+</section>
+
+<section typeof="bibo:Chapter" resource="#unitOfScopeItemSize" rel="bibo:Chapter" id="unitofscopeitemsize">
+
+<h4 class="TML" id="unitOfScopeItemSize" aria-level="3" role="heading"><span class="secno">3.1.44 </span>unitOfScopeItemSize</h4>
+
+<p><verbatim>http://open-services.net/ns/promcode#unitOfScopeItemSize</verbatim></p>
+<p><em>unitOfScopeItemSize</em> is an RDF property.</p>
+<p>unitOfScopeItemSize is a relation between a Project resource and a Unit resource. 
+It defines a unit of size which all the ScopeItem resources refer to in the project. </p>
+
+
+</section>
+
+<section typeof="bibo:Chapter" resource="#valueOfMeasure" rel="bibo:Chapter" id="valueofmeasure">
+
+<h4 class="TML" id="valueOfMeasure" aria-level="3" role="heading"><span class="secno">3.1.45 </span>valueOfMeasure</h4>
+
+<p><verbatim>http://open-services.net/ns/promcode#valueOfMeasure</verbatim></p>
+<p><em>valueOfMeasure</em> is an RDF property.</p>
+<p>valueOfMeasure is a property that represents a value for a Measure resource.</p>
+
+
+</section>
+
+
+
+
+
+</section>
+
+</section>
+<hr>
+<section id="conformance" class="level1" typeof="bibo:Chapter" resource="#conformance" rel="bibo:Chapter">
+<!--OddPage--><h2 aria-level="1" role="heading" id="h2_conformance"><span class="secno">4. </span>Conformance</h2>
+<p>
+PROMCODE servers <em class="rfc2119" title="MUST">MUST</em> use the vocabulary terms defined here where required, and with the meanings defined here. 
+</p>
+<p>
+PROMCODE servers <em class="rfc2119" title="MAY">MAY</em> augment this vocabulary with additional classes, properties, and individuals.
+</p>
+</section>
+
+<hr>
+<section id="references" class="appendix" typeof="bibo:Chapter" resource="#references" rel="bibo:Chapter"><!--OddPage--><h2 aria-level="1" role="heading" id="h2_references"><span class="secno">Appendix A. </span>References</h2><section id="normative-references" typeof="bibo:Chapter" resource="#normative-references" rel="bibo:Chapter"><h3 aria-level="2" role="heading" id="h3_normative-references"><span class="secno">A.1 </span>Normative references</h3><dl class="bibliography" about=""><dt id="bib-HTTP11">[HTTP11]</dt><dd rel="dcterms:requires">R. Fielding, Ed.; J. Reschke, Ed.. <a href="https://httpwg.org/specs/rfc7230.html"><cite>Hypertext Transfer Protocol (HTTP/1.1): Message Syntax and Routing</cite></a>. June 2014. Proposed Standard. URL: <a href="https://httpwg.org/specs/rfc7230.html">https://httpwg.org/specs/rfc7230.html</a>
+</dd><dt id="bib-LDP">[LDP]</dt><dd rel="dcterms:requires">Steve Speicher; John Arwe; Ashok Malhotra. <a href="https://www.w3.org/TR/ldp/"><cite> Linked Data Platform 1.0</cite></a>. 26 February 2015. W3C Recommendation. URL: <a href="https://www.w3.org/TR/ldp/">https://www.w3.org/TR/ldp/</a>
+</dd><dt id="bib-OSLCCore3">[OSLCCore3]</dt><dd rel="dcterms:requires">Jim Amsden; Martin Sarabura. <a href="https://docs.oasis-open-projects.org/oslc-op/core/v3.0/oslc-core.html"><cite>OSLC Core 3.0</cite></a>. URL: <a href="https://docs.oasis-open-projects.org/oslc-op/core/v3.0/oslc-core.html">https://docs.oasis-open-projects.org/oslc-op/core/v3.0/oslc-core.html</a>
+</dd><dt id="bib-WEBARCH">[WEBARCH]</dt><dd rel="dcterms:requires">Ian Jacobs; Norman Walsh. <a href="https://www.w3.org/TR/webarch/"><cite>Architecture of the World Wide Web, Volume One</cite></a>. 15 December 2004. W3C Recommendation. URL: <a href="https://www.w3.org/TR/webarch/">https://www.w3.org/TR/webarch/</a>
+</dd><dt id="bib-rdf-schema">[rdf-schema]</dt><dd rel="dcterms:requires">Dan Brickley; Ramanathan Guha. <a href="https://www.w3.org/TR/rdf-schema/"><cite>RDF Schema 1.1</cite></a>. 25 February 2014. W3C Recommendation. URL: <a href="https://www.w3.org/TR/rdf-schema/">https://www.w3.org/TR/rdf-schema/</a>
+</dd></dl></section></section></body></html>
